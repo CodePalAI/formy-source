@@ -1,0 +1,102 @@
+{
+  "schema": 1,
+  "slug": "classroom-observation-feedback-form-template",
+  "version": "9e02c853",
+  "recordedAt": "2026-10-19T18:51:12.256Z",
+  "uploadDate": "2026-10-16",
+  "title": "טופס תצפית בשיעור: עדות, הערכה ומשוב למורה, ממלאים מהנייד",
+  "description": "תבנית לתיעוד תצפית בשיעור: איזה חלק נצפה, עדות והערכה בנפרד לכל אמת מידה, \"לא נצפה\" שאינו ציון נמוך, חוזקות, שאלות לשיחת המשוב והצעת מעקב, וכל התצפיות בטבלה אחת.",
+  "duration": 46.2,
+  "width": 1280,
+  "height": 720,
+  "media": {
+    "video": "classroom-observation-feedback-form-template.9e02c853.mp4",
+    "poster": {
+      "jpg": "classroom-observation-feedback-form-template.9e02c853.jpg",
+      "webp": "classroom-observation-feedback-form-template.9e02c853.webp",
+      "avif": "classroom-observation-feedback-form-template.9e02c853.avif"
+    },
+    "captions": "classroom-observation-feedback-form-template.9e02c853.he.vtt",
+    "bytes": {
+      "video": 4248891,
+      "jpg": 79487,
+      "webp": 34980,
+      "avif": 23786,
+      "captions": 920
+    }
+  },
+  "portrait": null,
+  "chapters": [
+    {
+      "start": 0,
+      "title": "טופס תצפית בשיעור"
+    },
+    {
+      "start": 15.13,
+      "title": "ממלאים מהנייד"
+    },
+    {
+      "start": 33.27,
+      "title": "מה מקבלים"
+    }
+  ],
+  "cues": [
+    {
+      "start": 1.67,
+      "end": 6.7,
+      "text": "טופס תצפית בשיעור: רשומה אחת לכל תצפית, לפני שיחת המשוב."
+    },
+    {
+      "start": 7.2,
+      "end": 10.63,
+      "text": "בוחרים איזה חלק מהשיעור נצפה בפועל."
+    },
+    {
+      "start": 11.13,
+      "end": 14.8,
+      "text": "לכל אמת מידה: עדות, והערכה בנפרד."
+    },
+    {
+      "start": 15.6,
+      "end": 18.63,
+      "text": "ממלאים מהנייד, מיד אחרי השיעור."
+    },
+    {
+      "start": 19.37,
+      "end": 23.97,
+      "text": "ומה שלא היה בקטע? \"לא נצפה\", ולא ציון נמוך."
+    },
+    {
+      "start": 25.37,
+      "end": 28.43,
+      "text": "כותבים חוזקות ושאלות לשיחת המשוב."
+    },
+    {
+      "start": 28.93,
+      "end": 32.93,
+      "text": "והצעת מעקב, בנפרד ממה שיסוכם עם המורה."
+    },
+    {
+      "start": 33.43,
+      "end": 37.8,
+      "text": "שומרים: רשומה אחת, בלי ציון ובלי דירוג."
+    },
+    {
+      "start": 38.6,
+      "end": 42.83,
+      "text": "ואצלכם: טבלה אחת, תצפית בכל שורה."
+    }
+  ],
+  "placement": "after-preview",
+  "youtubeId": "Tj5jEo-LpH0",
+  "placements": [
+    {
+      "where": "/templates/classroom-observation-feedback-form-template (own page, TemplateVideo, placement after-preview)",
+      "status": "added",
+      "format": "16:9",
+      "owner": "worker (client/data/templates/videos/classroom-observation-feedback-form-template.json) + central TemplateVideo",
+      "reason": "Primary and only home (VOLUME MODE: no placements beyond the template page). Click-to-play right after the live preview, where a school mentor or pedagogical coordinator choosing this form sees one observation recorded on a phone right after the lesson: evidence kept apart from the rating, a not-observed answer that is not a low score, strengths and questions for the feedback talk, and every observation in one responses table."
+    }
+  ],
+  "screenOnly": true
+}

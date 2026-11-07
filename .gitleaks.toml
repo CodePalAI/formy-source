@@ -1,0 +1,61 @@
+# Gitleaks configuration for the public source-archive secret scan
+# (see .github/workflows/deploy-prod.yml → "Gitleaks source archive scan").
+#
+# `useDefault` keeps the entire bundled gitleaks ruleset active so real
+# credentials are still caught. The single allowlist below is scoped to the
+# SEO tracking notes under docs/seo/*.csv — dense keyword/prose strings (e.g.
+# "closed-vs-open-beta+playtest+Early-Access … NDA/privacy/minors") that trip
+# the heuristic `generic-api-key` rule even though they never contain secrets.
+title = "Formy gitleaks config"
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "SEO GSC tracking notes are keyword prose, never credentials"
+targetRules = ["generic-api-key"]
+paths = [
+  '''docs/seo/.*\.csv''',
+]
+
+# MCP fixtures and developer docs carry opaque request identifiers that the
+# heuristic `generic-api-key` rule reads as keys: example idempotency/creation
+# UUIDs, the `operation-key-0001` test key, and the RFC 6238 TOTP test vector
+# (base32 of "12345678901234567890"). `condition = "AND"` requires both the
+# path and the exact value shape to match, so a real credential added to these
+# files — or one of these values anywhere else — is still reported.
+[[allowlists]]
+description = "MCP test/doc identifiers and the RFC 6238 test vector are not credentials"
+targetRules = ["generic-api-key"]
+condition = "AND"
+paths = [
+  '''api/tests/Helpers/McpOperations(PostgresTestCase)?\.php''',
+  '''api/tests/Postgres/Mcp[A-Za-z]+Test\.php''',
+  '''docs/development/mcp-[a-z-]+\.mdx''',
+  '''scripts/mcp-live/[a-z-]+\.test\.mjs''',
+]
+regexes = [
+  '''^operation-key-\d{4}$''',
+  '''^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$''',
+  '''^GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ$''',
+]
+
+# The evidence verifier's published test vectors: compact JWS samples, and the
+# throwaway keys that signed them, so anyone can check a verifier against them.
+# No environment trusts these keys: the app accepts only the bundle pinned for
+# its own environment under api/resources/evidence/trust/ (PinnedTrust). Each
+# allowlist covers one rule in the exact files, so any other JWT or private key
+# is still reported.
+[[allowlists]]
+description = "Evidence verifier test vectors: signed JWS samples"
+targetRules = ["jwt"]
+paths = [
+  '''services/evidence-plane/test-vectors/jws/(valid|invalid)\.json$''',
+]
+
+[[allowlists]]
+description = "Evidence verifier test vectors: the throwaway signing keys"
+targetRules = ["private-key"]
+paths = [
+  '''services/evidence-plane/test-vectors/keys/test-keys\.json$''',
+]

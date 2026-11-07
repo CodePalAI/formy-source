@@ -1,0 +1,579 @@
+{
+  "seo": [
+    {
+      "title": "טופס 119 מקוון למילוי ולהורדה PDF 2026 | Formy",
+      "description": "טופס 119 מקוון למילוי או PDF רשמי להורדה מרשות המסים: בקשה להקלה במס לזכאי לתואר אקדמי או לתעודת מקצוע, ואילו אסמכתאות לצרף.",
+      "keywords": "טופס 119, טופס 119 להורדה, טופס 119 PDF, טופס 119 להדפסה, איך למלא טופס 119, טופס 119 הוראות מילוי, טופס 119 רשות המסים, gov.il itc119, איפה להגיש טופס 119, טופס 119 דרך המעסיק, טופס 119 לעובד שסיים תואר, טופס 119 סטודנט שסיים תואר, הקלה במס תואר אקדמי, הקלה במס לבעלי תואר, הקלות מס לבוגר תואר, נקודות זיכוי תואר ראשון, נקודות זיכוי לאחר תואר ראשון, נקודות זיכוי תואר שני, נקודות זיכוי תואר שלישי, נקודות זיכוי תעודת מקצוע, טופס 119 תעודת מקצוע, טופס 119 תעודת הוראה, טופס 119 התמחות, תעודת זכאות לתואר, שווי נקודת זיכוי 2026, סעיף 40ג, סעיף 40ד, סעיף 40ה",
+      "canonical": "/templates/form-119",
+      "ogImage": "/img/og/form-119.f09f6281aef8b2359b7b3fed52a9ff16987255756005379cdd84b37b34940590.jpg",
+      "ogType": "article",
+      "robots": null,
+      "breadcrumbs": [
+        {
+          "name": "בית",
+          "url": "/"
+        },
+        {
+          "name": "templates_page.breadcrumb_templates",
+          "url": "/templates"
+        },
+        {
+          "name": "מאגר טפסים ממשלתיים",
+          "url": "/templates/israeli-government-forms"
+        },
+        {
+          "name": "טופס 119 - נקודות זיכוי על תואר ולימודי מקצוע",
+          "url": "/templates/form-119"
+        }
+      ]
+    }
+  ],
+  "scripts": [
+    {
+      "key": "template-webpage-jsonld",
+      "json": {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "@id": "https://formy.example/templates/form-119#webpage",
+        "url": "https://formy.example/templates/form-119",
+        "name": "טופס 119 מקוון למילוי ולהורדה PDF 2026 | Formy",
+        "headline": "טופס 119 - נקודות זיכוי על תואר ולימודי מקצוע",
+        "description": "טופס 119 מקוון למילוי או PDF רשמי להורדה מרשות המסים: בקשה להקלה במס לזכאי לתואר אקדמי או לתעודת מקצוע, ואילו אסמכתאות לצרף.",
+        "inLanguage": "he-IL",
+        "keywords": "טופס 119, טופס 119 להורדה, טופס 119 PDF, טופס 119 להדפסה, איך למלא טופס 119, טופס 119 הוראות מילוי, טופס 119 רשות המסים, gov.il itc119, איפה להגיש טופס 119, טופס 119 דרך המעסיק, טופס 119 לעובד שסיים תואר, טופס 119 סטודנט שסיים תואר, הקלה במס תואר אקדמי, הקלה במס לבעלי תואר, הקלות מס לבוגר תואר, נקודות זיכוי תואר ראשון, נקודות זיכוי לאחר תואר ראשון, נקודות זיכוי תואר שני, נקודות זיכוי תואר שלישי, נקודות זיכוי תעודת מקצוע, טופס 119 תעודת מקצוע, טופס 119 תעודת הוראה, טופס 119 התמחות, תעודת זכאות לתואר, שווי נקודת זיכוי 2026, סעיף 40ג, סעיף 40ד, סעיף 40ה",
+        "isPartOf": {
+          "@id": "https://formy.example/#website"
+        },
+        "publisher": {
+          "@id": "https://formy.example/#organization"
+        },
+        "mainEntity": {
+          "@id": "https://formy.example/templates/form-119#template"
+        },
+        "hasPart": [
+          {
+            "@type": "WebPageElement",
+            "@id": "https://formy.example/templates/form-119#form-119-pdf-download",
+            "name": "טופס 119 להורדה (PDF)",
+            "description": "ה-PDF של רשות המסים, מהדורת 11.2024, והגרסאות המונגשות.",
+            "url": "https://formy.example/templates/form-119#form-119-pdf-download"
+          },
+          {
+            "@type": "WebPageElement",
+            "@id": "https://formy.example/templates/form-119#form-119-includes",
+            "name": "מה יש בטופס",
+            "description": "פרטי המעביד והעובד, שנת המס, ששת המסלולים, ההצהרה, והקודים לשדה 181/182 בדוח השנתי.",
+            "url": "https://formy.example/templates/form-119#form-119-includes"
+          },
+          {
+            "@type": "WebPageElement",
+            "@id": "https://formy.example/templates/form-119#form-119-tax-credit-points",
+            "name": "כמה נקודות ולכמה שנים",
+            "description": "הנקודות לכל מסלול למי שסיים מ-2023, לפי עמוד השירות, דברי ההסבר והפקודה.",
+            "url": "https://formy.example/templates/form-119#form-119-tax-credit-points"
+          },
+          {
+            "@type": "WebPageElement",
+            "@id": "https://formy.example/templates/form-119#form-119-interns-residents",
+            "name": "אחרי התמחות",
+            "description": "הבחירה אם להתחיל בשנה שאחרי התואר או בשנה שאחרי ההתמחות.",
+            "url": "https://formy.example/templates/form-119#form-119-interns-residents"
+          },
+          {
+            "@type": "WebPageElement",
+            "@id": "https://formy.example/templates/form-119#form-119-year-by-year",
+            "name": "סיימתם בין 2014 ל-2022",
+            "description": "שנת מס אחת לבחירה, השנה שאחרי הסיום או זו שאחריה.",
+            "url": "https://formy.example/templates/form-119#form-119-year-by-year"
+          },
+          {
+            "@type": "WebPageElement",
+            "@id": "https://formy.example/templates/form-119#form-119-credit-value-2026",
+            "name": "שווי נקודת זיכוי ב-2026",
+            "description": "242 ש\"ח לחודש לפי לוח הניכויים של רשות המסים, ולמה החיסכון תלוי במס שמשלמים.",
+            "url": "https://formy.example/templates/form-119#form-119-credit-value-2026"
+          },
+          {
+            "@type": "WebPageElement",
+            "@id": "https://formy.example/templates/form-119#form-119-employer-submission",
+            "name": "איך מקבלים את ההטבה",
+            "description": "דרך המעסיק עם טופס 101, בתיאום מס מקוון, אצל פקיד השומה או בדוח השנתי.",
+            "url": "https://formy.example/templates/form-119#form-119-employer-submission"
+          },
+          {
+            "@type": "WebPageElement",
+            "@id": "https://formy.example/templates/form-119#form-119-attachments",
+            "name": "מה מצרפים",
+            "description": "תלוש אחרון מכל משלם, אישור זכאות לתואר או לתעודת מקצוע, ואישורים על הטבות נוספות.",
+            "url": "https://formy.example/templates/form-119#form-119-attachments"
+          },
+          {
+            "@type": "WebPageElement",
+            "@id": "https://formy.example/templates/form-119#form-119-refund-6-years",
+            "name": "שנים שעברו",
+            "description": "בקשה להחזר מס עד 6 שנים אחורה, או תיקון דוח למי שחייב בהגשה.",
+            "url": "https://formy.example/templates/form-119#form-119-refund-6-years"
+          },
+          {
+            "@type": "WebPageElement",
+            "@id": "https://formy.example/templates/form-119#form-119-digital-vs-pdf",
+            "name": "התבנית ב-Formy",
+            "description": "מה התבנית אוספת מהעובד מול הסעיפים של טופס 119, ומה היא לא עושה.",
+            "url": "https://formy.example/templates/form-119#form-119-digital-vs-pdf"
+          }
+        ]
+      }
+    },
+    {
+      "key": "template-creative-work-jsonld",
+      "json": {
+        "@context": "https://schema.org",
+        "@type": [
+          "CreativeWork",
+          "DigitalDocument"
+        ],
+        "@id": "https://formy.example/templates/form-119#template",
+        "name": "טופס 119: בקשה לנקודות זיכוי על תואר או תעודת מקצוע",
+        "description": "טופס 119 מקוון למילוי או PDF רשמי להורדה מרשות המסים: בקשה להקלה במס לזכאי לתואר אקדמי או לתעודת מקצוע, ואילו אסמכתאות לצרף.",
+        "inLanguage": "he-IL",
+        "url": "https://formy.example/templates/form-119",
+        "mainEntityOfPage": {
+          "@id": "https://formy.example/templates/form-119#webpage"
+        },
+        "isPartOf": {
+          "@id": "https://formy.example/#website"
+        },
+        "publisher": {
+          "@id": "https://formy.example/#organization"
+        },
+        "dateModified": "2026-09-01T09:00:00+03:00",
+        "alternateName": [
+          "טופס 119",
+          "טופס 119 PDF",
+          "טופס 119 להדפסה",
+          "טופס 119 רשות המסים",
+          "בקשה להקלה במס ליחיד הזכאי לתואר אקדמי / תעודת מקצוע"
+        ],
+        "keywords": "טופס 119, טופס 119 להורדה, טופס 119 PDF, טופס 119 להדפסה, איך למלא טופס 119, טופס 119 הוראות מילוי, טופס 119 רשות המסים, gov.il itc119, איפה להגיש טופס 119, טופס 119 דרך המעסיק, טופס 119 לעובד שסיים תואר, טופס 119 סטודנט שסיים תואר, הקלה במס תואר אקדמי, הקלה במס לבעלי תואר, הקלות מס לבוגר תואר, נקודות זיכוי תואר ראשון, נקודות זיכוי לאחר תואר ראשון, נקודות זיכוי תואר שני, נקודות זיכוי תואר שלישי, נקודות זיכוי תעודת מקצוע, טופס 119 תעודת מקצוע, טופס 119 תעודת הוראה, טופס 119 התמחות, תעודת זכאות לתואר, שווי נקודת זיכוי 2026, סעיף 40ג, סעיף 40ד, סעיף 40ה",
+        "isAccessibleForFree": true,
+        "audience": [
+          {
+            "@type": "Audience",
+            "audienceType": "בעלי תואר אקדמי ראשון, שני או שלישי"
+          },
+          {
+            "@type": "Audience",
+            "audienceType": "בעלי תעודת מקצוע מוכרת"
+          },
+          {
+            "@type": "Audience",
+            "audienceType": "מעסיקים וחשבות שכר"
+          }
+        ],
+        "citation": [
+          {
+            "@type": "WebPage",
+            "name": "בקשה להטבה במס לזכאים לתואר אקדמי או לתעודת מקצוע (טופס 119), רשות המסים",
+            "url": "https://www.gov.il/he/service/itc119"
+          },
+          {
+            "@type": "WebPage",
+            "name": "טופס 119, PDF מעודכן ל-11.2024",
+            "url": "https://www.gov.il/BlobFolder/service/itc119/he/Service_Pages_Income_tax_annual-report-2024_itc119-2024.pdf"
+          },
+          {
+            "@type": "WebPage",
+            "name": "עריכת תיאום מס באופן מקוון, רשות המסים",
+            "url": "https://www.gov.il/he/service/tax-coordination-online"
+          },
+          {
+            "@type": "WebPage",
+            "name": "לוח עזר לחישוב מס הכנסה ממשכורת לשנת 2026, רשות המסים",
+            "url": "https://www.gov.il/he/pages/income-tax-monthly-deductions-booklet"
+          },
+          {
+            "@type": "Legislation",
+            "name": "פקודת מס הכנסה [נוסח חדש], סעיפים 40ג עד 40ה",
+            "url": "https://www.nevo.co.il/law_html/law00/84255.htm"
+          }
+        ],
+        "about": [
+          {
+            "@type": "Thing",
+            "name": "טופס 119"
+          },
+          {
+            "@type": "Thing",
+            "name": "הקלה במס לבעלי תואר אקדמי"
+          },
+          {
+            "@type": "Thing",
+            "name": "נקודות זיכוי בגין תואר"
+          },
+          {
+            "@type": "Thing",
+            "name": "סעיפים 40ג-40ה לפקודת מס הכנסה"
+          }
+        ],
+        "encoding": {
+          "@type": "MediaObject",
+          "name": "טופס 119 PDF להדפסה",
+          "contentUrl": "https://www.gov.il/BlobFolder/service/itc119/he/Service_Pages_Income_tax_annual-report-2024_itc119-2024.pdf",
+          "encodingFormat": "application/pdf"
+        },
+        "potentialAction": [
+          {
+            "@type": "DownloadAction",
+            "name": "הורדת טופס 119 PDF של רשות המסים",
+            "target": {
+              "@type": "EntryPoint",
+              "urlTemplate": "https://www.gov.il/BlobFolder/service/itc119/he/Service_Pages_Income_tax_annual-report-2024_itc119-2024.pdf",
+              "encodingType": "application/pdf"
+            }
+          },
+          {
+            "@type": "CreateAction",
+            "name": "יצירת טופס איסוף זכאות ב-Formy",
+            "target": {
+              "@type": "EntryPoint",
+              "urlTemplate": "https://formy.example/templates/form-119"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "template-faq-jsonld",
+      "json": {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "@id": "https://formy.example/templates/form-119#faq",
+        "inLanguage": "he-IL",
+        "isPartOf": {
+          "@id": "https://formy.example/#website"
+        },
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "על אילו לימודים אפשר לקבל נקודות זיכוי?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "הזכאות תלויה בסוג הלימודים, במוסד, במועד הסיום ובתנאים שבדין. בדברי ההסבר לטופס 119 הרשמי מפורטים בנפרד תואר ראשון, תואר שני, רפואה ורפואת שיניים, מסלול ישיר לדוקטורט ותעודת מקצוע. יש לבדוק את הסעיף המתאים מול רשות המסים; אישור שקילות לבדו אינו קובע זכאות למס."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "למשך כמה זמן ניתנות נקודות הזיכוי?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "ההטבה ניתנת בדרך כלל למשך מספר שנים לאחר סיום הלימודים, בהתאם לסוג התואר ולכללים. כדאי לאמת את הפרטים העדכניים מול המקור הרשמי של רשות המסים."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "template-form-119-howto-jsonld",
+      "json": {
+        "@context": "https://schema.org",
+        "@type": "HowTo",
+        "@id": "https://formy.example/templates/form-119#how-to-fill-form-119",
+        "name": "בקשת נקודות זיכוי על תואר בטופס 119, בארבעה שלבים",
+        "description": "אין טופס 119 מקוון: מדפיסים וממלאים את הטופס, מצרפים את המסמכים ומקבלים את ההטבה דרך טופס 101 אצל המעסיק או בתיאום מס מקוון באתר רשות המסים. לכל שנת זכאות מגישים בקשה נפרדת.",
+        "inLanguage": "he-IL",
+        "mainEntityOfPage": {
+          "@id": "https://formy.example/templates/form-119#webpage"
+        },
+        "supply": [
+          {
+            "@type": "HowToSupply",
+            "name": "טופס 119, ה-PDF של רשות המסים (מעודכן ל-11.2024)"
+          },
+          {
+            "@type": "HowToSupply",
+            "name": "אישור זכאות לתואר, או אישור לתעודת מקצוע בהיקף של 1,700 שעות לפחות"
+          },
+          {
+            "@type": "HowToSupply",
+            "name": "תלוש שכר אחרון מכל משלם או מעסיק בשנת המס"
+          },
+          {
+            "@type": "HowToSupply",
+            "name": "אישור על הטבות מס נוספות, אם יש"
+          }
+        ],
+        "step": [
+          {
+            "@type": "HowToStep",
+            "name": "מדפיסים וממלאים את טופס 119",
+            "text": "מורידים את טופס 119 מעמוד השירות של רשות המסים, מדפיסים וממלאים את פרטי המעביד והעובד, את שנת המס ואת המסלול שמתאים ללימודים, וחותמים על ההצהרה."
+          },
+          {
+            "@type": "HowToStep",
+            "name": "מצרפים את המסמכים",
+            "text": "מצרפים אישור זכאות לתואר או אישור לתעודת מקצוע בהיקף של 1,700 שעות לפחות, תלוש שכר אחרון מכל משלם או מעסיק בשנת המס, ואישור על הטבות מס נוספות אם יש."
+          },
+          {
+            "@type": "HowToStep",
+            "name": "מגישים דרך המעסיק או בתיאום מס מקוון",
+            "text": "מצרפים את טופס 119 לטופס 101 שמגישים למעסיק בתחילת שנת המס, והמעסיק מעדכן את ההטבה בתלוש השכר. מי שלא עדכן דרך טופס 101 מבקש את ההטבה בתיאום מס מקוון באתר רשות המסים, מ-1.1 עד 31.12 של השנה השוטפת."
+          },
+          {
+            "@type": "HowToStep",
+            "name": "מעבירים את האישור למעסיק",
+            "text": "בתיאום המקוון, הודעה על הפקת האישור נשלחת במייל או ב-SMS, והאישור זמין להורדה באזור האישי. מעבירים אותו למעסיק. לכל שנת זכאות מגישים בקשה נפרדת."
+          }
+        ]
+      }
+    },
+    {
+      "key": "template-form-119-service-jsonld",
+      "json": {
+        "@context": "https://schema.org",
+        "@type": "Service",
+        "@id": "https://formy.example/templates/form-119#service",
+        "name": "תבנית Formy לאיסוף נתונים לטופס 119",
+        "serviceType": "תבנית דיגיטלית בעברית לאיסוף פרטי לימודים ואישורי זכאות לקראת טופס 119",
+        "provider": {
+          "@type": "Organization",
+          "name": "Formy",
+          "url": "https://formy.co.il"
+        },
+        "areaServed": {
+          "@type": "Country",
+          "name": "ישראל"
+        },
+        "availableLanguage": [
+          {
+            "@type": "Language",
+            "name": "עברית",
+            "alternateName": "he-IL"
+          }
+        ],
+        "audience": [
+          {
+            "@type": "Audience",
+            "audienceType": "בוגרי תואר אקדמי ראשון, שני ושלישי"
+          },
+          {
+            "@type": "Audience",
+            "audienceType": "בעלי תעודת הוראה ותעודת מקצוע מוכרת"
+          },
+          {
+            "@type": "Audience",
+            "audienceType": "מעסיקים, חשבות שכר ומנהלי משאבי אנוש"
+          }
+        ],
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "ILS",
+          "availability": "https://schema.org/InStock",
+          "url": "https://formy.example/templates/form-119"
+        },
+        "termsOfService": "https://formy.co.il/terms-conditions",
+        "hoursAvailable": {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "Sunday",
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday",
+            "Saturday"
+          ],
+          "opens": "00:00",
+          "closes": "23:59"
+        }
+      }
+    },
+    {
+      "key": "template-form-119-itemlist-jsonld",
+      "json": {
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        "@id": "https://formy.example/templates/form-119#sections",
+        "name": "נושאי מדריך טופס 119",
+        "numberOfItems": 10,
+        "itemListOrder": "https://schema.org/ItemListOrderAscending",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "טופס 119 להורדה (PDF)",
+            "url": "https://formy.example/templates/form-119#form-119-pdf-download",
+            "description": "ה-PDF של רשות המסים, מהדורת 11.2024, והגרסאות המונגשות."
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "מה יש בטופס",
+            "url": "https://formy.example/templates/form-119#form-119-includes",
+            "description": "פרטי המעביד והעובד, שנת המס, ששת המסלולים, ההצהרה, והקודים לשדה 181/182 בדוח השנתי."
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "כמה נקודות ולכמה שנים",
+            "url": "https://formy.example/templates/form-119#form-119-tax-credit-points",
+            "description": "הנקודות לכל מסלול למי שסיים מ-2023, לפי עמוד השירות, דברי ההסבר והפקודה."
+          },
+          {
+            "@type": "ListItem",
+            "position": 4,
+            "name": "אחרי התמחות",
+            "url": "https://formy.example/templates/form-119#form-119-interns-residents",
+            "description": "הבחירה אם להתחיל בשנה שאחרי התואר או בשנה שאחרי ההתמחות."
+          },
+          {
+            "@type": "ListItem",
+            "position": 5,
+            "name": "סיימתם בין 2014 ל-2022",
+            "url": "https://formy.example/templates/form-119#form-119-year-by-year",
+            "description": "שנת מס אחת לבחירה, השנה שאחרי הסיום או זו שאחריה."
+          },
+          {
+            "@type": "ListItem",
+            "position": 6,
+            "name": "שווי נקודת זיכוי ב-2026",
+            "url": "https://formy.example/templates/form-119#form-119-credit-value-2026",
+            "description": "242 ש\"ח לחודש לפי לוח הניכויים של רשות המסים, ולמה החיסכון תלוי במס שמשלמים."
+          },
+          {
+            "@type": "ListItem",
+            "position": 7,
+            "name": "איך מקבלים את ההטבה",
+            "url": "https://formy.example/templates/form-119#form-119-employer-submission",
+            "description": "דרך המעסיק עם טופס 101, בתיאום מס מקוון, אצל פקיד השומה או בדוח השנתי."
+          },
+          {
+            "@type": "ListItem",
+            "position": 8,
+            "name": "מה מצרפים",
+            "url": "https://formy.example/templates/form-119#form-119-attachments",
+            "description": "תלוש אחרון מכל משלם, אישור זכאות לתואר או לתעודת מקצוע, ואישורים על הטבות נוספות."
+          },
+          {
+            "@type": "ListItem",
+            "position": 9,
+            "name": "שנים שעברו",
+            "url": "https://formy.example/templates/form-119#form-119-refund-6-years",
+            "description": "בקשה להחזר מס עד 6 שנים אחורה, או תיקון דוח למי שחייב בהגשה."
+          },
+          {
+            "@type": "ListItem",
+            "position": 10,
+            "name": "התבנית ב-Formy",
+            "url": "https://formy.example/templates/form-119#form-119-digital-vs-pdf",
+            "description": "מה התבנית אוספת מהעובד מול הסעיפים של טופס 119, ומה היא לא עושה."
+          }
+        ]
+      }
+    },
+    {
+      "key": "template-form-119-glossary-jsonld",
+      "json": {
+        "@context": "https://schema.org",
+        "@type": "DefinedTermSet",
+        "@id": "https://formy.example/templates/form-119#form-119-glossary",
+        "name": "מילון מונחים - טופס 119 ונקודות זיכוי",
+        "inLanguage": "he-IL",
+        "hasDefinedTerm": [
+          {
+            "@type": "DefinedTerm",
+            "@id": "https://formy.example/templates/form-119#form-119-glossary-nekudat-zikui",
+            "name": "נקודת זיכוי",
+            "description": "סכום שמקוזז כנגד המס של שנת המס (סעיף 33א לפקודה). ב-2026 נקודה שווה 242 ש\"ח לחודש.",
+            "inDefinedTermSet": "https://formy.example/templates/form-119#form-119-glossary"
+          },
+          {
+            "@type": "DefinedTerm",
+            "@id": "https://formy.example/templates/form-119#form-119-glossary-ishur-zakaut",
+            "name": "אישור זכאות לתואר",
+            "description": "האישור של המוסד שהלימודים הסתיימו ושהבוגר זכאי לתואר. בלעדיו ההטבה לא ניתנת.",
+            "inDefinedTermSet": "https://formy.example/templates/form-119#form-119-glossary"
+          },
+          {
+            "@type": "DefinedTerm",
+            "@id": "https://formy.example/templates/form-119#form-119-glossary-teudat-miktzoa",
+            "name": "תעודת מקצוע",
+            "description": "תעודה שניתנת בסיום לימודי מקצוע בהיקף של 1,700 שעות לפחות, ומוכרת בידי משרד ממשלתי.",
+            "inDefinedTermSet": "https://formy.example/templates/form-119#form-119-glossary"
+          },
+          {
+            "@type": "DefinedTerm",
+            "@id": "https://formy.example/templates/form-119#form-119-glossary-maslul-yashir",
+            "name": "מסלול ישיר לתואר שלישי",
+            "description": "לימודים מתואר ראשון ישירות לתואר שלישי. מזכה בנקודה על התואר הראשון ובחצי נקודה לשנתיים על השלישי.",
+            "inDefinedTermSet": "https://formy.example/templates/form-119#form-119-glossary"
+          },
+          {
+            "@type": "DefinedTerm",
+            "@id": "https://formy.example/templates/form-119#form-119-glossary-sade-181-182",
+            "name": "שדה 181/182",
+            "description": "השדה בדוח השנתי (טופס 1301 או 135) שבו ממלאים את קוד המסלול מטופס 119.",
+            "inDefinedTermSet": "https://formy.example/templates/form-119#form-119-glossary"
+          }
+        ]
+      }
+    },
+    {
+      "key": "template-form-119-article-jsonld",
+      "json": {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "@id": "https://formy.example/templates/form-119#article",
+        "headline": "טופס 119: בקשה לנקודות זיכוי על תואר או תעודת מקצוע",
+        "description": "טופס 119 של רשות המסים: ה-PDF להורדה, כמה נקודות זיכוי נותן כל מסלול ולכמה שנים, איך מקבלים את ההטבה דרך המעסיק או בתיאום מס מקוון, מה מצרפים, ומה התבנית ב-Formy אוספת.",
+        "inLanguage": "he-IL",
+        "mainEntityOfPage": {
+          "@id": "https://formy.example/templates/form-119#webpage"
+        },
+        "datePublished": "2026-05-29",
+        "dateModified": "2026-09-01T09:00:00+03:00",
+        "author": {
+          "@type": "Person",
+          "@id": "https://formy.example/authors/tomer-gal#person",
+          "name": "תומר גל",
+          "alternateName": "Tomer Gal",
+          "jobTitle": "Co-founder and CTO",
+          "url": "https://formy.example/authors/tomer-gal",
+          "image": "https://formy.example/img/authors/tomer-gal-400.jpg",
+          "worksFor": {
+            "@id": "https://formy.example/#organization"
+          },
+          "sameAs": [
+            "https://www.linkedin.com/in/tomergal"
+          ]
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Formy",
+          "url": "https://formy.co.il",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://formy.co.il/img/logo-square-color.png"
+          }
+        },
+        "about": [
+          {
+            "@type": "Thing",
+            "name": "טופס 119"
+          },
+          {
+            "@type": "Thing",
+            "name": "נקודות זיכוי בגין תואר אקדמי"
+          },
+          {
+            "@type": "Thing",
+            "name": "הקלות מס לבוגרי תואר"
+          }
+        ],
+        "keywords": "טופס 119, טופס 119 להורדה, טופס 119 PDF, טופס 119 להדפסה, איך למלא טופס 119, טופס 119 הוראות מילוי, טופס 119 רשות המסים, gov.il itc119, איפה להגיש טופס 119, טופס 119 דרך המעסיק, טופס 119 לעובד שסיים תואר, טופס 119 סטודנט שסיים תואר, הקלה במס תואר אקדמי, הקלה במס לבעלי תואר, הקלות מס לבוגר תואר",
+        "isAccessibleForFree": true
+      }
+    }
+  ],
+  "links": []
+}

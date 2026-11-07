@@ -1,0 +1,397 @@
+{
+  "schema": 1,
+  "he": {
+    "name": "תבנית לטופס תיאום נסיעת מבחן",
+    "short_description": "תבנית בעברית לתיאום נסיעת מבחן ברכב: פרטי הלקוח, הרכב המבוקש, רישיון נהיגה ומועד מועדף בטופס אחד נוח — לסוחרי רכב, מגרשי מכוניות וסוכנויות שרוצים לנהל לידים ופגישות בצורה מסודרת.",
+    "seo_title": "טופס תיאום נסיעת מבחן — תבנית הזמנת טסט דרייב בעברית | Formy",
+    "seo_description": "צרו טופס תיאום נסיעת מבחן (טסט דרייב) בעברית: פרטי לקוח, הרכב המבוקש, רישיון נהיגה ומועד מועדף, מילוי נוח מהנייד וניהול לידים מסודר. מתאים לסוחרי רכב וסוכנויות.",
+    "description": "<h1>טופס תיאום נסיעת מבחן</h1><p>תבנית זו מיועדת לסוחרי רכב, למגרשי מכוניות, לסוכנויות יבואן, לחברות ליסינג ולמוכרי רכב פרטיים שרוצים לנהל בקשות לנסיעת מבחן (טסט דרייב) בצורה מסודרת. הלקוח ממלא בטופס אחד את פרטיו, את הרכב שמעניין אותו ואת המועד המועדף, ואתם מקבלים ליד מלא שאפשר לשבץ ולחזור אליו במהירות.</p><h2 id=\"testdrive-when\">מתי משתמשים בטופס תיאום נסיעת מבחן</h2><p>הטופס מתאים לכל פנייה של לקוח שמתעניין ברכב ורוצה לנסות אותו לפני קנייה. במקום לתאם טלפונית או לרשום פתקים, אפשר לפרסם קישור באתר, ברשתות החברתיות או במודעה, והלקוח משאיר בקשה בעצמו — כך נאסף מידע מלא על הליד ומתקבל תהליך מקצועי ומהיר.</p><h2 id=\"testdrive-fields\">מה כדאי לכלול בטופס</h2><p>טופס תיאום נסיעת מבחן טוב כולל את שם הלקוח ופרטי הקשר, הרכב או הדגם המבוקש, האם יש לו רישיון נהיגה בתוקף, ותק נהיגה, מועד מועדף לנסיעה, והערות נוספות. אפשר גם לבקש אישור לתנאי השימוש לפני המסירה לנסיעה. שדות ברורים עוזרים לסנן לידים רציניים ולהיערך מראש.</p><h2 id=\"testdrive-who\">למי התבנית מתאימה</h2><p>התבנית מתאימה לסוחרי רכב, מגרשי מכוניות יד שנייה, סוכנויות יבואן, חברות ליסינג והשכרה, ומוכרים פרטיים שרוצים לנהל בקשות לנסיעת מבחן. היא שימושית במיוחד לעסקים שמקבלים פניות רבות ורוצים תהליך מסודר לניהול לידים.</p><h2 id=\"testdrive-leads\">ניהול לידים מנסיעות מבחן</h2><p>כל פנייה לנסיעת מבחן היא ליד מכירה. טופס דיגיטלי מרכז את כל הפניות בטבלה אחת, עם הרכב המבוקש והמועד המועדף של כל לקוח, ומאפשר לחזור ללקוח במהירות. אפשר לקבל התראה על כל ליד חדש, לייצא את כל הפניות לאקסל, ולחבר את התהליך למערכת ניהול הלקוחות שלכם.</p><h2 id=\"testdrive-formy\">למה לבנות את הטופס ב-Formy</h2><p>עם Formy אפשר להעתיק את התבנית, להתאים את השדות והמיתוג לעסק שלכם, ולפרסם טופס תיאום נסיעת מבחן שנוח למלא מהנייד. כל ליד נשמר אוטומטית, אפשר לקבל התראות, ולחבר את הטופס לתהליכי <a href=\"/solutions/lead-generation-forms\">איסוף לידים</a> ו<a href=\"/features/appointment-booking\">תיאום פגישות</a>.</p><h2 id=\"testdrive-related\">טפסי רכב נוספים לתהליך הקנייה</h2><p>נסיעת מבחן היא שלב בתהליך קניית רכב יד שנייה. אחרי שהתרשמתם מהרכב מומלץ להעביר אותו <a href=\"/templates/vehicle-inspection-checklist-form-template\">בדיקת רכב לפני קנייה וצ'ק ליסט</a>, לתעד ליקויים שמתגלים ב<a href=\"/templates/vehicle-damage-report-form-template\">טופס דיווח נזק לרכב</a>, ולסגור את העסקה עם <a href=\"/templates/car-sale-agreement-form-template\">זיכרון דברים למכירת רכב</a>. עוד תבניות — הערכת שווי לטרייד-אין, מסירת רכב ותיאום טיפול למוסך — מרוכזות במרכז <a href=\"/templates/industries/automotive_forms\">טפסי הרכב</a>.</p>",
+    "questions": [
+      {
+        "question": "מה זה טופס תיאום נסיעת מבחן?",
+        "answer": "טופס תיאום נסיעת מבחן (טסט דרייב) הוא טופס מקוון שבו הלקוח ממלא את פרטיו, את הרכב שמעניין אותו ואת המועד המועדף, במקום לתאם טלפונית. העסק מקבל ליד מלא ומסודר שאפשר לשבץ ולחזור אליו במהירות."
+      },
+      {
+        "question": "אילו פרטים כדאי לבקש בטופס?",
+        "answer": "מומלץ לבקש שם ופרטי קשר, הרכב או הדגם המבוקש, האם יש רישיון נהיגה בתוקף, ותק נהיגה, מועד מועדף, והערות. אפשר גם לבקש אישור לתנאי השימוש לפני המסירה לנסיעה. כך מסננים לידים רציניים ונערכים מראש."
+      },
+      {
+        "question": "למי התבנית מתאימה?",
+        "answer": "התבנית מתאימה לסוחרי רכב, מגרשי מכוניות יד שנייה, סוכנויות יבואן, חברות ליסינג והשכרה ומוכרים פרטיים. היא שימושית במיוחד לעסקים שמקבלים פניות רבות ורוצים תהליך מסודר לניהול לידים."
+      },
+      {
+        "question": "איך הטופס עוזר בניהול לידים?",
+        "answer": "כל פנייה לנסיעת מבחן היא ליד מכירה. הטופס מרכז את כל הפניות במקום אחד, מאפשר לחזור ללקוח במהירות, לקבל התראה על כל ליד חדש ולייצא את כל הפניות לאקסל."
+      },
+      {
+        "question": "אפשר לפרסם את הטופס באתר וברשתות?",
+        "answer": "כן. אפשר לשתף את הקישור באתר, ברשתות החברתיות, במודעות ובהודעות, והלקוח שולח בקשה לנסיעת מבחן ישירות מהנייד. כל הפניות מגיעות בפורמט אחיד ומלא."
+      },
+      {
+        "question": "למה כדאי להשתמש ב-Formy?",
+        "answer": "Formy מאפשרת להעתיק תבנית מוכנה, להתאים אותה למיתוג העסק, ולפרסם טופס תיאום נסיעת מבחן נוח למילוי. כל ליד נשמר אוטומטית, אפשר לקבל התראות ולחבר את הטופס להמשך טיפול ולמערכת ניהול הלקוחות."
+      }
+    ],
+    "structure": {
+      "color": "#2563eb",
+      "layout_rtl": true,
+      "title": "טופס תיאום נסיעת מבחן",
+      "description": "<p>מלאו את פרטיכם ואת הרכב שמעניין אתכם, ונחזור אליכם לתיאום נסיעת מבחן.</p>",
+      "properties": [
+        {
+          "id": "test-drive-booking-form-template-header",
+          "help": "",
+          "name": "כותרת הטופס",
+          "type": "nf-text",
+          "align": "right",
+          "width": "full",
+          "hidden": false,
+          "content": "<h1>טופס תיאום נסיעת מבחן</h1><p>מלאו את פרטיכם ואת הרכב שמעניין אתכם, ונחזור אליכם לתיאום נסיעת מבחן.</p>",
+          "required": false,
+          "placeholder": ""
+        },
+        {
+          "id": "test-drive-booking-form-template-customer-name",
+          "help": "",
+          "name": "שם מלא",
+          "type": "text",
+          "width": "1/2",
+          "hidden": false,
+          "required": true,
+          "multi_lines": false,
+          "placeholder": "שם פרטי ושם משפחה",
+          "generates_uuid": false,
+          "max_char_limit": 250,
+          "hide_field_name": false,
+          "show_char_limit": false
+        },
+        {
+          "id": "test-drive-booking-form-template-customer-phone",
+          "help": "",
+          "name": "טלפון",
+          "type": "phone_number",
+          "width": "1/2",
+          "hidden": false,
+          "required": true,
+          "placeholder": ""
+        },
+        {
+          "id": "test-drive-booking-form-template-customer-email",
+          "help": "",
+          "name": "אימייל",
+          "type": "email",
+          "width": "full",
+          "hidden": false,
+          "required": false,
+          "placeholder": ""
+        },
+        {
+          "id": "test-drive-booking-form-template-desired-vehicle",
+          "help": "",
+          "name": "הרכב או הדגם המבוקש",
+          "type": "text",
+          "width": "full",
+          "hidden": false,
+          "required": true,
+          "multi_lines": false,
+          "placeholder": "למשל: יונדאי טוסון 2023",
+          "generates_uuid": false,
+          "max_char_limit": 250,
+          "hide_field_name": false,
+          "show_char_limit": false
+        },
+        {
+          "id": "test-drive-booking-form-template-license",
+          "help": "",
+          "name": "רישיון נהיגה בתוקף",
+          "type": "select",
+          "width": "1/2",
+          "hidden": false,
+          "required": true,
+          "placeholder": "",
+          "select": {
+            "options": [
+              {
+                "name": "כן",
+                "id": "license-yes"
+              },
+              {
+                "name": "לא",
+                "id": "license-no"
+              }
+            ]
+          }
+        },
+        {
+          "id": "test-drive-booking-form-template-driving-experience",
+          "help": "",
+          "name": "ותק נהיגה (שנים)",
+          "type": "text",
+          "width": "1/2",
+          "hidden": false,
+          "required": false,
+          "multi_lines": false,
+          "placeholder": "למשל: 8",
+          "generates_uuid": false,
+          "max_char_limit": 10,
+          "hide_field_name": false,
+          "show_char_limit": false
+        },
+        {
+          "id": "test-drive-booking-form-template-preferred-date",
+          "help": "",
+          "name": "מועד מועדף לנסיעת מבחן",
+          "type": "date",
+          "width": "1/2",
+          "hidden": false,
+          "required": false,
+          "placeholder": ""
+        },
+        {
+          "id": "test-drive-booking-form-template-notes",
+          "help": "",
+          "name": "הערות נוספות",
+          "type": "text",
+          "width": "full",
+          "hidden": false,
+          "required": false,
+          "multi_lines": true,
+          "placeholder": "למשל: מעדיף בוקר, מתעניין גם במימון",
+          "generates_uuid": false,
+          "max_char_limit": 1000,
+          "hide_field_name": false,
+          "show_char_limit": false
+        },
+        {
+          "id": "test-drive-booking-form-template-terms",
+          "help": "נסיעת מבחן כפופה להצגת רישיון נהיגה בתוקף ולתנאי העסק.",
+          "name": "אני מאשר/ת את תנאי השימוש לנסיעת מבחן",
+          "type": "checkbox",
+          "width": "full",
+          "hidden": false,
+          "required": false,
+          "placeholder": ""
+        }
+      ],
+      "re_fillable": false,
+      "use_captcha": false,
+      "redirect_url": null,
+      "submitted_text": "<p>תודה, בקשת נסיעת המבחן התקבלה. נחזור אליכם בהקדם לתיאום מועד.</p>",
+      "uppercase_labels": false,
+      "submit_button_text": "שליחת בקשה לנסיעת מבחן",
+      "re_fill_button_text": "בקשה נוספת"
+    }
+  },
+  "fallback": {
+    "id": 1002,
+    "created_at": "2026-06-04T00:00:00.000000Z",
+    "updated_at": "2026-06-04T00:00:00.000000Z",
+    "slug": "test-drive-booking-form-template",
+    "name": "תבנית לטופס תיאום נסיעת מבחן",
+    "short_description": "תבנית בעברית לתיאום נסיעת מבחן ברכב: פרטי הלקוח, הרכב המבוקש, רישיון נהיגה ומועד מועדף בטופס אחד נוח — לסוחרי רכב, מגרשי מכוניות וסוכנויות שרוצים לנהל לידים ופגישות בצורה מסודרת.",
+    "seo_title": "טופס תיאום נסיעת מבחן — תבנית הזמנת טסט דרייב בעברית | Formy",
+    "seo_description": "צרו טופס תיאום נסיעת מבחן (טסט דרייב) בעברית: פרטי לקוח, הרכב המבוקש, רישיון נהיגה ומועד מועדף, מילוי נוח מהנייד וניהול לידים מסודר. מתאים לסוחרי רכב וסוכנויות.",
+    "description": "<h1>טופס תיאום נסיעת מבחן</h1><p>תבנית זו מיועדת לסוחרי רכב, למגרשי מכוניות, לסוכנויות יבואן, לחברות ליסינג ולמוכרי רכב פרטיים שרוצים לנהל בקשות לנסיעת מבחן (טסט דרייב) בצורה מסודרת. הלקוח ממלא בטופס אחד את פרטיו, את הרכב שמעניין אותו ואת המועד המועדף, ואתם מקבלים ליד מלא שאפשר לשבץ ולחזור אליו במהירות.</p><h2 id=\"testdrive-when\">מתי משתמשים בטופס תיאום נסיעת מבחן</h2><p>הטופס מתאים לכל פנייה של לקוח שמתעניין ברכב ורוצה לנסות אותו לפני קנייה. במקום לתאם טלפונית או לרשום פתקים, אפשר לפרסם קישור באתר, ברשתות החברתיות או במודעה, והלקוח משאיר בקשה בעצמו — כך נאסף מידע מלא על הליד ומתקבל תהליך מקצועי ומהיר.</p><h2 id=\"testdrive-fields\">מה כדאי לכלול בטופס</h2><p>טופס תיאום נסיעת מבחן טוב כולל את שם הלקוח ופרטי הקשר, הרכב או הדגם המבוקש, האם יש לו רישיון נהיגה בתוקף, ותק נהיגה, מועד מועדף לנסיעה, והערות נוספות. אפשר גם לבקש אישור לתנאי השימוש לפני המסירה לנסיעה. שדות ברורים עוזרים לסנן לידים רציניים ולהיערך מראש.</p><h2 id=\"testdrive-who\">למי התבנית מתאימה</h2><p>התבנית מתאימה לסוחרי רכב, מגרשי מכוניות יד שנייה, סוכנויות יבואן, חברות ליסינג והשכרה, ומוכרים פרטיים שרוצים לנהל בקשות לנסיעת מבחן. היא שימושית במיוחד לעסקים שמקבלים פניות רבות ורוצים תהליך מסודר לניהול לידים.</p><h2 id=\"testdrive-leads\">ניהול לידים מנסיעות מבחן</h2><p>כל פנייה לנסיעת מבחן היא ליד מכירה. טופס דיגיטלי מרכז את כל הפניות בטבלה אחת, עם הרכב המבוקש והמועד המועדף של כל לקוח, ומאפשר לחזור ללקוח במהירות. אפשר לקבל התראה על כל ליד חדש, לייצא את כל הפניות לאקסל, ולחבר את התהליך למערכת ניהול הלקוחות שלכם.</p><h2 id=\"testdrive-formy\">למה לבנות את הטופס ב-Formy</h2><p>עם Formy אפשר להעתיק את התבנית, להתאים את השדות והמיתוג לעסק שלכם, ולפרסם טופס תיאום נסיעת מבחן שנוח למלא מהנייד. כל ליד נשמר אוטומטית, אפשר לקבל התראות, ולחבר את הטופס לתהליכי <a href=\"/solutions/lead-generation-forms\">איסוף לידים</a> ו<a href=\"/features/appointment-booking\">תיאום פגישות</a>.</p>",
+    "fill_cta_label": null,
+    "fill_cta_url": null,
+    "download_label": null,
+    "download_url": null,
+    "image_url": "/img/templates/photo-1503376780353-7e6692767b70.jpg",
+    "cover_image_url": null,
+    "types": [
+      "booking_forms",
+      "appointment_forms",
+      "registration_forms"
+    ],
+    "industries": [
+      "automotive_forms"
+    ],
+    "related_templates": [
+      "vehicle-service-booking-form-template",
+      "trade-in-valuation-request-form-template",
+      "vehicle-handover-form-template",
+      "appointment-request-form-template"
+    ],
+    "questions": [
+      {
+        "question": "מה זה טופס תיאום נסיעת מבחן?",
+        "answer": "טופס תיאום נסיעת מבחן (טסט דרייב) הוא טופס מקוון שבו הלקוח ממלא את פרטיו, את הרכב שמעניין אותו ואת המועד המועדף, במקום לתאם טלפונית. העסק מקבל ליד מלא ומסודר שאפשר לשבץ ולחזור אליו במהירות."
+      },
+      {
+        "question": "אילו פרטים כדאי לבקש בטופס?",
+        "answer": "מומלץ לבקש שם ופרטי קשר, הרכב או הדגם המבוקש, האם יש רישיון נהיגה בתוקף, ותק נהיגה, מועד מועדף, והערות. אפשר גם לבקש אישור לתנאי השימוש לפני המסירה לנסיעה. כך מסננים לידים רציניים ונערכים מראש."
+      },
+      {
+        "question": "למי התבנית מתאימה?",
+        "answer": "התבנית מתאימה לסוחרי רכב, מגרשי מכוניות יד שנייה, סוכנויות יבואן, חברות ליסינג והשכרה ומוכרים פרטיים. היא שימושית במיוחד לעסקים שמקבלים פניות רבות ורוצים תהליך מסודר לניהול לידים."
+      },
+      {
+        "question": "איך הטופס עוזר בניהול לידים?",
+        "answer": "כל פנייה לנסיעת מבחן היא ליד מכירה. הטופס מרכז את כל הפניות במקום אחד, מאפשר לחזור ללקוח במהירות, לקבל התראה על כל ליד חדש ולייצא את כל הפניות לאקסל."
+      },
+      {
+        "question": "אפשר לפרסם את הטופס באתר וברשתות?",
+        "answer": "כן. אפשר לשתף את הקישור באתר, ברשתות החברתיות, במודעות ובהודעות, והלקוח שולח בקשה לנסיעת מבחן ישירות מהנייד. כל הפניות מגיעות בפורמט אחיד ומלא."
+      },
+      {
+        "question": "למה כדאי להשתמש ב-Formy?",
+        "answer": "Formy מאפשרת להעתיק תבנית מוכנה, להתאים אותה למיתוג העסק, ולפרסם טופס תיאום נסיעת מבחן נוח למילוי. כל ליד נשמר אוטומטית, אפשר לקבל התראות ולחבר את הטופס להמשך טיפול ולמערכת ניהול הלקוחות."
+      }
+    ],
+    "structure": {
+      "color": "#2563eb",
+      "layout_rtl": true,
+      "title": "טופס תיאום נסיעת מבחן",
+      "description": "<p>מלאו את פרטיכם ואת הרכב שמעניין אתכם, ונחזור אליכם לתיאום נסיעת מבחן.</p>",
+      "properties": [
+        {
+          "id": "test-drive-booking-form-template-header",
+          "help": "",
+          "name": "כותרת הטופס",
+          "type": "nf-text",
+          "align": "right",
+          "width": "full",
+          "hidden": false,
+          "content": "<h1>טופס תיאום נסיעת מבחן</h1><p>מלאו את פרטיכם ואת הרכב שמעניין אתכם, ונחזור אליכם לתיאום נסיעת מבחן.</p>",
+          "required": false,
+          "placeholder": ""
+        },
+        {
+          "id": "test-drive-booking-form-template-customer-name",
+          "help": "",
+          "name": "שם מלא",
+          "type": "text",
+          "width": "1/2",
+          "hidden": false,
+          "required": true,
+          "multi_lines": false,
+          "placeholder": "שם פרטי ושם משפחה",
+          "generates_uuid": false,
+          "max_char_limit": 250,
+          "hide_field_name": false,
+          "show_char_limit": false
+        },
+        {
+          "id": "test-drive-booking-form-template-customer-phone",
+          "help": "",
+          "name": "טלפון",
+          "type": "phone_number",
+          "width": "1/2",
+          "hidden": false,
+          "required": true,
+          "placeholder": ""
+        },
+        {
+          "id": "test-drive-booking-form-template-customer-email",
+          "help": "",
+          "name": "אימייל",
+          "type": "email",
+          "width": "full",
+          "hidden": false,
+          "required": false,
+          "placeholder": ""
+        },
+        {
+          "id": "test-drive-booking-form-template-desired-vehicle",
+          "help": "",
+          "name": "הרכב או הדגם המבוקש",
+          "type": "text",
+          "width": "full",
+          "hidden": false,
+          "required": true,
+          "multi_lines": false,
+          "placeholder": "למשל: יונדאי טוסון 2023",
+          "generates_uuid": false,
+          "max_char_limit": 250,
+          "hide_field_name": false,
+          "show_char_limit": false
+        },
+        {
+          "id": "test-drive-booking-form-template-license",
+          "help": "",
+          "name": "רישיון נהיגה בתוקף",
+          "type": "select",
+          "width": "1/2",
+          "hidden": false,
+          "required": true,
+          "placeholder": "",
+          "select": {
+            "options": [
+              {
+                "name": "כן",
+                "id": "license-yes"
+              },
+              {
+                "name": "לא",
+                "id": "license-no"
+              }
+            ]
+          }
+        },
+        {
+          "id": "test-drive-booking-form-template-driving-experience",
+          "help": "",
+          "name": "ותק נהיגה (שנים)",
+          "type": "text",
+          "width": "1/2",
+          "hidden": false,
+          "required": false,
+          "multi_lines": false,
+          "placeholder": "למשל: 8",
+          "generates_uuid": false,
+          "max_char_limit": 10,
+          "hide_field_name": false,
+          "show_char_limit": false
+        },
+        {
+          "id": "test-drive-booking-form-template-preferred-date",
+          "help": "",
+          "name": "מועד מועדף לנסיעת מבחן",
+          "type": "date",
+          "width": "1/2",
+          "hidden": false,
+          "required": false,
+          "placeholder": ""
+        },
+        {
+          "id": "test-drive-booking-form-template-notes",
+          "help": "",
+          "name": "הערות נוספות",
+          "type": "text",
+          "width": "full",
+          "hidden": false,
+          "required": false,
+          "multi_lines": true,
+          "placeholder": "למשל: מעדיף בוקר, מתעניין גם במימון",
+          "generates_uuid": false,
+          "max_char_limit": 1000,
+          "hide_field_name": false,
+          "show_char_limit": false
+        },
+        {
+          "id": "test-drive-booking-form-template-terms",
+          "help": "נסיעת מבחן כפופה להצגת רישיון נהיגה בתוקף ולתנאי העסק.",
+          "name": "אני מאשר/ת את תנאי השימוש לנסיעת מבחן",
+          "type": "checkbox",
+          "width": "full",
+          "hidden": false,
+          "required": false,
+          "placeholder": ""
+        }
+      ],
+      "re_fillable": false,
+      "use_captcha": false,
+      "redirect_url": null,
+      "submitted_text": "<p>תודה, בקשת נסיעת המבחן התקבלה. נחזור אליכם בהקדם לתיאום מועד.</p>",
+      "uppercase_labels": false,
+      "submit_button_text": "שליחת בקשה לנסיעת מבחן",
+      "re_fill_button_text": "בקשה נוספת"
+    },
+    "publicly_listed": true,
+    "creator_id": null,
+    "share_url": "https://formy.co.il/templates/test-drive-booking-form-template",
+    "is_new": true,
+    "from_prod": false
+  },
+  "local_order": 102
+}

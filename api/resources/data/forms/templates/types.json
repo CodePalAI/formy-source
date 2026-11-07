@@ -1,0 +1,625 @@
+{
+  "IT_helpdesk_forms": {
+    "name": "טפסי מוקד תמיכה ב-IT",
+    "slug": "IT_helpdesk_forms",
+    "meta_title": "טפסי מוקד תמיכה ב-IT — קריאות שירות ודיווחי תקלה | Formy",
+    "meta_description": "גלו תבניות לטופסי מוקד תמיכה ב-IT בעברית לאיסוף תקלות, בקשות שירות, מחלקה וקבצים בתהליך מסודר לצוותי מערכות מידע.",
+    "description": "תבניות מוקד התמיכה ב-IT של Formy עוזרות לצוותי מערכות מידע והלפדסק לאסוף תקלות חומרה, תוכנה ורשת, פרטי מחלקה, קבצים נלווים והקשר נוסף בטפסים דיגיטליים ברורים. התאימו את השדות לזרימת העבודה שלכם, שתפו את הטופס בקלות וחברו כל פנייה לניתוב, לאישורים ולהמשך טיפול."
+  },
+  "absence_reporting_forms": {
+    "name": "טפסי דיווח היעדרות",
+    "slug": "absence_reporting_forms",
+    "meta_title": "טפסי דיווח היעדרות לעובדים ותלמידים בעברית | Formy",
+    "meta_description": "גלו תבניות לטפסי דיווח היעדרות בעברית לאיסוף תאריכים, סיבת היעדרות, אישורים והמשך טיפול בתהליך דיגיטלי ברור.",
+    "description": "תבניות דיווח ההיעדרות של Formy עוזרות לבתי ספר, צוותי HR ומנהלים לאסוף דיווחי היעדרות, מחלה ואישורים בצורה מסודרת. אפשר להתאים כל טופס למדיניות הארגון, לפרסם קישור, ולחבר כל דיווח להמשך טיפול, תיעוד והתראות."
+  },
+  "abstract_forms": {
+    "name": "טפסי הגשת תקציר",
+    "slug": "abstract_forms",
+    "meta_title": "צרו ונהלו טפסי תקצירים עם Formy",
+    "meta_description": "גלו איך Formy, בונה טפסים בקוד פתוח, מקל על יצירה וניהול של טפסי תקצירים. אספו פרטי תקציר בקלות, פשטו את התהליך ונהלו הכול דרך תבניות גמישות ומותאמות אישית.",
+    "description": "מחפשים בונה טפסים גמיש לטפסי תקצירים? Formy נותנת לכם מענה מלא. עם בונה הטפסים בקוד פתוח שלנו תוכלו ליצור ולהתאים טפסי תקצירים לצרכים המדויקים שלכם, לאסוף נתונים בקלות ולנהל את כל התהליך בצורה מסודרת. התראות במייל, מיתוג מותאם, הטמעה באתר ואינטגרציות עם כלים פופולריים כמו Slack ו-Discord הופכים את Formy לפתרון יעיל ליצירה, ניהול וניתוח של הגשות תקצירים."
+  },
+  "account_statement_request_forms": {
+    "name": "טפסי בקשת פירוט חשבון",
+    "slug": "account_statement_request_forms",
+    "meta_title": "טפסי בקשת פירוט חשבון ותדפיס חשבון דיגיטליים | Formy",
+    "meta_description": "גלו תבניות לטופסי בקשת פירוט חשבון בעברית לאיסוף פרטי פונה, מספר חשבון ותקופת דוח בתהליך דיגיטלי ברור ומסודר.",
+    "description": "תבניות בקשת פירוט החשבון של Formy עוזרות לבנקים, לחברות ביטוח ולצוותי שירות לאסוף בקשות לדפי חשבון, פירוט תנועות ופרטי זיהוי בטפסים דיגיטליים ברורים. אפשר להתאים כל תבנית לתהליך האימות והטיפול שלכם, לפרסם עמוד אמין ונוח למילוי, ולחבר כל בקשה להמשך טיפול ולהתראות."
+  },
+  "alumni_forms": {
+    "name": "טפסי בוגרים",
+    "slug": "alumni_forms",
+    "meta_title": "Strengthen Alumni Engagement with Formy's Alumni Form Templates",
+    "meta_description": "Use Formy's Alumni Form Templates to collect alumni updates, career details, registrations, and community feedback in one organized workflow.",
+    "description": "Formy's Alumni Form Templates help schools, universities, alumni associations, and community teams collect structured alumni information such as contact updates, career progress, event registrations, mentoring interest, and open feedback. Duplicate a template, adapt it to your alumni journey, and publish a polished form experience without starting from scratch."
+  },
+  "application_forms": {
+    "name": "טפסי מועמדות והצטרפות",
+    "slug": "application_forms",
+    "meta_title": "תבניות לטפסי מועמדות והצטרפות בעברית | Formy",
+    "meta_description": "תבניות להגשת מועמדות למשרות, למלגות ולהתנדבות ולהצטרפות לתוכניות. אספו פרטי מועמדים ומסמכים, והתאימו את הטופס לתהליך הקבלה שלכם.",
+    "description": "תבניות המועמדות וההצטרפות של Formy מרכזות פניות למשרות, למלגות, להתנדבות ולהצטרפות לארגונים ולתוכניות שותפים. אפשר לאסוף פרטי מועמדים, רקע ומסמכים נלווים, ולהתאים את השדות לשלבי הבדיקה והקבלה שלכם."
+  },
+  "appointment_forms": {
+    "name": "טפסי קביעת תורים",
+    "slug": "appointment_forms",
+    "meta_title": "פשטו את קביעת הפגישות והתורים עם Formy",
+    "meta_description": "מחפשים דרך נוחה לאסוף בקשות לפגישות? גלו את תבניות טפסי קביעת הפגישה של Formy והפכו את תהליך התיאום למהיר, מסודר ומקצועי יותר.",
+    "description": "צריכים לנהל קביעת פגישות או תורים? Formy מציעה תבניות טפסים שמקלות על כל תהליך התיאום. התבניות מתאימות לעסקים, אנשי מקצוע ונותני שירות שצריכים לאסוף בקשות לפגישה מלקוחות. עם Formy תוכלו ליצור טפסים מותאמים, לייעל את תהליך התיאום וליהנות מהתראות במייל, התאמת עיצוב, הטמעה באתר ואינטגרציות עם כלים כמו Slack ו-Discord דרך Zapier או webhooks. בחרו תבנית, התאימו אותה לצרכים שלכם וגלו איך Formy משדרגת את תהליך קביעת הפגישות."
+  },
+  "audit_forms": {
+    "name": "טפסי ביקורת ואימות",
+    "slug": "audit_forms",
+    "meta_title": "פשטו את תהליכי הביקורת עם תבניות טפסי הביקורת של Formy",
+    "meta_description": "מחפשים דרך נוחה לבצע ביקורות? גלו את תבניות טפסי הביקורת של Formy וייעלו את העבודה עם טפסים מותאמים, התראות במייל, אינטגרציות והטמעה בכל אתר.",
+    "description": "צריכים לבצע ביקורות בעסק? תבניות טפסי הביקורת של Formy נועדו לעזור לכם לעבוד מסודר, מהר ובלי כפילויות. תוכלו להשתמש בתבניות כנקודת פתיחה, להתאים את השאלות והסעיפים לצורך שלכם ולבנות תהליך ביקורת ברור ויעיל. עם יכולות כמו התראות במייל, התאמה מלאה, אינטגרציות עם כלים אחרים והטמעה בכל אתר, Formy הופכת את ניהול הביקורות לפשוט ואפקטיבי יותר."
+  },
+  "authorization_forms": {
+    "name": "טפסי הרשאה",
+    "slug": "authorization_forms",
+    "meta_title": "Collect Written Approvals with Formy's Authorization Form Templates",
+    "meta_description": "Use Formy's Authorization Form Templates to capture payment approvals, account permissions, and other written authorizations with clear, customizable online forms.",
+    "description": "Need a reliable way to collect written approvals or payment permissions? Formy's Authorization Form Templates help businesses gather authorization details in a structured, professional format. Build branded forms for payment approvals, billing permissions, acknowledgments, and other consent-driven workflows. With Formy's open-source form builder, you can customize every field, embed forms on your site, receive email notifications, and connect submissions to the rest of your workflow with webhooks or Zapier."
+  },
+  "award_forms": {
+    "name": "טפסי הגשה לפרסים",
+    "slug": "award_forms",
+    "meta_title": "פשטו את תהליך ניהול הפרסים עם תבניות הטפסים של Formy",
+    "meta_description": "מחפשים דרך לייעל את תהליך הפרסים? תבניות טפסי הפרסים של Formy עוזרות לכם לאסוף מועמדויות, לעקוב אחרי הגשות ולפשט את הבחירה. עם מיתוג מלא, התראות במייל ואינטגרציות, הכול נעשה קל יותר.",
+    "description": "רוצים להוקיר מצוינות בארגון שלכם? תבניות טפסי הפרסים של Formy עוזרות לכם לאסוף מועמדויות, לנהל הגשות ולייעל את תהליך הבחירה. עם בונה הטפסים בקוד פתוח שלנו תוכלו להתאים את הטפסים למיתוג של הארגון, ליהנות מהתראות במייל, דומיינים מותאמים אישית, אפשרויות הטמעה ואינטגרציות עם כלים כמו Slack ו-Discord. בחרו תבנית, התאימו אותה לצרכים שלכם וגלו איך Formy משדרגת את תהליך ניהול הפרסים."
+  },
+  "beneficiary_assistance_forms": {
+    "name": "טפסי בקשת סיוע",
+    "slug": "beneficiary_assistance_forms",
+    "meta_title": "טפסי בקשת סיוע לאיסוף פניות, זכאות והמשך טיפול | Formy",
+    "meta_description": "גלו תבניות לטופסי בקשת סיוע בעברית לאיסוף פרטי פונה, מצב אישי, זכאות ותיאור צורך בתהליך דיגיטלי ברור, רגיש ומסודר.",
+    "description": "תבניות בקשת הסיוע של Formy עוזרות לעמותות, לגופי רווחה, לגופי בריאות ולארגוני שירות לאסוף בקשות עזרה, לבדוק זכאות ולנהל המשך טיפול בתהליך דיגיטלי ברור. אפשר להתאים כל טופס לסוג הסיוע, להוסיף שדות, לפרסם עמוד אמין ונוח למילוי, ולחבר כל פנייה להמשך טיפול, לאישורים ולהתראות."
+  },
+  "benefits_forms": {
+    "name": "טפסי הטבות עובדים",
+    "slug": "benefits_forms",
+    "meta_title": "טפסי הטבות עובדים דיגיטליים לרישום ובחירת כיסויים | Formy",
+    "meta_description": "גלו תבניות לטופסי הטבות עובדים בעברית לניהול רישום להטבות, בחירת כיסויים ואישורי עובד בתהליך מסודר לצוותי משאבי אנוש.",
+    "description": "מחפשים דרך מסודרת לנהל רישום להטבות עובדים? עם תבניות הטפסים של Formy אפשר לאסוף בחירות כיסוי, אישורי עובד ופרטי רישום להטבות בתהליך דיגיטלי ברור, ממותג ונוח למילוי. התאימו את הטופס לתוכניות הביטוח וההטבות שלכם, שתפו בקישור או הטמיעו באתר, וחברו את הנתונים להמשך טיפול בצוות משאבי האנוש."
+  },
+  "booking_forms": {
+    "name": "טפסי הזמנה",
+    "slug": "booking_forms",
+    "meta_title": "פשטו את תהליך ההזמנות והתיאומים עם תבניות הטפסים של Formy",
+    "meta_description": "מחפשים דרך נוחה ויעילה לנהל הזמנות ותיאומים? תבניות טפסי ההזמנה של Formy הן בדיוק הפתרון. צרו טפסים מותאמים, חברו אותם לכלים שונים, והפכו את תהליך ההזמנה לפשוט ומסודר יותר.",
+    "description": "מתכננים אירוע או מנהלים פגישות ותורים? תבניות טפסי ההזמנה והתיאום של Formy נועדו לפשט את התהליך. בין אם אתם בעלי עסק קטן, נותני שירות או מפיקי אירועים, תוכלו לאסוף פרטי הזמנה, לייעל את זרימת העבודה ולשפר את חוויית הלקוח. עם Formy אפשר להתאים את הטפסים למותג שלכם, לחבר אותם לכלים כמו Slack ו-Discord ואפילו להגן עליהם בסיסמה ולהוסיף CAPTCHA. קביעת תורים, שמירת שולחנות או ארגון אירועים נעשים הרבה יותר פשוטים."
+  },
+  "business_partnership_proposal_forms": {
+    "name": "טפסי הצעת שותפות עסקית",
+    "slug": "business_partnership_proposal_forms",
+    "meta_title": "טפסי הצעת שותפות עסקית לאיסוף פניות, מטרות וערך עסקי | Formy",
+    "meta_description": "גלו תבניות לטופסי הצעת שותפות עסקית בעברית לאיסוף פרטי חברה, מטרות שיתוף פעולה, ציפיות וחומרים תומכים בתהליך דיגיטלי ברור וממיר.",
+    "description": "תבניות הצעת השותפות העסקית של Formy עוזרות לצוותי פיתוח עסקי, שותפויות, שיווק והנהלה לאסוף פניות לשיתופי פעולה, רקע על החברה, מטרות, ערך הדדי וחומרים נלווים בטפסים דיגיטליים ברורים. אפשר להתאים כל תבנית לדרך העבודה שלכם, לפרסם עמוד מקצועי ולחבר כל פנייה לסינון, למעקב ולהמשך שיחה."
+  },
+  "calculation_forms": {
+    "name": "טפסי חישוב",
+    "slug": "calculation_forms",
+    "meta_title": "מייעלים חישובים מתקדמים עם תבניות טפסי החישוב של Formy",
+    "meta_description": "גלו את הכוח של תבניות טפסי החישוב של Formy לפישוט ניתוח נתונים וחישובים מורכבים. התאימו, חברו ושדרגו את תהליך החישוב עם בונה הטפסים בקוד פתוח של Formy.",
+    "description": "צריכים טפסים לחישובים מתקדמים? Formy היא הבחירה הנכונה. תבניות טפסי החישוב שלנו מיועדות לעסקים ולאנשים שזקוקים לחישובים מורכבים ולניתוח נתונים. תוכלו ליצור טפסי חישוב מותאמים אישית, למתג אותם, לחבר אותם לכלים שונים כמו Slack ו-Discord דרך Zapier או webhooks, וליהנות גם מהתראות במייל, אירוח על דומיין מותאם, הגנה בסיסמה ומילוי מוקדם של טפסים. Formy מספקת פתרון שלם לכל תהליך החישוב שלכם."
+  },
+  "cancellation_forms": {
+    "name": "טפסי ביטול",
+    "slug": "cancellation_forms",
+    "meta_title": "",
+    "meta_description": "",
+    "description": ""
+  },
+  "career_development_forms": {
+    "name": "טפסי פיתוח קריירה",
+    "slug": "career_development_forms",
+    "meta_title": "Track Career Growth with Formy's Career Development Form Templates",
+    "meta_description": "Use Formy's Career Development Form Templates to collect role updates, satisfaction signals, professional goals, and supporting career information in one streamlined workflow.",
+    "description": "Formy's Career Development Form Templates help educational institutions, career centers, alumni teams, and people operations teams gather structured career data such as current roles, employers, industries, satisfaction levels, supporting files, and open comments. Customize the fields to your follow-up process and publish a clear digital form that is easy to complete and easy to analyze."
+  },
+  "checklist_forms": {
+    "name": "טפסי רשימת בדיקה",
+    "slug": "checklist_forms",
+    "meta_title": "ניהול משימות יעיל עם תבניות רשימות הבדיקה של Formy",
+    "meta_description": "השתמשו בתבניות טפסי רשימת הבדיקה של Formy כדי לפשט ניהול משימות. צרו, התאימו ועקבו בקלות אחר משימות, ותיהנו מהתראות במייל, מיתוג, הטמעה ואינטגרציות עם Slack ו-Discord.",
+    "description": "מנהלים רשימת משימות או מארגנים תהליכים שדורשים סדר? תבניות טפסי רשימת הבדיקה של Formy נועדו לעזור לכם להישאר בשליטה ולייעל את העבודה. תוכלו ליצור טפסי רשימת בדיקה מותאמים, לעקוב אחרי משימות ביעילות ולהשתמש בהתראות במייל, מיתוג מותאם והטמעה באתר. חיבור ל-Slack ו-Discord דרך Zapier או webhooks, הגנה בסיסמה והוספת CAPTCHA מעניקים לכם גם אוטומציה וגם אבטחה. בנוסף אפשר למלא שדות מראש דרך פרמטרים ב-URL, להגדיר מועדי סיום להגשות ולאפשר למשיבים לערוך את ההגשה שלהם. כך ניהול המשימות הופך פשוט, מסודר ואפקטיבי יותר."
+  },
+  "collaboration_forms": {
+    "name": "טפסי שיתופי פעולה",
+    "slug": "collaboration_forms",
+    "meta_title": "טפסי שיתופי פעולה — חיבורים מקצועיים וארגוניים | Formy",
+    "meta_description": "גלו תבניות לטפסי שיתופי פעולה בעברית לאיסוף פרטי שותפים, מטרות, תחומי עניין וחומרים תומכים בתהליך דיגיטלי ברור.",
+    "description": "תבניות שיתופי הפעולה של Formy עוזרות לארגונים, מוסדות חינוך וצוותי חדשנות לאסוף יוזמות משותפות, תחומי עניין ומסמכים רלוונטיים בטפסים דיגיטליים ברורים. אפשר להתאים כל תבנית לשותפות הרצויה ולחבר את ההגשות לסינון, תיאום והמשך טיפול."
+  },
+  "consent_forms": {
+    "name": "טפסי הסכמה",
+    "slug": "consent_forms",
+    "meta_title": "מפשטים טפסי הסכמה עם Formy",
+    "meta_description": "גלו איך בונה הטפסים בקוד פתוח של Formy ותבניות טפסי ההסכמה שלנו עוזרים לכם לנהל תהליכי הסכמה בקלות. קבלו התראות במייל, התאמה מלאה, דומיין מותאם אישית, אינטגרציות עם Slack ו-Discord ועוד.",
+    "description": "צריכים טפסי הסכמה לעסק או לארגון? Formy מציעה מגוון תבניות לטפסי הסכמה שמפשטות את כל התהליך. עם בונה הטפסים בקוד פתוח שלנו תוכלו ליצור טפסי הסכמה מותאמים בדיוק לצורך שלכם וליהנות מהתראות במייל גם לבעלי הטופס וגם לממלאים, אפשרויות מיתוג מלאות, אירוח על דומיין מותאם אישית ואינטגרציות נוחות עם כלים כמו Slack ו-Discord דרך Zapier או webhooks. תוכלו גם להוסיף הגנה בסיסמה, CAPTCHA, קוד מותאם אישית, מילוי מוקדם באמצעות פרמטרים ב-URL, תאריכי תפוגה או מגבלות הגשה, ואפילו לאפשר למשיבים לערוך את ההגשה שלהם. כך ניהול ההסכמות נעשה מסודר, מאובטח ונוח יותר."
+  },
+  "contact_forms": {
+    "name": "טפסי יצירת קשר",
+    "slug": "contact_forms",
+    "meta_title": "שדרגו את התקשורת שלכם עם תבניות טפסי יצירת הקשר של Formy",
+    "meta_description": "צריכים דרך אמינה לאסוף פניות מהאתר? תבניות טפסי יצירת הקשר של Formy מאפשרות ליצור טופס מותאם למותג, לקבל התראות במייל, לחבר ל-Slack או Discord ולייעל את כל תהליך התקשורת.",
+    "description": "רוצים לשפר את התקשורת עם הלקוחות שלכם? תבניות טפסי יצירת הקשר של Formy נועדו לעזור לכם לאסוף ולנהל פניות מהאתר בצורה פשוטה ויעילה. תוכלו ליצור טופס מותאם למותג שלכם, לקבל התראות במייל על כל הגשה ולהתחבר בקלות לכלים כמו Slack או Discord באמצעות Zapier או webhooks. בין אם אתם בעלי עסק קטן או יוצרי תוכן, Formy עוזרת לכם להישאר זמינים, מקצועיים ומסודרים."
+  },
+  "content_forms": {
+    "name": "טפסי תוכן",
+    "slug": "content_forms",
+    "meta_title": "העצימו את יצירת התוכן עם תבניות טפסי התוכן של Formy",
+    "meta_description": "גלו איך תבניות טפסי התוכן של Formy יכולות לשדרג את תהליך יצירת התוכן שלכם. בין אם אתם מנהלים בלוג, אתר או קהילה, תוכלו לאסוף רעיונות, משוב ותוכן גולשים בצורה חכמה יותר.",
+    "description": "רוצים ליצור תוכן מעורב ואינטראקטיבי יותר? תבניות טפסי התוכן של Formy מיועדות ליוצרי תוכן, בלוגרים ובעלי אתרים שרוצים לאסוף משוב, דעות ותוכן שמגיע מהקהל. עם Formy תוכלו ליצור טפסים מרשימים, לשלב אותם באתר וליהנות מאפשרויות התאמה מתקדמות. בונה הטפסים בקוד פתוח שלנו מאפשר לכם לאסוף מידע, לייצר מעורבות ולשדרג את תהליך יצירת התוכן."
+  },
+  "customer_feedback_forms": {
+    "name": "טפסי משוב לקוחות",
+    "slug": "customer_feedback_forms",
+    "meta_title": "טפסי משוב לקוחות לאיסוף שביעות רצון ותובנות שירות | Formy",
+    "meta_description": "גלו תבניות לטופסי משוב לקוחות בעברית לאיסוף דירוגי שביעות רצון, הערות ותובנות לשיפור השירות, המוצר וחוויית הלקוח.",
+    "description": "תבניות משוב הלקוחות של Formy עוזרות לעסקים, לצוותי שירות ולמנהלי חוויית לקוח לאסוף דירוגי שביעות רצון, הערות פתוחות והצעות לשיפור בטפסים דיגיטליים ברורים. התאימו את השאלות לתהליך שלכם, פרסמו עמוד מקצועי וחברו כל משוב להמשך טיפול, להתראות ולאוטומציות."
+  },
+  "customer_information_forms": {
+    "name": "טפסי עדכון פרטי לקוח",
+    "slug": "customer_information_forms",
+    "meta_title": "Keep Customer Records Accurate with Formy's Customer Information Form Templates",
+    "meta_description": "Use Formy's Customer Information Form Templates to collect profile updates, contact details, address changes, and verification files in one structured workflow.",
+    "description": "Formy's Customer Information Form Templates help support, operations, finance, and customer success teams collect updated customer details in a clear digital flow. Duplicate a template, adapt the fields to your verification or service process, and keep customer records accurate with structured submissions, file uploads, notifications, and integrations."
+  },
+  "dispute_resolution_forms": {
+    "name": "טפסי בירור ויישוב מחלוקות",
+    "slug": "dispute_resolution_forms",
+    "meta_title": "טפסי בירור מחלוקות על עסקאות, חיובים ושירות | Formy",
+    "meta_description": "גלו תבניות לטפסי בירור ויישוב מחלוקות בעברית לאיסוף פרטי עסקה, סוג המחלוקת ומסמכים תומכים בתהליך דיגיטלי ברור ומסודר.",
+    "description": "תבניות בירור המחלוקות של Formy עוזרות לבנקים, לחברות שירות, לחברות ביטוח ולצוותי תפעול לאסוף ערעורים על עסקאות, חיובים שגויים, מקרים של הונאה ופניות לקוח בטפסים דיגיטליים ברורים. אפשר להתאים כל תבנית לתהליך הבדיקה שלכם, לפרסם עמוד אמין ונוח למילוי, ולחבר כל פנייה להמשך בדיקה, לאימות ולהחלטה."
+  },
+  "donation_forms": {
+    "name": "טפסי תרומה",
+    "slug": "donation_forms",
+    "meta_title": "אספו תרומות בקלות עם תבניות טפסי התרומה של Formy",
+    "meta_description": "מחפשים דרך פשוטה ויעילה לאסוף תרומות אונליין? תבניות טפסי התרומה של Formy מאפשרות לכם ליצור טפסים מותאמים, לחבר אותם למותג שלכם ולייעל את כל מהלך גיוס התרומות.",
+    "description": "רוצים לאסוף תרומות לעמותה או לארגון ללא מטרות רווח? תבניות טפסי התרומה של Formy הופכות את זה לפשוט. תוכלו ליצור טפסי תרומה מותאמים אישית, לעצב אותם בהתאם למיתוג של הארגון ולאסוף תרומות בצורה מאובטחת. עם התראות במייל, אירוח על דומיין מותאם אישי ואינטגרציות עם כלים פופולריים כמו Slack ו-Zapier, קל הרבה יותר לנהל את תהליך גיוס התרומות. בחרו תבנית והתחילו לפשט את הפעילות שלכם כבר היום."
+  },
+  "employee_feedback_forms": {
+    "name": "טפסי משוב עובדים",
+    "slug": "employee_feedback_forms",
+    "meta_title": "טפסי משוב עובדים לסקרי שביעות רצון ומשוב ארגוני | Formy",
+    "meta_description": "גלו תבניות לטופסי משוב עובדים בעברית לאיסוף שביעות רצון, משוב ארגוני ורעיונות לשיפור בתהליך דיגיטלי ברור לצוותי משאבי אנוש ומנהלים.",
+    "description": "תבניות משוב העובדים של Formy עוזרות לצוותי משאבי אנוש, מנהלים וצוותי חוויית עובד לאסוף דירוגי שביעות רצון, משוב על חוויית העבודה והצעות לשיפור בטפסים דיגיטליים ברורים. התאימו את השאלות לתרבות הארגונית שלכם, פרסמו עמוד מקצועי וחברו כל תשובה להמשך טיפול, לדיווח ולהחלטות ניהוליות."
+  },
+  "employment_forms": {
+    "name": "טפסי תעסוקה",
+    "slug": "employment_forms",
+    "meta_title": "פשטו את תהליך הגיוס עם תבניות טפסי התעסוקה של Formy",
+    "meta_description": "תבניות טפסי התעסוקה של Formy עוזרות לעסקים ולארגונים לייעל את תהליך הגיוס. עם התראות במייל, מיתוג מותאם ואינטגרציות עם כלים פופולריים, קל יותר לאסוף מידע רלוונטי ולמצוא את המועמדים המתאימים.",
+    "description": "רוצים לייעל את תהליך הגיוס? תבניות טפסי התעסוקה של Formy מקלות על עסקים וארגונים לאסוף פרטי מועמדים בצורה מסודרת. עם בונה הטפסים בקוד פתוח שלנו תוכלו להתאים את הטפסים למיתוג של החברה, לקבל התראות במייל הן למנהל הטופס והן למועמד, להתחבר לכלים כמו Slack ו-Discord ולהטמיע את הטפסים בכל אתר. כך קל יותר לנהל את הגיוס ולזהות את האנשים הנכונים לצוות שלכם."
+  },
+  "enrollment_forms": {
+    "name": "טפסי רישום וקליטה",
+    "slug": "enrollment_forms",
+    "meta_title": "פשטו את תהליך ההרשמה עם תבניות טפסי ההרשמה של Formy",
+    "meta_description": "גלו איך תבניות טפסי ההרשמה של Formy מפשטות תהליכי הרשמה במוסדות חינוך ובתוכניות הכשרה. אספו פרטי תלמידים או משתתפים בקלות, התאימו את הטפסים לצרכים שלכם ותיהנו מיכולות מתקדמות.",
+    "description": "מפעילים מוסד לימודי או מארגנים תוכנית הכשרה? Formy מציעה תבניות טפסי הרשמה שתוכננו במיוחד לאיסוף פרטי תלמידים או משתתפים. תוכלו ליצור טפסים מותאמים, לפשט את תהליך ההרשמה ולאסוף את כל המידע הנדרש, כולל פרטים אישיים, רקע לימודי והעדפות תוכנית. עם התראות במייל, אפשרויות מיתוג ויכולות אינטגרציה, Formy עוזרת לכם לנהל הרשמות בצורה חלקה ומקצועית."
+  },
+  "escalation_forms": {
+    "name": "טפסי הסלמה",
+    "slug": "escalation_forms",
+    "meta_title": "Escalation Form Templates for Complaint Handling and Sensitive Cases",
+    "meta_description": "Use Formy escalation form templates to collect serious complaints, escalation context, supporting files, and follow-up details in one organized workflow.",
+    "description": "Formy's Escalation Form Templates help support, success, and operations teams route sensitive issues with the right context. Use them to capture customer details, case summaries, supporting evidence, and follow-up actions in a structured escalation workflow."
+  },
+  "evaluation_forms": {
+    "name": "טפסי הערכה",
+    "slug": "evaluation_forms",
+    "meta_title": "משנים את תהליכי ההערכה והמשוב עם Formy",
+    "meta_description": "מחפשים דרך יעילה ונוחה לבצע הערכות ביצועים ולאסוף משוב? תבניות טפסי ההערכה של Formy מאפשרות ליצור טפסים מותאמים וממותגים, לייעל את התהליך ולהתחבר לכלים כמו Slack.",
+    "description": "מתמודדים עם הערכת ביצועים של עובדים או עם איסוף משוב מלקוחות? תבניות טפסי ההערכה של Formy כאן כדי לפשט את העבודה. בין אם אתם עורכים שיחות הערכה, סקרי שביעות רצון או משוב מאירועים, התבניות שלנו מספקות בסיס מקצועי ונוח לעבודה. תוכלו להתאים את הטפסים לזהות המותג שלכם, להשתמש בבונה הטפסים האינטואיטיבי שלנו, לקבל התראות במייל ולהתחבר ל-Slack ולכלים נוספים כדי לייעל את כל התהליך. כך אוספים משוב ומבצעים הערכות בצורה חכמה יותר."
+  },
+  "event_registration_forms": {
+    "name": "טפסי הרשמה לאירועים",
+    "slug": "event_registration_forms",
+    "meta_title": "מייעלים רישום לאירועים עם התבניות של Formy",
+    "meta_description": "נהלו הרשמה לאירועים בקלות עם תבניות טפסי הרישום לאירועים של Formy. התאימו את הטפסים למותג שלכם, הטמיעו אותם באתר, ופשטו את כל תהליך הרישום בעזרת יכולות מתקדמות ואינטגרציות שימושיות.",
+    "description": "מתכננים אירוע וצריכים לנהל הרשמות בלי כאב ראש? Formy מציעה תבניות טפסי רישום לאירועים שמקלות על כל התהליך. תוכלו לאסוף פרטי משתתפים במהירות, לייעל את הרישום, להתאים את הטופס לשפה ולמיתוג של האירוע, להטמיע אותו באתר שלכם ולהיעזר באינטגרציות עם כלים כמו Slack ו-Discord כדי לנהל את האירוע בצורה חלקה. כך משדרגים את חוויית הרישום מתחילתו ועד סופו."
+  },
+  "expense_reimbursement_forms": {
+    "name": "טפסי החזר הוצאות",
+    "slug": "expense_reimbursement_forms",
+    "meta_title": "טפסי החזר הוצאות לעובדים ולהנהלת חשבונות | Formy",
+    "meta_description": "גלו תבניות לטופסי החזר הוצאות בעברית לאיסוף סכומים, קטגוריות, תאריכים וקבלות בתהליך דיגיטלי מסודר לצוותי כספים ומשאבי אנוש.",
+    "description": "תבניות טופסי החזר ההוצאות של Formy עוזרות לעסקים, לצוותי כספים ולמשאבי אנוש לאסוף בקשות להחזר הוצאות בצורה ברורה ומסודרת. אפשר לרכז פרטי עובד, סכום, קטגוריית הוצאה, תאריך וקבלות בטופס, ולהמשיך לאישורים, להתראות ולהנהלת חשבונות בלי להתחיל מאפס."
+  },
+  "feedback_forms": {
+    "name": "טפסי משוב",
+    "slug": "feedback_forms",
+    "meta_title": "אספו משוב בעל ערך עם תבניות טפסי המשוב של Formy",
+    "meta_description": "גלו איך תבניות טפסי המשוב של Formy עוזרות לכם לאסוף תגובות משמעותיות מלקוחות או ממבקרי האתר. צרו טפסים גמישים, הטמיעו אותם באתר או שתפו בקישור ייחודי, וקבלו תובנות שיעזרו לכם להשתפר.",
+    "description": "רוצים לקבל משוב מלקוחות או ממבקרי האתר? תבניות טפסי המשוב של Formy נועדו להפוך את איסוף המשוב לפשוט ויעיל. תוכלו ליצור טפסי משוב מותאמים, להטמיע אותם באתר או לשתף אותם באמצעות קישור ייחודי, ולאסוף רעיונות, הערות והצעות שיעזרו לכם לשפר מוצרים ושירותים. בונה הטפסים בקוד פתוח של Formy מאפשר מיתוג מלא, התראות במייל, אינטגרציות עם כלים כמו Slack ו-Discord, הגנה בסיסמה, CAPTCHA, קוד מותאם אישית, מילוי מוקדם דרך URL, אפשרויות לעריכת הגשות וטפסים מרובי עמודים. כך הופכים כל משוב להזדמנות אמיתית לשיפור."
+  },
+  "field_report_forms": {
+    "name": "טפסי דיווח מהשטח",
+    "slug": "field_report_forms",
+    "meta_title": "טפסי דיווח מהשטח בעברית - יומני עבודה, דוחות תקלה וביקורת | Formy",
+    "meta_description": "גלו תבניות לטפסי דיווח מהשטח בעברית: יומן עבודה דיגיטלי, דוח תקלות, דוח ביקורת ובטיחות והדברה. ממלאים מהנייד עם צירוף תמונות וחתימה ושולחים למשרד דיווח מסודר בדקות.",
+    "description": "תבניות הדיווח מהשטח של Formy עוזרות לטכנאים, קבלנים, אנשי אחזקה, מבקרים, מדבירים וצוותי שירות להחליף פנקסי נייר בדיווח דיגיטלי שממלאים מהנייד בזמן אמת. בחרו תבנית מוכנה, התאימו את השדות לעבודה שלכם, צרפו תמונות וחתימה מהשטח, וחברו כל דיווח לגיליון, ל-CRM ולאוטומציה כך שהמשרד רואה את הנתונים ברגע שהם נשלחים מהשטח."
+  },
+  "field_trip_forms": {
+    "name": "טפסי טיולים וסיורים",
+    "slug": "field_trip_forms",
+    "meta_title": "טפסי אישור הורים לטיול וסיור בעברית | Formy",
+    "meta_description": "גלו תבניות לטפסי טיולים וסיורים בעברית לאיסוף אישורי הורים, פרטי חירום ומידע רפואי בתהליך דיגיטלי ברור ונוח למובייל.",
+    "description": "תבניות הטיולים והסיורים של Formy עוזרות לבתי ספר, קייטנות, תנועות נוער ומסגרות חינוך לאסוף אישורי הורים, פרטי חירום ומידע רפואי בטפסים דיגיטליים. התאימו את השדות למסלול, שלחו קישור להורים ורכזו את כל האישורים במקום אחד לפני יום היציאה."
+  },
+  "file_upload_forms": {
+    "name": "טפסי העלאת קבצים",
+    "slug": "file_upload_forms",
+    "meta_title": "מפשטים העלאת קבצים עם Formy",
+    "meta_description": "תבניות טפסי העלאת הקבצים של Formy מאפשרות לאסוף קבצים ממשתמשים בקלות. צרו טפסים ממותגים, קבלו התראות במייל והתחברו ל-Zapier או webhooks לניהול קבצים חלק ואוטומטי.",
+    "description": "צריכים לאסוף קבצים מהמשתמשים שלכם? תבניות טפסי העלאת הקבצים של Formy עושות את זה פשוט ונוח. בין אם אתם מנהלים תחרות צילום, אוספים מועמדויות לעבודה או מקבלים קבצי עיצוב, Formy מספקת פתרון גמיש וממותג. תוכלו ליצור טפסי העלאת קבצים מותאמים אישית, לאפשר למשתמשים להעלות קבצים בקלות ולקבל התראות במייל על כל הגשה. באמצעות אינטגרציות עם Zapier או webhooks אפשר גם לשלוח את הקבצים אוטומטית לפתרון האחסון המועדף עליכם. עם יכולות נוספות כמו הגנה בסיסמה, קוד מותאם אישית ומילוי מוקדם של הטופס, אפשר לבנות חוויה בטוחה ומדויקת יותר."
+  },
+  "financial_education_forms": {
+    "name": "טפסי חינוך פיננסי",
+    "slug": "financial_education_forms",
+    "meta_title": "",
+    "meta_description": "",
+    "description": ""
+  },
+  "fundraising_campaign_sign_up_forms": {
+    "name": "טפסי הצטרפות לגיוס כספים",
+    "slug": "fundraising_campaign_sign_up_forms",
+    "meta_title": "טפסי הצטרפות לקמפיין גיוס כספים — תומכים ותורמים | Formy",
+    "meta_description": "גלו תבניות לטופסי הצטרפות לקמפיין גיוס כספים בעברית לאיסוף פרטי קשר, סכום תרומה מועדף ודרך תמיכה מתאימה בתהליך דיגיטלי ברור וממיר.",
+    "description": "תבניות ההצטרפות לקמפיין גיוס הכספים של Formy עוזרות לעמותות, לקהילות וליוזמות חברתיות לאסוף פרטי תומכים, סכומי תרומה מועדפים ודרכי תמיכה בטפסים ברורים. אפשר להתאים כל תבנית למסר הקמפיין, לפרסם עמוד אמין ונוח למילוי, ולחבר כל פנייה להמשך טיפול, להתראות ולאוטומציות שמקדמות תרומה או מעורבות."
+  },
+  "fundraising_forms": {
+    "name": "טפסי גיוס כספים",
+    "slug": "fundraising_forms",
+    "meta_title": "טפסי גיוס כספים לאיסוף תרומות, התחייבויות ותומכים | Formy",
+    "meta_description": "גלו תבניות לטופסי גיוס כספים בעברית לאיסוף תרומות, פרטי תורמים ויעדי קמפיין בתהליך דיגיטלי ברור וממיר.",
+    "description": "תבניות גיוס הכספים של Formy עוזרות לעמותות, לאגודות בוגרים, למוסדות חינוך וליוזמות קהילתיות לאסוף תרומות, התחייבויות ופרטי תומכים בטפסים ברורים. אפשר להתאים כל תבנית למסר הקמפיין שלכם, לפרסם עמוד אמין ונוח למילוי, ולחבר כל פנייה להמשך טיפול, התראות ואוטומציות."
+  },
+  "incident_report_forms": {
+    "name": "טפסי דיווח על אירועים",
+    "slug": "incident_report_forms",
+    "meta_title": "",
+    "meta_description": "",
+    "description": ""
+  },
+  "inspection_forms": {
+    "name": "טפסי בדיקה",
+    "slug": "inspection_forms",
+    "meta_title": "פשטו תהליכי בדיקה עם תבניות טפסי הבדיקה של Formy",
+    "meta_description": "Formy מציעה מגוון תבניות לטפסי בדיקה שיעזרו לכם לייעל את העבודה. צרו טפסים מותאמים בקלות, אספו את כל הנתונים הנדרשים ותיהנו מהתראות במייל ואינטגרציות עם Slack ו-Discord.",
+    "description": "עוסקים בביצוע בדיקות או פיקוחים? Formy מספקת תבניות טפסי בדיקה שמקלות עליכם לנהל את כל התהליך. תוכלו ליצור ולהתאים טפסים לאיסוף נתונים רלוונטיים, בין אם מדובר בבדיקות בטיחות, בדיקות נכס או כל סוג אחר של בדיקה. עם התראות במייל, אפשרויות התאמה והטמעה ואינטגרציות עם כלים כמו Slack ו-Discord, Formy הופכת את תהליך הבדיקה ליעיל, מסודר ונוח יותר."
+  },
+  "interview_forms": {
+    "name": "טפסי ראיונות",
+    "slug": "interview_forms",
+    "meta_title": "פשטו את תהליך הגיוס עם תבניות טפסי הריאיון של Formy",
+    "meta_description": "גלו איך תבניות טפסי הריאיון של Formy עוזרות לכם לייעל את הגיוס. אספו מידע ממועמדים בצורה נוחה, התאימו את הטפסים, התחברו לכלי תקשורת ושפרו את זרימת העבודה.",
+    "description": "רוצים לייעל את תהליך הגיוס? Formy מציעה תבניות טפסי ריאיון שמאפשרות לכם לאסוף מידע ממועמדים בצורה יעילה ומדויקת. עם בונה הטפסים בקוד פתוח שלנו תוכלו ליצור טפסים מותאמים לצרכים הייחודיים של החברה, ליהנות מהתראות במייל, התאמה מלאה, דומיינים מותאמים אישית והטמעה באתר. בנוסף אפשר להתחבר לכלי תקשורת פופולריים כמו Slack ו-Discord דרך Zapier או webhooks. כך כל תהליך הריאיון נעשה מהיר, מסודר ונוח יותר."
+  },
+  "lead_generation_forms": {
+    "name": "טפסי לכידת לידים",
+    "slug": "lead_generation_forms",
+    "meta_title": "שדרגו את יצירת הלידים עם תבניות הטפסים של Formy",
+    "meta_description": "גלו איך תבניות טפסי יצירת הלידים של Formy עוזרות לכם ללכוד לידים איכותיים לעסק. צרו טפסים מותאמים, ארחו אותם בדומיין שלכם, קבלו התראות במייל ונהלו לידים בצורה יעילה יותר.",
+    "description": "מחפשים לייצר יותר לידים לעסק? תבניות טפסי יצירת הלידים של Formy נבנו בדיוק לשם כך. בין אם אתם סטארטאפ קטן או חברה גדולה, התבניות שלנו מאפשרות לאסוף מידע חשוב מלקוחות פוטנציאליים בצורה פשוטה ומסודרת. תוכלו ליצור טפסים מותאמים, למתג אותם בהתאם לשפה של החברה, לארח אותם בדומיין שלכם ולקבל התראות במייל על כל הגשה חדשה. עם אינטגרציות לכלים פופולריים כמו Slack ו-Discord, ניהול הלידים הופך מהיר, חכם ומדויק יותר."
+  },
+  "leave_forms": {
+    "name": "טפסי בקשת חופשה",
+    "slug": "leave_forms",
+    "meta_title": "טפסי בקשת חופשה לניהול היעדרויות ואישורי חופשה | Formy",
+    "meta_description": "גלו תבניות לטופסי בקשת חופשה בעברית לאיסוף סוג היעדרות, תאריכי יציאה וחזרה וסיבת בקשה בתהליך דיגיטלי ברור ומסודר.",
+    "description": "תבניות בקשת החופשה של Formy עוזרות לצוותי משאבי אנוש ומנהלים לאסוף בקשות חופשה, מחלה והיעדרות אישית בטפסים דיגיטליים ברורים. אפשר להתאים כל תבנית למדיניות הארגון, לפרסם עמוד מקצועי ולחבר כל בקשה להמשך טיפול, לאישורים ולהתראות."
+  },
+  "legal_forms": {
+    "name": "טפסים משפטיים",
+    "slug": "legal_forms",
+    "meta_title": "טפסים משפטיים בעברית - תבניות חוזים, הסכמות ו-NDA | Formy",
+    "meta_description": "גלו תבניות לטפסים משפטיים בעברית: חוזים, הסכמי סודיות, אישורים והסכמות. התאמה למותג ופרסום מהיר ללא קוד.",
+    "description": "תבניות הטפסים המשפטיים של Formy עוזרות לעסקים, יועצים, צוותים משפטיים וארגונים לאסוף פרטים להסכמים, אישורים, הסכמות ובקשות NDA בתהליך דיגיטלי ברור. בחרו תבנית, התאימו את הניסוח והשדות, ופרסמו עמוד מקצועי שמרכז את כל המידע הדרוש להמשך טיפול."
+  },
+  "loan_application_forms": {
+    "name": "טפסי בקשת הלוואה",
+    "slug": "loan_application_forms",
+    "meta_title": "טפסי בקשת הלוואה לאיסוף פרטי לווים ובדיקת זכאות | Formy",
+    "meta_description": "גלו תבניות לטופסי בקשת הלוואה בעברית לאיסוף סכום מבוקש, מטרת ההלוואה, מצב תעסוקתי והכנסות בתהליך דיגיטלי ברור.",
+    "description": "תבניות טפסי בקשת ההלוואה של Formy עוזרות לבנקים, לגופי אשראי, ליועצי מימון ולמלווים לאסוף בקשות הלוואה, פרטי לווים, הכנסות, הוצאות ומטרת מימון בטפסים דיגיטליים ברורים. התאימו את השדות לתהליך הבדיקה שלכם, פרסמו עמוד מקצועי וחברו כל בקשה לניתוב, לבדיקה ולהמשך טיפול."
+  },
+  "maintenance_forms": {
+    "name": "טפסי תחזוקה",
+    "slug": "maintenance_forms",
+    "meta_title": "Streamline Repair Intake with Formy's Maintenance Form Templates",
+    "meta_description": "Use Formy's Maintenance Form Templates to collect equipment issues, urgency levels, asset IDs, and supporting files in one organized maintenance request workflow.",
+    "description": "Formy's Maintenance Form Templates help operations teams, facilities teams, service teams, and internal support teams collect maintenance requests in a consistent format. Capture equipment names, asset IDs, issue details, urgency, and supporting files, then route every request into a clearer repair and follow-up process without starting from scratch."
+  },
+  "medical_forms": {
+    "name": "טפסים רפואיים",
+    "slug": "medical_forms",
+    "meta_title": "",
+    "meta_description": "",
+    "description": ""
+  },
+  "medical_release_forms": {
+    "name": "טפסי הרשאה למסירת מידע רפואי",
+    "slug": "medical_release_forms",
+    "meta_title": "Collect Medical Release Authorizations with Formy Medical Release Form Templates",
+    "meta_description": "Use Formy medical release form templates to collect patient consent, provider details, signatures, and authorization dates in one organized workflow.",
+    "description": "Formy Medical Release Form Templates help teams collect written authorization to share medical information in a clear, structured workflow. Customize fields for patient details, provider information, signatures, and authorization dates, then publish or embed the form to streamline intake and internal review."
+  },
+  "membership_forms": {
+    "name": "טפסי חברות",
+    "slug": "membership_forms",
+    "meta_title": "פשטו את ניהול החברים עם תבניות טפסי החברות של Formy",
+    "meta_description": "ייעלו את ניהול החברים עם תבניות טפסי החברות של Formy. צרו טפסים מותאמים, אספו פרטי חברים ותיהנו מהתראות במייל, התאמות עיצוב ואינטגרציות עם כלים נוספים.",
+    "description": "רוצים לבנות טופס חברות? Formy מציעה תבניות טפסי חברות שמקלות על איסוף פרטי חברים וניהול תהליך ההצטרפות. בין אם אתם מנהלים מועדון, ארגון או כל מסגרת מבוססת חברים, תוכלו ליצור טפסים מותאמים למותג שלכם ולאסוף את כל המידע הדרוש בקלות. בונה הטפסים בקוד פתוח של Formy מאפשר התאמה מלאה, התראות במייל הן למנהל הטופס והן לממלא הטופס, אינטגרציות עם כלים שונים דרך Zapier או webhooks והגנה בסיסמה לפי הצורך. כך ניהול החברות הופך חלק, מקצועי ונוח יותר."
+  },
+  "network_access_forms": {
+    "name": "טפסי בקשת גישת רשת",
+    "slug": "network_access_forms",
+    "meta_title": "Manage Access Requests with Formy Network Access Form Templates",
+    "meta_description": "Collect network access requests, permission levels, and approval details in one organized workflow with Formy's Network Access Form Templates.",
+    "description": "Formy's Network Access Form Templates help IT teams and operations teams collect structured requests for internal systems, shared resources, and permission-based access. Customize fields for departments, access levels, business justification, and attachments, then route every request into your review and approval flow."
+  },
+  "newsletter_subscription_forms": {
+    "name": "טפסי הרשמה לניוזלטר",
+    "slug": "newsletter_subscription_forms",
+    "meta_title": "Grow Your Email List with Formy's Newsletter Subscription Form Templates",
+    "meta_description": "Use Formy's Newsletter Subscription Form Templates to collect email signups, interest preferences, and consent details in one clear workflow.",
+    "description": "Formy's Newsletter Subscription Form Templates help nonprofits, brands, publishers, and community teams collect structured newsletter signups with contact details, interest preferences, and optional consent fields. Duplicate a template, adapt it to your audience, and publish a polished subscription experience without starting from scratch."
+  },
+  "non-disclosure_forms": {
+    "name": "טפסי הסכמי סודיות",
+    "slug": "non-disclosure_forms",
+    "meta_title": "טפסי הסכמי סודיות (NDA) לשותפויות ולשיתוף מידע רגיש | Formy",
+    "meta_description": "גלו תבניות לטופסי הסכמי סודיות בעברית לאיסוף פרטי צדדים, מטרת ה-NDA ותוקף מבוקש בתהליך דיגיטלי ברור ומסודר.",
+    "description": "תבניות הסכמי הסודיות של Formy עוזרות לצוותים משפטיים, עסקיים ומסחריים לאסוף בקשות ל-NDA, פרטי צדדים, מטרת התקשרות ומסגרת זמנים בטפסים דיגיטליים ברורים. התאימו כל טופס לתהליך שלכם, פרסמו עמוד מקצועי וחברו כל בקשה לבדיקה, ניסוח והמשך טיפול."
+  },
+  "order_forms": {
+    "name": "טפסי הזמנות",
+    "slug": "order_forms",
+    "meta_title": "שדרגו את ניהול ההזמנות שלכם עם תבניות טפסי ההזמנה של Formy",
+    "meta_description": "גלו איך תבניות טפסי ההזמנה של Formy מייעלות את תהליך קבלת ההזמנות. צרו טפסים מותאמים בקלות, קבלו התראות במייל, התחברו לכלים פופולריים ועוד. התחילו לפשט את תהליך ההזמנות כבר היום.",
+    "description": "מחפשים דרך מסודרת ויעילה יותר לנהל הזמנות? תבניות טפסי ההזמנה של Formy נועדו לפשט את איסוף פרטי ההזמנה ולחסוך עבודה ידנית. עם Formy תוכלו ליצור בקלות טפסי הזמנה מותאמים לצרכים של העסק, ליהנות מהתראות במייל, מיתוג מלא, דומיין מותאם אישית ואינטגרציות עם כלים פופולריים כמו Slack ו-Discord. בין אם אתם מפעילים חנות אונליין או מנהלים הזמנות למסעדה, Formy תעזור לכם לייעל את זרימת העבודה ולשפר את חוויית ההזמנה."
+  },
+  "payment_forms": {
+    "name": "טפסי תשלום",
+    "slug": "payment_forms",
+    "meta_title": "תבניות לטפסי הזמנה, קבלות ואישורי תשלום בעברית | Formy",
+    "meta_description": "תבניות טפסי התשלום של Formy מאפשרות לעסקים וארגונים לגבות תשלומים ותרומות בקלות. צרו טפסי תשלום מאובטחים ומותאמים אישית, התחברו לשערי תשלום, וקבלו תשלומים אונליין בלי להסתבך.",
+    "description": "רוצים להתחיל לגבות תשלומים אונליין? תבניות טפסי התשלום של Formy הופכות את זה לפשוט. עם Formy תוכלו ליצור טפסי תשלום מאובטחים ומותאמים אישית למכירת מוצרים, גביית דמי חבר, רישום לאירועים ועוד. קבלו התראות במייל, שלבו מיתוג מלא, התחברו לשערי תשלום והטמיעו את הטפסים ישירות באתר שלכם. כך מתחילים לקבל תשלומים בקלות ובמקצועיות."
+  },
+  "permission_forms": {
+    "name": "טפסי אישור והרשאה",
+    "slug": "permission_forms",
+    "meta_title": "Permission Form Templates for Parent and Guardian Approvals",
+    "meta_description": "Use Formy permission form templates to collect parent approvals, guardian authorizations, participation consent, and sign-offs in a clear digital workflow.",
+    "description": "Formy's Permission Form Templates help schools, camps, programs, and service teams collect structured approvals from parents, guardians, or participants. Duplicate a template, adapt the consent details to your process, and keep every authorization organized with clear fields, signatures, and follow-up context."
+  },
+  "petition_forms": {
+    "name": "טפסי עתירה",
+    "slug": "petition_forms",
+    "meta_title": "תבניות עצומה חזקות למטרה שלכם",
+    "meta_description": "צרו טפסי עצומה עם השפעה באמצעות תבניות טפסי העצומה של Formy. התאימו את העיצוב, הגנו על הטופס והתחברו לכלים כמו Slack או Discord כדי לאסוף חתימות ותמיכה בקלות.",
+    "description": "מנסים לקדם מטרה ולגייס תמיכה? תבניות טפסי העצומה של Formy נועדו לעזור לכם לאסוף חתימות ולבנות מומנטום סביב הנושא שחשוב לכם. עם בונה הטפסים הקל לשימוש שלנו תוכלו ליצור טפסי עצומה מקצועיים בתוך דקות, להתאים את העיצוב והמיתוג, להגן על הטופס בסיסמה ולהתחבר לכלים כמו Slack או Discord. Formy עוזרת לכם להגדיל חשיפה, לרתום תומכים ולתת לקמפיין שלכם תנופה אמיתית."
+  },
+  "polls": {
+    "name": "טפסי משאלים",
+    "slug": "polls",
+    "meta_title": "גלו את הכוח של תבניות סקרים עם Formy",
+    "meta_description": "רוצים לאסוף דעות ותובנות מהקהל? תבניות הסקרים של Formy יעזרו לכם ליצור סקרים אינטראקטיביים, להתאים אותם למותג ולקבל תובנות שימושיות בקלות.",
+    "description": "מפעילים בלוג או אתר ורוצים להגביר מעורבות? Formy מציעה תבניות סקרים שמקלות עליכם ליצור סקרים אינטראקטיביים ולאסוף תובנות מהקהל. תוכלו להתאים את הטפסים למותג שלכם, להטמיע אותם באתר ולנצל יכולות כמו טפסים מרובי עמודים ושילוב קוד מותאם אישית. כך מגבירים מעורבות, אוספים מידע חשוב ומשפרים את אסטרטגיית התוכן."
+  },
+  "product_inquiry_forms": {
+    "name": "טפסי בירור מוצרים",
+    "slug": "product_inquiry_forms",
+    "meta_title": "Collect Product Inquiries and Quote Requests with Formy",
+    "meta_description": "Use Formy's Product Inquiry Form Templates to gather product questions, quantities, and quote requests in one customizable workflow.",
+    "description": "Formy's Product Inquiry Form Templates help businesses collect structured product questions and quote requests without back-and-forth emails. Capture contact details, product names, requested quantities, and special requirements, then customize the form to match your sales process, brand, and follow-up workflow."
+  },
+  "product_review_forms": {
+    "name": "טפסי חוות דעת על מוצרים",
+    "slug": "product_review_forms",
+    "meta_title": "טפסי חוות דעת על מוצרים — דירוגים וביקורות לקוחות | Formy",
+    "meta_description": "גלו תבניות לטופסי חוות דעת על מוצרים בעברית לאיסוף דירוגים, ביקורות כתובות ותמונות לקוח בתהליך דיגיטלי ברור, אמין וממיר.",
+    "description": "תבניות חוות הדעת על מוצרים של Formy עוזרות לחנויות אונליין, למותגים ולצוותי מוצר לאסוף דירוגים, ביקורות כתובות ותמונות לקוח בטפסים ברורים. אפשר להתאים את השאלות לכל מוצר, לפרסם עמוד מקצועי ולחבר כל ביקורת להמשך טיפול, להצגת הוכחה חברתית ולשיפור חוויית הלקוח."
+  },
+  "proposal_forms": {
+    "name": "טפסי הצעות",
+    "slug": "proposal_forms",
+    "meta_title": "טפסי הצעות דיגיטליים — התקשרות ושיתופי פעולה | Formy",
+    "meta_description": "גלו תבניות לטופסי הצעות בעברית לאיסוף פרטי הצעה, היקף עבודה, תנאים מסחריים ומסמכים נלווים בתהליך דיגיטלי ברור ומסודר.",
+    "description": "תבניות טפסי ההצעות של Formy עוזרות לצוותים עסקיים, משפטיים, מכירות, רכש ושותפויות לאסוף הצעות התקשרות, היקף עבודה, תנאים מסחריים ומסמכים תומכים בטפסים דיגיטליים ברורים. אפשר להתאים כל תבנית לזרימת הבדיקה והאישור שלכם, לפרסם עמוד מקצועי ולחבר כל הגשה להמשך טיפול, בדיקה ואישור בלי להתחיל מאפס."
+  },
+  "purchase_forms": {
+    "name": "טפסי רכש",
+    "slug": "purchase_forms",
+    "meta_title": "טפסי רכש דיגיטליים לבקשות ציוד, תוכנה ואישורים | Formy",
+    "meta_description": "גלו תבניות לטופסי רכש בעברית לאיסוף בקשות לציוד, רישיונות תוכנה, מפרטים ואישורי המשך בתהליך דיגיטלי ברור ומסודר.",
+    "description": "תבניות הרכש של Formy עוזרות לצוותי IT, רכש, תפעול וכספים לאסוף בקשות לחומרה, תוכנה, ציוד ורישיונות בטפסים דיגיטליים ברורים. אפשר להתאים כל טופס לזרימת האישורים שלכם, לפרסם עמוד מקצועי ולחבר כל בקשה לבקרה, לאישור ולהמשך טיפול."
+  },
+  "purchase_order_forms": {
+    "name": "טפסי הזמנות רכש",
+    "slug": "purchase_order_forms",
+    "meta_title": "טפסי הזמנות רכש ו-Purchase Order בעברית | Formy",
+    "meta_description": "גלו תבניות לטופסי הזמנות רכש בעברית לניהול ספקים, מספרי הזמנה, פריטים, כמויות, מחירים ואישורי המשך בתהליך דיגיטלי ברור.",
+    "description": "תבניות הזמנות הרכש של Formy עוזרות לצוותי רכש, תפעול, כספים ומנהלי משרד לאסוף הזמנות מספקים, פרטי מוצר, כמויות, מחירים והערות בטפסים דיגיטליים ברורים. אפשר להתאים כל תבנית לתהליך האישור שלכם, לפרסם עמוד מקצועי ולחבר כל הזמנה להמשך בדיקה, תיעוד והתראות."
+  },
+  "questionnaire_templates": {
+    "name": "טפסי שאלון",
+    "slug": "questionnaire_templates",
+    "meta_title": "צרו שאלונים מקצועיים ומדויקים עם Formy",
+    "meta_description": "גלו איך תבניות השאלונים של Formy מפשטות את איסוף המידע. התאימו את השאלונים, נתחו תשובות, קבלו התראות במייל והתחברו לכלים נוספים כדי לעבוד חכם יותר.",
+    "description": "רוצים ליצור שאלון מקיף בלי להסתבך? תבניות השאלונים של Formy נועדו להפוך את התהליך לפשוט, מהיר ויעיל. בין אם אתם עורכים סקרים, אוספים משוב או מרכזים נתונים, Formy מספקת את כל מה שצריך כדי לבנות שאלונים מקצועיים ולנתח את התשובות שלהם. תוכלו להתאים את הטפסים לעיצוב שלכם, לקבל התראות במייל הן לבעלי הטופס והן למשיבים, ולהתחבר לכלים כמו Slack או Discord. עם בונה הטפסים בקוד פתוח של Formy, איסוף הנתונים נעשה הרבה יותר מדויק ונוח."
+  },
+  "quiz_forms": {
+    "name": "טפסי חידונים",
+    "slug": "quiz_forms",
+    "meta_title": "צרו חידונים מעוררי עניין עם תבניות החידון של Formy",
+    "meta_description": "מחפשים פתרון ידידותי וגמיש ליצירת חידונים? תבניות טפסי החידון של Formy מעניקות למורים, מדריכים ועסקים כלי נוח לבנייה, הטמעה וניהול של חידונים.",
+    "description": "צריכים ליצור חידונים מושקעים ומעוררי עניין? Formy מציעה תבניות טפסי חידון שמתאימות במיוחד למורים, מדריכים ועסקים שרוצים לבדוק ידע ולאסוף נתונים. עם בונה הטפסים בקוד פתוח שלנו תוכלו ליצור חידונים אינטראקטיביים, להתאים אותם למיתוג שלכם ולהשתמש ביכולות כמו התראות במייל, הטמעה חלקה, אינטגרציות עם כלים שונים והגנה בסיסמה. כך החידונים שלכם נראים טוב יותר, עובדים טוב יותר ומספקים חוויה טובה יותר."
+  },
+  "quote_forms": {
+    "name": "טפסי בקשת הצעת מחיר",
+    "slug": "quote_forms",
+    "meta_title": "פשטו את תהליך איסוף הצעות המחיר עם Formy",
+    "meta_description": "Formy הוא בונה טפסים בקוד פתוח שמציע תבניות לטפסי בקשת הצעת מחיר ומקל על איסוף הצעות. עם התראות במייל, התאמה מלאה ואינטגרציות עם כלים פופולריים, הרבה יותר פשוט לנהל את התהליך.",
+    "description": "צריכים דרך מהירה ונוחה לאסוף הצעות מחיר? Formy מספקת תבניות לטפסי בקשת הצעת מחיר שמקלות על כל התהליך. בין אם אתם בעלי עסק שמבקשים הצעות מספקים או קבלנים שאוספים מידע מלקוחות, תוכלו ליצור טפסים מותאמים אישית בקלות. עם התראות במייל, התאמה מלאה, הטמעה באתר ואינטגרציות עם כלים פופולריים כמו Slack ו-Discord, תהליך איסוף הצעות המחיר הופך פשוט, מסודר ומקצועי."
+  },
+  "recommendation_forms": {
+    "name": "טפסי המלצה",
+    "slug": "recommendation_forms",
+    "meta_title": "טפסי המלצה בלי מאמץ עם Formy",
+    "meta_description": "גלו איך Formy מפשטת את איסוף ההמלצות. עם מגוון תבניות גמישות לטפסי המלצה, התראות במייל, מיתוג מותאם, אינטגרציות ועוד, קל יותר לנהל תהליך המלצות יעיל ומסודר.",
+    "description": "מחפשים פתרון אמין לטפסי המלצה? Formy מציעה מגוון תבניות לטפסי המלצה שנועדו להפוך את התהליך לחלק ופשוט. בין אם אתם אוספים המלצות על מוצרים, שירותים או אנשי מקצוע, תוכלו ליצור טפסים מותאמים בדיוק לצרכים שלכם. תקבלו התראות במייל, מיתוג מותאם באופן מלא והטמעה בכל אתר. אפשר גם להתחבר ל-Slack או Discord דרך Zapier או webhooks, להגן על הטפסים בסיסמה ולהוסיף CAPTCHA, להוסיף קוד מותאם אישית, למלא טפסים מראש דרך URL, להגדיר תאריך סגירה או מגבלת הגשה ואף לאפשר למשיבים לערוך את ההגשה שלהם בטפסים מרובי עמודים."
+  },
+  "registration_forms": {
+    "name": "טפסי הרשמה",
+    "slug": "registration_forms",
+    "meta_title": "פשטו את תהליך הרישום עם תבניות טפסי הרישום של Formy",
+    "meta_description": "צריכים דרך פשוטה לאסוף פרטי משתתפים לאירוע או לסדנה? גלו איך בונה הטפסים בקוד פתוח של Formy ותבניות טפסי הרישום שלנו הופכים את תהליך הרישום למהיר, גמיש ומדויק יותר.",
+    "description": "מארגנים אירוע או סדנה וצריכים לאסוף פרטי משתתפים? תבניות טפסי הרישום של Formy יעזרו לכם להפוך את תהליך הרישום למהיר, מסודר ונעים יותר. עם בונה הטפסים הידידותי שלנו תוכלו ליצור טפסי רישום מותאמים בדיוק לצרכים שלכם. הפלטפורמה בקוד פתוח של Formy מאפשרת מיתוג והתאמה מלאה של הטפסים, כך שתספקו למשתתפים חוויה מקצועית ורציפה. בנוסף תקבלו יכולות כמו התראות במייל, אינטגרציות עם Slack ו-Discord, הגנה בסיסמה, אפשרויות CAPTCHA, הוספת קוד מותאם אישית, מילוי מוקדם דרך פרמטרים ב-URL והגדרת תאריך סגירה או מגבלת הגשה. כך תהליך הרישום הופך להרבה יותר פשוט."
+  },
+  "report_forms": {
+    "name": "טפסי דיווח",
+    "slug": "report_forms",
+    "meta_title": "פשטו את תהליכי הדיווח עם תבניות טפסי הדיווח של Formy",
+    "meta_description": "גלו איך Formy ותבניות טפסי הדיווח שלנו משנות את הדרך שבה אתם אוספים דיווחים. התאימו את הטפסים למותג, קבלו התראות מיידיות במייל וייעלו את העבודה עם תבניות שמתאימות בדיוק לצורך שלכם.",
+    "description": "צריכים דרך פשוטה ויעילה לאסוף דיווחים? תבניות טפסי הדיווח של Formy כאן כדי לעזור. בין אם אתם מנהלים צוות, מפקחים על תהליך או מרכזים מידע מהשטח, התבניות שלנו נועדו להפוך את הדיווח למסודר ומהיר יותר. תוכלו להתאים את הטפסים למיתוג שלכם, לקבל התראות מיידיות במייל ולחבר אותם לכלים כמו Slack או Discord. בחרו תבנית, התאימו אותה לצרכים שלכם וגלו כמה קל לנהל דיווחים עם Formy."
+  },
+  "request_forms": {
+    "name": "טפסי בקשה",
+    "slug": "request_forms",
+    "meta_title": "תבניות לטפסי בקשה לשירות ומסמכים | Formy",
+    "meta_description": "תבניות לטפסי בקשה בעברית לשירות, לתמיכה, למסמכים ולאישורים. אספו פרטי פונה, תיאור צורך ומידע נלווה, ונהלו המשך טיפול בטופס מותאם.",
+    "description": "תבניות טפסי הבקשה של Formy עוזרות לרכז פניות לשירות, למסמכים ולאישורים — מבקשות תמיכה ופירוט חשבון ועד חידוש מרשם ובקשות חופשה. התאימו את פרטי הפונה, סוג הבקשה והמידע הדרוש, וחברו כל פנייה להמשך טיפול."
+  },
+  "research_forms": {
+    "name": "טפסי מחקר",
+    "slug": "research_forms",
+    "meta_title": "טפסי מחקר לאיסוף הצעות, בקשות ויוזמות אקדמיות | Formy",
+    "meta_description": "גלו תבניות לטפסי מחקר בעברית לאיסוף הצעות מחקר, שיתופי פעולה, בקשות השתתפות וחומרים תומכים בתהליך דיגיטלי ברור.",
+    "description": "תבניות המחקר של Formy עוזרות למוסדות אקדמיים, צוותי מחקר ויוזמות חדשנות לאסוף הצעות, בקשות וחומרי רקע בטפסים דיגיטליים ברורים. אפשר להתאים כל תבנית לתהליך הבדיקה, לצרף קבצים, ולחבר כל פנייה להמשך טיפול, סינון ואישורים."
+  },
+  "reservation_forms": {
+    "name": "טפסי שריון מקום",
+    "slug": "reservation_forms",
+    "meta_title": "פשטו את ניהול ההזמנות עם Formy",
+    "meta_description": "מחפשים דרך פשוטה לנהל הזמנות? גלו איך תבניות טפסי הזמנת המקום של Formy מייעלות את תהליך ההזמנה. התאימו את הטופס, אספו פרטי הזמנה ותיהנו מהתראות במייל, הטמעה ואינטגרציות שימושיות.",
+    "description": "מתכננים אירוע או מנהלים הזמנות? Formy מציעה תבניות לטפסי הזמנת מקום שמפשטות את כל התהליך. בין אם אתם מנהלים מלון, מסעדה או כל עסק אחר שמבוסס על הזמנות, תוכלו לאסוף פרטי הזמנה בקלות, לייעל את העבודה ולהשתמש ביכולות המתקדמות של Formy. התאימו את הטופס למיתוג שלכם, הטמיעו אותו באתר וחברו אותו לכלים כמו Slack ו-Discord דרך Zapier או webhooks. עם התראות במייל, התאמה מלאה, הגנה בסיסמה ועוד, ניהול ההזמנות נעשה הרבה יותר פשוט."
+  },
+  "sales_lead_capture_forms": {
+    "name": "טפסי לכידת לידים למכירות",
+    "slug": "sales_lead_capture_forms",
+    "meta_title": "Capture More Qualified Pipeline with Formy Sales Lead Capture Form Templates",
+    "meta_description": "Use Formy sales lead capture form templates to collect contact details, company information, budgets, and lead sources in one polished flow. Customize, embed, and connect your forms fast.",
+    "description": "Looking for a better way to capture sales leads? Formy's Sales Lead Capture Form Templates help teams collect the details they need to qualify inbound prospects faster, including contact information, company details, budget, lead source, and next-step context. Duplicate a template, tailor the fields to your funnel, and connect submissions to your CRM, automations, or notifications without starting from scratch."
+  },
+  "software_license_forms": {
+    "name": "טפסי רישוי תוכנה",
+    "slug": "software_license_forms",
+    "meta_title": "Manage Software License Requests with Formy's Templates",
+    "meta_description": "Use Formy's Software License Form Templates to collect software names, license types, request reasons, and approval context in one organized workflow.",
+    "description": "Formy's Software License Form Templates help IT, procurement, and operations teams collect structured requests for new software licenses, renewals, or additional seats. Duplicate a template, adapt it to your approval flow, and keep every request clear, trackable, and easy to process."
+  },
+  "sponsorship_forms": {
+    "name": "טפסי חסות",
+    "slug": "sponsorship_forms",
+    "meta_title": "פשטו את ניהול החסויות עם התבניות של Formy",
+    "meta_description": "תבניות טפסי החסות של Formy הן פתרון מצוין למפיקי אירועים, עמותות ועסקים שמחפשים ספונסרים. צרו טפסים מותאמים, ייעלו את תהליך הבקשה ונצלו יכולות כמו מיתוג, התראות במייל ואינטגרציות.",
+    "description": "מחפשים דרך נוחה לנהל חסויות? תבניות טפסי החסות של Formy נועדו לפשט את כל התהליך. הן מתאימות למפיקי אירועים, ארגונים ללא מטרות רווח ועסקים שמחפשים ספונסרים. תוכלו ליצור טפסי חסות מותאמים, לאסוף מידע חשוב ממממנים פוטנציאליים, לייעל את תהליך הבקשה וליהנות מיכולות חזקות כמו מיתוג מלא, הגנה בסיסמה, הטמעה באתר והתראות במייל. המשיבים יקבלו גם הם אישור במייל, ועם אינטגרציות ל-Slack, Discord וכלים נוספים תוכלו לנהל תקשורת ואוטומציה בצורה חלקה. כך Formy עוזרת לכם להפוך חסויות לתהליך מסודר ויעיל."
+  },
+  "subscription_forms": {
+    "name": "טפסי הצטרפות למינוי",
+    "slug": "subscription_forms",
+    "meta_title": "שדרגו את ניהול המנויים עם Formy",
+    "meta_description": "פשטו את תהליך המנוי עם תבניות טפסי המנוי של Formy. אספו פרטי מנוי בקלות, התאימו את הטפסים למותג ותיהנו מאינטגרציות שיחסכו לכם עבודה.",
+    "description": "רוצים לאסוף מנויים בצורה פשוטה ויעילה? תבניות טפסי המנוי של Formy מתאימות לכל מי שצריך לרכז פרטי מנוי, בין אם מדובר בניוזלטר, אתר חברות או שירות אונליין. עם התראות במייל, מיתוג מותאם ואינטגרציות עם כלים פופולריים, Formy עוזרת לכם לייעל את תהליך ההרשמה למנוי. בחרו תבנית, התאימו אותה לצרכים שלכם וגלו איך ניהול המנויים הופך פשוט יותר."
+  },
+  "survey_templates": {
+    "name": "טפסי סקר",
+    "slug": "survey_templates",
+    "meta_title": "צרו סקרים שמניעים תגובה עם אוסף התבניות של Formy",
+    "meta_description": "תבניות טפסי הסקר של Formy נבנו כדי להפוך את יצירת הסקרים למהירה ופשוטה יותר. מסקרי שביעות רצון ועד מחקרי שוק, Formy מספקת פלטפורמה אינטואיטיבית וגמישה לבניית סקרים אפקטיביים.",
+    "description": "רוצים לאסוף משוב ותובנות שבאמת אפשר לפעול לפיהן? תבניות טפסי הסקר של Formy יעזרו לכם ליצור ולהפיץ סקרים בקלות. בין אם אתם עורכים סקרי שביעות רצון לקוחות, משוב עובדים או מחקרי שוק, Formy מספקת תבניות אינטואיטיביות וגמישות שמקצרות את הדרך לתוצאות. עם בונה הטפסים בקוד פתוח שלנו ויכולות כמו התראות במייל, מיתוג מותאם אישית ואינטגרציות עם כלים פופולריים, תוכלו לבנות סקרים מקצועיים ולהפיק מהם ערך אמיתי."
+  },
+  "technical_support_forms": {
+    "name": "טפסי תמיכה טכנית",
+    "slug": "technical_support_forms",
+    "meta_title": "Manage Support Requests Faster with Formy's Technical Support Form Templates",
+    "meta_description": "Use Formy's Technical Support Form Templates to collect issue details, contact information, attachments, and troubleshooting context in one organized workflow.",
+    "description": "Need a better way to collect technical support requests? Formy's Technical Support Form Templates help teams capture issue details, contact information, supporting files, and troubleshooting context in a consistent format. Duplicate a template, customize the fields for your product or service, and streamline support intake with branding, notifications, and integrations."
+  },
+  "telecommuting_forms": {
+    "name": "טפסי עבודה מרחוק",
+    "slug": "telecommuting_forms",
+    "meta_title": "מייעלים עבודה מרחוק עם התבניות של Formy",
+    "meta_description": "עוברים לעבודה מרחוק? גלו את תבניות טפסי העבודה מרחוק של Formy, אספו מידע חיוני, שפרו את התקשורת ותיהנו מהתראות במייל, מיתוג מותאם ואינטגרציה עם כלים כמו Slack ו-Discord.",
+    "description": "מעבירים את הצוות לעבודה מרחוק? Formy מציעה תבניות טפסים לעבודה מרחוק שמקלות על המעבר. תוכלו לאסוף מידע חיוני מהעובדים, לשפר את התקשורת ולוודא שהתהליך מתבצע בצורה חלקה. Formy, בונה טפסים בקוד פתוח, מספקת טפסים מותאמים, התראות במייל, מיתוג ואינטגרציות עם כלי שיתוף פעולה כמו Slack ו-Discord. כך אפשר לתמוך במעבר לעבודה מרחוק בצורה מסודרת, ברורה ויעילה."
+  },
+  "testimonial_forms": {
+    "name": "טפסי המלצות ועדויות",
+    "slug": "testimonial_forms",
+    "meta_title": "",
+    "meta_description": "",
+    "description": ""
+  },
+  "tracking_forms": {
+    "name": "טפסי מעקב",
+    "slug": "tracking_forms",
+    "meta_title": "טפסי מעקב ויומני עבודה דיגיטליים בעברית | Formy",
+    "meta_description": "גלו תבניות לטפסי מעקב בעברית: יומן עבודה דיגיטלי, מעקב שעות ומשימות, דוחות שטח ותיעוד ביקורים בתהליך דיגיטלי נוח למילוי מהנייד.",
+    "description": "תבניות המעקב של Formy עוזרות לקבלנים, אנשי שטח, טכנאים, מנהלי עבודה וצוותי אחזקה לתעד עבודה יומית, שעות, משימות ותקלות במקום פנקסי נייר. התחילו מיומן עבודה דיגיטלי, התאימו את השדות לתהליך שלכם, וחברו כל דיווח להמשך מעקב, חיוב, תיעוד והתראות."
+  },
+  "training_forms": {
+    "name": "טפסי הדרכה ופיתוח",
+    "slug": "training_forms",
+    "meta_title": "טפסי הדרכה ופיתוח למיפוי צרכים, רישום ומשוב | Formy",
+    "meta_description": "גלו תבניות לטופסי הדרכה ופיתוח בעברית למיפוי צרכי למידה, רישום להכשרות ואיסוף משוב בתהליך דיגיטלי ברור ונוח.",
+    "description": "תבניות ההדרכה והפיתוח של Formy עוזרות לצוותי משאבי אנוש, למידה ופיתוח ומנהלים לאסוף צרכי הכשרה, רישום לסדנאות ומשוב אחרי הדרכות בטפסים דיגיטליים ברורים. התאימו כל תבנית לתהליך הפנימי שלכם, שתפו אותה בקלות וחברו את ההגשות לאישורים, להתראות ולהמשך טיפול."
+  },
+  "vendor_registration_forms": {
+    "name": "טפסי רישום ספקים",
+    "slug": "vendor_registration_forms",
+    "meta_title": "טפסי רישום ספקים לקליטת ספקים דיגיטלית | Formy",
+    "meta_description": "גלו תבניות לטופסי רישום ספקים בעברית לאיסוף פרטי חברה, איש קשר, סוג עסק ומסמכים בתהליך מסודר לצוותי רכש ותפעול.",
+    "description": "מחפשים דרך מסודרת לקלוט ספקים חדשים? עם תבניות טפסי רישום הספקים של Formy אפשר לאסוף פרטי חברה, אנשי קשר, מסמכי רישוי ונתוני עסק בתהליך דיגיטלי ברור, ממותג ונוח למילוי. התאימו את הטופס לדרישות הרכש שלכם, שתפו אותו עם ספקים חדשים וחברו את ההגשות לאישורים, להתראות ולהמשך טיפול."
+  },
+  "volunteer_forms": {
+    "name": "טפסי התנדבות",
+    "slug": "volunteer_forms",
+    "meta_title": "פשטו גיוס מתנדבים עם תבניות טפסי ההתנדבות של Formy",
+    "meta_description": "תבניות טפסי ההתנדבות של Formy הן פתרון מצוין לארגונים שרוצים לייעל את גיוס המתנדבים. צרו טפסים מותאמים, שלבו מיתוג, וקבלו יכולות חזקות כמו התראות במייל, אינטגרציות והגנה על הטפסים.",
+    "description": "מחפשים לגייס מתנדבים? Formy מציעה תבניות טפסי התנדבות שמקלות עליכם לנהל את התהליך מהשלב הראשון. התבניות נועדו לעזור לכם לאסוף מידע ממתנדבים פוטנציאליים, לייעל את הגיוס וליהנות מהיכולות החזקות של Formy. תוכלו להתאים ולמתג את הטפסים, לקבל התראות במייל על כל הגשה חדשה, להתחבר לכלים כמו Slack ו-Discord ואפילו להגן על הטפסים בסיסמה. כך יוצרים חוויית הגשה נעימה למועמדים ותהליך ניהול פשוט וברור לצוות שלכם."
+  },
+  "voting_forms": {
+    "name": "טפסי הצבעה",
+    "slug": "voting_forms",
+    "meta_title": "פשטו את תהליך ההצבעה עם תבניות טפסי ההצבעה של Formy",
+    "meta_description": "מצאו את הפתרון המתאים לצורכי ההצבעה שלכם עם תבניות טפסי ההצבעה של Formy. צרו טפסים גמישים לאיסוף קולות, דעות ומשוב, ותיהנו מהיכולות החזקות של Formy.",
+    "description": "רוצים לאסוף קולות ודעות בצורה פשוטה? תבניות טפסי ההצבעה של Formy כאן כדי לעזור. בין אם אתם מנהלים בחירות, עורכים סקר או מבקשים משוב, תוכלו להשתמש בתבניות ידידותיות שמפשטות את כל התהליך. עם בונה הטפסים בקוד פתוח של Formy אפשר להתאים ולמתג את הטפסים באופן מלא, ליהנות מהתראות במייל, הטמעה באתר, דומיינים מותאמים אישית ואינטגרציות עם כלים כמו Slack ו-Discord דרך Zapier או webhooks. אפשר גם להגן על הטפסים בסיסמה ולהוסיף CAPTCHA. בנוסף אפשר למלא טפסים מראש, להגדיר מגבלות הגשה, לאפשר עריכה ולבנות טפסים מרובי עמודים. כך חוויית ההצבעה נעשית חכמה, בטוחה ונוחה יותר."
+  },
+  "warranty_forms": {
+    "name": "טפסי אחריות",
+    "slug": "warranty_forms",
+    "meta_title": "טפסי אחריות בעברית לרישום מוצרים ומעקב שירות | Formy",
+    "meta_description": "תבניות טפסי אחריות של Formy מאפשרות לאסוף דגם, מספר סידורי, תאריך רכישה ופרטי לקוח בתהליך מקצועי.",
+    "description": "מחפשים דרך מסודרת לנהל אחריות למוצרים? עם תבניות טפסי האחריות של Formy אפשר לאסוף פרטי לקוח, דגם, מספר סידורי, תאריך רכישה ואסמכתאות בתהליך ברור. התאימו את הטופס למדיניות השירות שלכם, פרסמו עמוד שנראה אמין ומקצועי, וחברו את ההגשות להמשך טיפול בלי להתחיל מאפס."
+  },
+  "wedding_forms": {
+    "name": "טפסי חתונה",
+    "slug": "wedding_forms",
+    "meta_title": "פשטו את תכנון החתונה עם תבניות טפסי החתונה של Formy",
+    "meta_description": "תבניות טפסי החתונה של Formy הופכות את תכנון החתונה לפשוט יותר. אספו RSVP, נהלו פרטי אורחים ושלחו הזמנות בקלות, עם טפסים מותאמים, מוגנים ונוחים להטמעה באתר החתונה.",
+    "description": "לתכנן חתונה יכול להיות פשוט יותר ממה שחשבתם. תבניות טפסי החתונה של Formy נועדו במיוחד למי שמארגנים את היום הגדול ורוצים לנהל הכול בצורה מסודרת. תוכלו לאסוף RSVP, לנהל פרטי אורחים ולשלוח הזמנות בקלות. בונה הטפסים שלנו כולל אפשרויות התאמה למיתוג ולסגנון האירוע, הגנה בסיסמה, הטמעה באתר החתונה והתראות במייל כדי שלא תפספסו אף תגובה. כך תהליך תכנון החתונה הופך נעים, ברור ומאורגן יותר."
+  },
+  "workshop_forms": {
+    "name": "טפסי סדנאות",
+    "slug": "workshop_forms",
+    "meta_title": "",
+    "meta_description": "",
+    "description": ""
+  }
+}

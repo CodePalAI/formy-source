@@ -1,0 +1,328 @@
+{
+  "schema": 1,
+  "he": {
+    "name": "תבנית לטופס אישור קריאת מדיניות משאבי אנוש",
+    "short_description": "אספו אישור דיגיטלי על קבלת נהלי החברה, קריאת מדיניות HR והבנתה בטופס שמסייע לקליטה, לעדכוני נהלים ולעמידה בתהליכי ציות.",
+    "description": "<h1>טופס אישור קריאת מדיניות משאבי אנוש</h1><p>תבנית זו מיועדת לצוותי משאבי אנוש, People Operations, הנהלה ומובילי ציות שרוצים לתעד בצורה מסודרת שעובדים קיבלו, קראו והבינו נהלים או מסמכי מדיניות חשובים. במקום לרדוף אחרי מיילים, חתימות ידניות או גיליונות מעקב מפוזרים, אפשר לרכז בטופס אחד את פרטי העובד או העובדת, המסמך שאושר, גרסת המדיניות, תאריך האישור ושאלות פתוחות שדורשות המשך טיפול.</p><h2>מתי ולמה להשתמש בתבנית</h2><p>כדאי להשתמש בטופס הזה בתקופת קליטה, בעת פרסום ספר נהלים חדש, בעדכון קוד אתי, בריענון נהלי אבטחת מידע, במדיניות עבודה מרחוק או בכל מצב שבו חשוב להחזיק תיעוד ברור לכך שהעובדים עודכנו. טופס דיגיטלי מסודר חוסך מעקב ידני, מפחית חוסרים במידע ומספק נקודת אמת אחת שאפשר לחזור אליה בזמן ביקורת, בדיקה פנימית או ניהול שוטף.</p><h2>למי התבנית מתאימה</h2><p>התבנית מתאימה למנהלי HR, לצוותי משאבי אנוש, ל-People Ops, לאחראי ציות, למנהלי אדמיניסטרציה ולראשי צוותים שצריכים לאסוף אישורי קריאה והבנה של נהלי חברה. היא יעילה במיוחד בארגונים שצומחים מהר, פועלים בכמה מחלקות או מעדיפים להחליף תהליך מבוסס מיילים בזרימה דיגיטלית מסודרת, ברורה ונוחה למעקב.</p><h2>אילו פרטים חשוב לאסוף בטופס כזה</h2><p>ברוב המקרים כדאי לכלול שם מלא, אימייל ארגוני, מחלקה, מספר עובד או מזהה פנימי, את המסמך או המדיניות שאושרו, גרסת המדיניות, תאריך האישור ותיבת סימון המאשרת שהמסמך נקרא והובן. כדאי להשאיר גם שדה להערות או שאלות, כדי שהעובד או העובדת יוכלו לבקש הבהרה לפני שהנושא נסגר מבחינת HR.</p><h2>למה כדאי להפעיל את הטופס הזה ב-Formy</h2><p>עם Formy אפשר לקחת את התבנית הזו, להתאים אותה לשפה הארגונית שלכם, להוסיף מיתוג, ליישר הכול לחבר את ההגשות להתראות, לאישור מנהל או למערכת תיעוד פנימית. אם אתם מחפשים דרך מקצועית להפעיל טופס אישור מדיניות עובדים בעברית בלי לפתח תהליך מאפס, זו נקודת פתיחה חזקה שמשפרת גם תפעול וגם חוויית משתמש.</p>",
+    "questions": [
+      {
+        "question": "מתי נכון להשתמש בטופס אישור קריאת מדיניות משאבי אנוש?",
+        "answer": "כדאי להשתמש בו בכל פעם שעובדים צריכים לאשר שקיבלו מסמך חשוב: ספר נהלים, קוד אתי, מדיניות אבטחת מידע, נהלי עבודה מרחוק, נהלי הטרדה ומניעת התנכלות או כל עדכון מדיניות אחר. הטופס מתאים במיוחד לקליטה, לריענון תקופתי ולעדכונים רוחביים בארגון."
+      },
+      {
+        "question": "למה לא מספיק לשלוח את המדיניות במייל ולבקש תשובה חוזרת?",
+        "answer": "כי מיילים יוצרים תהליך לא אחיד שקשה לעקוב אחריו. טופס מסודר אוסף את כל הפרטים באותה מתכונת, מצמצם חוסרים במידע, מאפשר מעקב נוח יותר, ומספק תיעוד ברור שאפשר לחפש ולבדוק בהמשך לפי עובד, מחלקה או מסמך."
+      },
+      {
+        "question": "אילו נהלים או מסמכים אפשר לנהל דרך התבנית הזאת?",
+        "answer": "אפשר להשתמש בה עבור ספר נהלים לעובדים, קוד אתי, מדיניות פרטיות ואבטחת מידע, נהלי עבודה מהבית, נהלי נוכחות, נהלי בטיחות, מסמכי ציות או כל מסמך פנימי שדורש אישור קריאה והבנה מצד העובדים."
+      },
+      {
+        "question": "למי התבנית הזו מתאימה במיוחד?",
+        "answer": "התבנית מתאימה לצוותי HR, People Ops, אדמיניסטרציה, ציות ומנהלים שרוצים להפסיק לנהל אישורי קריאה ידנית. היא טובה במיוחד לארגונים שצריכים תהליך עקבי, ברור ונוח להרחבה לכל מחלקה או מחזור קליטה."
+      },
+      {
+        "question": "האם אפשר לאפשר לעובדים לשאול שאלות או לבקש הבהרה לפני האישור?",
+        "answer": "כן. מומלץ להשאיר שדה הערות או שאלות, כדי שכל עובד או עובדת יוכלו לציין נקודות לא ברורות, לבקש הסבר נוסף או להעלות הסתייגות לפני שהאישור נסגר. כך משפרים גם את התיעוד וגם את איכות ההטמעה של המדיניות."
+      },
+      {
+        "question": "למה כדאי להשתמש ב-Formy כדי להפעיל את הטופס הזה?",
+        "answer": "Formy מאפשרת לקחת תבנית מוכנה, להתאים אותה מהר למיתוג ולשפה הארגונית שלכם, ולחבר כל אישור להמשך טיפול מסודר. כך אפשר להעלות תהליך מקצועי לאוויר מהר יותר, בלי להתחיל מפיתוח או מגיליונות ידניים."
+      }
+    ],
+    "structure": {
+      "layout_rtl": true,
+      "title": "טופס אישור קריאת מדיניות משאבי אנוש",
+      "description": "<p>מלאו את הטופס כדי לאשר שקיבלתם, קראתם והבנתם את מסמך המדיניות הרלוונטי.</p>",
+      "submit_button_text": "שליחת האישור",
+      "re_fill_button_text": "שליחת אישור נוסף",
+      "submitted_text": "<p>תודה, האישור שלכם נקלט בהצלחה והועבר לתיעוד מול צוות משאבי האנוש.</p>",
+      "properties": [
+        {
+          "name": "פתיח הטופס",
+          "align": "right",
+          "content": "<h1>טופס אישור קריאת מדיניות משאבי אנוש</h1><p>מלאו את הפרטים כדי לאשר שקיבלתם, קראתם והבנתם את מסמך המדיניות המתאים, ולאפשר ל-HR לשמור תיעוד מסודר וברור.</p>"
+        },
+        {
+          "name": "שם מלא",
+          "placeholder": "למשל: נועה לוי"
+        },
+        {
+          "name": "אימייל ארגוני",
+          "placeholder": "name@company.co.il"
+        },
+        {
+          "name": "מחלקה",
+          "placeholder": "למשל: תפעול"
+        },
+        {
+          "name": "מספר עובד/ת",
+          "placeholder": "למשל: EMP-2048"
+        },
+        {
+          "help": "בחרו את הנהל, ספר ההדרכה או מסמך המדיניות שאותם קיבלתם ואישרתם.",
+          "name": "איזו מדיניות אתם מאשרים?",
+          "placeholder": "בחרו מסמך מדיניות",
+          "select": {
+            "options": [
+              {
+                "name": "ספר נהלים לעובד/ת"
+              },
+              {
+                "name": "קוד אתי והתנהגות"
+              },
+              {
+                "name": "מדיניות עבודה מרחוק"
+              },
+              {
+                "name": "מדיניות פרטיות ואבטחת מידע"
+              },
+              {
+                "name": "מדיניות מניעת הטרדה והתנכלות"
+              }
+            ]
+          }
+        },
+        {
+          "help": "אפשר לציין מספר גרסה, חודש פרסום או מזהה פנימי של המסמך כדי לשמור תיעוד מדויק יותר.",
+          "name": "גרסת המדיניות",
+          "placeholder": "למשל: v2026.1"
+        },
+        {
+          "help": "בחרו את התאריך שבו עברתם על המסמך ואישרתם את תוכנו.",
+          "name": "תאריך האישור"
+        },
+        {
+          "help": "יש לכם שאלה, בקשת הבהרה או הערה לצוות HR? כתבו אותה כאן כדי שנוכל לחזור אליכם בצורה מסודרת.",
+          "name": "שאלות או הערות ל-HR",
+          "placeholder": "כתבו כאן שאלה, הבהרה נדרשת או הערה נוספת"
+        },
+        {
+          "help": "סימון התיבה מהווה אישור לכך שקיבלתם, קראתם והבנתם את המדיניות שסומנה בטופס.",
+          "name": "אני מאשר/ת שקיבלתי, קראתי והבנתי את המדיניות המסומנת לעיל"
+        }
+      ]
+    }
+  },
+  "fallback": {
+    "id": 176,
+    "slug": "hr-policy-acknowledgment-form-template",
+    "name": "HR Policy Acknowledgment Form Template",
+    "short_description": "Collect employee confirmation of policy receipt, review, and understanding with a clear digital acknowledgment form for HR teams.",
+    "description": "<h1>HR Policy Acknowledgment Form</h1><p>This template helps HR teams document that employees received, reviewed, and understood important workplace policies through one clean digital workflow. Instead of tracking acknowledgments through email chains, signed PDFs, or separate spreadsheets, you can collect the policy selected, version, acknowledgment date, employee details, and any follow-up questions in one place.</p><h2>Why and when to use this form</h2><p>Use this form during onboarding, annual policy refresh cycles, handbook rollouts, compliance updates, or whenever a company needs a reliable record that employees were informed about a policy change. A dedicated acknowledgment form reduces follow-up work, keeps documentation organized, and makes it easier to respond during audits or internal reviews.</p><h2>Who this template is for</h2><p>This template is useful for HR teams, people operations, compliance leads, office managers, and department heads that need employees to confirm receipt of handbooks, codes of conduct, data-security rules, remote-work expectations, or anti-harassment policies. It is especially helpful for growing teams that want a more consistent process than email-based confirmations.</p><h2>What to collect in an HR policy acknowledgment form</h2><p>A strong policy acknowledgment form usually includes the employee name, work email, department, employee ID, the policy being acknowledged, the policy version or release date, the acknowledgment date, and a confirmation statement. Adding a comment field also gives employees a clear place to raise questions before the form reaches HR.</p><h2>Why build this form in Formy</h2><p>With Formy, you can duplicate this template, adapt the wording to your internal policy language, keep the flow fully branded and-ready, and connect submissions to your approval or recordkeeping process. If you need a faster way to launch an HR policy acknowledgment form in Hebrew without rebuilding the structure from scratch, this template gives you a strong production-ready starting point.</p>",
+    "image_url": "/img/templates/photo-1454165804606-c3d57bc86b40.jpg",
+    "cover_image_url": null,
+    "types": [
+      "authorization_forms"
+    ],
+    "industries": [
+      "human_resources_forms"
+    ],
+    "related_templates": [
+      "employee-feedback-and-satisfaction-survey-template",
+      "employee-onboarding-form-template",
+      "training-and-development-needs-assessment-form-template",
+      "employee-exit-interview-form-template",
+      "leave-request-form-template"
+    ],
+    "questions": [
+      {
+        "question": "מתי צוותי HR צריכים להשתמש בטופס אישור מדיניות?",
+        "answer": "כדאי להשתמש בו כאשר עובדים צריכים לאשר שקיבלו וקראו נהלים, חוברת עובד, עדכון מדיניות, קוד התנהגות, הנחיות אבטחת מידע או כל מסמך פנימי שמצריך תיעוד אישור."
+      },
+      {
+        "question": "למה לא להסתפק במייל עם בקשה לאישור?",
+        "answer": "טופס ייעודי יוצר תיעוד נקי, אחיד וקל לחיפוש. הוא מפחית מעקב ידני אחרי תשובות, מרכז חתימות או אישורים במקום אחד ומקל על ביקורת פנימית, במיוחד בארגונים עם הרבה עובדים או כמה סניפים."
+      },
+      {
+        "question": "לאילו נהלים התבנית מתאימה?",
+        "answer": "אפשר להשתמש בה לחוברת עובד, מדיניות עבודה מהבית, פרטיות ואבטחת מידע, מניעת הטרדה, קוד אתי, נהלי בטיחות, עדכוני הטבות וכל מדיניות שבה חשוב לקבל אישור מסודר מהעובדים."
+      },
+      {
+        "question": "מי מרוויח מתהליך אישור כזה?",
+        "answer": "צוותי משאבי אנוש, People Operations, מנהלים, צוותי ציות ומנהלי מחלקות מרוויחים מתיעוד אחיד וברור. גם העובדים מקבלים תהליך פשוט שבו ברור על מה הם מאשרים ומה ניתן לשאול או להעיר."
+      },
+      {
+        "question": "האם אפשר לאסוף גם שאלות מהעובדים?",
+        "answer": "כן. מומלץ להוסיף שדה הערות שבו עובדים יכולים לבקש הבהרה, להעלות שאלה או לסמן נושא שדורש המשך טיפול. כך האישור לא רק מתועד אלא גם פותח ערוץ ברור לתקשורת מול HR."
+      },
+      {
+        "question": "למה כדאי לבנות את הטופס ב-Formy?",
+        "answer": "Formy מאפשרת להקים טופס אישור מדיניות, להתאים שדות וחתימות לתהליך הארגוני, ולשתף קישור עם עובדים. כך אפשר לקבל אישורים מסודרים בלי לנהל מעקב ידני מסורבל."
+      }
+    ],
+    "structure": {
+      "color": "#64748b",
+      "title": "HR Policy Acknowledgment Form",
+      "description": "<p>Please complete this form to confirm that you received, reviewed, and understood the policy listed below.</p>",
+      "properties": [
+        {
+          "id": "hr-policy-acknowledgment-header",
+          "help": "",
+          "name": "Form Header",
+          "type": "nf-text",
+          "width": "full",
+          "hidden": false,
+          "content": "<h1>HR Policy Acknowledgment Form</h1><p>Please complete this acknowledgment so HR can document that you received and reviewed the relevant policy.</p>",
+          "required": false,
+          "placeholder": ""
+        },
+        {
+          "id": "hr-policy-acknowledgment-full-name",
+          "help": "",
+          "name": "Full Name",
+          "type": "text",
+          "width": "1/2",
+          "hidden": false,
+          "required": true,
+          "multi_lines": false,
+          "placeholder": "Enter your full name",
+          "generates_uuid": false,
+          "max_char_limit": 250,
+          "hide_field_name": false,
+          "show_char_limit": false
+        },
+        {
+          "id": "hr-policy-acknowledgment-work-email",
+          "help": "",
+          "name": "Work Email",
+          "type": "email",
+          "width": "1/2",
+          "hidden": false,
+          "required": true,
+          "placeholder": "Enter your work email",
+          "max_char_limit": 320
+        },
+        {
+          "id": "hr-policy-acknowledgment-department",
+          "help": "",
+          "name": "Department",
+          "type": "text",
+          "width": "1/2",
+          "hidden": false,
+          "required": true,
+          "multi_lines": false,
+          "placeholder": "For example: Operations",
+          "generates_uuid": false,
+          "max_char_limit": 250,
+          "hide_field_name": false,
+          "show_char_limit": false
+        },
+        {
+          "id": "hr-policy-acknowledgment-employee-id",
+          "help": "",
+          "name": "Employee ID",
+          "type": "text",
+          "width": "1/2",
+          "hidden": false,
+          "required": false,
+          "multi_lines": false,
+          "placeholder": "For example: EMP-2048",
+          "generates_uuid": false,
+          "max_char_limit": 120,
+          "hide_field_name": false,
+          "show_char_limit": false
+        },
+        {
+          "id": "hr-policy-acknowledgment-policy-document",
+          "help": "Choose the policy or handbook you are acknowledging.",
+          "name": "Policy Document",
+          "type": "select",
+          "width": "full",
+          "hidden": false,
+          "select": {
+            "options": [
+              {
+                "id": "employee-handbook",
+                "name": "Employee Handbook"
+              },
+              {
+                "id": "code-of-conduct",
+                "name": "Code of Conduct"
+              },
+              {
+                "id": "remote-work-policy",
+                "name": "Remote Work Policy"
+              },
+              {
+                "id": "privacy-security-policy",
+                "name": "Privacy and Data Security Policy"
+              },
+              {
+                "id": "anti-harassment-policy",
+                "name": "Anti-Harassment Policy"
+              }
+            ]
+          },
+          "required": true,
+          "placeholder": "Select a policy",
+          "without_dropdown": false
+        },
+        {
+          "id": "hr-policy-acknowledgment-policy-version",
+          "help": "Add the version number, release month, or internal reference if relevant.",
+          "name": "Policy Version",
+          "type": "text",
+          "width": "1/2",
+          "hidden": false,
+          "required": false,
+          "multi_lines": false,
+          "placeholder": "For example: v2026.1",
+          "generates_uuid": false,
+          "max_char_limit": 120,
+          "hide_field_name": false,
+          "show_char_limit": false
+        },
+        {
+          "id": "hr-policy-acknowledgment-date",
+          "help": "Select the date on which you reviewed the policy.",
+          "name": "Acknowledgment Date",
+          "type": "date",
+          "width": "1/2",
+          "hidden": false,
+          "required": true,
+          "with_time": false,
+          "placeholder": ""
+        },
+        {
+          "id": "hr-policy-acknowledgment-comments",
+          "help": "Use this space for questions, clarification requests, or notes for HR.",
+          "name": "Questions or Comments",
+          "type": "text",
+          "width": "full",
+          "hidden": false,
+          "required": false,
+          "multi_lines": true,
+          "placeholder": "Add any question or note for the HR team",
+          "generates_uuid": false,
+          "max_char_limit": 1000,
+          "hide_field_name": false,
+          "show_char_limit": true
+        },
+        {
+          "id": "hr-policy-acknowledgment-confirmation",
+          "help": "Tick the box to confirm that you received, reviewed, and understood the selected policy.",
+          "name": "I confirm that I received, reviewed, and understood the policy listed above",
+          "type": "checkbox",
+          "width": "full",
+          "hidden": false,
+          "required": true,
+          "placeholder": null
+        }
+      ],
+      "re_fillable": false,
+      "use_captcha": false,
+      "redirect_url": null,
+      "submitted_text": "<p>Thank you. Your acknowledgment has been recorded successfully and shared with the HR team.</p>",
+      "uppercase_labels": false,
+      "submit_button_text": "Submit Acknowledgment",
+      "re_fill_button_text": "Submit Another Acknowledgment"
+    },
+    "publicly_listed": true,
+    "creator_id": null,
+    "share_url": "https://formy.co.il/templates/hr-policy-acknowledgment-form-template",
+    "is_new": false,
+    "from_prod": false
+  },
+  "local_order": 92
+}

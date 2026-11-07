@@ -1,0 +1,166 @@
+{
+  "seo": [
+    {
+      "title": "פרוטוקול פתיחת חשבון משותף - תבנית טופס בעברית להורדה ולמילוי",
+      "description": "תבנית לפרוטוקול פתיחת חשבון בנק משותף בעברית: פרטי בעלי החשבון, מטרת החשבון, זכויות חתימה, אופן קבלת החלטות וחתימה דיגיטלית. העתיקו, התאימו ופרסמו בדקות.",
+      "keywords": "פרוטוקול פתיחת חשבון משותף, פרוטוקול פתיחת חשבון בנק משותף, טופס פתיחת חשבון משותף, פתיחת חשבון בנק משותף, הסכם חשבון משותף, חשבון משותף לזוג, חשבון בנק משותף לזוג, חשבון משותף לבני זוג, חשבון משותף עסקי, חשבון משותף לשותפים, זכויות חתימה בחשבון משותף, הסכם בין בעלי חשבון משותף, טופס פתיחת חשבון בנק משותף לדוגמה, תבנית פרוטוקול חשבון משותף, חשבון משותף למשפחה, פרוטוקול פתיחת חשבון בנק לחברה, פרוטוקול פתיחת חשבון לחברה, פרוטוקול דירקטוריון פתיחת חשבון בנק, מורשי חתימה בחשבון חברה, פרוטוקול פתיחת חשבון ועד בית, פרוטוקול פתיחת חשבון בנק ועד בית, שילובי חתימה בחשבון משותף",
+      "canonical": "/templates/joint-account-opening-form-template",
+      "ogImage": null,
+      "ogType": "article",
+      "robots": null,
+      "breadcrumbs": [
+        {
+          "name": "בית",
+          "url": "/"
+        },
+        {
+          "name": "templates_page.breadcrumb_templates",
+          "url": "/templates"
+        },
+        {
+          "name": "תבנית לפרוטוקול פתיחת חשבון משותף",
+          "url": "/templates/joint-account-opening-form-template"
+        }
+      ]
+    }
+  ],
+  "scripts": [
+    {
+      "key": "template-webpage-jsonld",
+      "json": {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "@id": "https://formy.example/templates/joint-account-opening-form-template#webpage",
+        "url": "https://formy.example/templates/joint-account-opening-form-template",
+        "name": "פרוטוקול פתיחת חשבון משותף - תבנית טופס בעברית להורדה ולמילוי",
+        "headline": "תבנית לפרוטוקול פתיחת חשבון משותף",
+        "description": "תבנית לפרוטוקול פתיחת חשבון בנק משותף בעברית: פרטי בעלי החשבון, מטרת החשבון, זכויות חתימה, אופן קבלת החלטות וחתימה דיגיטלית. העתיקו, התאימו ופרסמו בדקות.",
+        "inLanguage": "he-IL",
+        "keywords": "פרוטוקול פתיחת חשבון משותף, פרוטוקול פתיחת חשבון בנק משותף, טופס פתיחת חשבון משותף, פתיחת חשבון בנק משותף, הסכם חשבון משותף, חשבון משותף לזוג, חשבון בנק משותף לזוג, חשבון משותף לבני זוג, חשבון משותף עסקי, חשבון משותף לשותפים, זכויות חתימה בחשבון משותף, הסכם בין בעלי חשבון משותף, טופס פתיחת חשבון בנק משותף לדוגמה, תבנית פרוטוקול חשבון משותף, חשבון משותף למשפחה, פרוטוקול פתיחת חשבון בנק לחברה, פרוטוקול פתיחת חשבון לחברה, פרוטוקול דירקטוריון פתיחת חשבון בנק, מורשי חתימה בחשבון חברה, פרוטוקול פתיחת חשבון ועד בית, פרוטוקול פתיחת חשבון בנק ועד בית, שילובי חתימה בחשבון משותף",
+        "isPartOf": {
+          "@id": "https://formy.example/#website"
+        },
+        "publisher": {
+          "@id": "https://formy.example/#organization"
+        },
+        "mainEntity": {
+          "@id": "https://formy.example/templates/joint-account-opening-form-template#template"
+        }
+      }
+    },
+    {
+      "key": "template-creative-work-jsonld",
+      "json": {
+        "@context": "https://schema.org",
+        "@type": "CreativeWork",
+        "@id": "https://formy.example/templates/joint-account-opening-form-template#template",
+        "name": "תבנית לפרוטוקול פתיחת חשבון משותף",
+        "description": "תבנית לפרוטוקול פתיחת חשבון בנק משותף בעברית: פרטי בעלי החשבון, מטרת החשבון, זכויות חתימה, אופן קבלת החלטות וחתימה דיגיטלית. העתיקו, התאימו ופרסמו בדקות.",
+        "inLanguage": "he-IL",
+        "url": "https://formy.example/templates/joint-account-opening-form-template",
+        "mainEntityOfPage": {
+          "@id": "https://formy.example/templates/joint-account-opening-form-template#webpage"
+        },
+        "isPartOf": {
+          "@id": "https://formy.example/#website"
+        },
+        "publisher": {
+          "@id": "https://formy.example/#organization"
+        },
+        "dateModified": "2026-09-01T09:00:00+03:00"
+      }
+    },
+    {
+      "key": "template-faq-jsonld",
+      "json": {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "@id": "https://formy.example/templates/joint-account-opening-form-template#faq",
+        "inLanguage": "he-IL",
+        "isPartOf": {
+          "@id": "https://formy.example/#website"
+        },
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "מתי כדאי להשתמש בפרוטוקול פתיחת חשבון משותף?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "כדאי למלא אותו לפני פתיחת חשבון בנק משותף, בעת צירוף שותף לחשבון קיים, או בכל מצב שבו יותר מאדם אחד מנהל כסף יחד. הפרוטוקול הופך הסכמות בעל פה למסמך ברור ומחייב כבר בתחילת הדרך."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "מה חשוב לכלול בטופס פרוטוקול פתיחת חשבון בנק משותף?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "פרוטוקול איכותי כולל את פרטי בעלי החשבון, שם הבנק והסניף, מטרת פתיחת החשבון, זכויות החתימה, אופן קבלת ההחלטות, מגבלות משיכה ופעולה, דרך לטיפול במחלוקות, הסכמות נוספות ותאריך תחילה עם אישור כל הצדדים."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "template-joint-account-howto-jsonld",
+      "json": {
+        "@context": "https://schema.org",
+        "@type": "HowTo",
+        "@id": "https://formy.example/templates/joint-account-opening-form-template#how-to-joint-account-protocol",
+        "name": "איך מכינים פרוטוקול לפתיחת חשבון בנק משותף",
+        "description": "ארבעה צעדים להפיכת ההסכמות שלפני פתיחת חשבון בנק משותף לפרוטוקול דיגיטלי ברור בעברית: שיחה פתוחה בין הצדדים, הגדרת זכויות חתימה ואופן קבלת החלטות, מילוי הטופס וחתימה דיגיטלית של כל בעלי החשבון.",
+        "inLanguage": "he-IL",
+        "mainEntityOfPage": {
+          "@id": "https://formy.example/templates/joint-account-opening-form-template#webpage"
+        },
+        "totalTime": "PT15M",
+        "tool": [
+          {
+            "@type": "HowToTool",
+            "name": "תבנית פרוטוקול פתיחת חשבון משותף של Formy"
+          },
+          {
+            "@type": "HowToTool",
+            "name": "דפדפן בנייד או במחשב"
+          }
+        ],
+        "supply": [
+          {
+            "@type": "HowToSupply",
+            "name": "פרטי כל בעלי החשבון: שם מלא ומספר תעודת זהות"
+          },
+          {
+            "@type": "HowToSupply",
+            "name": "שם הבנק והסניף שבו נפתח החשבון"
+          },
+          {
+            "@type": "HowToSupply",
+            "name": "הסכמות על מטרת החשבון, זכויות חתימה ומגבלות משיכה"
+          }
+        ],
+        "step": [
+          {
+            "@type": "HowToStep",
+            "name": "מנהלים שיחה פתוחה ומגדירים ציפיות",
+            "text": "לפני פתיחת החשבון, שבו יחד והעלו ציפיות, גבולות ושאלות: מי בעלי החשבון, מה מטרת החשבון ואיך תרצו לנהל אותו. שיחה כנה בשלב הזה מונעת אי הבנות בהמשך."
+          },
+          {
+            "@type": "HowToStep",
+            "name": "מגדירים זכויות חתימה ואופן קבלת החלטות",
+            "text": "קבעו מי רשאי לחתום, האם נדרשת חתימה משותפת, מהן מגבלות המשיכה ואיך מתקבלות החלטות. הגדרה מדויקת של הכללים היא הלב של הפרוטוקול."
+          },
+          {
+            "@type": "HowToStep",
+            "name": "ממלאים את הפרוטוקול הדיגיטלי בעברית",
+            "text": "העתיקו את התבנית, התאימו את השדות והניסוח למצב שלכם, ומלאו את פרטי בעלי החשבון, מטרת החשבון, זכויות החתימה, המגבלות ודרך הטיפול במחלוקות."
+          },
+          {
+            "@type": "HowToStep",
+            "name": "אוספים חתימה דיגיטלית ושומרים את הפרוטוקול",
+            "text": "אספו חתימה דיגיטלית מכל בעלי החשבון, שמרו את הפרוטוקול במקום נגיש ושמרו היסטוריית גרסאות. כך יש לכם נקודת ייחוס מסודרת שאפשר לחזור אליה בכל שלב."
+          }
+        ]
+      }
+    }
+  ],
+  "links": []
+}
