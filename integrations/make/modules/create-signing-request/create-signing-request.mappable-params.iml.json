@@ -1,0 +1,62 @@
+[
+    {
+        "name": "workspaceId",
+        "label": "Workspace",
+        "type": "select",
+        "required": true,
+        "options": {
+            "store": "rpc://listWorkspaces",
+            "nested": [
+                {
+                    "name": "formId",
+                    "label": "Document",
+                    "type": "select",
+                    "required": true,
+                    "help": "The form must be set up for signing. A form with no signing step will be rejected.",
+                    "options": {
+                        "store": "rpc://listForms",
+                        // Both depend on the document: the signer's address
+                        // goes into one of its email fields, and the answers
+                        // are picked from its own field list.
+                        "nested": [
+                            {
+                                "name": "email",
+                                "label": "Signer email",
+                                "type": "email",
+                                "required": true,
+                                "help": "Where the signing link is sent. In the document's signing round, the step for this person must take its recipient from an email field of the form: Formy writes this address into that field. A step with a fixed address still goes to its own address."
+                            },
+                            {
+                                "name": "data",
+                                "label": "Prefilled answers",
+                                "type": "array",
+                                "help": "Values the document opens with, already filled and not editable by the signer. The field list comes from the document itself; a key that matches no field is rejected rather than ignored.",
+                                "spec": {
+                                    "label": "Answer",
+                                    "type": "collection",
+                                    "spec": [
+                                        {
+                                            "name": "key",
+                                            "label": "Field",
+                                            "type": "select",
+                                            "required": true,
+                                            "options": {
+                                                "store": "rpc://listFormFields"
+                                            }
+                                        },
+                                        {
+                                            "name": "value",
+                                            "label": "Value",
+                                            "type": "any"
+                                        }
+                                    ]
+                                },
+                                "labels": { "add": "Add an answer" }
+                            }
+                        ]
+                    }
+                }
+            ]
+        }
+    }
+]

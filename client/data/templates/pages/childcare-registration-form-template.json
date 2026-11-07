@@ -1,0 +1,90 @@
+{
+  "schema": 1,
+  "slug": "childcare-registration-form-template",
+  "intro": "טופס רישום לגן, למעון יום או לצהרון הוא בקשה שההורים שולחים למסגרת: פרטי הילד, ההורים וקשר לחירום, מועד התחלה וימים בשבוע. בתבנית של Formy הבקשה לא שומרת מקום ואין בה תשלום, ומידע רפואי עובר בטופס נפרד. רישום לגן ילדים רשמי נעשה ברשות המקומית.",
+  "page_sections": [
+    {
+      "id": "childcare-registration-who",
+      "name": "למי מתאים הטופס",
+      "description": "גן פרטי, מעון, משפחתון וצהרון, ולא הרישום הרשמי ברשות המקומית."
+    },
+    {
+      "id": "childcare-registration-fields",
+      "name": "מה ההורים ממלאים",
+      "description": "פרטי הילד וההורים, קשר לחירום, מועד התחלה וימים."
+    },
+    {
+      "id": "childcare-registration-not-collected",
+      "name": "מה לא נאסף",
+      "description": "בלי תעודת זהות, כתובת ופרטים רפואיים, ומה מעון יום שומר בתיק המעון."
+    },
+    {
+      "id": "childcare-registration-payment",
+      "name": "דמי רישום ותשלום",
+      "description": "אין תשלום בטופס; קישור לעמוד התשלום שלכם בעמוד התודה."
+    },
+    {
+      "id": "childcare-registration-after",
+      "name": "אחרי השליחה",
+      "description": "הטבלה, ההתראות, השיבוץ אצלכם ורישום ילד נוסף."
+    },
+    {
+      "id": "childcare-registration-privacy",
+      "name": "פרטיות ותקופת שמירה",
+      "description": "הודעת הפרטיות ומחיקה אוטומטית של בקשות ישנות."
+    }
+  ],
+  "sources": [
+    {
+      "title": "חוק לימוד חובה (תיקון מס׳ 35), התשע\"ו-2016, ספר החוקים 2573: בסעיף 3(א) לחוק, \"בגיל 3 עד 5\"",
+      "url": "https://fs.knesset.gov.il/20/law/20_lsr_348523.pdf",
+      "publisher": "הכנסת",
+      "accessed": "2026-11-06"
+    },
+    {
+      "title": "הודעה 0362: הרישום לגני ילדים ולבתי ספר יסודיים לקראת שנת הלימודים תשפ\"ז",
+      "url": "https://apps.education.gov.il/Mankal/Hodaa.aspx?siduri=361",
+      "publisher": "משרד החינוך",
+      "accessed": "2026-11-06"
+    },
+    {
+      "title": "נוהל רישוי מעונות יום לפעוטות, יולי 2023",
+      "url": "https://meyda.education.gov.il/files/MinhalRishuyBakaraAchifa/rishoy/daycare/daycare-kicensing-proc.pdf",
+      "publisher": "משרד החינוך",
+      "accessed": "2026-11-06"
+    },
+    {
+      "title": "הוראת קבע 0042: התנהלות מוסדות החינוך והצהרונים לשם הבטחת בריאותם של תלמידים הסובלים מאלרגיות למוצרי מזון",
+      "url": "https://apps.education.gov.il/Mankal/Horaa.aspx?siduri=51",
+      "publisher": "משרד החינוך",
+      "accessed": "2026-11-06"
+    },
+    {
+      "title": "הוראת קבע 0382: הצהרת בריאות שנתית והנחיות להיעדרויות תלמידים ממוסד החינוך מטעמים רפואיים",
+      "url": "https://apps.education.gov.il/Mankal/Horaa.aspx?siduri=482",
+      "publisher": "משרד החינוך",
+      "accessed": "2026-11-06"
+    },
+    {
+      "title": "חוק הגנת הפרטיות, התשמ\"א-1981, סעיף 11: ההודעה למי שמתבקש למסור מידע (נוסח עדכני ליום 11.10.2026)",
+      "url": "https://www.nevo.co.il/law_html/law00/71631.htm",
+      "publisher": "נבו",
+      "accessed": "2026-11-06"
+    },
+    {
+      "title": "חוק הגנת הפרטיות (תיקון מס׳ 13), התשפ\"ד-2024, ספר החוקים 3287",
+      "url": "https://fs.knesset.gov.il/25/law/25_lsr_4810658.pdf",
+      "publisher": "הכנסת",
+      "accessed": "2026-11-06"
+    }
+  ],
+  "keywords": [
+    "טופס רישום לגן",
+    "טופס רישום לגן פרטי",
+    "טופס פרטים אישיים לגן",
+    "טופס רישום למעון יום",
+    "טופס הרשמה לצהרון",
+    "טופס הרשמה למשפחתון"
+  ],
+  "last_reviewed": "2026-11-06"
+}

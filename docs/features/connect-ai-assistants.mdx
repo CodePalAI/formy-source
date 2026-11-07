@@ -1,0 +1,159 @@
+---
+title: "Connect AI Assistants"
+description: "Connect Claude, ChatGPT, Cursor, VS Code or Claude Code to Formy, choose what each one may do, and disconnect at any time."
+---
+
+Formy works with AI assistants over the Model Context Protocol (MCP). Once an
+assistant is connected, you can ask it in plain language to list your forms,
+explain what a form asks, or read and summarize the responses you allowed. You
+choose what it may access, down to single forms and fields, and you publish
+forms yourself in Formy.
+
+Creating and editing drafts, unpublishing and trashing from an assistant are
+built but not yet switched on (checked 2026-10-16), so today an assistant only
+reads. The connections page shows the requests you can try right now, and offers
+draft creation only once your assistant can actually do it. An assistant can ask
+to prepare an export of up to 500 completed responses; it waits for your
+approval in Formy (your password, plus a two-factor code if you use one), and
+the file is kept for an hour and is available only to the connection that asked
+for it. To download a spreadsheet yourself, export from the responses table.
+
+The public page for customers is
+[`https://formy.co.il/features/ai-assistants`](https://formy.co.il/features/ai-assistants).
+
+In your account settings, open **AI connections (MCP)** and click **Manage
+connections**, or go straight to
+[`https://formy.co.il/settings/mcp`](https://formy.co.il/settings/mcp). The page
+walks through each assistant step by step, updates on its own when the
+connection is approved, and lists every connection with its access afterwards.
+
+Every assistant uses the same server address:
+
+```text
+https://formy.co.il/mcp
+```
+
+No API key is needed. Each assistant opens a Formy window where you sign in and
+choose what it may read (see [Approving access](#approving-access-in-formy)).
+
+## Claude (web, desktop and mobile)
+
+Custom connectors work on every Claude plan; Free is limited to one
+([Anthropic](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp),
+read 2026-10-16).
+
+1. Open [Claude's Connectors page](https://claude.ai/customize/connectors)
+   (**Customize** → **Connectors**).
+2. Click **+ Add**, then **Add custom connector**.
+3. Name it **Formy**, paste the server address and click **Continue**.
+4. Review the authentication Claude detected and click **Continue**. Under
+   **OAuth client**, keep **Use Claude's published identity (Recommended)**, then
+   click **Add**.
+5. Sign in to Formy in the window that opens (or click **Connect** next to Formy)
+   and approve access.
+6. In a chat, click **+**, choose **Connectors** and turn Formy on.
+
+On Claude Team or Enterprise, an organization owner adds Formy once under
+[Organization settings → Connectors](https://claude.ai/admin-settings/connectors);
+each member then clicks **Connect**.
+
+## ChatGPT
+
+ChatGPT connects custom MCP servers on the web only, not in the mobile app.
+Full MCP is available on Business and Enterprise/Edu workspaces; on Business
+only admins and owners can add a server, and on Enterprise/Edu admins can let
+selected members do it. On Pro, ChatGPT connects for reading only, which covers
+everything Formy's connection does today. The Plugins flow no longer needs
+developer mode
+([OpenAI: Connecting custom MCP servers in ChatGPT](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt),
+read 2026-10-16).
+
+1. Go to [Plugins](https://chatgpt.com/plugins), click **+** and choose **Add custom MCP server**.
+2. Name it **Formy**, paste the server address under **Connection** and choose
+   **OAuth** authentication.
+3. Tick **I understand and want to continue** in the risk warning and click
+   **Create as a plugin**.
+4. Sign in to Formy and approve access.
+5. In a new chat, type **@** and choose Formy.
+
+ChatGPT warns before you add a custom MCP server. That is expected.
+
+## Cursor
+
+On the connections page, **Add to Cursor** opens Cursor with Formy ready to
+install. Click **Install**, then **Connect** next to Formy, and approve access in
+the browser. To add it by hand, put this in `~/.cursor/mcp.json`:
+
+```json
+{
+  "mcpServers": {
+    "formy": { "url": "https://formy.co.il/mcp" }
+  }
+}
+```
+
+## VS Code (GitHub Copilot Chat)
+
+On the connections page, **Add to VS Code** opens VS Code with Formy ready to
+install. Click **Install**, click **Allow** when VS Code asks to sign in, and
+approve access in the browser. Use it from Copilot Chat in Agent mode. From a
+terminal instead:
+
+```bash
+code --add-mcp '{"name":"formy","type":"http","url":"https://formy.co.il/mcp"}'
+```
+
+## Claude Code
+
+```bash
+claude mcp add --transport http formy https://formy.co.il/mcp
+```
+
+Inside Claude Code, type `/mcp`, choose **formy**, then **Authenticate**, and
+approve access in the browser.
+
+## Approving access in Formy
+
+Whichever assistant you connect, it opens the same Formy window, **Connect an
+application to Formy**. Sign in if asked, check that the account shown is the one
+you want to connect, and click **Review the connection request**. Then:
+
+1. Choose what the assistant can see: **Forms only** (form names, questions and
+   fields, no responses) or **Forms and responses**.
+2. Choose the forms: keep **Only the forms I tick** and tick them, or choose every
+   form in the workspace, including forms created later. If you belong to several
+   workspaces, pick the workspace first.
+3. Read the one-line summary of what the assistant will be able to read, and click
+   **Authorize this connection**. Formy returns you to the assistant.
+
+No form is ticked for you, and nothing is granted until you approve. Either choice
+is read-only: the assistant cannot change, publish, delete or send anything.
+
+**Advanced settings** opens the full editor: choose each permission separately,
+limit a form to specific fields, include several workspaces, or replace an existing
+connection. There you review the exact access and confirm it before approving.
+**Technical details about this request** shows the application's registered
+identifier and callback, when the request expires, and the exact access the simple
+choice grants. The request expires after 10 minutes; reloading the page or switching
+Formy accounts cancels it, and you start again from the assistant.
+
+## Managing a connection
+
+Every connection appears on the connections page with when it was approved, when
+it was last used, when its consent expires, and exactly what it may access.
+**Reduce access** narrows it (the assistant then has to be approved again);
+**Disconnect** stops all future work through it. Disconnecting does not undo
+anything already done.
+
+To read response values, an assistant needs both **Read respondent submissions**
+and **Read sensitive data within the selected boundaries**; **Forms and responses**
+grants both, along with **Read aggregated submission data**. It gets every field of
+the forms you chose, or only the fields you selected under **Advanced settings**. Password fields, uploaded files, signatures and IP
+addresses are never returned. A consent lasts 90 days; after 7 days without use,
+and in any case after 30 days, the assistant asks you to sign in and approve
+again. Only the assistants listed above can connect; others (Gemini, Microsoft
+Copilot, Perplexity) are refused when they try to sign in.
+
+MCP complements Formy's Make.com and webhook integrations: an assistant works
+with Formy when you ask it to, while Make.com reacts to events such as a new
+submission.

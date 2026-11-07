@@ -1,0 +1,554 @@
+---
+title: "MCP form lifecycle implementation"
+description: "Native lifecycle producers, exact frozen revisions, dependency exclusions, and remaining release gates."
+---
+
+This is an implementation matrix, not a tool registration list. Canonical
+operation IDs, variants, risk classifications, and grants remain in
+`api/resources/mcp/operations/forms.php`. A schema, adapter, or exposure class
+does not make an operation available to MCP clients.
+
+The shared [form-definition revision boundary](/development/form-definition-revisions)
+is enforced for existing native writers. MCP lifecycle coverage is narrower:
+restricted `forms.trash` and draft-only `forms.visibility` producers use real
+native operations and ledger approval flows. The separate
+[blank creation profile](/development/mcp-blank-creation) uses the native creator
+and a direct, durable admission rather than an approval shortcut.
+`FormTrashTool::ready()`, `FormUnpublishTool::ready()` and `FormCreateTool::ready()`
+evaluate their exact installed dependencies through
+`FormLifecycleReadiness`; the native authority, public resource and admission
+defaults remain off, and the module list remains empty. There is no production fallback
+to direct mutation, a fake approval receipt, or a controller invoked with a
+fabricated request.
+
+## Capability matrix
+
+"Not implemented" means there is no executable lifecycle adapter for the listed
+variants. Native browser/REST functionality is not evidence of MCP support.
+"Conditional readiness" means the bounded native producer checks its installed
+dependencies. It does not mean your deployment, ingress or delegated authority
+is qualified.
+
+| Canonical operation | Variants | Current implementation and remaining work |
+| --- | --- | --- |
+| `forms.create` | `blank`, `explicit_structure`, `template` | `blank` has a direct-only implementation with conditional readiness: canonical native defaults, existing whole-workspace grants, a real initializer-owned newborn Result scope, captured callback context and durable cross-consent creation claims. Source qualification is separate from deployment availability. `explicit_structure` and `template` remain unimplemented; there is no initializer approval renderer. |
+| `forms.duplicate` | `draft_without_delivery` | Not implemented. Requires a real source revision, inert draft/identity mapping, no credential or recipient copying, and reviewed creation callbacks. The existing native duplicate can copy integrations and is not this adapter. |
+| `forms.move` | `workspace_move` | Not implemented. Requires source and destination grants/Gates, both workspace locks, destination entitlements/capacity, and complete dependency/credential-location review. |
+| `forms.visibility` | `publish`, `draft` | `draft` has conditional readiness: shared native unpublish, genuine approval, atomic frozen selections, closed previews and recorded outcomes. It requires actual native capability, private save-safety hooks, a reviewed queue and operator-notification configuration. `publish` is not implemented: verification/capacity and customer publication email journeys require separate review. |
+| `forms.availability` | `open_close`, `schedule`, `submission_limit`, `captcha`, `signer_verification`, `refill`, `editability`, `allowed_access`, `set_experience.require_signer_identity_verification`, `set_experience.use_captcha`, `set_experience.re_fillable`, `set_experience.max_submissions_count` | Not implemented. Requires variant-specific semantic previews and access/recipient/dependency review. There are no invented `forms.pause` or `forms.close` aliases. |
+| `forms.organize` | `pin`, `unpin`, `move`, `tag` | Not implemented. Requires approved frozen scope and native outcomes. Preserve the existing distinction between operational pin/folder changes and definition-revision-bearing tag changes. |
+| `forms.trash.list` | `creator_trash` | Not implemented. Must retain creator-scoped trash visibility rather than exposing every workspace member's trash. |
+| `forms.trash` | `single`, `trash` | Conditional readiness. Atomic selections of 1-25 explicit forms; whole-form grants, exact native revisions, genuine fresh approval, durable-v1 authority and closed results. Native integration and journey topology remain fenced. Unlike unpublish, trash does not require the form-save safety queue or operator mail configuration. |
+| `forms.restore` | `single`, `selected`, `all_trashed` | Not implemented. Must freeze "all," review restored public availability and timestamp-matched integration revival, and recheck entitlements/capacity. |
+| `forms.purge` | `single`, `selected`, `empty_trash` | Not implemented. Requires record-bound tombstone authority after the Form disappears, exact irreversible cascades/storage effects and durable outcomes. A fabricated Form or workspace-wide status fallback is forbidden. |
+| `forms.history.read` | `versions`, `snapshot`, `diff` | `versions` has a separate reviewed metadata-only read adapter with the native history entitlement. `snapshot` and `diff` are not implemented; never return raw password-bearing snapshots. |
+| `forms.history.restore` | `version_restore` | Not implemented. Requires the exact immutable version and current form revision, canonical validation/entitlements, and complete routing/privacy/field consequences. |
+| `forms.bulk.preview` | `replace`, `notice`, `undo` | Not implemented. Requires bounded, pure, field-authorized semantic previews of the exact frozen set, not execution of native jobs or chat callbacks. |
+| `forms.bulk.replace` | `text_replace`, `supported_field_settings` | Not implemented. Requires genuine approval and durable-v1 per-item authority, exact revisions, and truthful partial/cancellation outcomes. |
+| `forms.bulk.notice` | `add_notice` | Not implemented. Requires the same frozen/live-change and durable per-item guarantees. |
+| `forms.bulk.undo` | `run_restore`, `conflict_reporting` | Not implemented. Must restore only unchanged supported batch revisions, preserve intervening edits, and report conflicts. Undo cannot recall prior deliveries. |
+| `forms.import.structured` | `typeform`, `tally`, `google_forms`, `fillout` | Not implemented. Requires bounded local converters, full canonical validation, inert drafts and the initialize/creation-callback prerequisites; no arbitrary URL fetch. |
+| `forms.import.remote` | `typeform_url`, `tally_url`, `fillout_url`, `google_forms_oauth` | Not implemented; canonical availability remains `legacy_unwired`. Requires owned provider authority, constrained egress, durable effects and initialization semantics. |
+| `forms.import.documents` | `pdf`, `image`, `batch` | Not implemented. Requires frozen owned uploads, exact provider transmission/cost/quota review, durable per-item outcomes and initialization semantics. |
+| `forms.sharing.read` | `public_link`, `admin_link`, `inline_embed`, `popup_embed`, `prefill`, `qr`, `social_share` | Not implemented. Requires trusted-origin, escaped, closed projections; no personal signed links or secret/sensitive prefill through structure grants. |
+| `forms.sharing.rotate` | `uuid`, `slug` | Not implemented. Requires exact proposed link identity, current revision, fresh link-breakage approval and dependency review. |
+
+Other authoring, privacy, template, notification and assistance families are not
+implicitly covered by this matrix.
+
+## Production assembly without exposure
+
+The production entry point is
+`App\Service\Mcp\Lifecycle\FormLifecycleModule::register(Container): array`,
+an instance method returning a `list<McpOperationTool>`. It returns the native
+trash, draft-unpublish and blank-creation tools, in that order:
+
+```php
+use App\Service\Mcp\Lifecycle\FormLifecycleModule;
+
+$tools = (new FormLifecycleModule())->register($container);
+```
+
+The caller must already bind shared instances of `OperationRegistry`,
+`OperationSchemaRegistry`, `OperationAdapters`, `McpOperationPolicies`, and
+`ApprovalPreviewContracts`. Missing, wrong-type or transient registries fail
+before registration. The three operation/schema profiles must match their exact
+canonical contracts; a broader visibility schema is not accepted.
+
+All candidates pass the existing registries' real validation and duplicate
+checks on staged copies before any shared registry is changed. Existing
+lifecycle class bindings or registrations are rejected, not replaced. Successful
+registration preserves the original shared registry identities and binds each
+tool, adapter, policy and preview to the same concrete instance used by those
+registries. Repeated registration is an error, not an implicit reset.
+Creation also binds one shared `NativeFormInitialization`,
+`FormCreationDiscovery` and `FormCreationClaims` instance. The initializer
+resolves the existing native creator and root service; discovery resolves the
+existing live credential validator. These are not substitute authorization
+implementations.
+
+Registration performs no database/domain operation, event dispatch, queued
+work or network request. It does not install routes, providers, configuration,
+operation-record policies, worker bootstrap or SDK dispatch. The readiness helper
+retains the registrar's exact shared registry/schema and concrete instance
+identities. It resolves the actual boot-bound native capability when you query
+readiness, not the unavailable placeholder registered before ordinary provider
+boot.
+
+The separate [application/worker bootstrap](/development/mcp-read-runtime) invokes
+this registrar when you explicitly select `form_lifecycle` in
+`FORMY_MCP_OPERATION_MODULES`. That list defaults to empty. The bootstrap installs
+the original historical formats and record policy. Pausing new admission retains
+those registrations; it does not qualify native capability or authorize a
+lifecycle action.
+
+The lifecycle test helpers invoke this same production registrar rather than
+maintaining a test-only construction path. `McpFormLifecycleModuleTest` covers
+inert assembly, exact identity, missing/mismatched dependencies, late-profile
+conflicts without partial registration and preservation of unrelated core
+policies, adapters and previews. A missing native capability or private execution
+binding keeps all three producers unavailable. Unpublish and creation additionally check the real
+`FormSaved`, `JobQueueing` and `JobFailed` safety listeners, the finite queue
+visibility guard and native operator-mail configuration. These checks do not
+resolve providers, send mail or queue work. They do not require the separate
+`draft_authoring` module.
+Creation additionally checks the installed claim table, required columns and
+unique namespace/key index, and the exact creation-listener wiring. Its
+readiness performs read-only schema-metadata queries; ordinary native capability
+checks and the two existing producers do not gain customer-data queries.
+
+### Initialization is not a fake revision
+
+An unsaved form has no Form ID or definition revision to freeze. Blank creation
+uses private proposal schema `2` with exactly
+`{type: "form_initialization", workspace_id, creation_key}`. It does not invent
+workspace revision `1`, compare timestamps or allocate a fake Form/account
+target. Its initializer owns the real savepoint and verifies the native insert
+before issuing a separate, lifetime-bound Result scope for that one new row.
+The parent's acquired read set is not expanded or relaxed.
+
+The profile binds real existing workspace identity, whole-workspace create
+authority, current native entitlements and the prepared blank definition.
+There is no approval path: an approval upgrade is refused until a real
+initializer renderer and reviewed profile exist. Template and import workflows
+do not inherit executable support from this blank-only seam. Existing-form
+operations continue to use actual form revisions.
+
+## Rooted native authority and retained outcomes
+
+The trash and unpublish policies implement the real `McpEntitlementPolicy`
+and `McpRetainedReadPolicy` contracts. Their adapters implement
+`RetainedResultAdapter`. Each declares `EntitlementProfile::FormDefinition`
+for the exact original workspace and 1-25 server-verified Form IDs. Frozen
+discovery rejects missing, extra, mismatched or relocated identities; it never
+substitutes the target's new workspace. These discovery hints grant no access.
+
+Enter through the common `McpAuthorityPhases`/ledger path. Native roots lock
+the actor and all server-derived entitlement owners in sorted User order,
+then the shared operator/global policy state, canonical OAuth Connection and
+Client, sorted Workspaces and Forms, and actual native facts. The core rechecks
+the target mapping and current authority under this prefix and holds it through
+the transaction. A plain transaction or a native root scope without the matching
+OAuth lifecycle binding cannot prepare or refresh these proposals.
+
+Preparation captures the actual active `EntitlementWitness` into the encrypted
+proposal. Approval, execution and retained content require that exact witness:
+native operator/global histories, workspace/owner histories and trial deadlines
+are not inferred from the form revision or an OAuth fingerprint. An owner
+entitlement change and reversal invalidates old content even when the form and
+OAuth authority are unchanged. The native deadline also caps the operation and
+approval horizon. New native admission is durable v1 only; missing-witness
+proposals are rejected, never upgraded by capturing current facts. Witnesses and
+native fact histories are not added to the closed browser preview or result.
+
+Retained reads use the separate policy and adapter hooks, not mutation
+preparation, refresh or dispatch. The core verifies the sealed original grant
+requirements and ANDs them with current action/disclosure/job grants, native
+authority, whole-form consent, the applicable native Gate, and
+current/historical/repeater field guards. Original required fields remain
+requirements even when later edits change the definition. Matching uses Form
+identity rather than the order in which the sealed grant sorts its targets.
+
+The trash policy explicitly permits its original same-workspace soft-deleted
+Form, including a colleague's originally live Form, and a later same-workspace
+native restoration. This does not widen new creator-only already-trashed
+previews. Unpublish retained content requires the same **live** Form. Both
+require current revision at least the recorded revision and return the exact
+historical outcome/ETag without rebasing or repeating the mutation. Metadata-only
+status separately checks current ownership, grants and real same-workspace
+object existence; it does not require the old content witness or return content.
+
+Use `OperationLedger::startDurableProjected` when you need the common
+`{receipt, approval, result}` admission/replay projection. It establishes
+committed versus pending state under the same real roots; adapters do not infer
+success from an in-memory Form or manufacture a null result after a failed read.
+Common app/worker installation and SDK dispatch remain separately owned and
+gated. A qualified `FormDefinition` capability satisfies only the native-profile
+part of readiness; it does not authorize either action or wider lifecycle
+variants. `SubmissionQuota` remains unsupported and is not a prerequisite for
+these two bounded producers.
+
+`McpFormLifecycleAuthorityTest` exercises actual v1 admission, prefix and witness
+requirements, frozen mappings, native history/expiry and historical results.
+`McpFormLifecycleAuthorityPostgresTest` observes independent lock overlap with
+real non-actor native entitlement writers at approval, result and projected
+replay in both orders. It also checks real PostgreSQL audit/database-queue
+callbacks, inert replay/no-op and complete rollback after a native save veto.
+Fixtures adopt their initial configuration before any admission in an isolated
+committed database; they do not retrofit stored proposal witnesses or fake roots.
+
+## Draft-only unpublish contract
+
+`UnpublishSchemas` and `UnpublishPreviewContract` define only
+`forms.visibility`, operation version `1`, variant `draft`. The input is the
+same explicit `{variant, workspace_id, targets, idempotency_key}` shape shown
+below, but the only accepted variant is `draft`. There must be 1-25 unique
+existing live Form IDs with exact positive `expected_revision` values, in one
+workspace. Validation sorts the frozen set; it cannot expand a filter or fetch
+replacement revisions. `publish`, close, restore, relocation and arbitrary
+settings are not this contract.
+
+This is a separate closed profile of `kind: "form_lifecycle"`, version `1`.
+A trash renderer is not sufficient. Preview binds the exact operation, literal
+title, workspace/form identity, expected revision, original visibility and
+transition for every target. Public or closed forms use `unpublish`; a form
+already in draft uses `no_op`. Counts must agree with those transitions. Only
+the preview belongs in proposal changes; hidden additional mutations are
+rejected.
+
+The required authority is the canonical `forms.publish` action and disclosure
+grants, explicit target-bound `operations.read`, whole-form consent and the
+current native **update** Gate. Current, removed and archived repeater fields
+remain inside the reviewed field scope, including their `ai_locked` guards.
+The definition change is only visibility: IDs, fields, versions, submissions,
+integrations and the first `published_at` value must remain unchanged.
+
+Changed previews have exactly these consequences, in this order:
+
+| Consequence | Meaning |
+| --- | --- |
+| `public_form_and_edit_links_unavailable` | Ordinary public form and editable-submission loaders reject a draft. This is not a claim to recall a request already admitted elsewhere. |
+| `preserves_submissions_versions_and_integrations` | Unpublishing is not deletion, restoration or replacement of retained data/configuration. |
+| `does_not_cancel_issued_signing_requests` | Issued signing requests retain their own token, status, expiry, snapshot and native policy checks; visibility is not signing cancellation. |
+| `does_not_recall_prior_deliveries` | Messages or data already delivered cannot be recalled. |
+| `other_links_and_jobs_keep_existing_access_checks` | There is no universal token revocation or promise that all old links keep working. For example, the fill-invite resolver may return its pointer while the ordinary public loader rejects the draft. |
+| `normal_platform_safety_checks` | Committed native saves retain the mandatory private platform safety lane; preview must never dispatch it. |
+
+No-op previews say only `no_change`. There are no user-directed effect intents,
+recipient/row selections, destination, monetary cost or quota use in this
+profile. A changed target increments its definition revision exactly once.
+A no-op preserves revision, timestamp and history without running native save
+callbacks; a stale precondition is never converted into an acceptable no-op.
+
+The plain result has `kind: "form_lifecycle_result"`, version `1`, the same
+operation/version/variant, `observation: "recorded"`, exact counts and
+`effect: "committed"`. Each item contains only workspace/form IDs, the frozen
+`previous_revision`, post-write `revision`, matching strong `etag`, and
+`unpublished` or `already_draft`. It has no current visibility or definition
+payload. The native `saved`/`unchanged` result profiles are distinct from the
+runtime's actual approval/admission envelope.
+
+This is an immutable, detached **recorded outcome**, not a claim that a form
+is still draft. Later ordinary edits or republishing must not rebase the result
+or repeat the old mutation. Reads still require current original action,
+disclosure, field and job authority over the same real live Form/workspace,
+with its current revision at least the recorded revision. Deleted and relocated
+targets require separate domain policy, not a generic `withTrashed` or
+workspace-wide authorization fallback.
+
+### Native operation, atomicity and qualification
+
+`FormLifecycleOperations::unpublish(User, Form, int)` is used by the existing
+dashboard `setVisibility` draft branch, native bulk `draft`, and
+`FormUnpublishAdapter`. It reuses `FormDefinitionOperations::locked` and the
+actual update Gate, rejects a deleted target, and changes only visibility.
+It does not call full-definition preparation, strip paid settings, evaluate
+activation capacity, set `published_at`, or invoke deletion/restoration
+callbacks. Existing publish branches and their entitlements are unchanged.
+The native signing-document invariant remains enforced before a changed save;
+preview uses that same pure guard rather than inventing a validator.
+
+The rooted ledger entry uses actual OAuth credentials, fresh browser
+verification and durable-v1 execution authority. Native owner/User and
+operator/global roots precede canonical OAuth lifecycle, workspace and ascending
+Form locks; the policy locks/rechecks real writable membership.
+Preparation and refresh validate the entire frozen set.
+Each native save rechecks its expected revision under those retained locks.
+A late native revision conflict becomes terminal `stale_proposal` with all
+domain writes, approval consumption and execution-grant creation rolled back.
+Cancelled native persistence is an explicit failure, never an `updated` result
+or a committed approval receipt. There is no refresh-and-retry over another
+writer.
+
+The bounded MCP selection is deliberately atomic. The existing native
+dashboard bulk route remains **partial**: each valid current/no-op item counts
+as handled, a stale item is reported in `failed`, and only successful items
+appear in its returned revision map. This extraction does not turn the native
+route into an asynchronous MCP job or change its response shape.
+
+Unlike trash, unpublish does not require integrations, signing steps or journey
+visits to be absent: there is no cascade to model. Regression cases retain
+submissions, versions, current/removed/repeater fields, integration configuration
+and journey storage, and exercise an already-issued signing link after unpublish.
+These tests do not claim that every other link or queued job remains usable.
+
+Actual database-queued callbacks verify scalar-only private form safety,
+canonical `form.visibility_changed` audit attribution, and no native safety
+jobs or form-change audit writes after no-op/rollback. The finite queue visibility guard remains
+mandatory. A configured customer publication automation is untouched by
+unpublish; a separate native first-publication positive control really opens
+its run. Neither an empty automation catalog nor suppressed events proves this
+boundary.
+
+`McpFormUnpublishPostgresTest` observes overlapping locks on independent
+connections for real REST replacement, dashboard draft, native bulk draft and
+shared-service writes against fresh approval, in both orders. It also covers
+the actual native role endpoint and native deletion in both orders. Retained
+outcomes reject lost/restored native role authority, relocated/deleted targets
+and an impossible regressed revision, while later ordinary same-scope edits
+and republishing leave the original detached recorded outcome intact.
+
+Schema and backend support alone do not expose the producer. The existing
+first-party renderer consumes this exact closed profile; deployment still
+requires the corresponding application, approval page, issuer and ingress
+composition. A missing native save-safety prerequisite makes unpublish
+unavailable without unnecessarily disabling trash.
+
+## Restricted native trash contract
+
+The input is a closed object:
+
+```json
+{
+  "variant": "single",
+  "workspace_id": 12,
+  "targets": [{ "form_id": 42, "expected_revision": 7 }],
+  "idempotency_key": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa"
+}
+```
+
+`single` requires exactly one target; `trash` accepts 1-25 unique targets in one
+workspace. Shape validation sorts IDs without fetching a revision or expanding
+a filter. No "all," wildcard, caller-supplied approval, or implicit rebase exists.
+
+The canonical action and disclosure grants, explicit target-bound
+`operations.read`, current workspace membership and native deletion Gate are
+required. Whole-form consent means workspace `forms: null`, or that exact
+selected form with `field_ids: null`. Enumerating all currently known fields is
+not whole-form authority. Preparation checks `ai_locked` and binds all current,
+removed and repeater-child identities, including archived children.
+
+Replay checks current native and retained-read authority instead of rerunning
+the old mutation. Mutable revision, deleted-state and dependency preconditions
+are checked during locked preparation and refresh, not used to reject an
+otherwise authorized historical outcome. A new no-op
+preview of an already-trashed form is creator-scoped. A permitted deletion of a
+colleague's originally non-trashed form can still replay its own result.
+
+`FormLifecycleOperations::trash(User, Form, int)` is also used by native single
+delete and dashboard bulk trash. It uses the authorized definition lock,
+checks the expected revision and calls the real model delete. An already-trashed
+target is an explicit no-op: no repeated cascade, revision increment or changed
+deletion timestamp. Result validation requires the actual revision increment for
+every `trashed` outcome; a vetoed model deletion cannot be reported as a successful
+change.
+
+### Pure, frozen preview
+
+`TrashPreviewContract` validates `kind: "form_lifecycle"`, version `1`, operation
+identity, the exact sorted targets/revisions, literal title and visibility,
+`trash` versus `no_op`, counts and fixed consequences. It binds to the actual
+`SemanticProposal`, not a model-authored summary. Changed previews disclose
+hidden forms, prevented submissions, preserved submissions/versions and the
+inability to recall prior deliveries. No-op previews say only `no_change`.
+
+There are no effect intents, recipient/row selections, destination, monetary
+cost or quota use in this restricted slice. Preview does not invoke providers,
+native deletion callbacks, queues or cleanup. Creating an approval ledger record
+is distinct from mutating the form.
+
+The empty quota list is not a claim that every native usage query stays constant.
+`PlanPolicy::signedSubmissionsUsed` selects non-trashed forms, so moving a form to
+trash can reduce its computed signed-document usage while preserving the signed
+rows and storage counter. Native restoration makes those rows count again. This
+preserves existing native behavior; it does not reserve quota, qualify the
+`SubmissionQuota` profile or authorize submission/storage mutations.
+
+The existing first-party UI supports this exact contract, including localized,
+literal-content handling. Unknown preview kinds remain rejected. Qualify the
+actual browser/issuer/ingress composition before production exposure; component
+rendering tests are not a live browser execution proof.
+
+### Closed persisted outcome
+
+`projectResult` returns plain `kind: "form_lifecycle_result"`, not a FormResource
+or a read/authoring receipt. Each item contains only workspace/form IDs,
+`previous_revision`, canonical `revision`, its matching strong `etag`, and
+`trashed` or `already_trashed`. Counts are exact and `effect` is `committed`.
+An entire selection commits atomically or rolls back; this slice does not claim
+partial asynchronous success.
+
+The shared schema registry has separate `saved`/`unchanged` **native result
+profiles** for validating this value. They are not runtime admission states.
+The common runtime owns the actual ledger-state `{receipt, approval, result}`
+envelope and genuine first-party continuation. Successful result validation
+binds the original input/proposal, never a newer live revision. If native restore
+later advances revision 8 to 9, replay still reports the original trash at 8 and
+does not trash the form again.
+
+### Native dependency exclusions and topology fences
+
+Forms with integrations, including soft-deleted integrations, active legacy
+Zapier hooks, signing steps or journey visits are rejected. Native deletion can
+disable integrations and erase journey rows/segments while scheduling durable
+blob cleanup; those are not harmless metadata changes.
+
+Both initial preparation and approval refresh enforce these exclusions. A
+post-native check in the same transaction also rolls back an unexpected
+integration cascade. The two legacy integration tables do **not** have actual
+Form foreign keys merely because their migrations use `foreignIdFor`.
+Unfenced create/restore/reparent writers can race an absence check.
+
+The post-native check is complementary rollback defense, **not a complete
+absence fence**. Current native integration topology writers use the shared
+User, Workspace, live Form prefix. `FormIntegrationParentLock` also holds the
+live parent through the complete model create or restore, including quiet
+methods. An insertion that waits behind deletion rereads the live parent and
+fails without attaching to a trashed form. Existing-model reparenting is
+explicitly rejected. The model invariant does not grant authorization or acquire
+a new User lock after a target; application entrypoints retain their native Gates.
+
+The inventory covers generic integration creation, Make/Zapier subscription,
+AI notification persistence, duplication, managed email-copy, SMS, and the legacy
+Zapier hook controller. Parent restoration's exact timestamp-matched
+query-builder cascade already runs under the Form root and remains unchanged.
+Independent PostgreSQL tests exercise both deletion/writer orders and insertion
+after the adapter's final check, with the parent held through the outer commit.
+Created integration handlers run only after that commit; native create responses
+refresh afterward to retain canonical callback results.
+
+This is not interception of arbitrary SQL. A deliberately unfenced legacy SQL
+insert during deletion proves atomic rollback and terminal stale handling, not
+permission to run old binaries concurrently. Deploy the matching web and worker
+code together and drain old workers before relying on topology fencing.
+Configuration or delivery-status changes to existing integrations do not become
+unnecessary form-definition revisions.
+
+Journey collection uses `JourneyParentLease`, before taking a Context lock. The
+existing HMAC parser authenticates form IDs for lock planning only; full current
+proof, privacy, route and native Gate checks still run under the retained live
+Form lease. Existing visit references are scoped to the presented Context,
+never its entire history. A Form FK alone is not a live-parent recheck after
+soft deletion.
+
+The prefix locks the actual actor and stored Context owner in ascending User
+order, then ascending shared Workspace and Form roots, then Context. The stored
+owner is only a serialization root, not a substitute visitor identity.
+Authenticated Context creation takes its actual User root before the new FK.
+This agrees with native account deletion's Users, Workspaces, Forms and Context
+cleanup order; no User lock is added after a target.
+
+The existing request limit stays at 50 events. The lease accepts at most 50
+signed proofs and 50 scoped visit references, hence at most 100 distinct Form
+and Workspace roots and two User roots. It checks root identity after workspace
+waits and Context acquisition, and verifies live parents before the callback.
+Workspace moves or Context association changes release and replan the complete
+prefix, at most three times **before** collection. An existing outer transaction
+gets a conflict rather than expanding its retained roots. Exhausted replans
+return 409 without a collection callback or partial event writes.
+
+Empty closure is a deliberately separate no-new-FK path: it does not expand
+historical forms. Cross-account conflict closes the Context before examining
+unrelated or malformed form references, retaining the existing committed
+revocation followed by 409. These paths are independently tested while a
+historical Form is locked. Visitor provenance, consent, payloads, proof expiry
+exceptions and site-only replay coverage do not change. Operational collection
+does not advance definition revisions.
+
+Independent PostgreSQL tests exercise an actual proof-validated visit paused
+immediately before INSERT, collection after final trash checks, both writer
+orders, native User/Form deletion, exact workspace-move replanning, changed
+Context ownership and bounded repeated moves. An admitted visit makes pending
+trash stale without cleanup; trash winning first makes the waiting collector
+reject its retired parent. Current web writers must be deployed together;
+arbitrary SQL or old unfenced collector binaries are not covered. These native
+fences do not by themselves qualify first-party or common MCP runtime
+composition.
+
+Admission uses `startDurable`, `DurableOperationAdapter` and an actual
+`McpExecutionPolicy`, not fabricated execution credentials or entitlement tables.
+Trash has no paid entitlement; its policy locks/rechecks native membership and
+uses the core's canonical actor/security/consent fences.
+
+A commit-time `StaleProposal` rolls native mutations, the execution grant and
+approval consumption back to the core savepoint. The still-pending operation
+and approval are then marked stale under retained canonical locks. The native
+integration-phantom regression verifies this actual outcome, not only its HTTP
+409 response.
+
+## Native callback boundaries
+
+Mandatory platform abuse review is a separate platform-authorized safety lane;
+it must not be disabled or treated as user-directed delivery. This does not
+authorize creation/publication emails or marketing conversion effects.
+`FormCreated` can queue configured `form.created` email journeys and a
+first-form conversion callback; first publication can start configured
+`form.published` journeys. A test-environment early return, no currently
+configured automation, or a model-supplied marketing-consent header is not a
+production effect boundary.
+
+The remaining adapters must preserve actual callbacks or bind their exact
+reviewed effects through the approved native seam. They must not suppress events,
+copy credentials, round-trip raw form resources, or treat a fake HTTP request as
+authorization.
+
+## Installed lifecycle qualification
+
+The maintained owned-PostgreSQL selector is:
+
+```bash
+php scripts/test-mcp-oauth-postgres.php --suite=native-lifecycle --backend=local
+```
+
+It selects `NativeEntitlementLifecycleInstallationTest` and
+`NativeEntitlementLifecycleCallbackTest`; CI runs the same selector in a
+separate isolated PostgreSQL step. The installation fixture supplies
+configuration before the ordinary first provider boot, uses the real migrated
+and advanced native policy state, and obtains its capability from `verifyAtBoot`.
+It installs only `form_lifecycle`, issues authority through real OAuth HTTP
+requests, and invokes the actual Kernel/SDK and first-party bind/password
+decision endpoints. It does not reconfigure canonical registries, inject a
+positive capability, fabricate an authority scope or insert an approved ledger
+record.
+
+The fixture extends the original native installation's form/grant/target inputs;
+its defaults still exercise draft authoring. The lifecycle cohort covers the
+three protocol eras, exact bounded selections, fresh and stale revisions, actual
+deleting vetoes, true no-ops, preserved native quota-query behavior, current and
+original retained authority, default-off controls and unchanged historical
+results. The six `--suite=form-revisions` selectors retain the independent writer,
+topology and after-commit regression proof.
+
+The callback cohort uses actual database jobs and an independent Laravel worker.
+Its provider-analysis and operator-alert paths use bounded simulated external
+transports. That qualifies the native handler, prompt, persistence, private job
+payload and notification path, **not** successful delivery to a real external
+provider or network. Merely draining a job with `spam.enabled=false`, or running
+its handler in `testing`/`e2e`, does not prove those paths.
+
+The maintained installation fixture now uses the managed client bootstrap before
+Auth resolution, explicit test-only empty-policy initialization, real dynamic
+client registration and the policy3 resource JWT profile. It verifies the wire
+claims and persisted client-policy provenance in addition to protected requests.
+Earlier component receipts remain evidence for their original issuer, not
+retroactive policy3 qualification. These managed-profile runs do not qualify
+CIMD network behavior, a real browser/client or deployed ingress.
+
+Keep production cutover separate: drain the complete web, worker, scheduler and
+webhook writer cohort; apply consistent migrations/configuration; enter
+maintenance; acknowledge the real drain and advance the native epoch; then restart
+the qualified cohort. The advance command cannot certify that you actually
+drained it. Do not retrofit old witnesses or treat an empty module list, paused
+admission, compiled capability or registrar identity as proof of that cutover.
+No default flag, native generation or additional lifecycle profile is enabled by
+this component.

@@ -1,0 +1,3134 @@
+openapi: 3.0.1
+info:
+    title: Formy API
+    description: >-
+        The Formy API: workspaces, forms, form integrations, signing requests and the
+        endpoints automation platforms use. Authenticate with a personal access token;
+        tokens, abilities and rate limits: https://formy.co.il/developers/api
+    version: 1.0.0
+servers:
+    - url: https://formy.co.il
+security:
+    - bearerAuth: []
+tags:
+    - name: Workspaces
+      description: Create and manage workspaces.
+    - name: Workspace Users
+      description: Manage users within a workspace.
+    - name: Forms
+      description: Manage and retrieve forms.
+    - name: Submissions
+      description: Access and manage form submissions.
+    - name: Integrations
+      description: Manage form integrations (webhooks) via API.
+    - name: Signing
+      description: Send documents out for signature with their values already filled in.
+    - name: Zapier
+      description: Legacy endpoints for the Zapier integration.
+    - name: Automation
+      description: >-
+          Provider-neutral endpoints for automation platforms and API clients.
+          Make's app uses these, and so can any HTTP caller holding a token.
+paths:
+    "/open/workspaces":
+        get:
+            tags:
+                - Workspaces
+            summary: List Workspaces
+            description: "List every workspace the token's owner belongs to, each with its members and their roles. Requires `workspaces-read` ability."
+            security:
+                - bearerAuth: []
+            responses:
+                "200":
+                    description: Successful
+                    content:
+                        application/json:
+                            schema:
+                                type: array
+                                items:
+                                    $ref: "#/components/schemas/Workspace"
+                "403":
+                    description: Forbidden
+    "/open/workspaces/create":
+        post:
+            tags:
+                - Workspaces
+            summary: Create Workspace
+            description: "Create a workspace. Subject to the plan's workspace limit — over it the call fails with a structured plan-limit payload rather than a plain refusal. Requires `workspaces-write` ability."
+            security:
+                - bearerAuth: []
+            requestBody:
+                required: true
+                content:
+                    application/json:
+                        schema:
+                            type: object
+                            required:
+                                - name
+                            properties:
+                                name:
+                                    type: string
+                                emoji:
+                                    type: string
+                                    description: Emoji or icon representing the workspace.
+            responses:
+                "200":
+                    description: Created
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+                                properties:
+                                    message:
+                                        type: string
+                                    workspace_id:
+                                        type: number
+                                    workspace:
+                                        $ref: "#/components/schemas/Workspace"
+                "403":
+                    description: Forbidden
+    "/open/workspaces/{workspaceId}":
+        put:
+            tags:
+                - Workspaces
+            summary: Update Workspace
+            description: "Update workspace name or icon. Requires `workspaces-write`."
+            security:
+                - bearerAuth: []
+            parameters:
+                - name: workspaceId
+                  in: path
+                  required: true
+                  schema:
+                      type: number
+            requestBody:
+                required: true
+                content:
+                    application/json:
+                        schema:
+                            $ref: "#/components/schemas/Workspace"
+            responses:
+                "200":
+                    description: Updated
+                    content:
+                        application/json:
+                            schema:
+                                $ref: "#/components/schemas/Workspace"
+                "403":
+                    description: Forbidden
+        delete:
+            tags:
+                - Workspaces
+            summary: Delete Workspace
+            description: "Permanently delete a workspace. **Not available to Personal Access Tokens.** This operation requires a signed-in session; a token receives `404 Not Found`, not `403`. See the API Keys page for the full list of session-only operations."
+            security:
+                - bearerAuth: []
+            parameters:
+                - name: workspaceId
+                  in: path
+                  required: true
+                  schema:
+                      type: number
+            responses:
+                "204":
+                    description: Deleted
+                "403":
+                    description: Forbidden
+    "/open/workspaces/{workspaceId}/users":
+        get:
+            tags:
+                - Workspace Users
+            summary: List Workspace Users
+            description: "Returns members with their role. Requires `workspaces-read` ability."
+            security:
+                - bearerAuth: []
+            parameters:
+                - name: workspaceId
+                  in: path
+                  required: true
+                  schema:
+                      type: string
+            responses:
+                "200":
+                    description: Successful
+                    content:
+                        application/json:
+                            schema:
+                                type: array
+                                items:
+                                    $ref: "#/components/schemas/UserWorkspaceMember"
+                "403":
+                    description: Forbidden
+    "/open/workspaces/{workspaceId}/users/add":
+        post:
+            tags:
+                - Workspace Users
+            summary: Add Workspace User
+            description: "Add an existing user or send an invite if the email is unknown. Requires the effective team_invites entitlement: Basic and above when pricing is enabled, with 3 included account-wide seats on Basic and 10 on Pro. Additional active memberships are billed on eligible plans; pending invitations do not reserve or bill seats. Pricing-disabled Formy deployments resolve to Unlimited entitlements, without a two-user Community cap or upstream Enterprise license requirement. Any member cap from an existing active license still applies separately. **Not available to Personal Access Tokens.** This operation requires a signed-in session; a token receives `404 Not Found`, not `403`. See the API Keys page for the full list of session-only operations."
+            security:
+                - bearerAuth: []
+            parameters:
+                - name: workspaceId
+                  in: path
+                  required: true
+                  schema:
+                      type: string
+            requestBody:
+                required: true
+                content:
+                    application/json:
+                        schema:
+                            type: object
+                            required:
+                                - email
+                                - role
+                            properties:
+                                email:
+                                    type: string
+                                    format: email
+                                role:
+                                    type: string
+                                    enum: [admin, user, readonly]
+            responses:
+                "200":
+                    description: User added
+                "403":
+                    description: Forbidden, insufficient privileges, missing team-invitation entitlement, or active license member limit reached
+    "/open/workspaces/{workspaceId}/users/{userId}/remove":
+        delete:
+            tags:
+                - Workspace Users
+            summary: Remove Workspace User
+            description: "Removes a specified user from the workspace. **Not available to Personal Access Tokens.** This operation requires a signed-in session; a token receives `404 Not Found`, not `403`. See the API Keys page for the full list of session-only operations."
+            security:
+                - bearerAuth: []
+            parameters:
+                - name: workspaceId
+                  in: path
+                  required: true
+                  schema:
+                      type: string
+                - name: userId
+                  in: path
+                  required: true
+                  schema:
+                      type: string
+            responses:
+                "200":
+                    description: User removed
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+                                properties:
+                                    message:
+                                        type: string
+                                        example: User removed from workspace successfully.
+                "403":
+                    description: Forbidden
+    "/open/workspaces/{workspaceId}/users/{userId}/update-role":
+        put:
+            tags:
+                - Workspace Users
+            summary: Update Workspace User Role
+            description: "Update a member's role. **Not available to Personal Access Tokens.** This operation requires a signed-in session; a token receives `404 Not Found`, not `403`. See the API Keys page for the full list of session-only operations."
+            security:
+                - bearerAuth: []
+            parameters:
+                - name: workspaceId
+                  in: path
+                  required: true
+                  schema:
+                      type: string
+                - name: userId
+                  in: path
+                  required: true
+                  schema:
+                      type: string
+            requestBody:
+                required: true
+                content:
+                    application/json:
+                        schema:
+                            type: object
+                            required:
+                                - role
+                            properties:
+                                role:
+                                    type: string
+                                    enum: [admin, user, readonly]
+                                    description: New role for the user.
+            responses:
+                "200":
+                    description: Role updated
+                "403":
+                    description: Forbidden
+    "/open/workspaces/{workspaceId}/leave":
+        post:
+            tags:
+                - Workspace Users
+            summary: Leave Workspace
+            description: "Allows the current user to leave the workspace. **Not available to Personal Access Tokens.** This operation requires a signed-in session; a token receives `404 Not Found`, not `403`. See the API Keys page for the full list of session-only operations."
+            security:
+                - bearerAuth: []
+            parameters:
+                - name: workspaceId
+                  in: path
+                  required: true
+                  schema:
+                      type: string
+            responses:
+                "204":
+                    description: Left workspace
+                "403":
+                    description: Forbidden
+    "/open/workspaces/{workspaceId}/invites":
+        get:
+            tags:
+                - Workspace Users
+            summary: List Workspace Invites
+            description: "Requires workspace admin access. Personal Access Tokens must include `workspaces-write` and belong to a workspace admin. Lists pending & accepted invites."
+            security:
+                - bearerAuth: []
+            parameters:
+                - name: workspaceId
+                  in: path
+                  required: true
+                  schema:
+                      type: string
+            responses:
+                "200":
+                    description: Successful
+                    content:
+                        application/json:
+                            schema:
+                                type: array
+                                items:
+                                    $ref: "#/components/schemas/Invite"
+                "403":
+                    description: Forbidden
+    "/open/workspaces/{workspaceId}/invites/{inviteId}/resend":
+        post:
+            tags:
+                - Workspace Users
+            summary: Resend Workspace Invite
+            description: "Resend the invitation email for a pending invite. **Not available to Personal Access Tokens.** This operation requires a signed-in session; a token receives `404 Not Found`, not `403`. See the API Keys page for the full list of session-only operations."
+            security:
+                - bearerAuth: []
+            parameters:
+                - name: workspaceId
+                  in: path
+                  required: true
+                  schema:
+                      type: string
+                - name: inviteId
+                  in: path
+                  required: true
+                  schema:
+                      type: string
+            responses:
+                "200":
+                    description: Invite resent
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+                                properties:
+                                    message:
+                                        type: string
+                                        example: Invite email resent successfully.
+                "403":
+                    description: Forbidden
+    "/open/workspaces/{workspaceId}/invites/{inviteId}/cancel":
+        delete:
+            tags:
+                - Workspace Users
+            summary: Cancel Workspace Invite
+            description: "Delete a pending invite. **Not available to Personal Access Tokens.** This operation requires a signed-in session; a token receives `404 Not Found`, not `403`. See the API Keys page for the full list of session-only operations."
+            security:
+                - bearerAuth: []
+            parameters:
+                - name: workspaceId
+                  in: path
+                  required: true
+                  schema:
+                      type: string
+                - name: inviteId
+                  in: path
+                  required: true
+                  schema:
+                      type: string
+            responses:
+                "200":
+                    description: Invite canceled
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+                                properties:
+                                    message:
+                                        type: string
+                                        example: Invite deleted successfully.
+                "403":
+                    description: Forbidden
+    "/open/workspaces/{workspaceId}/forms":
+        get:
+            tags:
+                - Forms
+            summary: List Workspace Forms
+            description: "Retrieve all forms within a specific workspace. Returns lightweight form summaries (excludes `properties`). Use the Get Form endpoint to retrieve the full form with all fields. Requires `forms-read` ability."
+            security:
+                - bearerAuth: []
+            parameters:
+                - name: workspaceId
+                  in: path
+                  required: true
+                  schema:
+                      type: number
+                      description: ID of the workspace to retrieve forms from.
+                - name: page
+                  in: query
+                  required: false
+                  schema:
+                      type: number
+                      minimum: 1
+                      default: 1
+                  description: "Pagination page number"
+            responses:
+                "200":
+                    description: Successful
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+                                properties:
+                                    data:
+                                        type: array
+                                        items:
+                                            $ref: "#/components/schemas/FormListItem"
+                                    links:
+                                        type: object
+                                        properties:
+                                            first:
+                                                type: string
+                                            last:
+                                                type: string
+                                            prev:
+                                                type: string
+                                                nullable: true
+                                            next:
+                                                type: string
+                                                nullable: true
+                                    meta:
+                                        type: object
+                                        properties:
+                                            current_page:
+                                                type: number
+                                            from:
+                                                type: number
+                                            last_page:
+                                                type: number
+                                            per_page:
+                                                type: number
+                                            to:
+                                                type: number
+                                            total:
+                                                type: number
+                "403":
+                    description: "Forbidden – token lacks forms-read ability or you do not have access to the workspace"
+                "404":
+                    description: "Workspace not found"
+    "/open/forms":
+        get:
+            tags:
+                - Forms
+            summary: List Forms
+            description: "Retrieve every form in every workspace the token holder belongs to, in one unpaginated list. Each item is the full form resource, `properties` included (corrected 2026-10-17: this description used to say the items exclude `properties`). **Deprecated**: Use `/open/workspaces/{workspaceId}/forms` for paginated summaries instead. Requires `forms-read` ability."
+            deprecated: true
+            security:
+                - bearerAuth: []
+            responses:
+                "200":
+                    description: Successful response
+                    content:
+                        application/json:
+                            schema:
+                                type: array
+                                items:
+                                    $ref: "#/components/schemas/FormListItem"
+                "403":
+                    description: Forbidden – token lacks forms-read ability
+        post:
+            tags:
+                - Forms
+            summary: Create Form
+            description: "Create a new form. Requires `forms-write` ability."
+            security:
+                - bearerAuth: []
+            requestBody:
+                required: true
+                content:
+                    application/json:
+                        schema:
+                            $ref: "#/components/schemas/Form"
+            responses:
+                "200":
+                    description: Form created with initial revision 1 and canonical values
+                    headers:
+                        ETag:
+                            $ref: "#/components/headers/FormDefinitionETag"
+                    content:
+                        application/json:
+                            schema:
+                                $ref: "#/components/schemas/FormSaveResponse"
+                "403":
+                    description: Forbidden – token lacks forms-write ability
+    "/open/forms/{slug}":
+        get:
+            tags:
+                - Forms
+            summary: Get Form
+            description: "Retrieve a single form. Requires `forms-read` or `manage-integrations` ability."
+            security:
+                - bearerAuth: []
+            parameters:
+                - name: slug
+                  in: path
+                  required: true
+                  schema:
+                      type: string
+            responses:
+                "200":
+                    description: Successful
+                    headers:
+                        ETag:
+                            $ref: "#/components/headers/FormDefinitionETag"
+                    content:
+                        application/json:
+                            schema:
+                                $ref: "#/components/schemas/Form"
+                "404":
+                    description: Not Found
+                "403":
+                    description: Forbidden
+    "/open/forms/{id}":
+        put:
+            tags:
+                - Forms
+            summary: Update Form
+            description: "Replace the complete editable definition. Requires `forms-write` and the reviewed expected_revision or exact strong If-Match token. Missing preconditions return 428; stale ones return 412 without mutation. Never retry an old payload with a newly fetched revision."
+            security:
+                - bearerAuth: []
+            parameters:
+                - $ref: "#/components/parameters/FormIfMatch"
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                      type: number
+            requestBody:
+                required: true
+                content:
+                    application/json:
+                        schema:
+                            $ref: "#/components/schemas/FormWrite"
+            responses:
+                "200":
+                    description: Canonical saved form; status is updated or no_op
+                    headers:
+                        ETag:
+                            $ref: "#/components/headers/FormDefinitionETag"
+                    content:
+                        application/json:
+                            schema:
+                                $ref: "#/components/schemas/FormSaveResponse"
+                "403":
+                    description: Forbidden – token lacks forms-write ability
+                "409":
+                    $ref: "#/components/responses/FormRevisionExhausted"
+                "412":
+                    $ref: "#/components/responses/FormRevisionConflict"
+                "422":
+                    $ref: "#/components/responses/FormRevisionInvalid"
+                "428":
+                    $ref: "#/components/responses/FormRevisionRequired"
+        delete:
+            tags:
+                - Forms
+            summary: Delete Form
+            description: "Move a form to the trash, preserving submissions until authorized permanent deletion. Requires the reviewed expected_revision or If-Match. **Not available to Personal Access Tokens.** This operation requires a signed-in session; a token receives `404 Not Found`, not `403`."
+            security:
+                - bearerAuth: []
+            parameters:
+                - $ref: "#/components/parameters/FormIfMatch"
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                      type: number
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            type: object
+                            properties:
+                                expected_revision:
+                                    $ref: "#/components/schemas/FormExpectedRevision"
+            responses:
+                "200":
+                    description: Moved to trash with an incremented revision
+                    headers:
+                        ETag:
+                            $ref: "#/components/headers/FormDefinitionETag"
+                    content:
+                        application/json:
+                            schema:
+                                $ref: "#/components/schemas/FormRevisionResult"
+                "403":
+                    description: Forbidden
+                "404":
+                    description: Not found or unavailable to Personal Access Tokens
+                "409":
+                    $ref: "#/components/responses/FormRevisionExhausted"
+                "412":
+                    $ref: "#/components/responses/FormRevisionConflict"
+                "422":
+                    $ref: "#/components/responses/FormRevisionInvalid"
+                "428":
+                    $ref: "#/components/responses/FormRevisionRequired"
+    "/api/forms/{slug}/answer":
+        post:
+            tags:
+                - Submissions
+            summary: Create Submission
+            description: "Submit against a reviewed form version. Public form restrictions still apply. Existing UUID/partial continuations also require their original response version; mutable targets run synchronously. An accepted receipt is not a persisted response."
+            security: []
+            parameters:
+                - name: slug
+                  in: path
+                  required: true
+                  schema:
+                      type: string
+                - name: If-Match
+                  in: header
+                  required: false
+                  description: Original strong public response tag for an existing UUID/draft target; alternatively supply expected_submission_revision.
+                  schema:
+                      type: string
+                      example: '"response-01937fa0-7d11-7e65-8d9f-283520dbef93-v4"'
+            requestBody:
+                required: true
+                content:
+                    application/json:
+                        schema:
+                            type: object
+                            required: [expected_form_revision]
+                            additionalProperties: true
+                            properties:
+                                expected_form_revision:
+                                    $ref: "#/components/schemas/FormExpectedRevision"
+                                expected_submission_revision:
+                                    type: integer
+                                    minimum: 1
+                                    maximum: 9007199254740991
+                                    nullable: true
+                                    description: Required positive original version for an existing target unless If-Match is provided. Null/omitted is permitted only for new responses without a row precondition.
+                                submission_id:
+                                    type: string
+                                    format: uuid
+                                    nullable: true
+                                    description: Existing public response capability, never an internal numeric ID.
+                                submission_hash:
+                                    type: string
+                                    format: uuid
+                                    nullable: true
+                                    description: Alias for the saved draft capability.
+                                completion_time:
+                                    type: number
+                                    description: "Time in seconds it took to complete the form"
+                                is_partial:
+                                    type: boolean
+                                    description: "If you want to submit your form as partial"
+            responses:
+                "200":
+                    description: "Saved synchronously or accepted for processing; inspect processing_status. A response that owes a payment (a form whose `payment` block names a `provider`) is always saved synchronously and returns `payment` instead of redirect data: the respondent goes on to the payment page, and the thank-you page, its redirect and its PDF wait until Formy verifies the charge."
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+                                properties:
+                                    type:
+                                        type: string
+                                        example: "success"
+                                    message:
+                                        type: string
+                                        example: "Form submission saved."
+                                    submission_id:
+                                        type: string
+                                        format: uuid
+                                        description: Present only for a synchronously saved explicit target.
+                                    submission_hash:
+                                        type: string
+                                        format: uuid
+                                    processing_status:
+                                        type: string
+                                        enum: [saved, accepted]
+                                    submission_target:
+                                        type: string
+                                        enum: [explicit, matched]
+                                    submission_status:
+                                        type: string
+                                        enum: [partial, completed]
+                                    form_revision:
+                                        $ref: "#/components/schemas/FormExpectedRevision"
+                                    submission_revision:
+                                        $ref: "#/components/schemas/SubmissionRevisionValue"
+                                    etag:
+                                        type: string
+                                        description: Exact public response ETag; omitted for queued acceptance and matched targets.
+                                    is_first_submission:
+                                        type: boolean
+                                    redirect:
+                                        type: boolean
+                                    payment:
+                                        $ref: "#/components/schemas/RespondentPayment"
+                "422":
+                    description: "Validation error, or a payment form that cannot take this response"
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+                                properties:
+                                    type:
+                                        type: string
+                                        example: "error"
+                                    code:
+                                        type: string
+                                        description: "Set by some refusals. A form with a payment block refuses with `payment_unavailable` when it cannot take payments right now, and with `payment_amount_unavailable` when the answers give no amount between ₪1 and ₪50,000. Nothing is saved in either case."
+                                        example: "payment_unavailable"
+                                    message:
+                                        type: string
+                                        example: "The Name field is required."
+                                    errors:
+                                        type: object
+                                        additionalProperties:
+                                            type: array
+                                            items:
+                                                type: string
+                "404":
+                    description: "Form not found"
+                "403":
+                    description: The form or requested public capability is unavailable under current native policy.
+                "409":
+                    description: Response revision counter exhausted.
+                "412":
+                    description: The reviewed form or response changed.
+                "423":
+                    description: The response is locked for signing.
+                "428":
+                    description: A required original form or response precondition is missing.
+    "/open/forms/{id}/submissions":
+        get:
+            tags:
+                - Submissions
+            summary: List Submissions
+            description: "Supports pagination, search, and status filtering. **Not available to Personal Access Tokens.** This operation requires a signed-in session; a token receives `404 Not Found`, not `403`. See the API Keys page for the full list of session-only operations."
+            security:
+                - bearerAuth: []
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                      type: number
+                - name: page
+                  in: query
+                  required: false
+                  schema:
+                      type: number
+                      minimum: 1
+                      default: 1
+                  description: "Pagination page number"
+                - name: per_page
+                  in: query
+                  required: false
+                  schema:
+                      type: number
+                      minimum: 1
+                      maximum: 100
+                      default: 100
+                  description: "Number of results per page"
+                - name: search
+                  in: query
+                  required: false
+                  schema:
+                      type: string
+                  description: "Search term to filter submissions by field values"
+                - name: status
+                  in: query
+                  required: false
+                  schema:
+                      type: string
+                      enum: [completed, partial, all]
+                      default: all
+                  description: "Filter by submission status"
+                - name: payment_status
+                  in: query
+                  required: false
+                  schema:
+                      type: string
+                      enum: [all, paid, awaiting_payment, not_paid, needs_review]
+                      default: all
+                  description: "Filter by payment, on a form with a payment block. `not_paid` is a request that expired or was cancelled; `needs_review` also matches paid responses with a duplicate or mismatched charge. An unknown value is ignored."
+            responses:
+                "200":
+                    description: Successful
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+                                properties:
+                                    data:
+                                        type: array
+                                        items:
+                                            $ref: "#/components/schemas/Submission"
+                                    links:
+                                        type: object
+                                        properties:
+                                            first:
+                                                type: string
+                                            last:
+                                                type: string
+                                            prev:
+                                                type: string
+                                                nullable: true
+                                            next:
+                                                type: string
+                                                nullable: true
+                                    meta:
+                                        type: object
+                                        properties:
+                                            current_page:
+                                                type: number
+                                            from:
+                                                type: number
+                                            last_page:
+                                                type: number
+                                            per_page:
+                                                type: number
+                                            to:
+                                                type: number
+                                            total:
+                                                type: number
+                "403":
+                    description: "Forbidden – token lacks forms-read ability"
+
+    "/open/forms/{id}/submissions/export":
+        post:
+            tags:
+                - Submissions
+            summary: Export Submissions
+            description: "Export all, selected, or filtered submissions as CSV (default), XLSX, JSON, PDF ZIP, or attachment ZIP. Data exports above 1,000 matching submissions and all archives run asynchronously. **Not available to Personal Access Tokens.** This operation requires a signed-in session; a token receives `404 Not Found`, not `403`."
+            security:
+                - bearerAuth: []
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                      type: number
+            requestBody:
+                required: true
+                content:
+                    application/json:
+                        schema:
+                            type: object
+                            required:
+                                - columns
+                            properties:
+                                format:
+                                    type: string
+                                    enum: [csv, xlsx, json, pdf_zip, attachments_zip]
+                                    default: csv
+                                submissionIds:
+                                    type: array
+                                    nullable: true
+                                    maxItems: 10000
+                                    uniqueItems: true
+                                    items:
+                                        type: integer
+                                    description: "IDs belonging to this form; omitted, null, or empty means all matching submissions."
+                                search:
+                                    type: string
+                                    nullable: true
+                                    maxLength: 1000
+                                    description: "Value-only search matching the submissions listing, across all pages."
+                                status:
+                                    type: string
+                                    enum: [all, completed, partial]
+                                    default: all
+                                payment_status:
+                                    type: string
+                                    enum: [all, paid, awaiting_payment, not_paid, needs_review]
+                                    default: all
+                                    description: "The submissions listing's payment filter. Any other value is refused with 422."
+                                columns:
+                                    type: object
+                                    additionalProperties:
+                                        type: boolean
+                                    description: "Field IDs and supported metadata columns mapped to booleans for data exports. Send an empty object for archives; columns do not alter canonical PDFs or attachment contents. A payment block's field ID exports the response's verified payment as 11 columns in the block's place: `payment.status`, `payment.amount`, `payment.currency`, `payment.installments`, `payment.transaction_id`, `payment.approval_number`, `payment.card_last4`, `payment.card_brand`, `payment.document_number`, `payment.paid_at` and `payment.test_mode`."
+            responses:
+                "200":
+                    description: "Attachment download (CSV, XLSX, JSON) or asynchronous job descriptor. Downloadable JSON has Content-Disposition: attachment."
+                    content:
+                        text/csv:
+                            schema:
+                                type: string
+                                format: binary
+                        application/vnd.openxmlformats-officedocument.spreadsheetml.sheet:
+                            schema:
+                                type: string
+                                format: binary
+                        application/json:
+                            schema:
+                                oneOf:
+                                    - type: string
+                                      format: binary
+                                      description: "Structured JSON attachment with schema_version, form, fields, and submissions."
+                                    - type: object
+                                      description: "Job descriptor for large exports and all archives"
+                                      properties:
+                                          message:
+                                              type: string
+                                              example: "Export started. Large export will be processed in the background."
+                                          job_id:
+                                              type: string
+                                              example: "export_abc123def456"
+                                          is_async:
+                                              type: boolean
+                                              example: true
+                "403":
+                    description: Forbidden
+                "422":
+                    description: "Invalid format, columns, filters or selected IDs; empty scope; or PDF rendering unavailable."
+    "/open/forms/{id}/submissions/export/status/{job_id}":
+        get:
+            tags:
+                - Submissions
+            summary: Check Export Status
+            description: "Check the status of an asynchronous export job. **Not available to Personal Access Tokens.** This operation requires a signed-in session; a token receives `404 Not Found`, not `403`. See the API Keys page for the full list of session-only operations."
+            security:
+                - bearerAuth: []
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                      type: number
+                - name: job_id
+                  in: path
+                  required: true
+                  schema:
+                      type: string
+                  description: "Export job identifier"
+            responses:
+                "200":
+                    description: Export job status
+                    content:
+                        application/json:
+                            schema:
+                                $ref: "#/components/schemas/ExportJobStatus"
+                "404":
+                    description: "Export job not found or has expired"
+                "403":
+                    description: Forbidden
+    "/open/forms/{id}/submissions/multi":
+        post:
+            tags: [Submissions]
+            summary: Delete Selected Submissions
+            description: "Delete one exact reviewed selection atomically. **Not available to Personal Access Tokens.** This operation requires a signed-in session; a token receives `404 Not Found`, not `403`. No live-filter expansion or response restore."
+            security:
+                - bearerAuth: []
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                      type: integer
+            requestBody:
+                required: true
+                content:
+                    application/json:
+                        schema:
+                            type: object
+                            required: [expected_form_revision, submissionIds, expected_submission_revisions]
+                            properties:
+                                expected_form_revision:
+                                    $ref: "#/components/schemas/FormExpectedRevision"
+                                submissionIds:
+                                    type: array
+                                    minItems: 1
+                                    maxItems: 500
+                                    uniqueItems: true
+                                    items:
+                                        type: integer
+                                        minimum: 1
+                                expected_submission_revisions:
+                                    type: object
+                                    minProperties: 1
+                                    maxProperties: 500
+                                    description: Positive response ID keys must exactly match submissionIds.
+                                    additionalProperties:
+                                        $ref: "#/components/schemas/SubmissionRevisionValue"
+                        example:
+                            expected_form_revision: 8
+                            submissionIds: [17, 18]
+                            expected_submission_revisions: {"17": 4, "18": 2}
+            responses:
+                "200":
+                    description: All selected rows and durable erasure intents committed; physical cleanup may remain pending.
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+                                properties:
+                                    type:
+                                        type: string
+                                        enum: [success]
+                                    deleted_submission_ids:
+                                        type: array
+                                        items:
+                                            type: integer
+                                    form_revision:
+                                        $ref: "#/components/schemas/FormExpectedRevision"
+                "403":
+                    description: The native actor cannot delete responses.
+                "404":
+                    description: A selected row is missing or foreign, or the caller uses a Personal Access Token.
+                "412":
+                    description: A selected row or form changed; nothing deleted.
+                "422":
+                    description: Invalid, duplicate, mismatched or oversized selection.
+                "428":
+                    description: Original form version or exact response-version map missing.
+    "/open/forms/{id}/submissions/{submission_id}":
+        get:
+            tags: [Submissions]
+            summary: Get Submission
+            description: "Scoped native response read for review and conflict recovery. **Not available to Personal Access Tokens.** This operation requires a signed-in session and form view permission; a token receives `404 Not Found`, not `403`. No new public partial reader."
+            security:
+                - bearerAuth: []
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                      type: integer
+                - name: submission_id
+                  in: path
+                  required: true
+                  schema:
+                      type: integer
+            responses:
+                "200":
+                    description: Reviewed response with real form and response versions.
+                    headers:
+                        ETag:
+                            description: Exact strong owner response tag.
+                            schema:
+                                type: string
+                                example: '"submission-99-17-v4"'
+                    content:
+                        application/json:
+                            schema:
+                                $ref: "#/components/schemas/SubmissionResult"
+                "403":
+                    description: The native actor cannot view the form.
+                "404":
+                    description: Missing or foreign response, or unavailable to Personal Access Tokens.
+        put:
+            tags:
+                - Submissions
+            summary: Update Submission
+            description: "Update a submission. **Not available to Personal Access Tokens.** This operation requires a signed-in session; a token receives `404 Not Found`, not `403`. See the API Keys page for the full list of session-only operations."
+            security:
+                - bearerAuth: []
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                      type: number
+                - name: submission_id
+                  in: path
+                  required: true
+                  schema:
+                      type: number
+                - name: If-Match
+                  in: header
+                  required: false
+                  description: One exact strong owner response tag; required unless expected_submission_revision is in the body. Both must agree.
+                  schema:
+                      type: string
+                      example: '"submission-99-17-v4"'
+            requestBody:
+                required: true
+                content:
+                    application/json:
+                        schema:
+                            type: object
+                            required: [expected_form_revision]
+                            properties:
+                                expected_form_revision:
+                                    $ref: "#/components/schemas/FormExpectedRevision"
+                                expected_submission_revision:
+                                    $ref: "#/components/schemas/SubmissionRevisionValue"
+                            additionalProperties: true
+            responses:
+                "200":
+                    description: Updated
+                    content:
+                        application/json:
+                            schema:
+                                $ref: "#/components/schemas/SubmissionResult"
+                "403":
+                    description: The native actor cannot update the response.
+                "404":
+                    description: Missing or foreign response, or unavailable to Personal Access Tokens.
+                "409":
+                    description: Response revision counter exhausted.
+                "412":
+                    description: The reviewed form or response changed; no replacement committed.
+                "422":
+                    description: Invalid preconditions or answers.
+                "423":
+                    description: The response is locked for signing.
+                "428":
+                    description: A required reviewed form or response precondition is missing.
+        delete:
+            tags:
+                - Submissions
+            summary: Delete Submission
+            description: "Commit permanent response deletion and durable file/evidence erasure intents; physical cleanup may remain pending. **Not available to Personal Access Tokens.** This operation requires a signed-in session; a token receives `404 Not Found`, not `403`."
+            security:
+                - bearerAuth: []
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                      type: number
+                      description: The ID of the form.
+                - name: submission_id
+                  in: path
+                  required: true
+                  schema:
+                      type: number
+                      description: The ID of the submission to delete.
+                - name: If-Match
+                  in: header
+                  required: false
+                  description: Original strong owner response tag; alternatively supply expected_submission_revision in the body.
+                  schema:
+                      type: string
+            requestBody:
+                required: true
+                content:
+                    application/json:
+                        schema:
+                            type: object
+                            required: [expected_form_revision]
+                            properties:
+                                expected_form_revision:
+                                    $ref: "#/components/schemas/FormExpectedRevision"
+                                expected_submission_revision:
+                                    $ref: "#/components/schemas/SubmissionRevisionValue"
+            responses:
+                "200":
+                    description: Successful
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+                                properties:
+                                    message:
+                                        type: string
+                                        example: Record successfully removed.
+                                    deleted_submission_ids:
+                                        type: array
+                                        items:
+                                            type: integer
+                                    form_revision:
+                                        $ref: "#/components/schemas/FormExpectedRevision"
+                "403":
+                    description: The native actor cannot delete the response.
+                "404":
+                    description: Missing or foreign response, or unavailable to Personal Access Tokens.
+                "412":
+                    description: The reviewed form or response changed; nothing deleted.
+                "422":
+                    description: Invalid preconditions.
+                "428":
+                    description: Required original form or response precondition missing.
+    "/open/forms/{form}/integrations":
+        get:
+            tags:
+                - Integrations
+            summary: List Form Integrations
+            description: "List all integrations configured for a form. Requires `manage-integrations` ability."
+            security:
+                - bearerAuth: []
+            parameters:
+                - name: form
+                  in: path
+                  required: true
+                  schema:
+                      type: number
+                      description: The ID of the form.
+            responses:
+                "200":
+                    description: Successful
+                    content:
+                        application/json:
+                            schema:
+                                type: array
+                                items:
+                                    $ref: "#/components/schemas/FormIntegration"
+                "403":
+                    description: Forbidden – token lacks manage-integrations ability
+                "404":
+                    description: Form not found
+        post:
+            tags:
+                - Integrations
+            summary: Create Webhook Integration
+            description: "Create a new webhook integration for a form. Requires `manage-integrations` ability."
+            security:
+                - bearerAuth: []
+            parameters:
+                - name: form
+                  in: path
+                  required: true
+                  schema:
+                      type: number
+                      description: The ID of the form.
+            requestBody:
+                required: true
+                content:
+                    application/json:
+                        schema:
+                            type: object
+                            required:
+                                - integration_id
+                                - data
+                            properties:
+                                integration_id:
+                                    type: string
+                                    enum: [webhook]
+                                    description: Must be "webhook"
+                                status:
+                                    type: string
+                                    enum: [active, inactive]
+                                    default: active
+                                    description: The initial status of the webhook
+                                data:
+                                    type: object
+                                    required:
+                                        - webhook_url
+                                    properties:
+                                        webhook_url:
+                                            type: string
+                                            format: uri
+                                            description: The URL where submissions will be sent
+            responses:
+                "200":
+                    description: Webhook created successfully
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+                                properties:
+                                    message:
+                                        type: string
+                                        example: "Form Integration was created."
+                                    form_integration:
+                                        $ref: "#/components/schemas/FormIntegration"
+                "403":
+                    description: Forbidden – insufficient permissions
+                "404":
+                    description: Form not found
+                "422":
+                    description: Validation error
+    "/open/forms/{form}/integrations/{integrationid}":
+        put:
+            tags:
+                - Integrations
+            summary: Update Webhook Integration
+            description: "Update an existing webhook integration. Requires `manage-integrations` ability."
+            security:
+                - bearerAuth: []
+            parameters:
+                - name: form
+                  in: path
+                  required: true
+                  schema:
+                      type: number
+                      description: The ID of the form.
+                - name: integrationid
+                  in: path
+                  required: true
+                  schema:
+                      type: number
+                      description: The ID of the integration.
+            requestBody:
+                required: true
+                content:
+                    application/json:
+                        schema:
+                            type: object
+                            required:
+                                - integration_id
+                                - data
+                            properties:
+                                integration_id:
+                                    type: string
+                                    enum: [webhook]
+                                    description: Must be "webhook"
+                                status:
+                                    type: string
+                                    enum: [active, inactive]
+                                    description: The status of the webhook
+                                data:
+                                    type: object
+                                    required:
+                                        - webhook_url
+                                    properties:
+                                        webhook_url:
+                                            type: string
+                                            format: uri
+                                            description: The URL where submissions will be sent
+            responses:
+                "200":
+                    description: Webhook updated successfully
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+                                properties:
+                                    message:
+                                        type: string
+                                        example: "Form Integration was updated."
+                                    form_integration:
+                                        $ref: "#/components/schemas/FormIntegration"
+                "403":
+                    description: Forbidden – insufficient permissions
+                "404":
+                    description: Form or integration not found
+                "422":
+                    description: Validation error
+        delete:
+            tags:
+                - Integrations
+            summary: Delete Webhook Integration
+            description: "Delete a webhook integration. Requires `manage-integrations` ability."
+            security:
+                - bearerAuth: []
+            parameters:
+                - name: form
+                  in: path
+                  required: true
+                  schema:
+                      type: number
+                      description: The ID of the form.
+                - name: integrationid
+                  in: path
+                  required: true
+                  schema:
+                      type: number
+                      description: The ID of the integration.
+            responses:
+                "200":
+                    description: Webhook deleted successfully
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+                                properties:
+                                    message:
+                                        type: string
+                                        example: "Form Integration was deleted."
+                "403":
+                    description: Forbidden – insufficient permissions
+                "404":
+                    description: Form or integration not found
+    "/open/forms/{form}/integrations/{integrationid}/events":
+        get:
+            tags:
+                - Integrations
+            summary: List Webhook Events
+            description: "List past webhook dispatch events for an integration. Requires `manage-integrations` ability."
+            security:
+                - bearerAuth: []
+            parameters:
+                - name: form
+                  in: path
+                  required: true
+                  schema:
+                      type: number
+                      description: The ID of the form.
+                - name: integrationid
+                  in: path
+                  required: true
+                  schema:
+                      type: number
+                      description: The ID of the integration.
+            responses:
+                "200":
+                    description: Successful
+                    content:
+                        application/json:
+                            schema:
+                                type: array
+                                items:
+                                    $ref: "#/components/schemas/IntegrationEvent"
+                "403":
+                    description: Forbidden – insufficient permissions
+                "404":
+                    description: Form or integration not found
+    "/api/external/forms/{formId}/signing-requests":
+        post:
+            tags:
+                - Signing
+            summary: Send a filled-in document for signature
+            description: |
+                Creates the document with the values you supply already on it, then starts the
+                form's signing round for the recipient. Requires `forms-write`.
+
+                This is the route for an automation that closes a deal and needs the agreed
+                terms — package, monthly fee, add-ons — to appear on the contract the client
+                opens, rather than asking the client to type them.
+
+                Field keys are field IDs, copied from a field's settings panel in the form
+                editor. A key that names no field on the form is rejected with `422` rather
+                than dropped, so a mistyped mapping fails on the first call instead of
+                producing a run of contracts with an empty price.
+
+                The recipient address always decides who is asked to sign. A value supplied
+                for a field the signing chain routes on is overwritten, so a request cannot
+                redirect somebody else's document.
+
+                The document is metered exactly as the same document sent from the interface.
+            security:
+                - bearerAuth: []
+            parameters:
+                - name: formId
+                  in: path
+                  required: true
+                  schema:
+                      type: string
+                  description: The form to send.
+            requestBody:
+                required: true
+                content:
+                    application/json:
+                        schema:
+                            type: object
+                            required:
+                                - email
+                                - expected_form_revision
+                            properties:
+                                expected_form_revision:
+                                    $ref: "#/components/schemas/FormExpectedRevision"
+                                email:
+                                    type: string
+                                    format: email
+                                    description: Who the document is sent to.
+                                name:
+                                    type: string
+                                    description: Optional display name for the recipient.
+                                data:
+                                    type: object
+                                    additionalProperties: true
+                                    description: >
+                                        Field ID to value. Up to 200 entries. Values are
+                                        scalars or flat arrays of scalars.
+                            example:
+                                expected_form_revision: 8
+                                email: client@example.com
+                                data:
+                                    d4f1c0a2-1b3e-4c8a-9f21-6a7b8c9d0e1f: "חבילה 1"
+                                    9c2b7e51-8d44-4a13-b6f0-2e5a1d7c3b90: 8000
+            responses:
+                "201":
+                    description: The document was created and the signing round started.
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+                                properties:
+                                    id:
+                                        type: integer
+                                    form_id:
+                                        type: integer
+                                    form_revision:
+                                        $ref: "#/components/schemas/FormExpectedRevision"
+                                    submission_revision:
+                                        $ref: "#/components/schemas/SubmissionRevisionValue"
+                                    etag:
+                                        type: string
+                                    status:
+                                        type: string
+                                        description: Routing status of the new submission.
+                                    form_slug:
+                                        type: string
+                                    email:
+                                        type: string
+                                    data:
+                                        type: object
+                                        additionalProperties: true
+                                        description: The values actually stored.
+                "403":
+                    description: >
+                        The token lacks `forms-write`, or the workspace's signed-document
+                        allowance is used up (`type: plan_limit`, `code: signed_submissions`).
+                "404":
+                    description: No such form in a workspace this token can reach.
+                "422":
+                    description: >
+                        A key names no field on the form or a value cannot go on it
+                        (`errors.data`), the email is invalid (`errors.email`), the form is a
+                        document Formy does not sign electronically (`errors.signing_document_type`),
+                        the reviewed form version is invalid (`code: form_revision_invalid`), or
+                        the request is refused with a `code` an automation can act on:
+                        `no_recipient_step` (the form has no signing round),
+                        `routes_nowhere` (a step of the round has no address to send to), or
+                        `protected_entry_point_inactive`. The `message` is in Hebrew.
+                "412":
+                    description: The reviewed form changed; review fields, routing and terms before retrying.
+                "428":
+                    description: expected_form_revision is required.
+                "429":
+                    description: >
+                        The workspace reached its hourly limit of signing invitations
+                        (`code: invite_cap_reached`; `Retry-After` gives the seconds until the
+                        next clock hour), or the token's owner passed 60 requests a minute
+                        across `/external`.
+    "/api/external/zapier/validate":
+        get:
+            tags:
+                - Zapier
+            summary: Validate API Key
+            description: This endpoint is used by Zapier to test the validity of the API key.
+            responses:
+                "200":
+                    description: API key is valid
+                "401":
+                    description: Invalid API key
+    "/api/external/zapier/forms":
+        get:
+            tags:
+                - Zapier
+            summary: List Forms
+            description: "Retrieve a list of forms available in a specific workspace. Requires `forms-read` ability."
+            parameters:
+                - name: workspace_id
+                  in: query
+                  description: The ID of the workspace for which to list forms
+                  required: true
+                  schema:
+                      type: number
+            responses:
+                "200":
+                    description: Successful response
+                    content:
+                        application/json:
+                            schema:
+                                type: array
+                                items:
+                                    $ref: "#/components/schemas/Form"
+    "/api/external/zapier/webhook":
+        post:
+            tags:
+                - Zapier
+            summary: New Submission Trigger
+            description: >-
+                Subscribes a Zap to a form: Formy's Zapier app calls this when a
+                Zap with its "New Form Submission" trigger is switched on.
+                Creates (or reactivates) a `zapier` integration on the form; each
+                new response is then posted to the hook URL. Corrections to an
+                existing response are not sent (a respondent re-sending a form
+                that updates the matching record is), and a `410` from the hook
+                removes the row. Re-sending the same URL updates the existing
+                row. Requires `manage-integrations` ability. Until Formy's Zapier
+                app is public, only workspaces with an admin owner whose verified
+                email is on the install's pilot list may subscribe
+                (`ZAPIER_PILOT_EMAILS`); others get `404` with
+                `type: integration_unavailable`.
+            requestBody:
+                required: true
+                content:
+                    application/json:
+                        schema:
+                            type: object
+                            properties:
+                                hookUrl:
+                                    type: string
+                                    description: The URL provided by Zapier to send the submission data
+                                form_id:
+                                    type: number
+                                    description: The ID of the form for which to trigger the webhook
+                            required:
+                                - hookUrl
+                                - form_id
+            responses:
+                "200":
+                    description: Subscribed
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+                                properties:
+                                    id:
+                                        type: number
+                                        description: The integration row's id
+                                    form_id:
+                                        type: number
+                                    form_title:
+                                        type: string
+                                    hook_url:
+                                        type: string
+                "403":
+                    description: The token lacks `manage-integrations`, or the member is read-only
+                "404":
+                    description: >-
+                        The form does not exist or the token's workspaces do not contain it,
+                        or (`type: integration_unavailable`) Formy's Zapier app is not open to
+                        this workspace yet
+                "422":
+                    description: The hook URL is missing or not publicly resolvable
+        delete:
+            tags:
+                - Zapier
+            summary: Unsubscribe Webhook
+            description: >-
+                Removes the `zapier` row delivering to this URL; Formy's Zapier
+                app calls it when the Zap is switched off or deleted. Scoped by
+                integration type as well as URL. Never refused for availability,
+                so a Zap can always be switched off. Removing something already
+                gone is a success. Requires `manage-integrations` ability.
+            parameters:
+                - name: form_id
+                  in: query
+                  required: true
+                  description: The form the hook is attached to
+                  schema:
+                      type: number
+                - name: hookUrl
+                  in: query
+                  required: true
+                  description: The URL provided by Zapier to stop sending the submission data
+                  schema:
+                      type: string
+            responses:
+                "200":
+                    description: Unsubscribed
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+                                properties:
+                                    removed:
+                                        type: number
+                                        description: How many rows went. `0` means there was nothing to remove.
+                                        example: 1
+    "/api/external/zapier/submissions/recent":
+        get:
+            tags:
+                - Zapier
+            summary: Sample Submission Polling
+            description: >-
+                One delivery-shaped sample for the Zap editor: built from the
+                form's latest completed submission (with its `submission_id`)
+                when there is one, and generated when there is not. Requires
+                `manage-integrations` ability. Refused like the subscription
+                (`404`, `type: integration_unavailable`) for a workspace Formy's
+                Zapier app is not open to yet.
+            parameters:
+                - name: form_id
+                  in: query
+                  description: The ID of the form to retrieve submissions for
+                  required: true
+                  schema:
+                      type: number
+            responses:
+                "200":
+                    description: Successful response
+                    content:
+                        application/json:
+                            schema:
+                                type: array
+                                items:
+                                    $ref: "#/components/schemas/Submission"
+    "/api/external/validate":
+        get:
+            tags:
+                - Automation
+            summary: Validate API Key
+            description: >-
+                Confirms the token is real and returns its owner. Carries no
+                ability requirement on purpose: it answers the one question a
+                connection test asks, so a correctly scoped token is not
+                reported as broken at connect time.
+            responses:
+                "200":
+                    description: API key is valid
+                "401":
+                    description: Invalid API key
+    "/api/external/workspaces":
+        get:
+            tags:
+                - Automation
+            summary: List Workspaces
+            description: "Every workspace the token's owner belongs to. Requires `workspaces-read` ability."
+            responses:
+                "200":
+                    description: Successful response
+                    content:
+                        application/json:
+                            schema:
+                                type: array
+                                items:
+                                    $ref: "#/components/schemas/Workspace"
+    "/api/external/forms":
+        get:
+            tags:
+                - Automation
+            summary: List Forms
+            description: >-
+                The forms in one workspace, each with `id`, `name`, `label`,
+                `value`, `slug`, `visibility` and `url` (the form's public
+                address). Requires `forms-read` ability.
+            parameters:
+                - name: workspace_id
+                  in: query
+                  description: The ID of the workspace for which to list forms
+                  required: true
+                  schema:
+                      type: number
+            responses:
+                "200":
+                    description: Successful response
+                    content:
+                        application/json:
+                            schema:
+                                type: array
+                                items:
+                                    $ref: "#/components/schemas/Form"
+    "/api/external/forms/{formId}/fields":
+        get:
+            tags:
+                - Automation
+            summary: List Form Fields
+            description: >-
+                The form's answerable fields, shaped for a mapping dropdown.
+                Layout blocks (headings, dividers, page breaks) are excluded
+                because they hold no answer, so mapping one would produce a
+                field that is always empty. Requires `forms-read` ability.
+            parameters:
+                - name: formId
+                  in: path
+                  required: true
+                  description: The ID of the form
+                  schema:
+                      type: number
+            responses:
+                "200":
+                    description: Successful response
+                    content:
+                        application/json:
+                            schema:
+                                type: array
+                                items:
+                                    type: object
+                                    properties:
+                                        value:
+                                            type: string
+                                            description: The field id, as used in a submission payload.
+                                            example: b3a1c2d4-1111-2222-3333-444455556666
+                                        label:
+                                            type: string
+                                            description: The field's name, for display in a dropdown.
+                                            example: Email address
+                                        id:
+                                            type: string
+                                        name:
+                                            type: string
+                                        type:
+                                            type: string
+                                            example: email
+                                        required:
+                                            type: boolean
+                                        hidden:
+                                            type: boolean
+                "404":
+                    description: The form does not exist, or the token's workspaces do not contain it
+    "/api/external/make/webhook":
+        post:
+            tags:
+                - Automation
+            summary: Subscribe a Make webhook
+            description: >-
+                Creates (or reactivates) a `make` integration on the form
+                pointing at the given hook URL. Re-sending the same URL updates
+                the existing row rather than adding a second one, so a retried
+                attach does not double every delivery. Requires
+                `manage-integrations` ability.
+            requestBody:
+                required: true
+                content:
+                    application/json:
+                        schema:
+                            type: object
+                            properties:
+                                form_id:
+                                    type: number
+                                    description: The form to deliver from
+                                hookUrl:
+                                    type: string
+                                    description: >-
+                                        The Make webhook URL to deliver to. Must be
+                                        publicly resolvable; private, loopback and
+                                        link-local addresses are rejected.
+                                scenario_url:
+                                    type: string
+                                    description: >-
+                                        Optional link back to the flow that owns this
+                                        hook, shown on the integration row. Make's own
+                                        app cannot supply this — a webhook's attach is
+                                        given only its own URL and id.
+                            required:
+                                - form_id
+                                - hookUrl
+            responses:
+                "200":
+                    description: Subscribed
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+                                properties:
+                                    id:
+                                        type: number
+                                        description: The integration row's id
+                                    form_id:
+                                        type: number
+                                    form_title:
+                                        type: string
+                                    hook_url:
+                                        type: string
+                "403":
+                    description: The token lacks `manage-integrations`, or the member is read-only
+                "404":
+                    description: The form does not exist, or the token's workspaces do not contain it
+                "422":
+                    description: The hook URL is missing or not publicly resolvable
+        delete:
+            tags:
+                - Automation
+            summary: Unsubscribe a Make webhook
+            description: >-
+                Removes the `make` row delivering to this URL. Scoped by
+                integration type as well as URL, so it cannot delete a plain
+                `webhook` row configured by hand against the same endpoint.
+                Removing something already gone is a success, because Make
+                retries detach. Requires `manage-integrations` ability.
+            parameters:
+                - name: form_id
+                  in: query
+                  required: true
+                  description: The form the hook is attached to
+                  schema:
+                      type: number
+                - name: hookUrl
+                  in: query
+                  required: true
+                  description: The hook URL to stop delivering to
+                  schema:
+                      type: string
+            responses:
+                "200":
+                    description: Unsubscribed
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+                                properties:
+                                    removed:
+                                        type: number
+                                        description: How many rows went. `0` means there was nothing to remove.
+                                        example: 1
+    "/api/external/make/submissions/recent":
+        get:
+            tags:
+                - Automation
+            summary: Sample Submission
+            description: >-
+                One delivery-shaped sample, for building a field mapping before
+                a scenario has ever run. Built from the form's latest completed
+                submission, with its `submission_id`, when there is one, and
+                generated when there is not, so the mapping screen is never
+                empty. On a form with a payment block, a real sample carries
+                the response's `payment`, and a generated one an example of it.
+                Requires `manage-integrations` ability.
+            parameters:
+                - name: form_id
+                  in: query
+                  description: The ID of the form to sample
+                  required: true
+                  schema:
+                      type: number
+            responses:
+                "200":
+                    description: Successful response
+                    content:
+                        application/json:
+                            schema:
+                                type: array
+                                items:
+                                    type: object
+                                    properties:
+                                        form_id:
+                                            type: number
+                                        form_title:
+                                            type: string
+                                        form_slug:
+                                            type: string
+                                        data:
+                                            type: object
+                                            description: >-
+                                                The answers, keyed by field id. Each value is
+                                                an object with `value`, `name` and `type`.
+                                        submission_id:
+                                            type: number
+                                        attribution:
+                                            type: object
+                                            description: UTM and click-id parameters captured with the submission.
+                                        payment:
+                                            $ref: "#/components/schemas/IntegrationPayment"
+    "/api/external/n8n/webhook":
+        post:
+            tags:
+                - Automation
+            summary: Subscribe n8n's New Submission trigger
+            description: >-
+                What Formy's n8n node (n8n-nodes-formy) calls when a workflow with its "New
+                Submission" trigger is switched on. Creates (or reactivates) an
+                `n8n` integration on the form delivering to the hook URL:
+                the form's integrations list shows it, and it can be paused or
+                deleted there. Each new response is posted once, unsigned, within
+                10 seconds; corrections to an existing response are not sent (a
+                respondent re-sending a form that updates the matching record
+                is). Re-sending the same URL updates the existing row instead of
+                adding a second one. Requires `manage-integrations` ability.
+            requestBody:
+                required: true
+                content:
+                    application/json:
+                        schema:
+                            type: object
+                            properties:
+                                form_id:
+                                    type: integer
+                                    description: The form to deliver from
+                                hookUrl:
+                                    type: string
+                                    description: >-
+                                        The n8n webhook URL to deliver to. Must be a
+                                        public HTTPS address; private, loopback and
+                                        link-local addresses are rejected.
+                                workflow_url:
+                                    type: string
+                                    description: >-
+                                        Optional http(s) link to the workflow that owns
+                                        the hook, offered on the integration row as
+                                        "Edit in n8n".
+                            required:
+                                - form_id
+                                - hookUrl
+            responses:
+                "200":
+                    description: Subscribed
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+                                properties:
+                                    id:
+                                        type: integer
+                                        description: The integration row's id
+                                    form_id:
+                                        type: integer
+                                    form_title:
+                                        type: string
+                                    hook_url:
+                                        type: string
+                "403":
+                    description: The token lacks `manage-integrations`, or the member is read-only
+                "404":
+                    description: >-
+                        The form does not exist, or the token's workspaces do not contain it.
+                        The two are not told apart.
+                "422":
+                    description: >-
+                        `form_id` or `hookUrl` is missing, `hookUrl` is not a public HTTPS
+                        address (`errors.hookUrl`), or `workflow_url` is not an http(s) URL
+        delete:
+            tags:
+                - Automation
+            summary: Unsubscribe n8n's New Submission trigger
+            description: >-
+                Removes the `n8n` row delivering to this URL; Formy's n8n node (n8n-nodes-formy)
+                calls it when the workflow is switched off or deleted. Scoped by
+                integration type as well as URL, so it never removes a webhook
+                configured by hand, or another platform's row, at the same
+                address. Removing something already gone is a success. Requires
+                `manage-integrations` ability.
+            parameters:
+                - name: form_id
+                  in: query
+                  required: true
+                  description: The form the hook is attached to
+                  schema:
+                      type: integer
+                - name: hookUrl
+                  in: query
+                  required: true
+                  description: The hook URL to stop delivering to
+                  schema:
+                      type: string
+            responses:
+                "200":
+                    description: Unsubscribed
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+                                properties:
+                                    removed:
+                                        type: integer
+                                        description: How many rows went. `0` means there was nothing to remove.
+                                        example: 1
+    "/api/external/n8n/submissions/recent":
+        get:
+            tags:
+                - Automation
+            summary: Sample Submission for n8n
+            description: >-
+                One delivery-shaped sample, for mapping fields before the trigger
+                has received anything: built from the form's latest completed
+                submission, with its `submission_id`, or generated when there is
+                none. Cached for five minutes. Requires `manage-integrations`
+                ability.
+            parameters:
+                - name: form_id
+                  in: query
+                  description: The ID of the form to sample
+                  required: true
+                  schema:
+                      type: integer
+            responses:
+                "200":
+                    description: A list holding one sample delivery
+                    content:
+                        application/json:
+                            schema:
+                                type: array
+                                items:
+                                    type: object
+                                    properties:
+                                        form_id:
+                                            type: integer
+                                        form_title:
+                                            type: string
+                                        form_slug:
+                                            type: string
+                                        submission_id:
+                                            type: integer
+                                        data:
+                                            type: object
+                                            description: >-
+                                                The answers, keyed by field id. Each value is
+                                                an object with `value`, `name` and `type`.
+                                        payment:
+                                            $ref: "#/components/schemas/IntegrationPayment"
+    "/api/external/activepieces/webhook":
+        post:
+            tags:
+                - Automation
+            summary: Subscribe Activepieces's New Submission trigger
+            description: >-
+                What Formy's Activepieces piece calls when a workflow with its "New
+                Submission" trigger is switched on. Creates (or reactivates) an
+                `activepieces` integration on the form delivering to the hook URL:
+                the form's integrations list shows it, and it can be paused or
+                deleted there. Each new response is posted once, unsigned, within
+                10 seconds; corrections to an existing response are not sent (a
+                respondent re-sending a form that updates the matching record
+                is). Re-sending the same URL updates the existing row instead of
+                adding a second one. Requires `manage-integrations` ability.
+            requestBody:
+                required: true
+                content:
+                    application/json:
+                        schema:
+                            type: object
+                            properties:
+                                form_id:
+                                    type: integer
+                                    description: The form to deliver from
+                                hookUrl:
+                                    type: string
+                                    description: >-
+                                        The Activepieces webhook URL to deliver to. Must be a
+                                        public HTTPS address; private, loopback and
+                                        link-local addresses are rejected.
+                                workflow_url:
+                                    type: string
+                                    description: >-
+                                        Optional http(s) link to the workflow that owns
+                                        the hook, offered on the integration row as
+                                        "Edit in Activepieces".
+                            required:
+                                - form_id
+                                - hookUrl
+            responses:
+                "200":
+                    description: Subscribed
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+                                properties:
+                                    id:
+                                        type: integer
+                                        description: The integration row's id
+                                    form_id:
+                                        type: integer
+                                    form_title:
+                                        type: string
+                                    hook_url:
+                                        type: string
+                "403":
+                    description: The token lacks `manage-integrations`, or the member is read-only
+                "404":
+                    description: >-
+                        The form does not exist, or the token's workspaces do not contain it.
+                        The two are not told apart.
+                "422":
+                    description: >-
+                        `form_id` or `hookUrl` is missing, `hookUrl` is not a public HTTPS
+                        address (`errors.hookUrl`), or `workflow_url` is not an http(s) URL
+        delete:
+            tags:
+                - Automation
+            summary: Unsubscribe Activepieces's New Submission trigger
+            description: >-
+                Removes the `activepieces` row delivering to this URL; Formy's Activepieces piece
+                calls it when the workflow is switched off or deleted. Scoped by
+                integration type as well as URL, so it never removes a webhook
+                configured by hand, or another platform's row, at the same
+                address. Removing something already gone is a success. Requires
+                `manage-integrations` ability.
+            parameters:
+                - name: form_id
+                  in: query
+                  required: true
+                  description: The form the hook is attached to
+                  schema:
+                      type: integer
+                - name: hookUrl
+                  in: query
+                  required: true
+                  description: The hook URL to stop delivering to
+                  schema:
+                      type: string
+            responses:
+                "200":
+                    description: Unsubscribed
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+                                properties:
+                                    removed:
+                                        type: integer
+                                        description: How many rows went. `0` means there was nothing to remove.
+                                        example: 1
+    "/api/external/activepieces/submissions/recent":
+        get:
+            tags:
+                - Automation
+            summary: Sample Submission for Activepieces
+            description: >-
+                One delivery-shaped sample, for mapping fields before the trigger
+                has received anything: built from the form's latest completed
+                submission, with its `submission_id`, or generated when there is
+                none. Cached for five minutes. Requires `manage-integrations`
+                ability.
+            parameters:
+                - name: form_id
+                  in: query
+                  description: The ID of the form to sample
+                  required: true
+                  schema:
+                      type: integer
+            responses:
+                "200":
+                    description: A list holding one sample delivery
+                    content:
+                        application/json:
+                            schema:
+                                type: array
+                                items:
+                                    type: object
+                                    properties:
+                                        form_id:
+                                            type: integer
+                                        form_title:
+                                            type: string
+                                        form_slug:
+                                            type: string
+                                        submission_id:
+                                            type: integer
+                                        data:
+                                            type: object
+                                            description: >-
+                                                The answers, keyed by field id. Each value is
+                                                an object with `value`, `name` and `type`.
+                                        payment:
+                                            $ref: "#/components/schemas/IntegrationPayment"
+components:
+    parameters:
+        FormIfMatch:
+            name: If-Match
+            in: header
+            required: false
+            description: Exact strong definition ETag from the reviewed form. Required unless expected_revision is supplied in the body; both must agree when present.
+            schema:
+                type: string
+                pattern: '^"form-[1-9][0-9]*-v[1-9][0-9]*"$'
+                example: '"form-42-v7"'
+    headers:
+        FormDefinitionETag:
+            description: Strong definition precondition token, not a cache validator for operational counters.
+            schema:
+                type: string
+                example: '"form-42-v7"'
+    responses:
+        FormRevisionRequired:
+            description: Missing precondition; code form_revision_required. No mutation.
+            content:
+                application/json:
+                    schema:
+                        $ref: "#/components/schemas/FormRevisionError"
+        FormRevisionInvalid:
+            description: Malformed or disagreeing precondition (code form_revision_invalid), or ordinary form validation failure (message and errors).
+            content:
+                application/json:
+                    schema:
+                        oneOf:
+                            - $ref: "#/components/schemas/FormRevisionError"
+                            - type: object
+                              required: [message, errors]
+                              properties:
+                                  message:
+                                      type: string
+                                  errors:
+                                      type: object
+        FormRevisionConflict:
+            description: Reviewed definition is stale; code form_revision_conflict. No mutation. Do not adopt the returned current revision and retry an old payload.
+            headers:
+                ETag:
+                    $ref: "#/components/headers/FormDefinitionETag"
+            content:
+                application/json:
+                    schema:
+                        $ref: "#/components/schemas/FormRevisionError"
+        FormRevisionExhausted:
+            description: Revision increment would exceed the safe integer limit; code form_revision_exhausted. No mutation.
+            content:
+                application/json:
+                    schema:
+                        $ref: "#/components/schemas/FormRevisionError"
+    schemas:
+        FormDefinitionRevision:
+            type: integer
+            format: int64
+            minimum: 1
+            maximum: 9007199254740991
+            description: Persistent, server-owned form-definition version. Starts at 1; canonical no-ops and operational counters do not increment it.
+        FormExpectedRevision:
+            description: Revision from the same reviewed definition as the submitted payload. Required when If-Match is absent.
+            oneOf:
+                - $ref: "#/components/schemas/FormDefinitionRevision"
+                - type: string
+                  pattern: '^[1-9][0-9]{0,15}$'
+                  description: Decimal integer string with value at most 9007199254740991.
+        FormWrite:
+            allOf:
+                - $ref: "#/components/schemas/Form"
+                - type: object
+                  properties:
+                      expected_revision:
+                          $ref: "#/components/schemas/FormExpectedRevision"
+        FormRevisionResult:
+            type: object
+            required: [definition_revision, etag]
+            properties:
+                type:
+                    type: string
+                    enum: [success]
+                message:
+                    type: string
+                definition_revision:
+                    $ref: "#/components/schemas/FormDefinitionRevision"
+                etag:
+                    type: string
+                    example: '"form-42-v8"'
+        FormSaveResponse:
+            allOf:
+                - $ref: "#/components/schemas/FormRevisionResult"
+                - type: object
+                  required: [form]
+                  properties:
+                      form:
+                          $ref: "#/components/schemas/Form"
+                      status:
+                          type: string
+                          enum: [updated, no_op]
+                          description: Present on replacement responses; create returns the new form at revision 1.
+                      plan_strip_warnings:
+                          type: array
+                          items:
+                              type: object
+        FormRevisionError:
+            type: object
+            required: [message, code]
+            properties:
+                message:
+                    type: string
+                code:
+                    type: string
+                    enum: [form_revision_required, form_revision_invalid, form_revision_conflict, form_revision_exhausted]
+                definition_revision:
+                    $ref: "#/components/schemas/FormDefinitionRevision"
+                etag:
+                    type: string
+                    description: Present only after authorization; not permission to overwrite with a stale payload.
+        Workspace:
+            type: object
+            properties:
+                id:
+                    type: number
+                    description: The unique identifier for the workspace.
+                    example: 1
+                    readOnly: true
+                name:
+                    type: string
+                    description: The name of the workspace.
+                    example: "My Marketing Team"
+                icon:
+                    type: string
+                    description: The emoji or icon representing the workspace.
+                    example: "🚀"
+                settings:
+                    type: object
+                    description: General settings for the workspace.
+                payments_state:
+                    type: string
+                    enum: ["off", plan_required, available]
+                    readOnly: true
+                    description: "Whether the workspace can take payments in forms through a provider payment block, for every member. `off`: payments are not open to this workspace; `plan_required`: its plan does not include them; `available`: the payment block can be used."
+                has_payment_connections:
+                    type: boolean
+                    readOnly: true
+                    description: "Whether the workspace has a payment connection that is not disconnected. Always false for members who are not admins."
+                can_use_payment_test_terminal:
+                    type: boolean
+                    readOnly: true
+                    description: "Whether the current user may connect the payment provider's public test terminal (Formy staff only). Always false for members who are not admins."
+        Form:
+            type: object
+            properties:
+                definition_revision:
+                    allOf:
+                        - $ref: "#/components/schemas/FormDefinitionRevision"
+                    readOnly: true
+                etag:
+                    type: string
+                    readOnly: true
+                    description: Strong definition token included only in persisted owner/member views.
+                    example: '"form-42-v7"'
+                # Core form identification
+                id:
+                    type: number
+                    description: The unique identifier for the form.
+                    readOnly: true
+                slug:
+                    type: string
+                    description: The URL-friendly slug for the form.
+                    readOnly: true
+                workspace_id:
+                    type: number
+                    description: ID of the workspace that owns the form.
+                    writeOnly: true
+                title:
+                    type: string
+                    description: The title of the form.
+                visibility:
+                    type: string
+                    enum: [public, draft, closed]
+                    description: The current visibility state of the form.
+                tags:
+                    type: array
+                    items:
+                        type: string
+                    nullable: true
+                language:
+                    type: string
+                    description: Two-letter ISO language code.
+                custom_domain:
+                    type: string
+                    nullable: true
+
+                # Visual appearance and styling
+                theme:
+                    type: string
+                    enum: [default, simple, notion]
+                font_family:
+                    type: string
+                    nullable: true
+                    description: The form's font. The editor offers Rubik (the default, stored as null), Heebo, Assistant, Noto Sans Hebrew and Frank Ruhl Libre; older free-text values keep working.
+                color:
+                    type: string
+                dark_mode:
+                    type: string
+                    enum: [light, dark, auto]
+                width:
+                    type: string
+                    enum: [centered, full]
+                size:
+                    type: string
+                    enum: [sm, md, lg]
+                text_size:
+                    type: string
+                    enum: [sm, md, lg, xl]
+                    default: md
+                    description: How large all text in the form reads, without changing its layout. md renders the form at its regular size.
+                border_radius:
+                    type: string
+                    enum: [none, small, full]
+                layout_rtl:
+                    type: boolean
+                uppercase_labels:
+                    type: boolean
+
+                # Media and branding
+                cover_picture:
+                    type: string
+                    format: uri
+                    nullable: true
+                cover_settings:
+                    type: object
+                    nullable: true
+                    description: >-
+                        Placement of the cover image inside its band. The band
+                        itself is fixed; these move the image within it.
+                    properties:
+                        focal_point:
+                            type: object
+                            description: >-
+                                Which point of the image stays visible when it
+                                is cropped to the band, in percent.
+                            properties:
+                                x:
+                                    type: number
+                                    minimum: 0
+                                    maximum: 100
+                                y:
+                                    type: number
+                                    minimum: 0
+                                    maximum: 100
+                        brightness:
+                            type: integer
+                            minimum: -100
+                            maximum: 100
+                            description: Negative dims the image, positive washes it out.
+                        height:
+                            type: string
+                            enum: [short, medium, tall]
+                            description: >-
+                                Band height in the classic layout. Ignored by
+                                the focused layout, where the cover fills the
+                                screen. Defaults to medium.
+                        zoom:
+                            type: integer
+                            minimum: 100
+                            maximum: 300
+                            description: >-
+                                Scale percentage, anchored at the focal point.
+                                Defaults to 100.
+                        overlay:
+                            type: integer
+                            minimum: 0
+                            maximum: 100
+                            description: >-
+                                Opacity of a black tint drawn over the cover, to
+                                keep text readable on a busy photo. Defaults to 0.
+                logo_picture:
+                    type: string
+                    format: uri
+                    nullable: true
+                logo_settings:
+                    type: object
+                    nullable: true
+                    description: Size and placement of the form logo.
+                    properties:
+                        size:
+                            type: string
+                            enum: [small, medium, large]
+                            description: Defaults to medium.
+                        align:
+                            type: string
+                            enum: [start, center, end]
+                            description: >-
+                                Horizontal placement, relative to the form's
+                                reading direction. Defaults to center.
+                no_branding:
+                    type: boolean
+                    description: Whether to hide the Formy branding.
+                transparent_background:
+                    type: boolean
+                    description: Transparent background when form is embedded.
+
+                # Form behavior and submission settings
+                submit_button_text:
+                    type: string
+                    maxLength: 50
+                submitted_text:
+                    type: string
+                    maxLength: 2000
+                redirect_url:
+                    type: string
+                    format: uri
+                    nullable: true
+                re_fillable:
+                    type: boolean
+                re_fill_button_text:
+                    type: string
+                    maxLength: 50
+                confetti_on_submission:
+                    type: boolean
+                show_progress_bar:
+                    type: boolean
+
+                # Form closure and limits
+                closes_at:
+                    type: string
+                    format: date-time
+                    nullable: true
+                closed_text:
+                    type: string
+                    nullable: true
+                max_submissions_count:
+                    type: integer
+                    minimum: 1
+                    nullable: true
+                max_submissions_reached_text:
+                    type: string
+                    nullable: true
+
+                # User experience features
+                auto_save:
+                    type: boolean
+                auto_focus:
+                    type: boolean
+                enable_partial_submissions:
+                    type: boolean
+                editable_submissions:
+                    type: boolean
+                editable_submissions_button_text:
+                    type: string
+                    maxLength: 50
+
+                # Security and validation
+                password:
+                    type: string
+                    nullable: true
+                use_captcha:
+                    type: boolean
+                captcha_provider:
+                    type: string
+                    enum: [recaptcha, hcaptcha]
+
+                # SEO and indexing
+                can_be_indexed:
+                    type: boolean
+                seo_meta:
+                    type: object
+                    nullable: true
+
+                # Advanced features
+                custom_code:
+                    type: string
+                    nullable: true
+                database_fields_update:
+                    type: array
+                    items: {}
+                    nullable: true
+                properties:
+                    type: array
+                    description: An array of field and layout blocks that make up the form.
+                    items:
+                        $ref: "#/components/schemas/FormProperty"
+        FormListItem:
+            type: object
+            description: A lightweight form summary returned by list endpoints. Use the Get Form endpoint to retrieve full form details including properties.
+            properties:
+                definition_revision:
+                    allOf:
+                        - $ref: "#/components/schemas/FormDefinitionRevision"
+                    readOnly: true
+                etag:
+                    type: string
+                    readOnly: true
+                    example: '"form-42-v7"'
+                id:
+                    type: number
+                    description: The unique identifier for the form.
+                    readOnly: true
+                slug:
+                    type: string
+                    description: The URL-friendly slug for the form.
+                    readOnly: true
+                title:
+                    type: string
+                    description: The title of the form.
+                visibility:
+                    type: string
+                    enum: [public, draft, closed]
+                    description: The current visibility state of the form.
+                tags:
+                    type: array
+                    items:
+                        type: string
+                    nullable: true
+                views_count:
+                    type: number
+                    description: Total number of form views.
+                submissions_count:
+                    type: number
+                    description: Total number of completed submissions.
+                created_at:
+                    type: string
+                    format: date-time
+                    description: ISO 8601 timestamp of when the form was created.
+                updated_at:
+                    type: string
+                    format: date-time
+                    description: ISO 8601 timestamp of when the form was last modified.
+                last_edited_human:
+                    type: string
+                    description: Human-readable time since last edit (e.g., "2 hours ago").
+                closes_at:
+                    type: string
+                    format: date-time
+                    nullable: true
+                    description: When the form will close for submissions.
+                is_closed:
+                    type: boolean
+                    description: Whether the form is currently closed.
+                max_submissions_count:
+                    type: integer
+                    minimum: 1
+                    nullable: true
+                    description: Maximum number of submissions allowed.
+                max_number_of_submissions_reached:
+                    type: boolean
+                    description: Whether the submission limit has been reached.
+                is_pro:
+                    type: boolean
+                    description: Legacy paid-plan flag for the form's workspace; use feature-specific entitlements rather than this flag to determine access.
+                workspace_id:
+                    type: number
+                    description: ID of the workspace that owns the form.
+                share_url:
+                    type: string
+                    format: uri
+                    description: Public URL to share the form.
+        FormProperty:
+            type: object
+            description: A single field or layout block within a form.
+            properties:
+                id:
+                    type: string
+                    description: A unique identifier for the block.
+                    format: uuid
+                type:
+                    type: string
+                    description: The type of block.
+                name:
+                    type: string
+                    description: The label or name of the field.
+                help:
+                    type: string
+                    description: "Help text displayed with the field."
+                hidden:
+                    type: boolean
+                    description: Whether the field is hidden from view.
+                required:
+                    type: boolean
+                    description: "Whether the field is required."
+                placeholder:
+                    type: string
+                    description: Placeholder text for the input.
+                width:
+                    type: string
+                    enum: [full, "1/2", "1/3", "2/3", "1/4", "3/4"]
+                    description: The width of the block in the form layout.
+            additionalProperties: true
+        SubmissionRevisionValue:
+            type: integer
+            minimum: 1
+            maximum: 9007199254740991
+            description: Actual monotonic semantic response revision, not its signing-pass counter or a timestamp.
+        SubmissionResult:
+            type: object
+            properties:
+                type:
+                    type: string
+                    enum: [success]
+                message:
+                    type: string
+                data:
+                    $ref: "#/components/schemas/Submission"
+        Submission:
+            type: object
+            properties:
+                id:
+                    type: number
+                    description: "Unique submission ID"
+                    readOnly: true
+                form_id:
+                    type: number
+                    description: "ID of the parent form"
+                    readOnly: true
+                form_revision:
+                    $ref: "#/components/schemas/FormExpectedRevision"
+                submission_revision:
+                    $ref: "#/components/schemas/SubmissionRevisionValue"
+                etag:
+                    type: string
+                    readOnly: true
+                    example: '"submission-99-17-v4"'
+                completion_time:
+                    type: number
+                    nullable: true
+                    description: "Time taken to complete the form in seconds"
+                    readOnly: true
+                data:
+                    type: object
+                    description: "Contains form field responses plus metadata (status, created_at, id)"
+                    additionalProperties: true
+                    readOnly: true
+                payment:
+                    $ref: "#/components/schemas/SubmissionPayment"
+        UserWorkspaceMember:
+            type: object
+            properties:
+                id:
+                    type: number
+                name:
+                    type: string
+                email:
+                    type: string
+                    format: email
+                role:
+                    type: string
+                    description: Role of the user inside the workspace (admin, member, viewer).
+        Invite:
+            type: object
+            properties:
+                id:
+                    type: number
+                email:
+                    type: string
+                    format: email
+                role:
+                    type: string
+                    enum: [admin, user, readonly]
+                status:
+                    type: string
+                    enum: [pending, accepted]
+                valid_until:
+                    type: string
+                    format: date-time
+                    description: Expiration timestamp for the invite
+        ExportJobStatus:
+            type: object
+            properties:
+                status:
+                    type: string
+                    enum: [processing, completed, failed]
+                    description: "Current status of the export job"
+                progress:
+                    type: number
+                    minimum: 0
+                    maximum: 100
+                    description: "Completion percentage (0-100)"
+                form_id:
+                    type: number
+                    description: "ID of the form being exported"
+                user_id:
+                    type: number
+                    description: "ID of the user who initiated the export"
+                job_id:
+                    type: string
+                    description: "Export job identifier"
+                processed_submissions:
+                    type: number
+                    description: "Number of submissions processed so far"
+                    nullable: true
+                total_submissions:
+                    type: number
+                    description: "Total number of submissions to process"
+                    nullable: true
+                file_url:
+                    type: string
+                    format: uri
+                    description: "Download URL for completed exports"
+                    nullable: true
+                expires_at:
+                    type: string
+                    format: date-time
+                    description: "File expiration timestamp (workspace policy, 24 hours by default)"
+                    nullable: true
+                error_message:
+                    type: string
+                    description: "Error description for failed exports"
+                    nullable: true
+                created_at:
+                    type: string
+                    format: date-time
+                    description: "Job creation timestamp"
+                updated_at:
+                    type: string
+                    format: date-time
+                    description: "Last update timestamp"
+        FormIntegration:
+            type: object
+            properties:
+                id:
+                    type: number
+                    description: Unique identifier for the integration.
+                    readOnly: true
+                form_id:
+                    type: number
+                    description: The ID of the associated form.
+                    readOnly: true
+                integration_id:
+                    type: string
+                    description: Type of integration (currently only "webhook" is exposed via API).
+                    example: "webhook"
+                status:
+                    type: string
+                    enum: [active, inactive]
+                    description: Whether the integration is active.
+                data:
+                    type: object
+                    description: Integration-specific configuration. For webhooks, contains webhook_url.
+                    example:
+                        webhook_url: "https://example.com/formy-hook"
+        IntegrationEvent:
+            type: object
+            properties:
+                id:
+                    type: number
+                    description: Unique identifier for the event record.
+                    readOnly: true
+                integration_id:
+                    type: number
+                    description: The ID of the webhook integration that generated this event.
+                    readOnly: true
+                event:
+                    type: string
+                    description: The type of event.
+                    example: "submission.created"
+                status:
+                    type: string
+                    enum: [success, failed, timeout]
+                    description: Result of the webhook dispatch.
+                response_code:
+                    type: number
+                    nullable: true
+                    description: HTTP status code returned by the webhook endpoint.
+                error_message:
+                    type: string
+                    nullable: true
+                    description: Error details if the webhook dispatch failed.
+                created_at:
+                    type: string
+                    format: date-time
+                    description: ISO 8601 timestamp of when the webhook was dispatched.
+                    readOnly: true
+        RespondentPayment:
+            type: object
+            description: "Returned by Create Submission when the response owes a payment. The response is saved; the respondent pays on the payment provider's hosted page."
+            properties:
+                required:
+                    type: boolean
+                    example: true
+                status:
+                    type: string
+                    description: "`awaiting_payment` for a new request."
+                    example: "awaiting_payment"
+                token:
+                    type: string
+                    description: "The payer's capability for this payment, also carried by the payment link. Treat it as a secret: whoever holds it can see the payment's status and pay it."
+                amount_minor:
+                    type: integer
+                    description: "The amount owed, in agorot (₪180.00 is 18000)."
+                    example: 18000
+                currency:
+                    type: string
+                    enum: [ILS]
+                max_installments:
+                    type: integer
+                    minimum: 1
+                    maximum: 12
+                product_name:
+                    type: string
+                    maxLength: 250
+                test_mode:
+                    type: boolean
+                    description: "True on the provider's public test terminal, which only Formy staff can connect. No real card is charged."
+                resume_expires_at:
+                    type: string
+                    format: date-time
+                    nullable: true
+                    description: "When the payment link stops working: 14 days after the submission."
+        IntegrationPayment:
+            type: object
+            readOnly: true
+            description: "A response's payment as Formy verified it with the payment provider, next to `data` in webhook and automation deliveries (Zapier, Make, n8n and the others). Omitted when the response owes nothing. Deliveries wait until the payment is verified, so a delivery normally carries `status: paid`. Never carries a payment link, a resume token or card digits beyond the last four."
+            properties:
+                provider:
+                    type: string
+                    description: "The payment provider's id."
+                status:
+                    type: string
+                    enum: [awaiting_payment, paid, expired, cancelled, needs_review]
+                test_mode:
+                    type: boolean
+                    description: "Paid on the provider's public test terminal. No real card was charged."
+                amount:
+                    type: string
+                    description: "Shekels with two decimals: what was charged once paid, what is owed until then."
+                    example: "180.00"
+                currency:
+                    type: string
+                    enum: [ILS]
+                product_name:
+                    type: string
+                installments:
+                    type: integer
+                    nullable: true
+                    description: "The installments the payer chose. Null until paid."
+                transaction_id:
+                    type: string
+                    nullable: true
+                    description: "The provider's transaction number."
+                approval_number:
+                    type: string
+                    nullable: true
+                card_last4:
+                    type: string
+                    nullable: true
+                card_brand:
+                    type: string
+                    nullable: true
+                paid_at:
+                    type: string
+                    format: date-time
+                    nullable: true
+                document:
+                    type: object
+                    nullable: true
+                    description: "The receipt or invoice the provider issued, when the form asked for one."
+                    properties:
+                        type:
+                            type: string
+                            nullable: true
+                            example: "TaxInvoiceAndReceipt"
+                        number:
+                            type: string
+                        url:
+                            type: string
+                            nullable: true
+        SubmissionPayment:
+            type: object
+            readOnly: true
+            description: "A response's payment, for the form's owners. Omitted when the response owes nothing. Holds no payment link, resume token or card digits beyond the last four; the payer's link has its own audited action."
+            properties:
+                id:
+                    type: string
+                    format: uuid
+                provider:
+                    type: string
+                    description: "The payment provider's id."
+                status:
+                    type: string
+                    enum: [awaiting_payment, paid, expired, cancelled, needs_review]
+                review_reason:
+                    type: string
+                    nullable: true
+                    enum: [mismatch_reference, mismatch_account, mismatch_session, mismatch_currency, mismatch_operation, mismatch_amount]
+                    description: "Which fact of a confirmed charge did not match the request. Set with `needs_review`."
+                amount_minor:
+                    type: integer
+                    description: "The amount requested, in agorot."
+                currency:
+                    type: string
+                    enum: [ILS]
+                max_installments:
+                    type: integer
+                product_name:
+                    type: string
+                document_mode:
+                    type: string
+                    enum: [none, provider]
+                    description: "`provider` when the payment provider issues the receipt or invoice."
+                amount_source:
+                    type: string
+                    enum: [fixed, option_prices, computed]
+                test_mode:
+                    type: boolean
+                created_at:
+                    type: string
+                    format: date-time
+                resume_expires_at:
+                    type: string
+                    format: date-time
+                    nullable: true
+                paid_at:
+                    type: string
+                    format: date-time
+                    nullable: true
+                cancelled_at:
+                    type: string
+                    format: date-time
+                    nullable: true
+                expired_at:
+                    type: string
+                    format: date-time
+                    nullable: true
+                can_copy_link:
+                    type: boolean
+                    description: "The request awaits payment and its link has not expired."
+                can_cancel:
+                    type: boolean
+                    description: "The request still awaits payment."
+                paid:
+                    type: object
+                    nullable: true
+                    description: "The verified charge."
+                    properties:
+                        transaction_id:
+                            type: string
+                            nullable: true
+                        approval_number:
+                            type: string
+                            nullable: true
+                        amount_minor:
+                            type: integer
+                            nullable: true
+                        installments:
+                            type: integer
+                            nullable: true
+                        first_payment_minor:
+                            type: integer
+                            nullable: true
+                        const_payment_minor:
+                            type: integer
+                            nullable: true
+                        card_last4:
+                            type: string
+                            nullable: true
+                        card_brand:
+                            type: string
+                            nullable: true
+                        is_foreign_card:
+                            type: boolean
+                            nullable: true
+                        document_type:
+                            type: string
+                            nullable: true
+                        document_number:
+                            type: string
+                            nullable: true
+                        document_url:
+                            type: string
+                            nullable: true
+                        verified_at:
+                            type: string
+                            format: date-time
+                            nullable: true
+                        flags:
+                            type: array
+                            items:
+                                type: string
+                            description: "For example `installments_above_max`."
+                issues:
+                    type: array
+                    description: "Charges to look at in the provider's dashboard: a second charge on a paid response, or one that does not match the request."
+                    items:
+                        type: object
+                        properties:
+                            type:
+                                type: string
+                                enum: [duplicate_charge, amount_mismatch]
+                            transaction_id:
+                                type: string
+                                nullable: true
+                            amount_minor:
+                                type: integer
+                                nullable: true
+                            verified_at:
+                                type: string
+                                format: date-time
+                                nullable: true
+                connection:
+                    type: object
+                    nullable: true
+                    description: "The terminal that takes the payment. Returned by the owner's payment actions only."
+                    properties:
+                        id:
+                            type: string
+                            format: uuid
+                        label:
+                            type: string
+                        terminal:
+                            type: string
+    securitySchemes:
+        bearerAuth:
+            type: http
+            scheme: bearer
+            description: "Personal Access Token"
+            x-bearer-scopemap:
+                "workspaces-read": "Read access to workspaces"
+                "workspaces-write": "Write access to workspaces"
+                "workspace-users-read": "Currently gates no endpoint — member reads are covered by workspaces-read"
+                "workspace-users-write": "Currently gates no endpoint — member changes are session-only"
+                "forms-read": "Read access to forms"
+                "forms-write": "Write access to forms"
+                "manage-integrations": "Manage form integrations (webhooks)"
