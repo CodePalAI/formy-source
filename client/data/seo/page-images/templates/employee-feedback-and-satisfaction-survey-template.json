@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "path": "/templates/employee-feedback-and-satisfaction-survey-template",
+  "inputs": {
+    "content": "a82dd13e4391",
+    "page": "2ed1c1a53d3b"
+  },
+  "card": {
+    "src": "/img/og/templates/employee-feedback-and-satisfaction-survey-template.5cabfe4a39d5.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 62282,
+    "sourceType": "composite",
+    "alt": "סקר שביעות רצון ומשוב עובדים. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון."
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "סקר שביעות רצון ומשוב עובדים, עם השדות שם העובד, מספר עובד, מחלקה, תפקיד ועוד",
+      "caption": "כך נראה הטופס \"סקר שביעות רצון ומשוב עובדים\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/employee-feedback-and-satisfaction-survey-template-phone-390.7434d87c3d8b.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 14212
+        },
+        {
+          "src": "/img/figures/templates/employee-feedback-and-satisfaction-survey-template-phone-390.ca7ed5c7c4c9.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 22550
+        },
+        {
+          "src": "/img/figures/templates/employee-feedback-and-satisfaction-survey-template-phone-780.3bc156d638d8.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 22491
+        },
+        {
+          "src": "/img/figures/templates/employee-feedback-and-satisfaction-survey-template-phone-780.392bdefc2e12.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 46104
+        }
+      ]
+    }
+  ]
+}

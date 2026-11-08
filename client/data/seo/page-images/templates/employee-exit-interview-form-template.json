@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "path": "/templates/employee-exit-interview-form-template",
+  "inputs": {
+    "content": "bf8e56f403e4",
+    "page": "96b10091e390"
+  },
+  "card": {
+    "src": "/img/og/templates/employee-exit-interview-form-template.f557fdf198fb.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 61840,
+    "sourceType": "composite",
+    "alt": "טופס ראיון עזיבה לעובדים. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון."
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "טופס ראיון עזיבה לעובדים, עם השדות שם העובד, מספר עובד, החוויה הכוללת בארגון, קבצים מצורפים ועוד",
+      "caption": "כך נראה \"טופס ראיון עזיבה לעובדים\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/employee-exit-interview-form-template-phone-390.1e7a9b849df8.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 12923
+        },
+        {
+          "src": "/img/figures/templates/employee-exit-interview-form-template-phone-390.2b32faeed829.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 19658
+        },
+        {
+          "src": "/img/figures/templates/employee-exit-interview-form-template-phone-780.8f08dd118280.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 19510
+        },
+        {
+          "src": "/img/figures/templates/employee-exit-interview-form-template-phone-780.f3c4ac30ca36.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 39458
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "path": "/templates/incoming-quality-inspection-form-template",
+  "inputs": {
+    "content": "76f4465da247",
+    "page": "b51116e26972"
+  },
+  "card": {
+    "src": "/img/og/templates/incoming-quality-inspection-form-template.5f537f395d58.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 61957,
+    "sourceType": "composite",
+    "alt": "ביקורת קבלה של חומר נכנס. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון."
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "ביקורת קבלה של חומר נכנס, עם השדות מזהה רשומת הביקורת, סוג הרשומה, מזהה הרשומה הקודמת, שם הבודק ועוד",
+      "caption": "כך נראה הטופס \"ביקורת קבלה של חומר נכנס\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/incoming-quality-inspection-form-template-phone-390.d7be47870262.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 12836
+        },
+        {
+          "src": "/img/figures/templates/incoming-quality-inspection-form-template-phone-390.25c2586a0276.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 19366
+        },
+        {
+          "src": "/img/figures/templates/incoming-quality-inspection-form-template-phone-780.fe3e0b357a12.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 21797
+        },
+        {
+          "src": "/img/figures/templates/incoming-quality-inspection-form-template-phone-780.2e7cd7a90ef1.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 40002
+        }
+      ]
+    }
+  ]
+}

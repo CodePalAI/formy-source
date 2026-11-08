@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "path": "/templates/service-work-order-form-template",
+  "inputs": {
+    "content": "ed73b1f1d645",
+    "page": "35754c46563b"
+  },
+  "card": {
+    "src": "/img/og/templates/service-work-order-form-template.7538c76d1af7.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 66325,
+    "sourceType": "composite",
+    "alt": "טופס הזמנת עבודה לצוות שירות. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון."
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "טופס הזמנת עבודה לצוות השירות, עם השדות מספר הזמנת העבודה, המקור שאושר, מספר ההצעה או הפנייה ועוד",
+      "caption": "כך נראה \"טופס הזמנת עבודה לצוות השירות\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/service-work-order-form-template-phone-390.5d063bccefc7.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 16821
+        },
+        {
+          "src": "/img/figures/templates/service-work-order-form-template-phone-390.9e337fcc0b44.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 26424
+        },
+        {
+          "src": "/img/figures/templates/service-work-order-form-template-phone-780.249a2aecd080.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 27369
+        },
+        {
+          "src": "/img/figures/templates/service-work-order-form-template-phone-780.bf84c1ee6072.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 54942
+        }
+      ]
+    }
+  ]
+}

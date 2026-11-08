@@ -1,0 +1,37 @@
+---
+openapi: post /open/workspaces/{workspaceId}/leave
+---
+
+# Leave Workspace
+
+Remove **your own** user account from a workspace.
+
+## Authentication & Scope
+
+Requires a signed-in session. Only the authenticated user can leave; admins cannot use this endpoint to kick others (see [Remove Workspace User](./remove-workspace-user)). **Personal Access Tokens cannot call this endpoint**: membership changes are left to a signed-in session, so a token gets `404`, whatever its abilities.
+
+<Note>
+  Corrected on 2026-10-17 (SEO #32) against `api/config/sanctum-routes.php`, which opens no member or invite change to tokens; this page used to name the `workspace-users-write` ability, which no route checks. The public reference is [formy.co.il/developers/api](https://formy.co.il/developers/api#not-available).
+</Note>
+
+## Request
+
+```http
+POST /open/workspaces/{workspaceId}/leave HTTP/1.1
+Host: formy.co.il
+Authorization: Bearer <token>
+```
+
+### Path Parameters
+
+| Parameter   | Type   | Description                 |
+|-------------|--------|-----------------------------|
+| workspaceId | number | ID of the workspace to quit |
+
+Request body is empty.
+
+## Response
+
+`204 No Content` – You successfully left the workspace.
+
+`403 Forbidden` – Token lacks `workspace-users-write` or you aren't a member.

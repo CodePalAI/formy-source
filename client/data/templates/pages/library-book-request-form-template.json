@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "slug": "library-book-request-form-template",
+  "related_templates": [
+    "membership-registration-template",
+    "volunteer-application-form-template",
+    "customer-feedback-and-survey-form-template"
+  ]
+}

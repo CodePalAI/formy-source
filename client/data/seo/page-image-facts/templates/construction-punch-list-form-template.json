@@ -1,0 +1,28 @@
+{
+  "facts": {
+    "name": "תבנית לטופס רשימת ליקויים ותיקונים למסירה",
+    "government": false,
+    "withShot": true,
+    "form": {
+      "title": null,
+      "formTitle": "טופס רשימת ליקויים לפני מסירה",
+      "labels": [
+        "פרויקט או אתר",
+        "חדר או מיקום מדויק",
+        "אסמכתת הליקוי",
+        "סוג הרשומה",
+        "תאריך הבדיקה",
+        "שם הבודק",
+        "הליקוי שנצפה"
+      ],
+      "titleBelowField": false,
+      "introShare": 0,
+      "fieldCount": 5,
+      "multiPage": false
+    }
+  },
+  "drawn": {
+    "kicker": "תבנית טופס",
+    "headline": "טופס רשימת ליקויים ותיקונים למסירה"
+  }
+}

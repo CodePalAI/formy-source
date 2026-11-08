@@ -1,0 +1,25 @@
+{
+  "facts": {
+    "name": "תבנית לטופס חוות דעת על מוצר",
+    "government": false,
+    "withShot": true,
+    "form": {
+      "title": "טופס חוות דעת על מוצר",
+      "formTitle": "טופס חוות דעת על מוצר",
+      "labels": [
+        "שם המוצר",
+        "דירוג",
+        "חוות דעת",
+        "תמונת המוצר"
+      ],
+      "titleBelowField": false,
+      "introShare": 0.08,
+      "fieldCount": 3,
+      "multiPage": false
+    }
+  },
+  "drawn": {
+    "kicker": "תבנית טופס",
+    "headline": "טופס חוות דעת על מוצר"
+  }
+}

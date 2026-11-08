@@ -1,0 +1,1289 @@
+@import "tailwindcss";
+@import "@nuxt/ui";
+@import "./tokens.css";
+@import "./fonts.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+/* The admin console's dark shell only (pages/admin.vue). Respondent dark forms
+ * also carry `.dark` but keep the light chrome tokens, so shared chrome that
+ * needs a dark tone only inside the console says so with this variant. */
+@custom-variant admin-dark (&:where(.formy-admin-dark, .formy-admin-dark *));
+@custom-variant ltr-only (&:where(:dir(ltr)));
+@custom-variant rtl-only (&:where(:dir(rtl)));
+/* A phone held upright, where a template tutorial with a 9:16 cut shows that
+ * cut (components/pages/templates/TemplateVideo.vue). The same query as
+ * TEMPLATE_VIDEO_PORTRAIT_MEDIA (lib/templates/template-media.js), which picks
+ * the cut's poster, file and hero preload; a unit test keeps the two equal. */
+@custom-variant phone-portrait (@media (max-width: 639.98px) and (orientation: portrait));
+
+/* Explicitly scan form-themes.js file */
+@source "./lib/forms/themes/form-themes.js";
+
+/* Safelist utilities using v4 @source inline() syntax with brace expansion */
+@source inline("bg-{blue,gray,red,yellow,green,purple}-{50,{100..900..100},950}");
+@source inline("border-{green,red,blue,yellow,purple}-500");
+@source inline("{hover:,}bg-neutral-50");
+@source inline("dark:hover:bg-notion-dark-light");
+@source inline("grid-cols-{1,2,3,4,5,6}");
+
+@theme {
+    /* ── Brand & accent (modern blue / cyan) — drives Tailwind ──
+     * `bg-brand-*`, `text-brand-*`, `ring-brand-*`, etc. */
+    --color-brand-50: #ecf5ff;
+    --color-brand-100: #d6eaff;
+    --color-brand-200: #afd4ff;
+    --color-brand-300: #82bbff;
+    --color-brand-400: #4f98ff;
+    --color-brand-500: #2563eb;
+    --color-brand-600: #1e4fd0;
+    --color-brand-700: #1d3fa6;
+    --color-brand-800: #1f3a85;
+    --color-brand-900: #1e336f;
+    --color-brand-950: #162044;
+
+    --color-accent-50: #ecfeff;
+    --color-accent-100: #cffafe;
+    --color-accent-200: #a5f3fc;
+    --color-accent-300: #67e8f9;
+    --color-accent-400: #22d3ee;
+    --color-accent-500: #06b6d4;
+    --color-accent-600: #0891b2;
+    --color-accent-700: #0e7490;
+    --color-accent-800: #155e75;
+    --color-accent-900: #164e63;
+
+    /* Ink scale for chrome surfaces. Mirrors Tailwind's neutral with a slight
+     * cool tilt. Use `text-ink-*` / `border-ink-*` / `bg-ink-*` in chrome. */
+    --color-ink-50: #f7f7f9;
+    --color-ink-100: #ededf2;
+    --color-ink-200: #dcdce4;
+    --color-ink-300: #c4c4d0;
+    --color-ink-400: #9d9dad;
+    --color-ink-500: #74748a;
+    --color-ink-600: #52526a;
+    --color-ink-700: #3a3a4d;
+    --color-ink-800: #25252f;
+    --color-ink-900: #15151c;
+    --color-ink-950: #0a0a10;
+
+    /* The card hairline: ink-200 at ~70% over white, made opaque. Clipped
+     * rounded cards use it with `edge-clip` (below) because a translucent
+     * border gets washed out at the corners by the children it clips. */
+    --color-edge: #e7e7ec;
+
+    /* ── Form respondent palette (kept for backwards compat) ────────── */
+    --color-notion-dark: #191919;
+    --color-notion-dark-light: #2e2e2e;
+
+    --color-notion-input-background: #f7f6f3;
+    --color-notion-input-background-dark: #272b2c;
+    --color-notion-input-help: #37352f99;
+    --color-notion-input-help-dark: #fff9;
+    --color-notion-input-border: rgba(15, 15, 15, 0.1);
+    --color-notion-input-border-dark: rgba(255, 255, 255, 0.1);
+
+    --color-light-gray: #f8fafc;
+
+    /* Form color variable. Defaults stay on Tailwind's blue-500 so existing
+     * creator forms render unchanged; chrome uses brand-* explicitly. */
+    --bg-form-color: var(--color-blue-500);
+    --form-color: var(--color-blue-500);
+
+    /* Create color utility for form color (enables ring-form, bg-form, etc.) */
+    --color-form: var(--form-color, --bg-form-color);
+
+    /* Keep Tailwind/Nuxt UI sans utilities aligned with the Hebrew-first
+     * app stack so teleported overlays and `font-sans` classes do not
+     * regress to system Latin defaults. */
+    --font-sans: Rubik, "Rubik Fallback", Heebo, "Heebo Fallback",
+        "Segoe UI Hebrew", "Arial Hebrew", system-ui,
+        -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+
+    /* Custom animations */
+    --animate-bounce-slow: bounce-slow 3s ease-in-out infinite;
+    --animate-infinite-scroll: infinite-scroll 550s linear infinite;
+    --animate-text: text 5s ease infinite;
+
+    /* Custom keyframes */
+    @keyframes bounce-slow {
+        0%,
+        20% {
+            transform: translateY(0);
+        }
+        8% {
+            transform: translateY(-25%);
+        }
+        16% {
+            transform: translateY(+10%);
+        }
+    }
+
+    @keyframes infinite-scroll {
+        from {
+            transform: translateX(0);
+        }
+        to {
+            transform: translateX(-100%);
+        }
+    }
+
+    @keyframes text {
+        0%,
+        100% {
+            background-size: 200% 200%;
+            background-position: left center;
+        }
+        50% {
+            background-size: 200% 200%;
+            background-position: right center;
+        }
+    }
+
+    /* Custom sizes */
+    --font-size-xxs: 0.5rem;
+    --max-height-42: 10.5rem;
+    --min-height-6: 1.5rem;
+    --min-height-8: 2rem;
+    --max-width-15: 15rem;
+    --max-width-10: 10rem;
+    --max-width-8: 2rem;
+    --translate-5-5: 1.4rem;
+
+    /* Transition properties */
+    --transition-duration-40: 40ms;
+    --transition-property-height: height;
+    --transition-property-width: width;
+    --transition-property-max-width: max-width;
+    --transition-property-spacing: margin, padding;
+    --border-radius-custom-lg: 10px;
+}
+
+@layer utilities {
+    /* Custom form color utility */
+    .form-color {
+        color: rgb(from var(--form-color, var(--bg-form-color)));
+    }
+
+    /* Animation utilities */
+    .animate-bounce-slow {
+        animation: var(--animate-bounce-slow);
+    }
+    .animate-infinite-scroll {
+        animation: var(--animate-infinite-scroll);
+    }
+    .animate-text {
+        animation: var(--animate-text);
+    }
+
+    /* Custom shadow */
+    .shadow-custom {
+        box-shadow: 0px 25px 75px 0px #5353531a;
+    }
+    .drop-shadow-white {
+        filter: drop-shadow(0 0px 10px rgba(255, 255, 255, 0.5));
+    }
+    .drop-shadow-blue {
+        filter: drop-shadow(0 0px 15px rgba(59, 130, 246, 0.8));
+    }
+
+    /* Custom gradient backgrounds */
+    .bg-gradient-core {
+        background-image: linear-gradient(
+            251deg,
+            var(--color-brand-500) 0%,
+            var(--color-brand-400) 48%,
+            var(--color-accent-500) 100%
+        );
+    }
+    .bg-gradient-blue {
+        background-image: linear-gradient(
+            270deg,
+            var(--color-brand-500) 0%,
+            var(--color-brand-400) 48%,
+            var(--color-accent-500) 100%
+        );
+    }
+    .bg-custom-gradient {
+        background-image: linear-gradient(
+            90deg,
+            var(--color-brand-500) 0.24%,
+            var(--color-accent-500) 100.24%
+        );
+    }
+
+    /* ── Editorial system: brand gradient + transition utilities ──── */
+    /* The bright sweep, for glows, progress fills and other surfaces without
+     * text: white on it falls to 2.4:1 at the cyan end. */
+    .bg-brand-gradient {
+        background-image: linear-gradient(
+            135deg,
+            var(--color-brand-500) 0%,
+            var(--color-accent-500) 100%
+        );
+    }
+    /* The same blue-to-cyan sweep for surfaces that carry white text. It ends
+     * on accent 700 instead of 500, so white holds at least 5.17:1 along the
+     * whole sweep; on `.bg-brand-gradient` it drops to 3.6:1 at the midpoint
+     * and 2.4:1 at the cyan end. A hover may brighten it by 6% at most
+     * (105%: 4.76:1); 110% drops it to 4.4:1. The unit test
+     * brand-gradient-contrast.test.ts measures both sweeps from the tokens
+     * and finds white text on them. */
+    .bg-brand-gradient-strong {
+        background-image: linear-gradient(
+            135deg,
+            var(--color-brand-500) 0%,
+            var(--color-accent-700) 100%
+        );
+    }
+    .text-brand-gradient {
+        background: linear-gradient(135deg, var(--color-brand-600), var(--color-accent-500));
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+    }
+
+    /* `.t-default` / `.t-fast` — tokenized transitions for chrome
+     * interactives. Replaces ad-hoc `transition-all duration-200` so motion
+     * stays uniform with the design system. */
+    .t-default {
+        transition-property: color, background-color, border-color,
+            text-decoration-color, fill, stroke, opacity, box-shadow,
+            transform, filter, backdrop-filter;
+        transition-timing-function: var(--ease-out);
+        transition-duration: var(--dur);
+    }
+    .t-fast {
+        transition-property: color, background-color, border-color,
+            text-decoration-color, fill, stroke, opacity, box-shadow,
+            transform;
+        transition-timing-function: var(--ease-out);
+        transition-duration: var(--dur-fast);
+    }
+
+    /* Surface tokens for chrome */
+    .bg-surface { background-color: var(--color-surface); }
+    .bg-surface-muted { background-color: var(--color-surface-muted); }
+    .bg-surface-sunken { background-color: var(--color-surface-sunken); }
+
+    /* Layered shadow utilities */
+    .shadow-pop { box-shadow: var(--shadow-pop); }
+    .shadow-glow-brand { box-shadow: var(--shadow-glow-brand); }
+
+    /* Hairline border utility for editorial separators */
+    .border-hairline { border-color: var(--color-ink-100); }
+
+    /* Reusable modern surface layers */
+    /*
+     * A rounded `overflow-hidden` card clips its children to the *inner*
+     * curve of its border, and the anti-aliased edge of every opaque child
+     * background (rows, selected states, accent bars, inset rings) paints
+     * over the inside of that curve. The hairline thins out and vanishes at
+     * the corners. `edge-clip` redraws the element's own border, in its own
+     * colour and radius, on a layer above the children, so the outline stays
+     * continuous whatever sits inside. Layout is untouched: the real border
+     * still takes its 1px; the overlay sits exactly on top of it, so use an
+     * opaque border colour (e.g. `border-edge`) or the two would compound.
+     * Pair with `relative` (or any positioned value) and a 1px border.
+     */
+    .edge-clip {
+        isolation: isolate;
+    }
+
+    .edge-clip::after {
+        content: "";
+        position: absolute;
+        inset: -1px;
+        z-index: 1;
+        border: 1px solid;
+        border-color: inherit;
+        border-radius: inherit;
+        pointer-events: none;
+    }
+
+    .surface-glass {
+        background-color: var(--color-surface-glass);
+        border: 1px solid rgba(198, 212, 229, 0.76);
+        /* Safari before 18 only honours the prefixed property; without it the
+           glass is a 78% veil and the text behind it reads through. */
+        -webkit-backdrop-filter: blur(14px);
+        backdrop-filter: blur(14px);
+        box-shadow: var(--shadow-md);
+    }
+
+    .surface-panel {
+        background: linear-gradient(180deg, #ffffff 0%, #f9fcff 100%);
+        border: 1px solid rgba(198, 212, 229, 0.88);
+        box-shadow: var(--shadow-sm);
+    }
+
+    .surface-panel-soft {
+        background: linear-gradient(180deg, #ffffff 0%, #fcfdff 100%);
+        border: 1px solid rgba(219, 229, 241, 0.9);
+        box-shadow: var(--shadow-xs);
+    }
+
+    /* Cards, modals and menus inside the admin console take the same plane
+     * and hairline as the backoffice's own `dark:` cards. */
+    :where(.formy-admin-dark) .surface-panel,
+    :where(.formy-admin-dark) .surface-panel-soft {
+        background: var(--color-neutral-900);
+        border-color: var(--color-neutral-800);
+    }
+
+    /* `.sidebar-rail` — the dashboard navigation shell.
+     *
+     * A flat sunken fill read as washed out next to the white content panel,
+     * so the rail is a shallow vertical gradient instead: near-white at the
+     * top (where the workspace switcher lives) settling into the sunken tone
+     * at the bottom. The inset highlight on the inline-end edge fakes a 1px
+     * bevel against the content surface, which is what stops the two
+     * light planes from melting into each other. `inset-inline` keeps the
+     * bevel on the correct side under RTL without a second rule. */
+    .sidebar-rail {
+        background-color: var(--color-surface-sunken);
+        background-image: linear-gradient(
+            180deg,
+            #ffffff 0%,
+            var(--color-surface-muted) 34%,
+            var(--color-surface-sunken) 100%
+        );
+        box-shadow: inset -1px 0 0 rgba(255, 255, 255, 0.72);
+    }
+
+    :where([dir="rtl"]) .sidebar-rail {
+        box-shadow: inset 1px 0 0 rgba(255, 255, 255, 0.72);
+    }
+
+    /* In the admin console's dark shell the rail sits flush on the canvas.
+     * The gradient's white top and the white bevel would read as a lit strip
+     * down the side of the page, so both go and the rail's own end border is
+     * the only divider. The colour comes from the remapped surface token. */
+    :where(.formy-admin-dark) .sidebar-rail {
+        background-image: none;
+        box-shadow: none;
+    }
+
+    /* Slim, self-effacing scrollbar for chrome panels that can overflow.
+     * The track stays transparent so a short nav list shows no furniture. */
+    .scrollbar-slim {
+        scrollbar-width: thin;
+        scrollbar-color: var(--color-ink-300) transparent;
+    }
+    .scrollbar-slim::-webkit-scrollbar {
+        width: 6px;
+        height: 6px;
+    }
+    .scrollbar-slim::-webkit-scrollbar-track {
+        background: transparent;
+    }
+    .scrollbar-slim::-webkit-scrollbar-thumb {
+        border-radius: var(--radius-full);
+        background-color: rgba(157, 157, 173, 0.45);
+    }
+    .scrollbar-slim:hover::-webkit-scrollbar-thumb {
+        background-color: rgba(157, 157, 173, 0.7);
+    }
+}
+
+@layer base {
+    *,
+    ::after,
+    ::before,
+    ::backdrop,
+    ::file-selector-button {
+        border-color: var(--color-neutral-200, currentColor);
+    }
+
+    button:not(:disabled),
+    [role="button"]:not(:disabled) {
+        cursor: pointer;
+    }
+
+    /*
+     * Keyboard-shortcut chips are Latin notation, not prose: "⌘ B" means "hold
+     * the modifier, then press B", and that order is part of the meaning. The
+     * app shell is RTL, so a flex row of <kbd> siblings was laid out right to
+     * left and every multi-key hint in the product rendered backwards — the
+     * editor's add-field hint read "B ⌘", and so did the ⌘S save tooltip and
+     * the backoffice shortcut list.
+     *
+     * Pinning the *container* (not the chips) to LTR is what fixes the order;
+     * `direction` on the chips themselves only affects their own contents.
+     * `:has()` keeps this a single rule that follows the markup instead of a
+     * list of component-specific selectors that silently rots as components
+     * are added — every one of these containers holds nothing but chips, so
+     * there is no prose to mis-flip.
+     */
+    :where(:has(> kbd + kbd)) {
+        direction: ltr;
+    }
+
+    /*
+     * Nuxt UI's UInput passes `dir` (like every other attribute) to its inner
+     * <input>, but positions the leading and trailing icons against its root,
+     * which keeps the page's direction. An LTR field (an email, an ID) or a
+     * free-text field holding English (`fieldDir` → `auto`) inside the RTL
+     * dashboard then has its padding on one side and its icon on the other,
+     * and the text runs under the icon. The root follows the input's resolved
+     * direction instead. `:dir()` reads the `dir` attributes, never the CSS
+     * `direction`, so this cannot feed back into itself. An input without its
+     * own `dir` is left out, so it keeps inheriting whatever its root does.
+     */
+    :where(.formy-field-root:has(> :is(input, textarea)[dir]:dir(ltr))) {
+        direction: ltr;
+    }
+
+    :where(.formy-field-root:has(> :is(input, textarea)[dir]:dir(rtl))) {
+        direction: rtl;
+    }
+
+    /* Global dark mode border override - low specificity, can be overridden */
+    :where(.dark) *,
+    :where(.dark) ::after,
+    :where(.dark) ::before,
+    :where(.dark) ::backdrop,
+    :where(.dark) ::file-selector-button {
+        border-color: var(--color-neutral-600);
+    }
+
+    /* The admin console's hairline tone, matching the `dark:border-neutral-800`
+     * its cards are written with. Same zero specificity, so any border
+     * utility still wins. */
+    :where(.formy-admin-dark) *,
+    :where(.formy-admin-dark) ::after,
+    :where(.formy-admin-dark) ::before,
+    :where(.formy-admin-dark) ::backdrop,
+    :where(.formy-admin-dark) ::file-selector-button {
+        border-color: var(--color-neutral-800);
+    }
+
+    html,
+    body {
+        min-height: 100%;
+        /* Reserve the vertical scrollbar gutter so toggling between a tall
+         * view (scrollbar present) and a short one (absent) doesn't shift
+         * centered content horizontally. Kills a subtle but real layout jump
+         * when switching dashboard tabs/filters that change list length. */
+        scrollbar-gutter: stable;
+        font-family: var(
+            --font-sans,
+            Rubik,
+            Heebo,
+            "Segoe UI Hebrew",
+            "Arial Hebrew",
+            system-ui,
+            -apple-system,
+            BlinkMacSystemFont,
+            "Segoe UI",
+            Arial,
+            sans-serif
+        );
+        background:
+            radial-gradient(1200px 560px at 7% -12%, rgba(37, 99, 235, 0.17), transparent 64%),
+            radial-gradient(960px 520px at 94% -18%, rgba(6, 182, 212, 0.14), transparent 60%),
+            linear-gradient(180deg, #f8fbff 0%, #f3f7fc 46%, #f8fbfe 100%);
+        color: var(--color-ink-800);
+    }
+
+    /* The page canvas — the area the browser paints behind everything,
+     * including the iOS overscroll bounce — comes from <html>, not from the
+     * element a form's theme is applied to. A form whose owner chose dark
+     * themes <body> (see lib/forms/public-page.js for why not <html>), so
+     * without this the respondent got a dark form sitting on the light
+     * marketing gradient the moment they scrolled past either end. */
+    html:has(body.dark),
+    body.dark {
+        background: var(--color-notion-dark);
+    }
+
+    /* The admin console's canvas is the deepest tone on the page so its
+     * content panel and cards (neutral-900) sit above it, not below.
+     * force-light pins `color-scheme: light` on <html> as an inline style,
+     * which is what the page's own scrollbar follows; only `!important`
+     * outranks an inline declaration from a stylesheet. */
+    html:has(body.formy-admin-dark),
+    body.formy-admin-dark {
+        background: var(--color-neutral-950);
+    }
+
+    html:has(body.formy-admin-dark) {
+        color-scheme: dark !important;
+    }
+
+    /* An embedded form set to a transparent background has to let the
+     * embedder's own page show through. Tailwind's `bg-transparent` only
+     * clears `background-color`, so the gradient above kept painting a light
+     * blue block over the host site — the setting looked broken. Clearing the
+     * `background` shorthand takes the image with it.
+     *
+     * This must stay after the dark rule: a transparent embed of a dark form
+     * should be transparent, not dark. */
+    html:has(body.formy-transparent-canvas),
+    body.formy-transparent-canvas {
+        background: transparent;
+    }
+
+    ::selection {
+        background: var(--color-brand-200);
+        color: var(--color-ink-900);
+    }
+
+    /* Formy: the two browser-drawn surfaces that are easy to forget. The text
+     * caret and the native accent (checkbox ticks, radio dots, range fills,
+     * and the date/time picker's own highlight) are painted by the OS, not by
+     * us, so left alone they stay the browser's stock blue — which reads as an
+     * unstyled control sitting inside a styled product. */
+    :root {
+        accent-color: var(--color-brand-500);
+    }
+
+    input,
+    textarea,
+    [contenteditable] {
+        caret-color: var(--color-brand-600);
+    }
+
+    /* Inside a rendered form the accent belongs to the *author*, not to us. A
+     * form built around orange must not paint its range slider and its date
+     * picker Formy blue: that is our brand asserting itself over someone
+     * else's design, on a page their respondents see. `--form-color` is set
+     * inline on this element by OpenCompleteForm, and both declarations are
+     * re-stated here so the inherited value is replaced for the whole subtree
+     * rather than only on the root node. VCheckbox and SliderInput already
+     * set their own `accent-color`; this covers everything that does not. */
+    .open-complete-form,
+    .open-complete-form input,
+    .open-complete-form textarea,
+    .open-complete-form [contenteditable] {
+        accent-color: var(--form-color, var(--color-brand-500));
+        caret-color: var(--form-color, var(--color-brand-600));
+    }
+
+    #app {
+        /* Formy: Hebrew-only product mode. Rubik is the primary Hebrew web
+         * face (loaded in css/fonts.css) — it has stronger Hebrew letter
+         * construction and a more even rhythm in headings than Heebo, which
+         * we keep as a secondary fallback. The stack is defined once in
+         * --font-sans and applied to html/body as well so teleported UI (menu,
+         * modal, popover portals) stays typographically consistent. */
+        font-family: var(
+            --font-sans,
+            Rubik,
+            Heebo,
+            "Segoe UI Hebrew",
+            "Arial Hebrew",
+            system-ui,
+            -apple-system,
+            BlinkMacSystemFont,
+            "Segoe UI",
+            Arial,
+            sans-serif
+        );
+        font-size: var(--text-base);
+        line-height: var(--leading-normal);
+        font-feature-settings: "ss01", "cv11";
+        letter-spacing: -0.005em;
+        min-height: 100vh;
+        color: var(--color-ink-800);
+        background-color: transparent;
+        position: relative;
+        isolation: isolate;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        text-rendering: optimizeLegibility;
+    }
+
+    button,
+    [role="button"] {
+        border-radius: var(--radius-md);
+        transition: transform var(--dur-fast) var(--ease-out),
+            box-shadow var(--dur-fast) var(--ease-out);
+    }
+
+    button:active,
+    [role="button"]:active {
+        transform: translateY(1px);
+    }
+
+    input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="color"]),
+    textarea,
+    select {
+        border-radius: var(--radius-lg);
+        border: 1px solid var(--color-stroke-soft);
+        background-color: rgba(255, 255, 255, 0.9);
+        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+        transition: border-color var(--dur-fast) var(--ease-out),
+            box-shadow var(--dur-fast) var(--ease-out),
+            background-color var(--dur-fast) var(--ease-out);
+    }
+
+    input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="color"]):hover,
+    textarea:hover,
+    select:hover {
+        border-color: var(--color-stroke-strong);
+    }
+
+    input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="color"]):focus,
+    textarea:focus,
+    select:focus {
+        border-color: var(--color-brand-300);
+        box-shadow: 0 0 0 4px var(--color-focus-ring);
+        background-color: #fff;
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+        color: var(--color-ink-400);
+    }
+
+    /* Hebrew rendering — neutralize Latin tracking optimizations that
+     * harm Hebrew baselines and diacritic positioning. */
+    :lang(he) {
+        letter-spacing: 0;
+    }
+
+    p,
+    div,
+    span,
+    ol,
+    ul,
+    li {
+        @apply text-inherit;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+        @apply text-neutral-900 dark:text-white text-inherit;
+        font-weight: var(--weight-semibold);
+        line-height: var(--leading-tight);
+        letter-spacing: var(--tracking-snug);
+    }
+
+    :lang(he) h1,
+    :lang(he) h2,
+    :lang(he) h3,
+    :lang(he) h4,
+    :lang(he) h5,
+    :lang(he) h6 {
+        letter-spacing: 0;
+    }
+
+    /* Hebrew has no italic tradition: there is no cursive companion to the
+     * square script, so a slanted Hebrew word reads as a rendering fault, not
+     * as emphasis. It is also expensive — Rubik's italic is a separate 116 KB
+     * download that a single <em> pulls onto the page. Keep the element's
+     * semantics (screen readers still announce emphasis) and render it the way
+     * Hebrew typography actually marks emphasis: with weight. Scoped to <em>/<i>
+     * so the `italic` utility class, used deliberately for placeholder text in
+     * the signed-in app, is untouched. */
+    :lang(he) em,
+    :lang(he) i {
+        font-style: normal;
+        font-weight: var(--weight-semibold);
+    }
+
+    h1 {
+        font-size: var(--text-3xl);
+        letter-spacing: var(--tracking-tight);
+    }
+    @media (min-width: 640px) {
+        h1 { font-size: var(--text-4xl); }
+    }
+
+    h2 { font-size: var(--text-2xl); }
+    h3 { font-size: var(--text-xl); }
+    h4 { font-size: var(--text-lg); }
+    h5 { font-size: var(--text-md); }
+    h6 { font-size: var(--text-base); font-weight: var(--weight-medium); }
+
+    a {
+        color: var(--color-brand-600);
+        transition: color var(--dur-fast) var(--ease-out);
+    }
+    a:hover { color: var(--color-brand-700); }
+
+    /* ── Don't let the phone zoom when someone taps a field ───────────────
+     *
+     * The type scale puts body text at 15px, which reads well. But iOS Safari
+     * zooms the whole viewport whenever focus lands on a field smaller than
+     * 16px, and it does not zoom back out. On an RTL form that also leaves the
+     * page scrolled to the wrong side, so a respondent tapping the first
+     * question is thrown sideways and has to pinch out to find the next one —
+     * on the forms this product exists for, filled on a phone, by people who
+     * will not know why it happened.
+     *
+     * Raising the floor to 16px is the one thing that stops it. Pinning
+     * `maximum-scale` instead would take zoom away from everyone who needs it.
+     *
+     * Done by re-pointing the size tokens on the control rather than setting
+     * `font-size`, because the size comes from a `text-*` utility and utilities
+     * win over this layer. Re-pointing the token means the utility itself
+     * resolves to 16px, and a field deliberately set larger (`text-lg` and up)
+     * keeps its size instead of being clamped down to the floor. The
+     * line-heights are ratios, so they scale with it.
+     */
+    @media (pointer: coarse) {
+        input:not([type='checkbox']):not([type='radio']):not([type='range']),
+        textarea,
+        select,
+        [contenteditable]:not([contenteditable='false']) {
+            --text-xs: 1rem;
+            --text-sm: 1rem;
+            --text-base: 1rem;
+        }
+
+        /*
+         * The form's own actions -- send, next, previous, and the success
+         * page's call to action. `.btn` is only ever on those.
+         *
+         * Their height follows the size the owner chose for the form, and the
+         * smallest one lands at 34px: shorter than the fields above it, on the
+         * terminal action of a document somebody is signing. Apple asks for 44
+         * and this product already agrees with itself -- the landing page's own
+         * call to action is `min-h-11`.
+         *
+         * A floor, not a size: anything the owner picked that is already taller
+         * is left exactly as it was.
+         */
+        .btn {
+            min-height: 44px;
+        }
+    }
+
+    /*
+     * iOS answers a long press with its own callout, and a careful signer
+     * pausing mid-stroke is a long press -- on the one control in this product
+     * where an interrupted gesture means a ruined signature. The pad sets
+     * `touch-action: none`, which stops the page scrolling under the finger but
+     * not this. There is no text in a canvas to select, so refusing both costs
+     * nothing.
+     */
+    .signature-pad canvas {
+        -webkit-touch-callout: none;
+        -webkit-user-select: none;
+        user-select: none;
+    }
+
+    /* Field help styles */
+    .field-help p,
+    .field-help ol,
+    .field-help ul,
+    .field-help li {
+        color: var(--color-neutral-500);
+    }
+
+    :where(.dark) .field-help p,
+    :where(.dark) .field-help ol,
+    :where(.dark) .field-help ul,
+    :where(.dark) .field-help li {
+        color: var(--color-neutral-400);
+    }
+
+    .field-help ol {
+        list-style-type: decimal;
+        list-style-position: inside;
+    }
+
+    .field-help ul {
+        list-style-type: disc;
+        list-style-position: inside;
+    }
+
+    :is(.text-block-content, .field-help, .rich-editor) table {
+        display: block;
+        max-width: 100%;
+        overflow-x: auto;
+        border-collapse: collapse;
+        margin-block: 0.75rem;
+        white-space: normal;
+        direction: inherit;
+    }
+
+    :is(.text-block-content, .field-help, .rich-editor) :is(th, td) {
+        border: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+        padding: 0.5rem 0.75rem;
+        text-align: inherit;
+        vertical-align: top;
+    }
+
+    :is(.text-block-content, .field-help) blockquote {
+        border-inline-start: 2px solid currentColor;
+        padding-inline-start: 0.75rem;
+        margin-block: 0.5rem;
+    }
+
+    :is(.text-block-content, .field-help) pre {
+        max-width: 100%;
+        overflow-x: auto;
+        white-space: pre;
+    }
+
+    /* Logic query builder */
+    .query-builder-rule {
+        background-color: var(--color-neutral-100);
+        max-width: 100%;
+        padding-inline-start: 0.75rem;
+        padding-inline-end: 0.75rem;
+        padding-top: 0.5rem;
+        padding-bottom: 0.5rem;
+    }
+
+    .query-builder-group__group-children {
+        margin-inline-start: 0;
+    }
+
+    .query-builder-child__delete-child {
+        inset-inline-end: 0.75rem;
+    }
+
+    /* Gradient text utility */
+    .gradient-text {
+        background: linear-gradient(90deg, var(--color-brand-500) 0.24%, var(--color-accent-500) 100.24%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        text-fill-color: transparent;
+    }
+
+    /* Text content styling for forms */
+    .nf-text,
+    .form-description {
+        p,
+        div,
+        span,
+        ol,
+        ul,
+        li {
+            @apply text-inherit;
+        }
+
+        :where(.dark) & {
+            p,
+            div,
+            span,
+            ol,
+            ul,
+            li {
+                color: white;
+            }
+        }
+
+        ol {
+            @apply list-decimal list-inside;
+            margin-inline-start: 10px;
+        }
+
+        ul {
+            @apply list-disc list-inside;
+            margin-inline-start: 10px;
+        }
+    }
+
+    /*
+     * Inline prose links inside rendered template/marketing content must be
+     * distinguishable by more than colour. The brand link colour (#1e4fd0) has
+     * only ~2.63:1 contrast against the surrounding body text, so colour alone
+     * fails WCAG 1.4.1 (and Lighthouse `link-in-text-block`). An underline is
+     * the canonical remedy — it works regardless of contrast, improves the link
+     * affordance/CTR, and removing it on hover keeps the hover state distinct.
+     */
+    .nf-text a {
+        @apply underline underline-offset-2 decoration-1;
+        color: var(--color-brand-600);
+    }
+
+    .nf-text a:hover {
+        @apply no-underline;
+        color: var(--color-brand-700);
+    }
+
+    :where(.dark) .nf-text a {
+        color: var(--color-brand-300, #93b4ff);
+    }
+
+    /* Form input labels - checkbox, toggle switch, etc. */
+    .form-input-wrapper,
+    .input-wrapper,
+    [data-wrapper="input"] {
+        label {
+            @apply text-inherit;
+        }
+
+        :where(.dark) & label {
+            color: white;
+        }
+    }
+
+    /* Additional fallback for form labels */
+    form label,
+    .form-group label {
+        @apply text-inherit;
+    }
+
+    :where(.dark) form label,
+    :where(.dark) .form-group label {
+        color: white;
+    }
+}
+
+/* ── Side-by-side field alignment ───────────────────────────────────────
+ *
+ * Fields that share a row are laid out as independent cells of a 12-column
+ * grid, so nothing makes their labels the same height. A label that wraps to
+ * two lines pushes its own input down while its neighbour's stays put, and the
+ * row reads as broken — a customer reported exactly this for a one-line
+ * "תאריך" next to a two-line "שם ומשפחה…".
+ *
+ * Aligning across cells properly would need `grid-template-rows: subgrid`, but
+ * the label sits five levels below the grid item (width cell -> transition ->
+ * field frame -> block renderer -> input wrapper), and the frames in between
+ * carry padding, hover rings and an absolutely positioned toolbar that
+ * `display: contents` would destroy. So the row reserves the height instead:
+ * a label in a shared row is at least two lines tall whether or not it wraps,
+ * which is the height its neighbour would take anyway.
+ *
+ * Scoped to the same container width at which fields start sharing rows
+ * (`@xl`, 36rem). Below it every field is full width and reserves nothing.
+ * `lh` is the label's own computed line height, so this stays correct across
+ * every field size and theme; the `em` value is the fallback for engines
+ * without `lh` and is deliberately a shade under two lines so it can only ever
+ * under-reserve, never add space that `lh` would not.
+ *
+ * `align-content` puts the reserved space *above* the label rather than
+ * between the label and its input, so a one-line label still sits tight to the
+ * control it names. It applies to the block box only — the label's inline
+ * content, including the required asterisk, is untouched — and engines that do
+ * not support it simply fall back to the space sitting below.
+ *
+ * Known limit: this equalises up to two lines. A label long enough to wrap to
+ * three lines in a shared row still pushes its own control down. Reserving
+ * three lines everywhere would cost far more space than that case is worth.
+ */
+@container (min-width: 36rem) {
+    .nf-row-field .input-label {
+        min-height: 2.4em;
+        min-height: 2lh;
+        align-content: end;
+    }
+}
+
+/* Default overrides with low specificity - can be easily overridden */
+@layer components {
+    :where(.bg-white) {
+        background-color: white;
+    }
+
+    :where(.dark .bg-white) {
+        background-color: var(--color-notion-dark);
+    }
+
+    :where(.bg-neutral-50) {
+        background-color: var(--color-neutral-50);
+    }
+
+    :where(.dark .bg-neutral-50) {
+        background-color: var(--color-notion-dark-light);
+    }
+
+    :where(.main-layout, .dashboard-layout, .mvp-dashboard, .empty-layout) {
+        color: var(--color-ink-800);
+        background: transparent;
+    }
+
+    :where(.dashboard-chrome-surface) {
+        /* Crisp, quiet content surface: a solid panel with a hairline border
+         * and a soft shadow. The decorative brand/cyan radials + blur were
+         * removed so the chrome never competes with the content it frames. */
+        background: var(--color-surface);
+        border: 1px solid rgba(198, 212, 229, 0.7);
+        box-shadow: var(--shadow-sm);
+    }
+
+    :where(.formy-admin-dark .dashboard-chrome-surface) {
+        background: var(--color-neutral-900);
+        border-color: var(--color-neutral-800);
+        box-shadow: none;
+    }
+
+    :where(.auth-shell) {
+        background:
+            radial-gradient(900px 440px at 12% -12%, rgba(37, 99, 235, 0.13), transparent 62%),
+            radial-gradient(720px 340px at 90% -18%, rgba(6, 182, 212, 0.11), transparent 58%);
+    }
+
+    :where(.auth-card) {
+        border: 1px solid rgba(198, 212, 229, 0.86);
+        border-radius: var(--radius-xl);
+        background: linear-gradient(180deg, #ffffff 0%, #f9fcff 100%);
+        box-shadow: var(--shadow-md);
+    }
+}
+
+/* Hide feedback buttons in some cases */
+.fb-feedback-widget-feedback-button-container {
+    display: none !important;
+}
+
+@media (min-width: 768px) {
+    .fb-feedback-widget-feedback-button-container {
+        display: block !important;
+    }
+}
+
+.public-page .fb-feedback-widget-feedback-button-container {
+    display: none !important;
+}
+
+/* Actual CSS */
+/* Respondent dark forms only. Being unlayered it beats every border utility,
+ * which is the point there and wrong for the admin console, whose markup
+ * already carries its own `dark:border-*` tones. */
+body.dark:not(.formy-admin-dark) * {
+    @apply border-neutral-600;
+}
+
+/* Admin console (dark) — the parts of its palette that live in markup.
+ *
+ * #app paints `dark:bg-notion-dark`, the respondent-form grey, which is
+ * lighter than the admin's cards; the canvas has to be the deepest tone.
+ *
+ * `text-neutral-500` is the backoffice's secondary-text tone in ~380 places,
+ * most written without a `dark:text-*` pair. On neutral-900 it lands at
+ * 3.8:1, below WCAG AA, so where no dark tone was chosen it takes the one
+ * Nuxt UI uses for muted text in dark mode. Elements that name their own
+ * dark text colour are left alone. */
+body.formy-admin-dark #app {
+    background-color: var(--color-neutral-950);
+}
+
+/* A transparent form inside a frame: #app paints `bg-white` from markup until
+ * handleTransparentMode strips it at hydration. The canvas class lands before
+ * the first paint (publicFormCanvasScript in lib/forms/public-page.js), so this
+ * keeps the frame see-through from the first frame instead of flashing a
+ * white block over the host page while the app boots. */
+body.formy-transparent-canvas #app {
+    background-color: transparent;
+}
+
+body.formy-admin-dark .text-neutral-500:not([class*="dark:text-"]) {
+    color: var(--color-neutral-400);
+}
+
+:root {
+    --ui-border: var(--color-stroke-soft);
+    --ui-border-muted: var(--color-stroke-soft);
+    --ui-border-accented: var(--color-stroke-strong);
+}
+
+/* Why NoteForms */
+.gradient-text {
+    background: linear-gradient(90deg, var(--color-brand-500) 0.24%, var(--color-accent-500) 100.24%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-fill-color: transparent;
+}
+
+/* Global mention styles for consistency across components */
+.rich-editor span[mention],
+.rich-editor span[mention="true"],
+.mention-input span[mention],
+.mention-input span[mention="true"] {
+    @apply inline-flex items-center align-baseline leading-tight text-sm relative bg-brand-50 text-brand-700 border border-brand-200 rounded-md px-1 py-0.5 mx-0.5 max-w-[200px] whitespace-nowrap overflow-hidden truncate;
+}
+
+/* Recipient chips (email notification "Send to").
+   Brand colours stay reserved for form-field mentions, so a fixed address reads
+   as neutral — which is also the convention: a chip that exists at all is the
+   confirmation the address was accepted, and colour is spent on the one state
+   that needs attention. Never colour alone: each state carries an icon, and an
+   invalid chip also carries a title and aria-invalid. */
+.mention-input span[recipient] {
+    @apply inline-flex items-center gap-1 align-baseline leading-tight text-sm
+    bg-neutral-100 text-neutral-700 border border-neutral-300 rounded-md
+    ps-1.5 pe-1 py-0.5 mx-0.5 max-w-full overflow-hidden whitespace-nowrap
+    dark:bg-neutral-800 dark:text-neutral-200 dark:border-neutral-600;
+}
+
+/* Only the address gives way when the chip runs out of room. Without this the
+   remove button is pushed past the clipped edge and the chip cannot be deleted;
+   the full address stays available in the chip's title. */
+.mention-input span[recipient] > bdi {
+    @apply min-w-0 overflow-hidden text-ellipsis;
+}
+
+.mention-input span[recipient]::before {
+    @apply flex-none w-3.5 h-3.5 bg-neutral-500 dark:bg-neutral-400;
+    content: "";
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M3 4a2 2 0 0 0-2 2v1.161l8.441 4.221a1.25 1.25 0 0 0 1.118 0L19 7.162V6a2 2 0 0 0-2-2H3Z'/%3E%3Cpath d='m19 8.839-7.77 3.885a2.75 2.75 0 0 1-2.46 0L1 8.839V14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8.839Z'/%3E%3C/svg%3E");
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M3 4a2 2 0 0 0-2 2v1.161l8.441 4.221a1.25 1.25 0 0 0 1.118 0L19 7.162V6a2 2 0 0 0-2-2H3Z'/%3E%3Cpath d='m19 8.839-7.77 3.885a2.75 2.75 0 0 1-2.46 0L1 8.839V14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8.839Z'/%3E%3C/svg%3E");
+    -webkit-mask-size: contain;
+    mask-size: contain;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    mask-position: center;
+}
+
+.mention-input span[recipient][recipient-valid="false"] {
+    @apply bg-red-50 text-red-700 border-red-300 cursor-text
+    dark:bg-red-950/40 dark:text-red-200 dark:border-red-800;
+}
+
+.mention-input span[recipient][recipient-valid="false"]::before {
+    @apply bg-red-600 dark:bg-red-400;
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill-rule='evenodd' d='M8.485 2.495c.673-1.167 2.357-1.167 3.03 0l6.28 10.875c.673 1.167-.17 2.625-1.516 2.625H3.72c-1.347 0-2.189-1.458-1.515-2.625L8.485 2.495ZM10 5a.75.75 0 0 1 .75.75v3.5a.75.75 0 0 1-1.5 0v-3.5A.75.75 0 0 1 10 5Zm0 9a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z' clip-rule='evenodd'/%3E%3C/svg%3E");
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill-rule='evenodd' d='M8.485 2.495c.673-1.167 2.357-1.167 3.03 0l6.28 10.875c.673 1.167-.17 2.625-1.516 2.625H3.72c-1.347 0-2.189-1.458-1.515-2.625L8.485 2.495ZM10 5a.75.75 0 0 1 .75.75v3.5a.75.75 0 0 1-1.5 0v-3.5A.75.75 0 0 1 10 5Zm0 9a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z' clip-rule='evenodd'/%3E%3C/svg%3E");
+}
+
+.mention-input span[recipient] button[data-recipient-remove] {
+    @apply flex-none flex items-center justify-center w-4 h-4 rounded-sm leading-none
+    text-base text-neutral-500 hover:text-neutral-900 hover:bg-neutral-300
+    dark:text-neutral-400 dark:hover:text-neutral-50 dark:hover:bg-neutral-600
+    cursor-pointer transition-colors;
+}
+
+.mention-input span[recipient][recipient-valid="false"] button[data-recipient-remove] {
+    @apply text-red-600 hover:text-red-900 hover:bg-red-200
+    dark:text-red-400 dark:hover:text-red-50 dark:hover:bg-red-800;
+}
+
+.crisp-client {
+    pointer-events: auto;
+}
+
+/* ── Page transitions (Nuxt) ────────────────────────────────────────── */
+.fade-up-enter-active,
+.fade-up-leave-active {
+    transition: opacity var(--dur-fast) var(--ease-out),
+        transform var(--dur-fast) var(--ease-out);
+}
+.fade-up-enter-from {
+    opacity: 0;
+    transform: translateY(8px);
+}
+.fade-up-leave-to {
+    opacity: 0;
+    transform: translateY(-4px);
+}
+
+/* ── Staged reveal primitives (homepage + marketing sections) ───────── */
+html[data-reveal-ready] [data-reveal] {
+    --reveal-shift: 16px;
+    opacity: 0;
+    transform: translate3d(0, var(--reveal-shift), 0);
+    transition: opacity 520ms cubic-bezier(0.22, 1, 0.36, 1),
+        transform 620ms cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity, transform;
+}
+
+html[data-reveal-ready] [data-reveal="fade"] {
+    --reveal-shift: 0px;
+}
+
+html[data-reveal-ready] [data-reveal="up"] {
+    --reveal-shift: 22px;
+}
+
+html[data-reveal-ready] [data-reveal][data-reveal-in] {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html[data-reveal-ready] [data-reveal] {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+    }
+}
+
+/* ── Editorial focus ring ───────────────────────────────────────────── */
+:where(button, a, input, textarea, select, summary, [tabindex], [contenteditable="true"]):focus-visible {
+    outline: 2px solid var(--color-focus-ring);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 2px #ffffff;
+}
+
+@media (forced-colors: active) {
+    :where(button, a, input, textarea, select, summary, [tabindex], [contenteditable="true"]):focus-visible {
+        outline-color: Highlight;
+        box-shadow: none;
+    }
+}
+
+/* ── The sticky navbar's height ─────────────────────────────────────── */
+/* components/global/Navbar.vue is sticky: one 4rem row and a 1px border.
+   Below `md`, a marketing page adds its link row (h-10) under that row, so
+   the navbar is 6.5rem and the border. A page's section nav sticks under it
+   with `sticky top-[var(--site-navbar-height)]`, and the in-page link targets
+   below land under it too; a fixed `top-16` hid 41px of every section nav
+   on a phone (test/unit/site-navbar-height.test.ts). Where `:has()` is not
+   supported the value stays 4rem, which is what the pages used before. */
+:root {
+    --site-navbar-height: 4rem;
+}
+
+@media (max-width: 767.98px) {
+    :root:has(#primary-navigation .navbar-mobile-links) {
+        --site-navbar-height: calc(6.5rem + 1px);
+    }
+}
+
+/* ── Where in-page links land ───────────────────────────────────────── */
+/* The navbar is sticky (see its height above), so a link's target would
+   scroll to the top of the viewport, under it. These stop 1rem below it:
+   the skip link's target; a template page's description sections, which its
+   jump-to-section chips and search results link into; a template's video
+   player, which the template video guides on /videos link to; and a HowTo
+   with its steps (template, blog and feature pages have one). Zero
+   specificity, so a target's own scroll-mt-* still wins. */
+:where(main, nav)[tabindex="-1"],
+:where(.template-description [id], #template-video, #howto, #howto [id]) {
+    scroll-margin-block-start: calc(var(--site-navbar-height, 4rem) + 1rem);
+}
+
+/* A bottom action bar owns the bottom of a phone screen. The floating help
+   launcher sat on top of its primary button (bulk send's "Continue", the
+   selection bars' actions), so on small screens it steps aside while one is
+   shown. Help stays reachable from the page once the bar is gone. */
+@media (max-width: 639.98px) {
+    body:has([data-bottom-action-bar]) #support-launcher {
+        display: none;
+    }
+}
+
+/* The editor's help menu already offers contact. /forms/create only becomes
+   the editor after its wizard, which a route check cannot see, so the
+   launcher also yields to the mounted editor itself. */
+body:has(#form-editor) #support-launcher {
+    display: none;
+}
+
+/* ── The form's checkbox and slider ─────────────────────────────────── */
+/* Here rather than in VCheckbox.vue and SliderInput.vue: a <style> block gives
+   an input's file CSS of its own, and the public form's bundling never puts a
+   page in front of CSS it did not load before, so those inputs stayed one file
+   each, and a lossy network had that many more files to drop before the form
+   could be used (FORMY-PHP-35). Both rules were global already, unscoped, from
+   the moment either input loaded; only those two components use the classes. */
+.checkbox {
+    accent-color: var(--accent-color);
+}
+
+.slider {
+    accent-color: var(--thumb-color);
+    /*
+      A range input is 16px tall by default, which is a hard thing to catch
+      with a thumb while scrolling -- and unlike a button there is nothing
+      else to aim at, because dragging *is* the interaction. Giving the
+      element a thumb-sized box leaves the browser to centre its own track
+      inside it, so the control still looks the same and `accent-color` still
+      themes it; only the area that responds to a touch grows.
+    */
+    min-height: 2.75rem;
+}

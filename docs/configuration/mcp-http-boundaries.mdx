@@ -1,0 +1,334 @@
+---
+title: "MCP HTTP and telemetry boundaries"
+description: "Sensitive request isolation, safe error references, and the remaining protected-transport integration gates."
+---
+
+## Scope
+
+The MCP namespace is reserved for a separately authorized interface. These
+controls do not enable an MCP server or OAuth issuer, issue credentials, grant
+product access, or replace JWT/Sanctum authentication.
+
+`McpRequestScope` identifies the resource path `/mcp`, its control-plane
+subpaths, and OAuth protected-resource/authorization-server metadata paths.
+It recognizes the public `/api` prefix for defensive error handling; production
+Nginx normally removes that prefix before Laravel routing. Path recognition is
+not authentication or proof that a route exists.
+
+## Unexpected errors and credentials
+
+The application exception handler isolates these requests before ordinary
+exception, Slack, and Sentry reporting:
+
+- Expected authentication, authorization, validation, and HTTP failures retain
+  safe status codes, but never echo exception messages, validation values,
+  database bindings, request parameters, or nested exceptions.
+- Unexpected failures produce an opaque, server-generated `error_reference`.
+  It is stable within one request and cannot be supplied through a header,
+  parameter, or OAuth client metadata.
+- Reportable failures create a structured record on the existing `exceptions`
+  logger with that reference, a fixed endpoint category, exception class,
+  source filename/line, and HTTP status. There is no exception object, stack
+  arguments, raw URL, credential, or customer content in this record.
+- Error responses are `private, no-store, max-age=0`, with `Pragma: no-cache`
+  and `Expires: 0`, including unknown routes and debug-mode failures.
+- Only constrained `Allow` and numeric `Retry-After` exception headers are
+  preserved. Redirect locations and arbitrary exception headers are not echoed.
+- OAuth access/refresh credentials, client secrets, authorization codes,
+  PKCE verifiers, handoff tokens, and consent decision tokens are never flashed
+  into a session by validation-error handling.
+
+The OAuth layer's explicit expected-error mapper remains responsible for
+correct authorization-server error semantics and authentication challenges.
+The global boundary is the safe fallback for pre-route and unexpected failures;
+it must not be used instead of that mapper. Reviewed, value-free exceptions
+implement `McpSafeHttpException::toMcpResponse()` so the real Laravel exception
+pipeline preserves those OAuth errors. Arbitrary exception `render()` methods
+and `ShouldntReport` alone are not trusted to produce safe content.
+
+Privacy classification covers both literal reserved paths and decoded,
+slash-normalized, dot-segment-normalized aliases. This keeps Nginx and
+application telemetry aligned even when the request is ultimately rejected.
+It does not expand authorized routes, accepted issuer/resource identities,
+or exact registered OAuth redirects.
+
+Configured Monolog channels also apply an MCP request privacy processor.
+Handled service logs, shared logging context, framework diagnostic context,
+exception objects, and preformatted messages cannot bypass the boundary merely
+because no exception reaches the global handler. During a reserved request,
+the processor retains severity and time, replaces unreviewed content with
+`MCP diagnostic.`, and keeps only a server-generated correlation reference and
+endpoint category. Global exception reports use a closed `McpLogEvent` to
+preserve their safe class/source/status metadata. Ordinary request logs are
+unchanged. The structured Sentry Logs hook also suppresses reserved-request
+logs, including SDK calls that do not pass through Laravel's logger. The
+existing logs opt-in flag remains disabled by default.
+Ad-hoc logging sinks and PHP startup/emergency logging require separate
+qualification; this request
+processor is not a claim that arbitrary external code cannot write a log.
+
+## Telemetry policy
+
+MCP request events, breadcrumbs, and transactions are excluded from Sentry's
+automatic capture. This is deliberate: partially redacting a request body does
+not remove credentials from exception chains, SQL bindings, spans, breadcrumbs,
+or third-party library context.
+
+The non-Sentry exception log still records safe failures, so this exclusion is
+not a silent error sink. Use the returned `error_reference` to find the
+sanitized record. Explicit content-free counters and log-derived alerts can
+observe the service without collecting prompts, responses, or credentials.
+
+Outside an MCP request, an MCP URL appearing in an HTTP breadcrumb or span is
+replaced with `[redacted-mcp-url]`, including its path/query/fragment. Existing
+GREEN-API and Meta webhook scrubbing remains unchanged for unrelated traffic.
+Request classification is recalculated on every call, rather than cached in a
+static user or tenant context across workers.
+
+This HTTP policy does not by itself qualify queued-job telemetry, domain
+projections, artifact access, or all application logging.
+
+## Private background execution
+
+`App\Service\Mcp\Observability\McpPrivateExecution` is a Laravel-scoped privacy
+boundary for synchronous queue and maintenance entrypoints. Its
+`run(Closure(): void): void` callback must contain all sensitive loading,
+provider execution, failure handling and cleanup. It is not authentication,
+an execution grant, a transaction, a retry policy, or cancellation.
+
+The boundary resolves through its registered scoped binding, does not create a
+fake HTTP request, supports nested work and restores the previous context on
+success and failure. It rejects returned values, generators and promises rather
+than exporting deferred work beyond the boundary. Callbacks must not launch
+unawaited asynchronous work or retain customer data for an unprotected callback.
+
+Configured logs retain only closed `McpLogEvent` diagnostics, with a fresh opaque
+reference and the `worker` category. An MCP HTTP request enclosing synchronous
+work shares its existing error reference. Direct Sentry events, breadcrumbs and
+structured logs are suppressed during the callback. The current transaction is
+permanently marked private, so its SQL/provider spans remain suppressed even
+when the SDK finishes it after the callback exits. A trace containing private
+work is suppressed as a whole, not selectively reconstructed.
+
+An uncaught error becomes the final `McpPrivateExecutionFailure`, with a fixed
+message, safe diagnostic and no previous exception. Fault construction disables
+PHP function-argument capture temporarily and restores the caller's setting;
+PHP can still retain `include`/`require` filenames, so the exception's trace is
+never an approved diagnostic output. Unsupported trace configuration prevents
+the callback from running and produces an explicit privacy-configuration
+failure. There is no successful fallback.
+
+The handler and log processor recognize late or wrapped private failures after
+the scope has ended. They do not send their objects, stack arguments or wrapper
+messages to ordinary logging, Sentry, debug HTTP rendering or verbose console
+output. Exception-chain inspection is bounded; unusually deep chains are
+handled conservatively rather than allowing an unbounded search. Ordinary
+independent work keeps its existing logging behavior.
+
+`McpPrivateExecutionTest` exercises real framework logging, the actual Sentry
+SDK's delayed transaction completion, nested/scoped reuse, SDK teardown errors,
+both PHP argument-capture settings, and a separate process with unavailable
+trace configuration. This establishes the reusable boundary, not automatic
+coverage of every job. The durable `ExecuteMcpEffect`, `OutboxDispatcher`, and
+`mcp:operations:maintain` entrypoints now explicitly enclose their complete
+synchronous bodies, including dependency resolution. Their approved enqueue
+path isolates ambient Laravel/Sentry context and rejects unreviewed framework
+payload metadata before persistence; the actual sync body is checked before
+effect execution.
+
+`McpQueuePrivacyTest` exercises database and sync queues, visible/hidden context,
+shared logs, Sentry baggage, custom/dehydration hooks, real default-Handler and
+failed-job storage paths, restoration, and ambiguous queue acknowledgements.
+See [durable operation guarantees](/development/mcp-durable-operations) for the
+closed-envelope and timeout-failure boundaries. Downstream entrypoints,
+`pushRaw`/ad-hoc queues, emergency sinks and arbitrary direct output still require
+their own qualification.
+
+## Early request and ingress controls
+
+`McpEarlyHttpBoundary` runs after trusted-proxy handling and before CORS,
+maintenance, `ValidatePostSize`, JSON normalization, or global JWT parsing.
+The protected resource must be enabled **and** registered as the named
+`mcp.resource` route. The default-off
+[resource installation](/development/mcp-read-runtime#guarded-installation)
+owns that route and its real OAuth/runtime middleware. The early wrapper does
+not create a route, substitute credentials, or grant domain authority.
+
+For the resource it reuses the guarded protocol validator and its injected
+immutable limits/policy. It checks raw query/body framing and method overrides,
+then JSON-RPC envelopes, protocol metadata, Origin and media negotiation.
+Allowed preflights are exact and bearer-only; permissive global CORS headers
+are removed from the resulting resource response. Authentication and the
+authorized operation handler are still mandatory downstream.
+
+Control endpoints use `mcp.formy.oauth.request_bytes` (32 KiB default, at most
+64 KiB) and `json_depth` (32 default, at most 64). These independently bound raw
+body and query bytes, reject ambiguous lengths, unsupported compression,
+method overrides, malformed JSON and excessive depth. They are not parsed as
+JSON-RPC. OAuth/control route validators enforce their precise content types,
+query/form keys, PKCE, secrets and browser handoff contracts.
+
+The CGI server variable `CONTENT_LENGTH` and the HTTP `Content-Length` header
+are validated independently. [RFC 3875 section 4.1.2](https://datatracker.ietf.org/doc/html/rfc3875#section-4.1.2)
+defines an exactly empty CGI value as absent. The boundary treats only that
+server value as absent; it does not turn absence into zero or change request
+headers, server metadata, or raw body bytes. An explicitly empty or malformed
+HTTP header is still invalid. Nonempty CGI values retain strict decimal,
+size, conflict, and actual-body-length checks, as does the rejection of
+declared length combined with `Transfer-Encoding`. Raw-body, query, encoding
+and JSON-depth limits remain active when a declared length is absent.
+You do not need to add `Content-Length: 0` to ordinary metadata requests.
+Actual Nginx/FastCGI dechunking and invalid wire framing require native ingress
+qualification; PHP request fixtures alone do not establish those behaviors.
+
+The Nginx configurations consume `Transfer-Encoding` when passing fully buffered
+MCP `POST`, `PUT`, `PATCH` and `DELETE` requests to FastCGI. The CGI length still
+describes the exact decoded body; it must not be combined with a consumed
+transfer-coding header and mistaken for ambiguous client framing. Original
+malformed lengths and `Content-Length` plus `Transfer-Encoding` remain rejected
+at the HTTP edge, and PHP retains its independent strict checks. Read methods
+keep their original framing, including the artifact endpoint's prohibition of
+even an empty chunked `GET`; ordinary non-MCP requests are unchanged. The
+development/self-hosted copies apply the same mapping to requests that reach
+PHP, preserving the normalized original path before `try_files` rewrites it
+to `index.php`, without adding routes or enabling MCP.
+
+Neither trimming nor empty-string-to-null conversion applies to reserved MCP
+requests. This preserves exact PKCE verifiers, secrets, state, redirect values
+and tool text. Tools consume the transport's raw-hash-bound `toolArguments()`
+accessor, not Laravel's normalized/associative input.
+
+Laravel `Request::capture()` can decode JSON **before the Kernel itself**.
+Consequently middleware limits later normalization/dispatch, not the initial
+allocation. Production Nginx applies an absolute 256 KiB resource body ceiling
+and 64 KiB control/metadata ceiling before PHP, with request buffering and a
+15-second body timeout. Separate 512 KiB and 128 KiB memory buffers provide
+headroom for accepted fixed-length and chunked bodies without request-body
+temporary files; file-only body storage is explicitly disabled. The larger
+buffers do not increase the admission ceilings. The application limits may be
+lower, not silently higher. Raising a ceiling requires an explicit
+ingress/config/test change.
+
+Dedicated Nginx locations strip `/api` as before, disable gzip for these
+sensitive responses, enforce no-store headers and return fixed JSON for 413s.
+FastCGI response buffering is disabled for both resource and control locations,
+including approval responses and artifact downloads. Temporary response files
+are disabled, and upstream `X-Accel-Buffering` cannot re-enable buffering.
+`Cache-Control: no-store` alone prevents neither request-body nor FastCGI
+response spooling. Upstream
+disconnect propagation is enabled, but this alone does not prove that a PHP
+tool stops executing on disconnect. Access logs contain only server-generated
+request ID, status, response bytes, duration and upstream status; query-bearing
+Nginx error logs are disabled for these locations.
+
+A malformed request line can fail before a normalized path exists. The
+server-level status/path map therefore also gives unparseable targets and
+early framing, timeout and request-line/header-size rejections status-only
+logging and no-store headers. This intentionally includes ambiguous non-MCP
+early errors: their target cannot safely be trusted. Per-request error logging
+is disabled before routing because Nginx cannot conditionally redact those
+messages; ordinary application locations restore upstream diagnostics after
+routing. Startup diagnostics remain available. These responses are edge-level
+HTTP errors, not JSON-RPC messages. The application cannot handle traffic
+rejected by ALB or before its own request boundary.
+
+ALB forwards `/mcp`, `/mcp/*` and the exact authorization/protected-resource
+well-known path families to the API, rather than Nuxt. The internal `/__pdf/*`
+deny rule is unchanged. Frontend consent pages must live outside `/mcp/*`.
+Infrastructure is not automatically deployed by editing these files.
+
+Run `python3 scripts/test-mcp-ingress.py` with Docker available to exercise the
+actual Nginx configuration against an isolated synthetic PHP 8.3 FPM fixture.
+It checks URI/header/raw-byte preservation, both sides of each body ceiling
+with fixed-length and chunked bodies, malformed and overlong raw request lines,
+early framing rejections, no-store response headers, safe 413 output,
+credential-free access logs, and that an ordinary access line keeps only the
+origin and path of its Referer, since a public form page's query can carry
+answers. Ordinary successful API caching and health checks retain their
+existing behavior.
+The synthetic FPM fixture also checks the decoded CGI length and consumed
+transfer-header presence for reserved writes, while preserving read and
+ordinary-API framing. This is representation evidence, not artifact authorization
+or proof that the Laravel protocol handler accepts a request.
+With the native backend, `--configuration=nginx.conf` or
+`--configuration=nginx.dev.conf` selects a separate, framing-only qualification
+through those files' real internal PHP rewrites. It substitutes owned local
+addresses, the synthetic PHP entrypoint and a finite upload placeholder; it does
+not exercise the frontend proxy, container images, root discovery routing or
+production admission/logging/temp-file safeguards. The default remains the
+production configuration's full source suite.
+It binds only a random loopback port and removes its named containers afterward;
+it does not start the shared Formy stack or use application data.
+The `MCP ingress and routing` CI job runs this same executable check and validates
+Terraform with its locked providers and no backend/state access. It runs for
+pull requests and the reusable deployment-gating workflow. PHP MCP boundary
+and contract tests also run in the existing full backend suite.
+
+The separate `MCP harness contracts` CI job runs the maintained consumer and
+native-launcher Node tests on the **22.19+ / 22.x** engine declared in
+`scripts/mcp-consumer/package.json`, independently of Nuxt's Node version:
+
+```bash
+npm ci --ignore-scripts --no-audit --no-fund --prefix scripts/mcp-consumer
+node --test scripts/mcp-consumer/test/*.test.mjs scripts/mcp-native/test/*.test.mjs
+```
+
+Use a full-history checkout: the native ingress tests compare exact pinned
+ancestor configuration bytes, and missing history must fail rather than skip
+those checks. Run them in your isolated worktree; the runtime fixture deliberately
+refuses an ordinary checkout. CI creates a detached worktree under its own temporary
+directory and removes it without force only after witnessing successful creation.
+Restore the committed consumer-tool lock because the harness imports the real SDK,
+AJV and HTTP client; missing packages must not produce optional skips or substitute
+SDKs. This job installs no application dependencies and enables no application
+runtime opt-in. Its synthetic local fixtures do not qualify a live Laravel/FPM
+stack, browser approval, external MCP client, or deployment.
+
+For a separate unprivileged, isolated-worktree **native source** qualification,
+the same runner accepts an already acquired Nginx 1.31.6 mainline source build
+under `.e2e/mcp-native-tools/` and an installed PHP 8.3 FPM executable:
+
+```bash
+python3 scripts/test-mcp-ingress.py --backend=native \
+  --nginx-prefix="$OWNED_NGINX_PREFIX" \
+  --nginx-provenance-sha256="$APPROVED_NGINX_PROVENANCE_SHA256" \
+  --php-fpm="$PHP83_FPM" --php-fpm-sha256="$APPROVED_PHP83_FPM_SHA256" \
+  --report="$NEW_PRIVATE_REPORT_PATH"
+```
+
+Use hashes from the reviewed acquisition/build receipt, not an implicitly
+trusted hash of whichever executable happens to be installed. The runner
+verifies that receipt, the original source archive identity, binary and
+FastCGI parameter hashes, and existing linked-library hashes. A copied tool
+retains its original build provenance; copying does not constitute a new build.
+The runner downloads nothing and changes no shared service or library. It
+passes explicit owned prefixes, configuration, log and temporary paths, uses
+`php-fpm -n` and a private Unix socket, and removes only its owned processes
+and runtime. `lsof` must already be available for descriptor observations.
+
+This lane pauses incomplete synthetic requests while inspecting both named
+and unlinked active body files. It then denies writes to the actual request
+temp directory and checks twenty fixed/chunked boundary cases across resource,
+control and metadata paths. Passing requests must retain exact lengths/hashes;
+oversized requests must remain 413 rather than a failed tempfile write.
+An empty directory after a fast completed request is **not** the no-spill
+evidence. The preserved pre-fix source receipt observed open unlinked body
+files in both locations and credential markers in early ordinary access logs;
+it did not read plaintext from another process's file descriptors. The
+corrected source passes the write-denied cases and raw-line checks. A stopped
+owned FPM process additionally verifies MCP upstream-error privacy without
+losing ordinary application error diagnostics.
+
+Reports contain source/fixture/runner hashes, exact observations and raw logs
+of **synthetic markers only**, and are successful only after owned cleanup.
+This is HTTP source-level evidence on the recorded native build, not production
+Alpine/ALB parity. Real approved exports and credential-bearing control response
+backpressure, response-tempfile behavior, actual Laravel/Handler execution,
+TLS and application cancellation remain separate qualification gates.
+
+The dedicated OAuth and application operation layers remain separate release
+gates. No socket-disconnect, deployed-ingress, or required-client qualification
+follows from these controls alone. See
+[MCP foundation qualification](../mcp-foundation.md) and the
+[operation registry](../development/mcp-operation-contracts.mdx) for the
+implemented foundations and remaining gates.

@@ -1,0 +1,9 @@
+{
+    "id": 42,
+    "name": "Quote request",
+    "label": "Quote request (quote-request)",
+    "value": 42,
+    "slug": "quote-request",
+    "visibility": "public",
+    "url": "https://formy.co.il/forms/quote-request"
+}

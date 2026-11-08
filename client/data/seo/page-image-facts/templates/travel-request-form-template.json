@@ -1,0 +1,29 @@
+{
+  "facts": {
+    "name": "תבנית לטופס בקשת נסיעה",
+    "government": false,
+    "withShot": true,
+    "form": {
+      "title": "טופס בקשת נסיעה",
+      "formTitle": "טופס בקשת נסיעה",
+      "labels": [
+        "שם מלא",
+        "אימייל",
+        "יעד הנסיעה",
+        "תאריך יציאה",
+        "תאריך חזרה",
+        "מספר נוסעים",
+        "מטרת הנסיעה",
+        "מידע נוסף"
+      ],
+      "titleBelowField": false,
+      "introShare": 0.08,
+      "fieldCount": 6,
+      "multiPage": false
+    }
+  },
+  "drawn": {
+    "kicker": "תבנית טופס",
+    "headline": "טופס בקשת נסיעה"
+  }
+}
