@@ -1,0 +1,17 @@
+{
+  "key": "billing.payment-recovered",
+  "name": "התשלום חזר לתקינות",
+  "description": "אישור למי שהסדיר את התשלום. מחליף payment_recovered.",
+  "trigger_event": "subscription.payment_recovered",
+  "trigger_filters": null,
+  "exit_events": null,
+  "reentry_policy": "always",
+  "status": "shadow",
+  "steps": [
+    {
+      "position": 1,
+      "type": "send",
+      "template_key": "transactional.subscription-payment-recovered"
+    }
+  ]
+}

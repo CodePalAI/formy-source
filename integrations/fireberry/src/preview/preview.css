@@ -1,0 +1,381 @@
+/*
+ * The depicted phone: Formy's own form as the customer will see it. This is
+ * a depiction (DESIGN.md: "Do depict a third-party app in its own colours
+ * and type, scoped to the depiction"), so inside it Formy's palette and
+ * Rubik apply, and nothing here leaks into the Fireberry chrome around it.
+ */
+
+@font-face {
+  font-family: 'Rubik';
+  src: url('./fonts/rubik-hebrew-latin.woff2') format('woff2');
+  font-weight: 300 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+.fp {
+  --fp-brand: #2563eb;
+  --fp-brand-tint: #ecf5ff;
+  --fp-brand-edge: #afd4ff;
+  --fp-ink: #25252f;
+  --fp-ink-strong: #15151c;
+  --fp-ink-label: #3a3a4d;
+  --fp-ink-body: #52526a;
+  --fp-ink-muted: #68687c;
+  --fp-stroke: #c6d4e5;
+  --fp-stroke-soft: #dbe5f1;
+  --fp-sunken: #f2f6fb;
+  --fp-device-w: 236px;
+  /* True proportions above the fold; the bottom of the device is cropped. */
+  --fp-device-h: 360px;
+  --fp-scale: 0.66;
+
+  position: relative;
+  inline-size: var(--fp-device-w);
+  block-size: var(--fp-device-h);
+  margin-inline: auto;
+  padding: 7px 7px 0;
+  border-radius: 34px 34px 0 0;
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 48px), transparent);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 48px), transparent);
+  background: linear-gradient(160deg, #2b2d36 0%, #121318 55%, #24262e 100%);
+  box-shadow:
+    0 0 0 1px rgb(22 24 29 / 40%),
+    0 1px 0 1px rgb(255 255 255 / 6%) inset,
+    0 22px 40px -22px rgb(22 24 29 / 55%),
+    0 8px 14px -10px rgb(22 24 29 / 30%);
+  font-family: 'Rubik', 'Segoe UI Hebrew', 'Arial Hebrew', system-ui, sans-serif;
+  color: var(--fp-ink);
+  user-select: none;
+}
+
+.fp-screen {
+  position: relative;
+  inline-size: 100%;
+  block-size: 100%;
+  overflow: hidden;
+  border-radius: 27px 27px 0 0;
+  background: #fff;
+  isolation: isolate;
+}
+
+.fp-status {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  block-size: 24px;
+  padding: 0 18px;
+  font-size: 10px;
+  font-weight: 600;
+  color: #000;
+  direction: ltr;
+  background: #fff;
+}
+
+.fp-notch {
+  position: absolute;
+  inset-block-start: 6px;
+  inset-inline-start: 50%;
+  translate: -50% 0;
+  inline-size: 62px;
+  block-size: 17px;
+  border-radius: 999px;
+  background: #0b0c10;
+}
+
+.fp-status-icons {
+  display: inline-flex;
+  gap: 3px;
+  align-items: center;
+}
+
+.fp-status-icons i {
+  display: block;
+  inline-size: 3px;
+  border-radius: 1px;
+  background: #000;
+}
+
+.fp-url {
+  position: absolute;
+  inset-block-start: 24px;
+  inset-inline: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  block-size: 26px;
+  margin: 0 10px;
+  border-radius: 8px;
+  background: #eef0f3;
+  font-size: 9.5px;
+  color: #3c3c43;
+  direction: ltr;
+}
+
+.fp-url svg {
+  inline-size: 8px;
+  block-size: 8px;
+}
+
+.fp-scroll {
+  position: absolute;
+  inset: 54px 0 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: none;
+  overscroll-behavior: contain;
+}
+
+.fp-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+/* zoom (not transform) so the scroll area is as tall as what is drawn. */
+.fp-page {
+  zoom: var(--fp-scale);
+  padding: 14px 18px 28px;
+  direction: rtl;
+}
+
+.fp-greeting {
+  margin-block-end: 14px;
+  padding: 10px 13px;
+  border: 1px solid #d6eaff;
+  border-radius: 12px;
+  background: rgb(236 245 255 / 70%);
+  font-size: 14px;
+  line-height: 1.5;
+  color: #333342;
+}
+
+.fp-greeting b {
+  display: block;
+  color: var(--fp-ink-strong);
+  font-weight: 600;
+}
+
+.fp-card {
+  padding: 18px 16px 20px;
+  border: 1px solid #ededf2;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 10px 24px -18px rgb(21 21 28 / 35%);
+}
+
+.fp-heading {
+  margin: 4px 0 6px;
+  font-size: 21px;
+  line-height: 1.25;
+  font-weight: 700;
+  color: var(--fp-ink-strong);
+  text-wrap: balance;
+}
+
+.fp-subheading {
+  margin: 16px 0 4px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--fp-ink-strong);
+}
+
+.fp-text {
+  margin: 0 0 12px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--fp-ink-body);
+}
+
+
+.fp-field {
+  margin-block-end: 13px;
+}
+
+
+.fp-label {
+  display: block;
+  margin-block-end: 5px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--fp-ink-label);
+}
+
+.fp-required {
+  color: #dc2626;
+  margin-inline-start: 2px;
+}
+
+.fp-input {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-block-size: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--fp-stroke);
+  border-radius: 10px;
+  background: #fff;
+  font-size: 15px;
+  color: var(--fp-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.fp-input--placeholder {
+  color: #9a9aac;
+}
+
+.fp-phone {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  min-block-size: 44px;
+  border: 1px solid var(--fp-stroke);
+  border-radius: 10px;
+  background: #fff;
+  overflow: hidden;
+}
+
+.fp-phone .fp-input {
+  min-block-size: 42px;
+  border: 0;
+  border-radius: 0;
+}
+
+.fp-phone-number {
+  justify-content: flex-start;
+}
+
+.fp-phone-country {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 10px;
+  border-inline-end: 1px solid var(--fp-stroke);
+  font-size: 15px;
+  color: var(--fp-ink);
+}
+
+.fp-field--ask .fp-phone {
+  border: 1.5px dashed var(--fp-brand);
+  background: #f7fbff;
+}
+
+.fp-field--ask .fp-phone .fp-input {
+  background: transparent;
+}
+
+.fp-input--date {
+  justify-content: space-between;
+}
+
+.fp-date-icon {
+  flex: none;
+  color: var(--fp-ink-body);
+}
+
+.fp-input--textarea {
+  align-items: flex-start;
+  min-block-size: 76px;
+  padding-block: 10px;
+  white-space: normal;
+}
+
+.fp-input--locked {
+  background: var(--fp-sunken);
+  border-color: var(--fp-stroke-soft);
+  color: var(--fp-ink-body);
+}
+
+.fp-input--locked svg {
+  flex: none;
+  color: var(--fp-ink-muted);
+}
+
+/* What the customer will be asked: drawn the way the rep reads it, in Formy blue. */
+.fp-field--ask .fp-input {
+  border: 1.5px dashed var(--fp-brand);
+  background: #f7fbff;
+}
+
+.fp-field--ask .fp-label {
+  color: var(--fp-brand);
+}
+
+.fp-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin-block-end: 11px;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--fp-ink);
+}
+
+.fp-box {
+  flex: none;
+  inline-size: 19px;
+  block-size: 19px;
+  margin-block-start: 1px;
+  border: 1.5px solid var(--fp-stroke);
+  border-radius: 5px;
+  background: #fff;
+}
+
+.fp-box--on {
+  border-color: var(--fp-brand);
+  background: var(--fp-brand) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 13px no-repeat;
+}
+
+
+
+
+.fp-submit {
+  display: grid;
+  place-items: center;
+  block-size: 48px;
+  margin-block-start: 18px;
+  border-radius: 12px;
+  background: var(--fp-brand);
+  color: #fff;
+  font-size: 15.5px;
+  font-weight: 600;
+}
+
+
+.fp-skeleton .fp-input,
+.fp-skeleton .fp-phone,
+.fp-skeleton .fp-label,
+.fp-skeleton .fp-heading {
+  color: transparent;
+  background: linear-gradient(90deg, #eef2f7 0%, #f6f8fb 50%, #eef2f7 100%);
+  background-size: 200% 100%;
+  border-color: transparent;
+  animation: shimmer 1.4s ease-in-out infinite;
+  border-radius: 8px;
+}
+
+.fp-enter {
+  animation: fp-in 240ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)) both;
+}
+
+@keyframes fp-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fp-enter,
+  .fp-skeleton .fp-input,
+.fp-skeleton .fp-phone,
+  .fp-skeleton .fp-label,
+  .fp-skeleton .fp-heading {
+    animation: none;
+  }
+}
