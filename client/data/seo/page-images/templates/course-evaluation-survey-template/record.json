@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "path": "/templates/course-evaluation-survey-template",
+  "inputs": {
+    "content": "396a74803902",
+    "page": "95ff969c6902"
+  },
+  "card": {
+    "src": "/img/og/templates/course-evaluation-survey-template.fc772248a06a.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 59657,
+    "sourceType": "composite",
+    "alt": "סקר הערכת קורס. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון."
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "סקר הערכת קורס, עם השדות שם הקורס, שם המרצה או המנחה, דירוג כללי ועוד",
+      "caption": "כך נראה הטופס \"סקר הערכת קורס\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/course-evaluation-survey-template-phone-390.fdc01ce371ab.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 11574
+        },
+        {
+          "src": "/img/figures/templates/course-evaluation-survey-template-phone-390.f063be265764.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 18914
+        },
+        {
+          "src": "/img/figures/templates/course-evaluation-survey-template-phone-780.a3c42a77275f.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 18786
+        },
+        {
+          "src": "/img/figures/templates/course-evaluation-survey-template-phone-780.fab2e709645d.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 37052
+        }
+      ]
+    }
+  ]
+}

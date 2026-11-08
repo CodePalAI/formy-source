@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "path": "/templates/disc-survey-form-template",
+  "inputs": {
+    "content": "431f7ee8dd77",
+    "page": "6e7b245b2445"
+  },
+  "card": {
+    "src": "/img/og/templates/disc-survey-form-template.01ed36fc17db.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 81633,
+    "sourceType": "composite",
+    "alt": "שאלון DISC לסדנת צוות. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון."
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "שאלון DISC לסדנת צוות, עם טקסט פתיחה ואחריו השדות שם, וצוות או קבוצה",
+      "caption": "כך נראה בטלפון העמוד הראשון של הטופס \"שאלון DISC לסדנת צוות\", עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/disc-survey-form-template-phone-390.05b44b5e58e0.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 21625
+        },
+        {
+          "src": "/img/figures/templates/disc-survey-form-template-phone-390.57c92a154af7.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 37048
+        },
+        {
+          "src": "/img/figures/templates/disc-survey-form-template-phone-780.980420f139da.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 31472
+        },
+        {
+          "src": "/img/figures/templates/disc-survey-form-template-phone-780.ab1ddaa06799.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 75738
+        }
+      ]
+    }
+  ]
+}

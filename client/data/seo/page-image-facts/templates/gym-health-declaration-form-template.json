@@ -1,0 +1,26 @@
+{
+  "facts": {
+    "name": "תבנית להצהרת בריאות למתאמן בחדר כושר",
+    "government": false,
+    "withShot": true,
+    "form": {
+      "title": "הצהרת בריאות למתאמן בחדר כושר",
+      "formTitle": "הצהרת בריאות למתאמן בחדר כושר",
+      "labels": [
+        "שם מלא",
+        "מספר תעודת זהות",
+        "תאריך לידה",
+        "טלפון נייד",
+        "כתובת אימייל"
+      ],
+      "titleBelowField": false,
+      "introShare": 0.39,
+      "fieldCount": 4,
+      "multiPage": false
+    }
+  },
+  "drawn": {
+    "kicker": "תבנית טופס",
+    "headline": "הצהרת בריאות למתאמן בחדר כושר"
+  }
+}

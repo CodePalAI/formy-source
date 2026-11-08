@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "slug": "employment-agreement-form-template",
+  "version": "7d5a79c8",
+  "recordedAt": "2026-10-19T15:52:06.321Z",
+  "uploadDate": "2026-10-16",
+  "title": "הסכם עבודה אישי: חוזה עבודה שהעובד חותם עליו מהנייד",
+  "description": "סרטון קצר על תבנית הסכם העבודה האישי של Formy: פרטי המעסיק והעובד, תפקיד ותקופת העסקה, שכר, שעות ותנאים סוציאליים, חתימה אלקטרונית של העובד מהנייד וקובץ PDF חתום.",
+  "duration": 41,
+  "width": 1280,
+  "height": 720,
+  "media": {
+    "video": "employment-agreement-form-template.7d5a79c8.mp4",
+    "poster": {
+      "jpg": "employment-agreement-form-template.7d5a79c8.jpg",
+      "webp": "employment-agreement-form-template.7d5a79c8.webp",
+      "avif": "employment-agreement-form-template.7d5a79c8.avif"
+    },
+    "captions": "employment-agreement-form-template.7d5a79c8.he.vtt",
+    "bytes": {
+      "video": 3460598,
+      "jpg": 72635,
+      "webp": 32340,
+      "avif": 21247,
+      "captions": 784
+    }
+  },
+  "portrait": null,
+  "chapters": [
+    {
+      "start": 0,
+      "title": "מה זה הסכם עבודה אישי"
+    },
+    {
+      "start": 19.83,
+      "title": "חתימה מהנייד"
+    },
+    {
+      "start": 29.87,
+      "title": "מה מקבלים"
+    }
+  ],
+  "cues": [
+    {
+      "start": 1.67,
+      "end": 5.93,
+      "text": "הסכם עבודה אישי מפרט בכתב את תנאי ההעסקה שסוכמו עם העובד."
+    },
+    {
+      "start": 6.8,
+      "end": 12.87,
+      "text": "התפקיד ותקופת ההעסקה, שעות העבודה ויום המנוחה, השכר ומועד התשלום."
+    },
+    {
+      "start": 13.73,
+      "end": 19.13,
+      "text": "ותנאים סוציאליים: פנסיה וקרן השתלמות, חופשה והודעה מוקדמת."
+    },
+    {
+      "start": 20.3,
+      "end": 24.23,
+      "text": "העובד מקבל קישור עם התנאים, ועובר על ההסכם מהנייד."
+    },
+    {
+      "start": 25.07,
+      "end": 29.2,
+      "text": "מסכים לחתימה אלקטרונית, וחותם באצבע על המסך."
+    },
+    {
+      "start": 30.03,
+      "end": 34.77,
+      "text": "שולח, ומוריד את הסכם העבודה החתום כקובץ PDF."
+    }
+  ],
+  "placement": "after-preview",
+  "youtubeId": "tZyJJQbJmCw",
+  "placements": [],
+  "screenOnly": true
+}

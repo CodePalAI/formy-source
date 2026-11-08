@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "path": "/templates/customer-onboarding-form-template",
+  "inputs": {
+    "content": "1f2cbbb9b6b0",
+    "page": "3e41a2bdc19d"
+  },
+  "card": {
+    "src": "/img/og/templates/customer-onboarding-form-template.e8f381ff1692.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 65267,
+    "sourceType": "composite",
+    "alt": "טופס קליטת לקוח חדש. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון."
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "טופס קליטת לקוח חדש, עם השדות שם העסק או הארגון, תחום העיסוק, השירות או המוצר המבוקש ועוד",
+      "caption": "כך נראה \"טופס קליטת לקוח חדש\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/customer-onboarding-form-template-phone-390.7cf90927f517.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 14332
+        },
+        {
+          "src": "/img/figures/templates/customer-onboarding-form-template-phone-390.89d88b57af31.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 21796
+        },
+        {
+          "src": "/img/figures/templates/customer-onboarding-form-template-phone-780.1432de9bfb13.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 23002
+        },
+        {
+          "src": "/img/figures/templates/customer-onboarding-form-template-phone-780.7d759bdb5128.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 44564
+        }
+      ]
+    }
+  ]
+}

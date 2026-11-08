@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "path": "/templates/product-feedback-feature-evaluation-survey-template",
+  "inputs": {
+    "content": "0064e006bd36",
+    "page": "202b9b9c03fb"
+  },
+  "card": {
+    "src": "/img/og/templates/product-feedback-feature-evaluation-survey-template.54099c0d8961.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 62584,
+    "sourceType": "composite",
+    "alt": "סקר משוב מוצר והערכת פיצ'רים. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון."
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "סקר משוב על מוצר והערכת פיצ'רים, עם השדות כתובת אימייל, שביעות רצון כללית מהמוצר ועוד",
+      "caption": "כך נראה הטופס \"סקר משוב על מוצר והערכת פיצ'רים\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/product-feedback-feature-evaluation-survey-template-phone-390.3bdfc814bf69.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 13581
+        },
+        {
+          "src": "/img/figures/templates/product-feedback-feature-evaluation-survey-template-phone-390.f69f63a193d0.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 20326
+        },
+        {
+          "src": "/img/figures/templates/product-feedback-feature-evaluation-survey-template-phone-780.e92ff31cb5bf.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 21536
+        },
+        {
+          "src": "/img/figures/templates/product-feedback-feature-evaluation-survey-template-phone-780.3e8a4588c12f.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 41460
+        }
+      ]
+    }
+  ]
+}

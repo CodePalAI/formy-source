@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "path": "/templates/training-and-development-needs-assessment-form-template",
+  "inputs": {
+    "content": "ede6843897c1",
+    "page": "9bd1db65f1b9"
+  },
+  "card": {
+    "src": "/img/og/templates/training-and-development-needs-assessment-form-template.173ca40282ca.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 59620,
+    "sourceType": "composite",
+    "alt": "טופס מיפוי צרכי הדרכה ופיתוח. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון."
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "טופס מיפוי צרכי הדרכה ופיתוח, עם השדות שם העובד, מספר עובד, מחלקה, תפקיד ועוד",
+      "caption": "כך נראה \"טופס מיפוי צרכי הדרכה ופיתוח\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/training-and-development-needs-assessment-form-template-phone-390.99abeb74b287.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 12789
+        },
+        {
+          "src": "/img/figures/templates/training-and-development-needs-assessment-form-template-phone-390.eb8841651b9a.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 20334
+        },
+        {
+          "src": "/img/figures/templates/training-and-development-needs-assessment-form-template-phone-780.7eb3bba1a580.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 20470
+        },
+        {
+          "src": "/img/figures/templates/training-and-development-needs-assessment-form-template-phone-780.6903e26fe41a.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 40168
+        }
+      ]
+    }
+  ]
+}

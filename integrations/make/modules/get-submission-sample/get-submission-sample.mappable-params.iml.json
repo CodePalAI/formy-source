@@ -1,0 +1,23 @@
+[
+    {
+        "name": "workspaceId",
+        "label": "Workspace",
+        "type": "select",
+        "required": true,
+        "options": {
+            "store": "rpc://listWorkspaces",
+            "nested": [
+                {
+                    "name": "formId",
+                    "label": "Form",
+                    "type": "select",
+                    "mode": "edit",
+                    "required": true,
+                    "options": {
+                        "store": "rpc://listForms"
+                    }
+                }
+            ]
+        }
+    }
+]

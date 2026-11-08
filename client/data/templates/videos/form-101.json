@@ -1,0 +1,103 @@
+{
+  "schema": 1,
+  "slug": "form-101",
+  "version": "79b86e3f",
+  "recordedAt": "2026-10-19T14:05:55.321Z",
+  "uploadDate": "2026-10-16",
+  "title": "טופס 101 להדפסה: PDF רשמי ומדריך קצר, מתי מגישים ומה רושמים",
+  "description": "מדריך קצר לטופס 101: איפה מורידים את ה-PDF הרשמי של רשות המסים בחינם, מה רושמים בשדה שנת המס ומתי מגישים. Formy אינה מערכת מאושרת לטופס 101 אלקטרוני.",
+  "duration": 39.8,
+  "width": 1280,
+  "height": 720,
+  "media": {
+    "video": "form-101.79b86e3f.mp4",
+    "poster": {
+      "jpg": "form-101.79b86e3f.jpg",
+      "webp": "form-101.79b86e3f.webp",
+      "avif": "form-101.79b86e3f.avif"
+    },
+    "captions": "form-101.79b86e3f.he.vtt",
+    "bytes": {
+      "video": 3196678,
+      "jpg": 69899,
+      "webp": 31420,
+      "avif": 21013,
+      "captions": 829
+    }
+  },
+  "portrait": null,
+  "chapters": [
+    {
+      "start": 0,
+      "title": "מה זה טופס 101"
+    },
+    {
+      "start": 11.53,
+      "title": "שנת מס ומועד הגשה"
+    },
+    {
+      "start": 22.27,
+      "title": "איפה ממלאים, ומסמכי קליטה"
+    }
+  ],
+  "cues": [
+    {
+      "start": 1.67,
+      "end": 6.87,
+      "text": "טופס 101 הוא כרטיס עובד, ובקשה להקלה ולתיאום מס."
+    },
+    {
+      "start": 7.27,
+      "end": 11.3,
+      "text": "את ה-PDF הרשמי מורידים כאן, חינם וללא הרשמה."
+    },
+    {
+      "start": 12,
+      "end": 16.83,
+      "text": "את שנת המס רושמים בשדה הריק. החותמת בקובץ היא רק המהדורה."
+    },
+    {
+      "start": 17.23,
+      "end": 22.03,
+      "text": "מגישים בתוך 7 ימים מתחילת העבודה, ושוב בכל שנת מס."
+    },
+    {
+      "start": 22.73,
+      "end": 28.47,
+      "text": "את טופס 101 ממלאים בטופס הרשמי, או במערכת מאושרת שהמעסיק בחר."
+    },
+    {
+      "start": 28.87,
+      "end": 30.97,
+      "text": "Formy היא לא מערכת כזו."
+    },
+    {
+      "start": 31.37,
+      "end": 36.5,
+      "text": "את שאר מסמכי הקליטה מכינים ב-Formy: כל מסמך כטופס נפרד."
+    }
+  ],
+  "placement": "after-preview",
+  "youtubeId": "9kU23cu9_fw",
+  "placements": [
+    {
+      "where": "/templates/form-101 (TemplateVideo, placement after-preview)",
+      "status": "added",
+      "format": "16:9",
+      "owner": "worker (data file)",
+      "reason": "Download-first page (desktop 86% of impressions, print intent). form-101 has no form preview, so after-preview renders the video right under the hero, above טופס 101 בקצרה: the official-PDF button stays first above the fold, and the guide follows for visitors who scroll. hero would swap the cover for a player and compete with the download hand-over.",
+      "branch": "galtomer-video-form-101",
+      "commit": "1ddf4569c"
+    },
+    {
+      "where": "/blog/form-101-explained, and /blog/how-to-fill-form-101 until it merged into /templates/form-101 on 2026-11-06",
+      "status": "added",
+      "format": "link only (no embed)",
+      "owner": "worker (blog-posts.js, after audit c6 landed)",
+      "reason": "Orchestrator 11:51: approved as link-only. One inline text link per post to /templates/form-101#template-video (TemplateVideo sectionId), in guide wording: \"מדריך הווידאו הקצר לטופס 101\" (how-to-fill) and \"מדריך הווידאו לטופס 101\" (explained). No embed and no second player. Never \"תבנית\" or \"דיגיטלי\", pinned in form-101-employer-boundaries.test.ts. A separate commit after audit c6 (1656eb92f) was on TI. Not mirrored into the data file: it is a link to the page placement, not a player; package.mjs copies it at the next package, where it is harmless metadata.",
+      "branch": "galtomer-video-form-101",
+      "commit": "1a988eed2"
+    }
+  ],
+  "screenOnly": true
+}

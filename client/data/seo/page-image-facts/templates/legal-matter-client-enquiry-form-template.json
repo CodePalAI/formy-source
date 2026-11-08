@@ -1,0 +1,25 @@
+{
+  "facts": {
+    "name": "פנייה ראשונית למשרד עורכי דין",
+    "government": false,
+    "withShot": true,
+    "form": {
+      "title": null,
+      "formTitle": "פנייה ראשונית למשרד עורכי דין",
+      "labels": [
+        "שם מלא",
+        "כתובת דוא\"ל",
+        "טלפון",
+        "אופן מענה מועדף"
+      ],
+      "titleBelowField": false,
+      "introShare": 0.41,
+      "fieldCount": 3,
+      "multiPage": false
+    }
+  },
+  "drawn": {
+    "kicker": "תבנית טופס",
+    "headline": "פנייה ראשונית למשרד עורכי דין"
+  }
+}

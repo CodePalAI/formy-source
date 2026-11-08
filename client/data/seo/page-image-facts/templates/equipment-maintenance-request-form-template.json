@@ -1,0 +1,26 @@
+{
+  "facts": {
+    "name": "תבנית לטופס בקשת תחזוקת ציוד",
+    "government": false,
+    "withShot": true,
+    "form": {
+      "title": "טופס בקשת תחזוקת ציוד",
+      "formTitle": "טופס בקשת תחזוקת ציוד",
+      "labels": [
+        "שם הציוד",
+        "מספר זיהוי או מספר סידורי",
+        "תיאור התקלה",
+        "רמת הדחיפות",
+        "קבצים מצורפים"
+      ],
+      "titleBelowField": false,
+      "introShare": 0.11,
+      "fieldCount": 4,
+      "multiPage": false
+    }
+  },
+  "drawn": {
+    "kicker": "תבנית טופס",
+    "headline": "טופס בקשת תחזוקת ציוד"
+  }
+}

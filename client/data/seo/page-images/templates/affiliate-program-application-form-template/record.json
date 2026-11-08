@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "path": "/templates/affiliate-program-application-form-template",
+  "inputs": {
+    "content": "9ba3786c1b7f",
+    "page": "b5e636c97b46"
+  },
+  "card": {
+    "src": "/img/og/templates/affiliate-program-application-form-template.9ab5bf8c8c43.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 67840,
+    "sourceType": "composite",
+    "alt": "טופס הרשמה לתוכנית שותפים. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון."
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "טופס הרשמה לתוכנית שותפים, עם השדות שם מלא, כתובת אימייל, אתר אינטרנט ועוד",
+      "caption": "כך נראה \"טופס הרשמה לתוכנית שותפים\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/affiliate-program-application-form-template-phone-390.2779f435efcc.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 16153
+        },
+        {
+          "src": "/img/figures/templates/affiliate-program-application-form-template-phone-390.bb726ada03cd.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 23644
+        },
+        {
+          "src": "/img/figures/templates/affiliate-program-application-form-template-phone-780.bbc373a73201.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 25463
+        },
+        {
+          "src": "/img/figures/templates/affiliate-program-application-form-template-phone-780.5adcf526344f.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 48482
+        }
+      ]
+    }
+  ]
+}

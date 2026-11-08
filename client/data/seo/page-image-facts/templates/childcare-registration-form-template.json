@@ -1,0 +1,26 @@
+{
+  "facts": {
+    "name": "טופס רישום לגן, למעון או לצהרון",
+    "government": false,
+    "withShot": true,
+    "form": {
+      "title": null,
+      "formTitle": "בקשת רישום לגן, למעון או לצהרון",
+      "labels": [
+        "לאיזו מסגרת נרשמים?",
+        "שם הילד או הילדה",
+        "תאריך לידה",
+        "מועד התחלה מבוקש",
+        "באילו ימים בשבוע?"
+      ],
+      "titleBelowField": false,
+      "introShare": 0.19,
+      "fieldCount": 2,
+      "multiPage": false
+    }
+  },
+  "drawn": {
+    "kicker": "תבנית טופס",
+    "headline": "טופס רישום לגן, למעון או לצהרון"
+  }
+}

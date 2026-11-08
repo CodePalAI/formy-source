@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "path": "/templates/equipment-maintenance-service-log-form-template",
+  "inputs": {
+    "content": "1c8fa4573404",
+    "page": "87554a0ea5b2"
+  },
+  "card": {
+    "src": "/img/og/templates/equipment-maintenance-service-log-form-template.ae8465f29dbc.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 57111,
+    "sourceType": "composite",
+    "alt": "יומן טיפולים ותחזוקת ציוד. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון."
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "יומן טיפולים ותחזוקת ציוד, עם השדות מזהה הנכס, שם הציוד, מיקום הציוד, אסמכתת השירות ועוד",
+      "caption": "כך נראה הטופס \"יומן טיפולים ותחזוקת ציוד\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/equipment-maintenance-service-log-form-template-phone-390.bfbcb551d14a.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 11706
+        },
+        {
+          "src": "/img/figures/templates/equipment-maintenance-service-log-form-template-phone-390.1d447795ae69.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 18030
+        },
+        {
+          "src": "/img/figures/templates/equipment-maintenance-service-log-form-template-phone-780.6a2d013480ce.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 20837
+        },
+        {
+          "src": "/img/figures/templates/equipment-maintenance-service-log-form-template-phone-780.2c4170669f1e.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 37760
+        }
+      ]
+    }
+  ]
+}

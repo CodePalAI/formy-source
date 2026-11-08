@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "path": "/templates/business-credit-application-form-template",
+  "inputs": {
+    "content": "ee85913425a0",
+    "page": "6669bb20a653"
+  },
+  "card": {
+    "src": "/img/og/templates/business-credit-application-form-template.c370571bd550.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 66870,
+    "sourceType": "composite",
+    "alt": "טופס בקשת אשראי לעסקים. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון."
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "טופס בקשת אשראי לעסקים, עם השדות שם העסק, כתובת העסק, איש או אשת קשר, אימייל ליצירת קשר ועוד",
+      "caption": "כך נראה \"טופס בקשת אשראי לעסקים\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/business-credit-application-form-template-phone-390.2523ff081604.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 16326
+        },
+        {
+          "src": "/img/figures/templates/business-credit-application-form-template-phone-390.5d8af7d6d6a3.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 24902
+        },
+        {
+          "src": "/img/figures/templates/business-credit-application-form-template-phone-780.2dc38efe02aa.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 26671
+        },
+        {
+          "src": "/img/figures/templates/business-credit-application-form-template-phone-780.0b0fcf83611a.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 51182
+        }
+      ]
+    }
+  ]
+}

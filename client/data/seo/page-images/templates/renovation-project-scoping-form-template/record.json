@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "path": "/templates/renovation-project-scoping-form-template",
+  "inputs": {
+    "content": "ecd2ec6984d2",
+    "page": "9dc7b59231c1"
+  },
+  "card": {
+    "src": "/img/og/templates/renovation-project-scoping-form-template.c6f8fc1ac54d.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 71513,
+    "sourceType": "composite",
+    "alt": "טופס אפיון פרויקט שיפוץ. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון."
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "טופס אפיון פרויקט שיפוץ, עם השדות שם או מזהה הפרויקט, שם איש או אשת הקשר, המעמד שלכם בפרויקט ועוד",
+      "caption": "כך נראה \"טופס אפיון פרויקט שיפוץ\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/renovation-project-scoping-form-template-phone-390.bf39e1a408da.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 19695
+        },
+        {
+          "src": "/img/figures/templates/renovation-project-scoping-form-template-phone-390.2113964b1ee3.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 30716
+        },
+        {
+          "src": "/img/figures/templates/renovation-project-scoping-form-template-phone-780.c5179843868f.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 31220
+        },
+        {
+          "src": "/img/figures/templates/renovation-project-scoping-form-template-phone-780.723b969f6222.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 65232
+        }
+      ]
+    }
+  ]
+}
