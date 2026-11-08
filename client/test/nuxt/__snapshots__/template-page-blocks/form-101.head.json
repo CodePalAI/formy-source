@@ -1,0 +1,552 @@
+{
+  "seo": [
+    {
+      "title": "טופס 101 להדפסה - PDF רשמי להורדה חינם",
+      "description": "טופס 101 להדפסה - PDF רשמי של רשות המסים, חינם וללא הרשמה. הסבר על שנת המס, הגשה למעסיק וההבדל בין טופס 101 לקליטת עובדים ב-Formy.",
+      "keywords": "טופס 101, טופס 101 2026, טופס 101 לשנת המס 2026, טופס 101 דיגיטלי, טופס 101 דיגיטלי לעובדים, טופס 101 אלקטרוני, 101 אלקטרוני, 101 דיגיטלי, תיק עובד דיגיטלי, תיק עובד באינטרנט, טופס 101 מקוון, טופס 101 למילוי, טופס 101 להורדה, טופס 101 PDF, טופס 101 להדפסה, איך למלא טופס 101, טופס 101 רשות המסים, טופס 101 עובד חדש, טופס 101 למעסיק, מערכת טופס 101, מערכת לניהול טופס 101, טופס 101 אונליין, טופס 101 שליחה למעסיק, טופס 101 מקבלי פנסיה, טופס 101 לגמלאים, טופס 101 לגמלאים מקוון, טופס 101 פנסיונרים, טופס 101 עובדי מדינה, טופס 101 שבס, טופס 101 משרד החינוך, הפניקס טופס 101 דיגיטלי, חילן טופס 101, מסמכים לטופס 101, עדכון טופס 101, טופס 101 נקודות זיכוי, טופס 101 תיאום מס, אי הגשת טופס 101, מערכת טופס 101, טופס 101 דיגיטלי למעסיקים, שליחת טופס 101 לעובד, מילוי טופס 101 מרחוק, טופס 101 שינויים במהלך השנה, טופס 101 עובדים, טופס 101 לעובדי מדינה, כרטיס עובד 101, עדכון טופס 101 לאחר לידה, כרטיס עובד, תיאום מס",
+      "canonical": "/templates/form-101",
+      "ogImage": "/img/og/form-101.4d4fbc7907415fa89755b596410c5a63fb0e0d1044c12c725c3b0527dab1087e.jpg",
+      "ogType": "article",
+      "robots": null,
+      "breadcrumbs": [
+        {
+          "name": "בית",
+          "url": "/"
+        },
+        {
+          "name": "templates_page.breadcrumb_templates",
+          "url": "/templates"
+        },
+        {
+          "name": "מאגר טפסים ממשלתיים",
+          "url": "/templates/israeli-government-forms"
+        },
+        {
+          "name": "טופס 101 - הורדה והסבר",
+          "url": "/templates/form-101"
+        }
+      ]
+    }
+  ],
+  "scripts": [
+    {
+      "key": "template-webpage-jsonld",
+      "json": {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "@id": "https://formy.example/templates/form-101#webpage",
+        "url": "https://formy.example/templates/form-101",
+        "name": "טופס 101 להדפסה - PDF רשמי להורדה חינם",
+        "headline": "טופס 101 - הורדה והסבר",
+        "description": "טופס 101 להדפסה - PDF רשמי של רשות המסים, חינם וללא הרשמה. הסבר על שנת המס, הגשה למעסיק וההבדל בין טופס 101 לקליטת עובדים ב-Formy.",
+        "inLanguage": "he-IL",
+        "keywords": "טופס 101, טופס 101 2026, טופס 101 לשנת המס 2026, טופס 101 דיגיטלי, טופס 101 דיגיטלי לעובדים, טופס 101 אלקטרוני, 101 אלקטרוני, 101 דיגיטלי, תיק עובד דיגיטלי, תיק עובד באינטרנט, טופס 101 מקוון, טופס 101 למילוי, טופס 101 להורדה, טופס 101 PDF, טופס 101 להדפסה, איך למלא טופס 101, טופס 101 רשות המסים, טופס 101 עובד חדש, טופס 101 למעסיק, מערכת טופס 101, מערכת לניהול טופס 101, טופס 101 אונליין, טופס 101 שליחה למעסיק, טופס 101 מקבלי פנסיה, טופס 101 לגמלאים, טופס 101 לגמלאים מקוון, טופס 101 פנסיונרים, טופס 101 עובדי מדינה, טופס 101 שבס, טופס 101 משרד החינוך, הפניקס טופס 101 דיגיטלי, חילן טופס 101, מסמכים לטופס 101, עדכון טופס 101, טופס 101 נקודות זיכוי, טופס 101 תיאום מס, אי הגשת טופס 101, מערכת טופס 101, טופס 101 דיגיטלי למעסיקים, שליחת טופס 101 לעובד, מילוי טופס 101 מרחוק, טופס 101 שינויים במהלך השנה, טופס 101 עובדים, טופס 101 לעובדי מדינה, כרטיס עובד 101, עדכון טופס 101 לאחר לידה, כרטיס עובד, תיאום מס",
+        "isPartOf": {
+          "@id": "https://formy.example/#website"
+        },
+        "publisher": {
+          "@id": "https://formy.example/#organization"
+        },
+        "mainEntity": {
+          "@id": "https://formy.example/templates/form-101#template"
+        }
+      }
+    },
+    {
+      "key": "template-creative-work-jsonld",
+      "json": {
+        "@context": "https://schema.org",
+        "@type": [
+          "CreativeWork",
+          "DigitalDocument"
+        ],
+        "@id": "https://formy.example/templates/form-101#template",
+        "name": "טופס 101 להדפסה - PDF רשמי וכרטיס עובד",
+        "description": "טופס 101 להדפסה - PDF רשמי של רשות המסים, חינם וללא הרשמה. הסבר על שנת המס, הגשה למעסיק וההבדל בין טופס 101 לקליטת עובדים ב-Formy.",
+        "inLanguage": "he-IL",
+        "url": "https://formy.example/templates/form-101",
+        "mainEntityOfPage": {
+          "@id": "https://formy.example/templates/form-101#webpage"
+        },
+        "isPartOf": {
+          "@id": "https://formy.example/#website"
+        },
+        "publisher": {
+          "@id": "https://formy.example/#organization"
+        },
+        "dateModified": "2026-09-01T09:00:00+03:00",
+        "alternateName": [
+          "טופס 101",
+          "טופס 101 להדפסה",
+          "טופס 101 דיגיטלי",
+          "טופס 101 מקוון",
+          "טופס 101 PDF",
+          "כרטיס עובד 101",
+          "כרטיס עובד ובקשה להקלה ולתיאום מס על ידי המעביד"
+        ],
+        "keywords": "טופס 101, כרטיס עובד, PDF רשמי, הורדה חינם, הגשה למעסיק",
+        "isAccessibleForFree": true,
+        "audience": [
+          {
+            "@type": "Audience",
+            "audienceType": "עובדים שכירים ועובדים חדשים"
+          },
+          {
+            "@type": "Audience",
+            "audienceType": "מקבלי קצבת פנסיה וגמלאים"
+          },
+          {
+            "@type": "Audience",
+            "audienceType": "מעסיקים, חשבות שכר ומחלקות משאבי אנוש"
+          }
+        ],
+        "citation": [
+          {
+            "@type": "WebPage",
+            "name": "טופס 101 באתר gov.il",
+            "url": "https://www.gov.il/he/service/itc101"
+          },
+          {
+            "@type": "WebPage",
+            "name": "טופס 101 PDF הרשמי של רשות המסים",
+            "url": "https://www.gov.il/BlobFolder/service/itc101/he/Service_Pages_Income_tax_annual-report-2024_itc101.pdf"
+          },
+          {
+            "@type": "WebPage",
+            "name": "טופס 101 בכל-זכות",
+            "url": "https://www.kolzchut.org.il/he/%D7%98%D7%95%D7%A4%D7%A1_101"
+          }
+        ],
+        "about": [
+          {
+            "@type": "Thing",
+            "name": "טופס 101"
+          },
+          {
+            "@type": "Thing",
+            "name": "כרטיס עובד"
+          },
+          {
+            "@type": "Thing",
+            "name": "תיאום מס"
+          },
+          {
+            "@type": "Thing",
+            "name": "נקודות זיכוי"
+          },
+          {
+            "@type": "Thing",
+            "name": "ניכוי מס במקור"
+          }
+        ],
+        "encoding": {
+          "@type": "MediaObject",
+          "name": "טופס 101 PDF להדפסה",
+          "contentUrl": "https://www.gov.il/BlobFolder/service/itc101/he/Service_Pages_Income_tax_annual-report-2024_itc101.pdf",
+          "encodingFormat": "application/pdf"
+        },
+        "potentialAction": [
+          {
+            "@type": "DownloadAction",
+            "name": "הורדת טופס 101 PDF להדפסה - חינם",
+            "target": {
+              "@type": "EntryPoint",
+              "urlTemplate": "https://www.gov.il/BlobFolder/service/itc101/he/Service_Pages_Income_tax_annual-report-2024_itc101.pdf",
+              "encodingType": "application/pdf"
+            }
+          },
+          {
+            "@type": "ReadAction",
+            "name": "למעסיקים: קליטת עובדים בנפרד מטופס 101",
+            "target": {
+              "@type": "EntryPoint",
+              "urlTemplate": "https://formy.co.il/solutions/hr-forms-and-recruitment"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "template-faq-jsonld",
+      "json": {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "@id": "https://formy.example/templates/form-101#faq",
+        "inLanguage": "he-IL",
+        "isPartOf": {
+          "@id": "https://formy.example/#website"
+        },
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "איפה מורידים טופס 101 PDF?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "קישור ההורדה בעמוד מוביל ישירות לקובץ הרשמי של רשות המסים ב-gov.il, חינם וללא הרשמה. זהו טופס ריק, מספר קטלוגי 0101/130, עדכון 11.2025, בשני עמודי A4."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "איזו שנת מס רושמים בטופס 101?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "שדה שנת המס בקובץ ריק. ממלאים את שנת ההצהרה המתאימה לפי הנחיות חשבות השכר, ולא את השנה משם הקובץ או מחותמת העדכון. מהדורה 11.2025 אינה שנת מס; מעבר שנה אינו הוכחה למהדורה חדשה."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "template-form-101-howto-jsonld",
+      "json": {
+        "@context": "https://schema.org",
+        "@type": "HowTo",
+        "@id": "https://formy.example/templates/form-101#how-to-fill-form-101",
+        "name": "איך למלא טופס 101",
+        "description": "מעבר על חלקי טופס 101 הרשמי, המסמכים שמצרפים והמועדים להגשה למעסיק.",
+        "inLanguage": "he-IL",
+        "mainEntityOfPage": {
+          "@id": "https://formy.example/templates/form-101#webpage"
+        },
+        "supply": [
+          {
+            "@type": "HowToSupply",
+            "name": "תעודת זהות וספח"
+          },
+          {
+            "@type": "HowToSupply",
+            "name": "פרטי המעסיק ותיק הניכויים"
+          },
+          {
+            "@type": "HowToSupply",
+            "name": "אישורים להקלות מס או תיאום מס אם קיימים"
+          }
+        ],
+        "step": [
+          {
+            "@type": "HowToStep",
+            "name": "מורידים PDF או פותחים טופס דיגיטלי",
+            "text": "הורידו את ה-PDF הרשמי בחינם להדפסה, או השתמשו במערכת שאליה הפנה המעסיק. שדה שנת המס ריק ומיועד לשנת ההצהרה, לא למהדורת הקובץ."
+          },
+          {
+            "@type": "HowToStep",
+            "name": "ממלאים פרטי מעסיק ועובד",
+            "text": "חלק א׳ הוא פרטי המעסיק, וחלק ב׳ הוא פרטי העובד. בדקו את הפרטים מול חשבות השכר והמסמכים הרלוונטיים."
+          },
+          {
+            "@type": "HowToStep",
+            "name": "מסמנים ילדים, הכנסות ובקשות מס",
+            "text": "מלאו את הילדים (חלק ג׳), סוג ההכנסה מהמעסיק (חלק ד׳), הכנסות אחרות (חלק ה׳, גם כשאין), בן או בת הזוג (חלק ו׳), ובקשות לפטור, לזיכוי או לתיאום מס (חלקים ח׳ ו-ט׳) לפי המצב האישי."
+          },
+          {
+            "@type": "HowToStep",
+            "name": "מצרפים מסמכים וחותמים",
+            "text": "צרפו מסמכים לפי ההוראות; צילום זהות שסופק בעבר נדרש שוב רק אם הפרטים השתנו. בדקו את הפרטים וחתמו בחלק י׳."
+          },
+          {
+            "@type": "HowToStep",
+            "name": "מגישים למעסיק במסלול שנקבע",
+            "text": "דף השירות מורה להגיש בתוך 7 ימים מתחילת העבודה, ובנפרד למלא, לחתום ולהגיש מחדש בתחילת כל שנת מס. את אופן ההגשה והעדכון מבררים עם חשבות השכר."
+          }
+        ]
+      }
+    },
+    {
+      "key": "template-form-101-service-jsonld",
+      "json": {
+        "@context": "https://schema.org",
+        "@type": "Service",
+        "@id": "https://formy.example/templates/form-101#service",
+        "name": "הכוונה והורדת טופס 101 הרשמי - Formy",
+        "serviceType": "מידע וקישור חינמי ל-PDF הרשמי של רשות המסים",
+        "description": "Formy אינה מערכת מאושרת לטופס 101 אלקטרוני. למילוי מקוון פונים למסלול של המעסיק; קליטה רגילה ללא חתימה היא תהליך נפרד.",
+        "provider": {
+          "@type": "Organization",
+          "name": "Formy",
+          "url": "https://formy.co.il"
+        },
+        "areaServed": {
+          "@type": "Country",
+          "name": "ישראל"
+        },
+        "availableLanguage": [
+          {
+            "@type": "Language",
+            "name": "עברית",
+            "alternateName": "he-IL"
+          }
+        ],
+        "audience": [
+          {
+            "@type": "Audience",
+            "audienceType": "עובדים שכירים"
+          },
+          {
+            "@type": "Audience",
+            "audienceType": "עובדים חדשים בתחילת עבודה"
+          },
+          {
+            "@type": "Audience",
+            "audienceType": "מקבלי קצבת פנסיה וגמלאים"
+          },
+          {
+            "@type": "Audience",
+            "audienceType": "מעסיקים, חשבות שכר ומנהלי משאבי אנוש"
+          }
+        ],
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "ILS",
+          "availability": "https://schema.org/InStock",
+          "url": "https://formy.example/templates/form-101"
+        },
+        "termsOfService": "https://formy.co.il/terms-conditions",
+        "hoursAvailable": {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "Sunday",
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday",
+            "Saturday"
+          ],
+          "opens": "00:00",
+          "closes": "23:59"
+        }
+      }
+    },
+    {
+      "key": "template-form-101-gov-service-jsonld",
+      "json": {
+        "@context": "https://schema.org",
+        "@type": "GovernmentService",
+        "@id": "https://formy.example/templates/form-101#gov-service",
+        "name": "כרטיס עובד ובקשה להקלה ולתיאום מס - טופס 101",
+        "serviceType": "הצהרת עובד למעסיק לצורך חישוב ניכוי מס, נקודות זיכוי והקלות מס",
+        "inLanguage": "he-IL",
+        "provider": {
+          "@type": "GovernmentOrganization",
+          "name": "רשות המסים בישראל",
+          "url": "https://www.gov.il/he/departments/israel_tax_authority"
+        },
+        "areaServed": {
+          "@type": "Country",
+          "name": "ישראל"
+        },
+        "audience": [
+          {
+            "@type": "Audience",
+            "audienceType": "עובדים שכירים ומקבלי קצבת פנסיה תושבי ישראל"
+          }
+        ],
+        "availableChannel": [
+          {
+            "@type": "ServiceChannel",
+            "name": "דף השירות של טופס 101 באתר gov.il",
+            "serviceUrl": "https://www.gov.il/he/service/itc101"
+          }
+        ],
+        "termsOfService": "https://www.gov.il/he/departments/israel_tax_authority",
+        "isRelatedTo": [
+          {
+            "@type": "GovernmentService",
+            "name": "תיאום מס"
+          },
+          {
+            "@type": "GovernmentService",
+            "name": "אישור תיאום מס"
+          }
+        ]
+      }
+    },
+    {
+      "key": "template-form-101-itemlist-jsonld",
+      "json": {
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        "@id": "https://formy.example/templates/form-101#sections",
+        "name": "נושאי מדריך טופס 101",
+        "numberOfItems": 16,
+        "itemListOrder": "https://schema.org/ItemListOrderAscending",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "מהו טופס 101 ומתי מגישים אותו",
+            "url": "https://formy.example/templates/form-101",
+            "description": "השם הרשמי, מה המעסיק עושה בטופס והמועדים לפי תקנה 2: בתוך שבוע מתחילת העבודה, בכל שנת מס ובכל שינוי."
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "שנת המס אינה מהדורת הקובץ",
+            "url": "https://formy.example/templates/form-101",
+            "description": "שדה שנת המס ריק; חותמת 11.2025 והמספר בשם הקובץ אינם שנת ההצהרה."
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "מה בודקים לפני שנת מס חדשה?",
+            "url": "https://formy.example/templates/form-101",
+            "description": "המהדורה שבתוקף, שווי נקודת זיכוי והכללים לטופס אלקטרוני, כפי שנבדקו ב-6 בנובמבר 2026."
+          },
+          {
+            "@type": "ListItem",
+            "position": 4,
+            "name": "הורדת טופס 101 PDF להדפסה",
+            "url": "https://formy.example/templates/form-101",
+            "description": "ה-PDF הרשמי והגרסה הנגישה, חינם וללא הרשמה, ואיך מדפיסים."
+          },
+          {
+            "@type": "ListItem",
+            "position": 5,
+            "name": "איך למלא טופס 101",
+            "url": "https://formy.example/templates/form-101",
+            "description": "מה ממלאים בכל חלק של הטופס, מא׳ ועד י׳, ושתי טעויות שעולות ביוקר."
+          },
+          {
+            "@type": "ListItem",
+            "position": 6,
+            "name": "אילו מסמכים לצרף לטופס 101",
+            "url": "https://formy.example/templates/form-101",
+            "description": "צילום זהות וספח, והאישור שכל סעיף בחלק ח׳ דורש."
+          },
+          {
+            "@type": "ListItem",
+            "position": 7,
+            "name": "נקודות זיכוי בטופס 101",
+            "url": "https://formy.example/templates/form-101",
+            "description": "שווי נקודת זיכוי בשנת המס 2026, הנקודות של כל תושב ותושבת, ומחשבון לספירת הנקודות."
+          },
+          {
+            "@type": "ListItem",
+            "position": 8,
+            "name": "עבודה נוספת או קצבה: איפה מקבלים את נקודות הזיכוי",
+            "url": "https://formy.example/templates/form-101",
+            "description": "הצהרה על הכנסה נוספת, הקלות אצל המעסיק העיקרי בלבד ותיאום מס, עם דוגמה."
+          },
+          {
+            "@type": "ListItem",
+            "position": 9,
+            "name": "מה קורה אם לא מגישים טופס 101",
+            "url": "https://formy.example/templates/form-101",
+            "description": "ניכוי מס בשיעור המרבי לפי תקנה 5, ובקשת החזר בטופס 135."
+          },
+          {
+            "@type": "ListItem",
+            "position": 10,
+            "name": "עדכון טופס 101 באמצע השנה",
+            "url": "https://formy.example/templates/form-101",
+            "description": "הודעה על שינוי בתוך שבוע, ואילו שינויים מצריכים עדכון."
+          },
+          {
+            "@type": "ListItem",
+            "position": 11,
+            "name": "טופס 101 לגמלאים ולמקבלי פנסיה",
+            "url": "https://formy.example/templates/form-101",
+            "description": "ההקלות של רשות המסים בהגשת הטופס למקבלי קצבה, בתוקף עד 31 בדצמבר 2030."
+          },
+          {
+            "@type": "ListItem",
+            "position": 12,
+            "name": "טופס 101 לעובדי מדינה, שב\"ס ומשרד החינוך",
+            "url": "https://formy.example/templates/form-101",
+            "description": "ממלאים ומוסרים למעסיק כמו כל עובד: בטופס המודפס או במערכת שרשות המסים אישרה."
+          },
+          {
+            "@type": "ListItem",
+            "position": 13,
+            "name": "טופס 101 דיגיטלי: הפניקס, חילן ומערכות שכר",
+            "url": "https://formy.example/templates/form-101",
+            "description": "מילוי במערכת שאליה הפנה המעסיק או הגוף המשלם, ולא ב-Formy."
+          },
+          {
+            "@type": "ListItem",
+            "position": 14,
+            "name": "PDF להדפסה או מסלול אלקטרוני של המעסיק",
+            "url": "https://formy.example/templates/form-101",
+            "description": "מה הכללים של רשות המסים דורשים ממערכת לטופס 101 אלקטרוני."
+          },
+          {
+            "@type": "ListItem",
+            "position": 15,
+            "name": "כרטיס עובד 101 וקליטת עובד הם תהליכים נפרדים",
+            "url": "https://formy.example/templates/form-101",
+            "description": "כרטיס המס, קליטה רגילה ללא חתימה והסכם עבודה הם תהליכים נפרדים, לא חבילת מסמכים אוטומטית."
+          },
+          {
+            "@type": "ListItem",
+            "position": 16,
+            "name": "טופס 101 רשמי ורשות המסים",
+            "url": "https://formy.example/templates/form-101",
+            "description": "המקורות שעליהם נשען העמוד ומתי קראנו אותם."
+          }
+        ]
+      }
+    },
+    {
+      "key": "template-form-101-article-jsonld",
+      "json": {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "@id": "https://formy.example/templates/form-101#article",
+        "headline": "טופס 101 - הורדת PDF רשמי והכוונה לעובדים ולמעסיקים",
+        "description": "מתי מגישים טופס 101, מה ממלאים בכל חלק ומה מצרפים, נקודות זיכוי ותיאום מס, והורדת ה-PDF הרשמי של רשות המסים.",
+        "inLanguage": "he-IL",
+        "mainEntityOfPage": {
+          "@id": "https://formy.example/templates/form-101#webpage"
+        },
+        "datePublished": "2026-05-09",
+        "dateModified": "2026-09-01T09:00:00+03:00",
+        "author": {
+          "@type": "Person",
+          "@id": "https://formy.example/authors/tomer-gal#person",
+          "name": "תומר גל",
+          "alternateName": "Tomer Gal",
+          "jobTitle": "Co-founder and CTO",
+          "url": "https://formy.example/authors/tomer-gal",
+          "image": "https://formy.example/img/authors/tomer-gal-400.jpg",
+          "worksFor": {
+            "@id": "https://formy.example/#organization"
+          },
+          "sameAs": [
+            "https://www.linkedin.com/in/tomergal"
+          ]
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Formy",
+          "url": "https://formy.co.il",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://formy.co.il/img/logo-square-color.png"
+          }
+        },
+        "about": [
+          {
+            "@type": "Thing",
+            "name": "טופס 101"
+          },
+          {
+            "@type": "Thing",
+            "name": "כרטיס עובד"
+          },
+          {
+            "@type": "Thing",
+            "name": "תיאום מס"
+          },
+          {
+            "@type": "Thing",
+            "name": "נקודות זיכוי"
+          }
+        ],
+        "keywords": "טופס 101, PDF רשמי, כרטיס עובד, הורדה חינם, הכנה לשנת מס",
+        "isAccessibleForFree": true
+      }
+    }
+  ],
+  "links": []
+}

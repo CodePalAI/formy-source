@@ -1,0 +1,36 @@
+diff --git a/node_modules/@nuxt/nitro-server/dist/runtime/handlers/renderer.mjs b/node_modules/@nuxt/nitro-server/dist/runtime/handlers/renderer.mjs
+index 6e9dbfb..39dbb4f 100644
+--- a/node_modules/@nuxt/nitro-server/dist/runtime/handlers/renderer.mjs
++++ b/node_modules/@nuxt/nitro-server/dist/runtime/handlers/renderer.mjs
+@@ -98,7 +98,8 @@ async function renderRoute(event, ssrError) {
+ 	const _PAYLOAD_EXTRACTION = !ssrContext.noSSR && (import.meta.prerender && NUXT_PAYLOAD_EXTRACTION || NUXT_RUNTIME_PAYLOAD_EXTRACTION && (routeOptions.isr || routeOptions.cache));
+ 	const isRenderingPayload = (_PAYLOAD_EXTRACTION || import.meta.dev && routeOptions.prerender) && PAYLOAD_URL_RE.test(ssrContext.url);
+ 	if (isRenderingPayload) {
+-		const payloadURL = new URL(ssrContext.url, "http://localhost");
++		// See buildPayloadURL: the request path is a path on this origin.
++		const payloadURL = new URL("http://localhost/" + ssrContext.url.replace(/^[/\\]+/, ""));
+ 		const url = payloadURL.pathname.slice(0, -`/${PAYLOAD_FILENAME}`.length) || "/";
+ 		payloadURL.searchParams.delete(PAYLOAD_BUILD_ID_PARAM);
+ 		ssrContext.url = url + payloadURL.search;
+@@ -305,9 +306,18 @@ async function renderRoute(event, ssrError) {
+ }
+ export default handler;
+ function buildPayloadURL(ssrContext) {
+-	const url = new URL(ssrContext.url, "http://localhost");
+-	const baseURL = ssrContext.runtimeConfig.app.cdnURL || ssrContext.runtimeConfig.app.baseURL;
+-	const payloadURL = joinURL(baseURL, url.pathname, PAYLOAD_FILENAME);
++	// A request path that starts with "//" is a host to a URL reference:
++	// against a base, `GET //` threw "Invalid URL" and `//host/x` named
++	// another site. Parse it as a path on this origin, as Nuxt does from 4.6
++	// (nuxt/nuxt#36409), and keep one leading slash where dot segments
++	// resolve to more.
++	const url = new URL("http://localhost/" + ssrContext.url.replace(/^[/\\]+/, ""));
++	// Only a prerendered payload is a file published with the build assets. A
++	// payload extracted at runtime for an ISR/SWR route is rendered by this
++	// server, so pointing it at app.cdnURL sends the browser to a host that
++	// has never held it. The client's _getPayloadURL draws the same line.
++	const baseURL = import.meta.prerender && ssrContext.runtimeConfig.app.cdnURL || ssrContext.runtimeConfig.app.baseURL;
++	const payloadURL = joinURL(baseURL, url.pathname.replace(/^\/+/, "/"), PAYLOAD_FILENAME);
+ 	url.searchParams.set(PAYLOAD_BUILD_ID_PARAM, ssrContext.runtimeConfig.app.buildId);
+ 	return payloadURL + url.search;
+ }

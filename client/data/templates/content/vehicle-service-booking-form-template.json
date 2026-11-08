@@ -1,0 +1,521 @@
+{
+  "schema": 1,
+  "he": {
+    "name": "תבנית לטופס תיאום טיפול והזמנת שירות למוסך",
+    "short_description": "תבנית בעברית לתיאום טיפול ושירות במוסך: פרטי הרכב, סוג הטיפול, תיאור התקלה ומועד מועדף בטופס אחד נוח למילוי מהנייד. הלקוח שולח בקשה, ואת המועד קובעים אתם ביומן של המוסך וחוזרים אליו עם אישור.",
+    "seo_title": "טופס תיאום טיפול למוסך — תבנית הזמנת שירות רכב בעברית | Formy",
+    "seo_description": "צרו טופס תיאום טיפול והזמנת שירות למוסך בעברית: פרטי רכב, סוג טיפול, תיאור תקלה ומועד מועדף, מילוי נוח מהנייד וניהול פניות מסודר. התחילו מתבנית מוכנה.",
+    "description": "<h1>טופס תיאום טיפול והזמנת שירות למוסך</h1><p>תבנית זו מיועדת למוסכים, למרכזי שירות, לחברות ליסינג וצי רכב ולנותני שירות רכב שרוצים לקבל פניות לתיאום טיפול בצורה מסודרת, במקום שיחות טלפון מפוזרות והודעות וואטסאפ. הלקוח ממלא בטופס אחד את פרטי הרכב, סוג הטיפול הנדרש, תיאור התקלה והמועד המועדף, והמוסך מקבל פנייה מלאה שאפשר לשבץ ביומן ולחזור ללקוח עם אישור.</p><h2 id=\"service-booking-when\">מתי משתמשים בטופס תיאום טיפול</h2><p>הטופס מתאים לתיאום טיפול תקופתי, החלפת שמן ומסננים, בדיקה לפני טסט, טיפול בתקלה ספציפית, החלפת צמיגים, בדיקת מזגן או כל שירות אחר. הלקוח יכול לפנות בכל שעה דרך הקישור, והמוסך מנהל את כל הבקשות במקום אחד — בלי לפספס פניות ובלי להחזיק מישהו צמוד לטלפון.</p><h2 id=\"service-booking-fields\">מה כדאי לכלול בטופס הזמנת שירות</h2><p>טופס תיאום טיפול טוב כולל את שם הלקוח ופרטי הקשר, יצרן ודגם הרכב, מספר רישוי, שנת ייצור וקריאת מד המרחק (קילומטראז'), סוג הטיפול הנדרש, תיאור חופשי של התקלה או הרעש, מועד מועדף לטיפול, והאם נדרש רכב חלופי. שדות ברורים חוסכים שיחות בירור ומקצרים את זמן הקבלה במוסך.</p><h2 id=\"service-booking-who\">למי התבנית מתאימה</h2><p>התבנית מתאימה למוסכים פרטיים ומורשים, למרכזי שירות של יבואנים, למוסכי תיקון פחחות וצבע, למוסכי חשמל ומיזוג, לתחנות החלפת שמן, לחברות ליסינג ולמנהלי צי רכב שצריכים לתאם טיפולים לרכבים רבים. היא שימושית גם לעוסקים עצמאיים שנותנים שירות רכב נייד.</p><h2 id=\"service-booking-benefits\">למה כדאי לנהל תיאום טיפול דיגיטלי</h2><p>תיאום דיגיטלי מרכז את כל הפניות במקום אחד, מאפשר לחזור ללקוח במהירות עם אישור מועד, מצמצם פספוס פניות מחוץ לשעות הפעילות, ומשפר את חוויית הלקוח שמקבל תהליך נוח ומקצועי. אפשר לקבל התראה על כל פנייה חדשה, לייצא את הפרטים ליומן העבודה ולשמור היסטוריית שירות לכל רכב.</p><h2 id=\"service-booking-formy\">למה לבנות את הטופס ב-Formy</h2><p>עם Formy אפשר להעתיק את התבנית בדקות, להתאים את השדות, השפה והמיתוג למוסך שלכם, ולפרסם טופס תיאום טיפול שנוח למלא מהנייד. כל פנייה נשמרת אוטומטית, אפשר לקבל התראות, ולחבר את הטופס לתהליכי <a href=\"/solutions/digital-forms\">טפסים דיגיטליים</a> ול<a href=\"/features/appointment-booking\">תיאום תורים</a> בלי להתחיל מאפס.</p><h2 id=\"service-related\">טפסי רכב נוספים למוסך ולסוכנות</h2><p>תיאום טיפול הוא חלק מהתהליך במוסך. בקבלת הרכב כדאי למלא <a href=\"/templates/vehicle-inspection-checklist-form-template\">טופס בדיקת רכב וצ'ק ליסט</a>, ליקויים ונזקים מתעדים ב<a href=\"/templates/vehicle-damage-report-form-template\">טופס דיווח נזק לרכב</a>, את מסירת הרכב והחזרתו מתעדים ב<a href=\"/templates/vehicle-handover-form-template\">טופס מסירת רכב</a>, ולסוכנויות יש גם <a href=\"/templates/test-drive-booking-form-template\">טופס תיאום נסיעת מבחן</a> ו<a href=\"/templates/car-sale-agreement-form-template\">זיכרון דברים למכירת רכב</a>. עוד תבניות במרכז <a href=\"/templates/industries/automotive_forms\">טפסי הרכב</a>.</p>",
+    "questions": [
+      {
+        "question": "מה זה טופס תיאום טיפול למוסך?",
+        "answer": "טופס תיאום טיפול למוסך הוא טופס מקוון שבו הלקוח ממלא את פרטי הרכב, סוג הטיפול הנדרש, תיאור התקלה והמועד המועדף, במקום לתאם טלפונית. המוסך מקבל פנייה מסודרת ומלאה שאפשר לשבץ ביומן ולחזור ללקוח עם אישור, כך שאף בקשה לא הולכת לאיבוד."
+      },
+      {
+        "question": "אילו פרטים כדאי לבקש בטופס הזמנת שירות?",
+        "answer": "מומלץ לבקש שם ופרטי קשר של הלקוח, יצרן ודגם הרכב, מספר רישוי, שנת ייצור וקריאת מד המרחק, סוג הטיפול הנדרש, תיאור חופשי של התקלה, מועד מועדף, והאם נדרש רכב חלופי. שדות ברורים מקצרים את זמן הקבלה במוסך ומפחיתים שיחות בירור."
+      },
+      {
+        "question": "למי הטופס מתאים?",
+        "answer": "הטופס מתאים למוסכים פרטיים ומורשים, מרכזי שירות של יבואנים, מוסכי פחחות וצבע, מוסכי חשמל ומיזוג, תחנות החלפת שמן, חברות ליסינג ומנהלי צי רכב. הוא מתאים גם לעצמאים שנותנים שירות רכב נייד."
+      },
+      {
+        "question": "אפשר למלא את הטופס מהנייד?",
+        "answer": "כן. התבנית בנויה למילוי נוח מהנייד, כך שהלקוח יכול לפנות ולתאם טיפול מכל מקום ובכל שעה. המוסך מקבל את כל הפניות במרוכז ויכול לחזור ללקוח עם אישור מועד."
+      },
+      {
+        "question": "איך הטופס עוזר לנהל את יומן המוסך?",
+        "answer": "במקום שיחות מפוזרות, כל הפניות מגיעות בפורמט אחיד ומלא שקל לשבץ ביומן. אפשר לקבל התראה על כל פנייה חדשה, לחזור ללקוח במהירות, ולשמור היסטוריית שירות לכל רכב — מה שמשפר את חוויית הלקוח ואת הסדר התפעולי."
+      },
+      {
+        "question": "למה כדאי להשתמש ב-Formy?",
+        "answer": "Formy מאפשרת להעתיק תבנית מוכנה, להתאים אותה למיתוג ולשדות של המוסך, ולפרסם טופס תיאום טיפול נוח למילוי כבר מהיום הראשון. כל פנייה נשמרת אוטומטית, אפשר לקבל התראות ולחבר את הטופס להמשך טיפול ולאוטומציות."
+      }
+    ],
+    "structure": {
+      "color": "#2563eb",
+      "layout_rtl": true,
+      "title": "טופס תיאום טיפול והזמנת שירות",
+      "description": "<p>מלאו את פרטי הרכב, סוג הטיפול הנדרש והמועד המועדף, ונחזור אליכם עם אישור.</p>",
+      "properties": [
+        {
+          "id": "vehicle-service-booking-form-template-header",
+          "help": "",
+          "name": "כותרת הטופס",
+          "type": "nf-text",
+          "align": "right",
+          "width": "full",
+          "hidden": false,
+          "content": "<h1>טופס תיאום טיפול והזמנת שירות</h1><p>מלאו את פרטי הרכב, סוג הטיפול הנדרש והמועד המועדף, ונחזור אליכם עם אישור.</p>",
+          "required": false,
+          "placeholder": ""
+        },
+        {
+          "id": "vehicle-service-booking-form-template-customer-name",
+          "help": "",
+          "name": "שם מלא",
+          "type": "text",
+          "width": "1/2",
+          "hidden": false,
+          "required": true,
+          "multi_lines": false,
+          "placeholder": "שם פרטי ושם משפחה",
+          "generates_uuid": false,
+          "max_char_limit": 250,
+          "hide_field_name": false,
+          "show_char_limit": false
+        },
+        {
+          "id": "vehicle-service-booking-form-template-customer-phone",
+          "help": "",
+          "name": "טלפון",
+          "type": "phone_number",
+          "width": "1/2",
+          "hidden": false,
+          "required": true,
+          "placeholder": ""
+        },
+        {
+          "id": "vehicle-service-booking-form-template-customer-email",
+          "help": "",
+          "name": "אימייל",
+          "type": "email",
+          "width": "full",
+          "hidden": false,
+          "required": false,
+          "placeholder": ""
+        },
+        {
+          "id": "vehicle-service-booking-form-template-vehicle-make",
+          "help": "",
+          "name": "יצרן ודגם הרכב",
+          "type": "text",
+          "width": "1/2",
+          "hidden": false,
+          "required": true,
+          "multi_lines": false,
+          "placeholder": "למשל: טויוטה קורולה",
+          "generates_uuid": false,
+          "max_char_limit": 250,
+          "hide_field_name": false,
+          "show_char_limit": false
+        },
+        {
+          "id": "vehicle-service-booking-form-template-vehicle-plate",
+          "help": "",
+          "name": "מספר רישוי",
+          "type": "text",
+          "width": "1/2",
+          "hidden": false,
+          "required": true,
+          "multi_lines": false,
+          "placeholder": "למשל: 12-345-67",
+          "generates_uuid": false,
+          "max_char_limit": 250,
+          "hide_field_name": false,
+          "show_char_limit": false
+        },
+        {
+          "id": "vehicle-service-booking-form-template-vehicle-year",
+          "help": "",
+          "name": "שנת ייצור",
+          "type": "text",
+          "width": "1/2",
+          "hidden": false,
+          "required": false,
+          "multi_lines": false,
+          "placeholder": "למשל: 2019",
+          "generates_uuid": false,
+          "max_char_limit": 10,
+          "hide_field_name": false,
+          "show_char_limit": false
+        },
+        {
+          "id": "vehicle-service-booking-form-template-vehicle-odometer",
+          "help": "",
+          "name": "קילומטראז' (קריאת מד המרחק)",
+          "type": "text",
+          "width": "1/2",
+          "hidden": false,
+          "required": false,
+          "multi_lines": false,
+          "placeholder": "למשל: 86,000 ק\"מ",
+          "generates_uuid": false,
+          "max_char_limit": 20,
+          "hide_field_name": false,
+          "show_char_limit": false
+        },
+        {
+          "id": "vehicle-service-booking-form-template-service-type",
+          "help": "בחרו את סוג השירות שאתם זקוקים לו.",
+          "name": "סוג הטיפול הנדרש",
+          "type": "select",
+          "width": "full",
+          "hidden": false,
+          "required": true,
+          "placeholder": "",
+          "select": {
+            "options": [
+              {
+                "name": "טיפול תקופתי",
+                "id": "service-routine"
+              },
+              {
+                "name": "בדיקה לפני טסט",
+                "id": "service-pre-test"
+              },
+              {
+                "name": "תקלה ספציפית",
+                "id": "service-specific-fault"
+              },
+              {
+                "name": "החלפת שמן ומסננים",
+                "id": "service-oil-filters"
+              },
+              {
+                "name": "בלמים",
+                "id": "service-brakes"
+              },
+              {
+                "name": "מערכת מיזוג",
+                "id": "service-ac"
+              },
+              {
+                "name": "צמיגים וגלגלים",
+                "id": "service-tires-wheels"
+              },
+              {
+                "name": "חשמל ואלקטרוניקה",
+                "id": "service-electrical"
+              },
+              {
+                "name": "פחחות וצבע",
+                "id": "service-bodywork"
+              },
+              {
+                "name": "אחר",
+                "id": "service-other"
+              }
+            ]
+          }
+        },
+        {
+          "id": "vehicle-service-booking-form-template-issue-desc",
+          "help": "פרטו ככל האפשר כדי שנוכל להיערך מראש.",
+          "name": "תיאור התקלה או הבקשה",
+          "type": "text",
+          "width": "full",
+          "hidden": false,
+          "required": false,
+          "multi_lines": true,
+          "placeholder": "למשל: רעש בבלימה, נורת מנוע דולקת, רטט בהגה במהירות גבוהה",
+          "generates_uuid": false,
+          "max_char_limit": 1500,
+          "hide_field_name": false,
+          "show_char_limit": true
+        },
+        {
+          "id": "vehicle-service-booking-form-template-preferred-date",
+          "help": "",
+          "name": "מועד מועדף לטיפול",
+          "type": "date",
+          "width": "1/2",
+          "hidden": false,
+          "required": false,
+          "placeholder": ""
+        },
+        {
+          "id": "vehicle-service-booking-form-template-needs-courtesy-car",
+          "help": "סמנו אם תרצו שנבדוק זמינות של רכב חלופי.",
+          "name": "אני זקוק/ה לרכב חלופי",
+          "type": "checkbox",
+          "width": "full",
+          "hidden": false,
+          "required": false,
+          "placeholder": ""
+        }
+      ],
+      "re_fillable": false,
+      "use_captcha": false,
+      "redirect_url": null,
+      "submitted_text": "<p>תודה, בקשת תיאום הטיפול התקבלה. נחזור אליכם בהקדם עם אישור מועד.</p>",
+      "uppercase_labels": false,
+      "submit_button_text": "שליחת בקשת תיאום",
+      "re_fill_button_text": "תיאום טיפול נוסף"
+    }
+  },
+  "fallback": {
+    "id": 1000,
+    "created_at": "2026-06-04T00:00:00.000000Z",
+    "updated_at": "2026-06-04T00:00:00.000000Z",
+    "slug": "vehicle-service-booking-form-template",
+    "name": "תבנית לטופס תיאום טיפול והזמנת שירות למוסך",
+    "short_description": "תבנית בעברית לתיאום טיפול ושירות במוסך: פרטי הרכב, סוג הטיפול, תיאור התקלה ומועד מועדף בטופס אחד נוח למילוי מהנייד. הלקוח שולח בקשה, ואת המועד קובעים אתם ביומן של המוסך וחוזרים אליו עם אישור.",
+    "seo_title": "טופס תיאום טיפול למוסך — הזמנת שירות רכב בעברית | Formy",
+    "seo_description": "צרו טופס תיאום טיפול והזמנת שירות למוסך בעברית: פרטי רכב, סוג טיפול, תיאור תקלה ומועד מועדף, מילוי נוח מהנייד וניהול פניות מסודר. התחילו מתבנית מוכנה.",
+    "description": "<h1>טופס תיאום טיפול והזמנת שירות למוסך</h1><p>תבנית זו מיועדת למוסכים, למרכזי שירות, לחברות ליסינג וצי רכב ולנותני שירות רכב שרוצים לקבל פניות לתיאום טיפול בצורה מסודרת, במקום שיחות טלפון מפוזרות והודעות וואטסאפ. הלקוח ממלא בטופס אחד את פרטי הרכב, סוג הטיפול הנדרש, תיאור התקלה והמועד המועדף, והמוסך מקבל פנייה מלאה שאפשר לשבץ ביומן ולחזור ללקוח עם אישור.</p><h2 id=\"service-booking-when\">מתי משתמשים בטופס תיאום טיפול</h2><p>הטופס מתאים לתיאום טיפול תקופתי, החלפת שמן ומסננים, בדיקה לפני טסט, טיפול בתקלה ספציפית, החלפת צמיגים, בדיקת מזגן או כל שירות אחר. הלקוח יכול לפנות בכל שעה דרך הקישור, והמוסך מנהל את כל הבקשות במקום אחד — בלי לפספס פניות ובלי להחזיק מישהו צמוד לטלפון.</p><h2 id=\"service-booking-fields\">מה כדאי לכלול בטופס הזמנת שירות</h2><p>טופס תיאום טיפול טוב כולל את שם הלקוח ופרטי הקשר, יצרן ודגם הרכב, מספר רישוי, שנת ייצור וקריאת מד המרחק (קילומטראז'), סוג הטיפול הנדרש, תיאור חופשי של התקלה או הרעש, מועד מועדף לטיפול, והאם נדרש רכב חלופי. שדות ברורים חוסכים שיחות בירור ומקצרים את זמן הקבלה במוסך.</p><h2 id=\"service-booking-who\">למי התבנית מתאימה</h2><p>התבנית מתאימה למוסכים פרטיים ומורשים, למרכזי שירות של יבואנים, למוסכי תיקון פחחות וצבע, למוסכי חשמל ומיזוג, לתחנות החלפת שמן, לחברות ליסינג ולמנהלי צי רכב שצריכים לתאם טיפולים לרכבים רבים. היא שימושית גם לעוסקים עצמאיים שנותנים שירות רכב נייד.</p><h2 id=\"service-booking-benefits\">למה כדאי לנהל תיאום טיפול דיגיטלי</h2><p>תיאום דיגיטלי מרכז את כל הפניות במקום אחד, מאפשר לחזור ללקוח במהירות עם אישור מועד, מצמצם פספוס פניות מחוץ לשעות הפעילות, ומשפר את חוויית הלקוח שמקבל תהליך נוח ומקצועי. אפשר לקבל התראה על כל פנייה חדשה, לייצא את הפרטים ליומן העבודה ולשמור היסטוריית שירות לכל רכב.</p><h2 id=\"service-booking-formy\">למה לבנות את הטופס ב-Formy</h2><p>עם Formy אפשר להעתיק את התבנית בדקות, להתאים את השדות, השפה והמיתוג למוסך שלכם, ולפרסם טופס תיאום טיפול שנוח למלא מהנייד. כל פנייה נשמרת אוטומטית, אפשר לקבל התראות, ולחבר את הטופס לתהליכי <a href=\"/solutions/digital-forms\">טפסים דיגיטליים</a> ול<a href=\"/features/appointment-booking\">תיאום תורים</a> בלי להתחיל מאפס.</p>",
+    "fill_cta_label": null,
+    "fill_cta_url": null,
+    "download_label": null,
+    "download_url": null,
+    "image_url": "/img/templates/photo-1487754180451-c456f719a1fc.jpg",
+    "cover_image_url": null,
+    "types": [
+      "booking_forms",
+      "appointment_forms",
+      "request_forms"
+    ],
+    "industries": [
+      "automotive_forms"
+    ],
+    "related_templates": [
+      "test-drive-booking-form-template",
+      "vehicle-inspection-checklist-form-template",
+      "vehicle-handover-form-template",
+      "appointment-request-form-template"
+    ],
+    "questions": [
+      {
+        "question": "מה זה טופס תיאום טיפול למוסך?",
+        "answer": "טופס תיאום טיפול למוסך הוא טופס מקוון שבו הלקוח ממלא את פרטי הרכב, סוג הטיפול הנדרש, תיאור התקלה והמועד המועדף, במקום לתאם טלפונית. המוסך מקבל פנייה מסודרת ומלאה שאפשר לשבץ ביומן ולחזור ללקוח עם אישור, כך שאף בקשה לא הולכת לאיבוד."
+      },
+      {
+        "question": "אילו פרטים כדאי לבקש בטופס הזמנת שירות?",
+        "answer": "מומלץ לבקש שם ופרטי קשר של הלקוח, יצרן ודגם הרכב, מספר רישוי, שנת ייצור וקריאת מד המרחק, סוג הטיפול הנדרש, תיאור חופשי של התקלה, מועד מועדף, והאם נדרש רכב חלופי. שדות ברורים מקצרים את זמן הקבלה במוסך ומפחיתים שיחות בירור."
+      },
+      {
+        "question": "למי הטופס מתאים?",
+        "answer": "הטופס מתאים למוסכים פרטיים ומורשים, מרכזי שירות של יבואנים, מוסכי פחחות וצבע, מוסכי חשמל ומיזוג, תחנות החלפת שמן, חברות ליסינג ומנהלי צי רכב. הוא מתאים גם לעצמאים שנותנים שירות רכב נייד."
+      },
+      {
+        "question": "אפשר למלא את הטופס מהנייד?",
+        "answer": "כן. התבנית בנויה למילוי נוח מהנייד, כך שהלקוח יכול לפנות ולתאם טיפול מכל מקום ובכל שעה. המוסך מקבל את כל הפניות במרוכז ויכול לחזור ללקוח עם אישור מועד."
+      },
+      {
+        "question": "איך הטופס עוזר לנהל את יומן המוסך?",
+        "answer": "במקום שיחות מפוזרות, כל הפניות מגיעות בפורמט אחיד ומלא שקל לשבץ ביומן. אפשר לקבל התראה על כל פנייה חדשה, לחזור ללקוח במהירות, ולשמור היסטוריית שירות לכל רכב — מה שמשפר את חוויית הלקוח ואת הסדר התפעולי."
+      },
+      {
+        "question": "למה כדאי להשתמש ב-Formy?",
+        "answer": "Formy מאפשרת להעתיק תבנית מוכנה, להתאים אותה למיתוג ולשדות של המוסך, ולפרסם טופס תיאום טיפול נוח למילוי כבר מהיום הראשון. כל פנייה נשמרת אוטומטית, אפשר לקבל התראות ולחבר את הטופס להמשך טיפול ולאוטומציות."
+      }
+    ],
+    "structure": {
+      "color": "#2563eb",
+      "layout_rtl": true,
+      "title": "טופס תיאום טיפול והזמנת שירות",
+      "description": "<p>מלאו את פרטי הרכב, סוג הטיפול הנדרש והמועד המועדף, ונחזור אליכם עם אישור.</p>",
+      "properties": [
+        {
+          "id": "vehicle-service-booking-form-template-header",
+          "help": "",
+          "name": "כותרת הטופס",
+          "type": "nf-text",
+          "align": "right",
+          "width": "full",
+          "hidden": false,
+          "content": "<h1>טופס תיאום טיפול והזמנת שירות</h1><p>מלאו את פרטי הרכב, סוג הטיפול הנדרש והמועד המועדף, ונחזור אליכם עם אישור.</p>",
+          "required": false,
+          "placeholder": ""
+        },
+        {
+          "id": "vehicle-service-booking-form-template-customer-name",
+          "help": "",
+          "name": "שם מלא",
+          "type": "text",
+          "width": "1/2",
+          "hidden": false,
+          "required": true,
+          "multi_lines": false,
+          "placeholder": "שם פרטי ושם משפחה",
+          "generates_uuid": false,
+          "max_char_limit": 250,
+          "hide_field_name": false,
+          "show_char_limit": false
+        },
+        {
+          "id": "vehicle-service-booking-form-template-customer-phone",
+          "help": "",
+          "name": "טלפון",
+          "type": "phone_number",
+          "width": "1/2",
+          "hidden": false,
+          "required": true,
+          "placeholder": ""
+        },
+        {
+          "id": "vehicle-service-booking-form-template-customer-email",
+          "help": "",
+          "name": "אימייל",
+          "type": "email",
+          "width": "full",
+          "hidden": false,
+          "required": false,
+          "placeholder": ""
+        },
+        {
+          "id": "vehicle-service-booking-form-template-vehicle-make",
+          "help": "",
+          "name": "יצרן ודגם הרכב",
+          "type": "text",
+          "width": "1/2",
+          "hidden": false,
+          "required": true,
+          "multi_lines": false,
+          "placeholder": "למשל: טויוטה קורולה",
+          "generates_uuid": false,
+          "max_char_limit": 250,
+          "hide_field_name": false,
+          "show_char_limit": false
+        },
+        {
+          "id": "vehicle-service-booking-form-template-vehicle-plate",
+          "help": "",
+          "name": "מספר רישוי",
+          "type": "text",
+          "width": "1/2",
+          "hidden": false,
+          "required": true,
+          "multi_lines": false,
+          "placeholder": "למשל: 12-345-67",
+          "generates_uuid": false,
+          "max_char_limit": 250,
+          "hide_field_name": false,
+          "show_char_limit": false
+        },
+        {
+          "id": "vehicle-service-booking-form-template-vehicle-year",
+          "help": "",
+          "name": "שנת ייצור",
+          "type": "text",
+          "width": "1/2",
+          "hidden": false,
+          "required": false,
+          "multi_lines": false,
+          "placeholder": "למשל: 2019",
+          "generates_uuid": false,
+          "max_char_limit": 10,
+          "hide_field_name": false,
+          "show_char_limit": false
+        },
+        {
+          "id": "vehicle-service-booking-form-template-vehicle-odometer",
+          "help": "",
+          "name": "קילומטראז' (קריאת מד המרחק)",
+          "type": "text",
+          "width": "1/2",
+          "hidden": false,
+          "required": false,
+          "multi_lines": false,
+          "placeholder": "למשל: 86,000 ק\"מ",
+          "generates_uuid": false,
+          "max_char_limit": 20,
+          "hide_field_name": false,
+          "show_char_limit": false
+        },
+        {
+          "id": "vehicle-service-booking-form-template-service-type",
+          "help": "בחרו את סוג השירות שאתם זקוקים לו.",
+          "name": "סוג הטיפול הנדרש",
+          "type": "select",
+          "width": "full",
+          "hidden": false,
+          "required": true,
+          "placeholder": "",
+          "select": {
+            "options": [
+              {
+                "name": "טיפול תקופתי",
+                "id": "service-routine"
+              },
+              {
+                "name": "בדיקה לפני טסט",
+                "id": "service-pre-test"
+              },
+              {
+                "name": "תקלה ספציפית",
+                "id": "service-specific-fault"
+              },
+              {
+                "name": "החלפת שמן ומסננים",
+                "id": "service-oil-filters"
+              },
+              {
+                "name": "בלמים",
+                "id": "service-brakes"
+              },
+              {
+                "name": "מערכת מיזוג",
+                "id": "service-ac"
+              },
+              {
+                "name": "צמיגים וגלגלים",
+                "id": "service-tires-wheels"
+              },
+              {
+                "name": "חשמל ואלקטרוניקה",
+                "id": "service-electrical"
+              },
+              {
+                "name": "פחחות וצבע",
+                "id": "service-bodywork"
+              },
+              {
+                "name": "אחר",
+                "id": "service-other"
+              }
+            ]
+          }
+        },
+        {
+          "id": "vehicle-service-booking-form-template-issue-desc",
+          "help": "פרטו ככל האפשר כדי שנוכל להיערך מראש.",
+          "name": "תיאור התקלה או הבקשה",
+          "type": "text",
+          "width": "full",
+          "hidden": false,
+          "required": false,
+          "multi_lines": true,
+          "placeholder": "למשל: רעש בבלימה, נורת מנוע דולקת, רטט בהגה במהירות גבוהה",
+          "generates_uuid": false,
+          "max_char_limit": 1500,
+          "hide_field_name": false,
+          "show_char_limit": true
+        },
+        {
+          "id": "vehicle-service-booking-form-template-preferred-date",
+          "help": "",
+          "name": "מועד מועדף לטיפול",
+          "type": "date",
+          "width": "1/2",
+          "hidden": false,
+          "required": false,
+          "placeholder": ""
+        },
+        {
+          "id": "vehicle-service-booking-form-template-needs-courtesy-car",
+          "help": "סמנו אם תרצו שנבדוק זמינות של רכב חלופי.",
+          "name": "אני זקוק/ה לרכב חלופי",
+          "type": "checkbox",
+          "width": "full",
+          "hidden": false,
+          "required": false,
+          "placeholder": ""
+        }
+      ],
+      "re_fillable": false,
+      "use_captcha": false,
+      "redirect_url": null,
+      "submitted_text": "<p>תודה, בקשת תיאום הטיפול התקבלה. נחזור אליכם בהקדם עם אישור מועד.</p>",
+      "uppercase_labels": false,
+      "submit_button_text": "שליחת בקשת תיאום",
+      "re_fill_button_text": "תיאום טיפול נוסף"
+    },
+    "publicly_listed": true,
+    "creator_id": null,
+    "share_url": "https://formy.co.il/templates/vehicle-service-booking-form-template",
+    "is_new": true,
+    "from_prod": false
+  },
+  "local_order": 99
+}
