@@ -1,0 +1,92 @@
+{
+  "schema": 1,
+  "slug": "health-declaration-form-template",
+  "version": "1c06025e",
+  "recordedAt": "2026-10-19T15:26:17.153Z",
+  "uploadDate": "2026-10-16",
+  "title": "הצהרת בריאות לחוגים וקייטנות: טופס דיגיטלי שההורים ממלאים מהנייד",
+  "description": "תבנית להצהרת בריאות לפני חוג, קייטנה או אירוע: מי אוסף את המידע ומי יראה אותו, איש קשר לחירום, פרטים רגישים כשדות רשות, בקשה לשיחה פרטית וכל ההצהרות בטבלה אחת.",
+  "duration": 39.3,
+  "width": 1280,
+  "height": 720,
+  "media": {
+    "video": "health-declaration-form-template.1c06025e.mp4",
+    "poster": {
+      "jpg": "health-declaration-form-template.1c06025e.jpg",
+      "webp": "health-declaration-form-template.1c06025e.webp",
+      "avif": "health-declaration-form-template.1c06025e.avif"
+    },
+    "captions": "health-declaration-form-template.1c06025e.he.vtt",
+    "bytes": {
+      "video": 3830653,
+      "jpg": 73808,
+      "webp": 32030,
+      "avif": 22063,
+      "captions": 836
+    }
+  },
+  "portrait": null,
+  "chapters": [
+    {
+      "start": 0,
+      "title": "הצהרת בריאות לחוגים וקייטנות"
+    },
+    {
+      "start": 16.8,
+      "title": "ממלאים מהנייד"
+    },
+    {
+      "start": 27.33,
+      "title": "מה מקבלים המארגנים"
+    }
+  ],
+  "cues": [
+    {
+      "start": 1.53,
+      "end": 7.67,
+      "text": "בראש טופס הצהרת הבריאות כותבים מי אוסף את המידע, למה, ומי יראה אותו."
+    },
+    {
+      "start": 8.17,
+      "end": 12.2,
+      "text": "פרטי המשתתף ואיש קשר לחירום, שחובה למלא."
+    },
+    {
+      "start": 12.7,
+      "end": 16.47,
+      "text": "מגבלות, אלרגיות וצורכי תמיכה הם רשות."
+    },
+    {
+      "start": 17.13,
+      "end": 22.3,
+      "text": "ממלאים מהנייד, ומי שמעדיף מבקש שיחה פרטית במקום לפרט."
+    },
+    {
+      "start": 22.8,
+      "end": 27,
+      "text": "מסמנים שקראו, מקלידים שם, ושולחים למארגנים."
+    },
+    {
+      "start": 27.67,
+      "end": 33.23,
+      "text": "אצלכם, כל הצהרות הבריאות בטבלה אחת: טלפונים לחירום, ומי ביקש שיחה."
+    },
+    {
+      "start": 33.9,
+      "end": 35.93,
+      "text": "ואפשר מחיקה אוטומטית."
+    }
+  ],
+  "placement": "after-preview",
+  "youtubeId": "H2rmJ8dV1wU",
+  "placements": [
+    {
+      "where": "template page /templates/health-declaration-form-template (TemplateVideo, after the live preview)",
+      "status": "added",
+      "format": "16:9",
+      "reason": "the page's main conversion is the live preview; the video explains what the preview is for (who fills, the required emergency contact, the private-call choice, the organiser's table and automatic deletion). Click-to-play, no autoplay, poster only until played; it is the only video on the page.",
+      "owner": "worker (videos/<slug>.json on branch galtomer-video-health-declaration) + central TemplateVideo"
+    }
+  ],
+  "screenOnly": true
+}

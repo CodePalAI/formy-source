@@ -1,0 +1,258 @@
+---
+title: "Changelog"
+description: "Notable updates to the Formy API."
+---
+
+## Upcoming release - Endpoints for Formy's n8n node and Activepieces piece
+
+Formy's own connectors for n8n (`n8n-nodes-formy`) and Activepieces subscribe their
+"New Submission" trigger through two new route groups, built like the Make ones. The
+connectors are in the repository (`integrations/n8n`, `integrations/activepieces`) and
+are not published yet.
+
+* `POST /api/external/n8n/webhook` and `POST /api/external/activepieces/webhook` take
+  `form_id`, `hookUrl` (a public HTTPS address) and an optional `workflow_url`, and
+  create or reactivate an `n8n` or `activepieces` integration on the form. They return
+  `{id, form_id, form_title, hook_url}`; sending the same URL again updates the row.
+* `DELETE` on the same paths removes only that platform's row for the URL and returns
+  `{removed}`; removing something already gone is a success.
+* `GET /api/external/n8n/submissions/recent?form_id=` and the `activepieces`
+  equivalent return one delivery-shaped sample.
+* All of them need `manage-integrations`. A form outside the token's workspaces and a
+  form that does not exist both answer `404`.
+
+`n8n` and `activepieces` integrations, however they were created, no longer receive
+corrections to an existing response, because the connectors' trigger promises a new
+submission. A respondent re-sending a form that updates the matching record is still
+sent.
+
+## Upcoming release - Formy's Zapier app, and codes on signing refusals
+
+Formy's own Zapier app (`integrations/zapier` in the repository) uses the
+`/api/external/zapier/*` routes for its "New Form Submission" trigger. Until the
+app is public on Zapier, those routes deliver only to workspaces with an admin
+owner whose verified email is on the install's pilot list (`ZAPIER_PILOT_EMAILS`):
+
+* `POST /api/external/zapier/webhook` and `GET /api/external/zapier/submissions/recent`
+  answer other workspaces with `404` and `type: integration_unavailable`.
+  `DELETE /api/external/zapier/webhook` is never refused, so a Zap can always be
+  switched off.
+* Subscribing now returns `{id, form_id, form_title, hook_url}` and unsubscribing
+  `{removed}`, as the Make routes do.
+* A Zapier delivery is the automation payload Make receives (no `submission` or
+  `message`, no inline `pdf_base64`), sent within 10 seconds. Corrections to an
+  existing response are not sent (a respondent re-sending a form that updates the
+  matching record is), and a `410` from Zapier removes the subscription.
+* The Zapier and Make samples are built from the latest completed submission and
+  carry its `submission_id`; a first real submission replaces generated answers
+  at once.
+
+`POST /api/external/forms/{formId}/signing-requests` refusals now carry a `code`
+beside the unchanged Hebrew `message`: `no_recipient_step`, `routes_nowhere`
+(was a `500`), `protected_entry_point_inactive`, and `invite_cap_reached`, which
+is now a `429` with `Retry-After` instead of a `500`.
+
+`GET /api/external/forms` items add `url`, the form's public address.
+
+## 2026-10-17 – Documentation corrected against the code (no API change)
+
+Several pages of this reference described token access the API never granted.
+Checked against `api/config/sanctum-routes.php`, `api/routes/api-external.php`
+and `AccessTokenAbility`:
+
+* Every submission route answers a Personal Access Token with `404`, whatever
+  its abilities: list, get, update, delete, export and export status. The
+  list-submissions and export-status pages said `forms-read` was enough.
+* `GET /open/workspaces/{workspaceId}/users` needs `workspaces-read`, not
+  `workspace-users-read`. No route checks `workspace-users-read` or
+  `workspace-users-write`, and the token dialog no longer offers them.
+* Deleting a workspace, and adding, removing or re-roling members or
+  re-sending and cancelling invites, are session-only: a token gets `404`.
+* `GET /open/forms/{form}` accepts `forms-read` or `manage-integrations`.
+* A signing request ignores a `name` field; only `email`, `data` and
+  `expected_form_revision` are read.
+* Rate limits are per person, not per IP: 600 requests a minute for each
+  `/open` route and 60 a minute across `/external`.
+
+The public developer reference is https://formy.co.il/developers.
+
+## Upcoming release - Template provenance
+
+New AI-generated and AI-translated catalog records include server-managed
+`content_origin`. Older records remain unknown; no human review is inferred.
+Template creation, updates, visibility and authorization contracts are unchanged.
+There is no new mandatory approval field or release gate. See
+[editorial publishing](/development/google-ai-publishing) for the optional
+read-only inventory and human fact-checking responsibilities.
+
+## Upcoming release - Signed-document balance on publish
+
+Creating or updating a form so that a form collecting signatures goes live now
+returns `signed_allowance` beside the `form`: the account's limit, usage,
+remaining documents, counting window, reset time, an `ok`/`low`/`exhausted`
+state, and the cheapest plan that lifts the limit. It is informational and
+never refuses the request. It is absent on unlimited plans and for forms nobody
+signs. See [Create Form](./forms/create-form).
+
+Restoring forms from the trash does the same when a restored form is live and
+collects signatures. A bulk restore also returns `signature_form_ids`, the ids
+of those forms, as a bulk publish does.
+
+A respondent whose signature is refused by the quota now receives a 403 with
+`type`, `code` and a neutral message only. It no longer includes the owner's
+`limit`, `current` or `target_plan`.
+
+A respondent refused by the workspace's file storage gets the same neutral
+403 (`type: plan_limit`, `code: workspace_storage`, `message`) from the public
+answer endpoint, including partial saves, and from the public upload endpoints
+(`upload-file`, `signed-storage-url`, `uploads/complete`). It no longer
+includes `feature`, `limit`, `current`, `target_plan` or `context`. The status
+and code are unchanged. Uploads by a workspace member replacing a file in a
+saved response keep the full plan-limit payload.
+
+## Upcoming release - Reviewed response writes
+
+Native response edits, partial continuations, signing-management actions and
+deletions require the original response version and reviewed form version.
+New public responses and external signing requests require
+`expected_form_revision`. Queued creation now reports `processing_status:
+"accepted"` without an invented row ID/version; mutable existing targets are
+synchronous. Public matching does not disclose another response's capability.
+
+Owner reads expose `submission_revision` and an owner ETag. The signing-pass
+`revision` stays separate. Multi-delete requires an exact ID/version map, is
+atomic and rejects selections above 500. A `412` retains local browser work
+instead of silently refreshing the base. Legacy queued mutable intents and
+versionless scheduled batches must be drained/reviewed, not upgraded to live
+versions.
+
+Token eligibility is unchanged: native response CRUD remains session-only.
+This is not MCP response-mutation enablement, an export-v1 snapshot retrofit,
+or completed storage/entitlement rollout. See the
+[native response boundary and release gates](/development/submission-revisions).
+
+## Upcoming release - Mandatory form-definition write preconditions
+
+Form-definition replacement and related lifecycle/configuration writes require
+the revision or ETag you read with the reviewed form. Missing preconditions
+return `428`, malformed ones return `422`, and a stale base returns `412` without
+mutation. Successful owner responses include `definition_revision` and `etag`;
+create returns a `200` response envelope containing `form`, and update returns
+`status: "updated"` or `"no_op"`.
+
+Migrate clients and queued definition writers before deploying enforcement.
+There is no versionless fallback. Token eligibility, paid features, and
+Make/webhook delivery are unchanged. See [Update Form](./forms/update-form) and
+the [revision and deployment contract](/development/form-definition-revisions).
+## 2026-09-20 – Provider-neutral automation endpoints, and Make
+
+Automation platforms and API clients no longer have to pretend to be Zapier to
+read a list of forms. Five endpoints now sit outside any provider prefix:
+
+* `GET /api/external/validate` — connection test, no ability required
+* `GET /api/external/workspaces` — `workspaces-read`
+* `GET /api/external/forms` — `forms-read`
+* `GET /api/external/forms/{formId}/fields` — `forms-read`, **new**
+* `POST /api/external/forms/{formId}/signing-requests` — `forms-write`
+
+`GET /api/external/forms/{formId}/fields` returns a form's answerable fields
+shaped for a mapping dropdown (`value`, `label`, `id`, `name`, `type`,
+`required`, `hidden`). Layout blocks — headings, dividers, page breaks — are
+excluded, because they hold no answer and mapping one produces a field that is
+always empty.
+
+Make gets its own subscribe / unsubscribe / sample trio, mirroring Zapier's:
+
+* `POST /api/external/make/webhook` — `manage-integrations`
+* `DELETE /api/external/make/webhook` — `manage-integrations`
+* `GET /api/external/make/submissions/recent` — `manage-integrations`
+
+A subscription is an ordinary form integration row, so the same card renders it
+and the same toggle pauses it. Re-subscribing the same URL updates that row
+instead of adding a second one, and unsubscribe is scoped by integration type
+as well as URL, so it cannot remove a webhook integration configured by hand
+against the same endpoint.
+
+### What changed for existing integrations
+
+Nothing routed away. The `/api/external/zapier/*` endpoints are unchanged and
+stay supported — Zapier's published app points at them.
+
+One payload change affects the automation family (Make, n8n, Pabbly, Albato,
+Activepieces): the sample returned for field mapping now carries **exactly**
+the keys a real delivery carries. It previously advertised `submission` and
+`message`, which the webhook then stripped, so any mapping built against those
+two resolved to empty at run time. Deliveries themselves are unchanged.
+
+## 2026-05-27 – Workspace invite listing requires admin access
+
+The workspace invite listing endpoint now requires workspace admin access:
+
+* `GET /open/workspaces/{workspaceId}/invites`
+
+### What changed
+
+- Non-admin workspace members can no longer list pending or accepted workspace invites.
+- Personal Access Tokens must include `workspaces-write` and belong to a workspace admin.
+- Invite responses do not expose invite tokens.
+
+### Migration guide
+
+If your integration lists workspace invites, use an admin-owned token with the `workspaces-write` ability. Continue using `GET /open/workspaces/{workspaceId}/users` with `workspaces-read` when you only need accepted workspace members. (Corrected on 2026-10-17: this line used to name `workspace-users-read`, which no route checks.)
+
+## 2025-01-02 – Optimized form list endpoint
+
+The form list endpoint now returns **lightweight form summaries** for improved performance:
+
+* `GET /open/workspaces/{workspaceId}/forms`
+
+<Info>
+The deprecated `GET /open/forms` endpoint (which lists all forms across workspaces) has been removed from the documentation. It remains available for existing Zapier integrations but is not recommended for new implementations.
+</Info>
+
+### What changed
+
+This endpoint no longer includes the `properties` array (form fields and blocks) in the response. This significantly reduces response size and improves load times, especially for workspaces with many forms or complex form structures.
+
+### Response fields
+
+The list endpoint now returns these fields:
+
+| Field | Description |
+|-------|-------------|
+| `id`, `slug`, `title`, `visibility`, `tags` | Core form identification |
+| `views_count`, `submissions_count` | Form statistics |
+| `created_at`, `updated_at`, `last_edited_human` | Timestamps (ISO 8601 + human-readable) |
+| `closes_at`, `is_closed` | Form closure status |
+| `max_submissions_count`, `max_number_of_submissions_reached` | Submission limits |
+| `is_pro`, `workspace_id`, `share_url` | Workspace and sharing info |
+
+### Migration guide
+
+If your integration relies on `properties` from list endpoints, update your code to:
+
+1. Fetch the form list to get form IDs/slugs
+2. Call `GET /open/forms/{slug}` for each form where you need the full `properties` array
+
+```javascript
+// Before: properties were included in list response
+const forms = await fetch('/open/workspaces/1/forms');
+
+// After: fetch full form details when needed
+const formList = await fetch('/open/workspaces/1/forms');
+const fullForm = await fetch(`/open/forms/${formList.data[0].slug}`);
+// fullForm.properties is now available
+```
+
+---
+
+## 2024-06-18 – API creation 🎉
+
+The first public version of the Formy REST API is live! You can now:
+
+* Manage workspaces and members
+* Create, update and delete forms
+* Retrieve and manage submissions
+* Generate personal access tokens with granular abilities
+
+Stay tuned for more endpoints and features.

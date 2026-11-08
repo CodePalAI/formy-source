@@ -1,0 +1,159 @@
+---
+title: "Form Privacy"
+description: "What happens to the answers people give you: where they are stored, who can see them, what is collected besides the answers, and the four settings that change it."
+---
+
+Someone filling in your form is trusting two parties at once: you, and the
+platform you chose. This page is about what you can tell them, and it is
+written so you can tell them something true.
+
+You are the one who decides what the form asks, who receives the answers, how
+long they are kept, and whether a measurement tool runs. Formy stores and
+processes them on your behalf. So most of what a respondent wants to know is
+something *you* configured — which means you can answer it, if you know where
+the settings are.
+
+<Note>
+If a respondent has asked you directly and you want a complete written answer
+to forward, ask support: there is a prepared response covering storage,
+access, subprocessors and our known gaps.
+</Note>
+
+## Where the answers are stored
+
+Responses and uploaded files are stored on AWS in **us-east-1, in the United
+States**. Formy runs from a single region. There is no setting to choose a
+different one, and no EU or Israeli residency option on any plan.
+
+Traffic is encrypted with TLS 1.2 or above, and data is encrypted at rest.
+Database backups are automated and kept for seven days.
+
+<Warning>
+If you are subject to a data-localisation requirement, this is the fact to
+check first. Encryption is not residency: the data is protected, and it is in
+the United States.
+</Warning>
+
+There is no field-level or end-to-end encryption. The application can read the
+answers, which is what makes search, exports, integrations and conditional
+logic work.
+
+## Who can see the responses
+
+**Your workspace.** Anyone you invite, according to their role — *admin*,
+*user*, or *read-only*. Read-only is the one to use for someone who needs to
+see responses but should not change the form.
+
+**Formy.** Day to day, our staff see form and submission *counts*, not answer
+content. When you raise a support request, an authorised staff member can sign
+into your account to reproduce the problem, and at that point they see what you
+see. Starting that session is recorded in our internal log.
+
+There is no screen where you can review or export an access log yourself. If
+your compliance process requires you to demonstrate who viewed which record and
+when, Formy does not provide that today.
+
+## The four settings that change what is collected
+
+### Measurement tools, and the respondent's consent
+
+You can attach your own Google Analytics, Meta Pixel or Google Tag Manager to a
+form, under **Analytics** in the form's settings.
+
+When you do, the respondent is asked before anything loads. They see one prompt
+naming the specific tool, and nothing runs until they accept. Declining does
+not stop them filling in or submitting the form. Inside an embed the scripts do
+not run at all, because we cannot verify what the surrounding page has already
+asked.
+
+This means your analytics will under-count relative to the number of
+submissions you receive, by however many people decline. That gap is the
+feature working.
+
+Once a tool loads it records a page view, and after each submission the server
+accepted it receives one event: `Lead` for Meta Pixel, and `form_submit` with
+`form_id` and `form_slug` for Google Analytics and Tag Manager. Like on any
+website, the tool also receives the page address, including any values carried
+in a prefilled link, so keep personal details out of the links of a measured
+form. A form takes one tool, nothing is sent from Formy's servers (no Meta
+Conversions API, no Measurement Protocol), and the tool never loads while the
+form uses the *protected questionnaire* preset. The public explanation, with
+setup steps and how to check the events arrive, is
+[formy.co.il/features/conversion-tracking](https://formy.co.il/features/conversion-tracking).
+
+### IP address collection
+
+Off by default. Turn it on under **Submission settings → Collect IP addresses**
+(available from the Basic plan).
+
+An IP address identifies a person in most privacy regimes. Collect it when you
+have a reason — fraud review, a signed document's evidence trail — and leave it
+off when you do not.
+
+### Retention and automatic deletion
+
+Under **Submission settings → Response retention**, set a period after which
+responses are deleted automatically.
+
+Deletion is permanent: there is no restore, and no copy kept elsewhere. Signed
+submissions are deliberately held back from automatic deletion, so a retention
+policy will not quietly destroy signature evidence.
+
+Setting a retention period is usually the single most effective privacy
+measure available to you. Data you no longer hold cannot be exposed.
+
+### Masked input
+
+A short-text field can be set to **Hidden input** in its field options, which
+hides the characters as they are typed.
+
+<Warning>
+Masking hides the value on the respondent's own screen — useful when they are
+filling the form in public. It is **not** encryption. The value is stored
+normally and is readable in your responses view and in any export or
+integration.
+</Warning>
+
+## What is collected regardless
+
+Two things are stored with a response whatever your settings:
+
+- **Campaign parameters.** If the link the respondent clicked carried UTM or
+  campaign parameters, the first set is recorded with the response, whatever
+  the respondent answered about measurement. The *protected questionnaire*
+  preset is the exception: under it they are not stored.
+- **Signature evidence.** On forms with a signature field, a hash tying the
+  signature to the exact answers that were signed, so a document can be shown
+  not to have been altered.
+
+## Where the answers go next
+
+Every integration you connect is another party receiving the responses — Google
+Sheets, Google Drive, Slack, Discord, Telegram, Zapier, Make, n8n,
+Activepieces, Albato, Pabbly, Morning, email notifications, and webhooks. Once
+an integration delivers a response, that copy is governed by that service, not
+by Formy, and deleting the response here does not delete it there.
+
+The integrations screen for a form is the authoritative list of what is
+connected. Check it before answering a question about who receives the data,
+rather than answering from memory.
+
+A file someone downloads from the responses tab is another copy, and it lives
+on their computer, outside every setting described here. Spreadsheet and CSV
+exports carry links to uploaded files and signatures rather than the files;
+those links stop working after 24 hours unless a workspace admin chooses a
+longer period (up to 30 days) under **Security and data → File link
+validity**, and anyone holding a link can open the file until then. IP
+addresses are never included in any export, even on forms that collect them.
+The public explanation of every export format is
+[formy.co.il/features/responses-and-exports](https://formy.co.il/features/responses-and-exports).
+
+Formy's own processors are separate and always present: AWS for hosting,
+storage and outbound mail; Sentry for error monitoring; and hCaptcha or
+reCAPTCHA on forms where you enabled bot protection. Formy's own subscriptions
+are sold by Paddle as Merchant of Record; Paddle receives the account holder's
+billing details, never your forms or the answers. When you choose SMS (a
+signing invitation or reminder, a signer's verification code, a bulk-send
+invitation, or an SMS notification of a new response), the message goes through
+Micropay, Formy's SMS provider, which receives the recipient's number and the
+message text, including any answers you chose to put in a notification.

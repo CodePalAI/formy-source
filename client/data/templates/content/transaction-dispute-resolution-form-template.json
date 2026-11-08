@@ -1,0 +1,236 @@
+{
+  "schema": 1,
+  "he": {
+    "name": "תבנית לטופס בירור מחלוקת על עסקה",
+    "short_description": "אספו דיווחים על חיובים שגויים, עסקאות לא מורשות ובעיות אספקה בטופס שמסייע לבנקים, לחברות שירות ולצוותי תביעות לטפל מהר יותר וללא חוסרים.",
+    "description": "<h1>טופס בירור מחלוקת על עסקה</h1><p>תבנית זו מיועדת לבנקים, לחברות אשראי, לגופי ביטוח, למחלקות שירות לקוחות ולצוותי גבייה או תביעות שרוצים לקבל פניות על עסקאות שנויות במחלוקת בצורה מסודרת, אמינה וקלה לטיפול. במקום לרכז מידע ממיילים, שיחות ושרשורי תמיכה חלקיים, אפשר לאסוף בטופס אחד את פרטי הלקוח, סוג המחלוקת, פרטי העסקה, מסמכים תומכים והערות נוספות כדי להתחיל בדיקה מהירה ומדויקת יותר.</p><h2>מתי ולמה להשתמש בתבנית</h2><p>כדאי להשתמש בטופס הזה כאשר לקוח מבקש לערער על חיוב, לדווח על עסקה לא מורשית, לציין שמוצר או שירות לא סופקו כמצופה, או לפתוח בירור על טעות בחיוב. טופס דיגיטלי למחלוקת על עסקה עוזר לצמצם חוסרים במידע, לאסוף מסמכים כבר מהשלב הראשון, לקצר זמני טיפול וליצור תהליך ברור יותר גם ללקוח וגם לצוות הבודק.</p><h2>למי התבנית מתאימה</h2><p>התבנית מתאימה לבנקים, לחברות פינטק, לחברות ביטוח, למוקדי שירות, לצוותי חיוב וגבייה, למחלקות ציות ולכל ארגון שמטפל בערעורים, חיובים שגויים או פניות לקוח סביב עסקאות. היא שימושית במיוחד כאשר חשוב לתעד כל מקרה בצורה עקבית, להבין מהר את סוג הבעיה, ולחבר את הפנייה לבדיקה, לאימות ולהמשך טיפול.</p><h2>אילו פרטים חשוב לאסוף במקרה כזה</h2><p>טופס טוב למחלוקת על עסקה צריך לכלול שם מלא, אימייל, סוג מחלוקת, תיאור העסקה, פרטי חיוב או אירוע, מסמכים תומכים ושדה להערות נוספות. כך אפשר לבדוק מהר יותר מה קרה, להבין אילו מסמכים קיימים כבר עכשיו, ולצמצם פניות המשך להשלמת מידע.</p><h2>למה כדאי לבנות את הטופס הזה ב-Formy</h2><p>ב-Formy אפשר לשכפל את התבנית בתוך דקות, להתאים את השדות, המיתוג ותהליך המעקב הפנימי שלכם, ולפרסם עמוד שנראה מקצועי גם במובייל וגם בדסקטופ. אם אתם מחפשים טופס לבירור מחלוקת על עסקה שמשרה אמינות, מקל על לקוחות לשלוח פרטים מלאים ומחבר כל פנייה לזרימת טיפול מסודרת, זו נקודת פתיחה חזקה שמקצרת זמן הקמה ומשפרת את איכות הפניות.</p>",
+    "questions": [
+      {
+        "question": "מתי נכון להשתמש בטופס בירור מחלוקת על עסקה?",
+        "answer": "כדאי להשתמש בו בכל פעם שלקוח מבקש לערער על חיוב, לדווח על עסקה שלא אושרה על ידו, או לציין שמוצר או שירות לא סופקו כמצופה. הטופס מרכז את כל פרטי המקרה מראש ומאפשר לצוות להתחיל בדיקה בלי לרדוף אחרי מידע חסר."
+      },
+      {
+        "question": "אילו מקרים אפשר לדווח דרך הטופס?",
+        "answer": "אפשר להשתמש בטופס עבור טעויות בחיוב, פעילות חשודה או הונאה, עסקאות לא מורשות, אי אספקת מוצר או שירות, וכל מקרה אחר שבו יש מחלוקת סביב ביצוע העסקה או החיוב. אפשר גם לצרף מסמכים וצילומי מסך כדי לחדד את ההקשר."
+      },
+      {
+        "question": "למי התבנית הזו מתאימה במיוחד?",
+        "answer": "התבנית מתאימה לבנקים, לחברות כרטיסי אשראי, לחברות פינטק, לגופי ביטוח, לצוותי שירות לקוחות ולמחלקות גבייה או תביעות שמטפלות בפניות על עסקאות. היא טובה במיוחד כאשר רוצים תהליך דיגיטלי ברור, מהיר ואחיד לכל מקרה."
+      },
+      {
+        "question": "למה חשוב לצרף פרטי עסקה ומסמכים תומכים?",
+        "answer": "כאשר מקבלים מראש את תאריך העסקה, הסכום, שם בית העסק, תיאור הבעיה ומסמכים רלוונטיים, קל יותר לבדוק את המקרה, לקצר זמן טיפול ולהימנע מסבבי השלמות מול הלקוח. המידע הזה גם יוצר תיעוד מסודר יותר להמשך הבדיקה וההחלטה."
+      },
+      {
+        "question": "למה כדאי להשתמש ב-Formy כדי להפעיל את הטופס הזה?",
+        "answer": "Formy מאפשרת לקחת תבנית מוכנה, להתאים אותה במהירות לתהליך הפנימי שלכם, ולפרסם עמוד מקצועי בלי להתחיל מפיתוח מאפס. כך אפשר לעלות לאוויר מהר יותר, לאסוף פניות מדויקות יותר ולחבר כל בירור להמשך טיפול מסודר."
+      }
+    ],
+    "structure": {
+      "layout_rtl": true,
+      "title": "טופס בירור מחלוקת על עסקה",
+      "description": "<p>מלאו את הפרטים כדי לדווח על עסקה שנויה במחלוקת, לצרף מסמכים ולעזור לנו לבדוק את המקרה בצורה מהירה ומדויקת יותר.</p>",
+      "submit_button_text": "שליחת הבקשה לבירור",
+      "re_fill_button_text": "פתיחת בירור נוסף",
+      "submitted_text": "<p>תודה. הבקשה התקבלה בהצלחה וניצור איתכם קשר לאחר בדיקת פרטי העסקה והממצאים הראשוניים.</p>",
+      "properties": [
+        {
+          "name": "פתיחת הטופס",
+          "align": "right",
+          "content": "<h1>טופס בירור מחלוקת על עסקה</h1><p>מלאו את הפרטים הבאים כדי לדווח על עסקה שנויה במחלוקת, לצרף מסמכים תומכים ולעזור לנו לבדוק את המקרה במהירות ובדיוק גבוה יותר.</p>"
+        },
+        {
+          "name": "שם מלא",
+          "help": "אנא מלאו את השם המלא כפי שהוא מופיע בפרטי החשבון או באמצעי החיוב הרלוונטי.",
+          "placeholder": "למשל: יעל כהן"
+        },
+        {
+          "name": "אימייל",
+          "help": "נשלח לכתובת הזו עדכונים לגבי סטטוס הבירור ובקשות המשך אם יידרשו.",
+          "placeholder": "name@example.com"
+        },
+        {
+          "name": "סוג המחלוקת",
+          "help": "בחרו את סוג הבעיה העיקרי כדי שנוכל לנתב את הבירור לצוות המתאים.",
+          "select": {
+            "options": [
+              {
+                "name": "טעות בחיוב"
+              },
+              {
+                "name": "חשד להונאה"
+              },
+              {
+                "name": "עסקה לא מורשית"
+              },
+              {
+                "name": "אחר"
+              }
+            ]
+          }
+        },
+        {
+          "name": "פרטי העסקה",
+          "help": "פרטו תאריך, סכום, שם בית העסק ומה בדיוק קרה כדי שנוכל להבין את המקרה כבר מהשלב הראשון.",
+          "placeholder": "למשל: חיוב של 249 ש\"ח מיום 12.04.2026 מבית העסק X שלא אושר על ידי"
+        },
+        {
+          "name": "מסמכים תומכים",
+          "help": "אם יש ברשותכם מסמכים, צילומי מסך, אישורי חיוב או התכתבויות רלוונטיות, צרפו אותם כאן כדי לזרז את הבדיקה."
+        },
+        {
+          "name": "מעבר לשלב הבא",
+          "next_btn_text": "המשך",
+          "previous_btn_text": "חזרה"
+        },
+        {
+          "name": "הערות נוספות",
+          "placeholder": "אם יש מידע נוסף שיכול לעזור לנו להבין את המקרה, כתבו אותו כאן"
+        }
+      ]
+    }
+  },
+  "fallback": {
+    "id": "fallback-transaction-dispute-resolution-form-template",
+    "slug": "transaction-dispute-resolution-form-template",
+    "name": "Transaction Dispute Resolution Form Template",
+    "short_description": "Effortlessly resolve transaction disputes with our user-friendly online form template.",
+    "description": "<h2>Transaction Dispute Resolution Form</h2><p>This form template is designed for resolving transaction disputes.</p><h2>When and Why to Use this Form</h2><p>Use this form when you encounter any issues or disputes related to a transaction. Whether it's a billing error, a product or service not delivered as expected, or any other transaction-related problem, this form will help you document and resolve the dispute efficiently.</p><h2>Target Audience and Benefits</h2><p>This form is ideal for individuals, businesses, and organizations involved in transactions. By using this form, you can streamline the dispute resolution process, ensure clear communication between parties, and maintain a record of the entire process for future reference.</p><h2>Why Choose Formy</h2><p>Formy is the best tool to build this form due to its user-friendly interface and advanced integration capabilities. With Formy, you can easily duplicate this template within seconds, customize it to suit your specific needs, and integrate it with other tools seamlessly using our webhook or Zapier integration. This allows you to automate workflows and ensure efficient collaboration across multiple platforms.</p>",
+    "image_url": "/img/templates/photo-1559526324-4b87b5e36e44.jpg",
+    "cover_image_url": null,
+    "types": [
+      "dispute_resolution_forms"
+    ],
+    "industries": [
+      "banking_forms",
+      "customer_service_forms"
+    ],
+    "related_templates": [],
+    "questions": [
+      {
+        "question": "מתי כדאי להשתמש בטופס בירור מחלוקת על עסקה?",
+        "answer": "כדאי להשתמש בו כאשר לקוח, עסק או צוות שירות צריכים לדווח על חיוב שגוי, מוצר שלא סופק, שירות שלא התקבל, עסקה לא מזוהה או כל בעיה אחרת שדורשת בדיקה ותיעוד מסודר."
+      },
+      {
+        "question": "למה חשוב לתעד מחלוקת עסקה בטופס מסודר?",
+        "answer": "תיעוד מסודר עוזר להבין מה קרה, מי מעורב, אילו מסמכים קיימים ומה כבר נעשה. כך קל יותר לבדוק את הפנייה, לתקשר עם הלקוח או הספק, ולשמור היסטוריה ברורה להמשך טיפול או בקרה פנימית."
+      },
+      {
+        "question": "למי התבנית הזו מתאימה?",
+        "answer": "התבנית מתאימה לצוותי שירות לקוחות, פיננסים, תפעול, איקומרס, בנקאות וביטוח שמטפלים בפניות סביב עסקאות. היא שימושית במיוחד לעסקים בישראל שרוצים לרכז פניות במקום אחד במקום במיילים והודעות מפוזרות."
+      },
+      {
+        "question": "אילו פרטים כדאי לאסוף בדיווח על מחלוקת?",
+        "answer": "כדאי לאסוף שם מלא, פרטי קשר, מספר עסקה או הזמנה, תאריך, סכום, תיאור הבעיה, צילומי מסך או קבלות, ומה הפתרון המבוקש. ככל שהמידע הראשוני מלא יותר, כך אפשר לטפל בפנייה מהר ומדויק יותר."
+      },
+      {
+        "question": "למה כדאי לבנות את הטופס ב-Formy?",
+        "answer": "Formy מאפשרת להקים טופס ברור, להתאים שדות לתהליך הבדיקה שלכם, לקבל קבצים תומכים ולרכז הגשות במקום אחד. כך צוותי שירות ופיננסים מקבלים תהליך עקבי יותר בלי לבנות מערכת פנימית חדשה."
+      }
+    ],
+    "structure": {
+      "color": "#64748b",
+      "title": "Transaction Dispute Resolution Form",
+      "properties": [
+        {
+          "id": "1880305e-f953-463f-b78c-776543759107",
+          "name": "Title",
+          "type": "nf-text",
+          "align": "left",
+          "content": "<h1>Transaction Dispute Resolution Form</h1>"
+        },
+        {
+          "id": "5f67acbb-32af-4b92-9945-e5fe7ec12aef",
+          "help": "Please provide your full name.",
+          "name": "Full Name",
+          "type": "text",
+          "hidden": false,
+          "required": true,
+          "placeholder": "John Doe"
+        },
+        {
+          "id": "3799105b-ce9e-4290-a239-4746d56529d4",
+          "help": "Please provide your email address.",
+          "name": "Email",
+          "type": "email",
+          "hidden": false,
+          "required": true,
+          "placeholder": "johndoe@example.com"
+        },
+        {
+          "id": "fa95cd16-5bc1-4c53-84fd-1de5c2d65482",
+          "help": "Please select the type of transaction dispute.",
+          "name": "Dispute Type",
+          "type": "select",
+          "hidden": false,
+          "select": {
+            "options": [
+              {
+                "name": "Billing Error",
+                "value": "billing_error"
+              },
+              {
+                "name": "Fraudulent Activity",
+                "value": "fraudulent_activity"
+              },
+              {
+                "name": "Unauthorized Transaction",
+                "value": "unauthorized_transaction"
+              },
+              {
+                "name": "Other",
+                "value": "other"
+              }
+            ]
+          },
+          "required": true,
+          "placeholder": null,
+          "without_dropdown": true
+        },
+        {
+          "id": "93f7718c-5867-495e-8cac-0937a568bd30",
+          "help": null,
+          "name": "Transaction Details",
+          "type": "text",
+          "hidden": false,
+          "required": true,
+          "multi_lines": true,
+          "placeholder": "Please provide details of the transaction in dispute."
+        },
+        {
+          "id": "59c40c49-f1a6-4333-960e-0e888417120c",
+          "help": "If applicable, please attach any supporting documents related to the transaction dispute.",
+          "name": "Supporting Documents",
+          "type": "files",
+          "hidden": false,
+          "placeholder": null
+        },
+        {
+          "id": "5891aac5-6e4e-40bf-8be4-1fdea2e3d3ae",
+          "name": "Page Break",
+          "type": "nf-page-break",
+          "next_btn_text": "Next",
+          "previous_btn_text": "Previous"
+        },
+        {
+          "id": "3adc9ceb-12b1-4735-a258-c3db170b494b",
+          "name": "Additional Comments",
+          "type": "text",
+          "hidden": false,
+          "required": false,
+          "multi_lines": true,
+          "placeholder": "If you have any additional comments or information, please provide them here."
+        }
+      ],
+      "description": "<p>If you have encountered a transaction dispute, please fill out this form to initiate the resolution process.</p>",
+      "re_fillable": false,
+      "use_captcha": false,
+      "redirect_url": null,
+      "submitted_text": "<p>Thank you for submitting the Transaction Dispute Resolution Form. We will review your information and contact you as soon as possible.</p>",
+      "uppercase_labels": false,
+      "submit_button_text": "Submit",
+      "re_fill_button_text": "Fill Again"
+    }
+  },
+  "local_order": 82
+}

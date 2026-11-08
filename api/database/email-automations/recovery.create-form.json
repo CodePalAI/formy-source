@@ -1,0 +1,39 @@
+{
+    "key": "recovery.create-form",
+    "name": "שחזור: טופס ראשון",
+    "description": "שתי הודעות למי שאימת את כתובתו ועדיין לא יצר טופס. נשלח דרך מנגנון השחזור, שמוודא לפני כל הודעה שהמשתמש אכן עדיין תקוע ואינו עובד במערכת ברגע זה. מגיע כבוי; ההפעלה מחייבת גם את מתג השחזור וגם שינוי סטטוס ידני.",
+    "trigger_event": "user.email_verified",
+    "trigger_filters": null,
+    "recovery_purpose": "create_form",
+    "exit_events": [
+        "form.created",
+        "user.activated"
+    ],
+    "goal_event": "form.created",
+    "goal_window_hours": 336,
+    "reentry_policy": "once",
+    "status": "paused",
+    "steps": [
+        {
+            "position": 1,
+            "type": "send",
+            "template_key": "lifecycle.recovery-create-form-1",
+            "conditions": [
+                "user.still_has_no_forms"
+            ]
+        },
+        {
+            "position": 2,
+            "type": "wait",
+            "wait_minutes": 1440
+        },
+        {
+            "position": 3,
+            "type": "send",
+            "template_key": "lifecycle.recovery-create-form-2",
+            "conditions": [
+                "user.still_has_no_forms"
+            ]
+        }
+    ]
+}
