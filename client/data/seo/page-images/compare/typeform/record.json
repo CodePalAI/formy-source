@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/compare/typeform",
+  "inputs": {
+    "content": "dd9192af1790",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/compare/typeform.4f0df5a09031.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 40561,
+    "sourceType": "digitalCreation",
+    "alt": "Formy מול Typeform. טופס לידים: תגובות, מיתוג, צוות, אנליטיקה ומתי להישאר ב-Typeform. השוואה של Formy."
+  },
+  "figures": []
+}

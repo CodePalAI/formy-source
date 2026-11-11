@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "path": "/blog/how-to-build-a-survey",
+  "inputs": {
+    "content": "ada79d455e4b",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/blog/how-to-build-a-survey.fe781a109e00.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 43800,
+    "sourceType": "digitalCreation",
+    "alt": "איך בונים סקר שאנשים באמת ממלאים. מתחילים מהמטרה, בוחרים סוגי שאלות ושומרים על אורך שלא גורם לנטישה. מדריך בבלוג של Formy."
+  },
+  "figures": [
+    {
+      "id": "cover",
+      "alt": "איך בונים סקר שאנשים באמת ממלאים. מתחילים מהמטרה, בוחרים סוגי שאלות ושומרים על אורך שלא גורם לנטישה. מדריך בבלוג של Formy.",
+      "width": 1200,
+      "height": 630,
+      "sourceType": "digitalCreation",
+      "files": [
+        {
+          "src": "/img/figures/blog/how-to-build-a-survey-cover-480.61601da0cc10.avif",
+          "type": "image/avif",
+          "width": 480,
+          "height": 252,
+          "bytes": 5981
+        },
+        {
+          "src": "/img/figures/blog/how-to-build-a-survey-cover-480.8f014f6a0da8.webp",
+          "type": "image/webp",
+          "width": 480,
+          "height": 252,
+          "bytes": 10216
+        },
+        {
+          "src": "/img/figures/blog/how-to-build-a-survey-cover-800.7e13350a6953.avif",
+          "type": "image/avif",
+          "width": 800,
+          "height": 420,
+          "bytes": 9282
+        },
+        {
+          "src": "/img/figures/blog/how-to-build-a-survey-cover-800.99e5fe0b794f.webp",
+          "type": "image/webp",
+          "width": 800,
+          "height": 420,
+          "bytes": 17346
+        },
+        {
+          "src": "/img/figures/blog/how-to-build-a-survey-cover-1200.8633d42918c0.avif",
+          "type": "image/avif",
+          "width": 1200,
+          "height": 630,
+          "bytes": 11733
+        },
+        {
+          "src": "/img/figures/blog/how-to-build-a-survey-cover-1200.085d90163786.webp",
+          "type": "image/webp",
+          "width": 1200,
+          "height": 630,
+          "bytes": 26716
+        }
+      ]
+    }
+  ]
+}

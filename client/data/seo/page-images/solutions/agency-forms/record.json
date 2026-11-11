@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/solutions/agency-forms",
+  "inputs": {
+    "content": "0b4f660b1757",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/solutions/agency-forms.a2fb32ecec1b.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 90702,
+    "sourceType": "composite",
+    "alt": "בריף לקוח, הצעת מחיר והסכם. פתרון של Formy, עם שלוש תבניות בטלפון: \"טופס קליטת לקוח חדש\", \"בריף פרויקט קריאייטיב\" ו\"הצעת מחיר חדשה\"."
+  },
+  "figures": []
+}

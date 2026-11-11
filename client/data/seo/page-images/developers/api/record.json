@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/developers/api",
+  "inputs": {
+    "content": "beb7ba6dc8aa",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/developers/api.69d24bebc7c5.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 46091,
+    "sourceType": "digitalCreation",
+    "alt": "Formy REST API: tokens and endpoints. Formy developer docs, with the 200 OK answer that names the account a valid token acts for."
+  },
+  "figures": []
+}

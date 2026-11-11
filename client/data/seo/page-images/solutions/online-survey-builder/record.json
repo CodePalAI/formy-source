@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/solutions/online-survey-builder",
+  "inputs": {
+    "content": "694965f2f5cd",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/solutions/online-survey-builder.6a3f537e38e2.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 89931,
+    "sourceType": "composite",
+    "alt": "מערכת ליצירת סקרים אונליין. פתרון של Formy, עם שלוש תבניות בטלפון: \"סקר שביעות רצון ומשוב עובדים\", \"סקר הערכת קורס\" ו\"סקר שביעות רצון מטופלים\"."
+  },
+  "figures": []
+}

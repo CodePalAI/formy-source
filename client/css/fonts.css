@@ -1,0 +1,470 @@
+/* Formy: Rubik is the primary Hebrew UI face. It has stronger Hebrew
+ * letter construction, more even rhythm in headings, and is the de-facto
+ * Hebrew SaaS font (Wix, Monday, Israeli product UIs) — visibly more
+ * refined than Heebo for both display and body copy. Heebo is kept as
+ * a fallback so legacy preloads and embedded form CSS continue to work
+ * if Rubik fails to load. */
+/* woff2 is preferred for every face — it is brotli-compressed internally,
+ * so a 360 KB Rubik TTF becomes a 110 KB woff2 transfer with identical
+ * glyph data. The .ttf is kept as a fallback `src` entry for ancient
+ * browsers; modern browsers (and every supported one of ours) take the
+ * first format() they understand and never fetch the others. */
+/* Full Rubik face — the catch-all that covers every glyph (e.g. characters
+ * outside the Hebrew/Latin UI subset below). It is NOT preloaded, so on the
+ * Hebrew-first marketing pages it is only fetched when a rare out-of-subset
+ * glyph is actually used. `font-display: swap` keeps the brand face
+ * consistent: Rubik always wins once it loads and never leaves the page on a
+ * mismatched system fallback for the whole session. The hero CLS that
+ * originally motivated `optional` is handled elsewhere now (selective
+ * `inlineStyles` for landing components in nuxt.config.ts + reserved headline
+ * min-heights in LandingHero.vue), so the brand-consistency win of swap no
+ * longer costs layout stability. */
+/* The range is this file's ACTUAL cmap. Leaving a catch-all face undeclared
+ * looks harmless but is not: an undeclared face matches EVERY codepoint, so a
+ * character no Rubik file can render still selects it and triggers the 112 KB
+ * download — after which the browser falls back to a system font anyway. That
+ * is what pulled full Rubik onto three pages for U+2066/U+2069, the invisible
+ * bidi isolates lib/bidi.js emits (no Rubik file has them, and none should:
+ * they are zero-width format controls). With the real cmap declared, such a
+ * character matches no face and costs nothing. */
+@font-face {
+    font-family: "Rubik";
+    src: url("/fonts/rubik/Rubik-VariableFont_wght.woff2") format("woff2"),
+         url("/fonts/rubik/Rubik-VariableFont_wght.ttf") format("truetype");
+    font-weight: 100 900;
+    font-display: swap;
+    font-style: normal;
+    unicode-range: U+0020-007E, U+00A0-0161, U+0164-017F, U+0192, U+01FC-01FF, U+0218-021B, U+0237, U+02BC, U+02C6-02C7, U+02D8-02DD, U+0300-0304, U+0306-0308, U+030A-030C, U+0312, U+0326-0328, U+0335, U+0337-0338, U+0400-045F, U+0462-0463, U+046A-046B, U+0472-0475, U+0490-049D, U+04A0-04A5, U+04AA-04AB, U+04AE-04B1, U+04B6-04BB, U+04C0-04C2, U+04CB-04CC, U+04CF-04D9, U+04DC-04DF, U+04E2-04E9, U+04EE-04F9, U+051A-051D, U+0524-0525, U+05B0-05BC, U+05BE, U+05C1-05C2, U+05C7, U+05D0-05EA, U+05F2-05F4, U+060C, U+061B, U+061F, U+0621-063A, U+0640-0656, U+0660-0671, U+067E, U+0686, U+0698, U+06A1, U+06A4, U+06A9, U+06AF, U+06BA, U+06CC, U+06F0-06F9, U+1E80-1E85, U+1E9E, U+1EF2-1EF3, U+2013-2014, U+2018-201A, U+201C-201E, U+2020-2022, U+2026, U+2030, U+2039-203A, U+2044, U+2070, U+2074-2079, U+207D-207E, U+2080-2089, U+208D-208E, U+20AA, U+20AC, U+20AE, U+20B4, U+20B8-20B9, U+20BD, U+2116, U+2122, U+212E, U+2153-2154, U+215B-215E, U+2202, U+2206, U+220F, U+2211-2212, U+2215, U+221A, U+221E, U+222B, U+2248, U+2260, U+2264-2265, U+25CA, U+FB01-FB02, U+FB2A-FB36, U+FB38-FB3C, U+FB3E, U+FB40-FB41, U+FB43-FB44, U+FB46-FB4B, U+FB57-FB59, U+FB7B-FB7D, U+FB8B, U+FB8F-FB91, U+FB93-FB95, U+FB9F, U+FBFD-FBFF, U+FC03-FC04, U+FC09-FC0A, U+FC0F-FC10, U+FC13-FC14, U+FC31-FC32, U+FC35-FC36, U+FC3D-FC3E, U+FC43-FC44, U+FC4F-FC50, U+FC64-FC65, U+FC67-FC6B, U+FC6D-FC71, U+FC74-FC77, U+FC79-FC7B, U+FC83-FC84, U+FC86-FC87, U+FC8A-FC8B, U+FC8D-FC8F, U+FC91-FC92, U+FC94-FC96, U+FCFB-FD08, U+FD0D-FD10, U+FD17-FD24, U+FD29-FD2C, U+FD3E-FD3F;
+}
+
+/* Primary Rubik face for all Hebrew + Latin UI text. This is a 44 KB woff2
+ * subset (vs 110 KB for the full variable font) carrying the Hebrew block,
+ * basic Latin, digits, and the punctuation/currency/arrow glyphs the UI uses,
+ * with the wght axis (300-900) intact. It is preloaded in nuxt.config.ts so it
+ * lands in cache at/near first paint; combined with `font-display: swap` this
+ * renders the hero in Rubik with no visible swap on normal connections, and on
+ * slow links briefly shows the metric-matched fallback before swapping to
+ * Rubik — so every page ends up in the brand face and stays consistent across
+ * navigations (no per-load fallback lock-in). Declared AFTER the full face
+ * above so it wins the cascade for the Hebrew/Latin codepoints it covers
+ * (overlapping unicode-range → last matching @font-face takes precedence),
+ * leaving the full face to serve only the rare out-of-range glyph.
+ *
+ * The range below is the file's ACTUAL cmap, not a hand-written approximation.
+ * It previously declared tidy round blocks (U+2000-206F, U+20A0-20CF,
+ * U+2190-21FF, U+0590-05FF, U+FB1D-FB4F, U+25CF) that over-promised by 337
+ * codepoints — the whole arrows block was declared while the file contains
+ * none of it. Over-promising is strictly worse than not declaring: the browser
+ * picks this face, finds no glyph, and then walks the rest of the stack,
+ * pulling the full 110 KB Rubik *and* Heebo. That is exactly what kept
+ * /features shipping both catch-all faces off one `⇄`. Keep this list in sync
+ * with the file (see scripts/seo/build_cyrillic_font_subset.py for the
+ * sibling subset); the font-subset guard test asserts the two still match. */
+@font-face {
+    font-family: "Rubik";
+    src: url("/fonts/rubik/Rubik-Hebrew-Latin-subset.woff2") format("woff2");
+    font-weight: 100 900;
+    font-display: swap;
+    font-style: normal;
+    unicode-range: U+0020-007E, U+00A0-00FF, U+05B0-05BC, U+05BE, U+05C1-05C2, U+05C7, U+05D0-05EA, U+05F2-05F4, U+2013-2014, U+2018-201A, U+201C-201E, U+2020-2022, U+2026, U+2030, U+2039-203A, U+2044, U+20AA, U+20AC, U+20AE, U+20B4, U+20B8-20B9, U+20BD, U+FB2A-FB36, U+FB38-FB3C, U+FB3E, U+FB40-FB41, U+FB43-FB44, U+FB46-FB4B;
+}
+
+/* Cyrillic subset — 18 KB. The `/templates/form-101` page carries a deliberate
+ * block of Russian copy targeting Russian-speaking searchers in Israel
+ * ("Форма 101"). Cyrillic is outside the Hebrew/Latin subset's unicode-range
+ * above, so without this face those ~500 characters alone would pull the FULL
+ * 112 KB Rubik variable font onto that page's LCP critical path. Declared with
+ * an explicit `unicode-range` so it is fetched ONLY on pages that actually
+ * render Cyrillic — every Hebrew-only page ignores it entirely.
+ * Regenerate with `scripts/seo/build_cyrillic_font_subset.py` if Rubik is
+ * upgraded. Like the face above, the range is the file's real cmap rather than
+ * the round U+0400-04FF block it used to claim (which over-promised by 80
+ * codepoints). */
+@font-face {
+    font-family: "Rubik";
+    src: url("/fonts/rubik/Rubik-Cyrillic-subset.woff2") format("woff2");
+    font-weight: 100 900;
+    font-display: swap;
+    font-style: normal;
+    unicode-range: U+0400-045F, U+0462-0463, U+046A-046B, U+0472-0475, U+0490-049D, U+04A0-04A5, U+04AA-04AB, U+04AE-04B1, U+04B6-04BB, U+04C0-04C2, U+04CB-04CC, U+04CF-04D9, U+04DC-04DF, U+04E2-04E9, U+04EE-04F9;
+}
+
+/* Italic Rubik. Same cmap as the upright face, declared for the same reason. */
+@font-face {
+    font-family: "Rubik";
+    src: url("/fonts/rubik/Rubik-Italic-VariableFont_wght.woff2") format("woff2"),
+         url("/fonts/rubik/Rubik-Italic-VariableFont_wght.ttf") format("truetype");
+    font-weight: 100 900;
+    font-display: swap;
+    font-style: italic;
+    unicode-range: U+0020-007E, U+00A0-0161, U+0164-017F, U+0192, U+01FC-01FF, U+0218-021B, U+0237, U+02BC, U+02C6-02C7, U+02D8-02DD, U+0300-0304, U+0306-0308, U+030A-030C, U+0312, U+0326-0328, U+0335, U+0337-0338, U+0400-045F, U+0462-0463, U+046A-046B, U+0472-0475, U+0490-049D, U+04A0-04A5, U+04AA-04AB, U+04AE-04B1, U+04B6-04BB, U+04C0-04C2, U+04CB-04CC, U+04CF-04D9, U+04DC-04DF, U+04E2-04E9, U+04EE-04F9, U+051A-051D, U+0524-0525, U+05B0-05BC, U+05BE, U+05C1-05C2, U+05C7, U+05D0-05EA, U+05F2-05F4, U+060C, U+061B, U+061F, U+0621-063A, U+0640-0656, U+0660-0671, U+067E, U+0686, U+0698, U+06A1, U+06A4, U+06A9, U+06AF, U+06BA, U+06CC, U+06F0-06F9, U+1E80-1E85, U+1E9E, U+1EF2-1EF3, U+2013-2014, U+2018-201A, U+201C-201E, U+2020-2022, U+2026, U+2030, U+2039-203A, U+2044, U+2070, U+2074-2079, U+207D-207E, U+2080-2089, U+208D-208E, U+20AA, U+20AC, U+20AE, U+20B4, U+20B8-20B9, U+20BD, U+2116, U+2122, U+212E, U+2153-2154, U+215B-215E, U+2202, U+2206, U+220F, U+2211-2212, U+2215, U+221A, U+221E, U+222B, U+2248, U+2260, U+2264-2265, U+25CA, U+FB01-FB02, U+FB2A-FB36, U+FB38-FB3C, U+FB3E, U+FB40-FB41, U+FB43-FB44, U+FB46-FB4B, U+FB57-FB59, U+FB7B-FB7D, U+FB8B, U+FB8F-FB91, U+FB93-FB95, U+FB9F, U+FBFD-FBFF, U+FC03-FC04, U+FC09-FC0A, U+FC0F-FC10, U+FC13-FC14, U+FC31-FC32, U+FC35-FC36, U+FC3D-FC3E, U+FC43-FC44, U+FC4F-FC50, U+FC64-FC65, U+FC67-FC6B, U+FC6D-FC71, U+FC74-FC77, U+FC79-FC7B, U+FC83-FC84, U+FC86-FC87, U+FC8A-FC8B, U+FC8D-FC8F, U+FC91-FC92, U+FC94-FC96, U+FCFB-FD08, U+FD0D-FD10, U+FD17-FD24, U+FD29-FD2C, U+FD3E-FD3F;
+}
+
+/* Metric-override fallback faces.
+ * These map a locally-available system font (Arial / Liberation Sans on
+ * Linux, which share metrics) onto the web font, so text drawn before the web
+ * font lands takes about the space it will take after the swap. The
+ * ascent/descent overrides reproduce the web font's line box exactly; widths
+ * can only match on average, so a multi-line Hebrew headline may still
+ * re-wrap. The hero CLS is also kept low by selective `inlineStyles` for
+ * landing components (nuxt.config.ts) plus reserved headline min-heights
+ * (LandingHero.vue), and the preloaded subset means Rubik is usually ready
+ * at first paint, so these faces only cover the brief window before it lands.
+ *
+ * "Rubik Fallback" is measured in Chrome, not computed. Rubik widens with
+ * weight far more than Arial does (Hebrew is about 3% wider than Arial at 400
+ * and 8% at 700), so a single size-adjust cannot fit every weight. There is
+ * one face per weight band instead, and 600 and up draw with real Arial Bold
+ * rather than a synthesized bold. Each size-adjust is the value at which the
+ * fewest live template titles, headings and paragraphs, laid out at 328-380px
+ * mobile widths, change line count when Rubik swaps in: 3-4% of paragraphs
+ * and under 1% of headings. The single 140.91% face these replace (an OS/2
+ * xAvgCharWidth ratio) drew text about 35% wider than Rubik and re-wrapped
+ * 97% of paragraphs and 30-42% of headings.
+ *
+ * The overrides give back Rubik's ascent 935 and descent 250 (@1000 em), each
+ * divided by the face's size-adjust. Chrome rounds both metrics, so the
+ * products sit a hair off 93.5% and 25% where `line-height: normal` boxes
+ * match Rubik's at the most sizes (all but 2 of 441 sizes from 10px to 120px).
+ *
+ * Heebo's values still come from the font tables (@2048 em: ascent 2146,
+ * descent -862, xAvg 1086, against Arial's xAvg 904). It sits behind
+ * "Rubik Fallback" in --font-sans on the same local Arial, so it is not
+ * drawn in practice. */
+@font-face {
+    font-family: "Rubik Fallback";
+    src: local("Arial");
+    font-weight: 1 449;
+    size-adjust: 102.5%;
+    ascent-override: 91.23%;
+    descent-override: 24.42%;
+    line-gap-override: 0%;
+}
+
+@font-face {
+    font-family: "Rubik Fallback";
+    src: local("Arial");
+    font-weight: 450 549;
+    size-adjust: 105%;
+    ascent-override: 89.05%;
+    descent-override: 23.84%;
+    line-gap-override: 0%;
+}
+
+@font-face {
+    font-family: "Rubik Fallback";
+    src: local("Arial Bold"), local("Arial-BoldMT");
+    font-weight: 550 1000;
+    size-adjust: 102.5%;
+    ascent-override: 91.23%;
+    descent-override: 24.42%;
+    line-gap-override: 0%;
+}
+
+@font-face {
+    font-family: "Heebo Fallback";
+    src: local("Arial");
+    size-adjust: 120.13%;
+    ascent-override: 87.22%;
+    descent-override: 35.04%;
+    line-gap-override: 0%;
+}
+
+@font-face {
+    font-family: "Heebo";
+    src: url("/fonts/heebo/Heebo-VariableFont_wght.woff2") format("woff2"),
+         url("/fonts/heebo/Heebo-VariableFont_wght.ttf") format("truetype");
+    font-weight: 100 900;
+    /* Kept as fallback only — see Rubik block above for primary face. */
+    font-display: optional;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "Inter-Variable";
+    src: url("/fonts/inter/Inter-VariableFont_opsz,wght.woff2") format("woff2"),
+         url("/fonts/inter/Inter-VariableFont_opsz,wght.ttf") format("truetype");
+    font-weight: 100 900;
+    font-display: swap;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "Inter-Variable";
+    src: url("/fonts/inter/Inter-Italic-VariableFont_opsz,wght.woff2") format("woff2"),
+         url("/fonts/inter/Inter-Italic-VariableFont_opsz,wght.ttf") format("truetype");
+    font-weight: 100 900;
+    font-display: swap;
+    font-style: italic;
+}
+
+/* Add Inter alias */
+@font-face {
+    font-family: "Inter";
+    src: url("/fonts/inter/Inter-VariableFont_opsz,wght.woff2") format("woff2"),
+         url("/fonts/inter/Inter-VariableFont_opsz,wght.ttf") format("truetype");
+    font-weight: 100 900;
+    font-display: swap;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "Inter";
+    src: url("/fonts/inter/Inter-Italic-VariableFont_opsz,wght.woff2") format("woff2"),
+         url("/fonts/inter/Inter-Italic-VariableFont_opsz,wght.ttf") format("truetype");
+    font-weight: 100 900;
+    font-display: swap;
+    font-style: italic;
+}
+
+
+/*
+ * Form fonts: the faces a form owner can pick in Design > Text
+ * (lib/forms/form-typography.js). Variable weight, split into the Hebrew and
+ * Latin subsets Google Fonts publishes, each declared with the codepoints its
+ * file really contains (the subset guard test reads the cmap), so a browser
+ * fetches only the subset
+ * of the face a page actually draws (about 30-60 KB for a face in use, Hebrew
+ * plus the Latin subset its digits and punctuation live in) and nothing at
+ * all for a face no form on the page uses.
+ *
+ * Self-hosted rather than loaded through the `/_fonts` proxy: that path is
+ * also @nuxt/fonts' asset prefix, whose handler answers it first with a 404.
+ *
+ * The Heebo subsets are declared after the bundled fallback face above, so
+ * for these ranges they win, with `swap` instead of `optional`: as a chosen
+ * face it must not be skipped on a first visit.
+ */
+@font-face {
+    font-family: "Heebo";
+    src: url("/fonts/heebo/Heebo-hebrew.woff2") format("woff2");
+    font-weight: 300 900;
+    font-display: swap;
+    font-style: normal;
+    unicode-range: U+0307-0308, U+05B0-05BC, U+05BE-05BF, U+05C1-05C2, U+05C7, U+05D0-05EA, U+05F0-05F4, U+200C-200F, U+20AA, U+FB1D, U+FB1F-FB36, U+FB38-FB3C, U+FB3E, U+FB40-FB41, U+FB43-FB44, U+FB46-FB4F;
+}
+@font-face {
+    font-family: "Heebo";
+    src: url("/fonts/heebo/Heebo-latin.woff2") format("woff2");
+    font-weight: 300 900;
+    font-display: swap;
+    font-style: normal;
+    unicode-range: U+0020-007E, U+00A0-00AC, U+00AE-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2212, U+2215;
+}
+@font-face {
+    font-family: "Assistant";
+    src: url("/fonts/assistant/Assistant-hebrew.woff2") format("woff2");
+    font-weight: 300 800;
+    font-display: swap;
+    font-style: normal;
+    unicode-range: U+0307-0308, U+05B0-05BC, U+05BE-05C3, U+05C7, U+05D0-05EA, U+05F3-05F4, U+200E-2010, U+20AA, U+25CC, U+FB2A-FB36, U+FB38-FB3C, U+FB3E, U+FB40-FB41, U+FB43-FB44, U+FB46-FB4B;
+}
+@font-face {
+    font-family: "Assistant";
+    src: url("/fonts/assistant/Assistant-latin.woff2") format("woff2");
+    font-weight: 300 800;
+    font-display: swap;
+    font-style: normal;
+    unicode-range: U+0020-007E, U+00A0-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2212, U+2215;
+}
+@font-face {
+    font-family: "Noto Sans Hebrew";
+    src: url("/fonts/noto-sans-hebrew/NotoSansHebrew-hebrew.woff2") format("woff2");
+    font-weight: 300 900;
+    font-display: swap;
+    font-style: normal;
+    unicode-range: U+0307-0308, U+0591-05C7, U+05D0-05EA, U+05EF-05F4, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB36, U+FB38-FB3C, U+FB3E, U+FB40-FB41, U+FB43-FB44, U+FB46-FB4F;
+}
+@font-face {
+    font-family: "Noto Sans Hebrew";
+    src: url("/fonts/noto-sans-hebrew/NotoSansHebrew-latin.woff2") format("woff2");
+    font-weight: 300 900;
+    font-display: swap;
+    font-style: normal;
+    unicode-range: U+0020-007E, U+00A0-00A3, U+00A5, U+00A7-00AB, U+00AE-00B0, U+00B4, U+00B6-00B8, U+00BA-00BB, U+00BF-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+20AC, U+2122, U+2212;
+}
+@font-face {
+    font-family: "Frank Ruhl Libre";
+    src: url("/fonts/frank-ruhl-libre/FrankRuhlLibre-hebrew.woff2") format("woff2");
+    font-weight: 300 900;
+    font-display: swap;
+    font-style: normal;
+    unicode-range: U+0307-0308, U+05B0-05C3, U+05C7, U+05D0-05EA, U+05F0-05F4, U+200C-200D, U+20AA, U+FB1D, U+FB1F-FB28, U+FB2A-FB36, U+FB38-FB3C, U+FB3E, U+FB40-FB41, U+FB43-FB44, U+FB46-FB4F;
+}
+@font-face {
+    font-family: "Frank Ruhl Libre";
+    src: url("/fonts/frank-ruhl-libre/FrankRuhlLibre-latin.woff2") format("woff2");
+    font-weight: 300 900;
+    font-display: swap;
+    font-style: normal;
+    unicode-range: U+0020-007E, U+00A0-00AC, U+00AE-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+2002, U+2009, U+200B, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2212, U+FEFF;
+}
+
+/*
+ * More form fonts, added with the organization brand: IBM Plex Sans Hebrew and
+ * Miriam Libre (sans), David Libre and Noto Serif Hebrew (serif), and Fredoka
+ * (rounded). Same rules as above: Google Fonts' own Hebrew and Latin subsets,
+ * each declared with its file's real cmap. IBM Plex Sans Hebrew and David
+ * Libre are static faces, so each weight the form and the PDF draw is its own
+ * file (David Libre has no 600; the browser takes the 700 for it).
+ */
+@font-face {
+    font-family: "IBM Plex Sans Hebrew";
+    src: url("/fonts/ibm-plex-sans-hebrew/IBMPlexSansHebrew-400-hebrew.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+    unicode-range: U+0307-0308, U+05B0-05BC, U+05BE-05BF, U+05C1-05C2, U+05D0-05EA, U+05F0-05F4, U+20AA, U+FB1F-FB20, U+FB2A-FB36, U+FB38-FB3C, U+FB3E, U+FB40-FB41, U+FB43-FB44, U+FB46-FB4F;
+}
+@font-face {
+    font-family: "IBM Plex Sans Hebrew";
+    src: url("/fonts/ibm-plex-sans-hebrew/IBMPlexSansHebrew-400-latin.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+    unicode-range: U+0020-007E, U+00A0-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0300-0301, U+0303-0304, U+0308, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215;
+}
+@font-face {
+    font-family: "IBM Plex Sans Hebrew";
+    src: url("/fonts/ibm-plex-sans-hebrew/IBMPlexSansHebrew-500-hebrew.woff2") format("woff2");
+    font-weight: 500;
+    font-display: swap;
+    font-style: normal;
+    unicode-range: U+0307-0308, U+05B0-05BC, U+05BE-05BF, U+05C1-05C2, U+05D0-05EA, U+05F0-05F4, U+20AA, U+FB1F-FB20, U+FB2A-FB36, U+FB38-FB3C, U+FB3E, U+FB40-FB41, U+FB43-FB44, U+FB46-FB4F;
+}
+@font-face {
+    font-family: "IBM Plex Sans Hebrew";
+    src: url("/fonts/ibm-plex-sans-hebrew/IBMPlexSansHebrew-500-latin.woff2") format("woff2");
+    font-weight: 500;
+    font-display: swap;
+    font-style: normal;
+    unicode-range: U+0020-007E, U+00A0-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0300-0301, U+0303-0304, U+0308, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215;
+}
+@font-face {
+    font-family: "IBM Plex Sans Hebrew";
+    src: url("/fonts/ibm-plex-sans-hebrew/IBMPlexSansHebrew-600-hebrew.woff2") format("woff2");
+    font-weight: 600;
+    font-display: swap;
+    font-style: normal;
+    unicode-range: U+0307-0308, U+05B0-05BC, U+05BE-05BF, U+05C1-05C2, U+05D0-05EA, U+05F0-05F4, U+20AA, U+FB1F-FB20, U+FB2A-FB36, U+FB38-FB3C, U+FB3E, U+FB40-FB41, U+FB43-FB44, U+FB46-FB4F;
+}
+@font-face {
+    font-family: "IBM Plex Sans Hebrew";
+    src: url("/fonts/ibm-plex-sans-hebrew/IBMPlexSansHebrew-600-latin.woff2") format("woff2");
+    font-weight: 600;
+    font-display: swap;
+    font-style: normal;
+    unicode-range: U+0020-007E, U+00A0-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0300-0301, U+0303-0304, U+0308, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215;
+}
+@font-face {
+    font-family: "IBM Plex Sans Hebrew";
+    src: url("/fonts/ibm-plex-sans-hebrew/IBMPlexSansHebrew-700-hebrew.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+    unicode-range: U+0307-0308, U+05B0-05BC, U+05BE-05BF, U+05C1-05C2, U+05D0-05EA, U+05F0-05F4, U+20AA, U+FB1F-FB20, U+FB2A-FB36, U+FB38-FB3C, U+FB3E, U+FB40-FB41, U+FB43-FB44, U+FB46-FB4F;
+}
+@font-face {
+    font-family: "IBM Plex Sans Hebrew";
+    src: url("/fonts/ibm-plex-sans-hebrew/IBMPlexSansHebrew-700-latin.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+    unicode-range: U+0020-007E, U+00A0-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0300-0301, U+0303-0304, U+0308, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215;
+}
+@font-face {
+    font-family: "Miriam Libre";
+    src: url("/fonts/miriam-libre/MiriamLibre-hebrew.woff2") format("woff2");
+    font-weight: 400 700;
+    font-display: swap;
+    font-style: normal;
+    unicode-range: U+0307-0308, U+05B0-05BC, U+05BE, U+05C1-05C2, U+05C7, U+05D0-05EA, U+05F3-05F4, U+20AA, U+FB2A-FB36, U+FB38-FB3C, U+FB3E, U+FB40-FB41, U+FB43-FB44, U+FB46-FB4B;
+}
+@font-face {
+    font-family: "Miriam Libre";
+    src: url("/fonts/miriam-libre/MiriamLibre-latin.woff2") format("woff2");
+    font-weight: 400 700;
+    font-display: swap;
+    font-style: normal;
+    unicode-range: U+0020-007E, U+00A0-00AC, U+00AE-00FF, U+0102, U+0131, U+0152-0153, U+02C6, U+02DA, U+0300-0301, U+0303-0304, U+0308, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2212, U+2215;
+}
+@font-face {
+    font-family: "David Libre";
+    src: url("/fonts/david-libre/DavidLibre-400-hebrew.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+    unicode-range: U+0307-0308, U+05B0-05BC, U+05BE-05C7, U+05D0-05EA, U+05F0-05F4, U+200C-200F, U+20AA, U+25CC, U+FB1D, U+FB1F-FB36, U+FB38-FB3C, U+FB3E, U+FB40-FB41, U+FB43-FB44, U+FB46-FB4F;
+}
+@font-face {
+    font-family: "David Libre";
+    src: url("/fonts/david-libre/DavidLibre-400-latin.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+    unicode-range: U+0020-007E, U+00A0-00A5, U+00A7-00AC, U+00AE-00B1, U+00B4, U+00B6-00B8, U+00BA-00BB, U+00BF-00FF, U+0102, U+0131, U+0152-0153, U+02BC, U+02C6, U+02DA, U+02DC, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+20AC, U+2122, U+2212;
+}
+@font-face {
+    font-family: "David Libre";
+    src: url("/fonts/david-libre/DavidLibre-500-hebrew.woff2") format("woff2");
+    font-weight: 500;
+    font-display: swap;
+    font-style: normal;
+    unicode-range: U+0307-0308, U+05B0-05BC, U+05BE-05C7, U+05D0-05EA, U+05F0-05F4, U+200C-200F, U+20AA, U+25CC, U+FB1D, U+FB1F-FB36, U+FB38-FB3C, U+FB3E, U+FB40-FB41, U+FB43-FB44, U+FB46-FB4F;
+}
+@font-face {
+    font-family: "David Libre";
+    src: url("/fonts/david-libre/DavidLibre-500-latin.woff2") format("woff2");
+    font-weight: 500;
+    font-display: swap;
+    font-style: normal;
+    unicode-range: U+0020-007E, U+00A0-00A5, U+00A7-00AC, U+00AE-00B1, U+00B4, U+00B6-00B8, U+00BA-00BB, U+00BF-00FF, U+0102, U+0131, U+0152-0153, U+02BC, U+02C6, U+02DA, U+02DC, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+20AC, U+2122, U+2212;
+}
+@font-face {
+    font-family: "David Libre";
+    src: url("/fonts/david-libre/DavidLibre-700-hebrew.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+    unicode-range: U+0307-0308, U+05B0-05BC, U+05BE-05C7, U+05D0-05EA, U+05F0-05F4, U+200C-200F, U+20AA, U+25CC, U+FB1D, U+FB1F-FB36, U+FB38-FB3C, U+FB3E, U+FB40-FB41, U+FB43-FB44, U+FB46-FB4F;
+}
+@font-face {
+    font-family: "David Libre";
+    src: url("/fonts/david-libre/DavidLibre-700-latin.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+    unicode-range: U+0020-007E, U+00A0-00A5, U+00A7-00AC, U+00AE-00B1, U+00B4, U+00B6-00B8, U+00BA-00BB, U+00BF-00FF, U+0102, U+0131, U+0152-0153, U+02BC, U+02C6, U+02DA, U+02DC, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+20AC, U+2122, U+2212;
+}
+@font-face {
+    font-family: "Noto Serif Hebrew";
+    src: url("/fonts/noto-serif-hebrew/NotoSerifHebrew-hebrew.woff2") format("woff2");
+    font-weight: 300 900;
+    font-display: swap;
+    font-style: normal;
+    unicode-range: U+0307-0308, U+0591-05C7, U+05D0-05EA, U+05EF-05F4, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB36, U+FB38-FB3C, U+FB3E, U+FB40-FB41, U+FB43-FB44, U+FB46-FB4F;
+}
+@font-face {
+    font-family: "Noto Serif Hebrew";
+    src: url("/fonts/noto-serif-hebrew/NotoSerifHebrew-latin.woff2") format("woff2");
+    font-weight: 300 900;
+    font-display: swap;
+    font-style: normal;
+    unicode-range: U+0020-007E, U+00A0-00A3, U+00A5, U+00A7-00AB, U+00AE-00B0, U+00B4, U+00B6-00B8, U+00BA-00BB, U+00BF-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+0300-0301, U+0303-0304, U+0308, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+20AC, U+2122, U+2212;
+}
+@font-face {
+    font-family: "Fredoka";
+    src: url("/fonts/fredoka/Fredoka-hebrew.woff2") format("woff2");
+    font-weight: 300 700;
+    font-display: swap;
+    font-style: normal;
+    unicode-range: U+0307-0308, U+05B0-05BC, U+05BE-05BF, U+05C1-05C2, U+05C7, U+05D0-05EA, U+05F3-05F4, U+20AA, U+FB2A-FB36, U+FB38-FB3C, U+FB3E, U+FB40-FB41, U+FB43-FB44, U+FB46-FB4B;
+}
+@font-face {
+    font-family: "Fredoka";
+    src: url("/fonts/fredoka/Fredoka-latin.woff2") format("woff2");
+    font-weight: 300 700;
+    font-display: swap;
+    font-style: normal;
+    unicode-range: U+0020-007E, U+00A0-00AC, U+00AE-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+0300-0301, U+0303-0304, U+0308, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2212;
+}

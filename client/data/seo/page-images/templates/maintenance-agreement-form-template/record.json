@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "path": "/templates/maintenance-agreement-form-template",
+  "inputs": {
+    "content": "5c70d453059f",
+    "page": "89a37621d714",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/templates/maintenance-agreement-form-template.c3d782289f1d.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 82382,
+    "sourceType": "composite",
+    "alt": "הסכם שירות ותחזוקה תקופתית. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון."
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "הסכם שירות ותחזוקה תקופתית. בתחילת הטופס יש רק טקסט, והשדות מופיעים בהמשך",
+      "caption": "כך נראה הטופס \"הסכם שירות ותחזוקה תקופתית\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/maintenance-agreement-form-template-phone-390.ead3b1ca2e6e.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 25558
+        },
+        {
+          "src": "/img/figures/templates/maintenance-agreement-form-template-phone-390.4c7928ab70cb.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 41708
+        },
+        {
+          "src": "/img/figures/templates/maintenance-agreement-form-template-phone-780.9cc82bcf2eeb.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 36781
+        },
+        {
+          "src": "/img/figures/templates/maintenance-agreement-form-template-phone-780.cf9ab4e90e36.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 89454
+        }
+      ]
+    }
+  ]
+}

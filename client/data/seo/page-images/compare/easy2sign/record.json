@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/compare/easy2sign",
+  "inputs": {
+    "content": "7bcfd8e290bc",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/compare/easy2sign.71cdedb97c64.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 42876,
+    "sourceType": "digitalCreation",
+    "alt": "Formy מול easy2sign. מה נספר במכסה, טופס קליטה מול מסמך מוכן ומתי להישאר עם easy2sign. השוואה של Formy."
+  },
+  "figures": []
+}

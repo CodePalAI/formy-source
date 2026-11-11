@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "path": "/blog/rental-agreement-guide",
+  "inputs": {
+    "content": "fda6401ef36d",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/blog/rental-agreement-guide.646aa86da9ac.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 58695,
+    "sourceType": "composite",
+    "alt": "נספח הארכת חוזה שכירות: מה חייב להופיע. מדריך בבלוג של Formy, עם צילום מסך של התבנית \"נספח הארכת חוזה שכירות\" בטלפון."
+  },
+  "figures": [
+    {
+      "id": "cover",
+      "alt": "נספח הארכת חוזה שכירות: מה חייב להופיע. מדריך בבלוג של Formy, עם צילום מסך של התבנית \"נספח הארכת חוזה שכירות\" בטלפון.",
+      "width": 1200,
+      "height": 630,
+      "sourceType": "composite",
+      "files": [
+        {
+          "src": "/img/figures/blog/rental-agreement-guide-cover-480.6d00df4f5425.avif",
+          "type": "image/avif",
+          "width": 480,
+          "height": 252,
+          "bytes": 6799
+        },
+        {
+          "src": "/img/figures/blog/rental-agreement-guide-cover-480.be9bc1820a9d.webp",
+          "type": "image/webp",
+          "width": 480,
+          "height": 252,
+          "bytes": 10454
+        },
+        {
+          "src": "/img/figures/blog/rental-agreement-guide-cover-800.409fd84e7c9c.avif",
+          "type": "image/avif",
+          "width": 800,
+          "height": 420,
+          "bytes": 11342
+        },
+        {
+          "src": "/img/figures/blog/rental-agreement-guide-cover-800.111cfd688046.webp",
+          "type": "image/webp",
+          "width": 800,
+          "height": 420,
+          "bytes": 18558
+        },
+        {
+          "src": "/img/figures/blog/rental-agreement-guide-cover-1200.f61b46a52c71.avif",
+          "type": "image/avif",
+          "width": 1200,
+          "height": 630,
+          "bytes": 14428
+        },
+        {
+          "src": "/img/figures/blog/rental-agreement-guide-cover-1200.2e5084cbdc69.webp",
+          "type": "image/webp",
+          "width": 1200,
+          "height": 630,
+          "bytes": 29570
+        }
+      ]
+    }
+  ]
+}

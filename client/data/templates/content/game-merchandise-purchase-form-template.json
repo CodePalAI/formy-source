@@ -1,0 +1,363 @@
+{
+  "schema": 1,
+  "he": {
+    "name": "תבנית לטופס רכישת מרצ' גיימינג",
+    "short_description": "אפשרו למעריצים להזמין חולצות, קפוצ'ונים, כובעים וספלים בטופס שמרכז פרטי משלוח, כמויות וקודי הנחה במקום אחד מסודר.",
+    "seo_title": "טופס הזמנת מרצ' גיימינג בעברית — תבנית חינם | Formy",
+    "seo_description": "תבנית חינם לטופס הזמנת מרצ' גיימינג בעברית: בחירת פריט, כמות, פרטי משלוח וקוד הנחה במקום אחד. כולל מדריך הקמה, השוואה לערוצי מכירה ושאלות נפוצות.",
+    "description": "<h1>טופס הזמנת מרצ' גיימינג</h1><p>טופס הזמנת מרצ' גיימינג הוא הדרך המסודרת לאפשר למעריצים, לקהילה וללקוחות להזמין חולצות, קפוצ'ונים, כובעים, ספלים ומוצרים ממותגים נוספים במקום אחד ברור. במקום לרדוף אחרי הזמנות שמגיעות בהודעות פרטיות, בתגובות ברשתות החברתיות או בגיליון ידני שקל לאבד, מתקבל טופס אחד ומתועד שמרכז את הפריט המבוקש, הכמות, כתובת המשלוח, האימייל וקוד ההנחה. התבנית מתאימה למפתחי משחקים, סטודיואים, חנויות מרצ', יוצרי תוכן, סטרימרים, קבוצות אי-ספורט ומארגני טורנירים שרוצים למכור מרצ' בעברית בלי לבנות תהליך הזמנה מאפס. בעמוד הזה תמצאו הסבר מלא, שדות מומלצים, השוואה לערוצי מכירה אחרים ושאלות נפוצות.</p><h2 id=\"game-merch-what-is\">מה זה טופס הזמנת מרצ' גיימינג</h2><p>טופס הזמנת מרצ' הוא טופס מכירה דיגיטלי שבו הקונה בוחר פריט, מציין כמות וממלא את פרטי המשלוח שלו כדי שתוכלו לעבד את ההזמנה ולשלוח אליו את המוצר. הוא מוכר גם בשמות טופס מכירת מרצ', טופס הזמנת מוצרים ממותגים, טופס הזמנה לחנות מרצ' או טופס איסוף הזמנות, וכולם מתארים את אותו צורך - להפוך עניין של מעריץ בקנייה לפרטי הזמנה מלאים ומסודרים. בניגוד לחנות אונליין מלאה שדורשת הקמה ארוכה, טופס הזמנה אפשר להשיק תוך דקות, מה שהופך אותו מושלם להשקות מוגבלות בזמן, למכירות סביב טורניר או לבדיקת ביקוש לפני הזמנת מלאי.</p><h2 id=\"game-merch-when-to-use\">מתי ולמה כדאי להשתמש בטופס</h2><p>כדאי להשתמש בטופס כשאתם משיקים קולקציית מרצ' חדשה, פותחים מכירה מיוחדת סביב טורניר, אירוע קהילה או השקת משחק, מפעילים קמפיין pre-order לפני ייצור, או רוצים לבדוק ביקוש למוצר לפני שאתם מתחייבים על כמויות. טופס מסודר מצמצם חיכוך, אוסף את כל פרטי ההזמנה מראש, ומשדר חוויית קנייה מקצועית ואמינה יותר - גם כשמדובר במכירה קטנה של מותג קהילתי. אפשר לחבר אותו ל<a href=\"/features/email-notifications\">התראות אימייל אוטומטיות</a> כדי שכל הזמנה תגיע אליכם מיד, ולשלב <a href=\"/features/conditional-logic\">לוגיקה מותנית</a> שמציגה שדה קוד הנחה רק למי שסימן שיש לו קוד.</p><h2 id=\"game-merch-fields\">אילו שדות חשוב לכלול</h2><p>טופס הזמנת מרצ' טוב צריך לכלול שם מלא, כתובת אימייל לאישור הזמנה, כתובת מלאה למשלוח (רחוב, עיר ומיקוד), בחירת פריט, כמות וקוד הנחה במידת הצורך. למוצרי לבוש כמו חולצות וקפוצ'ונים התבנית שואלת גם על מידה (S, M, L, XL), כדי למנוע פניות חוזרות והחזרות. אפשר גם להוסיף שדה צבע, הערות מיוחדות להזמנה, והסכמה לתנאי המשלוח. אם אתם גובים תשלום מראש, שימו קישור לעמוד התשלום שלכם בהודעת התודה, או ממסלול לייט הפנו אליו אוטומטית אחרי השליחה (ראו <a href=\"/features/payment-forms\">טפסי תשלום</a>). אפשר גם להשתמש ב<a href=\"/features/conditional-logic\">לוגיקה מותנית</a> כדי להציג שדות רלוונטיים בלבד לפי הפריט שנבחר.</p><h2 id=\"game-merch-products\">אילו מוצרי מרצ' אפשר למכור</h2><p>התבנית גמישה ומתאימה למגוון רחב של מוצרים ממותגים: חולצות טי וחולצות פולו, קפוצ'ונים וטרנינגים, כובעים וביני, ספלים ובקבוקי מים, מאוס-פדים וכריות גיימינג, מדבקות ופוסטרים, פין-בקלים ומחזיקי מפתחות, ואפילו מהדורות אספנים מוגבלות. כדי שכל פריט יוצג בבירור, מומלץ לתת לכל אופציה שם ברור בשדה בחירת הפריט, ולשקול טופס נפרד או <a href=\"/features/conditional-logic\">לוגיקה מותנית</a> כשיש קטגוריות מוצר רבות עם וריאציות שונות של מידה וצבע.</p><h2 id=\"game-merch-vs-channels\">טופס הזמנה מול הודעות, תגובות וגיליון</h2><p>הרבה מותגי גיימינג קטנים אוספים הזמנות דרך הודעות פרטיות, תגובות בפוסט או גיליון משותף - וזה נשבר מהר ברגע שיש יותר מכמה הזמנות. הטבלה הבאה מסכמת את ההבדל:</p><div style=\"overflow-x:auto;margin:1rem 0\"><table style=\"width:100%;border-collapse:collapse;font-size:0.9rem;text-align:right\" dir=\"rtl\"><thead><tr style=\"background:#0f766e;color:#fff\"><th style=\"padding:0.6rem;border:1px solid #cbd5e1\">יכולת</th><th style=\"padding:0.6rem;border:1px solid #cbd5e1\">הודעות / תגובות</th><th style=\"padding:0.6rem;border:1px solid #cbd5e1\">גיליון ידני</th><th style=\"padding:0.6rem;border:1px solid #cbd5e1\">טופס Formy</th></tr></thead><tbody><tr><td style=\"padding:0.6rem;border:1px solid #e2e8f0\">ריכוז כל ההזמנות במקום אחד</td><td style=\"padding:0.6rem;border:1px solid #e2e8f0\"><span style=\"color:#b91c1c;font-weight:700\">לא</span> מפוזר</td><td style=\"padding:0.6rem;border:1px solid #e2e8f0\"><span style=\"color:#b45309;font-weight:700\">חלקי</span> חלקי</td><td style=\"padding:0.6rem;border:1px solid #e2e8f0\"><span style=\"color:#0f766e;font-weight:700\">כן</span> מלא</td></tr><tr style=\"background:#f8fafc\"><td style=\"padding:0.6rem;border:1px solid #e2e8f0\">פרטי משלוח מלאים ומובנים</td><td style=\"padding:0.6rem;border:1px solid #e2e8f0\"><span style=\"color:#b91c1c;font-weight:700\">לא</span></td><td style=\"padding:0.6rem;border:1px solid #e2e8f0\"><span style=\"color:#b45309;font-weight:700\">חלקי</span></td><td style=\"padding:0.6rem;border:1px solid #e2e8f0\"><span style=\"color:#0f766e;font-weight:700\">כן</span></td></tr><tr><td style=\"padding:0.6rem;border:1px solid #e2e8f0\">אישור הזמנה אוטומטי במייל</td><td style=\"padding:0.6rem;border:1px solid #e2e8f0\"><span style=\"color:#b91c1c;font-weight:700\">לא</span></td><td style=\"padding:0.6rem;border:1px solid #e2e8f0\"><span style=\"color:#b91c1c;font-weight:700\">לא</span></td><td style=\"padding:0.6rem;border:1px solid #e2e8f0\"><span style=\"color:#0f766e;font-weight:700\">כן</span></td></tr><tr style=\"background:#f8fafc\"><td style=\"padding:0.6rem;border:1px solid #e2e8f0\">חוויה מקצועית במובייל</td><td style=\"padding:0.6rem;border:1px solid #e2e8f0\"><span style=\"color:#b45309;font-weight:700\">חלקי</span></td><td style=\"padding:0.6rem;border:1px solid #e2e8f0\"><span style=\"color:#b91c1c;font-weight:700\">לא</span></td><td style=\"padding:0.6rem;border:1px solid #e2e8f0\"><span style=\"color:#0f766e;font-weight:700\">כן</span></td></tr><tr><td style=\"padding:0.6rem;border:1px solid #e2e8f0\">מעקב כמויות וניתוח הזמנות</td><td style=\"padding:0.6rem;border:1px solid #e2e8f0\"><span style=\"color:#b91c1c;font-weight:700\">לא</span></td><td style=\"padding:0.6rem;border:1px solid #e2e8f0\"><span style=\"color:#b45309;font-weight:700\">חלקי</span></td><td style=\"padding:0.6rem;border:1px solid #e2e8f0\"><span style=\"color:#0f766e;font-weight:700\">כן</span></td></tr></tbody></table></div><h2 id=\"game-merch-conversion\">איך בונים טופס הזמנה שקל להשלים</h2><p>טופס הזמנה הוא בעצם תהליך checkout מקוצר, ולכן אותם כללים חלים עליו: שמרו על טופס קצר וברור, בקשו רק את מה שצריך כדי לשלוח את ההזמנה, הציגו את המחיר ואת עלות המשלוח לפני השליחה, ואל תכריחו את הקונה לפתוח חשבון. אם התשלום נעשה בעמוד נפרד, כתבו בטופס שאחרי השליחה הקונה יעבור לתשלום, כדי שלא יופתע.</p><h2 id=\"game-merch-by-audience\">טופס מרצ' לפי סוג הקהל</h2><p>אפשר להתאים את הטופס לכל סוג של מוכר מרצ': <strong>מפתחי משחקים וסטודיואים</strong> שמשיקים מרצ' לצד משחק חדש; <strong>סטרימרים ויוצרי תוכן</strong> שמוכרים פריטים ממותגים לקהל העוקבים; <strong>קבוצות אי-ספורט</strong> שמוכרות חולצות ומדים לאוהדים; <strong>קהילות וארגוני גיימינג</strong> שמפעילים חנות מרצ' לחברים; ו<strong>מארגני טורנירים ואירועים</strong> שמוכרים מרצ' ממותג לאירוע. בכל מקרה, אפשר להוסיף את הטופס לאתר או לעמוד הנחיתה בעזרת <a href=\"/features/embed-forms\">הטמעת טפסים</a>, ולנהל את כל ההזמנות במקום אחד.</p><h2 id=\"game-merch-mistakes\">טעויות נפוצות בטופס הזמנת מרצ'</h2><p>הטעויות שהכי פוגעות במכירות מרצ' הן: היעדר שדה מידה למוצרי לבוש (שמוביל להחזרות ולפניות חוזרות), טופס ארוך מדי שמבקש פרטים מיותרים, היעדר אישור הזמנה אוטומטי שמשאיר את הקונה בחוסר ודאות, חוסר תמיכה במובייל למרות שרוב הגולשים בגיימינג מגיעים מהנייד, ואי-איסוף כתובת משלוח מלאה שמעכב את המשלוח. טופס מסודר בעברית עם <a href=\"/features/conditional-logic\">לוגיקה מותנית</a> ו<a href=\"/features/email-notifications\">אישור אוטומטי</a> פותר את רובן.</p><h2 id=\"game-merch-why-formy\">התאמות ותבניות קשורות</h2><p>אפשר להוסיף <a href=\"/features/conditional-logic\">לוגיקה מותנית</a> לבחירת מידה וצבע, <a href=\"/features/embed-forms\">להטמיע</a> את הטופס באתר, ולשלוח את הקונה לעמוד התשלום שלכם אחרי ההזמנה. רוצים להתחיל מטופס מכירה כללי? עברו ל<a href=\"/solutions/online-form-builder\">בונה הטפסים המקוון</a> או ראו עוד <a href=\"/templates/types/order_forms\">תבניות טופסי הזמנה</a>.</p>",
+    "questions": [
+      {
+        "question": "מתי כדאי להשתמש בטופס הזמנת מרצ' גיימינג כזה?",
+        "answer": "כדאי להשתמש בו כשאתם משיקים קולקציית מרצ', פותחים מכירה לטורניר או לאירוע קהילה, מפעילים קמפיין הזמנה מוקדמת (pre-order), או רוצים לבדוק ביקוש למוצר לפני הזמנת מלאי. כך אפשר לאסוף את כל פרטי ההזמנה מראש ולמנוע בלבול בהתכתבויות ידניות."
+      },
+      {
+        "question": "אילו פרטים חשוב לאסוף בטופס הזמנה למרצ'?",
+        "answer": "מומלץ לאסוף שם מלא, כתובת אימייל, כתובת מלאה למשלוח (רחוב, עיר ומיקוד), בחירת פריט, כמות וקוד הנחה במידת הצורך. למוצרי לבוש התבנית שואלת גם על מידה, ואפשר להוסיף שדה צבע. כאשר כל המידע נאסף בפעם אחת, קל יותר לעבד הזמנות, לשלוח אישור ולהמשיך לשלב הגבייה או המשלוח בלי השלמות מיותרות."
+      },
+      {
+        "question": "האם כדאי להוסיף שדה בחירת מידה למוצרי לבוש?",
+        "answer": "כן, מאוד. היעדר שדה מידה הוא אחת הטעויות הנפוצות ביותר במכירת חולצות וקפוצ'ונים, והוא מוביל להחזרות, להחלפות ולפניות חוזרות. התבנית מציגה שדה מידה (S, M, L, XL) למי שבחר חולצה או קפוצ'ון. הוסיפו מידות או שדה צבע לפי הצורך, כדי לקבל הזמנה מדויקת כבר בפעם הראשונה."
+      },
+      {
+        "question": "למי התבנית הזו מתאימה במיוחד?",
+        "answer": "התבנית מתאימה למפתחי משחקים, סטודיואים, חנויות מרצ', קהילות גיימינג, סטרימרים, יוצרי תוכן, קבוצות אי-ספורט ומארגני אירועים שרוצים למכור חולצות, קפוצ'ונים, כובעים, ספלים או מוצרים ממותגים נוספים בצורה מסודרת ונעימה יותר לקונים."
+      },
+      {
+        "question": "אפשר לגבות תשלום ולחבר את הטופס לאתר?",
+        "answer": "את הטופס אפשר להטמיע בעמוד הנחיתה או באתר, ולהוסיף לוגיקה מותנית שמציגה שדות לפי הפריט שנבחר. את התשלום עצמו גובים בעמוד התשלום שלכם: שימו אליו קישור בהודעת התודה, או ממסלול לייט הפנו אליו אוטומטית אחרי השליחה."
+      }
+    ],
+    "structure": {
+      "layout_rtl": true,
+      "title": "טופס רכישת מרצ' גיימינג",
+      "description": "<p>מלאו את הפרטים כדי לבחור פריט, כמות וכתובת משלוח, ולקבל אישור הזמנה מסודר למייל.</p>",
+      "submit_button_text": "שליחת ההזמנה",
+      "re_fill_button_text": "הזמנת פריט נוסף",
+      "submitted_text": "<p>תודה, ההזמנה התקבלה בהצלחה. נשלח אישור לכתובת האימייל שלכם ונעדכן אתכם לגבי השלבים הבאים.</p>",
+      "properties": [
+        {
+          "id": "3571964c-aa49-470d-9281-c4fa9b593cbd",
+          "type": "nf-text",
+          "name": "כותרת הטופס",
+          "align": "right",
+          "content": "<h1>טופס רכישת מרצ' גיימינג</h1><p>בחרו את הפריט שתרצו להזמין, הזינו פרטי משלוח ואישור, והשלימו את ההזמנה בצורה מהירה ומסודרת.</p>"
+        },
+        {
+          "id": "f92e887b-e93a-4bf0-9a5a-2e359ba36584",
+          "type": "text",
+          "required": true,
+          "name": "שם מלא",
+          "placeholder": "למשל: נועה כהן"
+        },
+        {
+          "id": "2f2fc891-f5b9-40ce-a747-c7a98d673c8a",
+          "type": "email",
+          "required": true,
+          "name": "כתובת אימייל",
+          "help": "נשלח לכתובת הזו אישור הזמנה ועדכונים על המשך הטיפול.",
+          "placeholder": "name@example.com"
+        },
+        {
+          "id": "1b7312c4-0742-4bfe-8bb6-c21cedc5fc53",
+          "type": "text",
+          "required": true,
+          "name": "כתובת למשלוח",
+          "placeholder": "למשל: רחוב הרצל 12"
+        },
+        {
+          "id": "1f2c1539-625b-404f-98ff-39784b621c44",
+          "type": "text",
+          "required": true,
+          "name": "עיר",
+          "placeholder": "למשל: תל אביב"
+        },
+        {
+          "id": "413aa1cb-ecde-4e2e-93c5-6e5ad2126acc",
+          "type": "text",
+          "required": true,
+          "name": "מיקוד",
+          "placeholder": "למשל: 6100001"
+        },
+        {
+          "id": "39cfc0a4-d82b-40be-a665-fbafbe1b4848",
+          "type": "select",
+          "required": true,
+          "name": "בחירת פריט",
+          "help": "בחרו את פריט המרצ' שתרצו להזמין.",
+          "select": {
+            "options": [
+              {
+                "name": "חולצת טי"
+              },
+              {
+                "name": "קפוצ'ון"
+              },
+              {
+                "name": "כובע"
+              },
+              {
+                "name": "ספל"
+              }
+            ]
+          }
+        },
+        {
+          "id": "game-merch-size",
+          "type": "select",
+          "required": false,
+          "hidden": true,
+          "without_dropdown": true,
+          "name": "מידה",
+          "logic": {
+            "conditions": {
+              "operatorIdentifier": "or",
+              "children": [
+                {
+                  "identifier": "39cfc0a4-d82b-40be-a665-fbafbe1b4848",
+                  "value": {
+                    "operator": "equals",
+                    "value": "חולצת טי",
+                    "property_meta": {
+                      "id": "39cfc0a4-d82b-40be-a665-fbafbe1b4848",
+                      "type": "select"
+                    }
+                  }
+                },
+                {
+                  "identifier": "39cfc0a4-d82b-40be-a665-fbafbe1b4848",
+                  "value": {
+                    "operator": "equals",
+                    "value": "קפוצ'ון",
+                    "property_meta": {
+                      "id": "39cfc0a4-d82b-40be-a665-fbafbe1b4848",
+                      "type": "select"
+                    }
+                  }
+                }
+              ]
+            },
+            "actions": [
+              "show-block",
+              "require-answer"
+            ]
+          },
+          "select": {
+            "options": [
+              {
+                "id": "game-merch-size-s",
+                "name": "S"
+              },
+              {
+                "id": "game-merch-size-m",
+                "name": "M"
+              },
+              {
+                "id": "game-merch-size-l",
+                "name": "L"
+              },
+              {
+                "id": "game-merch-size-xl",
+                "name": "XL"
+              }
+            ]
+          }
+        },
+        {
+          "id": "f011a875-8903-403e-a4e9-84286fabab70",
+          "type": "number",
+          "required": true,
+          "name": "כמות",
+          "help": "ציינו כמה יחידות תרצו להזמין.",
+          "placeholder": "למשל: 1"
+        },
+        {
+          "id": "292284c7-8383-4148-8583-8ff7ae3cfb74",
+          "type": "checkbox",
+          "required": false,
+          "name": "יש לי קוד הנחה"
+        },
+        {
+          "id": "ee86ea9d-85c6-4123-b62f-4f57e62c3ed4",
+          "type": "text",
+          "required": false,
+          "name": "קוד הנחה",
+          "placeholder": "הזינו קוד הנחה"
+        }
+      ]
+    }
+  },
+  "fallback": {
+    "slug": "game-merchandise-purchase-form-template",
+    "name": "Game Merchandise Purchase Form Template",
+    "short_description": "Sell game merchandise with a structured order form that collects shipping details, product selection, quantity, and discount codes in one place.",
+    "description": "",
+    "image_url": "/img/templates/photo-1511882150382-421056c89033.jpg",
+    "cover_image_url": null,
+    "types": [
+      "order_forms",
+      "payment_forms",
+      "survey_templates"
+    ],
+    "industries": [
+      "entertainment_forms",
+      "ecommerce_forms"
+    ],
+    "related_templates": [],
+    "questions": [
+      {
+        "question": "מתי כדאי להשתמש בטופס רכישת מרצ׳נדייז לגיימינג?",
+        "answer": "כדאי להשתמש בו כשמוכרים חולצות, פוסטרים, אביזרים, קודים, מוצרים ממותגים או פריטי אספנות סביב משחק, קהילה או אירוע גיימינג. הטופס מתאים למכירה ישירה לקהל ישראלי שמגיע מדיסקורד, אתר, רשתות חברתיות או אירוע פיזי."
+      },
+      {
+        "question": "אילו פרטים חשוב לאסוף בהזמנת מרצ׳נדייז?",
+        "answer": "מומלץ לאסוף שם מלא, אימייל, טלפון, מוצר נבחר, מידה או וריאציה, כמות, כתובת משלוח והערות מיוחדות. אם יש מלאי מוגבל או איסוף באירוע, כדאי לציין זאת כבר בטופס כדי למנוע אי-הבנות."
+      },
+      {
+        "question": "למי התבנית הזו מתאימה במיוחד?",
+        "answer": "התבנית מתאימה למפתחי משחקים, קהילות גיימינג, מארגני טורנירים, חנויות אונליין, מותגי אי-ספורט ויוצרים שמוכרים מוצרים לקהל מעריצים. היא טובה במיוחד כאשר רוצים להתחיל למכור מהר בלי להקים חנות מלאה."
+      },
+      {
+        "question": "איך הטופס עוזר לנהל הזמנות בצורה מסודרת?",
+        "answer": "הטופס מרכז את כל ההזמנות בפורמט אחיד, מקטין טעויות במידות ובכתובות, ועוזר להבין מלאי וביקוש. במקום לאסוף הזמנות בהודעות פרטיות, מקבלים רשימה ברורה שנוח להעביר לאריזה, משלוח או שירות לקוחות."
+      },
+      {
+        "question": "למה כדאי לבנות את טופס הרכישה ב-Formy?",
+        "answer": "Formy מאפשרת להקים במהירות טופס רכישה בעברית, להתאים מוצרים ואפשרויות בחירה, ולשתף קישור עם קהילת המשחקים שלכם. כך אפשר לבדוק ביקוש, לאסוף הזמנות ולשמור על חוויית מילוי מקצועית גם במובייל."
+      }
+    ],
+    "structure": {
+      "color": "#64748b",
+      "title": "Game Merchandise Purchase Form",
+      "properties": [
+        {
+          "id": "3571964c-aa49-470d-9281-c4fa9b593cbd",
+          "name": "Title",
+          "type": "nf-text",
+          "align": "left",
+          "content": "<h1>Game Merchandise Purchase Form</h1>"
+        },
+        {
+          "id": "f92e887b-e93a-4bf0-9a5a-2e359ba36584",
+          "help": null,
+          "name": "Name",
+          "type": "text",
+          "hidden": false,
+          "required": true,
+          "placeholder": "John Doe"
+        },
+        {
+          "id": "2f2fc891-f5b9-40ce-a747-c7a98d673c8a",
+          "help": "We will send purchase confirmation to this email.",
+          "name": "Email",
+          "type": "email",
+          "hidden": false,
+          "required": true,
+          "placeholder": "john@example.com"
+        },
+        {
+          "id": "1b7312c4-0742-4bfe-8bb6-c21cedc5fc53",
+          "help": null,
+          "name": "Address",
+          "type": "text",
+          "hidden": false,
+          "required": true,
+          "placeholder": "123 Main Street"
+        },
+        {
+          "id": "1f2c1539-625b-404f-98ff-39784b621c44",
+          "help": null,
+          "name": "City",
+          "type": "text",
+          "hidden": false,
+          "required": true,
+          "placeholder": "Los Angeles"
+        },
+        {
+          "id": "bf243bb8-74ca-4e76-b1f1-6950bd1f3418",
+          "help": null,
+          "name": "State",
+          "type": "text",
+          "hidden": false,
+          "required": true,
+          "placeholder": "California"
+        },
+        {
+          "id": "413aa1cb-ecde-4e2e-93c5-6e5ad2126acc",
+          "help": null,
+          "name": "Zip Code",
+          "type": "text",
+          "hidden": false,
+          "required": true,
+          "placeholder": "90001"
+        },
+        {
+          "id": "39cfc0a4-d82b-40be-a665-fbafbe1b4848",
+          "help": null,
+          "name": "Select Merchandise",
+          "type": "select",
+          "hidden": false,
+          "select": {
+            "options": [
+              {
+                "name": "T-Shirt",
+                "value": "tshirt"
+              },
+              {
+                "name": "Hoodie",
+                "value": "hoodie"
+              },
+              {
+                "name": "Cap",
+                "value": "cap"
+              },
+              {
+                "name": "Mug",
+                "value": "mug"
+              }
+            ]
+          },
+          "required": true,
+          "placeholder": null,
+          "without_dropdown": true
+        },
+        {
+          "id": "f011a875-8903-403e-a4e9-84286fabab70",
+          "help": null,
+          "name": "Quantity",
+          "type": "number",
+          "hidden": false,
+          "required": true,
+          "placeholder": "1"
+        },
+        {
+          "id": "292284c7-8383-4148-8583-8ff7ae3cfb74",
+          "help": null,
+          "name": "Use Discount Code",
+          "type": "checkbox",
+          "hidden": false,
+          "required": false,
+          "placeholder": null
+        },
+        {
+          "id": "ee86ea9d-85c6-4123-b62f-4f57e62c3ed4",
+          "help": null,
+          "name": "Discount Code",
+          "type": "text",
+          "hidden": false,
+          "required": false,
+          "placeholder": "Enter discount code"
+        }
+      ],
+      "description": "<p>Fill out this form to purchase game merchandise.</p>",
+      "re_fillable": false,
+      "use_captcha": false,
+      "redirect_url": null,
+      "submitted_text": "<p>Thank you for your purchase! We will process your order and send a confirmation to your email.</p>",
+      "uppercase_labels": false,
+      "submit_button_text": "Submit",
+      "re_fill_button_text": "Fill Again"
+    }
+  },
+  "local_order": 77
+}

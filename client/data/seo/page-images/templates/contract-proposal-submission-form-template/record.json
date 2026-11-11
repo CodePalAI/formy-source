@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "path": "/templates/contract-proposal-submission-form-template",
+  "inputs": {
+    "content": "fa9a85e3bbad",
+    "page": "e0b570660a30",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/templates/contract-proposal-submission-form-template.36694e88b31e.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 61303,
+    "sourceType": "composite",
+    "alt": "טופס הגשת הצעת חוזה. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון."
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "טופס הגשת הצעת חוזה, עם השדות אימייל עבודה, חברה או ארגון, סוג ההתקשרות המבוקש, יעד לחתימה ועוד",
+      "caption": "כך נראה \"טופס הגשת הצעת חוזה\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/contract-proposal-submission-form-template-phone-390.8721d1654080.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 13955
+        },
+        {
+          "src": "/img/figures/templates/contract-proposal-submission-form-template-phone-390.0fcb32228931.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 21380
+        },
+        {
+          "src": "/img/figures/templates/contract-proposal-submission-form-template-phone-780.22441b3003a2.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 22890
+        },
+        {
+          "src": "/img/figures/templates/contract-proposal-submission-form-template-phone-780.7c43146eeb6e.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 43496
+        }
+      ]
+    }
+  ]
+}

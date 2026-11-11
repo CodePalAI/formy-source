@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/solutions/real-estate-forms",
+  "inputs": {
+    "content": "524174e96cc5",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/solutions/real-estate-forms.8683bbf5ef4f.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 92396,
+    "sourceType": "composite",
+    "alt": "מהפנייה לנכס ועד פרוטוקול המסירה. פתרון של Formy, עם שלוש תבניות בטלפון: \"קליטת פרטי נכס\", \"טופס פניית לקוח ובקשת שירות\" ו\"בדיקת מצב נכס\"."
+  },
+  "figures": []
+}

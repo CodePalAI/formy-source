@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "path": "/templates/employment-confirmation-letter-template",
+  "inputs": {
+    "content": "9511d43b11e3",
+    "page": "d2f5a8ae2c24",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/templates/employment-confirmation-letter-template.66349a5fcef2.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 63463,
+    "sourceType": "composite",
+    "alt": "מכתב אישור העסקה. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון.",
+    "previous": [
+      {
+        "src": "/img/og/templates/employment-confirmation-letter-template.6945cad5c20f.jpg",
+        "bytes": 65253,
+        "until": "2027-05-08"
+      }
+    ]
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "מכתב אישור העסקה, עם השדות שם המעסיק או החברה, מספר ח.פ. או עוסק מורשה, כתובת המעסיק ועוד",
+      "caption": "כך נראה הטופס \"מכתב אישור העסקה\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/employment-confirmation-letter-template-phone-390.277ae5033cff.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 14628
+        },
+        {
+          "src": "/img/figures/templates/employment-confirmation-letter-template-phone-390.4f452038858f.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 21550
+        },
+        {
+          "src": "/img/figures/templates/employment-confirmation-letter-template-phone-780.3be01fbdddff.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 23176
+        },
+        {
+          "src": "/img/figures/templates/employment-confirmation-letter-template-phone-780.5dbec98762b8.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 44634
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "path": "/templates/charitable-program-evaluation-survey-template",
+  "inputs": {
+    "content": "14adbfd191b1",
+    "page": "d211d9d4a436",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/templates/charitable-program-evaluation-survey-template.28777ba56cda.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 60563,
+    "sourceType": "composite",
+    "alt": "סקר הערכת תוכנית חברתית וקהילתית. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון."
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "סקר הערכת תוכנית חברתית, עם השדות שם המשתתף או המשתתפת, גיל, דירוג התוכנית, קבצים מצורפים ועוד",
+      "caption": "כך נראה הטופס \"סקר הערכת תוכנית חברתית\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/charitable-program-evaluation-survey-template-phone-390.ded8908b49f9.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 12935
+        },
+        {
+          "src": "/img/figures/templates/charitable-program-evaluation-survey-template-phone-390.6d8948b45678.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 18604
+        },
+        {
+          "src": "/img/figures/templates/charitable-program-evaluation-survey-template-phone-780.b8d9ebb3aad5.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 19835
+        },
+        {
+          "src": "/img/figures/templates/charitable-program-evaluation-survey-template-phone-780.e1cbfc03af2c.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 37804
+        }
+      ]
+    }
+  ]
+}

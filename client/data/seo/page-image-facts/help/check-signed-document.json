@@ -1,0 +1,32 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/help/check-signed-document",
+    "cover": false,
+    "entry": {
+      "kicker": "מרכז העזרה",
+      "headline": "איך בודקים מסמך שנחתם ב-Formy",
+      "visual": {
+        "shot": "/img/product/signature-record-check-he.jpg",
+        "alt": "תוצאת הבדיקה של הסכם חתום: גיבובי התוכן ויומן הפעולות תואמים, וארבע בדיקות שאומתו",
+        "crop": [
+          0,
+          0,
+          880,
+          560
+        ]
+      }
+    },
+    "names": []
+  },
+  "drawn": {
+    "kicker": "מרכז העזרה",
+    "headline": "איך בודקים מסמך שנחתם ב-Formy"
+  },
+  "lines": {
+    "headline": [
+      "איך בודקים מסמך",
+      "שנחתם ב-Formy"
+    ]
+  }
+}

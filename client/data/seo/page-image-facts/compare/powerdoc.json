@@ -1,0 +1,27 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/compare/powerdoc",
+    "cover": false,
+    "entry": {
+      "kicker": "השוואה",
+      "headline": "Formy מול PowerDoc",
+      "sub": "שליחות מול מסמכים חתומים, תבניות, משתמש נוסף ומתי להישאר עם PowerDoc"
+    },
+    "names": []
+  },
+  "drawn": {
+    "kicker": "השוואה",
+    "headline": "Formy מול PowerDoc",
+    "sub": "שליחות מול מסמכים חתומים, תבניות, משתמש נוסף ומתי להישאר עם PowerDoc"
+  },
+  "lines": {
+    "headline": [
+      "Formy מול PowerDoc"
+    ],
+    "sub": [
+      "שליחות מול מסמכים חתומים, תבניות,",
+      "משתמש נוסף ומתי להישאר עם PowerDoc"
+    ]
+  }
+}

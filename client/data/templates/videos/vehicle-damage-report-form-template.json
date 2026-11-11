@@ -1,0 +1,101 @@
+{
+  "schema": 1,
+  "slug": "vehicle-damage-report-form-template",
+  "version": "5b3d1b48",
+  "recordedAt": "2026-10-19T16:43:20.479Z",
+  "uploadDate": "2026-10-16",
+  "title": "טופס דיווח נזק ותאונה לרכב: מדווחים מהנייד, עם תמונות מהזירה",
+  "description": "סרטון קצר על תבנית טופס דיווח נזק ותאונה לרכב של Formy: פרטי הנהג והרכב, מתי ואיפה זה קרה, חומרת הנזק וצד שלישי, תמונות מהזירה מהנייד ודיווח מסודר עם PDF.",
+  "duration": 47.5,
+  "width": 1280,
+  "height": 720,
+  "media": {
+    "video": "vehicle-damage-report-form-template.5b3d1b48.mp4",
+    "poster": {
+      "jpg": "vehicle-damage-report-form-template.5b3d1b48.jpg",
+      "webp": "vehicle-damage-report-form-template.5b3d1b48.webp",
+      "avif": "vehicle-damage-report-form-template.5b3d1b48.avif"
+    },
+    "captions": "vehicle-damage-report-form-template.5b3d1b48.he.vtt",
+    "bytes": {
+      "video": 3876363,
+      "jpg": 68200,
+      "webp": 28248,
+      "avif": 19099,
+      "captions": 923
+    }
+  },
+  "portrait": null,
+  "chapters": [
+    {
+      "start": 0,
+      "title": "מה זה טופס דיווח נזק"
+    },
+    {
+      "start": 13.4,
+      "title": "מה יש בטופס"
+    },
+    {
+      "start": 24.9,
+      "title": "ממלאים מהנייד, במקום"
+    },
+    {
+      "start": 35.5,
+      "title": "מה מקבלים"
+    }
+  ],
+  "cues": [
+    {
+      "start": 1.67,
+      "end": 7.23,
+      "text": "אחרי תאונה או נזק לרכב, מדווחים בטופס דיווח נזק ותאונה לרכב."
+    },
+    {
+      "start": 7.73,
+      "end": 13.07,
+      "text": "לציי רכב, מוסכים וסוכני ביטוח: הנהג מדווח, ואתם מקבלים."
+    },
+    {
+      "start": 13.57,
+      "end": 17.83,
+      "text": "בפנים: פרטי הנהג והרכב, ומתי ואיפה זה קרה."
+    },
+    {
+      "start": 18.33,
+      "end": 24.57,
+      "text": "וגם: תיאור האירוע, חומרת הנזק, צד שלישי ודוח משטרה."
+    },
+    {
+      "start": 25.37,
+      "end": 29.23,
+      "text": "ממלאים מהנייד, במקום, כולל הפרטים של הצד השני."
+    },
+    {
+      "start": 29.73,
+      "end": 33.53,
+      "text": "מצרפים תמונות של הנזק ושל הזירה, ושולחים."
+    },
+    {
+      "start": 35.97,
+      "end": 40.33,
+      "text": "ואצלכם, כל דיווח מגיע מסודר, עם התמונות."
+    },
+    {
+      "start": 41,
+      "end": 44.07,
+      "text": "וגם כקובץ PDF, להמשך הטיפול."
+    }
+  ],
+  "placement": "after-preview",
+  "youtubeId": "QeFTEMBQ7gY",
+  "placements": [
+    {
+      "where": "/templates/vehicle-damage-report-form-template (own page, TemplateVideo, placement after-preview)",
+      "status": "added",
+      "format": "16:9",
+      "owner": "worker (client/data/templates/videos/vehicle-damage-report-form-template.json) + central TemplateVideo",
+      "reason": "Primary and only home (VOLUME MODE: no placements beyond the template page)"
+    }
+  ],
+  "screenOnly": true
+}

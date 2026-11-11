@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/features/monday-integration",
+  "inputs": {
+    "content": "b48b20f7894c",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/features/monday-integration.65627ab0f4a4.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 51221,
+    "sourceType": "digitalCreation",
+    "alt": "חיבור טופס ל-monday.com דרך מערכת מתווכת. אין מחבר monday מובנה: Webhook או Make, ומיפוי שדות לעמודות בלוח. יכולת של Formy."
+  },
+  "figures": []
+}

@@ -1,0 +1,32 @@
+{
+  "facts": {
+    "name": "תבנית לטופס בקשת גישת רשת",
+    "government": false,
+    "withShot": true,
+    "form": {
+      "title": "טופס בקשת גישת רשת",
+      "formTitle": "טופס בקשת גישת רשת",
+      "labels": [
+        "שם מלא",
+        "כתובת אימייל",
+        "מחלקה",
+        "רמת גישה מבוקשת",
+        "סיבה לבקשת הגישה",
+        "קבצים מצורפים"
+      ],
+      "titleBelowField": false,
+      "introShare": 0.11,
+      "fieldCount": 5,
+      "multiPage": false
+    }
+  },
+  "drawn": {
+    "kicker": "תבנית טופס",
+    "headline": "טופס בקשת גישת רשת"
+  },
+  "lines": {
+    "headline": [
+      "טופס בקשת גישת רשת"
+    ]
+  }
+}

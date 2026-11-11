@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "slug": "vendor-registration-form-template",
+  "intro": "טופס פתיחת ספק אוסף מספק חדש את מה שצריך כדי לשלם לו: שם העסק הרשום ומספר העוסק, אנשי קשר להזמנות ולחשבוניות, תחומי האספקה ופרטי חשבון הבנק. לפני התשלום הראשון בודקים את האישורים שלו באתר רשות המסים ומשווים את פרטי הבנק לאישור מהבנק.",
+  "sources": [
+    {
+      "title": "אישורים לצורך ניכוי מס",
+      "url": "https://taxinfo.taxes.gov.il/gmishurim/firstPage.aspx",
+      "publisher": "רשות המסים בישראל"
+    },
+    {
+      "title": "תקנות מס הכנסה (ניכוי מתשלומים בעד שירותים או נכסים), התשל״ז-1977, תקנות 2, 3 ו-6 (נוסח משולב לא רשמי, עד ק״ת 8104 מ-2018)",
+      "url": "https://he.wikisource.org/wiki/תקנות_מס_הכנסה_(ניכוי_מתשלומים_בעד_שירותים_או_נכסים)",
+      "publisher": "ויקיטקסט",
+      "accessed": "2026-11-06"
+    },
+    {
+      "title": "צו מס הכנסה (קביעת תשלומים בעד שירותים או נכסים כהכנסה), התשל״ז-1977, סעיף 1 (נוסח משולב לא רשמי, עד ק״ת 8336 מ-2020)",
+      "url": "https://he.wikisource.org/wiki/צו_מס_הכנסה_(קביעת_תשלומים_בעד_שירותים_או_נכסים_כהכנסה)",
+      "publisher": "ויקיטקסט",
+      "accessed": "2026-11-07"
+    },
+    {
+      "title": "חוק הגנת הפרטיות, התשמ״א-1981, סעיפים 3 ו-11 (נוסח עדכני ליום 11.10.2026)",
+      "url": "https://www.nevo.co.il/law_html/law00/71631.htm",
+      "publisher": "נבו",
+      "accessed": "2026-11-06"
+    },
+    {
+      "title": "חוק התקשורת (בזק ושידורים), התשמ״ב-1982, סעיף 30א",
+      "url": "https://main.knesset.gov.il/Activity/Legislation/Laws/Pages/LawPrimary.aspx?lawitemid=2000002",
+      "publisher": "הכנסת",
+      "accessed": "2026-11-06"
+    },
+    {
+      "title": "חוק עסקאות גופים ציבוריים, התשל״ו-1976, סעיפים 1, 2, 2ב ו-2ב1",
+      "url": "https://main.knesset.gov.il/Activity/Legislation/Laws/Pages/LawPrimary.aspx?lawitemid=2001149",
+      "publisher": "הכנסת",
+      "accessed": "2026-11-06"
+    },
+    {
+      "title": "חוק להגברת האכיפה של דיני העבודה, התשע״ב-2011, התוספת הראשונה והתוספת השלישית",
+      "url": "https://main.knesset.gov.il/Activity/Legislation/Laws/Pages/LawPrimary.aspx?lawitemid=2000722",
+      "publisher": "הכנסת",
+      "accessed": "2026-11-06"
+    },
+    {
+      "title": "פקודת הראיות [נוסח חדש], התשל״א-1971, סעיף 15",
+      "url": "https://main.knesset.gov.il/Activity/Legislation/Laws/Pages/LawPrimary.aspx?lawitemid=2000920",
+      "publisher": "הכנסת",
+      "accessed": "2026-11-06"
+    }
+  ],
+  "keywords": [
+    "טופס פתיחת ספק",
+    "טופס פתיחת ספק חדש",
+    "טופס רישום ספקים",
+    "נוהל פתיחת ספק חדש",
+    "טופס פרטי ספק",
+    "טופס הקמת ספק",
+    "פתיחת כרטיס ספק"
+  ],
+  "last_reviewed": "2026-11-06"
+}

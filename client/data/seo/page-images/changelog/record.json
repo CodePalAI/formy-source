@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/changelog",
+  "inputs": {
+    "content": "1aaf1b19a2e5",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/changelog/index.91c968f8b9ae.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 39479,
+    "sourceType": "digitalCreation",
+    "alt": "יומן השינויים במוצר. יכולות חדשות, שיפורים ותיקונים מאוגוסט 2026, עם היום שבו עלו לאוויר. מה חדש ב-Formy."
+  },
+  "figures": []
+}

@@ -1,0 +1,27 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/compare/2sign",
+    "cover": false,
+    "entry": {
+      "kicker": "השוואה",
+      "headline": "Formy מול 2SIGN",
+      "sub": "תבניות, אנשי קשר, מה כל מערכת סופרת במכסה ומתי להישאר עם 2SIGN"
+    },
+    "names": []
+  },
+  "drawn": {
+    "kicker": "השוואה",
+    "headline": "Formy מול 2SIGN",
+    "sub": "תבניות, אנשי קשר, מה כל מערכת סופרת במכסה ומתי להישאר עם 2SIGN"
+  },
+  "lines": {
+    "headline": [
+      "Formy מול 2SIGN"
+    ],
+    "sub": [
+      "תבניות, אנשי קשר, מה כל מערכת",
+      "סופרת במכסה ומתי להישאר עם 2SIGN"
+    ]
+  }
+}

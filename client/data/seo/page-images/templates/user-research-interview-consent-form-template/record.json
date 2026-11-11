@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "path": "/templates/user-research-interview-consent-form-template",
+  "inputs": {
+    "content": "be1a1582716e",
+    "page": "6fed4b2b8148",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/templates/user-research-interview-consent-form-template.bb61c60ec15e.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 75495,
+    "sourceType": "composite",
+    "alt": "הסכמה לראיון מחקר משתמשים. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון."
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "הסכמה לראיון מחקר משתמשים, עם השדות שם המחקר, גרסת מסמך ההסבר, שם החוקר או החוקרת האחראים ועוד",
+      "caption": "כך נראה הטופס \"הסכמה לראיון מחקר משתמשים\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/user-research-interview-consent-form-template-phone-390.f212e6e8a661.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 22252
+        },
+        {
+          "src": "/img/figures/templates/user-research-interview-consent-form-template-phone-390.1a45ce059f59.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 35270
+        },
+        {
+          "src": "/img/figures/templates/user-research-interview-consent-form-template-phone-780.c274cf0fe243.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 31953
+        },
+        {
+          "src": "/img/figures/templates/user-research-interview-consent-form-template-phone-780.0124908a844f.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 73638
+        }
+      ]
+    }
+  ]
+}

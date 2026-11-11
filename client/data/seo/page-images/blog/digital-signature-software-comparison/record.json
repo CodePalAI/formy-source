@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "path": "/blog/digital-signature-software-comparison",
+  "inputs": {
+    "content": "e6d456d7fd21",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/blog/digital-signature-software-comparison.9c7baef6ca58.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 50487,
+    "sourceType": "composite",
+    "alt": "תוכנה לחתימה: מותקנת, תעודה או טופס? מדריך בבלוג של Formy, עם צילום מסך של שדה חתימת הלקוח לאישור ביצוע העבודה, עם חתימה שצוירה בו וכפתור אישור וסיום."
+  },
+  "figures": [
+    {
+      "id": "cover",
+      "alt": "תוכנה לחתימה: מותקנת, תעודה או טופס? מדריך בבלוג של Formy, עם צילום מסך של שדה חתימת הלקוח לאישור ביצוע העבודה, עם חתימה שצוירה בו וכפתור אישור וסיום.",
+      "width": 1200,
+      "height": 630,
+      "sourceType": "composite",
+      "files": [
+        {
+          "src": "/img/figures/blog/digital-signature-software-comparison-cover-480.492739265af2.avif",
+          "type": "image/avif",
+          "width": 480,
+          "height": 252,
+          "bytes": 5975
+        },
+        {
+          "src": "/img/figures/blog/digital-signature-software-comparison-cover-480.d8803fb350cd.webp",
+          "type": "image/webp",
+          "width": 480,
+          "height": 252,
+          "bytes": 9356
+        },
+        {
+          "src": "/img/figures/blog/digital-signature-software-comparison-cover-800.dde6282ab00b.avif",
+          "type": "image/avif",
+          "width": 800,
+          "height": 420,
+          "bytes": 10601
+        },
+        {
+          "src": "/img/figures/blog/digital-signature-software-comparison-cover-800.0fc9a458b5cb.webp",
+          "type": "image/webp",
+          "width": 800,
+          "height": 420,
+          "bytes": 17340
+        },
+        {
+          "src": "/img/figures/blog/digital-signature-software-comparison-cover-1200.256d0dc6a839.avif",
+          "type": "image/avif",
+          "width": 1200,
+          "height": 630,
+          "bytes": 14689
+        },
+        {
+          "src": "/img/figures/blog/digital-signature-software-comparison-cover-1200.010b578ee05c.webp",
+          "type": "image/webp",
+          "width": 1200,
+          "height": 630,
+          "bytes": 28180
+        }
+      ]
+    }
+  ]
+}

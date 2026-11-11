@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/features/pdf-export",
+  "inputs": {
+    "content": "07886d6b62f8",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/features/pdf-export.1fc0a48866a2.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 54814,
+    "sourceType": "composite",
+    "alt": "כל הגשה הופכת ל-PDF מסודר, מוכן לשליחה. יכולת של Formy, עם צילום מסך של תצוגת PDF של טופס הרשמה לסדנת אפייה לילדים, עם מזהה ושדות למילוי."
+  },
+  "figures": []
+}

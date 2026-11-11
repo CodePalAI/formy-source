@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "slug": "form-250",
+  "h1": "טופס 250 (בל/250): הפניה לטיפול רפואי לנפגע עבודה",
+  "intro": "טופס בל/250 הוא ההפניה שהמעסיק ממלא, חותם ומוסר לעובד שכיר שנפגע בתאונת עבודה, כדי שיקבל טיפול רפואי בקופת החולים על חשבון הביטוח הלאומי. הטופס אינו תביעה לדמי פגיעה. כאן: מה יש בארבעת חלקיו, מה עוד המעסיק חייב לעשות, ותבנית לדוח אירוע פנימי.",
+  "sources": [
+    {
+      "title": "טופס בל/250, בקשה למתן טיפול רפואי לנפגע עבודה (PDF, 07.2026)",
+      "url": "https://www.btl.gov.il/%D7%98%D7%A4%D7%A1%D7%99%D7%9D%20%D7%95%D7%90%D7%99%D7%A9%D7%95%D7%A8%D7%99%D7%9D/Documents/T250.pdf",
+      "publisher": "הביטוח הלאומי",
+      "accessed": "2026-11-06"
+    },
+    {
+      "title": "טופס למתן טיפול רפואי לנפגע בעבודה, שכיר (250): דף הטופס",
+      "url": "https://www.btl.gov.il/%D7%98%D7%A4%D7%A1%D7%99%D7%9D%20%D7%95%D7%90%D7%99%D7%A9%D7%95%D7%A8%D7%99%D7%9D/forms/Work_Disability_and_Dependants_forms/Pages/matanTipul.aspx",
+      "publisher": "הביטוח הלאומי",
+      "accessed": "2026-11-06"
+    },
+    {
+      "title": "קבלת טיפול רפואי ראשון לאחר הפגיעה",
+      "url": "https://www.btl.gov.il/benefits/Work_Injury/TipulRefui/Pages/NotenTipul.aspx",
+      "publisher": "הביטוח הלאומי",
+      "accessed": "2026-11-06"
+    },
+    {
+      "title": "תקופת תשלום דמי הפגיעה",
+      "url": "https://www.btl.gov.il/benefits/Work_Injury/%D7%93%D7%9E%D7%99%20%D7%A4%D7%92%D7%99%D7%A2%D7%94/Pages/%D7%AA%D7%A9%D7%9C%D7%95%D7%9D%20%D7%93%D7%9E%D7%99%20%D7%94%D7%A4%D7%92%D7%99%D7%A2%D7%94.aspx",
+      "publisher": "הביטוח הלאומי",
+      "accessed": "2026-11-06"
+    },
+    {
+      "title": "שיעור דמי הפגיעה ליום (סכומים החל ב-01.01.2026)",
+      "url": "https://www.btl.gov.il/benefits/Work_Injury/%D7%93%D7%9E%D7%99%20%D7%A4%D7%92%D7%99%D7%A2%D7%94/Pages/%D7%A9%D7%99%D7%A2%D7%95%D7%A8%20%D7%93%D7%9E%D7%99%20%D7%94%D7%A4%D7%92%D7%99%D7%A2%D7%94%20%D7%9C%D7%99%D7%95%D7%9D.aspx",
+      "publisher": "הביטוח הלאומי",
+      "accessed": "2026-11-06"
+    },
+    {
+      "title": "תביעה לתשלום דמי פגיעה והודעה על פגיעה בעבודה (211): דף הטופס",
+      "url": "https://www.btl.gov.il/%D7%98%D7%A4%D7%A1%D7%99%D7%9D%20%D7%95%D7%90%D7%99%D7%A9%D7%95%D7%A8%D7%99%D7%9D/forms/Work_Disability_and_Dependants_forms/Pages/211%20-%20%D7%AA%D7%91%D7%99%D7%A2%D7%94%20%D7%9C%D7%AA%D7%A9%D7%9C%D7%95%D7%9D%20%D7%93%D7%9E%D7%99%20%D7%A4%D7%92%D7%99%D7%A2%D7%94%20%D7%95%D7%94%D7%95%D7%93%D7%A2%D7%94%20%D7%A2%D7%9C%20%D7%A4%D7%92%D7%99%D7%A2%D7%94%20%D7%91%D7%A2%D7%91%D7%95%D7%93%D7%94.aspx",
+      "publisher": "הביטוח הלאומי",
+      "accessed": "2026-11-06"
+    },
+    {
+      "title": "טופס בל/211, תביעה לתשלום דמי פגיעה והודעה על פגיעה בעבודה (PDF, 11.2026)",
+      "url": "https://www.btl.gov.il/%D7%98%D7%A4%D7%A1%D7%99%D7%9D%20%D7%95%D7%90%D7%99%D7%A9%D7%95%D7%A8%D7%99%D7%9D/Documents/t211.pdf",
+      "publisher": "הביטוח הלאומי",
+      "accessed": "2026-11-06"
+    },
+    {
+      "title": "פקודת התאונות ומחלות משלח-היד (הודעה), 1945, סעיף 3 (ע\"ר 1945, תוס' 1, 62)",
+      "url": "https://fs.knesset.gov.il/0/law/0_lsr_562139.pdf",
+      "publisher": "הכנסת",
+      "accessed": "2026-11-06"
+    },
+    {
+      "title": "חוק להחלפת המונח מעביד (תיקוני חקיקה), התשע\"ד-2014 (ס\"ח 2459, עמ' 600)",
+      "url": "https://fs.knesset.gov.il/19/law/19_lsr_306572.pdf",
+      "publisher": "הכנסת",
+      "accessed": "2026-11-06"
+    }
+  ],
+  "last_reviewed": "2026-11-06",
+  "download_url": "https://www.btl.gov.il/%D7%98%D7%A4%D7%A1%D7%99%D7%9D%20%D7%95%D7%90%D7%99%D7%A9%D7%95%D7%A8%D7%99%D7%9D/Documents/T250.pdf",
+  "download_label": "הורדת טופס 250 PDF מאתר הביטוח הלאומי",
+  "official_source": {
+    "url": "https://www.btl.gov.il/%D7%98%D7%A4%D7%A1%D7%99%D7%9D%20%D7%95%D7%90%D7%99%D7%A9%D7%95%D7%A8%D7%99%D7%9D/forms/Work_Disability_and_Dependants_forms/Pages/matanTipul.aspx",
+    "name": "טופס למתן טיפול רפואי לנפגע בעבודה - שכיר (בל/250)",
+    "publisher": "הביטוח הלאומי"
+  }
+}

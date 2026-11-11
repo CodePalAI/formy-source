@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/pricing",
+  "inputs": {
+    "content": "d5c64fcc5359",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/pricing/index.1b7571906821.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 38372,
+    "sourceType": "digitalCreation",
+    "alt": "המסלולים של Formy. טפסים ותגובות ללא הגבלה בכל מסלול, ותשלום לפי מסמכים חתומים. עמוד המחירים של Formy."
+  },
+  "figures": []
+}

@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "path": "/templates/expense-reimbursement-form-template",
+  "inputs": {
+    "content": "b347153ce43d",
+    "page": "de31a13ae667",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/templates/expense-reimbursement-form-template.ae58f0dee596.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 63338,
+    "sourceType": "composite",
+    "alt": "טופס החזר הוצאות. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון."
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "טופס החזר הוצאות, עם השדות שם העובד או העובדת, מספר עובד, תיאור ההוצאה, סכום ההוצאה ועוד",
+      "caption": "כך נראה \"טופס החזר הוצאות\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/expense-reimbursement-form-template-phone-390.245d7319869a.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 13381
+        },
+        {
+          "src": "/img/figures/templates/expense-reimbursement-form-template-phone-390.f557f29a6bc8.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 20906
+        },
+        {
+          "src": "/img/figures/templates/expense-reimbursement-form-template-phone-780.b3c0980ce89a.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 22596
+        },
+        {
+          "src": "/img/figures/templates/expense-reimbursement-form-template-phone-780.09b2b8b03a6a.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 42308
+        }
+      ]
+    }
+  ]
+}

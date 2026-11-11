@@ -1,0 +1,27 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/features/google-sheets-integration",
+    "cover": false,
+    "entry": {
+      "kicker": "חיבור ל-Google Sheets",
+      "headline": "תשובות הטופס נכנסות כשורות ל-Google Sheets",
+      "sub": "חיבור ישיר, בלי שירות מתווך. סטטוס ואחראי טיפול נקבעים בגיליון עצמו"
+    },
+    "names": []
+  },
+  "drawn": {
+    "kicker": "חיבור ל-Google Sheets",
+    "headline": "תשובות הטופס נכנסות כשורות ל-Google Sheets",
+    "sub": "חיבור ישיר, בלי שירות מתווך. סטטוס ואחראי טיפול נקבעים בגיליון עצמו"
+  },
+  "lines": {
+    "headline": [
+      "תשובות הטופס נכנסות",
+      "כשורות ל-Google Sheets"
+    ],
+    "sub": [
+      "חיבור ישיר, בלי שירות מתווך. סטטוס ואחראי טיפול נקבעים בגיליון עצמו"
+    ]
+  }
+}
