@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "path": "/templates/hardware-or-software-purchase-request-form-template",
+  "inputs": {
+    "content": "8a92b6a935f8",
+    "page": "52fcbd22443e"
+  },
+  "card": {
+    "src": "/img/og/templates/hardware-or-software-purchase-request-form-template.f5205ce90cb8.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 62224,
+    "sourceType": "composite",
+    "alt": "טופס בקשת רכש חומרה או תוכנה. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון."
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "טופס בקשת רכש חומרה או תוכנה, עם השדות שם המבקש, מחלקה, סוג הפריט, שם הפריט או המוצר ועוד",
+      "caption": "כך נראה \"טופס בקשת רכש חומרה או תוכנה\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/hardware-or-software-purchase-request-form-template-phone-390.461f5813a4ed.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 16620
+        },
+        {
+          "src": "/img/figures/templates/hardware-or-software-purchase-request-form-template-phone-390.906fd4f818f0.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 26060
+        },
+        {
+          "src": "/img/figures/templates/hardware-or-software-purchase-request-form-template-phone-780.0ffa695fbdf5.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 26303
+        },
+        {
+          "src": "/img/figures/templates/hardware-or-software-purchase-request-form-template-phone-780.04e602862181.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 51482
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "facts": {
+    "name": "טופס אפיון פרויקט שיפוץ",
+    "government": false,
+    "withShot": true,
+    "form": {
+      "title": null,
+      "formTitle": "טופס אפיון פרויקט שיפוץ",
+      "labels": [
+        "שם או מזהה הפרויקט",
+        "שם איש/אשת הקשר",
+        "טלפון",
+        "אימייל",
+        "המעמד שלכם בפרויקט",
+        "כתובת הנכס",
+        "סוג הנכס"
+      ],
+      "titleBelowField": false,
+      "introShare": 0.19,
+      "fieldCount": 5,
+      "multiPage": false
+    }
+  },
+  "drawn": {
+    "kicker": "תבנית טופס",
+    "headline": "טופס אפיון פרויקט שיפוץ"
+  }
+}

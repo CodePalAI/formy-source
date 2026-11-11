@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "path": "/templates/network-access-request-form-template",
+  "inputs": {
+    "content": "4045eab49df9",
+    "page": "d282a938ef22"
+  },
+  "card": {
+    "src": "/img/og/templates/network-access-request-form-template.915a6de8f349.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 65493,
+    "sourceType": "composite",
+    "alt": "טופס בקשת גישת רשת. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון."
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "טופס בקשת גישת רשת, עם השדות מחלקה, רמת גישה מבוקשת, סיבה לבקשת הגישה, קבצים מצורפים ועוד",
+      "caption": "כך נראה \"טופס בקשת גישת רשת\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/network-access-request-form-template-phone-390.002e9facfd8f.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 15535
+        },
+        {
+          "src": "/img/figures/templates/network-access-request-form-template-phone-390.6cc0d4ded9d8.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 23692
+        },
+        {
+          "src": "/img/figures/templates/network-access-request-form-template-phone-780.fba486a18770.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 24622
+        },
+        {
+          "src": "/img/figures/templates/network-access-request-form-template-phone-780.8611c89d1f7a.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 47908
+        }
+      ]
+    }
+  ]
+}

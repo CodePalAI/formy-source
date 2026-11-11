@@ -1,0 +1,27 @@
+{
+  "facts": {
+    "name": "תבנית לטופס לידים למכירות",
+    "government": false,
+    "withShot": true,
+    "form": {
+      "title": null,
+      "formTitle": "טופס לידים למכירות",
+      "labels": [
+        "שם מלא",
+        "שם החברה",
+        "כתובת אימייל",
+        "מספר טלפון",
+        "תקציב משוער (₪)",
+        "מקור הפנייה"
+      ],
+      "titleBelowField": false,
+      "introShare": 0.11,
+      "fieldCount": 6,
+      "multiPage": false
+    }
+  },
+  "drawn": {
+    "kicker": "תבנית טופס",
+    "headline": "טופס לידים למכירות"
+  }
+}

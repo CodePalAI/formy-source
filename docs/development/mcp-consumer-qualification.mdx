@@ -1,0 +1,483 @@
+---
+title: "Independent MCP consumer qualification"
+description: "A maintained SDK consumer against an owned Formy OAuth and PHP/TLS backend, without host-account or production claims."
+---
+
+## Scope
+
+`scripts/mcp-consumer` is an independent, private test package. It pins
+`@modelcontextprotocol/client` **2.0.0** and `undici` **8.10.2**. It uses the
+SDK's public client, HTTP transport, OAuth/PKCE implementation and bundled JSON
+Schema validator, not a hand-assembled MCP request client.
+
+The same private lock now also pins Inspector **2.7.0** for a separate
+[headless portability and CLI qualification](/development/mcp-inspector-qualification).
+Its dependency addition preserves every existing SDK graph version. The
+Inspector's receipt and remaining gates do not replace the SDK evidence below.
+
+The socket runner requires the separately qualified
+`scripts/mcp-live/backend.mjs` launcher. It never substitutes a fixture resource
+route, permissive guard, fabricated token or browser user for real MCP authority.
+The launcher owns PostgreSQL, migrations, synthetic actors, PHP 8.3 and ephemeral
+TLS. The consumer does not start Nuxt, Playwright, a shared stack or an external
+tunnel. The backend uses PHP's built-in HTTP server with the real Laravel kernel;
+this is not an Nginx/FPM or public-ingress qualification.
+
+<Note>
+The independent backend-only socket matrix passes against real Formy OAuth,
+PostgreSQL and PHP/TLS. This is executable SDK interoperability evidence, not an
+actual required-host account sign-in or complete production MCP certification.
+The runner fails when its qualified backend prerequisite is absent; it never
+reports a skipped backend as successful qualification.
+</Note>
+
+## Recorded qualification
+
+The qualified wiring baseline is
+`b2f18165d9d58d6aefc71c23b1cd145905673846`, with unchanged reusable launcher
+`575ec93a31ebd2949ce7e69bd27b2deb20e99d61` and the separately qualified DCR
+scope correction `a6c568ef4a53decda9e31e16b55088fa4c2e350a`. Each JSON receipt
+records the actual checked-out source commit, UTC completion time and runtime
+versions rather than assuming they match that wiring baseline.
+
+Node **22.23.2**, PHP **8.3.30** and PostgreSQL **16.14** completed the matrix
+with **two independent principals, 88 HTTP requests and 67 resource responses**.
+All owned services and runtime files were removed after private-storage scans.
+
+| Protocol | Handshake | Observed POST response modes | Unknown-tool error observed by SDK |
+| --- | --- | --- | --- |
+| 2026-07-28 | `server/discover`; no `initialize` | JSON | JSON-RPC `-32602` over HTTP 400 |
+| 2025-11-25 | `initialize` and initialized notification | JSON, empty acknowledgment | SDK HTTP 400 error |
+| 2025-06-18 | `initialize` and initialized notification | JSON, empty acknowledgment | SDK HTTP 400 error |
+
+Each revision discovers four permitted tools over two catalog pages, executes
+four successful reads, rejects two concealed form targets, validates actual
+structured results against advertised schemas and rejects an unknown tool.
+Domain/input failures remain HTTP 200 with `isError:true` and the closed error
+schema; they are not success-shaped data. No revision issued a session.
+
+The lifecycle matrix also proves foreign-cursor rejection, browser-JWT
+rejection, SDK refresh rotation, retired-token rejection and live connection
+revocation with three HTTP 401 protected-resource challenges. A bodyless revoke
+without JSON `Content-Type` receives HTTP 403 and leaves the connection usable;
+the correct Origin/JWT/JSON request then revokes it. Cached discovery cannot
+revive it, and the other actor's independent connection remains usable.
+
+Preparation coverage is **11 consumer tests plus nine shared launcher
+primitive tests**. The separate DCR correction passed **131 PHP tests / 1,057
+assertions**, including existing consent, provider-boot and resource-installation
+regressions. These receipts have different scopes and are not interchangeable.
+
+## Run the consumer
+
+Use Node **22.19 or newer on the 22.x line**, PHP **8.3**, native PostgreSQL
+**16**, OpenSSL and this worktree's locked Composer dependencies. Start from your
+own isolated repository worktree. Do not copy another checkout's dependencies.
+
+Run the preparation tests first:
+
+```bash
+npm --prefix scripts/mcp-consumer test
+```
+
+If dependencies are missing, restore the private lock with
+`npm ci --ignore-scripts --prefix scripts/mcp-consumer`, then rerun the tests.
+The unit selection includes a real owned IPv4 callback listener, but does not
+launch the application backend.
+
+Set `QUALIFIED_WIRING_SHA` to the full qualified aggregate commit recorded by the
+backend launcher receipt. It must actually be an ancestor of your current HEAD.
+With supported executables on `PATH`, run:
+
+```bash
+ulimit -c 0
+FORMY_MCP_LIVE_E2E=1 \
+  node scripts/mcp-consumer/qualify.mjs \
+  --qualified-wiring="$QUALIFIED_WIRING_SHA"
+```
+
+Use `MCP_LIVE_PHP` if you need to select a specific installed PHP 8.3 executable.
+The guard rejects absent opt-in, malformed arguments, debug logging and global
+Node TLS/key-log instrumentation. Do not disable certificate verification.
+
+## PostgreSQL CI partitions
+
+The separate `Migrations (Postgres)` CI job runs export, cancellation and
+composite SDK-operation tests in bounded, serial cohorts through
+`scripts/test-mcp-oauth-postgres.php`. Each cohort retains the runner's
+180-second test-process limit and uses its own disposable database. Splitting
+the cohorts does not raise that limit or establish a single-process suite pass.
+
+Before these cohorts run, CI checks their coverage against fresh PHPUnit
+`--list-tests` output. Run the same metadata-only check from the repository root
+with the supported PHP and Node executables on `PATH`:
+
+```bash
+node scripts/check-mcp-postgres-partitions.mjs
+```
+
+This check uses Composer autoloading without running test bodies or starting
+PostgreSQL. It compares complete case identities, including numbered and named
+datasets, from unfiltered and filtered PHPUnit invocations. Every list must be
+nonempty and unique; the filtered lists must be disjoint and cover the current
+unfiltered list exactly. New or renamed cases cannot silently disappear behind
+a stale filter. The maintained source checks also require CI commands and the
+runner's selected files to match this partition definition.
+
+Metadata coverage is not execution evidence. Record each cohort's actual
+result separately, preserve timed-out runs, and do not treat historical counts
+as a substitute for the current metadata or required-host qualification.
+
+Worker readiness reads accumulated stdout, including markers buffered before a
+wait and markers split across reads. Only complete `READY:<positive PID>`,
+`HELD` and expected `PREFIX:<attempt>` lines satisfy their respective barriers;
+stderr and an already exited worker do not. Waiting preserves the process's
+original finite timeout rather than starting another budget. App-free subprocess
+regressions cover this mechanism but do not replace the PostgreSQL lock checks.
+
+## Executable contract
+
+The consumer requests only `mcp:use`, `context.read` and
+`forms.metadata.read`. Two separate synthetic free-plan actors complete real
+native DCR, SDK-generated S256 PKCE, password/MFA verification, first-party consent,
+a state/issuer-bound IPv4 callback and code exchange. All credentials stay in
+memory. This exercises the configured **controlled native UUID DCR** route; it
+does not qualify CIMD URL identifiers or the future shared metadata-version
+bridge.
+
+The application supplies genuine tokens. The consumer then uses the SDK to:
+
+- Negotiate pinned 2026-07-28 and legacy 2025-11-25 / 2025-06-18 independently.
+- Discover a permission-filtered catalog with a real two-tool page size, both
+  automatic aggregation and explicit cursor continuation.
+- Read context, a scoped forms page, a safe form definition and explicit field
+  metadata; verify persisted revisions where the actual output contract exposes
+  them.
+- Exclude unselected roots, same-name repeater siblings, passwords and secrets,
+  including secrets explicitly present in the consent field selection.
+- Validate actual advertised schemas and structured results, distinguish
+  `isError:true` tool failures from protocol/HTTP errors, and reject foreign
+  resource targets without disclosure.
+- Reject a foreign catalog cursor and browser JWT, rotate credentials through
+  the SDK's OAuth implementation, and reject retired access tokens.
+- Revoke a real connection through the authenticated control endpoint, refuse a
+  stale cached catalog and preserve the other actor's independent connection.
+
+The SDK's default DCR request includes standard `scope`. The original strict
+metadata allowlist rejected it with `invalid_client_metadata`; the separate
+[OAuth correction](/development/mcp-oauth-foundation) validates that value against
+server-known scopes and the selected reviewed profile ceiling, stores only the
+narrower client ceiling and returns the actual registered scope. The consumer
+does not strip the SDK's field or pre-register around the failure. Registration
+still grants no user consent or domain authority.
+
+Issuer checks bind authorization-server discovery, credential storage and the
+native authorization response. The consumer only decodes the issued JWT to
+observe the maintained League **client identifier audience**; it neither uses
+unverified claims as authority nor invents an `iss` claim that League does not
+emit. The actual Formy guard performs token verification. Authorization, code
+exchange and refresh requests carry the canonical protected-resource parameter;
+it is not substituted for the JWT audience.
+
+The SDK produces revision metadata and mirrored protocol headers. The fetch
+adapter only observes bounded method, revision, MIME, status, no-store and
+challenge facts and whether token requests use the exact resource parameter; it
+does not rewrite protocol headers, descriptors, JSON bodies, response status or
+streams.
+
+The SDK's public `specTypeSchemas` validate its neutral consumer model, not every
+historical wire shape. Its neutral Tool validator permits an output-schema union
+without a root `type`; the installed 2025 wire codec requires an object root.
+Only actual era-specific discovery establishes wire acceptance. Never repair an
+invalid server descriptor inside this consumer.
+
+## Privacy and cleanup
+
+The HTTP dispatcher trusts only the launcher's private CA for the exact owned
+HTTPS localhost origin, pins its socket to IPv4 loopback and rejects foreign
+origins. It never follows redirects automatically; the driver checks the actual
+consent and callback destinations explicitly. It bounds requests, body/header
+size, connection count and time. The native callback has its own one-use
+state/issuer check, bounded input and exact owned IP/port/path.
+
+The runner scans owned application storage for startup secrets and subsequently
+issued pending tokens, browser JWTs, PKCE verifiers, handoffs, codes and OAuth
+credentials. It emits only fixed phases, versions, commit metadata, statuses,
+counts and booleans. It suppresses raw SDK diagnostics and fails rather than
+printing their arguments. Always await transport and backend cleanup; success
+requires the verified owned runtime to be removed.
+
+### Native-browser retained shutdown (source-only)
+
+The separate `scripts/mcp-native` browser component exposes
+`stopAndRetain(cleanupUntil)` for failed or unknown source quiescence. This is not
+the backend-only socket launcher's `close()` contract, and it does not qualify a
+native browser run.
+
+Pass an absolute `performance.now()` deadline from the same execution isolate,
+not a duration or wall-clock timestamp. Retained shutdown uses the earliest
+caller, existing cleanup and Nitro-lifetime deadline; it never grants another
+90 seconds. Retention latches synchronously before stopping the existing process,
+frontend-start-Promise and readiness owners. Valid repeated calls share the
+original stop Promise. Pending stops fail on invalid input, expired time or
+uncertain process identity; none authorizes stale-PID signals or a fresh
+allowance. Completed stops report only that historical observation and cannot
+retroactively certify an earlier deadline.
+
+Retained shutdown does not start private scans, restore output leases, remove
+socket/runtime containment, clear captured buffers or release private comparison
+registrations. Subsequent ordinary `close()` rejects rather than claiming
+restoration. A request after destructive cleanup or process-buffer release has
+begun reports partial/unknown retention: already-started disposal cannot be
+undone. Browser signals and timeouts take the retained path. The API-only
+`none` profile keeps its existing public surface and ordinary cleanup.
+
+When established, actual frontend lifecycle failures carry their owner's earliest
+cleanup clock in an own, non-enumerable `cleanupUntil` data property. The backend
+intersects it before startup recovery and forwards its actual clock on browser startup,
+health/private-scan and cleanup rejections. The source helper's existing
+`privateStep` preserves `LiveFailure` identity and this private metadata.
+Consumers must intersect that clock even when startup never returned a backend
+handle. Missing or invalid required provenance means retained/unknown, not a new
+window. Do not serialize the timestamp into public completion records, transport
+messages or raw error dumps.
+
+A fulfilled `stopAndRetain` still returns `void`. Immediately after calling it,
+read the browser handle's zero-argument `retainedCleanupUntil()` synchronously and
+adopt that actual earlier horizon before starting other cleanup. Read it again
+when the stop settles. This preserves an earlier monitor-initiated horizon even
+when native stopping succeeds and the caller's browser error has no timing
+metadata. The reader never initializes, tightens or resets a clock. It rejects
+before retention or without a finite stored horizon, but returns an actual past
+horizon unchanged: the consumer must fail/retain on expiry, not renew 90 seconds.
+Do not probe health to manufacture an error or put timing on the cached Promise.
+The backend first calls `stopOwnedNativeFrontend` on its exact original start
+Promise, then synchronously adopts the pure
+`retainedNativeFrontendCleanupUntil(startPromise)` observation. It repeats the
+observation when that same frontend stop settles. This includes the frontend's
+independently earlier Nitro limit without moving either phase's clock origin.
+Unavailable frontend ownership or timing fails/retains; genuine backend owners
+are still independently stopped within their existing known budget. An absent
+frontend start is an absent owner, not a fabricated clock.
+
+The source tests use exact private-closure bindings, real owned files and dummy
+Node processes. PID-replacement cases use controlled observations, not forced
+PID reuse or signals to foreign processes. They establish neither native
+Nginx/FPM/PostgreSQL shutdown nor Nuxt, browser or OAuth readiness. The matching
+frontend retained-stop component is mandatory; browser composition fails closed
+when that interface is absent. Existing execution and release gates remain
+unchanged.
+
+### Native frontend Git witness bootstrap (source-only)
+
+The native **frontend harness only** newly requires an already-installed stock
+CPython at `/opt/homebrew/bin/python3` on Darwin (major/minor **3.14**) or
+`/usr/bin/python3` on Linux (major/minor **3.12**, matching the reviewed Ubuntu
+24.04 runner setup). These are closed, source-qualified profiles, not a guarantee
+that every host supplies them. Formy's workflows pin `ubuntu-24.04` because
+`ubuntu-latest` moved to Ubuntu 26.04, whose `python3` is not 3.12. The backend-only
+consumer and SDK do not acquire this prerequisite. There is no interpreter
+selector, PATH search, environment override, alternate executable, fallback or
+automatic installation.
+
+The fixed helper `scripts/mcp-native/git-identity-bootstrap.py` runs with
+`-I -S -B` and checks CPython, the supported major/minor and the isolation flags
+inside that same process. Its direct imports are stock shipped `os` and `sys`;
+`os` is frozen/shipped standard library, not literally a built-in-only module.
+Site customization and import bytecode writes remain disabled. Only this helper
+defines the six fixed Git argument vectors. The parent supplies a closed verb
+and, where required, an exact lowercase 40-hex SHA, never arbitrary Git arguments,
+an executable or a worktree path.
+
+The parent registers the process with the existing frontend owner before its
+first full process observation. It releases one `0x01` byte followed by EOF only
+after the existing map witnesses the current live root generation, with matching
+parent and start stamp, healthy owner/process state and unexpired existing
+budgets. There is no await between the final checks and the one release. Pending
+stop, ordinary close or retention closes input synchronously without a byte,
+including invalid-deadline retention; a later snapshot cannot revive that gate.
+The ordinary observed-process API does not expose the pending-exec capability.
+
+The helper requires the exact byte **and EOF**, rejects malformed frames and
+descriptor state, and keeps fd0 open/inheritable at EOF for the fixed
+`os.execve('/usr/bin/git', ...)`. Ordinary `OSError` produces only exit status 1:
+no raw exception, traceback, abort, retry or fallback. Interpreter startup
+failures before helper control still use the existing bounded private capture.
+Input completion proves neither exec nor Git success; command result, captured
+output and owned quiescence still determine completion. Interpreter startup,
+the witness wait and Git share the original post-spawn 10-second command timeout,
+with the existing non-renewing stop/owner limits and no child clock.
+
+The maintained Node unit entry runs the Python fixture with effects mocked
+before loading the helper through in-memory `compile`. An additional test-only
+audit guard forbids real process execution. Do not use `py_compile`, which can
+write bytecode despite `-B`. These checks do **not** run the real Git bootstrap or
+qualify native startup, a build, a neutral run or any browser case. Historical
+mixed ungated fast-Git samples are not bootstrap success evidence.
+
+Release is irrevocable: after the byte is committed, parent death can supply the
+EOF that completes authorization. There is no post-release retraction or stronger
+parent-death containment guarantee. Unknown roots remain unsignalled and
+unwitnessed positive PIDs cannot be reported quiesced. This does not solve every
+descendant missed between samples, start-stamp granularity, all possible crashes
+or transient operating-system I/O. Native and privacy gates remain false; genuine
+bootstrap primitive tests require separate approval before any broader runtime
+qualification.
+
+### Native Playwright capture profile (source-only)
+
+The separate browser harness has a fixed
+`formy-mcp-stock-capture-disabled-v1` source profile for the locked Playwright
+1.58.2 library. This is reviewed-source prevention of named **Playwright-managed**
+capture, not Node/Chromium binary attestation, universal browser-engine/OS
+noncapture, an OS sandbox, a complete event journal, true peak accounting or
+lossless retention. Only `nativeExecutionLease.privacy_guard` admits the existing
+neutral attempt at the source level. You still need a separate runtime lease
+before invoking it. `native_browser`, `credential_isolate` and
+`browser_artifact_observability` remain false; source controls qualify neither
+the real neutral run nor any of the 19 product cases.
+
+The inert, Node-builtins-only `scripts/mcp-native/capture-bootstrap.mjs` is an
+external-review trust anchor. Its literal digests bind the one portable
+`capture-source-manifest.json`, the 29 first-party runtime modules, non-import
+data (including Hebrew copy and the Python Git helper), lockfiles, and the full
+21 installed package namespaces. Those namespaces include Test/core, the SDK's
+bundled Ajv implementation and Node shim, `undici`, `date-fns`, the deferred Acorn
+require and their resolved dependencies, including installed optional FSEvents.
+Inventories bind every relative name, node type, byte length and content hash;
+unexpected entries, scope manifests, shadow resolutions and changed bytes refuse.
+The manifest contains no account paths, runtime identities or native executable
+digests. Its own bytes and the digest-bearing bootstrap are deliberately not
+self-hashed. A separately reviewed source tree/bootstrap blob supplies trust.
+Source, locale or dependency integration requires an explicit reviewed repin;
+runtime checks never generate new expected values.
+
+Controller discovery reads pinned package/registry data without evaluating
+Playwright, Test or registry modules. The first resolver profile is stock
+Darwin/Apple-CPU detection, including Rosetta's CPU-model distinction, and the
+native account's default `Library/Caches/ms-playwright` installation. It selects
+full Chromium revision1208/version145.0.7632.6, never headless-shell, a channel,
+another cache or an installer. Browser-path/platform overrides and npm aliases
+refuse. Controller discovery always requires the native account HOME and no
+browser-path override, even when a valid `MCP_NATIVE_MODE` is ambient. A matching
+default-registry override does not grant private-child policy. Inside the future
+private child, the public `chromium.executablePath()`
+must independently agree. Structural path checks are not binary qualification.
+
+Both unchanged private entries call the builtin-only admission boundary before
+their one deferred fixture import. It reconstructs the canonical selection,
+validates the bounded, no-follow 0600 owner receipt and 0700 runtime identity
+(UID/device/inode), and checks the original start/deadline without renewal.
+The quarantine receipt must bind two distinct, empty, owned 0600 regular files
+to the actual inherited fd1/fd2, including unchanged timestamps; their contents
+are never read. An existing isolate claim refuses. No inherited Node IPC or
+flags, the fixed Node22.23.2 source profile, and the exact private environment
+are required. The same ownership, selection, lifetime, environment and quarantine
+are checked again after synchronous input verification, immediately before
+returning to the literal fixture import.
+
+Successful admission retains a module-private bookmark of the original frozen
+runtime and immutable receipt identities. The zero-argument accessor grants
+nothing before admission, accepts no caller-selected environment or replacement
+runtime, and rechecks that bookmark for the later runtime read and fixed launch.
+Failure is sticky; restoring an owner or clock observation cannot revive it.
+The parent and child share the same canonical selection and read-only validators;
+descriptor ownership, claims, sticky parent failures and cleanup stay with the
+existing browser controller. Structural cleanup checks remain usable after
+expiry, but admission and launch do not. Pre-import refusal neither writes a
+claim nor reads, normalizes, closes or deletes the parent's quarantine.
+
+The genuine standalone Test `expect` remains;
+the public `test.info()` must throw exactly its pinned no-running-test error.
+Returning TestInfo or a different error refuses. No Test CLI, worker, fixture,
+reporter, step, attachment, snapshot or custom instrumentation is executed.
+
+The app-free source controls use owned synthetic receipts and controlled builtin
+FD/UID/time observations. A test-only stock Node import-denial barrier exercises
+the unchanged entry files: invalid admission cannot reach the fixture import;
+valid source admission reaches that one denied import, not fixture/vendor
+evaluation. These controls are not genuine inherited-descriptor, standalone
+vendor, neutral, browser or native-case execution proof. Controller policy is
+checked across account/foreign HOME, absent/default/foreign override and
+absent/valid private-mode combinations. The held-permission negative uses a
+test-only, exact one-initializer variant behind the same import-denial hook,
+never the now-admitted real neutral controller. Positive permission and
+synthetic writer controls do not promote any remaining gate or authorize
+runtime execution.
+
+One fixed persistent launch uses the owned, unused blank profile; a shared
+nonpersistent-context factory supplies Hebrew locale, the two fixed viewports,
+reduced motion, blocked service workers, denied downloads and verified TLS.
+No option bags, trace/HAR/video/state imports, screenshots, PDF, uploads, CDP,
+recorder, agent, diagnostic files or Playwright request contexts are enabled.
+The sole extra Chromium argument is the existing public-CA SPKI choice, or the
+fixed neutral SPKI digest of the public RFC8032 Ed25519 test-vector key encoded
+as RFC8410 SubjectPublicKeyInfo. The latter neither creates a key nor tests TLS.
+The browser receives only the original six environment entries plus
+`PLAYWRIGHT_NO_COPY_PROMPT`; neutral canaries stay out of that environment.
+
+The shared event fence latches downloads, popups, crashes, dialogs and service
+workers on existing and new pages. Product background tabs remain supported.
+The stricter blank network/WebSocket/console policy remains separate from
+product routing and private-value diagnostics. Intended Formy export retrieval
+remains bounded Node HTTP in memory, not a Playwright download or capture.
+Private browser/protocol state can contain secrets and remains counted.
+
+Private completion-v3 adds exactly
+`capture_profile: {profile_id, manifest_sha256, package_content_sha256}` and removes
+the legacy single-file `source.capture_sha256`/outer engine hash. All three
+fields must equal the bootstrap's fixed literals; v2, missing, mismatched and
+extra fields refuse. Input verification separately gates publication and
+acceptance: matching received digests alone is not execution evidence.
+The 32KiB completion envelope, 128MiB/20,000-entry runner ceiling, separate
+producer accounting, ownership/quarantine rules and original clocks remain.
+
+Neutral publication is permission to produce bounded candidate evidence, not
+an artifact-observability claim. The writer first verifies the runtime owner,
+then selects its gate only from that owner's canonical selection: neutral
+requires privacy permission; native publication still requires artifact
+qualification. Received completion data and ambient mode cannot choose the
+gate. Quarantine, input revalidation, private scanning and exclusive0600
+publication are unchanged. The writer does not reaccess the private admission
+bookmark after neutral canaries have intentionally left its environment.
+
+A private file is not a qualified run. The reader still requires the exact
+isolate claim and independently verifies source inputs. The controller must
+witness the expected finished, quiesced, zero-output exit, validate completion,
+finish its census and owned cleanup within the original deadline. Even a
+successful neutral result lists both `credential_isolate` and
+`browser_artifact_observability` in `unresolved_source_gates`. Neither the
+writer nor controller promotes those flags. A later reviewed disposition
+must name the exact execution HEAD and profile; old receipts do not qualify a
+new manifest digest. Neutral wiring, ingress and frontend-build receipt fields
+remain null, and future product `qualifiedWiringSha` must equal its actual
+execution HEAD rather than a historical source-integration commit.
+
+A later, separately approved neutral qualification must exercise desktop then
+mobile through these same factories/fences within the original single 90-second
+lifetime. Desktop uses an immediate genuine standalone equality failure with
+exact matcher name/pass/actual/expected fields; its fixed public marker is in
+the expected value because the no-TestInfo branch bypasses custom Test messages.
+Mobile uses the exact Node AssertionError control. Both belong to the one
+existing guard case, with no retry after uncertainty, new case or deadline.
+Source tests of these signatures are not that browser qualification.
+
+Stock close can flush and auto-delete temporary artifacts. Pre-close scans and
+post-close absence are not a lifetime journal; an observed unknown writer,
+capture event, source drift or uncertain cleanup fails/retains. Existing
+concurrent closes, cached stops and deadlines are not reordered or renewed.
+Already auto-deleted unknown bytes may be lost. Native-engine/OS diagnostics,
+crashes, anonymous files, swap and descendants missed between samples remain
+outside this bounded source claim. No output root is moved, deleted or exempted
+to make the profile fit.
+
+## Separate release gates
+
+This consumer is not an actual Claude web/Desktop/Code, ChatGPT developer-mode,
+Responses API, VS Code/Copilot or Cursor account test. It makes no production
+ingress, deployment, CIMD URL-audience, mutation, SSE delivery, resumable session
+or disconnect-cancellation claim. The socket receipt observes JSON/empty modes
+and stateless behavior only; do not fabricate unsupported modes to fill a matrix.
+
+The [client registration guide](/development/mcp-client-registration) records
+registration profiles and the remaining shared OAuth bridge requirements.

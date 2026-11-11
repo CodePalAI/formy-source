@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "path": "/templates/student-absence-reporting-form-template",
+  "inputs": {
+    "content": "06fca2837c30",
+    "page": "797d4abb4e5f"
+  },
+  "card": {
+    "src": "/img/og/templates/student-absence-reporting-form-template.9a26ad822023.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 59938,
+    "sourceType": "composite",
+    "alt": "טופס דיווח היעדרות תלמידים. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון."
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "טופס דיווח היעדרות תלמידים, עם השדות שם התלמיד, מספר תלמיד, תאריך ההיעדרות, סיבת ההיעדרות ועוד",
+      "caption": "כך נראה \"טופס דיווח היעדרות תלמידים\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/student-absence-reporting-form-template-phone-390.6ffda39ba87d.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 12338
+        },
+        {
+          "src": "/img/figures/templates/student-absence-reporting-form-template-phone-390.e31dc0caf896.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 18526
+        },
+        {
+          "src": "/img/figures/templates/student-absence-reporting-form-template-phone-780.f7f9688fd5f0.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 19459
+        },
+        {
+          "src": "/img/figures/templates/student-absence-reporting-form-template-phone-780.c343f8583d04.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 37314
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "path": "/templates/cybersecurity-incident-report-form-template",
+  "inputs": {
+    "content": "cfc558b24459",
+    "page": "7e8e79807fcf"
+  },
+  "card": {
+    "src": "/img/og/templates/cybersecurity-incident-report-form-template.e52a7eb87a55.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 67262,
+    "sourceType": "composite",
+    "alt": "טופס דיווח על אירוע סייבר. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון."
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "טופס דיווח על אירוע סייבר, עם השדות תאריך גילוי האירוע, שעת גילוי האירוע, תיאור האירוע ועוד",
+      "caption": "כך נראה \"טופס דיווח על אירוע סייבר\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/cybersecurity-incident-report-form-template-phone-390.75e937ca06ef.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 17917
+        },
+        {
+          "src": "/img/figures/templates/cybersecurity-incident-report-form-template-phone-390.5d802d480984.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 27438
+        },
+        {
+          "src": "/img/figures/templates/cybersecurity-incident-report-form-template-phone-780.8df8058cb090.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 29128
+        },
+        {
+          "src": "/img/figures/templates/cybersecurity-incident-report-form-template-phone-780.056e19857dde.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 55232
+        }
+      ]
+    }
+  ]
+}

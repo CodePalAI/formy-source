@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "path": "/templates/tutoring-request-form-template",
+  "inputs": {
+    "content": "132342ae9058",
+    "page": "9e1045d09808"
+  },
+  "card": {
+    "src": "/img/og/templates/tutoring-request-form-template.e68753533b36.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 63724,
+    "sourceType": "composite",
+    "alt": "טופס בקשת שיעור פרטי. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון."
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "טופס בקשת שיעור פרטי, עם השדות מקצוע או נושא הלימוד, שכבת לימוד, מורה מועדף, זמינות ללמידה ועוד",
+      "caption": "כך נראה \"טופס בקשת שיעור פרטי\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/tutoring-request-form-template-phone-390.eea09d7a0bbe.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 16380
+        },
+        {
+          "src": "/img/figures/templates/tutoring-request-form-template-phone-390.7fb92fbe204d.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 24238
+        },
+        {
+          "src": "/img/figures/templates/tutoring-request-form-template-phone-780.926355792930.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 26577
+        },
+        {
+          "src": "/img/figures/templates/tutoring-request-form-template-phone-780.1f4172a0c273.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 49884
+        }
+      ]
+    }
+  ]
+}

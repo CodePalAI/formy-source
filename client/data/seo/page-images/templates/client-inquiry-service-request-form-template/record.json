@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "path": "/templates/client-inquiry-service-request-form-template",
+  "inputs": {
+    "content": "c36f4a600343",
+    "page": "85e22a24cd67"
+  },
+  "card": {
+    "src": "/img/og/templates/client-inquiry-service-request-form-template.9b5749ce7eb4.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 61417,
+    "sourceType": "composite",
+    "alt": "טופס פניית לקוח ובקשת שירות. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון."
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "טופס פניית לקוח ובקשת שירות, עם השדות שם העסק או החברה, סוג השירות המבוקש, טווח תקציב משוער ועוד",
+      "caption": "כך נראה \"טופס פניית לקוח ובקשת שירות\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/client-inquiry-service-request-form-template-phone-390.cef3c24f7bf4.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 13475
+        },
+        {
+          "src": "/img/figures/templates/client-inquiry-service-request-form-template-phone-390.6c87de240b23.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 19794
+        },
+        {
+          "src": "/img/figures/templates/client-inquiry-service-request-form-template-phone-780.554632a062a0.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 21471
+        },
+        {
+          "src": "/img/figures/templates/client-inquiry-service-request-form-template-phone-780.f4d2fed4e417.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 39622
+        }
+      ]
+    }
+  ]
+}

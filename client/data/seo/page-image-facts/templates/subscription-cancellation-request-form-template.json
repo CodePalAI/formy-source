@@ -1,0 +1,28 @@
+{
+  "facts": {
+    "name": "תבנית לטופס בקשת ביטול מנוי",
+    "government": false,
+    "withShot": true,
+    "form": {
+      "title": "טופס בקשת ביטול מנוי",
+      "formTitle": "טופס בקשת ביטול מנוי",
+      "labels": [
+        "שם מלא",
+        "מספר תעודת זהות",
+        "אימייל",
+        "טלפון",
+        "מספר מנוי או מזהה לקוח",
+        "מועד ביטול מבוקש",
+        "סיבת הביטול"
+      ],
+      "titleBelowField": false,
+      "introShare": 0.08,
+      "fieldCount": 5,
+      "multiPage": false
+    }
+  },
+  "drawn": {
+    "kicker": "תבנית טופס",
+    "headline": "טופס בקשת ביטול מנוי"
+  }
+}

@@ -1,0 +1,376 @@
+{
+  "schema": 1,
+  "he": {
+    "name": "תבנית לטופס אישור הגעה ורישום אורחים לטקס סיום לימודים",
+    "short_description": "אספו אישורי הגעה לטקס סיום לימודים, מספר מלווים, העדפות ארוחה ובקשות מיוחדות.",
+    "description": "<h1>טופס אישור הגעה ורישום אורחים לטקס סיום</h1><p>תבנית זו מיועדת למוסדות לימוד, מחלקות בוגרים, הנהלות בתי ספר וצוותי הפקה שצריכים לאסוף אישורי הגעה לטקס סיום לימודים בצורה מסודרת, מהירה וברורה. במקום לנהל אישורי הגעה בהודעות, קבצים ידניים או שיחות טלפון, הטופס מרכז במקום אחד את פרטי המשתתף או המשתתפת, מספר המלווים, העדפות הארוחה והבקשות המיוחדות, כך שקל יותר להיערך למקומות ישיבה, לכיבוד וללוגיסטיקה של יום האירוע.</p><h2>מתי ולמה להשתמש בתבנית</h2><p>כדאי להשתמש בטופס הזה כשנפתחת ההרשמה לטקס סיום, לאירוע חלוקת תעודות, לטקס בוגרים או לכל אירוע סיום שדורש אישור הגעה מוקדם. טופס אישור הגעה לטקס סיום בעברית עוזר לצמצם חוסרים בפרטים, להבין מראש כמה אורחים מגיעים ולתכנן בצורה מדויקת יותר את ההושבה, הקייטרינג וניהול הכניסה.</p><h2>למי התבנית מתאימה</h2><p>התבנית מתאימה לאוניברסיטאות, מכללות, בתי ספר, אגודות בוגרים, צוותי מנהלה ומפיקי אירועים חינוכיים שרוצים חוויית רישום מקצועית, אמינה ונוחה גם במובייל. היא שימושית במיוחד כשצריך לאסוף מידע מסודר ממאות משתתפים, לשמור על ממשק נקי ולהפחית עבודה ידנית סביב אישורי הגעה.</p><h2>אילו פרטים חשוב לאסוף בטופס כזה</h2><p>בטופס אישור הגעה ורישום אורחים לטקס סיום כדאי לכלול שם מלא, אימייל, טלפון, מספר מלווים, העדפת ארוחה, בקשות מיוחדות ופרטי כל אורח שצריך להיכלל בהזמנה. כך אפשר לבנות רשימות הושבה, להבין צרכי נגישות ותזונה, ולהעניק לצוות ההפקה תמונה מלאה לפני האירוע.</p><h2>מספר אורחים שאינו קבוע</h2><p>התבנית כוללת שדות קבועים לחמישה אורחים. כדי שכל נרשם יוסיף בדיוק את האורחים שלו, אפשר להחליף אותם ב<a href=\"/features/repeatable-items\">רשימת פריטים</a> (ממסלול Basic): כל אורח הוא פריט עם שם וקרבה, עד המספר המרבי שתקבעו, ובחיבור ל-Google Sheets אפשר לקבל שורה לכל אורח לבניית רשימת ההושבה.</p>",
+    "questions": [
+      {
+        "question": "מתי נכון להשתמש בטופס אישור הגעה ורישום אורחים לטקס סיום?",
+        "answer": "כדאי להשתמש בטופס הזה ברגע שפותחים הרשמה לטקס סיום, חלוקת תעודות או אירוע בוגרים שדורש אישור הגעה מוקדם. הוא עוזר לרכז את כל פרטי המשתתפים והמלווים לפני האירוע במקום לרדוף אחרי אישורים ידניים."
+      },
+      {
+        "question": "למה חשוב לאסוף מראש מספר מלווים, העדפות ארוחה ובקשות מיוחדות?",
+        "answer": "איסוף מוקדם של מספר האורחים, העדפות תזונתיות וצרכי נגישות מאפשר לצוות להיערך נכון למקומות ישיבה, לכיבוד וללוגיסטיקה של יום הטקס. כך מצמצמים הפתעות של הרגע האחרון ומשפרים את חוויית המשתתפים."
+      },
+      {
+        "question": "למי התבנית הזו מתאימה במיוחד?",
+        "answer": "התבנית מתאימה לאוניברסיטאות, מכללות, בתי ספר, אגודות בוגרים וצוותי הפקה שמנהלים אירועי סיום ורוצים תהליך הרשמה ברור, מקצועי ונוח גם במובייל. היא טובה במיוחד כשצריך לטפל בכמות גדולה של משתתפים בלי לאבד שליטה על הנתונים."
+      },
+      {
+        "question": "אילו שדות כדאי לכלול בטופס כזה?",
+        "answer": "מומלץ לכלול שם מלא, כתובת אימייל, מספר טלפון, מספר מלווים, העדפת ארוחה, בקשות מיוחדות ופרטי כל אורח שנרשם. אם יש צורך, אפשר להוסיף גם לוחות זמנים, פרטי מושב, נגישות או מדיניות כניסה לפי אופי האירוע שלכם."
+      }
+    ],
+    "structure": {
+      "layout_rtl": true,
+      "title": "טופס אישור הגעה ורישום אורחים לטקס סיום",
+      "description": "<p>אשרו הגעה לטקס הסיום ורשמו את המלווים שיגיעו אתכם כדי שנוכל להיערך למקומות ישיבה, לכיבוד ולבקשות מיוחדות.</p>",
+      "submit_button_text": "שליחת אישור ההגעה",
+      "re_fill_button_text": "שליחת אישור נוסף",
+      "submitted_text": "<p>תודה, אישור ההגעה התקבל בהצלחה. נשתמש בפרטים כדי להיערך למקומות ישיבה, לכיבוד וליום הטקס.</p>",
+      "properties": [
+        {
+          "name": "פתיח הטופס",
+          "align": "right",
+          "content": "<h1>טופס אישור הגעה ורישום אורחים לטקס סיום</h1><p>מלאו את הפרטים כדי לאשר הגעה לטקס, לרשום את המלווים שיגיעו אתכם ולסייע לנו להיערך למקומות ישיבה, לכיבוד ולבקשות מיוחדות.</p>"
+        },
+        {
+          "name": "שם מלא",
+          "placeholder": "למשל: דניאל כהן"
+        },
+        {
+          "name": "כתובת אימייל",
+          "placeholder": "daniel.cohen@example.com"
+        },
+        {
+          "name": "מספר טלפון",
+          "placeholder": "050-123-4567"
+        },
+        {
+          "name": "מספר מלווים",
+          "help": "ציינו כמה אורחים ילוו אתכם לטקס, כדי שנוכל להיערך למקומות ישיבה ולכיבוד.",
+          "placeholder": "0"
+        },
+        {
+          "name": "העדפת ארוחה",
+          "help": "בחרו את העדפת הארוחה העיקרית עבור ההרשמה.",
+          "select": {
+            "options": [
+              {
+                "name": "צמחוני"
+              },
+              {
+                "name": "טבעוני"
+              },
+              {
+                "name": "ללא גלוטן"
+              },
+              {
+                "name": "אין העדפה"
+              }
+            ]
+          }
+        },
+        {
+          "name": "בקשות מיוחדות",
+          "help": "אפשר לציין כאן צרכי נגישות, רגישויות למזון או הערות לוגיסטיות נוספות.",
+          "placeholder": "למשל: מקום נגיש, רגישות לגלוטן או הערה לוגיסטית"
+        },
+        {
+          "name": "פרטי האורחים",
+          "next_btn_text": "להמשך לפרטי האורחים",
+          "previous_btn_text": "חזרה לפרטי הנרשם/ת"
+        },
+        {
+          "name": "שם מלא של אורח/ת 1",
+          "placeholder": "למשל: יעל כהן"
+        },
+        {
+          "name": "קרבה לנרשם/ת - אורח/ת 1",
+          "placeholder": "למשל: הורה"
+        },
+        {
+          "name": "שם מלא של אורח/ת 2",
+          "placeholder": "למשל: רוני לוי"
+        },
+        {
+          "name": "קרבה לנרשם/ת - אורח/ת 2",
+          "placeholder": "למשל: בן/בת זוג"
+        },
+        {
+          "name": "שם מלא של אורח/ת 3",
+          "placeholder": "למשל: מיכל אברהם"
+        },
+        {
+          "name": "קרבה לנרשם/ת - אורח/ת 3",
+          "placeholder": "למשל: אחות"
+        },
+        {
+          "name": "שם מלא של אורח/ת 4",
+          "placeholder": "למשל: עידו פרץ"
+        },
+        {
+          "name": "קרבה לנרשם/ת - אורח/ת 4",
+          "placeholder": "למשל: חבר/ה"
+        },
+        {
+          "name": "שם מלא של אורח/ת 5",
+          "placeholder": "למשל: שרה ישראלי"
+        },
+        {
+          "name": "קרבה לנרשם/ת - אורח/ת 5",
+          "placeholder": "למשל: סבא/סבתא"
+        }
+      ]
+    }
+  },
+  "fallback": {
+    "id": 139,
+    "created_at": "2023-09-08T16:25:21.000000Z",
+    "updated_at": "2023-09-08T16:26:08.000000Z",
+    "slug": "graduation-rsvp-guest-registration-template",
+    "name": "Graduation RSVP & Guest Registration Template",
+    "short_description": "Effortlessly RSVP and register guests for your graduation ceremony with this user-friendly form template.",
+    "description": "<h2>Graduation Ceremony RSVP and Guest Registration Form</h2><p>This form template is designed for managing the RSVP and guest registration process for a Graduation Ceremony. It allows event organizers to collect necessary information from the attendees and their guests in a structured manner.</p><h2>Why and When to Use this Form</h2><p>The Graduation Ceremony RSVP and Guest Registration Form is ideal for educational institutions, such as universities, colleges, and high schools, organizing graduation ceremonies. It helps streamline the RSVP process and provides a convenient way to collect information about the attendees and the number of guests they plan to bring.</p><h2>Target Audience and Benefits</h2><p>This form is targeted towards graduation ceremony organizers who want to efficiently manage the attendance and guest count for their event. By using this form, they can easily keep track of the number of attendees and ensure sufficient seating, catering, and other arrangements are made accordingly. It also helps in planning and logistics, ensuring a smooth and memorable graduation ceremony for everyone involved.</p><h2>Why Choose Formy</h2><p>Formy is the perfect tool for building this Graduation Ceremony RSVP and Guest Registration Form. With Formy, users can duplicate this template in just a few seconds, making it easy and convenient to get started. Additionally, Formy offers seamless integration with various other tools through our webhook or Zapier integration, allowing users to automate their workflow and enhance their data management process.</p>",
+    "image_url": "/img/templates/photo-1590012314607-cda9d9b699ae.jpg",
+    "cover_image_url": null,
+    "types": [
+      "event_registration_forms",
+      "registration_forms"
+    ],
+    "industries": [
+      "education_forms",
+      "alumni_forms"
+    ],
+    "related_templates": [
+      "alumni-reunion-rsvp-and-information-form-template",
+      "alumni-travel-interest-survey-template",
+      "business-event-registration-form-template",
+      "teacher-professional-development-workshop-registration-form-template",
+      "event-ticket-purchase-form-template"
+    ],
+    "questions": [
+      {
+        "question": "מתי כדאי להשתמש בטופס RSVP לטקס סיום?",
+        "answer": "כדאי להשתמש בו כאשר מארגנים טקס סיום, אירוע בוגרים, חלוקת תעודות או ערב הוקרה וצריך לדעת מי מגיע וכמה אורחים מצטרפים. הטופס עוזר לתכנן מקומות ישיבה, כיבוד, אבטחה ותקשורת עם המשתתפים."
+      },
+      {
+        "question": "למה חשוב לאסוף אישורי הגעה מראש?",
+        "answer": "אישורי הגעה מראש מאפשרים להבין את כמות המשתתפים, להתכונן לוגיסטית ולמנוע עומס ביום האירוע. עבור מוסדות חינוך בישראל, זה חשוב במיוחד כשיש משפחות, אורחים, מגבלות מקום והתאמות נגישות."
+      },
+      {
+        "question": "למי התבנית הזו מתאימה?",
+        "answer": "התבנית מתאימה לאוניברסיטאות, מכללות, בתי ספר, קורסים מקצועיים, תוכניות הכשרה ומארגני טקסים שרוצים לנהל הרשמה לאירוע סיום. היא שימושית במיוחד כאשר לכל בוגר יש מספר אורחים מוגבל."
+      },
+      {
+        "question": "אילו פרטים כדאי לאסוף בטופס הרשמה לטקס סיום?",
+        "answer": "כדאי לאסוף שם בוגר, תוכנית או מחזור, אימייל, טלפון, מספר אורחים, בקשות נגישות, העדפות תזונה ואישור השתתפות. כך צוות האירוע מקבל תמונה ברורה ונמנע מהשלמות מידע ברגע האחרון."
+      },
+      {
+        "question": "למה כדאי ליצור את הטופס ב-Formy?",
+        "answer": "Formy מאפשרת להקים טופס RSVP, לשתף קישור עם בוגרים ומשפחות, ולרכז את כל ההרשמות במקום אחד. כך קל יותר לתכנן טקס מסודר ולתת למשתתפים חוויית הרשמה פשוטה וברורה."
+      }
+    ],
+    "structure": {
+      "color": "#64748b",
+      "title": "Graduation Ceremony RSVP and Guest Registration Form",
+      "layout_rtl": false,
+      "properties": [
+        {
+          "id": "4fdc09ca-71c2-46ba-ab18-14a67583b5c7",
+          "name": "Title",
+          "type": "nf-text",
+          "align": "left",
+          "content": "<h1>Graduation Ceremony RSVP and Guest Registration Form</h1>"
+        },
+        {
+          "id": "2127b543-3f13-452a-8e45-f6aad4726b42",
+          "help": null,
+          "name": "Full Name",
+          "type": "text",
+          "hidden": false,
+          "required": true,
+          "placeholder": "John Doe"
+        },
+        {
+          "id": "b1c70d55-50ed-4266-b873-7b631be50a24",
+          "help": null,
+          "name": "Email",
+          "type": "email",
+          "hidden": false,
+          "required": true,
+          "placeholder": "john.doe@example.com"
+        },
+        {
+          "id": "3f986400-684c-4e08-8c39-7327437898f7",
+          "help": null,
+          "name": "Phone Number",
+          "type": "phone_number",
+          "hidden": false,
+          "required": true,
+          "placeholder": "123-456-7890"
+        },
+        {
+          "id": "9b828182-4f9d-457b-b6ce-7b7d0366123d",
+          "help": null,
+          "name": "Number of Guests",
+          "type": "number",
+          "hidden": false,
+          "required": true,
+          "placeholder": "0"
+        },
+        {
+          "id": "1a7fc5ab-6287-4678-9b55-7edb036710d7",
+          "help": null,
+          "name": "Meal Preference",
+          "type": "select",
+          "hidden": false,
+          "select": {
+            "options": [
+              {
+                "name": "Vegetarian",
+                "value": "vegetarian"
+              },
+              {
+                "name": "Vegan",
+                "value": "vegan"
+              },
+              {
+                "name": "Gluten-free",
+                "value": "gluten_free"
+              },
+              {
+                "name": "No preference",
+                "value": "no_preference"
+              }
+            ]
+          },
+          "required": true,
+          "placeholder": null,
+          "without_dropdown": true
+        },
+        {
+          "id": "8d840810-5014-413f-8a67-5f42479ce3fa",
+          "help": null,
+          "name": "Special Requests",
+          "type": "text",
+          "hidden": false,
+          "required": false,
+          "multi_lines": true,
+          "placeholder": null
+        },
+        {
+          "id": "b421a586-df77-48bd-b90f-ecf34a3e5c88",
+          "name": "Page Break",
+          "type": "nf-page-break",
+          "next_btn_text": "Next",
+          "previous_btn_text": "Previous"
+        },
+        {
+          "id": "c4dd599b-16ca-48a0-be4e-7004bf1c8687",
+          "help": null,
+          "name": "Guest 1 Full Name",
+          "type": "text",
+          "hidden": false,
+          "required": true,
+          "placeholder": "Jane Doe"
+        },
+        {
+          "id": "c2746467-68c0-4d90-aa76-90ad74985a05",
+          "help": null,
+          "name": "Guest 1 Relationship",
+          "type": "text",
+          "hidden": false,
+          "required": true,
+          "placeholder": "Spouse"
+        },
+        {
+          "id": "8d814366-22f0-4776-bd6a-5939ab9d690a",
+          "help": null,
+          "name": "Guest 2 Full Name",
+          "type": "text",
+          "hidden": false,
+          "required": false,
+          "placeholder": "John Smith"
+        },
+        {
+          "id": "870b3608-a946-41c1-86bf-b9ad5b55cfac",
+          "help": null,
+          "name": "Guest 2 Relationship",
+          "type": "text",
+          "hidden": false,
+          "required": false,
+          "placeholder": "Friend"
+        },
+        {
+          "id": "a3f46adb-b2d8-4695-8437-62687d31f5e2",
+          "help": null,
+          "name": "Guest 3 Full Name",
+          "type": "text",
+          "hidden": false,
+          "required": false,
+          "placeholder": "Mary Johnson"
+        },
+        {
+          "id": "70cd7825-db72-4ec5-a749-3743dd825b0c",
+          "help": null,
+          "name": "Guest 3 Relationship",
+          "type": "text",
+          "hidden": false,
+          "required": false,
+          "placeholder": "Parent"
+        },
+        {
+          "id": "3d6b6601-b8c0-4bcf-a0b0-36e0d8f2497c",
+          "help": null,
+          "name": "Guest 4 Full Name",
+          "type": "text",
+          "hidden": false,
+          "required": false,
+          "placeholder": "Michael Brown"
+        },
+        {
+          "id": "00c9cf47-7210-4feb-8c71-5a0f035a5afb",
+          "help": null,
+          "name": "Guest 4 Relationship",
+          "type": "text",
+          "hidden": false,
+          "required": false,
+          "placeholder": "Sibling"
+        },
+        {
+          "id": "304efcf9-c5a0-49d9-bfd2-3d5c5d361240",
+          "help": null,
+          "name": "Guest 5 Full Name",
+          "type": "text",
+          "hidden": false,
+          "required": false,
+          "placeholder": "Lisa Davis"
+        },
+        {
+          "id": "0351ef72-8e7c-4751-8606-d3c84f7db840",
+          "help": null,
+          "name": "Guest 5 Relationship",
+          "type": "text",
+          "hidden": false,
+          "required": false,
+          "placeholder": "Friend"
+        }
+      ],
+      "description": "<p>Please RSVP and register your guests for the Graduation Ceremony.</p>",
+      "re_fillable": false,
+      "use_captcha": false,
+      "redirect_url": null,
+      "submitted_text": "<p>Thank you for your RSVP. We look forward to celebrating with you!</p>",
+      "uppercase_labels": false,
+      "submit_button_text": "Submit",
+      "re_fill_button_text": "Fill Again"
+    },
+    "publicly_listed": true,
+    "creator_id": null,
+    "share_url": "https://formy.co.il/templates/graduation-rsvp-guest-registration-template",
+    "is_new": false
+  },
+  "local_order": 89
+}

@@ -1,0 +1,28 @@
+{
+  "facts": {
+    "name": "תבנית לטופס בקשת קבלה על תרומה",
+    "government": false,
+    "withShot": true,
+    "form": {
+      "title": "טופס בקשת קבלה על תרומה",
+      "formTitle": "טופס בקשת קבלה על תרומה",
+      "labels": [
+        "שם פרטי",
+        "שם משפחה",
+        "אימייל",
+        "מספר טלפון",
+        "סכום התרומה",
+        "תאריך התרומה",
+        "סוג התרומה"
+      ],
+      "titleBelowField": false,
+      "introShare": 0.08,
+      "fieldCount": 5,
+      "multiPage": false
+    }
+  },
+  "drawn": {
+    "kicker": "תבנית טופס",
+    "headline": "טופס בקשת קבלה על תרומה"
+  }
+}

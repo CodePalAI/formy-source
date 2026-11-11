@@ -1,0 +1,5 @@
+node_modules/
+build/
+*.zip
+# Local `zapier-platform invoke` auth data. Never commit a token.
+.env

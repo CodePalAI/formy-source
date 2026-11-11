@@ -1,0 +1,26 @@
+{
+  "facts": {
+    "name": "דוח העברת משמרת",
+    "government": false,
+    "withShot": true,
+    "form": {
+      "title": null,
+      "formTitle": "דוח העברת משמרת",
+      "labels": [
+        "אתר, קו או צוות",
+        "אסמכתת המשמרת",
+        "תאריך המשמרת",
+        "סוג המשמרת",
+        "שם המנהל היוצא"
+      ],
+      "titleBelowField": false,
+      "introShare": 0.21,
+      "fieldCount": 4,
+      "multiPage": false
+    }
+  },
+  "drawn": {
+    "kicker": "תבנית טופס",
+    "headline": "דוח העברת משמרת"
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "path": "/templates/volunteer-hours-tracking-template",
+  "inputs": {
+    "content": "188dc052643c",
+    "page": "51e0408dd54a"
+  },
+  "card": {
+    "src": "/img/og/templates/volunteer-hours-tracking-template.5d35bd28fa87.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 62398,
+    "sourceType": "composite",
+    "alt": "טופס דיווח שעות התנדבות. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון."
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "טופס דיווח שעות התנדבות, עם השדות תאריך פעילות ההתנדבות, מספר שעות, תיאור הפעילות ועוד",
+      "caption": "כך נראה \"טופס דיווח שעות התנדבות\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/volunteer-hours-tracking-template-phone-390.92b2dfb2a4cf.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 13878
+        },
+        {
+          "src": "/img/figures/templates/volunteer-hours-tracking-template-phone-390.a3bac6c624ca.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 20406
+        },
+        {
+          "src": "/img/figures/templates/volunteer-hours-tracking-template-phone-780.416cbf40a34a.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 22070
+        },
+        {
+          "src": "/img/figures/templates/volunteer-hours-tracking-template-phone-780.7ff1c24b6667.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 40820
+        }
+      ]
+    }
+  ]
+}

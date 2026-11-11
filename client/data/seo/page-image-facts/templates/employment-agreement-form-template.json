@@ -1,0 +1,25 @@
+{
+  "facts": {
+    "name": "תבנית להסכם עבודה אישי",
+    "government": false,
+    "withShot": true,
+    "form": {
+      "title": "הסכם עבודה אישי",
+      "formTitle": "הסכם עבודה אישי",
+      "labels": [
+        "שם המעסיק או החברה",
+        "מספר ח.פ. או עוסק מורשה",
+        "כתובת המעסיק",
+        "שם הממונה הישיר"
+      ],
+      "titleBelowField": false,
+      "introShare": 0.27,
+      "fieldCount": 4,
+      "multiPage": true
+    }
+  },
+  "drawn": {
+    "kicker": "תבנית טופס",
+    "headline": "הסכם עבודה אישי"
+  }
+}

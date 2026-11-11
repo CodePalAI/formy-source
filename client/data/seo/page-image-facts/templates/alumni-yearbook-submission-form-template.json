@@ -1,0 +1,26 @@
+{
+  "facts": {
+    "name": "תבנית לטופס הגשה לספר מחזור בוגרים",
+    "government": false,
+    "withShot": true,
+    "form": {
+      "title": "טופס הגשה לספר מחזור בוגרים",
+      "formTitle": "טופס הגשה לספר מחזור בוגרים",
+      "labels": [
+        "שם מלא",
+        "שנת סיום",
+        "אימייל",
+        "העלאת תמונה",
+        "ברכה, זיכרון או מסר למחזור"
+      ],
+      "titleBelowField": false,
+      "introShare": 0.08,
+      "fieldCount": 4,
+      "multiPage": false
+    }
+  },
+  "drawn": {
+    "kicker": "תבנית טופס",
+    "headline": "טופס הגשה לספר מחזור בוגרים"
+  }
+}

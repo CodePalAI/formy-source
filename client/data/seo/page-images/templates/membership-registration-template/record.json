@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "path": "/templates/membership-registration-template",
+  "inputs": {
+    "content": "834436c737e3",
+    "page": "d41673dac04f"
+  },
+  "card": {
+    "src": "/img/og/templates/membership-registration-template.b4c758719142.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 66763,
+    "sourceType": "composite",
+    "alt": "טופס הרשמה לחברות. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון."
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "טופס הרשמה לחברות, עם השדות שנת סיום, סוג החברות, כתובת, עיר ועוד",
+      "caption": "כך נראה \"טופס הרשמה לחברות\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/membership-registration-template-phone-390.015795f3c3c1.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 16183
+        },
+        {
+          "src": "/img/figures/templates/membership-registration-template-phone-390.67dc9148321a.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 24968
+        },
+        {
+          "src": "/img/figures/templates/membership-registration-template-phone-780.20dbd27ff711.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 25861
+        },
+        {
+          "src": "/img/figures/templates/membership-registration-template-phone-780.9a0362f4dd55.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 51246
+        }
+      ]
+    }
+  ]
+}
