@@ -1,0 +1,224 @@
+{
+  "schema": 1,
+  "he": {
+    "name": "תבנית לטופס הרשמה לטורניר גיימינג ואי-ספורט",
+    "short_description": "נהלו הרשמה לטורניר גיימינג או אי-ספורט בטופס שמרכז פרטי שחקנים, קבוצות ויצירת קשר במקום אחד.",
+    "seo_title": "טופס הרשמה לטורניר גיימינג ואי-ספורט בעברית | Formy",
+    "seo_description": "תבנית חינם לטופס הרשמה לטורניר גיימינג ואי-ספורט בעברית: איסוף פרטי שחקנים, שם במשחק, פלטפורמה, הרכב קבוצה ואישור תקנון — לסולו ולקבוצות, מותאם למובייל.",
+    "description": "<p>תבנית זו מיועדת למארגני טורנירי גיימינג ואירועי אי-ספורט — קהילות דיסקורד, מועדונים, בתי ספר, מתנ\"סים, מותגים ומפיקים — שרוצים לפתוח הרשמה מסודרת לשחקני סולו ולקבוצות. במקום לרדוף אחרי פרטים בהודעות פרטיות, בערוצי דיסקורד או בגיליון ידני, הטופס מרכז במקום אחד שם שחקן, שם במשחק, פלטפורמה, הרכב קבוצה, מזהה דיסקורד ואישור תקנון — ויוצר רשימת נרשמים אחידה שמוכנה לשיבוץ ולעדכונים.</p><h2 id=\"gaming-tournament-what-is\">מה זה טופס הרשמה לטורניר גיימינג ואי-ספורט</h2><p>טופס הרשמה לטורניר גיימינג הוא טופס דיגיטלי שאוסף את כל פרטי המשתתפים בטורניר אי-ספורט: שם מלא ופרטי קשר, שם במשחק (Gamer Tag / IGN), המשחק והפלטפורמה, שם הקבוצה והרכב השחקנים, מזהה דיסקורד ואישור תקנון וכללי הגינות. הוא מחליף את האיסוף הידני ומספק למארגן בסיס נתונים מסודר לאישור משתתפים, לשיבוץ למסלולים ולתקשורת שוטפת. אפשר לעיין ב<a href=\"/templates/types/registration_forms\">תבניות הרשמה נוספות</a> כדי להשוות אפשרויות.</p><h2 id=\"gaming-tournament-when\">מתי ולמה כדאי להשתמש בטופס</h2><p>כדאי להשתמש בטופס כשאתם פותחים הרשמה לטורניר, מוקדמות, ליגה קהילתית או אירוע LAN ורוצים תהליך ברור, מהיר ומקצועי. טופס הרשמה לטורניר גיימינג בעברית מצמצם בלבול, מקטין טעויות בפרטי שחקנים וקבוצות ומוודא שכל משתתף משאיר את המידע הדרוש לאישור ולתיאום. כך אתם בונים רשימת נרשמים אמינה, מודדים ביקוש לטורניר ושומרים את כל ההרשמות בפורמט אחיד שקל למיין, לסנן ולייצא.</p><h2 id=\"gaming-tournament-fields\">אילו פרטים כדאי לאסוף בטופס</h2><p>טופס טוב אוסף בדיוק את מה שצריך לשיבוץ ולתקשורת, בלי להעמיס. אלה השדות המומלצים:</p><ul><li><strong>פרטי שחקן:</strong> שם מלא, אימייל, טלפון, גיל או תאריך לידה.</li><li><strong>זהות במשחק:</strong> שם במשחק (Gamer Tag / IGN), פלטפורמה (PC / קונסולה / מובייל) ומזהה דיסקורד.</li><li><strong>המשחק והדרגה:</strong> המשחק שאליו נרשמים, דרגה / טיר נוכחי וניסיון תחרותי.</li><li><strong>קבוצה:</strong> שם הקבוצה, הרכב השחקנים ושם הקפטן (להרשמות קבוצתיות).</li><li><strong>הסכמות:</strong> אישור תקנון וכללי הגינות (אנטי-צ'יט), הסכמה לצילום ולשידור, ואישור הורה לקטינים.</li></ul><p>אפשר לבקש גם צילום מסך של הדירוג עם <a href=\"/features/file-upload\">העלאת קבצים</a>, ולהפעיל <a href=\"/features/conditional-logic\">לוגיקה מותנית</a> שמציגה שדות קבוצה רק כשמדובר בהרשמה קבוצתית.</p><h2 id=\"gaming-tournament-by-game\">גדלי קבוצות ופורמטים לפי משחק</h2><p>גודל הקבוצה והפורמט משתנים ממשחק למשחק. הטבלה מסכמת את ההרכבים הנפוצים בטורנירים תחרותיים — מידע שעוזר להגדיר נכון את שדה הרכב הקבוצה ואת מספר השחקנים הנדרש:</p><div style=\"overflow-x:auto;margin:1rem 0;\"><table style=\"width:100%;border-collapse:collapse;text-align:right;font-size:0.95rem;\"><thead><tr style=\"background:#0f766e;color:#ffffff;\"><th style=\"padding:0.6rem;border:1px solid #cbd5e1;\">משחק</th><th style=\"padding:0.6rem;border:1px solid #cbd5e1;\">גודל קבוצה נפוץ</th><th style=\"padding:0.6rem;border:1px solid #cbd5e1;\">פורמט אופייני</th></tr></thead><tbody><tr><td style=\"padding:0.6rem;border:1px solid #e2e8f0;\">VALORANT</td><td style=\"padding:0.6rem;border:1px solid #e2e8f0;\">5 שחקנים (5v5)</td><td style=\"padding:0.6rem;border:1px solid #e2e8f0;\">שיטה שוויצרית + פלייאוף</td></tr><tr style=\"background:#f1f5f9;\"><td style=\"padding:0.6rem;border:1px solid #e2e8f0;\">League of Legends</td><td style=\"padding:0.6rem;border:1px solid #e2e8f0;\">5 שחקנים (5v5)</td><td style=\"padding:0.6rem;border:1px solid #e2e8f0;\">בתים ואז נוקאאוט</td></tr><tr><td style=\"padding:0.6rem;border:1px solid #e2e8f0;\">Counter-Strike 2</td><td style=\"padding:0.6rem;border:1px solid #e2e8f0;\">5 שחקנים (5v5)</td><td style=\"padding:0.6rem;border:1px solid #e2e8f0;\">שיטה שוויצרית / נוקאאוט כפול</td></tr><tr style=\"background:#f1f5f9;\"><td style=\"padding:0.6rem;border:1px solid #e2e8f0;\">Dota 2</td><td style=\"padding:0.6rem;border:1px solid #e2e8f0;\">5 שחקנים (5v5)</td><td style=\"padding:0.6rem;border:1px solid #e2e8f0;\">נוקאאוט כפול</td></tr><tr><td style=\"padding:0.6rem;border:1px solid #e2e8f0;\">Rocket League</td><td style=\"padding:0.6rem;border:1px solid #e2e8f0;\">3 שחקנים (3v3)</td><td style=\"padding:0.6rem;border:1px solid #e2e8f0;\">נוקאאוט כפול</td></tr><tr style=\"background:#f1f5f9;\"><td style=\"padding:0.6rem;border:1px solid #e2e8f0;\">EA Sports FC (פיפא)</td><td style=\"padding:0.6rem;border:1px solid #e2e8f0;\">שחקן יחיד (1v1)</td><td style=\"padding:0.6rem;border:1px solid #e2e8f0;\">בתים + נוקאאוט</td></tr><tr><td style=\"padding:0.6rem;border:1px solid #e2e8f0;\">Fortnite</td><td style=\"padding:0.6rem;border:1px solid #e2e8f0;\">סולו / דואו / סקווד</td><td style=\"padding:0.6rem;border:1px solid #e2e8f0;\">צבירת נקודות</td></tr><tr style=\"background:#f1f5f9;\"><td style=\"padding:0.6rem;border:1px solid #e2e8f0;\">משחקי לחימה (Tekken 8 / Street Fighter 6)</td><td style=\"padding:0.6rem;border:1px solid #e2e8f0;\">שחקן יחיד (1v1)</td><td style=\"padding:0.6rem;border:1px solid #e2e8f0;\">נוקאאוט כפול</td></tr></tbody></table></div><h2 id=\"gaming-tournament-formats\">פורמטים נפוצים של טורניר</h2><p>בחירת הפורמט משפיעה על מספר המשחקים, על משך הטורניר ועל החוויה. אלה הפורמטים הנפוצים:</p><ul><li><strong>נוקאאוט יחיד (Single Elimination):</strong> הפסד אחד ויצאת. מהיר ומתאים למספר רב של משתתפים בזמן קצר.</li><li><strong>נוקאאוט כפול (Double Elimination):</strong> מפסידים עוברים ל-Lower Bracket ומקבלים הזדמנות שנייה לפני הדחה.</li><li><strong>בתים / ליגה (Round-Robin):</strong> כל קבוצה משחקת מול כל היריבות בבית — הוגן ומדויק, אך דורש יותר משחקים.</li><li><strong>שיטה שוויצרית (Swiss):</strong> שיבוץ לפי תוצאות לאורך הסבבים, בלי הדחה מוקדמת — נפוץ בטורנירי CS2.</li></ul><p>בטופס ההרשמה כדאי לציין את הפורמט ולשאול אם הקבוצה זמינה לכל מועדי המשחקים, במיוחד כשמדובר באירוע <strong>LAN</strong> פיזי לעומת טורניר <strong>אונליין</strong>.</p><h2 id=\"gaming-tournament-minors\">קטינים ואישור הורים</h2><p>טורנירי גיימינג רבים מושכים שחקנים מתחת לגיל 18. בישראל קטין הוא מי שטרם מלאו לו 18 (חוק הכשרות המשפטית והאפוטרופסות, התשכ\"ב-1962), ולכן נהוג לבקש אישור הורה או אפוטרופוס להשתתפות, לצילום ולשידור. מומלץ להוסיף לטופס שדה גיל או תאריך לידה, תיבת אישור הורה לנרשמים מתחת לגיל 18, וקישור לתקנון ולמדיניות הפרטיות. עם <a href=\"/features/conditional-logic\">לוגיקה מותנית</a> אפשר להציג את שדה אישור ההורה רק כשתאריך הלידה מצביע על קטין.</p><h2 id=\"gaming-tournament-compare\">Formy מול וואטסאפ, דיסקורד וגיליון ידני</h2><p>אפשר לנהל הרשמות בכמה דרכים, אבל לא כולן נותנות איסוף אחיד ומסודר. הנה השוואה מהירה:</p><div style=\"overflow-x:auto;margin:1rem 0;\"><table style=\"width:100%;border-collapse:collapse;text-align:right;font-size:0.95rem;\"><thead><tr style=\"background:#0f766e;color:#ffffff;\"><th style=\"padding:0.6rem;border:1px solid #cbd5e1;\">קריטריון</th><th style=\"padding:0.6rem;border:1px solid #cbd5e1;\">וואטסאפ / דיסקורד</th><th style=\"padding:0.6rem;border:1px solid #cbd5e1;\">גיליון ידני</th><th style=\"padding:0.6rem;border:1px solid #cbd5e1;\">טופס Formy</th></tr></thead><tbody><tr><td style=\"padding:0.6rem;border:1px solid #e2e8f0;\">תמיכה מלאה ב-RTL</td><td style=\"padding:0.6rem;border:1px solid #e2e8f0;\">חלקי</td><td style=\"padding:0.6rem;border:1px solid #e2e8f0;\">חלקי</td><td style=\"padding:0.6rem;border:1px solid #e2e8f0;\"><span style=\"color:#0f766e;font-weight:700\">כן</span> מלא</td></tr><tr style=\"background:#f1f5f9;\"><td style=\"padding:0.6rem;border:1px solid #e2e8f0;\">שדות חובה ובדיקת תקינות</td><td style=\"padding:0.6rem;border:1px solid #e2e8f0;\"><span style=\"color:#b91c1c;font-weight:700\">לא</span></td><td style=\"padding:0.6rem;border:1px solid #e2e8f0;\"><span style=\"color:#b91c1c;font-weight:700\">לא</span></td><td style=\"padding:0.6rem;border:1px solid #e2e8f0;\"><span style=\"color:#0f766e;font-weight:700\">כן</span></td></tr><tr><td style=\"padding:0.6rem;border:1px solid #e2e8f0;\">סולו וקבוצה באותו טופס</td><td style=\"padding:0.6rem;border:1px solid #e2e8f0;\">קשה</td><td style=\"padding:0.6rem;border:1px solid #e2e8f0;\">ידני</td><td style=\"padding:0.6rem;border:1px solid #e2e8f0;\"><span style=\"color:#0f766e;font-weight:700\">כן</span></td></tr><tr style=\"background:#f1f5f9;\"><td style=\"padding:0.6rem;border:1px solid #e2e8f0;\">אישור הורה לקטינים</td><td style=\"padding:0.6rem;border:1px solid #e2e8f0;\"><span style=\"color:#b91c1c;font-weight:700\">לא</span></td><td style=\"padding:0.6rem;border:1px solid #e2e8f0;\">ידני</td><td style=\"padding:0.6rem;border:1px solid #e2e8f0;\"><span style=\"color:#0f766e;font-weight:700\">כן</span> שדה ייעודי</td></tr><tr><td style=\"padding:0.6rem;border:1px solid #e2e8f0;\">ריכוז בדשבורד וייצוא</td><td style=\"padding:0.6rem;border:1px solid #e2e8f0;\"><span style=\"color:#b91c1c;font-weight:700\">לא</span></td><td style=\"padding:0.6rem;border:1px solid #e2e8f0;\">חלקי</td><td style=\"padding:0.6rem;border:1px solid #e2e8f0;\"><span style=\"color:#0f766e;font-weight:700\">כן</span></td></tr><tr style=\"background:#f1f5f9;\"><td style=\"padding:0.6rem;border:1px solid #e2e8f0;\">התראות אוטומטיות</td><td style=\"padding:0.6rem;border:1px solid #e2e8f0;\"><span style=\"color:#b91c1c;font-weight:700\">לא</span></td><td style=\"padding:0.6rem;border:1px solid #e2e8f0;\"><span style=\"color:#b91c1c;font-weight:700\">לא</span></td><td style=\"padding:0.6rem;border:1px solid #e2e8f0;\"><span style=\"color:#0f766e;font-weight:700\">כן</span></td></tr><tr><td style=\"padding:0.6rem;border:1px solid #e2e8f0;\">מיתוג הטורניר</td><td style=\"padding:0.6rem;border:1px solid #e2e8f0;\"><span style=\"color:#b91c1c;font-weight:700\">לא</span></td><td style=\"padding:0.6rem;border:1px solid #e2e8f0;\"><span style=\"color:#b91c1c;font-weight:700\">לא</span></td><td style=\"padding:0.6rem;border:1px solid #e2e8f0;\"><span style=\"color:#0f766e;font-weight:700\">כן</span></td></tr><tr style=\"background:#f1f5f9;\"><td style=\"padding:0.6rem;border:1px solid #e2e8f0;\">עלות</td><td style=\"padding:0.6rem;border:1px solid #e2e8f0;\">חינם</td><td style=\"padding:0.6rem;border:1px solid #e2e8f0;\">חינם</td><td style=\"padding:0.6rem;border:1px solid #e2e8f0;\">חינם</td></tr></tbody></table></div><h2 id=\"gaming-tournament-steps\">איך יוצרים טופס הרשמה לטורניר ב-4 שלבים</h2><ol><li><strong>העתקת התבנית:</strong> פתחו את התבנית ב-Formy והתאימו שם, לוגו וצבעי הטורניר.</li><li><strong>התאמת השדות:</strong> הוסיפו שם במשחק, פלטפורמה, מזהה דיסקורד ושדה הרכב קבוצה; הפכו שדות קריטיים לחובה.</li><li><strong>לוגיקה והתראות:</strong> הציגו שדות לפי סוג הרשמה (סולו / קבוצה) והפעילו <a href=\"/features/email-notifications\">התראות אימייל</a> על כל הרשמה.</li><li><strong>פרסום ושיתוף:</strong> שתפו את הקישור בדיסקורד וברשתות, או <a href=\"/features/embed-forms\">הטמיעו את הטופס</a> בעמוד הטורניר.</li></ol><h2 id=\"gaming-tournament-mistakes\">טעויות נפוצות שכדאי להימנע מהן</h2><ul><li>לא לבקש שם מדויק במשחק (Gamer Tag / IGN) — מקשה על שיבוץ ועל זיהוי בלובי.</li><li>לערבב הרשמת סולו והרשמת קבוצה בלי הפרדה ברורה.</li><li>לשכוח מזהה דיסקורד או ערוץ תקשורת לעדכונים בזמן אמת.</li><li>לא לכלול אישור תקנון, כללי הגינות (אנטי-צ'יט) ואישור הורה לקטינים.</li><li>לא לאסוף קבצים נדרשים — אפשר לבקש צילום מסך דירוג עם <a href=\"/features/file-upload\">העלאת קבצים</a>.</li></ul><h2 id=\"gaming-tournament-related\">טפסים ותבניות שמשתלבים עם הטורניר</h2><p>אחרי ההרשמה אפשר להרחיב את חוויית הקהילה: <a href=\"/templates/gaming-preferences-and-suggestions-form-template\">טופס העדפות משחק והצעות שיפור</a>, <a href=\"/templates/game-beta-tester-application-form-template\">טופס הרשמה לבודקי בטא</a> ו<a href=\"/templates/game-merchandise-purchase-form-template\">טופס רכישת מרצ'נדייז</a>. לעוד אפשרויות עיינו ב<a href=\"/templates/types/registration_forms\">תבניות ההרשמה</a> וב<a href=\"/templates\">מאגר התבניות המלא</a>.</p><h2 id=\"gaming-tournament-formy\">למה לבנות את טופס ההרשמה ב-Formy</h2><p>Formy הוא בונה טפסים בעברית עם תמיכה מלאה ב-RTL, מותאם למובייל וחינמי.</p>",
+    "questions": [
+      {
+        "question": "מתי כדאי להשתמש בטופס הרשמה לטורניר גיימינג?",
+        "answer": "כדאי להשתמש בו כשאתם פותחים הרשמה לטורניר, ליגה קהילתית, מוקדמות או אירוע LAN ורוצים לרכז את כל נתוני המשתתפים במקום אחד. הטופס חוסך איסוף ידני של פרטים בהודעות ובדיסקורד, מקצר תיאומים ומספק בסיס מסודר לשיבוץ, לאישור משתתפים ולעדכוני המשך."
+      },
+      {
+        "question": "אילו פרטים כדאי לאסוף בטופס הרשמה לטורניר?",
+        "answer": "מומלץ לאסוף שם מלא, אימייל וטלפון, גיל או תאריך לידה, שם במשחק (Gamer Tag / IGN), פלטפורמה ומזהה דיסקורד, המשחק והדרגה הנוכחית, וכן שם הקבוצה והרכב השחקנים בהרשמה קבוצתית. כדאי להוסיף גם אישור תקנון וכללי הגינות (אנטי-צ'יט) ואישור הורה לנרשמים מתחת לגיל 18."
+      },
+      {
+        "question": "איך מנהלים הרשמה של קבוצות לעומת שחקני סולו?",
+        "answer": "אפשר לנהל את שניהם באותו טופס: שדה שבוחר אם מדובר בהרשמת סולו או קבוצה, ולוגיקה מותנית שמציגה את שדות שם הקבוצה והרכב השחקנים רק להרשמה קבוצתית. כך שחקני סולו ממלאים טופס קצר וקבוצות מוסיפות את הפרטים הנדרשים, בלי לבלבל בין שני המסלולים."
+      },
+      {
+        "question": "האם צריך אישור הורים לשחקנים מתחת לגיל 18?",
+        "answer": "בישראל קטין הוא מי שטרם מלאו לו 18, ולכן נהוג לבקש אישור הורה או אפוטרופוס להשתתפות בטורניר, לצילום ולשידור. מומלץ להוסיף לטופס שדה גיל או תאריך לידה ותיבת אישור הורה, ולהציג אותה אוטומטית רק כשהנרשם קטין. כך אתם פועלים באחריות ושומרים על ההורים מעודכנים."
+      },
+      {
+        "question": "מה ההבדל בין טורניר אונליין לטורניר LAN?",
+        "answer": "בטורניר אונליין השחקנים מתחרים מהבית דרך האינטרנט, ולכן חשוב לאסוף מזהה דיסקורד, אזור שרת וזמינות בשעות המשחק. בטורניר LAN השחקנים מגיעים פיזית למקום אחד, ולכן כדאי לאסוף גם פרטי הגעה, ציוד אישי ואישורי כניסה. הטופס מאפשר להתאים את השדות לכל פורמט."
+      },
+      {
+        "question": "אילו פורמטים של טורניר אפשר לתמוך בהם?",
+        "answer": "התבנית מתאימה לכל פורמט נפוץ: נוקאאוט יחיד, נוקאאוט כפול, בתים (Round-Robin) ושיטה שוויצרית. כדאי לציין בטופס את הפורמט הצפוי ולשאול את הקבוצה אם היא זמינה לכל מועדי המשחקים, כדי להימנע מהיעדרויות ומשינויי לוח זמנים ברגע האחרון."
+      },
+      {
+        "question": "איך מחברים את הטופס לדיסקורד ולקהילה?",
+        "answer": "אפשר לבקש בטופס את מזהה הדיסקורד של כל שחקן או קבוצה, לשתף את קישור ההרשמה בערוצי הקהילה וברשתות, ולהטמיע את הטופס בעמוד הטורניר. עם התראות אימייל אוטומטיות אתם יודעים על כל הרשמה בזמן אמת ויכולים לצרף את המשתתפים לערוץ המתאים."
+      },
+      {
+        "question": "למי התבנית מתאימה במיוחד?",
+        "answer": "התבנית מתאימה למארגני טורנירי גיימינג ואי-ספורט, קהילות דיסקורד, מועדוני אי-ספורט, בתי ספר ותנועות נוער, מתנ\"סים ומותגים שמריצים תחרויות קהילתיות. היא נוחה גם לאירועי סולו וגם לטורנירים קבוצתיים, ומותאמת למילוי מהיר מהנייד."
+      }
+    ],
+    "structure": {
+      "layout_rtl": true,
+      "title": "טופס הרשמה לטורניר גיימינג",
+      "description": "<p>מלאו את הטופס כדי להירשם לטורניר. הקפידו להזין פרטים מדויקים כדי שנוכל לאשר השתתפות, לשייך אתכם למסלול המתאים ולעדכן אתכם בהמשך.</p>",
+      "submit_button_text": "שליחת ההרשמה",
+      "re_fill_button_text": "שליחת הרשמה נוספת",
+      "submitted_text": "<p>תודה, ההרשמה התקבלה בהצלחה. נשלח לכם בהמשך עדכונים עם פרטי הטורניר והשלבים הבאים.</p>",
+      "properties": [
+        {
+          "id": "cafc0d7f-e30e-4723-bd2b-b35a13558761",
+          "type": "nf-text",
+          "required": false,
+          "hidden": false,
+          "name": "כותרת הטופס",
+          "align": "right",
+          "content": "<h2>טופס הרשמה לטורניר גיימינג</h2><p>מלאו את הפרטים כדי להירשם לטורניר, לשייך קבוצה במידת הצורך ולקבל עדכונים מסודרים מהמארגנים.</p>"
+        },
+        {
+          "id": "a0ea7282-52b1-4271-bda0-1e5ec76b4dcd",
+          "type": "text",
+          "hidden": false,
+          "required": true,
+          "name": "שם מלא",
+          "placeholder": "למשל: נועם כהן"
+        },
+        {
+          "id": "c67e1e22-dff4-4917-8d50-ca83b227b01e",
+          "type": "email",
+          "hidden": false,
+          "required": true,
+          "name": "כתובת אימייל",
+          "placeholder": "noam@example.com"
+        },
+        {
+          "id": "5fcce25c-3a5a-47c5-aa41-bd9c9b924798",
+          "type": "phone_number",
+          "hidden": false,
+          "required": true,
+          "name": "מספר טלפון",
+          "placeholder": "050-123-4567"
+        },
+        {
+          "id": "2d77e093-a4b2-4f0e-84a6-6c25c3bb2512",
+          "type": "date",
+          "hidden": false,
+          "required": true,
+          "name": "תאריך לידה"
+        },
+        {
+          "id": "d4b57f5b-1475-4ea4-950e-dc6ad6a6c243",
+          "type": "select",
+          "hidden": false,
+          "required": true,
+          "without_dropdown": true,
+          "name": "מגדר",
+          "select": {
+            "options": [
+              {
+                "id": "d4b57f5b-1475-4ea4-950e-dc6ad6a6c243-male",
+                "value": "male",
+                "name": "זכר"
+              },
+              {
+                "id": "d4b57f5b-1475-4ea4-950e-dc6ad6a6c243-female",
+                "value": "female",
+                "name": "נקבה"
+              },
+              {
+                "id": "d4b57f5b-1475-4ea4-950e-dc6ad6a6c243-other",
+                "value": "other",
+                "name": "אחר"
+              }
+            ]
+          }
+        },
+        {
+          "id": "d2fec4a0-7bba-4880-a1cb-dbb153252e90",
+          "type": "text",
+          "hidden": false,
+          "required": true,
+          "name": "מדינה",
+          "placeholder": "למשל: ישראל"
+        },
+        {
+          "id": "f99ed93b-f44d-49ac-a08f-410026f50354",
+          "type": "text",
+          "hidden": false,
+          "required": true,
+          "name": "שם במשחק",
+          "placeholder": "למשל: NoamStrike"
+        },
+        {
+          "id": "34e98887-194d-4a66-bd90-19181de3509b",
+          "type": "text",
+          "hidden": false,
+          "required": true,
+          "name": "המשחק",
+          "placeholder": "למשל: VALORANT"
+        },
+        {
+          "id": "gaming-tournament-platform",
+          "type": "select",
+          "required": false,
+          "hidden": false,
+          "without_dropdown": false,
+          "name": "פלטפורמה",
+          "select": {
+            "options": [
+              {
+                "id": "gaming-tournament-platform-pc",
+                "name": "PC"
+              },
+              {
+                "id": "gaming-tournament-platform-playstation",
+                "name": "PlayStation"
+              },
+              {
+                "id": "gaming-tournament-platform-xbox",
+                "name": "Xbox"
+              },
+              {
+                "id": "gaming-tournament-platform-nintendo-switch",
+                "name": "Nintendo Switch"
+              },
+              {
+                "id": "gaming-tournament-platform-mobile",
+                "name": "מובייל"
+              }
+            ]
+          }
+        },
+        {
+          "id": "gaming-tournament-discord",
+          "type": "text",
+          "required": false,
+          "hidden": false,
+          "name": "מזהה דיסקורד",
+          "placeholder": "למשל: noam#1234"
+        },
+        {
+          "id": "gaming-tournament-rank",
+          "type": "text",
+          "required": false,
+          "hidden": false,
+          "name": "דרגה / טיר נוכחי",
+          "placeholder": "למשל: יהלום, אלוף, ברונזה"
+        },
+        {
+          "id": "60931b03-5953-48af-80fe-010792fc7260",
+          "type": "text",
+          "hidden": false,
+          "required": true,
+          "name": "שם הקבוצה",
+          "placeholder": "למשל: Desert Foxes"
+        },
+        {
+          "id": "7223d8e0-3a57-432f-be45-e9ae63527ff1",
+          "type": "text",
+          "hidden": false,
+          "required": true,
+          "multi_lines": true,
+          "name": "חברי הקבוצה",
+          "placeholder": "כתבו את שמות או הכינויים של חברי הקבוצה"
+        },
+        {
+          "id": "gaming-tournament-guardian-approval",
+          "type": "checkbox",
+          "required": false,
+          "hidden": false,
+          "name": "אישור הורה/אפוטרופוס (לנרשמים מתחת לגיל 18)"
+        },
+        {
+          "id": "09126f2c-a304-43ac-b77e-a9db46d438d4",
+          "type": "checkbox",
+          "hidden": false,
+          "required": true,
+          "name": "אני מאשר/ת את תקנון הטורניר וכללי ההגינות"
+        }
+      ]
+    }
+  }
+}

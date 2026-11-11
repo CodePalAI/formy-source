@@ -1,0 +1,97 @@
+{
+  "schema": 1,
+  "slug": "vehicle-inspection-checklist-form-template",
+  "version": "4e45070c",
+  "recordedAt": "2026-10-19T18:29:15.612Z",
+  "uploadDate": "2026-10-16",
+  "title": "טופס בדיקת רכב וצ'ק ליסט: 11 מערכות, תמונות לליקויים ודוח PDF",
+  "description": "סרטון קצר על תבנית טופס בדיקת רכב של Formy: פרטי הרכב והבודק, 11 מערכות שמסמנים תקין, דורש טיפול או לא נבדק, ממצאים ותמונות של ליקויים, חתימה באצבע ודוח PDF.",
+  "duration": 46.9,
+  "width": 1280,
+  "height": 720,
+  "media": {
+    "video": "vehicle-inspection-checklist-form-template.4e45070c.mp4",
+    "poster": {
+      "jpg": "vehicle-inspection-checklist-form-template.4e45070c.jpg",
+      "webp": "vehicle-inspection-checklist-form-template.4e45070c.webp",
+      "avif": "vehicle-inspection-checklist-form-template.4e45070c.avif"
+    },
+    "captions": "vehicle-inspection-checklist-form-template.4e45070c.he.vtt",
+    "bytes": {
+      "video": 3634913,
+      "jpg": 66895,
+      "webp": 27772,
+      "avif": 19128,
+      "captions": 859
+    }
+  },
+  "portrait": null,
+  "chapters": [
+    {
+      "start": 0,
+      "title": "מה זה טופס בדיקת רכב"
+    },
+    {
+      "start": 16.2,
+      "title": "בודקים ליד הרכב"
+    },
+    {
+      "start": 31.93,
+      "title": "מה מקבלים"
+    }
+  ],
+  "cues": [
+    {
+      "start": 1.67,
+      "end": 5.83,
+      "text": "צ'ק ליסט דיגיטלי לבדיקת רכב, לפני קנייה או במוסך."
+    },
+    {
+      "start": 6.33,
+      "end": 11.23,
+      "text": "פרטי הרכב, קריאת מד המרחק, ומי בדק ומתי."
+    },
+    {
+      "start": 11.73,
+      "end": 15.87,
+      "text": "ו־11 מערכות, מהמנוע ועד כריות האוויר."
+    },
+    {
+      "start": 16.67,
+      "end": 21.77,
+      "text": "לכל מערכת מסמנים: תקין, דורש טיפול, או לא נבדק."
+    },
+    {
+      "start": 22.27,
+      "end": 26,
+      "text": "כותבים את הממצא, ומצרפים תמונה של הליקוי."
+    },
+    {
+      "start": 27.6,
+      "end": 30.83,
+      "text": "חותמים באצבע, ושומרים את הבדיקה."
+    },
+    {
+      "start": 32.1,
+      "end": 38.47,
+      "text": "ומורידים דוח PDF, עם הממצא, התמונה והחתימה."
+    },
+    {
+      "start": 39.53,
+      "end": 43.53,
+      "text": "וכל הבדיקות נשמרות בטבלה, רכב אחרי רכב."
+    }
+  ],
+  "placement": "after-preview",
+  "youtubeId": "vNYrmFalWNU",
+  "placements": [
+    {
+      "where": "/templates/vehicle-inspection-checklist-form-template (own page, TemplateVideo, placement after-preview)",
+      "status": "added",
+      "format": "16:9",
+      "owner": "worker (client/data/templates/videos/vehicle-inspection-checklist-form-template.json) + central TemplateVideo",
+      "reason": "Primary and only home (VOLUME MODE: no placements beyond the template page). The video follows the live preview: it shows the checklist filled next to the car on a phone, the finding with its photo, the finger signature, the PDF report and the table of inspections."
+    }
+  ],
+  "screenOnly": true
+}

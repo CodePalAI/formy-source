@@ -1,0 +1,28 @@
+{
+  "facts": {
+    "name": "תבנית להערכת ראיון עבודה לפי קריטריונים",
+    "government": false,
+    "withShot": true,
+    "form": {
+      "title": null,
+      "formTitle": "הערכת ראיון עבודה",
+      "labels": [
+        "אסמכתת המועמד/ת",
+        "שם המועמד/ת",
+        "התפקיד שאליו מרואיין/ת",
+        "שלב הראיון",
+        "תאריך הראיון",
+        "שם המראיין/ת",
+        "תפקיד המראיין/ת בתהליך"
+      ],
+      "titleBelowField": false,
+      "introShare": 0,
+      "fieldCount": 5,
+      "multiPage": false
+    }
+  },
+  "drawn": {
+    "kicker": "תבנית טופס",
+    "headline": "הערכת ראיון עבודה לפי קריטריונים"
+  }
+}

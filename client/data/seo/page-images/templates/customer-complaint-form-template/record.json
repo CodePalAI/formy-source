@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "path": "/templates/customer-complaint-form-template",
+  "inputs": {
+    "content": "45f218afabb1",
+    "page": "042442759805"
+  },
+  "card": {
+    "src": "/img/og/templates/customer-complaint-form-template.ac6e411ba464.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 58972,
+    "sourceType": "composite",
+    "alt": "טופס תלונות לקוחות. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון."
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "טופס תלונת לקוח, עם השדות סוג התלונה, מספר הזמנה, פרטי התלונה ועוד",
+      "caption": "כך נראה \"טופס תלונת לקוח\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/customer-complaint-form-template-phone-390.d90007c959b1.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 14173
+        },
+        {
+          "src": "/img/figures/templates/customer-complaint-form-template-phone-390.da4745966df8.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 20548
+        },
+        {
+          "src": "/img/figures/templates/customer-complaint-form-template-phone-780.cfa0b6623ac3.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 23016
+        },
+        {
+          "src": "/img/figures/templates/customer-complaint-form-template-phone-780.d0142be312f4.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 42086
+        }
+      ]
+    }
+  ]
+}

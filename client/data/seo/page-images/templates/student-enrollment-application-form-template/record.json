@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "path": "/templates/student-enrollment-application-form-template",
+  "inputs": {
+    "content": "99abde041782",
+    "page": "8eaa1c99b52d"
+  },
+  "card": {
+    "src": "/img/og/templates/student-enrollment-application-form-template.b86eb77356fd.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 59559,
+    "sourceType": "composite",
+    "alt": "טופס הרשמה ללימודים. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון."
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "טופס הרשמה ללימודים, עם השדות שם מלא של התלמיד, תאריך לידה, מגדר, אימייל ליצירת קשר ועוד",
+      "caption": "כך נראה \"טופס הרשמה ללימודים\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/student-enrollment-application-form-template-phone-390.51ccc1b4241a.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 14244
+        },
+        {
+          "src": "/img/figures/templates/student-enrollment-application-form-template-phone-390.971b4300fbbe.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 22598
+        },
+        {
+          "src": "/img/figures/templates/student-enrollment-application-form-template-phone-780.6b3d93218517.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 25018
+        },
+        {
+          "src": "/img/figures/templates/student-enrollment-application-form-template-phone-780.dfe9a37ebde4.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 46098
+        }
+      ]
+    }
+  ]
+}

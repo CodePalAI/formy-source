@@ -1,0 +1,24 @@
+{
+  "facts": {
+    "name": "טופס בקשה לעיון, תיקון או מחיקה של מידע אישי",
+    "government": false,
+    "withShot": true,
+    "form": {
+      "title": "בקשה לעיון, לתיקון או למחיקה של מידע אישי",
+      "formTitle": "בקשה לעיון, תיקון או מחיקה של מידע אישי",
+      "labels": [
+        "שם מלא",
+        "כתובת דואר אלקטרוני לתשובה",
+        "טלפון"
+      ],
+      "titleBelowField": false,
+      "introShare": 0.46,
+      "fieldCount": 2,
+      "multiPage": false
+    }
+  },
+  "drawn": {
+    "kicker": "תבנית טופס",
+    "headline": "טופס בקשה לעיון, תיקון או מחיקה של מידע אישי"
+  }
+}

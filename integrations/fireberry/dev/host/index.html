@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <title>פיירברי מקומי · Formy</title>
+    <style>
+      body { margin: 0; font: 14px/1.45 Arimo, Arial, sans-serif; background: #f1f2f4; color: #16181d; }
+      .top { display: flex; align-items: center; gap: 12px; height: 52px; padding: 0 16px; background: #fff; border-bottom: 1px solid #e2e3e9; }
+      .top b { font-size: 15px; }
+      .top button, .top select { font: inherit; height: 30px; padding: 0 10px; border: 1px solid #d3d6df; border-radius: 4px; background: #fff; cursor: pointer; }
+      .top .on { background: #25255b; border-color: #25255b; color: #fff; }
+      .stage { display: flex; height: calc(100vh - 53px); }
+      .page { flex: 1; padding: 20px; overflow: auto; }
+      .card { max-width: 720px; background: #fff; border: 1px solid #e2e3e9; border-radius: 8px; padding: 16px; margin-bottom: 16px; }
+      .card h2 { margin: 0 0 8px; font-size: 18px; }
+      .fields { display: grid; grid-template-columns: 160px 1fr; gap: 6px 12px; font-size: 13px; }
+      .fields dt { color: #565f76; }
+      .fields dd { margin: 0; }
+      .rail { width: 48px; background: #fff; border-inline-start: 1px solid #e2e3e9; display: flex; flex-direction: column; align-items: center; padding-top: 12px; gap: 8px; }
+      .rail button { position: relative; width: 36px; height: 36px; border-radius: 8px; border: 0; background: #f1f2f4; cursor: pointer; font-weight: 700; color: #039be5; }
+      .rail button.on { background: #ececf3; }
+      .badge { position: absolute; top: -4px; inset-inline-end: -4px; min-width: 16px; height: 16px; border-radius: 8px; background: #266fd9; color: #fff; font-size: 10px; line-height: 16px; }
+      #panel { width: 0; height: 0; border: 0; background: #fff; box-shadow: -1px 0 0 #e2e3e9; transition: width 180ms; }
+      #panel.open { width: 450px; height: 100%; }
+      #record-frame { width: 100%; height: 640px; border: 1px solid #e2e3e9; border-radius: 8px; background: #fff; }
+      #global-frame { width: 100%; height: 100%; border: 0; }
+      .toasts { position: fixed; bottom: 16px; inset-inline-start: 16px; display: grid; gap: 8px; z-index: 9; }
+      .toast { padding: 10px 14px; border-radius: 6px; background: #16181d; color: #fff; font-size: 13px; box-shadow: 0 6px 18px rgba(0,0,0,.2); }
+      .log { font: 11px/1.4 ui-monospace, monospace; color: #565f76; white-space: pre-wrap; max-height: 160px; overflow: auto; direction: ltr; text-align: left; }
+    </style>
+  </head>
+  <body>
+    <div class="top">
+      <b>פיירברי מקומי</b>
+      <select id="record" aria-label="כרטיס">
+        <option value="account:shimrit">לקוח: שמרית נרקיס (דוגמה)</option>
+        <option value="account:avi">לקוח: אבי מרקוביץ (דוגמה)</option>
+        <option value="account:empty">לקוח: בלי טלפון ומייל (דוגמה)</option>
+        <option value="opportunity:deal">עסקה: ציוד היקפי - אבי (דוגמה)</option>
+        <option value="view:accounts">רשימת לקוחות</option>
+        <option value="other:settings">הגדרות</option>
+      </select>
+      <select id="surface" aria-label="רכיב">
+        <option value="side">תפריט צד</option>
+        <option value="record">רכיב בכרטיס</option>
+        <option value="global">עמוד Formy</option>
+      </select>
+      <select id="permission" aria-label="הרשאות">
+        <option value="full">הרשאת עדכון</option>
+        <option value="read">קריאה בלבד</option>
+      </select>
+      <button id="reset" type="button">איפוס נתונים</button>
+    </div>
+    <div class="stage">
+      <iframe id="panel" title="Formy"></iframe>
+      <div class="rail"><button id="toggle" type="button" title="Formy">✱<span class="badge" id="badge" hidden></span></button></div>
+      <div class="page" id="page"></div>
+    </div>
+    <div class="toasts" id="toasts"></div>
+    <script type="module" src="./host.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "path": "/templates/joint-account-opening-form-template",
+  "inputs": {
+    "content": "768b09155ca8",
+    "page": "2401b5c0d904"
+  },
+  "card": {
+    "src": "/img/og/templates/joint-account-opening-form-template.52098b893800.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 62553,
+    "sourceType": "composite",
+    "alt": "פרוטוקול פתיחת חשבון משותף. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון."
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "פרוטוקול פתיחת חשבון משותף, עם השדות שם הבנק, סניף, בעלי חשבון נוספים, מטרת החשבון המשותף ועוד",
+      "caption": "כך נראה הטופס \"פרוטוקול פתיחת חשבון משותף\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/joint-account-opening-form-template-phone-390.4a122d38a376.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 13335
+        },
+        {
+          "src": "/img/figures/templates/joint-account-opening-form-template-phone-390.879d6e3f38ab.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 21354
+        },
+        {
+          "src": "/img/figures/templates/joint-account-opening-form-template-phone-780.5549358c7af0.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 21875
+        },
+        {
+          "src": "/img/figures/templates/joint-account-opening-form-template-phone-780.9fa52e111f6f.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 43272
+        }
+      ]
+    }
+  ]
+}

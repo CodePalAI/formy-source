@@ -1,0 +1,28 @@
+{
+  "facts": {
+    "name": "תבנית לטופס בקשת הלוואה",
+    "government": false,
+    "withShot": true,
+    "form": {
+      "title": "טופס בקשת הלוואה",
+      "formTitle": "טופס בקשת הלוואה",
+      "labels": [
+        "שם מלא",
+        "אימייל",
+        "מספר טלפון",
+        "סכום ההלוואה המבוקש",
+        "מטרת ההלוואה",
+        "מצב תעסוקתי",
+        "מקום עבודה / מעסיק"
+      ],
+      "titleBelowField": false,
+      "introShare": 0.08,
+      "fieldCount": 5,
+      "multiPage": false
+    }
+  },
+  "drawn": {
+    "kicker": "תבנית טופס",
+    "headline": "טופס בקשת הלוואה"
+  }
+}

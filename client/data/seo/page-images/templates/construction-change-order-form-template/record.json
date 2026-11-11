@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "path": "/templates/construction-change-order-form-template",
+  "inputs": {
+    "content": "9cca0b8d57ad",
+    "page": "4ba798bf5245"
+  },
+  "card": {
+    "src": "/img/og/templates/construction-change-order-form-template.977d0e339e0a.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 64006,
+    "sourceType": "composite",
+    "alt": "הוראת שינוי לפרויקט בנייה ושיפוץ. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון."
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "הוראת שינוי לפרויקט בנייה ושיפוץ, עם השדות אסמכתת הפרויקט או העבודה, אתר או מיקום הביצוע, אסמכתת השינוי ועוד",
+      "caption": "כך נראה הטופס \"הוראת שינוי לפרויקט בנייה ושיפוץ\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/construction-change-order-form-template-phone-390.db5fbbd1bc26.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 14950
+        },
+        {
+          "src": "/img/figures/templates/construction-change-order-form-template-phone-390.c023fe460770.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 23676
+        },
+        {
+          "src": "/img/figures/templates/construction-change-order-form-template-phone-780.7d681fda496e.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 26036
+        },
+        {
+          "src": "/img/figures/templates/construction-change-order-form-template-phone-780.1b5c68d4cc1d.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 49258
+        }
+      ]
+    }
+  ]
+}

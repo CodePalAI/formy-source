@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "path": "/templates/form-1345",
+  "inputs": {
+    "content": "a286f38d24c1",
+    "page": "adfaf9859603"
+  },
+  "card": {
+    "src": "/img/og/templates/form-1345.6122d2fc7c03.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 60073,
+    "sourceType": "composite",
+    "alt": "טופס 1345 - דיווח בעקבות חוות דעת מומחה. תבנית ב-Formy, עם צילום מסך שלה בטלפון."
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "דיווח חוות דעת מומחה - טופס 1345, עם השדות שם הנישום, מספר זהות או ח.פ., סוג הנישום, שנת המס ועוד",
+      "caption": "כך נראית בטלפון התבנית \"דיווח חוות דעת מומחה - טופס 1345\" של Formy, עוד לפני שתשנו בה משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/form-1345-phone-390.6d3c131aece3.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 12587
+        },
+        {
+          "src": "/img/figures/templates/form-1345-phone-390.ea91b435c06a.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 19066
+        },
+        {
+          "src": "/img/figures/templates/form-1345-phone-780.dba8900c0a6d.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 19049
+        },
+        {
+          "src": "/img/figures/templates/form-1345-phone-780.3400a737fc82.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 36244
+        }
+      ]
+    }
+  ]
+}

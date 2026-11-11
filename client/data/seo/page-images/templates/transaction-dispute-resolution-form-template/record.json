@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "path": "/templates/transaction-dispute-resolution-form-template",
+  "inputs": {
+    "content": "82d7d5f6e6ed",
+    "page": "8d961ef5a381"
+  },
+  "card": {
+    "src": "/img/og/templates/transaction-dispute-resolution-form-template.664fcef379c8.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 65658,
+    "sourceType": "composite",
+    "alt": "טופס בירור מחלוקת על עסקה. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון."
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "טופס בירור מחלוקת על עסקה, עם השדות סוג המחלוקת, פרטי העסקה, מסמכים תומכים ועוד",
+      "caption": "כך נראה בטלפון העמוד הראשון של \"טופס בירור מחלוקת על עסקה\", עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/transaction-dispute-resolution-form-template-phone-390.5f88437154b1.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 17590
+        },
+        {
+          "src": "/img/figures/templates/transaction-dispute-resolution-form-template-phone-390.fbbcc1f7b911.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 26356
+        },
+        {
+          "src": "/img/figures/templates/transaction-dispute-resolution-form-template-phone-780.57c15b70d6a1.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 28291
+        },
+        {
+          "src": "/img/figures/templates/transaction-dispute-resolution-form-template-phone-780.565935b092f7.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 52498
+        }
+      ]
+    }
+  ]
+}

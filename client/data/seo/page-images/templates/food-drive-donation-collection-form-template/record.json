@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "path": "/templates/food-drive-donation-collection-form-template",
+  "inputs": {
+    "content": "95f15e698eac",
+    "page": "f9122aa833c7"
+  },
+  "card": {
+    "src": "/img/og/templates/food-drive-donation-collection-form-template.3551257ac025.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 62156,
+    "sourceType": "composite",
+    "alt": "טופס תרומה למבצע איסוף מזון. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון."
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "טופס תרומה למבצע איסוף מזון, עם השדות כתובת, עיר, אזור או מחוז, מיקוד ועוד",
+      "caption": "כך נראה \"טופס תרומה למבצע איסוף מזון\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/food-drive-donation-collection-form-template-phone-390.ba5576b4a492.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 13094
+        },
+        {
+          "src": "/img/figures/templates/food-drive-donation-collection-form-template-phone-390.3a68fc890014.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 19552
+        },
+        {
+          "src": "/img/figures/templates/food-drive-donation-collection-form-template-phone-780.bb21364fab14.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 20843
+        },
+        {
+          "src": "/img/figures/templates/food-drive-donation-collection-form-template-phone-780.8fed86b58abc.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 39766
+        }
+      ]
+    }
+  ]
+}

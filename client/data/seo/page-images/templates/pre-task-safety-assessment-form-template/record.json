@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "path": "/templates/pre-task-safety-assessment-form-template",
+  "inputs": {
+    "content": "b6ec8b1ba99c",
+    "page": "951979fc5987"
+  },
+  "card": {
+    "src": "/img/og/templates/pre-task-safety-assessment-form-template.9a3478a39a3f.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 83339,
+    "sourceType": "composite",
+    "alt": "טופס הערכת בטיחות לפני תחילת עבודה. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון."
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "טופס הערכת בטיחות לפני תחילת עבודה, עם השדות מזהה או כותרת למשימה, תאריך ההערכה, שם עורך ההערכה ועוד",
+      "caption": "כך נראה \"טופס הערכת בטיחות לפני תחילת עבודה\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/pre-task-safety-assessment-form-template-phone-390.5549d6a79a33.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 22466
+        },
+        {
+          "src": "/img/figures/templates/pre-task-safety-assessment-form-template-phone-390.b2bd81eafc71.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 35970
+        },
+        {
+          "src": "/img/figures/templates/pre-task-safety-assessment-form-template-phone-780.ccab100cf3ff.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 34937
+        },
+        {
+          "src": "/img/figures/templates/pre-task-safety-assessment-form-template-phone-780.6f84036383a9.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 76988
+        }
+      ]
+    }
+  ]
+}

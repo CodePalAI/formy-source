@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "path": "/templates/rental-agreement-form-template",
+  "inputs": {
+    "content": "7f379cceb4c6",
+    "page": "32253e84e9ba"
+  },
+  "card": {
+    "src": "/img/og/templates/rental-agreement-form-template.6e243164a604.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 61429,
+    "sourceType": "composite",
+    "alt": "חוזה שכירות. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון."
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "חוזה שכירות, עם השדות שם המשכיר (בעל הנכס), טלפון המשכיר, כתובת המשכיר, שם השוכר ועוד",
+      "caption": "כך נראה הטופס \"חוזה שכירות\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/rental-agreement-form-template-phone-390.348774ce2118.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 15281
+        },
+        {
+          "src": "/img/figures/templates/rental-agreement-form-template-phone-390.d0fe3781b27e.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 24892
+        },
+        {
+          "src": "/img/figures/templates/rental-agreement-form-template-phone-780.f00b4ed78ca7.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 25786
+        },
+        {
+          "src": "/img/figures/templates/rental-agreement-form-template-phone-780.182cd7cfece7.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 51132
+        }
+      ]
+    }
+  ]
+}

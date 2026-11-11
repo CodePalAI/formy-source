@@ -1,0 +1,26 @@
+{
+  "facts": {
+    "name": "טופס הערכת בטיחות לפני תחילת עבודה",
+    "government": false,
+    "withShot": true,
+    "form": {
+      "title": null,
+      "formTitle": "טופס הערכת בטיחות לפני תחילת עבודה",
+      "labels": [
+        "מזהה או כותרת למשימה",
+        "האתר, המתחם או קו הייצור",
+        "תאריך ההערכה",
+        "שם עורך ההערכה",
+        "תפקיד וכשירות של עורך ההערכה"
+      ],
+      "titleBelowField": false,
+      "introShare": 0.27,
+      "fieldCount": 4,
+      "multiPage": false
+    }
+  },
+  "drawn": {
+    "kicker": "תבנית טופס",
+    "headline": "טופס הערכת בטיחות לפני תחילת עבודה"
+  }
+}

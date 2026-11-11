@@ -1,0 +1,266 @@
+---
+title: "MCP production operations"
+description: "Production endpoints, Claude onboarding, deployment activation, storage, workers, smoke checks, and emergency controls for Formy's MCP server."
+---
+
+## Production surface
+
+Formy's production MCP protected resource is:
+
+```text
+https://formy.co.il/mcp
+```
+
+The production deployment also exposes:
+
+| Surface | URL |
+| --- | --- |
+| Authorization-server metadata | `https://formy.co.il/.well-known/oauth-authorization-server` |
+| Protected-resource metadata | `https://formy.co.il/.well-known/oauth-protected-resource/mcp` |
+| Customer connection management | `https://formy.co.il/settings/mcp` |
+| First-party consent | `https://formy.co.il/settings/mcp/consent` |
+| First-party operation approval | `https://formy.co.il/settings/mcp/approvals/{id}` |
+
+The production profile allowlist includes Claude hosted connectors, Claude Code,
+ChatGPT, VS Code/Copilot and Cursor. Each profile has exact callbacks and an
+explicit scope ceiling. Dynamic registration cannot create an arbitrary client:
+the supplied callback and authentication method must match exactly one reviewed
+profile. Claude web/Desktop, Claude Code and ChatGPT identify themselves with
+their published client metadata documents (CIMD), which Formy fetches from the
+vendor's exact `client_id` URL. Registration is the fallback. Each dynamic
+profile caps stored registrations at `max_clients` (1,000 in production). There
+is no automatic pruning, so a full profile answers `429` until an operator
+retires unused clients.
+
+Claude.ai sends neither `scope` nor `resource` when it authorizes, and omits
+`resource` at the token endpoint. Formy defaults an omitted scope to the
+client's full registered scope set, which the user narrows on the consent
+page, and an omitted resource to `https://formy.co.il/mcp`. A supplied value is
+still validated exactly.
+
+## Customer and demo flow
+
+Customers follow the guided setup on `/settings/mcp`: it picks the assistant,
+hands Cursor and VS Code a one-click install link, shows Claude and ChatGPT the
+exact clicks, and polls until the consent lands. The user-facing walkthrough is
+[Connect AI assistants](/features/connect-ai-assistants).
+
+For Claude web or Desktop, add a custom connector using
+`https://formy.co.il/mcp`. Claude discovers Formy's OAuth endpoints, opens the
+Formy consent page, and returns to Claude after the user selects the grants and
+workspace/form bounds they want to delegate.
+
+For Claude Code:
+
+```bash
+claude mcp add --transport http formy https://formy.co.il/mcp
+```
+
+Then complete the browser authorization opened by Claude Code. The connection
+appears in `/settings/mcp`, where the user can inspect it, reduce grants, or
+disconnect it.
+
+A useful customer demonstration is:
+
+1. Open `/settings/mcp` and connect Claude.
+2. Ask Claude to list the user's authorized workspaces and forms.
+3. Ask for one form's structure and recent submission summary.
+4. Ask Claude to create or modify a draft. Draft-only edits use revision and
+   idempotency fences.
+5. Ask Claude to unpublish, trash, or export. Formy returns a first-party approval
+   link; the effect does not run until the user approves it in Formy.
+6. For an export, show the durable operation status and protected, expiring
+   encrypted artifact retrieval.
+7. Reduce the connection's grants or disconnect it, then show the same request
+   being refused.
+
+Make.com remains the event-driven automation surface for triggers and outbound
+workflows. MCP complements it: Claude can inspect and operate Formy
+conversationally under delegated scopes, while Make.com reacts to events and
+orchestrates external systems.
+
+## Production composition
+
+Terraform injects the same MCP configuration into the API, queue worker and
+scheduler. The resource, OAuth issuance, reviewed client registration, all
+qualified operation modules and protected artifacts are enabled by default.
+Native entitlement authority generation 1 is deliberately **not** set: it
+changes billing and entitlement write paths app-wide, so it needs its own
+qualified rollout. Until then, every tool that requires native entitlement
+evidence stays hidden from clients: draft authoring, form lifecycle,
+cancellation, and the history, analytics, folders and field-copy reads. The
+core workspace, form and submission reads remain available.
+
+Hosted connectors reach `/mcp` from their own servers but still send their
+product `Origin` header; Claude.ai sends `Origin: https://claude.ai`. The
+transport rejects any present `Origin` that is not allowlisted with `403`, so
+production sets `FORMY_MCP_ALLOWED_ORIGINS` to exactly `https://claude.ai` and
+`https://chatgpt.com`. Native clients such as Claude Code, VS Code and Cursor
+send no `Origin` and are unaffected. The endpoint authenticates only with bearer
+tokens, never ambient browser credentials, so this allowlist is the
+DNS-rebinding guard, not an authority grant.
+
+Dedicated authority material is generated separately from `APP_KEY`:
+
+- a 3,072-bit RSA OAuth signing keypair;
+- an independent OAuth encryption key;
+- an independent 32-byte cursor HMAC key, generated with Terraform
+  `random_bytes` so the value is sensitive and never printed in plan output.
+
+The bundle is stored in AWS Secrets Manager at
+`formy/prod/mcp-credentials` and injected through ECS secret selectors. Secret
+values are never committed or rendered into task-definition environment values.
+Terraform state is encrypted and remains sensitive because it owns the generated
+bootstrap values.
+
+Submission exports use Laravel's qualified private local filesystem contract on
+an encrypted shared EFS access point. API, queue and scheduler tasks mount the
+same path at `storage/mcp-private` with TLS in transit. The access point and
+container entrypoint enforce `0700` directories and `0600` files. Artifacts are
+encrypted by the application before storage, expire after one hour, and are
+available only through the protected artifact route with current connection and
+authority checks.
+
+The queue service consumes `mcp-effects,default,ai-guest`, in that order. MCP effects have
+their own privacy-checked queue payload and 45-second job timeout; ordinary jobs
+continue on the default queue, and no-signup converter jobs (`ai-guest`) run only
+when both are empty.
+
+## Deployment activation
+
+After Terraform applies and all ECS services stabilize, the production workflow
+runs this command in a one-off task using the new API task definition:
+
+```bash
+php artisan mcp:oauth-policy initialize-empty --no-interaction
+```
+
+The command creates the initial active issuer policy or succeeds idempotently
+when the current issuer, resource and profile fingerprints already match. It
+fails rather than silently replacing a changed authority. A future profile,
+issuer or resource change therefore requires the explicit quiesce, publish,
+retire and activate lifecycle documented in
+[MCP OAuth and consent foundation](/development/mcp-oauth-foundation).
+
+After first activation, any edit to `infra/terraform/mcp-client-profiles.json`
+changes a published fingerprint. That includes callbacks, CIMD identifiers,
+scope ceilings and `max_clients`. Once the new code is running, OAuth endpoints
+answer `503` and this activation step fails until an operator runs `quiesce`,
+`publish-profiles` and `activate`. Run them as one-off tasks with the current
+API task definition. Publication permanently retires the managed client versions
+of changed profiles. Only an issuer or resource change also needs
+`retire-authority`, which revokes every live connection.
+
+The deployment then verifies:
+
+- authorization metadata, including controlled registration and CIMD support;
+- protected-resource metadata and canonical resource audience;
+- an unauthenticated `/mcp` request returns the OAuth challenge instead of 404;
+- the challenge references the canonical protected-resource metadata;
+- `/settings/mcp` is reachable.
+
+These smoke checks prove production routing and server activation. They do not
+replace a manual end-to-end sign-in from each third-party host account.
+
+## Capacity and latency
+
+Every MCP request assembles the native operation modules, about 0.4 CPU-seconds
+in a local benchmark, because PHP-FPM discards that state after each request.
+Ordinary web requests skip the assembly; only `/mcp` and `/mcp/*` pay it.
+Console processes such as the queue, the MCP maintenance commands and
+`artisan optimize` assemble at boot. The frequent non-MCP scheduled commands in
+`McpServiceProvider::CONSOLE_COMMANDS_WITHOUT_OPERATIONS` skip it, like ordinary
+web requests. If ordinary requests slow down after an MCP change, first
+check that `McpServiceProvider::installsOperations()` still limits web assembly
+to the MCP surface. On 2026-09-23 unscoped assembly took the API median from
+0.05–0.14 s to 1.7 s.
+
+API tasks run at 1 vCPU (`api_cpu` in `infra/terraform/variables.tf`) because
+MCP calls share the API PHP-FPM pool. The `formy-api-latency-high` CloudWatch
+alarm fires when the median API response time stays above 1 s for 15 minutes,
+and notifies the `COST_ALERT_EMAIL` address.
+
+The scheduler runs at 0.5 vCPU and 1 GB (`scheduler_cpu` and
+`scheduler_memory`). Each scheduled command is its own console process, about 16
+a minute and 45 at the top of the hour. When every one of them paid the
+assembly, a tick at 0.25 vCPU outlasted the minute and the ticks overlapped
+until the task ran out of memory (2026-09-23), and 1 vCPU stayed about 40% busy.
+Since 2026-11 only the `mcp:*` commands assemble, and the scheduler role caches
+compiled PHP across processes in an OPcache file cache
+(`PHP_OPCACHE_CLI_FILE_CACHE=0` turns it off). A new command scheduled at least
+hourly must either start with `mcp:` or join that list; a test enforces it. If
+the scheduler's CPU climbs back towards 100% of 0.5 vCPU, check that list first.
+A run killed with its task keeps its `withoutOverlapping()` mutex in the
+Redis cache, and the scheduler then skips that command without logging it. The
+scheduler entrypoint runs `php artisan schedule:clear-cache` at boot, and every
+API boot flushes the cache. If an every-minute command such as
+`mcp:operations:maintain` is missing from `/ecs/formy/scheduler`, restart the
+scheduler with
+`aws ecs update-service --cluster formy-prod --service formy-scheduler --force-new-deployment`.
+
+ECR keeps the last 15 tagged images per repository. For an urgent rollback or
+forward fix, register a copy of the running API task definition with another
+published image tag and update the `formy-api` service. The ECS deployment
+circuit breaker rolls back a revision whose tasks fail health checks. The next
+production deployment returns the service to the Terraform definition.
+
+## Queue payload guard
+
+`McpQueuePayloadGuard` checks each `CheckFormSafety`, `SendAdminAlert` and
+`ExecuteMcpEffect` payload when it is queued and again when a worker runs it.
+It rejects any payload outside the expected shape. Every form save queues
+`CheckFormSafety` after its transaction commits. A rejection therefore returns
+`500` from form create or update even though the form was saved.
+
+The `redis` connection uses laravel/horizon's `RedisQueue`, because Horizon
+registers its connector through package discovery. That queue sets the payload
+`id` to the job UUID. It also adds `type`, `tags`, `silenced` and `pushedAt` to
+the stored body. A Redis worker reads the stored copy, whose `attempts` is still
+0. The guard accepts this envelope.
+`tests/Feature/Mcp/McpHorizonQueuePayloadTest.php` builds these payloads with
+Horizon's own code. The `sync` driver never fires `JobQueueing`, so tests that
+use it do not exercise the guard.
+
+A rejection logs `mcp.ERROR` `MCP execution failed.` with `exception_type`
+`McpQueuePayloadRejected`. It appears in `/ecs/formy/api` for queueing and in
+`/ecs/formy/queue` for execution. On 2026-09-23 this failed every form save for
+about two hours after the MCP deployment. The
+`formy-mcp-queue-payload-rejected` alarm now fires on the first rejection in any
+of the API, queue or scheduler logs. `formy-api-5xx` fires on five API 5xx
+responses in five minutes, not counting the 503s that say Document Studio is
+starting. Both notify the `COST_ALERT_EMAIL` address.
+
+To mitigate without a code change, move the API to the database queue:
+
+1. Register a copy of the running API task definition with
+   `QUEUE_CONNECTION=database`, and update `formy-api` to it.
+2. Run a one-off task from the queue task definition with the same variable and
+   `php artisan queue:work database --queue=mcp-effects,default,ai-guest --tries=3 --timeout=120`.
+
+Forms saved during the failure have no safety check. Re-queue each one with
+`McpPrivateQueueDispatch::dispatchFormSafety()`. The next production deployment
+restores Redis. Stop the one-off worker once the `jobs` table is empty.
+
+## Emergency controls
+
+The deployment reads these GitHub repository variables and defaults each to
+`true`:
+
+| Repository variable | Effect when set to `false` |
+| --- | --- |
+| `MCP_ENABLED` | Removes the protected MCP resource and customer MCP UI. |
+| `MCP_OAUTH_ISSUANCE_ENABLED` | Stops new authorization, token issuance and refresh. Revocation and disconnect remain installed. |
+| `MCP_OAUTH_REGISTRATION_ENABLED` | Stops new dynamic client registration. Existing managed clients remain subject to policy and revocation. |
+| `MCP_OPERATION_ADMISSION_ENABLED` | Stops admission of new operations while retaining handlers required to inspect or safely complete existing records. |
+| `MCP_ARTIFACTS_ENABLED` | Stops protected artifact HTTP retrieval while retaining encrypted storage and scheduled maintenance. |
+
+Change the variable and run the production deployment. Do not remove the OAuth
+provider, reviewed profiles, keys, worker handlers, or policy rows as an incident
+shortcut: doing so can strand revocation, disconnection, operation records or
+artifact cleanup.
+
+For a broad incident, disable issuance, registration and operation admission
+first. Disable the resource or artifact route only when the affected surface
+itself must disappear. Restore switches only after the original cause is
+understood; the deploy smoke checks verify the intended active state.
+

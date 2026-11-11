@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "path": "/templates/volunteer-application-form-template",
+  "inputs": {
+    "content": "8e3b453d46b7",
+    "page": "e146972f38bc"
+  },
+  "card": {
+    "src": "/img/og/templates/volunteer-application-form-template.1b09bc20805e.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 61172,
+    "sourceType": "composite",
+    "alt": "טופס בקשת התנדבות. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון."
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "טופס בקשת התנדבות, עם השדות שנת סיום, זמינות להתנדבות, כישורים ותחומי תרומה ועוד",
+      "caption": "כך נראה \"טופס בקשת התנדבות\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/volunteer-application-form-template-phone-390.3f6daab0f734.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 14726
+        },
+        {
+          "src": "/img/figures/templates/volunteer-application-form-template-phone-390.554093b70b4f.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 21310
+        },
+        {
+          "src": "/img/figures/templates/volunteer-application-form-template-phone-780.e2b0e538031c.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 23902
+        },
+        {
+          "src": "/img/figures/templates/volunteer-application-form-template-phone-780.ceba70f9e786.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 43020
+        }
+      ]
+    }
+  ]
+}

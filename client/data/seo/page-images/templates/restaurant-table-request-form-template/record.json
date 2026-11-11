@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "path": "/templates/restaurant-table-request-form-template",
+  "inputs": {
+    "content": "3277cd296eb0",
+    "page": "48e46e2de134"
+  },
+  "card": {
+    "src": "/img/og/templates/restaurant-table-request-form-template.3159c4f38a52.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 70590,
+    "sourceType": "composite",
+    "alt": "טופס בקשת שולחן במסעדה. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון."
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "טופס בקשת שולחן במסעדה, עם השדות שם הסועד שעל שמו הבקשה, התאריך המבוקש, המושב המבוקש ועוד",
+      "caption": "כך נראה \"טופס בקשת שולחן במסעדה\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/restaurant-table-request-form-template-phone-390.0505baf824d1.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 18811
+        },
+        {
+          "src": "/img/figures/templates/restaurant-table-request-form-template-phone-390.7f18094a23e4.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 28620
+        },
+        {
+          "src": "/img/figures/templates/restaurant-table-request-form-template-phone-780.141a62b9ac64.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 30053
+        },
+        {
+          "src": "/img/figures/templates/restaurant-table-request-form-template-phone-780.c79c5cc1b0b3.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 60122
+        }
+      ]
+    }
+  ]
+}

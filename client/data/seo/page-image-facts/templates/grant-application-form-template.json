@@ -1,0 +1,27 @@
+{
+  "facts": {
+    "name": "תבנית לטופס בקשת מענק",
+    "government": false,
+    "withShot": true,
+    "form": {
+      "title": "טופס בקשת מענק",
+      "formTitle": "טופס בקשת מענק",
+      "labels": [
+        "שם מלא",
+        "אימייל",
+        "ארגון / גוף מגיש",
+        "סכום המענק המבוקש",
+        "תיאור הפרויקט",
+        "מסמכים מצורפים"
+      ],
+      "titleBelowField": false,
+      "introShare": 0.08,
+      "fieldCount": 5,
+      "multiPage": false
+    }
+  },
+  "drawn": {
+    "kicker": "תבנית טופס",
+    "headline": "טופס בקשת מענק"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "facts": {
+    "name": "תבנית לטופס רישום אחריות למוצר",
+    "government": false,
+    "withShot": true,
+    "form": {
+      "title": "טופס רישום אחריות למוצר",
+      "formTitle": "טופס רישום אחריות למוצר",
+      "labels": [
+        "שם מלא",
+        "אימייל",
+        "טלפון",
+        "דגם המוצר",
+        "מספר סידורי",
+        "תאריך רכישה",
+        "אסמכתת רכישה"
+      ],
+      "titleBelowField": false,
+      "introShare": 0.08,
+      "fieldCount": 5,
+      "multiPage": false
+    }
+  },
+  "drawn": {
+    "kicker": "תבנית טופס",
+    "headline": "טופס רישום אחריות למוצר"
+  }
+}

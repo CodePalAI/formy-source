@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "path": "/templates/beneficiary-assistance-application-form-template",
+  "inputs": {
+    "content": "e995bbc39f8d",
+    "page": "01fe8194803c"
+  },
+  "card": {
+    "src": "/img/og/templates/beneficiary-assistance-application-form-template.7bc7839c8469.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 59763,
+    "sourceType": "composite",
+    "alt": "טופס בקשת סיוע. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון."
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "טופס בקשת סיוע, עם השדות כתובת, עיר, אזור או מחוז, מיקוד ועוד",
+      "caption": "כך נראה \"טופס בקשת סיוע\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/beneficiary-assistance-application-form-template-phone-390.f119a2ea3294.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 13198
+        },
+        {
+          "src": "/img/figures/templates/beneficiary-assistance-application-form-template-phone-390.d57ceee74516.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 19766
+        },
+        {
+          "src": "/img/figures/templates/beneficiary-assistance-application-form-template-phone-780.e349bbe2939d.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 21214
+        },
+        {
+          "src": "/img/figures/templates/beneficiary-assistance-application-form-template-phone-780.62e29f64eb59.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 40070
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "path": "/templates/committee-election-protocol-form-template",
+  "inputs": {
+    "content": "8ed2c9029785",
+    "page": "022f77b8a9c2"
+  },
+  "card": {
+    "src": "/img/og/templates/committee-election-protocol-form-template.3a3002154766.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 60967,
+    "sourceType": "composite",
+    "alt": "טופס פרוטוקול בחירת ועד בית. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון."
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "פרוטוקול בחירת ועד בית, עם השדות כתובת הבניין, מספר הדירות בבניין, תאריך האסיפה, מקום האסיפה ועוד",
+      "caption": "כך נראה הטופס \"פרוטוקול בחירת ועד בית\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/committee-election-protocol-form-template-phone-390.2f2804eb5766.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 15226
+        },
+        {
+          "src": "/img/figures/templates/committee-election-protocol-form-template-phone-390.e235a1550bef.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 22690
+        },
+        {
+          "src": "/img/figures/templates/committee-election-protocol-form-template-phone-780.93172df85574.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 24306
+        },
+        {
+          "src": "/img/figures/templates/committee-election-protocol-form-template-phone-780.9a27a8c3b4ba.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 46492
+        }
+      ]
+    }
+  ]
+}

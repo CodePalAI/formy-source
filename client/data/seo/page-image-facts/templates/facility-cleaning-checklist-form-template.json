@@ -1,0 +1,27 @@
+{
+  "facts": {
+    "name": "צ'ק ליסט ניקיון למקום",
+    "government": false,
+    "withShot": true,
+    "form": {
+      "title": null,
+      "formTitle": "צ'ק ליסט ניקיון למקום",
+      "labels": [
+        "אתר או מבנה",
+        "חדר או אזור ספציפי",
+        "גרסת הצ'ק ליסט",
+        "תאריך ושעת הביצוע",
+        "מי ביצע: שם המנקה או הצוות",
+        "משמרת"
+      ],
+      "titleBelowField": false,
+      "introShare": 0.21,
+      "fieldCount": 4,
+      "multiPage": false
+    }
+  },
+  "drawn": {
+    "kicker": "תבנית טופס",
+    "headline": "צ'ק ליסט ניקיון למקום"
+  }
+}

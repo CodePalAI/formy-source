@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "path": "/templates/session-booking-and-payment-form-template",
+  "inputs": {
+    "content": "08f9025579d8",
+    "page": "129d877f9d08"
+  },
+  "card": {
+    "src": "/img/og/templates/session-booking-and-payment-form-template.862fa8faf358.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 64624,
+    "sourceType": "composite",
+    "alt": "טופס הזמנת פגישה ותשלום. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון."
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "בקשה לפגישה, עם השדות סוג הפגישה או החבילה, תאריך ושעה מועדפים, תשלום והמשך טיפול ועוד",
+      "caption": "כך נראה הטופס \"בקשה לפגישה\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/session-booking-and-payment-form-template-phone-390.6ea4210ee064.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 18007
+        },
+        {
+          "src": "/img/figures/templates/session-booking-and-payment-form-template-phone-390.fb5cdab572ab.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 26360
+        },
+        {
+          "src": "/img/figures/templates/session-booking-and-payment-form-template-phone-780.f65b197c3473.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 31247
+        },
+        {
+          "src": "/img/figures/templates/session-booking-and-payment-form-template-phone-780.85dd8bfd562a.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 55612
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "path": "/templates/design-proof-approval-form-template",
+  "inputs": {
+    "content": "86a2e9a7264e",
+    "page": "d80dc0c6345f"
+  },
+  "card": {
+    "src": "/img/og/templates/design-proof-approval-form-template.2e1c262ee688.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 77515,
+    "sourceType": "composite",
+    "alt": "טופס אישור סקיצה וגרסת עיצוב. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון."
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "טופס אישור סקיצה וגרסת עיצוב, עם השדות שם הפרויקט או הלקוח, שם הסקיצה או הפריט, מזהה הגרסה ועוד",
+      "caption": "כך נראה \"טופס אישור סקיצה וגרסת עיצוב\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/design-proof-approval-form-template-phone-390.c806d1964123.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 22419
+        },
+        {
+          "src": "/img/figures/templates/design-proof-approval-form-template-phone-390.14cebe3142f7.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 36280
+        },
+        {
+          "src": "/img/figures/templates/design-proof-approval-form-template-phone-780.328f91fd7504.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 35636
+        },
+        {
+          "src": "/img/figures/templates/design-proof-approval-form-template-phone-780.2433ebd27f49.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 75272
+        }
+      ]
+    }
+  ]
+}

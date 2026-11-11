@@ -1,0 +1,92 @@
+{
+  "schema": 1,
+  "slug": "vehicle-service-booking-form-template",
+  "version": "b0bdf0bc",
+  "recordedAt": "2026-10-19T17:27:41.856Z",
+  "uploadDate": "2026-10-16",
+  "title": "טופס תיאום טיפול למוסך: הלקוחות שולחים בקשה מהנייד",
+  "description": "סרטון קצר על תבנית טופס תיאום טיפול והזמנת שירות למוסך של Formy: פרטי הלקוח והרכב, סוג הטיפול ותיאור התקלה, מועד מועדף ורכב חלופי, וכל הבקשות מסודרות בטבלה.",
+  "duration": 39.2,
+  "width": 1280,
+  "height": 720,
+  "media": {
+    "video": "vehicle-service-booking-form-template.b0bdf0bc.mp4",
+    "poster": {
+      "jpg": "vehicle-service-booking-form-template.b0bdf0bc.jpg",
+      "webp": "vehicle-service-booking-form-template.b0bdf0bc.webp",
+      "avif": "vehicle-service-booking-form-template.b0bdf0bc.avif"
+    },
+    "captions": "vehicle-service-booking-form-template.b0bdf0bc.he.vtt",
+    "bytes": {
+      "video": 3140639,
+      "jpg": 63580,
+      "webp": 26356,
+      "avif": 18727,
+      "captions": 791
+    }
+  },
+  "portrait": null,
+  "chapters": [
+    {
+      "start": 0,
+      "title": "מה זה טופס תיאום טיפול"
+    },
+    {
+      "start": 11.53,
+      "title": "מתאמים טיפול מהנייד"
+    },
+    {
+      "start": 24.87,
+      "title": "מה המוסך מקבל"
+    }
+  ],
+  "cues": [
+    {
+      "start": 1.67,
+      "end": 5.7,
+      "text": "בטופס תיאום טיפול, הלקוחות שולחים בקשה במקום להתקשר."
+    },
+    {
+      "start": 6.2,
+      "end": 11.2,
+      "text": "בפנים: פרטי הלקוח והרכב, מספר רישוי וקילומטראז'."
+    },
+    {
+      "start": 12,
+      "end": 16.57,
+      "text": "מהנייד, הלקוח בוחר סוג טיפול ומתאר את התקלה."
+    },
+    {
+      "start": 17.07,
+      "end": 20.93,
+      "text": "בוחר מועד מועדף, ומסמן אם צריך רכב חלופי."
+    },
+    {
+      "start": 21.43,
+      "end": 24.53,
+      "text": "שולח, ומקבל אישור שהבקשה התקבלה."
+    },
+    {
+      "start": 25.33,
+      "end": 29.3,
+      "text": "ואצלכם, כל בקשות התיאום מסודרות בטבלה אחת."
+    },
+    {
+      "start": 29.8,
+      "end": 34.03,
+      "text": "ופותחים כל בקשה, כדי להיערך לפני שהרכב מגיע."
+    }
+  ],
+  "placement": "after-preview",
+  "youtubeId": "YksoywJ9g9k",
+  "placements": [
+    {
+      "where": "/templates/vehicle-service-booking-form-template (own page, TemplateVideo, placement after-preview)",
+      "status": "added",
+      "format": "16:9",
+      "owner": "worker (client/data/templates/videos/vehicle-service-booking-form-template.json) + central TemplateVideo",
+      "reason": "Primary and only home (VOLUME MODE: no placements beyond the template page). The video follows the live preview: the customer sends a service request from the phone (service type, the fault, a preferred date, a courtesy car) and the garage reads it in the table and opens it before the car arrives."
+    }
+  ],
+  "screenOnly": true
+}

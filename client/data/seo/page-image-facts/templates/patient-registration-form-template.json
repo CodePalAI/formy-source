@@ -1,0 +1,27 @@
+{
+  "facts": {
+    "name": "תבנית לטופס רישום מטופל חדש",
+    "government": false,
+    "withShot": true,
+    "form": {
+      "title": "רישום מטופל חדש",
+      "formTitle": "רישום מטופל חדש",
+      "labels": [
+        "שם פרטי",
+        "שם משפחה",
+        "טלפון",
+        "אימייל",
+        "תאריך לידה",
+        "מגדר"
+      ],
+      "titleBelowField": false,
+      "introShare": 0.39,
+      "fieldCount": 4,
+      "multiPage": false
+    }
+  },
+  "drawn": {
+    "kicker": "תבנית טופס",
+    "headline": "טופס רישום מטופל חדש"
+  }
+}

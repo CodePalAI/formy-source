@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "path": "/templates/customer-repair-intake-form-template",
+  "inputs": {
+    "content": "ee55e60af007",
+    "page": "7c984a34ffad"
+  },
+  "card": {
+    "src": "/img/og/templates/customer-repair-intake-form-template.59109751108a.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 73752,
+    "sourceType": "composite",
+    "alt": "טופס קבלת מוצר לתיקון. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון."
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "טופס קבלת מוצר לתיקון, עם השדות מספר קבלה במעבדה, שם הלקוח, טלפון הלקוח, סוג הפריט ועוד",
+      "caption": "כך נראה \"טופס קבלת מוצר לתיקון\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/customer-repair-intake-form-template-phone-390.388a32b7847a.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 20770
+        },
+        {
+          "src": "/img/figures/templates/customer-repair-intake-form-template-phone-390.23d25f296ecb.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 32738
+        },
+        {
+          "src": "/img/figures/templates/customer-repair-intake-form-template-phone-780.82a88857b027.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 31057
+        },
+        {
+          "src": "/img/figures/templates/customer-repair-intake-form-template-phone-780.51af38655639.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 67366
+        }
+      ]
+    }
+  ]
+}

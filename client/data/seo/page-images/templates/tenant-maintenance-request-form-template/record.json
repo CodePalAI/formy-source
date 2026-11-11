@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "path": "/templates/tenant-maintenance-request-form-template",
+  "inputs": {
+    "content": "6fdd96d3ac81",
+    "page": "606a034ca4a4"
+  },
+  "card": {
+    "src": "/img/og/templates/tenant-maintenance-request-form-template.036134e5eda3.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 76477,
+    "sourceType": "composite",
+    "alt": "בקשת תיקון מהדייר לניהול הנכס. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון."
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "בקשת תיקון בדירה, עם השדות אסמכתת הנכס, מספר היחידה או הדירה, כתובת הנכס, טלפון לתיאום ועוד",
+      "caption": "כך נראה הטופס \"בקשת תיקון בדירה\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/tenant-maintenance-request-form-template-phone-390.8a16e0ba8a6f.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 21002
+        },
+        {
+          "src": "/img/figures/templates/tenant-maintenance-request-form-template-phone-390.dba50eecce7f.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 33932
+        },
+        {
+          "src": "/img/figures/templates/tenant-maintenance-request-form-template-phone-780.362af7b3daf1.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 31404
+        },
+        {
+          "src": "/img/figures/templates/tenant-maintenance-request-form-template-phone-780.1ca2c992f793.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 69176
+        }
+      ]
+    }
+  ]
+}
