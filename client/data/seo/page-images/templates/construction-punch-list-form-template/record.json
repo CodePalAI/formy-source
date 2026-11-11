@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "path": "/templates/construction-punch-list-form-template",
+  "inputs": {
+    "content": "2c8ca40ba16e",
+    "page": "b865d6d80b27"
+  },
+  "card": {
+    "src": "/img/og/templates/construction-punch-list-form-template.1a4e3204c71d.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 72407,
+    "sourceType": "composite",
+    "alt": "טופס רשימת ליקויים ותיקונים למסירה. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון."
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "טופס רשימת ליקויים לפני מסירה, עם השדות פרויקט או אתר, חדר או מיקום מדויק, אסמכתת הליקוי, סוג הרשומה ועוד",
+      "caption": "כך נראה \"טופס רשימת ליקויים לפני מסירה\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/construction-punch-list-form-template-phone-390.2865437d31cb.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 17170
+        },
+        {
+          "src": "/img/figures/templates/construction-punch-list-form-template-phone-390.388607dc89a0.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 27190
+        },
+        {
+          "src": "/img/figures/templates/construction-punch-list-form-template-phone-780.0bee34fc603e.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 27928
+        },
+        {
+          "src": "/img/figures/templates/construction-punch-list-form-template-phone-780.4c2a5f1b6c0c.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 56016
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+    "_meta": {
+        "description": "Frozen Formy MVP editor contract. Asserts that PUT /open/forms/{form} accepts every field the editor sends in Phase 5 without validation regressions. If this fixture starts failing, either (a) the upstream validator tightened — update UserFormRequest.php and note it here — or (b) the editor is sending a new field — add it below and bump _meta.version.",
+        "version": 1,
+        "phase": "5A",
+        "consumed_by": [
+            "api/tests/Feature/Formy/EditorContractTest.php"
+        ]
+    },
+    "payload": {
+        "title": "טופס תבנית חדש",
+        "description": "<p>תיאור הטופס</p>",
+        "visibility": "draft",
+        "language": "he",
+        "theme": "default",
+        "presentation_style": "classic",
+        "width": "centered",
+        "size": "md",
+        "border_radius": "small",
+        "dark_mode": "auto",
+        "color": "#3B82F6",
+        "layout_rtl": true,
+        "uppercase_labels": false,
+        "no_branding": false,
+        "transparent_background": false,
+        "submit_button_text": "שליחה",
+        "submitted_text": "<p>תודה על שליחת הטופס!</p>",
+        "re_fillable": false,
+        "re_fill_button_text": "מילוי טופס נוסף",
+        "editable_submissions": false,
+        "confetti_on_submission": false,
+        "show_progress_bar": false,
+        "auto_save": false,
+        "auto_focus": false,
+        "use_captcha": false,
+        "properties": [
+            {
+                "id": "fixture-field-title",
+                "type": "nf-text",
+                "name": "כותרת",
+                "content": "<h2>כותרת</h2>",
+                "hide_field_name": true,
+                "width": "full"
+            }
+        ]
+    },
+    "accepted_fields": [
+        "title",
+        "description",
+        "visibility",
+        "language",
+        "theme",
+        "presentation_style",
+        "width",
+        "size",
+        "border_radius",
+        "dark_mode",
+        "color",
+        "layout_rtl",
+        "uppercase_labels",
+        "no_branding",
+        "transparent_background",
+        "submit_button_text",
+        "submitted_text",
+        "re_fillable",
+        "re_fill_button_text",
+        "editable_submissions",
+        "confetti_on_submission",
+        "show_progress_bar",
+        "auto_save",
+        "auto_focus",
+        "use_captcha",
+        "properties"
+    ]
+}

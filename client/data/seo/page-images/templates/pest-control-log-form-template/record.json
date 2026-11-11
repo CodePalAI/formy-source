@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "path": "/templates/pest-control-log-form-template",
+  "inputs": {
+    "content": "62e06af8a1e5",
+    "page": "8738f903d712"
+  },
+  "card": {
+    "src": "/img/og/templates/pest-control-log-form-template.b6c1770883b8.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 58655,
+    "sourceType": "composite",
+    "alt": "יומן הדברה דיגיטלי. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון."
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "יומן הדברה, עם השדות שם הלקוח או שם העסק, כתובת האתר, טלפון ליצירת קשר ועוד",
+      "caption": "כך נראה הטופס \"יומן הדברה\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/pest-control-log-form-template-phone-390.69a561c0f068.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 13729
+        },
+        {
+          "src": "/img/figures/templates/pest-control-log-form-template-phone-390.d1a46921d1cc.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 20290
+        },
+        {
+          "src": "/img/figures/templates/pest-control-log-form-template-phone-780.558c0bf7f4ec.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 22405
+        },
+        {
+          "src": "/img/figures/templates/pest-control-log-form-template-phone-780.b18938b9abe7.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 41136
+        }
+      ]
+    }
+  ]
+}

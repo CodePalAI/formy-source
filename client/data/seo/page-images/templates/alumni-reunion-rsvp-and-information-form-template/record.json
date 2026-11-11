@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "path": "/templates/alumni-reunion-rsvp-and-information-form-template",
+  "inputs": {
+    "content": "ead13eb6786c",
+    "page": "9e30894ecdc4"
+  },
+  "card": {
+    "src": "/img/og/templates/alumni-reunion-rsvp-and-information-form-template.8ac8fc9a5386.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 66523,
+    "sourceType": "composite",
+    "alt": "טופס אישור הגעה ועדכון פרטים למפגש בוגרים. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון."
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "טופס אישור הגעה ועדכון פרטים למפגש בוגרים, עם השדות שנת סיום, תפקיד או תחום עיסוק, מקום עבודה או ארגון ועוד",
+      "caption": "כך נראה \"טופס אישור הגעה ועדכון פרטים למפגש בוגרים\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/alumni-reunion-rsvp-and-information-form-template-phone-390.81574860d0ae.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 16638
+        },
+        {
+          "src": "/img/figures/templates/alumni-reunion-rsvp-and-information-form-template-phone-390.4bce733f28cb.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 25656
+        },
+        {
+          "src": "/img/figures/templates/alumni-reunion-rsvp-and-information-form-template-phone-780.a545d570259f.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 27436
+        },
+        {
+          "src": "/img/figures/templates/alumni-reunion-rsvp-and-information-form-template-phone-780.797380684ad5.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 51304
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "path": "/templates/alumni-testimonial-submission-form-template",
+  "inputs": {
+    "content": "121ec589e78a",
+    "page": "b3b0fdfac6c1"
+  },
+  "card": {
+    "src": "/img/og/templates/alumni-testimonial-submission-form-template.227cd96106f1.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 72165,
+    "sourceType": "composite",
+    "alt": "טופס המלצות בוגרים וסיפורי הצלחה. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון."
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "טופס המלצות בוגרים וסיפורי הצלחה, עם השדות שנת סיום, ההמלצה שלכם, הסיפור האישי שלכם ועוד",
+      "caption": "כך נראה \"טופס המלצות בוגרים וסיפורי הצלחה\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/alumni-testimonial-submission-form-template-phone-390.5fc6bfd64862.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 18971
+        },
+        {
+          "src": "/img/figures/templates/alumni-testimonial-submission-form-template-phone-390.506f517907a7.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 28156
+        },
+        {
+          "src": "/img/figures/templates/alumni-testimonial-submission-form-template-phone-780.3b620b5a3107.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 30254
+        },
+        {
+          "src": "/img/figures/templates/alumni-testimonial-submission-form-template-phone-780.04dc075d4f98.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 56396
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "path": "/templates/field-trip-permission-slip-form-template",
+  "inputs": {
+    "content": "694293695973",
+    "page": "7e4acdb1f467"
+  },
+  "card": {
+    "src": "/img/og/templates/field-trip-permission-slip-form-template.679fc9744498.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 59769,
+    "sourceType": "composite",
+    "alt": "טופס אישור הורים לטיול. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון."
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "טופס אישור הורים לטיול, עם השדות שם התלמיד, כיתה, שם בית הספר או המסגרת, יעד הטיול ועוד",
+      "caption": "כך נראה \"טופס אישור הורים לטיול\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/field-trip-permission-slip-form-template-phone-390.aad343ca0670.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 13157
+        },
+        {
+          "src": "/img/figures/templates/field-trip-permission-slip-form-template-phone-390.bdb85e5d2e2e.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 21088
+        },
+        {
+          "src": "/img/figures/templates/field-trip-permission-slip-form-template-phone-780.b3650a6ede4e.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 22666
+        },
+        {
+          "src": "/img/figures/templates/field-trip-permission-slip-form-template-phone-780.94069ebea8d7.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 43380
+        }
+      ]
+    }
+  ]
+}

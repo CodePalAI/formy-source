@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "path": "/templates/personal-trainer-agreement-form-template",
+  "inputs": {
+    "content": "2f9ee255f01f",
+    "page": "528377b178a8"
+  },
+  "card": {
+    "src": "/img/og/templates/personal-trainer-agreement-form-template.eaceddb0c870.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 67160,
+    "sourceType": "composite",
+    "alt": "הסכם אימון אישי. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון."
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "הסכם אימון אישי, עם השדות שם המאמן, מספר זהות או עוסק מורשה, טלפון המאמן, אימייל המאמן ועוד",
+      "caption": "כך נראה הטופס \"הסכם אימון אישי\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/personal-trainer-agreement-form-template-phone-390.e43dd806c481.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 17107
+        },
+        {
+          "src": "/img/figures/templates/personal-trainer-agreement-form-template-phone-390.ea5fc0239304.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 27504
+        },
+        {
+          "src": "/img/figures/templates/personal-trainer-agreement-form-template-phone-780.530038c12b05.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 27536
+        },
+        {
+          "src": "/img/figures/templates/personal-trainer-agreement-form-template-phone-780.051a2d148083.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 57224
+        }
+      ]
+    }
+  ]
+}

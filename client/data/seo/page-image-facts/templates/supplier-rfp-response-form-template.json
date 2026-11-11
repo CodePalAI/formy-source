@@ -1,0 +1,26 @@
+{
+  "facts": {
+    "name": "מענה ספק לפנייה לקבלת הצעות",
+    "government": false,
+    "withShot": true,
+    "form": {
+      "title": null,
+      "formTitle": "מענה ספק לפנייה לקבלת הצעות",
+      "labels": [
+        "מזהה מסמך הדרישות",
+        "גרסת מסמך הדרישות שעליה עניתם",
+        "סוג המענה",
+        "שם הספק",
+        "מספר עוסק או ח\"פ"
+      ],
+      "titleBelowField": false,
+      "introShare": 0.16,
+      "fieldCount": 4,
+      "multiPage": false
+    }
+  },
+  "drawn": {
+    "kicker": "תבנית טופס",
+    "headline": "מענה ספק לפנייה לקבלת הצעות"
+  }
+}

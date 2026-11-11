@@ -1,0 +1,26 @@
+{
+  "facts": {
+    "name": "תבנית לטופס בירור מחלוקת על עסקה",
+    "government": false,
+    "withShot": true,
+    "form": {
+      "title": "טופס בירור מחלוקת על עסקה",
+      "formTitle": "טופס בירור מחלוקת על עסקה",
+      "labels": [
+        "שם מלא",
+        "אימייל",
+        "סוג המחלוקת",
+        "פרטי העסקה",
+        "מסמכים תומכים"
+      ],
+      "titleBelowField": false,
+      "introShare": 0.08,
+      "fieldCount": 4,
+      "multiPage": true
+    }
+  },
+  "drawn": {
+    "kicker": "תבנית טופס",
+    "headline": "טופס בירור מחלוקת על עסקה"
+  }
+}

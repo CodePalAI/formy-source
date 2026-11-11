@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "path": "/templates/photo-video-publication-consent-form-template",
+  "inputs": {
+    "content": "405299fde907",
+    "page": "14077fe60c6d"
+  },
+  "card": {
+    "src": "/img/og/templates/photo-video-publication-consent-form-template.7fba3ff2b818.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 70650,
+    "sourceType": "composite",
+    "alt": "טופס הסכמה לפרסום תמונות וסרטונים. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון."
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "טופס הסכמה לפרסום תמונות וסרטונים, עם השדות מזהה רשומת ההסכמה, שלב הרשומה, תאריך מילוי הרשומה ועוד",
+      "caption": "כך נראה \"טופס הסכמה לפרסום תמונות וסרטונים\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/photo-video-publication-consent-form-template-phone-390.a6e86da37836.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 19172
+        },
+        {
+          "src": "/img/figures/templates/photo-video-publication-consent-form-template-phone-390.07c6ea7ff245.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 29156
+        },
+        {
+          "src": "/img/figures/templates/photo-video-publication-consent-form-template-phone-780.639736267a09.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 30066
+        },
+        {
+          "src": "/img/figures/templates/photo-video-publication-consent-form-template-phone-780.891c8005cf4d.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 60002
+        }
+      ]
+    }
+  ]
+}

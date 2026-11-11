@@ -1,0 +1,41 @@
+{
+    "key": "recovery.first-response",
+    "name": "שחזור: תגובה ראשונה",
+    "description": "שתי הודעות למי שיש לו טופס ואין לו עדיין תגובה. ההודעה שנשלחת בפועל נבחרת לפי מצב הטופס באותו רגע: טיוטה מקבלת עזרה בפרסום, וטופס שפורסם מקבל עזרה בהפצה. פרסום באמצע הרצף מחליף את ההודעה הבאה ואינו מתחיל רצף חדש. מגיע כבוי; ההפעלה מחייבת גם את מתג השחזור וגם שינוי סטטוס ידני.",
+    "trigger_event": "form.created",
+    "trigger_filters": null,
+    "recovery_purpose": "first_response",
+    "exit_events": [
+        "form.first_submission",
+        "user.activated"
+    ],
+    "goal_event": "form.first_submission",
+    "goal_window_hours": 336,
+    "reentry_policy": "once",
+    "status": "paused",
+    "steps": [
+        {
+            "position": 1,
+            "type": "send",
+            "template_key": "lifecycle.recovery-finish-form-1",
+            "conditions": [
+                "form.still_exists",
+                "form.still_has_no_responses"
+            ]
+        },
+        {
+            "position": 2,
+            "type": "wait",
+            "wait_minutes": 4320
+        },
+        {
+            "position": 3,
+            "type": "send",
+            "template_key": "lifecycle.recovery-finish-form-2",
+            "conditions": [
+                "form.still_exists",
+                "form.still_has_no_responses"
+            ]
+        }
+    ]
+}

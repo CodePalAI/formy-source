@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "path": "/templates/material-requisition-form-template",
+  "inputs": {
+    "content": "cafc23b603f1",
+    "page": "709dc7be3be5"
+  },
+  "card": {
+    "src": "/img/og/templates/material-requisition-form-template.744e985550ee.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 64547,
+    "sourceType": "composite",
+    "alt": "טופס דרישת חומרים. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון."
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "טופס דרישת חומרים לעבודה או לאתר, עם השדות אסמכתת הדרישה או העבודה, תאריך הדרישה, שם המבקש, כמות מבוקשת ועוד",
+      "caption": "כך נראה \"טופס דרישת חומרים לעבודה או לאתר\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/material-requisition-form-template-phone-390.2729eeb8f9ab.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 18000
+        },
+        {
+          "src": "/img/figures/templates/material-requisition-form-template-phone-390.aa14a63c4709.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 30000
+        },
+        {
+          "src": "/img/figures/templates/material-requisition-form-template-phone-780.9add05367bc3.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 30785
+        },
+        {
+          "src": "/img/figures/templates/material-requisition-form-template-phone-780.5a55b2e53783.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 61556
+        }
+      ]
+    }
+  ]
+}

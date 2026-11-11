@@ -1,0 +1,27 @@
+{
+  "facts": {
+    "name": "טופס קבלת מוצר לתיקון",
+    "government": false,
+    "withShot": true,
+    "form": {
+      "title": null,
+      "formTitle": "טופס קבלת מוצר לתיקון",
+      "labels": [
+        "מספר קבלה במעבדה",
+        "שם הלקוח/ה",
+        "טלפון הלקוח/ה",
+        "אימייל",
+        "איך נוח שנעדכן על תוצאות הבדיקה",
+        "סוג הפריט"
+      ],
+      "titleBelowField": false,
+      "introShare": 0.21,
+      "fieldCount": 4,
+      "multiPage": false
+    }
+  },
+  "drawn": {
+    "kicker": "תבנית טופס",
+    "headline": "טופס קבלת מוצר לתיקון"
+  }
+}

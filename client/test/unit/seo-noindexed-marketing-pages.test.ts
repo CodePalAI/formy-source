@@ -1,0 +1,102 @@
+// Marketing pages other than templates that the audit took out of the index
+// (NOINDEXED_MARKETING_PAGES in lib/seo/indexability-contract.js): each one
+// stays live with "noindex, follow" in its route rule and its meta robots,
+// leaves every sitemap and every list of indexable pages, keeps the shared
+// footer and its canonical 301, and carries out a noindex verdict of the audit.
+import { existsSync, readFileSync } from 'node:fs'
+import { join, resolve } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { describe, expect, it } from 'vitest'
+import { solutionPages } from '../../data/seo/solution-pages.js'
+import {
+  INDEXABLE_STATIC_MARKETING_PATHS,
+  LEGACY_MARKETING_REDIRECTS,
+  NOINDEXED_MARKETING_PAGES,
+  NOINDEXED_MARKETING_PATHS,
+  NOINDEX_ROUTE_RULE_PATTERNS,
+  RETIRED_MARKETING_PATHS,
+  SITEMAP_EXCLUDE_PATTERNS,
+  isNoindexedMarketingPath,
+  pathIsDisallowedByProductionRobots,
+  pathIsInSitemapExclude,
+  pathIsIndexableMarketingRoute,
+  routeRendersSharedSiteFooter,
+} from '../../lib/seo/indexability-contract.js'
+import { canonicalMarketingLocation } from '../../lib/seo/internal-ref.js'
+import { verdictsJsonPath } from '../../scripts/seo/helpful-content-verdicts-md.mjs'
+
+const clientRoot = fileURLToPath(new URL('../..', import.meta.url))
+const repoRoot = resolve(clientRoot, '..')
+const nuxtConfig = readFileSync(join(clientRoot, 'nuxt.config.ts'), 'utf8')
+const escapeRegExp = (value: string) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+
+// The page file that renders a path, and whether that page is live.
+const pageOf = (path: string) => {
+  if (path.startsWith('/solutions/')) {
+    return {
+      file: 'pages/solutions/[slug].vue',
+      live: solutionPages.some((page: { slug: string }) => `/solutions/${page.slug}` === path),
+    }
+  }
+  const file = [`pages${path}.vue`, `pages${path}/index.vue`].find((candidate) => existsSync(join(clientRoot, candidate)))
+  return { file, live: Boolean(file) }
+}
+
+describe('NOINDEXED_MARKETING_PAGES', () => {
+  const entries = Object.entries(NOINDEXED_MARKETING_PAGES)
+
+  it('is frozen, and its paths are derived from it', () => {
+    expect(Object.isFrozen(NOINDEXED_MARKETING_PAGES)).toBe(true)
+    expect(NOINDEXED_MARKETING_PATHS).toEqual(Object.keys(NOINDEXED_MARKETING_PAGES))
+    expect(isNoindexedMarketingPath('/solutions/__not-listed__')).toBe(false)
+  })
+
+  it.each(entries)('%s is approved and logged', (path, entry) => {
+    expect(Object.isFrozen(entry)).toBe(true)
+    expect(path).toMatch(/^\/[a-z0-9][a-z0-9/-]*[a-z0-9]$/)
+    expect(path.startsWith('/templates/'), 'a template is listed in NOINDEXED_TEMPLATES').toBe(false)
+    expect(entry.approval, 'the Owner\'s-list item that approved it').toBe('item 9')
+    expect(entry.decision).toMatch(/^docs\/seo\/decision-log\/\d{4}-\d{2}-\d{2}-[a-z0-9-]+\.md$/)
+    const decisionPath = join(repoRoot, entry.decision)
+    expect(existsSync(decisionPath), entry.decision).toBe(true)
+    expect(readFileSync(decisionPath, 'utf8'), `${entry.decision} records ${path}`).toContain(path)
+  })
+
+  it.each(entries)('%s stays live and says "noindex, follow" in its header and its meta robots', (path) => {
+    const { file, live } = pageOf(path)
+    expect(live, 'its page stays live').toBe(true)
+    expect(readFileSync(join(clientRoot, file!), 'utf8'), `${file} gives it meta robots`).toContain('isNoindexedMarketingPath(')
+    expect(isNoindexedMarketingPath(path)).toBe(true)
+    expect(isNoindexedMarketingPath(`${path}/`)).toBe(true)
+    // The rule keeps the family's cache and adds the header to the cached copy.
+    expect(nuxtConfig).toMatch(new RegExp(
+      `'${escapeRegExp(path)}':\\s*\\{swr:\\s*\\d+,\\s*headers:\\s*\\{'X-Robots-Tag':\\s*'noindex, follow'\\}\\}`,
+    ))
+    expect(NOINDEX_ROUTE_RULE_PATTERNS).toContain(path)
+  })
+
+  it.each(entries)('%s leaves the sitemap but stays crawlable, with its footer and canonical 301', (path) => {
+    expect(SITEMAP_EXCLUDE_PATTERNS).toContain(path)
+    expect(pathIsInSitemapExclude(path)).toBe(true)
+    expect(pathIsIndexableMarketingRoute(path)).toBe(false)
+    expect(INDEXABLE_STATIC_MARKETING_PATHS).not.toContain(path)
+    // A page that goes entirely is a 301 or a 410, never a noindex.
+    expect(RETIRED_MARKETING_PATHS).not.toContain(path)
+    expect(Object.keys(LEGACY_MARKETING_REDIRECTS)).not.toContain(path)
+    // A crawler that cannot fetch the URL never reads the noindex.
+    expect(pathIsDisallowedByProductionRobots(path)).toBe(false)
+    expect(routeRendersSharedSiteFooter({ path })).toBe(true)
+    expect(routeRendersSharedSiteFooter({ path: `${path}/` })).toBe(true)
+    expect(canonicalMarketingLocation(new URL(`https://formy.co.il${path}/?ref=internal`))).toBe(path)
+    expect(canonicalMarketingLocation(new URL(`https://formy.co.il${path}`))).toBeNull()
+  })
+})
+
+describe('the audit records behind NOINDEXED_MARKETING_PAGES', () => {
+  const audit = JSON.parse(readFileSync(verdictsJsonPath, 'utf8'))
+  const records = new Map<string, any>(audit.pages.map((page: any) => [page.path, page]))
+
+  it.each(NOINDEXED_MARKETING_PATHS)('%s carries out a noindex verdict of the audit', (path) => {
+    expect(records.get(path)?.verdict).toBe('noindex')
+  })
+})

@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "path": "/templates/product-return-and-exchange-form-template",
+  "inputs": {
+    "content": "b188cfaf8ae4",
+    "page": "d775f1680a2c"
+  },
+  "card": {
+    "src": "/img/og/templates/product-return-and-exchange-form-template.0861cda2c9ea.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 63688,
+    "sourceType": "composite",
+    "alt": "טופס החזרת או החלפת מוצר. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון."
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "טופס החזרת או החלפת מוצר, עם השדות מספר הזמנה, שם מלא, סיבת ההחזרה או ההחלפה ועוד",
+      "caption": "כך נראה \"טופס החזרת או החלפת מוצר\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/product-return-and-exchange-form-template-phone-390.2fd06f4ae775.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 14312
+        },
+        {
+          "src": "/img/figures/templates/product-return-and-exchange-form-template-phone-390.723cfee397b8.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 21770
+        },
+        {
+          "src": "/img/figures/templates/product-return-and-exchange-form-template-phone-780.6ad116fc2672.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 23441
+        },
+        {
+          "src": "/img/figures/templates/product-return-and-exchange-form-template-phone-780.70654c953af0.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 43862
+        }
+      ]
+    }
+  ]
+}

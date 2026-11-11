@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "path": "/templates/artist-booking-inquiry-form-template",
+  "inputs": {
+    "content": "ccaa21eb0681",
+    "page": "788a093e9f53"
+  },
+  "card": {
+    "src": "/img/og/templates/artist-booking-inquiry-form-template.78c460a85aa8.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 60669,
+    "sourceType": "composite",
+    "alt": "טופס פנייה להזמנת אמן. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון."
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "טופס פנייה להזמנת אמן, עם השדות שם האמן המבוקש, תאריך האירוע, מיקום האירוע, סוג האירוע ועוד",
+      "caption": "כך נראה \"טופס פנייה להזמנת אמן\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/artist-booking-inquiry-form-template-phone-390.efb82cc21103.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 12998
+        },
+        {
+          "src": "/img/figures/templates/artist-booking-inquiry-form-template-phone-390.67cc36dc5e8b.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 19694
+        },
+        {
+          "src": "/img/figures/templates/artist-booking-inquiry-form-template-phone-780.5ddda10376e7.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 21132
+        },
+        {
+          "src": "/img/figures/templates/artist-booking-inquiry-form-template-phone-780.78dd2dd3cf60.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 39994
+        }
+      ]
+    }
+  ]
+}

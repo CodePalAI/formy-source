@@ -1,0 +1,27 @@
+{
+  "facts": {
+    "name": "תבנית לטופס דיווח שעות התנדבות",
+    "government": false,
+    "withShot": true,
+    "form": {
+      "title": "טופס דיווח שעות התנדבות",
+      "formTitle": "טופס דיווח שעות התנדבות",
+      "labels": [
+        "שם מלא",
+        "אימייל",
+        "תאריך פעילות ההתנדבות",
+        "מספר שעות",
+        "תיאור הפעילות",
+        "מסמכים תומכים"
+      ],
+      "titleBelowField": false,
+      "introShare": 0.05,
+      "fieldCount": 4,
+      "multiPage": false
+    }
+  },
+  "drawn": {
+    "kicker": "תבנית טופס",
+    "headline": "טופס דיווח שעות התנדבות"
+  }
+}

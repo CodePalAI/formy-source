@@ -1,0 +1,312 @@
+{
+  "schema": 1,
+  "he": {
+    "name": "תבנית לטופס מועמדות לפרסי בוגרים",
+    "short_description": "אספו מועמדויות, המלצות ומסמכים תומכים לפרסי בוגרים בטופס שמכבד את המועמדים ומסייע לוועדת הבחירה לעבוד מסודר ומהר יותר.",
+    "seo_title": "טופס מועמדות לפרסי בוגרים - תבנית דיגיטלית בעברית",
+    "seo_description": "נהלו מועמדויות לפרסי בוגרים בטופס לאיסוף פרטי מועמד, הישגים, מסמכים תומכים ופרטי ממליץ בתהליך מסודר.",
+    "description": "<h1>טופס מועמדות לפרסי בוגרים</h1><p>תבנית זו מיועדת לאגודות בוגרים, לאוניברסיטאות, למכללות, לבתי ספר ולארגונים שרוצים לנהל הגשת מועמדויות לפרסי בוגרים בצורה מסודרת, מכבדת וברורה. במקום לאסוף המלצות במיילים, קבצים מצורפים והודעות מפוזרות, אפשר לרכז בטופס אחד את פרטי המועמד או המועמדת, קטגוריית הפרס, תיאור ההישגים, מסמכים תומכים ופרטי הממליץ או הממליצה.</p><h2>מתי ולמה להשתמש בתבנית</h2><p>כדאי להשתמש בתבנית הזאת לקראת טקס פרסי בוגרים, פתיחת קול קורא למועמדויות, אירוע שנתי של קהילת הבוגרים או כל תהליך בחירה שבו חשוב לקבל מועמדויות בפורמט אחיד. טופס ייעודי מצמצם חוסרים במידע, מקל על בדיקת זכאות והישגים, ועוזר לוועדת הבחירה להשוות בין מועמדים על בסיס נתונים ברורים ולא על בסיס חומרים מפוזרים.</p><h2>למי התבנית מתאימה</h2><p>התבנית מתאימה במיוחד לצוותי קשרי בוגרים, אגודות בוגרים, מוסדות חינוך, קרנות, עמותות וארגונים קהילתיים שמבקשים להוקיר בוגרים על הישגים מקצועיים, מנהיגות או תרומה לקהילה. היא שימושית גם לצוותים קטנים שצריכים להרים תהליך מועמדויות מקצועי בלי לבנות הכול מאפס ובלי לוותר על חוויית הגשה מכבדת וברורה.</p>",
+    "questions": [
+      {
+        "question": "מתי כדאי להשתמש בטופס מועמדות לפרסי בוגרים?",
+        "answer": "כדאי להשתמש בו כשפותחים הגשת מועמדויות לטקס פרסי בוגרים, לאירוע הוקרה, לקמפיין שנתי או לכל תהליך בחירה שבו חשוב לקבל המלצות בפורמט מסודר ואחיד. הטופס מתאים במיוחד כשיש ועדת בחירה שצריכה לעבור על כמה מועמדויות ולהשוות ביניהן בקלות."
+      },
+      {
+        "question": "אילו פרטים חשוב לאסוף בטופס כזה?",
+        "answer": "ברוב המקרים כדאי לאסוף את שם המועמד או המועמדת, פרטי קשר, קטגוריית הפרס, תיאור ההישגים או התרומה, מסמכים תומכים ופרטי הממליץ או הממליצה. כך מתקבלת תמונה מלאה יותר שמקלה על בדיקת ההתאמה ועל קבלת החלטה מסודרת."
+      },
+      {
+        "question": "איך הטופס הזה עוזר לוועדת הבחירה לעבוד טוב יותר?",
+        "answer": "כאשר כל מועמדות מגיעה עם אותם שדות, אותן קטגוריות ואותם מסמכים נלווים, קל הרבה יותר לסקור, להשוות, לתעדף ולבקש השלמות רק כשצריך. במקום לעבור בין מיילים וגרסאות שונות, הוועדה מקבלת תהליך מסודר שחוסך זמן ומפחית טעויות."
+      },
+      {
+        "question": "למי התבנית הזו מתאימה במיוחד?",
+        "answer": "התבנית מתאימה לאגודות בוגרים, מוסדות חינוך, קרנות וארגונים שרוצים להוקיר בוגרים על הישגים מקצועיים, מנהיגות, תרומה חברתית או עשייה יוצאת דופן. היא טובה במיוחד כשחשוב לשלב חוויית הגשה מכבדת עם תפעול מסודר מאחורי הקלעים."
+      }
+    ],
+    "structure": {
+      "layout_rtl": true,
+      "title": "טופס מועמדות לפרסי בוגרים",
+      "description": "<p>מלאו את הפרטים כדי להגיש מועמדות לפרס בוגרים ולצרף את כל המידע שוועדת הבחירה צריכה כדי לבחון את ההמלצה בצורה מסודרת.</p>",
+      "submit_button_text": "שליחת המועמדות",
+      "re_fill_button_text": "הגשת מועמדות נוספת",
+      "submitted_text": "<p>תודה, המועמדות נשלחה בהצלחה. נבדוק את הפרטים וניצור קשר אם נזדקק להשלמות נוספות.</p>",
+      "properties": [
+        {
+          "id": "15d65081-653f-496a-b3a3-ae9c7f72981e",
+          "type": "nf-text",
+          "name": "פתיח הטופס",
+          "align": "right",
+          "content": "<h1>טופס מועמדות לפרסי בוגרים</h1><p>מלאו את הפרטים הבאים כדי להמליץ על בוגר או בוגרת ראויים ולצרף את המידע שיסייע לוועדת הבחירה לבחון את המועמדות.</p>"
+        },
+        {
+          "id": "d6a9fbe8-2f00-4447-b6af-6a95d3d7464c",
+          "type": "text",
+          "required": true,
+          "name": "שם המועמד/ת",
+          "placeholder": "למשל: ד\"ר נועה לוי"
+        },
+        {
+          "id": "eba712f9-602f-4dcb-92d4-47b890cb8d64",
+          "type": "email",
+          "required": true,
+          "name": "אימייל של המועמד/ת",
+          "placeholder": "noa.levi@example.com"
+        },
+        {
+          "id": "bd87ca60-a936-425c-ac61-e288d23835d1",
+          "type": "phone_number",
+          "required": true,
+          "name": "טלפון של המועמד/ת",
+          "placeholder": "050-123-4567"
+        },
+        {
+          "id": "a6dd6d9b-7b6c-412d-933c-eaf251a173c9",
+          "type": "select",
+          "required": true,
+          "name": "קטגוריית הפרס",
+          "help": "בחרו את קטגוריית הפרס המתאימה ביותר להישג או לתרומה של המועמד או המועמדת.",
+          "select": {
+            "options": [
+              {
+                "name": "הצטיינות מקצועית"
+              },
+              {
+                "name": "תרומה לקהילה"
+              },
+              {
+                "name": "מנהיגות"
+              }
+            ]
+          }
+        },
+        {
+          "id": "171ffe61-baf9-4f01-9739-ab3cbc22f38e",
+          "type": "text",
+          "required": true,
+          "name": "רקע והישגים בולטים של המועמד/ת",
+          "help": "ספרו בקצרה על ההישגים, ההשפעה או התרומה שמצדיקים את המועמדות.",
+          "placeholder": "כתבו כאן על ההישגים המקצועיים, התרומה לקהילה או הסיבה שבגללה כדאי להעניק את הפרס"
+        },
+        {
+          "id": "5a570ad7-f840-4f2d-9cac-60f6a2d237aa",
+          "type": "files",
+          "name": "מסמכים תומכים",
+          "help": "אפשר לצרף כאן קורות חיים, מכתבי המלצה, מסמכי הישגים או כל חומר נוסף שיחזק את המועמדות."
+        },
+        {
+          "id": "b158744d-6f5c-46ab-b866-6aea28c6ceea",
+          "type": "text",
+          "required": true,
+          "name": "שם הממליץ/ה",
+          "placeholder": "למשל: יעל כהן"
+        },
+        {
+          "id": "7da82b49-4b36-4f3a-852d-4ef5a2d6f1f2",
+          "type": "email",
+          "required": true,
+          "name": "אימייל של הממליץ/ה",
+          "placeholder": "yael.cohen@example.com"
+        },
+        {
+          "id": "93a6ad7a-e569-421d-86a7-a1960387cd3f",
+          "type": "phone_number",
+          "required": true,
+          "name": "טלפון של הממליץ/ה",
+          "placeholder": "052-987-6543"
+        },
+        {
+          "id": "alumni-award-relationship",
+          "type": "text",
+          "required": true,
+          "name": "הקשר שלך למועמד/ת",
+          "placeholder": "למשל: למדנו באותו מחזור, או שאני מנהל/ת אותו/ה בעבודה"
+        },
+        {
+          "id": "alumni-award-nominee-consent",
+          "type": "checkbox",
+          "required": true,
+          "name": "המועמד/ת יודע/ת על ההמלצה ומסכים/ה לה",
+          "help": "הטופס אוסף את הטלפון והאימייל של המועמד/ת. שלחו אותו רק אחרי שהמועמד/ת הסכים/ה שתמליצו עליו/ה ושוועדת הבחירה תפנה אליו/ה."
+        },
+        {
+          "id": "45b06cbe-18b9-4114-b01e-3975bef6217e",
+          "type": "text",
+          "required": false,
+          "name": "הערות נוספות",
+          "help": "אם יש הקשר נוסף שחשוב לוועדה לדעת, אפשר לכתוב אותו כאן.",
+          "placeholder": "הוסיפו כאן הערות, הקשר נוסף או מידע שחשוב להביא בחשבון"
+        }
+      ]
+    }
+  },
+  "fallback": {
+    "id": "fallback-alumni-awards-nomination-template",
+    "slug": "alumni-awards-nomination-template",
+    "name": "Alumni Awards Nomination Template",
+    "short_description": "Recognize outstanding alumni achievements by submitting nominations through our Alumni Awards Nomination Form.",
+    "description": "<h1>Alumni Awards Nomination Form</h1><p>This template is designed for the Alumni Awards Nomination. It allows individuals to nominate outstanding alumni for recognition and honor.</p><h2>When to Use</h2><p>The Alumni Awards Nomination Form is used when you want to gather nominations for exceptional alumni who have made significant contributions in their field or community. It can be used for annual awards ceremonies, alumni reunions, or other special events.</p><h2>Target Audience</h2><p>This form is ideal for alumni associations, educational institutions, or organizations that wish to recognize and celebrate the achievements of their alumni. By involving the alumni community, it helps foster a sense of pride and connection.</p><h2>Why Choose Formy</h2><p>Formy provides the perfect solution for building the Alumni Awards Nomination Form. With Formy, you can quickly duplicate this template and customize it to suit your specific requirements. Additionally, Formy offers seamless integration with various tools, including webhooks and Zapier. This ensures that you can easily automate data transfer and streamline your nomination process.</p>",
+    "image_url": "/img/templates/photo-1597935258678-307b9a587eb8.jpg",
+    "cover_image_url": null,
+    "types": [
+      "award_forms"
+    ],
+    "industries": [
+      "education_forms",
+      "alumni_forms"
+    ],
+    "related_templates": [],
+    "questions": [
+      {
+        "question": "מתי כדאי להשתמש בטופס מועמדות לפרסי בוגרים?",
+        "answer": "כדאי להשתמש בו כאשר מוסד לימודים, אגודת בוגרים או ארגון קהילתי רוצים לקבל מועמדויות לבוגרים מצטיינים לקראת טקס שנתי, מפגש בוגרים, אירוע הוקרה או קמפיין שמבליט הישגים והשפעה."
+      },
+      {
+        "question": "למה חשוב להכיר בהישגים של בוגרים?",
+        "answer": "הוקרה לבוגרים מחזקת קשר עם הקהילה, מראה למועמדים ולסטודנטים מה אפשר להשיג אחרי הלימודים, ומייצרת סיפורי הצלחה שמחזקים את המותג של המוסד. תהליך מועמדות מסודר עוזר לבחור מועמדים על בסיס מידע ברור והוגן יותר."
+      },
+      {
+        "question": "מי יכול להשתמש בתבנית הזו?",
+        "answer": "התבנית מתאימה לאוניברסיטאות, מכללות, בתי ספר, אגודות בוגרים, קרנות וארגונים שמנהלים פרסי הוקרה לבוגרים. היא מתאימה גם לצוותים בישראל שרוצים לאסוף מועמדויות בעברית בצורה נגישה ומכובדת."
+      },
+      {
+        "question": "אילו פרטים חשוב לאסוף בטופס מועמדות?",
+        "answer": "כדאי לאסוף את פרטי הממליץ, פרטי המועמד, מחזור לימודים, תחום הישג, נימוק מפורט, קישורים או מסמכים תומכים ופרטי קשר להמשך בדיקה. כך ועדת הבחירה מקבלת תמונה מלאה יותר על כל מועמד או מועמדת."
+      },
+      {
+        "question": "למה כדאי לבנות את הטופס ב-Formy?",
+        "answer": "Formy מאפשרת להקים טופס מועמדות בעברית, להתאים קטגוריות וקריטריונים, לקבל קבצים תומכים ולרכז את כל המועמדויות במקום אחד. כך קל יותר לנהל תהליך הוקרה מקצועי, שקוף ונוח לצוות ולממליצים."
+      }
+    ],
+    "structure": {
+      "color": "#64748b",
+      "title": "Alumni Awards Nomination Form",
+      "properties": [
+        {
+          "id": "15d65081-653f-496a-b3a3-ae9c7f72981e",
+          "name": "Title",
+          "type": "nf-text",
+          "align": "left",
+          "content": "<h1>Alumni Awards Nomination Form</h1>"
+        },
+        {
+          "id": "d6a9fbe8-2f00-4447-b6af-6a95d3d7464c",
+          "help": null,
+          "name": "Nominee's Name",
+          "type": "text",
+          "hidden": false,
+          "required": true,
+          "placeholder": "John Doe"
+        },
+        {
+          "id": "eba712f9-602f-4dcb-92d4-47b890cb8d64",
+          "help": null,
+          "name": "Nominee's Email",
+          "type": "email",
+          "hidden": false,
+          "required": true,
+          "placeholder": "john.doe@example.com"
+        },
+        {
+          "id": "bd87ca60-a936-425c-ac61-e288d23835d1",
+          "help": null,
+          "name": "Nominee's Phone Number",
+          "type": "phone_number",
+          "hidden": false,
+          "required": true,
+          "placeholder": "123-456-7890"
+        },
+        {
+          "id": "a6dd6d9b-7b6c-412d-933c-eaf251a173c9",
+          "help": null,
+          "name": "Award Category",
+          "type": "select",
+          "hidden": false,
+          "select": {
+            "options": [
+              {
+                "name": "Outstanding Achievement",
+                "value": "achievement"
+              },
+              {
+                "name": "Community Service",
+                "value": "service"
+              },
+              {
+                "name": "Leadership",
+                "value": "leadership"
+              }
+            ]
+          },
+          "required": true,
+          "placeholder": null,
+          "without_dropdown": true
+        },
+        {
+          "id": "171ffe61-baf9-4f01-9739-ab3cbc22f38e",
+          "help": null,
+          "name": "Nominee's Bio",
+          "type": "text",
+          "hidden": false,
+          "required": true,
+          "multi_lines": true,
+          "placeholder": null
+        },
+        {
+          "id": "5a570ad7-f840-4f2d-9cac-60f6a2d237aa",
+          "help": "Upload supporting documents such as CV, recommendation letters, etc.",
+          "name": "Supporting Documents",
+          "type": "files",
+          "hidden": false,
+          "placeholder": null
+        },
+        {
+          "id": "b158744d-6f5c-46ab-b866-6aea28c6ceea",
+          "help": null,
+          "name": "Nominator's Name",
+          "type": "text",
+          "hidden": false,
+          "required": true,
+          "placeholder": "Jane Smith"
+        },
+        {
+          "id": "7da82b49-4b36-4f3a-852d-4ef5a2d6f1f2",
+          "help": null,
+          "name": "Nominator's Email",
+          "type": "email",
+          "hidden": false,
+          "required": true,
+          "placeholder": "jane.smith@example.com"
+        },
+        {
+          "id": "93a6ad7a-e569-421d-86a7-a1960387cd3f",
+          "help": null,
+          "name": "Nominator's Phone Number",
+          "type": "phone_number",
+          "hidden": false,
+          "required": true,
+          "placeholder": "123-456-7890"
+        },
+        {
+          "id": "45b06cbe-18b9-4114-b01e-3975bef6217e",
+          "help": null,
+          "name": "Additional Comments",
+          "type": "text",
+          "hidden": false,
+          "required": false,
+          "multi_lines": true,
+          "placeholder": null
+        }
+      ],
+      "description": "<p>Please fill in the following information to nominate an alumni for an award.</p>",
+      "re_fillable": false,
+      "use_captcha": false,
+      "redirect_url": null,
+      "submitted_text": "<p>Thank you for submitting your nomination. We will review it and contact you if needed.</p>",
+      "uppercase_labels": false,
+      "submit_button_text": "Submit",
+      "re_fill_button_text": "Fill Again"
+    }
+  },
+  "local_order": 80
+}

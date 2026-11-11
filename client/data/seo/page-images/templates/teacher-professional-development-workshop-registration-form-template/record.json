@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "path": "/templates/teacher-professional-development-workshop-registration-form-template",
+  "inputs": {
+    "content": "d7679c44f9b2",
+    "page": "146159c6cc09"
+  },
+  "card": {
+    "src": "/img/og/templates/teacher-professional-development-workshop-registration-form-template.35638301658f.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 72073,
+    "sourceType": "composite",
+    "alt": "טופס הרשמה להשתלמות מקצועית למורים. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון."
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "טופס הרשמה להשתלמות מקצועית למורים, עם השדות שם מלא, תחום ההוראה, רמת העניין בהשתלמות ועוד",
+      "caption": "כך נראה \"טופס הרשמה להשתלמות מקצועית למורים\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/teacher-professional-development-workshop-registration-form-template-phone-390.e359bf12ee09.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 18632
+        },
+        {
+          "src": "/img/figures/templates/teacher-professional-development-workshop-registration-form-template-phone-390.9d277ff952b5.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 29480
+        },
+        {
+          "src": "/img/figures/templates/teacher-professional-development-workshop-registration-form-template-phone-780.db8656ba0951.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 28540
+        },
+        {
+          "src": "/img/figures/templates/teacher-professional-development-workshop-registration-form-template-phone-780.4d6114193c31.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 58008
+        }
+      ]
+    }
+  ]
+}

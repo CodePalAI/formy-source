@@ -1,0 +1,2756 @@
+{
+  "generatedAt": "2026-05-30T11:25:07.939Z",
+  "source": "google-autosuggest (hl=iw, gl=il)",
+  "requestCount": 750,
+  "totalKeywords": 545,
+  "clusters": {
+    "core-form-builder": [
+      {
+        "keyword": "יצירת טופס מקוון חינם",
+        "intent": "commercial",
+        "seedHits": 2
+      },
+      {
+        "keyword": "יצירת טופס מקוון עם חתימה חינם",
+        "intent": "commercial",
+        "seedHits": 2
+      },
+      {
+        "keyword": "יצירת טופס מקוון pdf",
+        "intent": "commercial",
+        "seedHits": 2
+      },
+      {
+        "keyword": "בניית טפסים",
+        "intent": "commercial",
+        "seedHits": 1
+      },
+      {
+        "keyword": "בניית טפסים דיגיטליים",
+        "intent": "commercial",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס 101 מקוון חינם",
+        "intent": "commercial",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס ירוק מקוון חינם",
+        "intent": "commercial",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס מקוון",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס מקוון 101",
+        "intent": "navigational-gov",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס מקוון אונליין עדכון מצב תעסוקה",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס מקוון חינם",
+        "intent": "commercial",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס מקוון חלת",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס מקוון חלת שאגת הארי",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס מקוון לתאוריה",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס מקוון פטור ממס הכנסה",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס מקוון פנייה למרכז לגביית קנסות",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס מקוון שירות התעסוקה",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס מקוון שירות התעסוקה חלת",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס מקוון שירות התעסוקה שאגת הארי",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "יצירת טופס",
+        "intent": "commercial",
+        "seedHits": 1
+      },
+      {
+        "keyword": "יצירת טופס 101 מקוון",
+        "intent": "commercial",
+        "seedHits": 1
+      },
+      {
+        "keyword": "יצירת טופס גוגל",
+        "intent": "commercial",
+        "seedHits": 1
+      },
+      {
+        "keyword": "יצירת טופס גוגל פורמס",
+        "intent": "commercial",
+        "seedHits": 1
+      },
+      {
+        "keyword": "יצירת טופס דיגיטלי",
+        "intent": "commercial",
+        "seedHits": 1
+      },
+      {
+        "keyword": "יצירת טופס דיגיטלי חינם",
+        "intent": "commercial",
+        "seedHits": 1
+      },
+      {
+        "keyword": "יצירת טופס הצהרת בריאות",
+        "intent": "commercial",
+        "seedHits": 1
+      },
+      {
+        "keyword": "יצירת טופס מקוון",
+        "intent": "commercial",
+        "seedHits": 1
+      },
+      {
+        "keyword": "יצירת טופס מקוון בגוגל דוקס",
+        "intent": "commercial",
+        "seedHits": 1
+      },
+      {
+        "keyword": "יצירת טופס עם חתימה דיגיטלית",
+        "intent": "commercial",
+        "seedHits": 1
+      },
+      {
+        "keyword": "יצירת טופס פורמס",
+        "intent": "commercial",
+        "seedHits": 1
+      },
+      {
+        "keyword": "יצירת טופס pdf",
+        "intent": "commercial",
+        "seedHits": 1
+      },
+      {
+        "keyword": "מילוי טופס pdf מקוון",
+        "intent": "transactional",
+        "seedHits": 1
+      }
+    ],
+    "digital-forms": [
+      {
+        "keyword": "איילון טפסים דיגיטליים",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "אינפיניטי טפסים דיגיטליים",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס 101 דיגיטלי חינם",
+        "intent": "commercial",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס 101 מקוון דיגיטלי",
+        "intent": "navigational-gov",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס דיגיטלי",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס דיגיטלי 101",
+        "intent": "navigational-gov",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס דיגיטלי אל על",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס דיגיטלי חינם",
+        "intent": "commercial",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס דיגיטלי כניסה לתאילנד",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס דיגיטלי לבריאות הנפש מכבי",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס דיגיטלי להוספת/עדכון רכב",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס דיגיטלי לתאילנד",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס דיגיטלי מקוון",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס דיגיטלי עם חתימה",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס דיגיטלי קפץ",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס דיגיטלי רישיון נהיגה",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס חתימה דיגיטלי חינם",
+        "intent": "commercial",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טפסים דיגיטליים",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טפסים דיגיטליים בחינם",
+        "intent": "commercial",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טפסים דיגיטליים עיריית ירושלים",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "יצירת טופס דיגיטלי חינם",
+        "intent": "commercial",
+        "seedHits": 1
+      },
+      {
+        "keyword": "יצירת טפסים דיגיטליים",
+        "intent": "commercial",
+        "seedHits": 1
+      },
+      {
+        "keyword": "מיטב טפסים דיגיטליים",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "מילוי טופס 101 אונליין",
+        "intent": "navigational-gov",
+        "seedHits": 1
+      },
+      {
+        "keyword": "מילוי טופס 116 אונליין",
+        "intent": "navigational-gov",
+        "seedHits": 1
+      },
+      {
+        "keyword": "מילוי טופס 135 אונליין",
+        "intent": "navigational-gov",
+        "seedHits": 1
+      },
+      {
+        "keyword": "מילוי טופס אונליין",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "מילוי טופס אונליין ביטוח לאומי",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "מילוי טופס אונליין חינם",
+        "intent": "commercial",
+        "seedHits": 1
+      },
+      {
+        "keyword": "מילוי טופס אונליין לוטו",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "מילוי טופס דיגיטלי חינם",
+        "intent": "commercial",
+        "seedHits": 1
+      },
+      {
+        "keyword": "מילוי טופס צאנס אונליין",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "מילוי טופס pdf אונליין",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "מילוי טופס pdf אונליין חינם",
+        "intent": "commercial",
+        "seedHits": 1
+      },
+      {
+        "keyword": "מילוי טפסים דיגיטליים",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "מנורה טפסים דיגיטליים",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "מערכת טפסים דיגיטליים",
+        "intent": "commercial",
+        "seedHits": 1
+      }
+    ],
+    "digital-signature": [
+      {
+        "keyword": "טופס חתימה דיגיטלית חינם",
+        "intent": "commercial",
+        "seedHits": 2
+      },
+      {
+        "keyword": "הוספת חתימה דיגיטלית למסמך pdf",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "חתימה אלקטרונית",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "חתימה אלקטרונית חינם",
+        "intent": "commercial",
+        "seedHits": 1
+      },
+      {
+        "keyword": "חתימה אלקטרונית טאבו",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "חתימה אלקטרונית ייפוי כוח מתמשך",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "חתימה אלקטרונית מאובטחת",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "חתימה אלקטרונית מאושרת",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "חתימה אלקטרונית ממשלתית",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "חתימה אלקטרונית על מסמכים",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "חתימה אלקטרונית על pdf",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "חתימה אלקטרונית קומסיין",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "חתימה אלקטרונית pdf",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "חתימה דיגיטלית",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "חתימה דיגיטלית אונליין",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "חתימה דיגיטלית אונליין חינם",
+        "intent": "commercial",
+        "seedHits": 1
+      },
+      {
+        "keyword": "חתימה דיגיטלית איך עושים",
+        "intent": "informational",
+        "seedHits": 1
+      },
+      {
+        "keyword": "חתימה דיגיטלית אישית",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "חתימה דיגיטלית אפליקציה",
+        "intent": "commercial",
+        "seedHits": 1
+      },
+      {
+        "keyword": "חתימה דיגיטלית בעברית",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "חתימה דיגיטלית חינם",
+        "intent": "commercial",
+        "seedHits": 1
+      },
+      {
+        "keyword": "חתימה דיגיטלית חינם pdf",
+        "intent": "commercial",
+        "seedHits": 1
+      },
+      {
+        "keyword": "חתימה דיגיטלית לטאבו",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "חתימה דיגיטלית לשכת התעסוקה",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "חתימה דיגיטלית ממשלתית",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "חתימה דיגיטלית עורכי דין",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "חתימה דיגיטלית על מסמך pdf",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "חתימה דיגיטלית על מסמכים",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "חתימה דיגיטלית על מסמכים חינם",
+        "intent": "commercial",
+        "seedHits": 1
+      },
+      {
+        "keyword": "חתימה דיגיטלית על pdf",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "חתימה דיגיטלית תוכנה",
+        "intent": "commercial",
+        "seedHits": 1
+      },
+      {
+        "keyword": "חתימה דיגיטלית pdf",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "חתימה דיגיטלית pdf חינם",
+        "intent": "commercial",
+        "seedHits": 1
+      },
+      {
+        "keyword": "חתימה ירוקה חתימה דיגיטלית אונליין קבלו חודש ניסיון חינם",
+        "intent": "commercial",
+        "seedHits": 1
+      },
+      {
+        "keyword": "חתימה על מסמך אונליין",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "חתימה על מסמך וורד אונליין",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "חתימה על מסמך pdf אונליין",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס חתימה",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס חתימה דיגיטלי",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס חתימה מקוצר",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס חתימה מקוצר 7002",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס חתימה על סעיף 14",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס חתימה על ציוד",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס עם חתימה",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס עם חתימה דיגיטלית",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "יצירת חתימה דיגיטלית חינם",
+        "intent": "commercial",
+        "seedHits": 1
+      },
+      {
+        "keyword": "יצירת טופס מקוון עם חתימה חינם",
+        "intent": "commercial",
+        "seedHits": 1
+      },
+      {
+        "keyword": "יצירת טופס עם חתימה דיגיטלית",
+        "intent": "commercial",
+        "seedHits": 1
+      },
+      {
+        "keyword": "מדריך חתימה דיגיטלית",
+        "intent": "informational",
+        "seedHits": 1
+      },
+      {
+        "keyword": "מדריך חתימה דיגיטלית למסמך pdf",
+        "intent": "informational",
+        "seedHits": 1
+      },
+      {
+        "keyword": "תוכנה חתימה דיגיטלית חינם",
+        "intent": "commercial",
+        "seedHits": 1
+      },
+      {
+        "keyword": "תוכנת חתימה דיגיטלית חינם",
+        "intent": "commercial",
+        "seedHits": 1
+      }
+    ],
+    "surveys": [
+      {
+        "keyword": "יצירת סקר אונליין",
+        "intent": "commercial",
+        "seedHits": 2
+      },
+      {
+        "keyword": "יצירת סקר",
+        "intent": "commercial",
+        "seedHits": 1
+      },
+      {
+        "keyword": "יצירת סקר אנונימי",
+        "intent": "commercial",
+        "seedHits": 1
+      },
+      {
+        "keyword": "יצירת סקר בגוגל",
+        "intent": "commercial",
+        "seedHits": 1
+      },
+      {
+        "keyword": "יצירת סקר בווצאפ",
+        "intent": "commercial",
+        "seedHits": 1
+      },
+      {
+        "keyword": "יצירת סקר בזום",
+        "intent": "commercial",
+        "seedHits": 1
+      },
+      {
+        "keyword": "יצירת סקר גוגל פורמס",
+        "intent": "commercial",
+        "seedHits": 1
+      },
+      {
+        "keyword": "יצירת סקר חינם",
+        "intent": "commercial",
+        "seedHits": 1
+      },
+      {
+        "keyword": "יצירת סקר מקוון",
+        "intent": "commercial",
+        "seedHits": 1
+      },
+      {
+        "keyword": "יצירת שאלון מקוון",
+        "intent": "commercial",
+        "seedHits": 1
+      },
+      {
+        "keyword": "מעריב אונליין סקר",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "סקר אונליין",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "סקר אונליין ksp",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "סקר שביעות רצון",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "סקר שביעות רצון בנק ישראל",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "סקר שביעות רצון בנק ישראל 2025",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "סקר שביעות רצון בנקים",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "סקר שביעות רצון בתי חולים",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "סקר שביעות רצון העברית",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "סקר שביעות רצון לדוגמא",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "סקר שביעות רצון לקוחות",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "סקר שביעות רצון סטודנטים",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "סקר שביעות רצון סטודנטים 2025",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "שאלון מקוון",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "שאלון מקוון לעובד הוראה",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "שאלון מקוון לתפקידים מסווגים",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "שאלון מקוון משרד החינוך",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "שאלון מקוון תיק עובד הוראה",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "שאלון מקוון תמת",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "שאלון עוגני קריירה מקוון",
+        "intent": "transactional",
+        "seedHits": 1
+      }
+    ],
+    "quizzes": [
+      {
+        "keyword": "שאלון ידע",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "שאלון ידע כללי",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "שאלון ידע כללי לילדים",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "שאלון ידע כללי עם תשובות",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "שאלות ידע כללי דובר צה ל",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "שאלות ידע כללי ישראל",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "שאלות ידע כללי למבוגרים",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "שאלות ידע כללי צה ל",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "שאלות ידע כללי קל",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "שאלות ידע כללי קשה",
+        "intent": "transactional",
+        "seedHits": 1
+      }
+    ],
+    "registration": [
+      {
+        "keyword": "אישור הגעה",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "אישור הגעה באנגלית",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "אישור הגעה בוואטסאפ",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "אישור הגעה חינם",
+        "intent": "commercial",
+        "seedHits": 1
+      },
+      {
+        "keyword": "אישור הגעה לאירוע",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "אישור הגעה לאירוע חינם",
+        "intent": "commercial",
+        "seedHits": 1
+      },
+      {
+        "keyword": "אישור הגעה לברית",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "אישור הגעה לחתונה",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "אישור הגעה לתאילנד",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "אישור הגעה wiwi",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "אפליקציה אישור הגעה",
+        "intent": "commercial",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס הרשמה",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס הרשמה בר אילן",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס הרשמה לאח הגדול",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס הרשמה לאירוע",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס הרשמה לחלת",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס הרשמה ללשכת התעסוקה",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס הרשמה למחיר למשתכן",
+        "intent": "commercial",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס הרשמה למירוץ למיליון",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס הרשמה לסמינר העמותה לקידום מקצועי",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס הרשמה לפסיכומטרי",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס הרשמה מקוון",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס מקוון רישום נקודת שיווק",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס רישום הדרכה",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס רישום הדרכה בטיחות",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס רישום הערת אזהרה",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס רישום הערת אזהרה מקוון",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס רישום טובה וברכה",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס רישום לחלת",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס רישום לחץ דם",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס רישום ללשכת התעסוקה",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס רישום מקוון",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס רישום מקוון רייכמן",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס רישום משכון",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס רישום משכון מקוון",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס רישום עובדים זרים להיתר באגף מגזר עסקי",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס רישום פלילי",
+        "intent": "transactional",
+        "seedHits": 1
+      }
+    ],
+    "payments": [
+      {
+        "keyword": "טופס סליקה",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס סליקה ביטוח",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס סליקה לרכב",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס תשלום ארנונה",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס תשלום ארנונה באר שבע",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס תשלום באשראי הפניקס",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס תשלום בכרטיס אשראי הכשרה",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס תשלום בכרטיס אשראי הראל",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס תשלום בכרטיס אשראי מגדל",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס תשלום טסט לרכב",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס תשלום פיקדון מסתננים",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס תשלום רישיון נהיגה",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס תשלום שובר בנק הפועלים",
+        "intent": "transactional",
+        "seedHits": 1
+      }
+    ],
+    "gov-tax-forms": [
+      {
+        "keyword": "איך מוציאים טופס 106",
+        "intent": "informational",
+        "seedHits": 1
+      },
+      {
+        "keyword": "איך מוציאים טופס הצהרת בריאות",
+        "intent": "informational",
+        "seedHits": 1
+      },
+      {
+        "keyword": "דיווח טופס 100 מקוון",
+        "intent": "navigational-gov",
+        "seedHits": 1
+      },
+      {
+        "keyword": "דיווח טופס 161 מקוון",
+        "intent": "navigational-gov",
+        "seedHits": 1
+      },
+      {
+        "keyword": "הגשת טופס 106 מקוון",
+        "intent": "navigational-gov",
+        "seedHits": 1
+      },
+      {
+        "keyword": "הגשת טופס 116 מקוון",
+        "intent": "navigational-gov",
+        "seedHits": 1
+      },
+      {
+        "keyword": "הגשת טופס 161 אונליין",
+        "intent": "navigational-gov",
+        "seedHits": 1
+      },
+      {
+        "keyword": "הגשת טופס 161 מקוון",
+        "intent": "navigational-gov",
+        "seedHits": 1
+      },
+      {
+        "keyword": "הוצאת טופס 106 מקוון",
+        "intent": "navigational-gov",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס 100",
+        "intent": "navigational-gov",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס 100 אבטלה",
+        "intent": "navigational-gov",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס 100 אונליין",
+        "intent": "navigational-gov",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס 100 איך מוציאים",
+        "intent": "informational",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס 100 איך מקבלים",
+        "intent": "informational",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס 100 איך נראה",
+        "intent": "informational",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס 100 ביטוח לאומי",
+        "intent": "navigational-gov",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס 100 ביטוח לאומי מקוון",
+        "intent": "navigational-gov",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס 100 דוגמא",
+        "intent": "navigational-gov",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס 100 חלת",
+        "intent": "navigational-gov",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס 100 להורדה",
+        "intent": "navigational-gov",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס 100 מה זה",
+        "intent": "informational",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס 100 מהמעסיק",
+        "intent": "navigational-gov",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס 100 מקוון",
+        "intent": "navigational-gov",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס 100 pdf",
+        "intent": "navigational-gov",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס 1004",
+        "intent": "navigational-gov",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס 1008",
+        "intent": "navigational-gov",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס 101",
+        "intent": "navigational-gov",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס 101 אונליין",
+        "intent": "navigational-gov",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס 101 אונליין מלם",
+        "intent": "navigational-gov",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס 101 איך ממלאים",
+        "intent": "informational",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס 101 איך מקבלים",
+        "intent": "informational",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס 101 אפליקציה",
+        "intent": "commercial",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס 101 באנגלית pdf",
+        "intent": "navigational-gov",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס 101 דוגמה",
+        "intent": "informational",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס 101 דיגיטלי",
+        "intent": "navigational-gov",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס 101 חינם",
+        "intent": "commercial",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס 101 חתימה דיגיטלית",
+        "intent": "navigational-gov",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס 101 להדפסה",
+        "intent": "navigational-gov",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס 101 להורדה",
+        "intent": "navigational-gov",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס 101 להורדה חינם",
+        "intent": "commercial",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס 101 לשנת 2026",
+        "intent": "navigational-gov",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס 101 מדריך",
+        "intent": "informational",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס 101 מלמ",
+        "intent": "navigational-gov",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס 101 מלם שכר",
+        "intent": "navigational-gov",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס 101 מקוון",
+        "intent": "navigational-gov",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס 101 מקוון 2026",
+        "intent": "navigational-gov",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס 101 מקוון גמלאים",
+        "intent": "navigational-gov",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס 101 מקוון חינם",
+        "intent": "commercial",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס 101 מקוון להורדה",
+        "intent": "navigational-gov",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס 101 מקוון מלמ",
+        "intent": "navigational-gov",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס 101 מקוון מנהלת הגמלאות",
+        "intent": "navigational-gov",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס 101 מקוון משטרה",
+        "intent": "navigational-gov",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס 101 מקוון משרד החינוך",
+        "intent": "navigational-gov",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס 101 מקוון עובדי מדינה",
+        "intent": "navigational-gov",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס 101 מקוון רשות המיסים",
+        "intent": "navigational-gov",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס 101 משרד החינוך",
+        "intent": "navigational-gov",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס 101 רשות המיסים pdf",
+        "intent": "navigational-gov",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס 101 תלוש אונליין",
+        "intent": "navigational-gov",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס 101 pdf",
+        "intent": "navigational-gov",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס 101 pdf 2025",
+        "intent": "navigational-gov",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס 101 pdf להורדה",
+        "intent": "navigational-gov",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס 106",
+        "intent": "navigational-gov",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס 106 אונליין",
+        "intent": "navigational-gov",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס 106 אזור אישי",
+        "intent": "navigational-gov",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס 106 איך למלא",
+        "intent": "informational",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס 106 איך מוציאים",
+        "intent": "informational",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס 106 איך משיגים",
+        "intent": "informational",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס 106 איך נראה",
+        "intent": "informational",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס 106 ביטוח לאומי",
+        "intent": "navigational-gov",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס 106 דוגמה",
+        "intent": "informational",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס 106 להורדה",
+        "intent": "navigational-gov",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס 106 מה זה",
+        "intent": "informational",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס 106 מילוי אונליין",
+        "intent": "navigational-gov",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס 106 מקוון",
+        "intent": "navigational-gov",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס 106 מקוון משטרה",
+        "intent": "navigational-gov",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס 106 מקוון משרד החינוך",
+        "intent": "navigational-gov",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס 106 מקוון עובדי מדינה",
+        "intent": "navigational-gov",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס 106 משרד החינוך",
+        "intent": "navigational-gov",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס 106 צהל",
+        "intent": "navigational-gov",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס 106 רשות המיסים",
+        "intent": "navigational-gov",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס 106 תלוש אונליין",
+        "intent": "navigational-gov",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס 106 pdf",
+        "intent": "navigational-gov",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס 116",
+        "intent": "navigational-gov",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס 116 א אונליין",
+        "intent": "navigational-gov",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס 116 א מקוון",
+        "intent": "navigational-gov",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס 116 אונליין",
+        "intent": "navigational-gov",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס 116 איך למלא",
+        "intent": "informational",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס 116 איך ממלאים",
+        "intent": "informational",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס 116 ג מקוון",
+        "intent": "navigational-gov",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס 116 להורדה",
+        "intent": "navigational-gov",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס 116 להורדה pdf",
+        "intent": "navigational-gov",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס 116 למילוי אונליין",
+        "intent": "navigational-gov",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס 116 מס הכנסה",
+        "intent": "navigational-gov",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס 116 מקוון",
+        "intent": "navigational-gov",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס 116 מקוון 2025",
+        "intent": "navigational-gov",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס 116 מקוון לבלרון",
+        "intent": "navigational-gov",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס 116 מקוון להורדה",
+        "intent": "navigational-gov",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס 116 מקוון למילוי",
+        "intent": "navigational-gov",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס 116 מקוון מס הכנסה",
+        "intent": "navigational-gov",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס 116 תיאום מס",
+        "intent": "navigational-gov",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס 116 pdf",
+        "intent": "navigational-gov",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס 116א",
+        "intent": "navigational-gov",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס 116א להורדה",
+        "intent": "navigational-gov",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס 116א מס הכנסה",
+        "intent": "navigational-gov",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס 116ג",
+        "intent": "navigational-gov",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס 1514",
+        "intent": "navigational-gov",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס 1514 אבטלה",
+        "intent": "navigational-gov",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס 1514 איך נראה",
+        "intent": "informational",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס 1514 ביטוח לאומי",
+        "intent": "navigational-gov",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס 1514 ביטוח לאומי להורדה",
+        "intent": "navigational-gov",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס 1514 דוגמא",
+        "intent": "navigational-gov",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס 1514 טופס 100",
+        "intent": "navigational-gov",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס 1514 להורדה",
+        "intent": "navigational-gov",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס 1514 למילוי אונליין",
+        "intent": "navigational-gov",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס 1514 מה זה",
+        "intent": "informational",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס 1514 מהמעסיק",
+        "intent": "navigational-gov",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס 1514 מקוון",
+        "intent": "navigational-gov",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס 161",
+        "intent": "navigational-gov",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס 161 אונליין",
+        "intent": "navigational-gov",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס 161 איך למלא",
+        "intent": "informational",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס 161 איך משיגים",
+        "intent": "informational",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס 161 איך נראה",
+        "intent": "informational",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס 161 ד",
+        "intent": "navigational-gov",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס 161 דוגמא",
+        "intent": "navigational-gov",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס 161 דוגמה",
+        "intent": "informational",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס 161 החדש",
+        "intent": "navigational-gov",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס 161 החדש איך למלא",
+        "intent": "informational",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס 161 החדש pdf",
+        "intent": "navigational-gov",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס 161 חדש דוגמה",
+        "intent": "informational",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס 161 חלופה א",
+        "intent": "comparison",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס 161 חלופה ב",
+        "intent": "comparison",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס 161 חלק ב איך למלא",
+        "intent": "informational",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס 161 ישן pdf",
+        "intent": "navigational-gov",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס 161 להורדה",
+        "intent": "navigational-gov",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס 161 להורדה pdf",
+        "intent": "navigational-gov",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס 161 מדריך",
+        "intent": "informational",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס 161 מה זה",
+        "intent": "informational",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס 161 מקוון",
+        "intent": "navigational-gov",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס 161 מקוון חדש",
+        "intent": "navigational-gov",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס 161 מקוון לעובד",
+        "intent": "navigational-gov",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס 161 מקוון מס הכנסה",
+        "intent": "navigational-gov",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס 161 מקוון רשות המיסים",
+        "intent": "navigational-gov",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס 161 מרשות המיסים איך אפשר לקבל",
+        "intent": "informational",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס 161 רשות המיסים",
+        "intent": "navigational-gov",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס 161 pdf",
+        "intent": "navigational-gov",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס 161א",
+        "intent": "navigational-gov",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס 161א אונליין",
+        "intent": "navigational-gov",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס 161א איך למלא",
+        "intent": "informational",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס 161א מקוון",
+        "intent": "navigational-gov",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס 161א מקוון רשות המיסים",
+        "intent": "navigational-gov",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס 161א pdf",
+        "intent": "navigational-gov",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס 161ד להורדה",
+        "intent": "navigational-gov",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס הצהרת בריאות",
+        "intent": "navigational-gov",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס הצהרת בריאות חדר כושר",
+        "intent": "navigational-gov",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס הצהרת בריאות להורדה",
+        "intent": "navigational-gov",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס הצהרת בריאות לחידוש רישיון נשק",
+        "intent": "navigational-gov",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס הצהרת בריאות למאבטח",
+        "intent": "navigational-gov",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס הצהרת בריאות לנשק",
+        "intent": "navigational-gov",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס הצהרת בריאות לנשק להורדה",
+        "intent": "navigational-gov",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס הצהרת בריאות לרישיון נהיגה",
+        "intent": "navigational-gov",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס הצהרת בריאות לרישיון נשק",
+        "intent": "navigational-gov",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס הצהרת בריאות לתלמיד",
+        "intent": "navigational-gov",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס הצהרת בריאות מקוון",
+        "intent": "navigational-gov",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס הצהרת בריאות pdf",
+        "intent": "navigational-gov",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס ירוק מקוון הצהרת בריאות",
+        "intent": "navigational-gov",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס מקוון הצהרת בריאות למילוי",
+        "intent": "navigational-gov",
+        "seedHits": 1
+      },
+      {
+        "keyword": "מילוי טופס 101 אונליין",
+        "intent": "navigational-gov",
+        "seedHits": 1
+      },
+      {
+        "keyword": "מילוי טופס 101 מדריך",
+        "intent": "informational",
+        "seedHits": 1
+      },
+      {
+        "keyword": "מילוי טופס 101 תלוש אונליין",
+        "intent": "navigational-gov",
+        "seedHits": 1
+      },
+      {
+        "keyword": "מילוי טופס 101 pdf",
+        "intent": "navigational-gov",
+        "seedHits": 1
+      },
+      {
+        "keyword": "מילוי טופס 106 מקוון",
+        "intent": "navigational-gov",
+        "seedHits": 1
+      },
+      {
+        "keyword": "מילוי טופס 116 אונליין",
+        "intent": "navigational-gov",
+        "seedHits": 1
+      },
+      {
+        "keyword": "מילוי טופס 116 מקוון",
+        "intent": "navigational-gov",
+        "seedHits": 1
+      },
+      {
+        "keyword": "מילוי טופס 161 אונליין",
+        "intent": "navigational-gov",
+        "seedHits": 1
+      },
+      {
+        "keyword": "מילוי טופס 161 מקוון",
+        "intent": "navigational-gov",
+        "seedHits": 1
+      },
+      {
+        "keyword": "מילוי טופס 161א אונליין",
+        "intent": "navigational-gov",
+        "seedHits": 1
+      }
+    ],
+    "google-forms-alternative": [
+      {
+        "keyword": "גוגל פורמס",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "גוגל פורמס אפליקציה",
+        "intent": "commercial",
+        "seedHits": 1
+      },
+      {
+        "keyword": "גוגל פורמס בעברית",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "גוגל פורמס הטפסים שלי",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "גוגל פורמס חינם",
+        "intent": "commercial",
+        "seedHits": 1
+      },
+      {
+        "keyword": "גוגל פורמס חתימה",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "גוגל פורמס טבלה",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "גוגל פורמס יצירת סקר",
+        "intent": "commercial",
+        "seedHits": 1
+      },
+      {
+        "keyword": "גוגל פורמס מדריך",
+        "intent": "informational",
+        "seedHits": 1
+      },
+      {
+        "keyword": "גוגל פורמס סוגי שאלות",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "גוגל פורמס סקר",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "גוגל פורמס שאלון",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "גוגל פורמס תגובות",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "גוגל פורמס ai",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "google forms בעברית",
+        "intent": "comparison",
+        "seedHits": 1
+      }
+    ],
+    "competitors": [
+      {
+        "keyword": "typeform vs jotform",
+        "intent": "comparison",
+        "seedHits": 2
+      },
+      {
+        "keyword": "fillout vs jotform",
+        "intent": "comparison",
+        "seedHits": 1
+      },
+      {
+        "keyword": "how to create microsoft forms for survey",
+        "intent": "comparison",
+        "seedHits": 1
+      },
+      {
+        "keyword": "jotform",
+        "intent": "comparison",
+        "seedHits": 1
+      },
+      {
+        "keyword": "jotform / typeform",
+        "intent": "comparison",
+        "seedHits": 1
+      },
+      {
+        "keyword": "jotform בעברית",
+        "intent": "comparison",
+        "seedHits": 1
+      },
+      {
+        "keyword": "jotform ai",
+        "intent": "comparison",
+        "seedHits": 1
+      },
+      {
+        "keyword": "jotform ai app generator",
+        "intent": "comparison",
+        "seedHits": 1
+      },
+      {
+        "keyword": "jotform ai landing page generator",
+        "intent": "comparison",
+        "seedHits": 1
+      },
+      {
+        "keyword": "jotform ai website builder",
+        "intent": "comparison",
+        "seedHits": 1
+      },
+      {
+        "keyword": "jotform login",
+        "intent": "comparison",
+        "seedHits": 1
+      },
+      {
+        "keyword": "jotform pdf",
+        "intent": "comparison",
+        "seedHits": 1
+      },
+      {
+        "keyword": "jotform pdf compress",
+        "intent": "comparison",
+        "seedHits": 1
+      },
+      {
+        "keyword": "jotform pdf compressor",
+        "intent": "comparison",
+        "seedHits": 1
+      },
+      {
+        "keyword": "jotform pdf editor",
+        "intent": "comparison",
+        "seedHits": 1
+      },
+      {
+        "keyword": "jotform pdf filler",
+        "intent": "comparison",
+        "seedHits": 1
+      },
+      {
+        "keyword": "jotform pdf form creator",
+        "intent": "comparison",
+        "seedHits": 1
+      },
+      {
+        "keyword": "jotform pdf sign",
+        "intent": "comparison",
+        "seedHits": 1
+      },
+      {
+        "keyword": "jotform pdf summarizer",
+        "intent": "comparison",
+        "seedHits": 1
+      },
+      {
+        "keyword": "jotform pdf templates",
+        "intent": "comparison",
+        "seedHits": 1
+      },
+      {
+        "keyword": "jotform pdf to form",
+        "intent": "comparison",
+        "seedHits": 1
+      },
+      {
+        "keyword": "jotform sign",
+        "intent": "comparison",
+        "seedHits": 1
+      },
+      {
+        "keyword": "jotform smart pdf",
+        "intent": "comparison",
+        "seedHits": 1
+      },
+      {
+        "keyword": "jotform vs",
+        "intent": "comparison",
+        "seedHits": 1
+      },
+      {
+        "keyword": "jotform vs cognito forms",
+        "intent": "comparison",
+        "seedHits": 1
+      },
+      {
+        "keyword": "jotform vs docusign",
+        "intent": "comparison",
+        "seedHits": 1
+      },
+      {
+        "keyword": "jotform vs fillout",
+        "intent": "comparison",
+        "seedHits": 1
+      },
+      {
+        "keyword": "jotform vs forms app",
+        "intent": "comparison",
+        "seedHits": 1
+      },
+      {
+        "keyword": "jotform vs google forms",
+        "intent": "comparison",
+        "seedHits": 1
+      },
+      {
+        "keyword": "jotform vs microsoft forms",
+        "intent": "comparison",
+        "seedHits": 1
+      },
+      {
+        "keyword": "jotform vs surveymonkey",
+        "intent": "comparison",
+        "seedHits": 1
+      },
+      {
+        "keyword": "jotforms",
+        "intent": "comparison",
+        "seedHits": 1
+      },
+      {
+        "keyword": "microsoft forms",
+        "intent": "comparison",
+        "seedHits": 1
+      },
+      {
+        "keyword": "microsoft forms app",
+        "intent": "comparison",
+        "seedHits": 1
+      },
+      {
+        "keyword": "microsoft forms app iphone",
+        "intent": "comparison",
+        "seedHits": 1
+      },
+      {
+        "keyword": "microsoft forms how to",
+        "intent": "comparison",
+        "seedHits": 1
+      },
+      {
+        "keyword": "microsoft forms how to create",
+        "intent": "comparison",
+        "seedHits": 1
+      },
+      {
+        "keyword": "microsoft forms how to delete a form",
+        "intent": "comparison",
+        "seedHits": 1
+      },
+      {
+        "keyword": "microsoft forms how to delete responses",
+        "intent": "comparison",
+        "seedHits": 1
+      },
+      {
+        "keyword": "microsoft forms how to duplicate a form",
+        "intent": "comparison",
+        "seedHits": 1
+      },
+      {
+        "keyword": "microsoft forms how to limit number of responses",
+        "intent": "comparison",
+        "seedHits": 1
+      },
+      {
+        "keyword": "microsoft forms how to publish",
+        "intent": "comparison",
+        "seedHits": 1
+      },
+      {
+        "keyword": "microsoft forms how to use",
+        "intent": "comparison",
+        "seedHits": 1
+      },
+      {
+        "keyword": "microsoft forms in pdf umwandeln",
+        "intent": "comparison",
+        "seedHits": 1
+      },
+      {
+        "keyword": "microsoft forms login",
+        "intent": "comparison",
+        "seedHits": 1
+      },
+      {
+        "keyword": "microsoft forms my forms",
+        "intent": "comparison",
+        "seedHits": 1
+      },
+      {
+        "keyword": "microsoft forms not syncing with excel",
+        "intent": "comparison",
+        "seedHits": 1
+      },
+      {
+        "keyword": "microsoft forms online",
+        "intent": "comparison",
+        "seedHits": 1
+      },
+      {
+        "keyword": "microsoft forms online excel",
+        "intent": "comparison",
+        "seedHits": 1
+      },
+      {
+        "keyword": "microsoft forms online free",
+        "intent": "comparison",
+        "seedHits": 1
+      },
+      {
+        "keyword": "microsoft forms online login",
+        "intent": "comparison",
+        "seedHits": 1
+      },
+      {
+        "keyword": "microsoft forms online quiz",
+        "intent": "comparison",
+        "seedHits": 1
+      },
+      {
+        "keyword": "microsoft forms online signature",
+        "intent": "comparison",
+        "seedHits": 1
+      },
+      {
+        "keyword": "microsoft forms online survey",
+        "intent": "comparison",
+        "seedHits": 1
+      },
+      {
+        "keyword": "microsoft forms online test",
+        "intent": "comparison",
+        "seedHits": 1
+      },
+      {
+        "keyword": "microsoft forms online training",
+        "intent": "comparison",
+        "seedHits": 1
+      },
+      {
+        "keyword": "microsoft forms online umfrage erstellen",
+        "intent": "comparison",
+        "seedHits": 1
+      },
+      {
+        "keyword": "microsoft forms pdf",
+        "intent": "comparison",
+        "seedHits": 1
+      },
+      {
+        "keyword": "microsoft forms pdf anhängen",
+        "intent": "comparison",
+        "seedHits": 1
+      },
+      {
+        "keyword": "microsoft forms pdf download",
+        "intent": "comparison",
+        "seedHits": 1
+      },
+      {
+        "keyword": "microsoft forms pdf export",
+        "intent": "comparison",
+        "seedHits": 1
+      },
+      {
+        "keyword": "microsoft forms pdf output",
+        "intent": "comparison",
+        "seedHits": 1
+      },
+      {
+        "keyword": "microsoft forms pdf power automate",
+        "intent": "comparison",
+        "seedHits": 1
+      },
+      {
+        "keyword": "microsoft forms pdf results",
+        "intent": "comparison",
+        "seedHits": 1
+      },
+      {
+        "keyword": "microsoft forms pdf upload",
+        "intent": "comparison",
+        "seedHits": 1
+      },
+      {
+        "keyword": "microsoft forms prefilled link",
+        "intent": "comparison",
+        "seedHits": 1
+      },
+      {
+        "keyword": "microsoft forms rtl",
+        "intent": "comparison",
+        "seedHits": 1
+      },
+      {
+        "keyword": "microsoft forms sections",
+        "intent": "comparison",
+        "seedHits": 1
+      },
+      {
+        "keyword": "microsoft forms share",
+        "intent": "comparison",
+        "seedHits": 1
+      },
+      {
+        "keyword": "microsoft forms templates",
+        "intent": "comparison",
+        "seedHits": 1
+      },
+      {
+        "keyword": "microsoft forms tutorial pdf",
+        "intent": "comparison",
+        "seedHits": 1
+      },
+      {
+        "keyword": "microsoft forms vs google forms",
+        "intent": "comparison",
+        "seedHits": 1
+      },
+      {
+        "keyword": "microsoft forms vs jotform",
+        "intent": "comparison",
+        "seedHits": 1
+      },
+      {
+        "keyword": "microsoft forms vs lists",
+        "intent": "comparison",
+        "seedHits": 1
+      },
+      {
+        "keyword": "microsoft forms vs polls",
+        "intent": "comparison",
+        "seedHits": 1
+      },
+      {
+        "keyword": "microsoft forms vs power apps",
+        "intent": "comparison",
+        "seedHits": 1
+      },
+      {
+        "keyword": "microsoft forms vs qualtrics",
+        "intent": "comparison",
+        "seedHits": 1
+      },
+      {
+        "keyword": "microsoft forms vs quiz",
+        "intent": "comparison",
+        "seedHits": 1
+      },
+      {
+        "keyword": "microsoft forms vs sharepoint forms",
+        "intent": "comparison",
+        "seedHits": 1
+      },
+      {
+        "keyword": "microsoft forms vs sharepoint list",
+        "intent": "comparison",
+        "seedHits": 1
+      },
+      {
+        "keyword": "microsoft forms vs surveymonkey",
+        "intent": "comparison",
+        "seedHits": 1
+      },
+      {
+        "keyword": "surveymonkey",
+        "intent": "comparison",
+        "seedHits": 1
+      },
+      {
+        "keyword": "surveymonkey apply",
+        "intent": "comparison",
+        "seedHits": 1
+      },
+      {
+        "keyword": "surveymonkey apply uwc",
+        "intent": "comparison",
+        "seedHits": 1
+      },
+      {
+        "keyword": "surveymonkey c'est quoi",
+        "intent": "comparison",
+        "seedHits": 1
+      },
+      {
+        "keyword": "surveymonkey developer",
+        "intent": "comparison",
+        "seedHits": 1
+      },
+      {
+        "keyword": "surveymonkey developer portal",
+        "intent": "comparison",
+        "seedHits": 1
+      },
+      {
+        "keyword": "surveymonkey download pdf of survey",
+        "intent": "comparison",
+        "seedHits": 1
+      },
+      {
+        "keyword": "surveymonkey export to pdf",
+        "intent": "comparison",
+        "seedHits": 1
+      },
+      {
+        "keyword": "surveymonkey margin of error calculator",
+        "intent": "comparison",
+        "seedHits": 1
+      },
+      {
+        "keyword": "surveymonkey pdf of survey",
+        "intent": "comparison",
+        "seedHits": 1
+      },
+      {
+        "keyword": "surveymonkey print pdf",
+        "intent": "comparison",
+        "seedHits": 1
+      },
+      {
+        "keyword": "surveymonkey tutorial pdf",
+        "intent": "comparison",
+        "seedHits": 1
+      },
+      {
+        "keyword": "surveymonkey umfrage als pdf",
+        "intent": "comparison",
+        "seedHits": 1
+      },
+      {
+        "keyword": "surveymonkey uwc",
+        "intent": "comparison",
+        "seedHits": 1
+      },
+      {
+        "keyword": "surveymonkey vs",
+        "intent": "comparison",
+        "seedHits": 1
+      },
+      {
+        "keyword": "surveymonkey vs alchemer",
+        "intent": "comparison",
+        "seedHits": 1
+      },
+      {
+        "keyword": "surveymonkey vs google forms",
+        "intent": "comparison",
+        "seedHits": 1
+      },
+      {
+        "keyword": "surveymonkey vs jotform",
+        "intent": "comparison",
+        "seedHits": 1
+      },
+      {
+        "keyword": "surveymonkey vs limesurvey",
+        "intent": "comparison",
+        "seedHits": 1
+      },
+      {
+        "keyword": "surveymonkey vs mailchimp",
+        "intent": "comparison",
+        "seedHits": 1
+      },
+      {
+        "keyword": "surveymonkey vs microsoft forms",
+        "intent": "comparison",
+        "seedHits": 1
+      },
+      {
+        "keyword": "surveymonkey vs ms forms",
+        "intent": "comparison",
+        "seedHits": 1
+      },
+      {
+        "keyword": "surveymonkey vs surveysparrow",
+        "intent": "comparison",
+        "seedHits": 1
+      },
+      {
+        "keyword": "surveymonkey vs typeform",
+        "intent": "comparison",
+        "seedHits": 1
+      },
+      {
+        "keyword": "surveymonkey что это",
+        "intent": "comparison",
+        "seedHits": 1
+      },
+      {
+        "keyword": "surveymonkey/pdf",
+        "intent": "comparison",
+        "seedHits": 1
+      },
+      {
+        "keyword": "typeform",
+        "intent": "comparison",
+        "seedHits": 1
+      },
+      {
+        "keyword": "typeform api",
+        "intent": "comparison",
+        "seedHits": 1
+      },
+      {
+        "keyword": "typeform customer service phone number",
+        "intent": "comparison",
+        "seedHits": 1
+      },
+      {
+        "keyword": "typeform download pdf",
+        "intent": "comparison",
+        "seedHits": 1
+      },
+      {
+        "keyword": "typeform example",
+        "intent": "comparison",
+        "seedHits": 1
+      },
+      {
+        "keyword": "typeform free",
+        "intent": "comparison",
+        "seedHits": 1
+      },
+      {
+        "keyword": "typeform login",
+        "intent": "comparison",
+        "seedHits": 1
+      },
+      {
+        "keyword": "typeform office",
+        "intent": "comparison",
+        "seedHits": 1
+      },
+      {
+        "keyword": "typeform pdf",
+        "intent": "comparison",
+        "seedHits": 1
+      },
+      {
+        "keyword": "typeform pdf export",
+        "intent": "comparison",
+        "seedHits": 1
+      },
+      {
+        "keyword": "typeform results to pdf",
+        "intent": "comparison",
+        "seedHits": 1
+      },
+      {
+        "keyword": "typeform ux",
+        "intent": "comparison",
+        "seedHits": 1
+      },
+      {
+        "keyword": "typeform vs",
+        "intent": "comparison",
+        "seedHits": 1
+      },
+      {
+        "keyword": "typeform vs google form",
+        "intent": "comparison",
+        "seedHits": 1
+      },
+      {
+        "keyword": "typeform vs interact",
+        "intent": "comparison",
+        "seedHits": 1
+      },
+      {
+        "keyword": "typeform vs microsoft forms",
+        "intent": "comparison",
+        "seedHits": 1
+      },
+      {
+        "keyword": "typeform vs qualtrics",
+        "intent": "comparison",
+        "seedHits": 1
+      },
+      {
+        "keyword": "typeform vs scoreapp",
+        "intent": "comparison",
+        "seedHits": 1
+      },
+      {
+        "keyword": "typeform vs surveymonkey",
+        "intent": "comparison",
+        "seedHits": 1
+      },
+      {
+        "keyword": "typeform vs tally",
+        "intent": "comparison",
+        "seedHits": 1
+      },
+      {
+        "keyword": "typeform vs youform",
+        "intent": "comparison",
+        "seedHits": 1
+      },
+      {
+        "keyword": "typeform/distilbert-base-uncased-mnli",
+        "intent": "comparison",
+        "seedHits": 1
+      }
+    ],
+    "lead-gen": [
+      {
+        "keyword": "בדיקת טופס לידים",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס יצירת קשר",
+        "intent": "commercial",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס יצירת קשר אל על",
+        "intent": "commercial",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס יצירת קשר אלמנטור",
+        "intent": "commercial",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס יצירת קשר באתר",
+        "intent": "commercial",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס יצירת קשר וורדפרס",
+        "intent": "commercial",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס יצירת קשר רתא",
+        "intent": "commercial",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס יצירת קשר- מחלקת רישוי עובדי טיס",
+        "intent": "commercial",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס ירוק יצירת קשר",
+        "intent": "commercial",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס לידים",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "טופס לידים פייסבוק",
+        "intent": "transactional",
+        "seedHits": 1
+      },
+      {
+        "keyword": "ישראכרט טופס יצירת קשר",
+        "intent": "commercial",
+        "seedHits": 1
+      },
+      {
+        "keyword": "מה זה טופס לידים",
+        "intent": "informational",
+        "seedHits": 1
+      },
+      {
+        "keyword": "מי אשקלון טופס יצירת קשר",
+        "intent": "commercial",
+        "seedHits": 1
+      }
+    ],
+    "industry": []
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "facts": {
+    "name": "תבנית לטופס הצעת חסות לאירוע",
+    "government": false,
+    "withShot": true,
+    "form": {
+      "title": "טופס הצעת חסות לאירוע",
+      "formTitle": "טופס הצעת חסות לאירוע",
+      "labels": [
+        "שם האירוע",
+        "תאריך האירוע",
+        "מיקום האירוע",
+        "תיאור האירוע",
+        "קהל יעד משוער",
+        "חבילת חסות מבוקשת",
+        "שם איש או אשת קשר"
+      ],
+      "titleBelowField": false,
+      "introShare": 0.05,
+      "fieldCount": 6,
+      "multiPage": false
+    }
+  },
+  "drawn": {
+    "kicker": "תבנית טופס",
+    "headline": "טופס הצעת חסות לאירוע"
+  }
+}

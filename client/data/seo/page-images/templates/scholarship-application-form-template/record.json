@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "path": "/templates/scholarship-application-form-template",
+  "inputs": {
+    "content": "d00c97a4ce81",
+    "page": "0598aa754909"
+  },
+  "card": {
+    "src": "/img/og/templates/scholarship-application-form-template.e7580eeefcf0.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 61587,
+    "sourceType": "composite",
+    "alt": "טופס בקשת מלגה. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון."
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "טופס בקשת מלגה, עם השדות תאריך לידה, מוסד לימודים נוכחי או אוניברסיטה, שנת לימודים ועוד",
+      "caption": "כך נראה בטלפון העמוד הראשון של \"טופס בקשת מלגה\", עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/scholarship-application-form-template-phone-390.125ed184b593.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 13701
+        },
+        {
+          "src": "/img/figures/templates/scholarship-application-form-template-phone-390.4871235eb15e.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 21214
+        },
+        {
+          "src": "/img/figures/templates/scholarship-application-form-template-phone-780.af7da7aee1f6.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 22239
+        },
+        {
+          "src": "/img/figures/templates/scholarship-application-form-template-phone-780.3e6afb66eb31.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 43518
+        }
+      ]
+    }
+  ]
+}

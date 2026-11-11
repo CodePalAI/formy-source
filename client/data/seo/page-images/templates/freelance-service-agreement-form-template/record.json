@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "path": "/templates/freelance-service-agreement-form-template",
+  "inputs": {
+    "content": "72800518940f",
+    "page": "dda4a68f04b5"
+  },
+  "card": {
+    "src": "/img/og/templates/freelance-service-agreement-form-template.4771babfc20c.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 61385,
+    "sourceType": "composite",
+    "alt": "הסכם התקשרות למתן שירותים. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון."
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "הסכם התקשרות למתן שירותים, עם השדות שם הפרויקט או מספר ההסכם, תאריך עריכת ההסכם, שם נותן השירות ועוד",
+      "caption": "כך נראה הטופס \"הסכם התקשרות למתן שירותים\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/freelance-service-agreement-form-template-phone-390.bb68ff97b53b.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 11390
+        },
+        {
+          "src": "/img/figures/templates/freelance-service-agreement-form-template-phone-390.de0545f2f555.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 17458
+        },
+        {
+          "src": "/img/figures/templates/freelance-service-agreement-form-template-phone-780.635ccd0c9606.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 18530
+        },
+        {
+          "src": "/img/figures/templates/freelance-service-agreement-form-template-phone-780.e353220555f9.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 36202
+        }
+      ]
+    }
+  ]
+}

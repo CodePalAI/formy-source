@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "path": "/templates/child-pickup-authorization-form-template",
+  "inputs": {
+    "content": "e613d860b8e9",
+    "page": "0914d4d78180"
+  },
+  "card": {
+    "src": "/img/og/templates/child-pickup-authorization-form-template.40dec6963154.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 68500,
+    "sourceType": "composite",
+    "alt": "אישור איסוף ילד. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון."
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "אישור איסוף ילד, עם השדות שם המסגרת או מזהה הקבוצה, שם הילד, כיתה או קבוצה ועוד",
+      "caption": "כך נראה הטופס \"אישור איסוף ילד\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/child-pickup-authorization-form-template-phone-390.81ea417fecab.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 18175
+        },
+        {
+          "src": "/img/figures/templates/child-pickup-authorization-form-template-phone-390.e26fa8eac271.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 27236
+        },
+        {
+          "src": "/img/figures/templates/child-pickup-authorization-form-template-phone-780.1c663cc79372.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 27267
+        },
+        {
+          "src": "/img/figures/templates/child-pickup-authorization-form-template-phone-780.369666b9acec.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 57348
+        }
+      ]
+    }
+  ]
+}

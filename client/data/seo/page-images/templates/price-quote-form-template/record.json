@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "path": "/templates/price-quote-form-template",
+  "inputs": {
+    "content": "16dae83dfafd",
+    "page": "aaf384681be2"
+  },
+  "card": {
+    "src": "/img/og/templates/price-quote-form-template.05a76b38f1ea.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 68075,
+    "sourceType": "composite",
+    "alt": "טופס הצעת מחיר. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון."
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "הצעת מחיר חדשה, עם השדות פרטי העסק, מספר הצעה, תאריך ההצעה, סוג הלקוח ועוד",
+      "caption": "כך נראה הטופס \"הצעת מחיר חדשה\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/price-quote-form-template-phone-390.797535c4fd98.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 19654
+        },
+        {
+          "src": "/img/figures/templates/price-quote-form-template-phone-390.9d49a305f1d2.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 30226
+        },
+        {
+          "src": "/img/figures/templates/price-quote-form-template-phone-780.d5b442b94d86.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 30194
+        },
+        {
+          "src": "/img/figures/templates/price-quote-form-template-phone-780.d58833998143.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 61750
+        }
+      ]
+    }
+  ]
+}
