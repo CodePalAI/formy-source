@@ -1,0 +1,84 @@
+{
+    "app": {
+        "name": "Formy"
+    },
+    "forms": {
+        "maintenance": {
+            "title": "Formy uppdateras",
+            "description": "Det tar några minuter. Låt den här sidan vara öppen: formuläret laddas av sig självt så snart vi är klara.",
+            "retry": "Försök igen",
+            "retrying": "Försöker igen…",
+            "submit_paused": "Formy uppdateras under några minuter. Allt du har fyllt i finns kvar, så du kan skicka formuläret igen om en stund."
+        },
+        "buttons": {
+            "submit": "Skicka",
+            "next": "Nästa",
+            "previous": "Föregående",
+            "re_fill": "Skicka ett annat svar"
+        },
+        "powered_by": "Drivs av",
+        "password_protected": "Detta formulär är lösenordsskyddat.",
+        "invalid_password": "Ogiltigt lösenord.",
+        "password_required": "Lösenord krävs.",
+        "create_form_free": "Skapa ditt formulär gratis med Formy",
+        "submit": "Skicka",
+        "wrong_form_structure": "Något är fel med formulärets struktur. Om du är formulärets ägare, kontakta oss.",
+        "cannot_access_here": "Detta innehåll kan inte nås här. Klicka på länken nedan för att få åtkomst.",
+        "open_form": "Öppna formulär",
+        "restricted_to_workspace": "Begränsad till medlemmar i Notion Workspace. Logga in för att få åtkomst till detta innehåll.",
+        "select": {
+            "search": "Sök",
+            "searchOrTypeToCreateNew": "Sök eller skriv för att skapa nytt",
+            "typeSomethingToAddAnOption": "Skriv något för att lägga till ett alternativ",
+            "noOptionAvailable": "Inga alternativ tillgängliga",
+            "create": "Skapa"
+        },
+        "fileInput": {
+            "chooseFiles": "Klicka för att välja fil(er) eller dra hit | Klicka för att välja en fil eller dra hit",
+            "sizeLimit": "Storleksgräns: {count}MB per fil",
+            "uploadingFile": "Laddar upp din fil..."
+        },
+        "cameraUpload": {
+            "allowCameraPermission": "Tillåt kameraåtkomst",
+            "allowCameraPermissionDescription": "Du måste tillåta kameraåtkomst innan du kan ta bilder. Gå till webbläsarens inställningar för att aktivera kameraåtkomst på denna sida.",
+            "gotIt": "Jag förstår!",
+            "cameraDeviceError": "Kameraenhetsfel",
+            "cameraDeviceErrorDescription": "Ett okänt fel uppstod när webbkameran skulle startas.",
+            "goBack": "Gå tillbaka"
+        },
+        "signatureInput": {
+            "uploadFileInstead": "Ladda upp fil istället",
+            "clear": "Rensa"
+        },
+        "barcodeInput": {
+            "clickToOpenCamera": "Klicka för att öppna kameran"
+        },
+        "payment": {
+            "amount_to_pay": "Belopp att betala",
+            "success": "Betalning lyckades",
+            "name_on_card": "Namn på kort",
+            "billing_email": "Fakturerings-e-postadress",
+            "payment_disclaimer": "Ditt kreditkort kommer att debiteras när du klickar på den här knappen. Betalningar behandlas säkert via Stripe.",
+            "errors": {
+                "missingFormOrProvider": "Formulärslug eller leverantörs-ID saknas.",
+                "failedAccountDetails": "Det gick inte att hämta Stripe-kontouppgifter.",
+                "setupError": "Ett fel uppstod under Stripe-installationen.",
+                "systemNotReady": "Betalningssystemet är inte redo. Vänta ett ögonblick och försök igen.",
+                "misconfigured": "Betalningssystemet är felkonfigurerat. Uppdatera och försök igen.",
+                "notFullyReady": "Betalningssystemet är inte helt redo. Uppdatera och försök igen.",
+                "paymentRequired": "Slutför betalningen innan du kan fortsätta.",
+                "nameRequired": "Kortinnehavarens namn krävs.",
+                "emailRequired": "Fakturerings-e-postadress krävs.",
+                "invalidEmail": "Ogiltig fakturerings-e-postadress.",
+                "failedIntent": "Det gick inte att skapa betalningsavsikt.",
+                "processingFailed": "Betalningsbehandlingen misslyckades."
+            }
+        },
+        "validation_error": "Valideringsfel",
+        "validation_error_with_count": "Valideringsfel ({count} fält)",
+        "toggle": {
+            "yes": "Ja",
+            "no": "Nej"
+        }
+    }
+} 

@@ -1,0 +1,50 @@
+{
+    // The trigger's "Answers" output, one entry per field of the watched form.
+    // A delivery keys answers by field id, which means nothing to a person
+    // mapping them; this labels each one with the field's name before any
+    // submission has arrived. The form id is the one attach stored on the
+    // webhook; the `formId` parameter only serves calls made from elsewhere.
+    // With neither, nothing is asked: the trigger simply shows no answers yet,
+    // instead of a 404 for a form called "".
+    "condition": "{{ifempty(webhook.formId, parameters.formId)}}",
+    "url": "/external/forms/{{ifempty(webhook.formId, parameters.formId)}}/fields",
+    "method": "GET",
+    "response": {
+        "limit": 500,
+        "iterate": "{{body}}",
+        "output": {
+            "name": "{{item.id}}",
+            "label": "{{item.label}}",
+            "type": "collection",
+            "spec": [
+                {
+                    "name": "value",
+                    "label": "Answer",
+                    // Dates and checkboxes arrive as display text ("31/12/2026",
+                    // "כן"), not as dates and booleans, so they stay text. A
+                    // `url` field can also carry uploads, and then holds a
+                    // list of files; its type is left open.
+                    "type": "{{switch(item.type, 'number', 'number', 'rating', 'number', 'scale', 'number', 'slider', 'number', 'email', 'email', 'multi_select', 'array', 'files', 'array', 'signature', 'array', 'repeater', 'array', 'url', 'any', 'text')}}"
+                },
+                {
+                    "name": "name",
+                    "label": "Field name",
+                    "type": "text"
+                },
+                {
+                    "name": "type",
+                    "label": "Field type",
+                    "type": "text"
+                }
+            ]
+        },
+        "wrapper": [
+            {
+                "name": "data",
+                "label": "Answers",
+                "type": "collection",
+                "spec": "{{output}}"
+            }
+        ]
+    }
+}

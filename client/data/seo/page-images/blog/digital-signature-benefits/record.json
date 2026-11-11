@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "path": "/blog/digital-signature-benefits",
+  "inputs": {
+    "content": "88eb18ddd75c",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/blog/digital-signature-benefits.3a6f9e064f44.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 43909,
+    "sourceType": "digitalCreation",
+    "alt": "מה משתנה כשמפסיקים להחתים על נייר. חיסכון בזמן ובעלויות, פחות מסמכים אבודים, והשוואה מול נייר. מדריך בבלוג של Formy."
+  },
+  "figures": [
+    {
+      "id": "cover",
+      "alt": "מה משתנה כשמפסיקים להחתים על נייר. חיסכון בזמן ובעלויות, פחות מסמכים אבודים, והשוואה מול נייר. מדריך בבלוג של Formy.",
+      "width": 1200,
+      "height": 630,
+      "sourceType": "digitalCreation",
+      "files": [
+        {
+          "src": "/img/figures/blog/digital-signature-benefits-cover-480.ee1d30aa5579.avif",
+          "type": "image/avif",
+          "width": 480,
+          "height": 252,
+          "bytes": 6083
+        },
+        {
+          "src": "/img/figures/blog/digital-signature-benefits-cover-480.eabaf3a1a376.webp",
+          "type": "image/webp",
+          "width": 480,
+          "height": 252,
+          "bytes": 10130
+        },
+        {
+          "src": "/img/figures/blog/digital-signature-benefits-cover-800.3a291708395a.avif",
+          "type": "image/avif",
+          "width": 800,
+          "height": 420,
+          "bytes": 9792
+        },
+        {
+          "src": "/img/figures/blog/digital-signature-benefits-cover-800.10f8c423d81a.webp",
+          "type": "image/webp",
+          "width": 800,
+          "height": 420,
+          "bytes": 17146
+        },
+        {
+          "src": "/img/figures/blog/digital-signature-benefits-cover-1200.b0d7015ad5dd.avif",
+          "type": "image/avif",
+          "width": 1200,
+          "height": 630,
+          "bytes": 11352
+        },
+        {
+          "src": "/img/figures/blog/digital-signature-benefits-cover-1200.6b9580589037.webp",
+          "type": "image/webp",
+          "width": 1200,
+          "height": 630,
+          "bytes": 26620
+        }
+      ]
+    }
+  ]
+}

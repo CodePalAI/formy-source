@@ -1,0 +1,103 @@
+{
+  "schema": 1,
+  "slug": "form-1346",
+  "version": "f3fa7592",
+  "recordedAt": "2026-10-19T16:40:31.020Z",
+  "uploadDate": "2026-10-16",
+  "title": "טופס 1346: פרטי העמדה החייבת בדיווח מהלקוח, בטופס אחד",
+  "description": "סרטון קצר על תבנית טופס 1346 של Formy: מה זה טופס 1346 ולמי התבנית מיועדת, מה יש בה, איך הלקוח ממלא מהנייד ומצרף מסמכים תומכים, ומה מקבלים: תשובה מסודרת ו-PDF.",
+  "duration": 48.6,
+  "width": 1280,
+  "height": 720,
+  "media": {
+    "video": "form-1346.f3fa7592.mp4",
+    "poster": {
+      "jpg": "form-1346.f3fa7592.jpg",
+      "webp": "form-1346.f3fa7592.webp",
+      "avif": "form-1346.f3fa7592.avif"
+    },
+    "captions": "form-1346.f3fa7592.he.vtt",
+    "bytes": {
+      "video": 3864639,
+      "jpg": 65549,
+      "webp": 25744,
+      "avif": 17109,
+      "captions": 920
+    }
+  },
+  "portrait": null,
+  "chapters": [
+    {
+      "start": 0,
+      "title": "מה זה טופס 1346"
+    },
+    {
+      "start": 19.4,
+      "title": "מילוי מהנייד"
+    },
+    {
+      "start": 31.5,
+      "title": "מה מקבלים"
+    }
+  ],
+  "cues": [
+    {
+      "start": 1.67,
+      "end": 7.27,
+      "text": "בטופס 1346 מדווחים לרשות המסים על עמדה החייבת בדיווח."
+    },
+    {
+      "start": 7.67,
+      "end": 13.23,
+      "text": "לרואי חשבון ויועצי מס: התבנית אוספת מהלקוח את פרטי העמדה."
+    },
+    {
+      "start": 13.63,
+      "end": 19.17,
+      "text": "בפנים: תחום המס, מספר העמדה, יתרון המס ומסמכים."
+    },
+    {
+      "start": 19.87,
+      "end": 22.8,
+      "text": "הלקוח ממלא מהנייד את פרטי העמדה,"
+    },
+    {
+      "start": 24.37,
+      "end": 26.67,
+      "text": "מצרף את המסמכים התומכים,"
+    },
+    {
+      "start": 28.33,
+      "end": 31.27,
+      "text": "מאשר בשם מלא, ושולח."
+    },
+    {
+      "start": 31.97,
+      "end": 34.83,
+      "text": "כל לקוח מגיע אליכם כתשובה מסודרת,"
+    },
+    {
+      "start": 35.23,
+      "end": 39,
+      "text": "וגם כקובץ PDF, עם צילומי המסמכים."
+    },
+    {
+      "start": 41.23,
+      "end": 44.83,
+      "text": "ואת הטופס הרשמי מגישים כרגיל לרשות המסים."
+    }
+  ],
+  "placement": "after-preview",
+  "youtubeId": "bRIuKUou35E",
+  "placements": [
+    {
+      "where": "/templates/form-1346 (TemplateVideo, placement after-preview)",
+      "status": "added",
+      "format": "16:9",
+      "owner": "worker (data file)",
+      "commit": "5c0fc49c0",
+      "reason": "Download/navigational page. GSC 90d: 'טופס 1346' 158 impr., 'טופס 1346 לשנת 2025' 120 impr. at pos 2.7 (10.8% CTR); a desk audience (28d: 80 desktop / 13 mobile impr.). The official-PDF hand-over stays first above the fold. After the preview, the video introduces the CPA's collection flow to visitors who scroll on; 'hero' would compete with the PDF this traffic comes for. Added via client/data/templates/videos/form-1346.json (v12bdfb26); verified on the shared preview at 1280 and 390 px: after the preview, poster + 'צפייה בסרטון 0:58', preload none, playsinline, he captions track, chapters and transcript, no horizontal overflow."
+    }
+  ],
+  "screenOnly": true
+}

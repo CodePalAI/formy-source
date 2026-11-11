@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "path": "/templates/rental-extension-addendum-form-template",
+  "inputs": {
+    "content": "2b089df70277",
+    "page": "a64d5a4c2cda",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/templates/rental-extension-addendum-form-template.37bbe8e1852c.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 61539,
+    "sourceType": "composite",
+    "alt": "נספח הארכת חוזה שכירות לחתימה דיגיטלית. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון.",
+    "previous": [
+      {
+        "src": "/img/og/templates/rental-extension-addendum-form-template.03fbb0b34ddc.jpg",
+        "bytes": 61362,
+        "until": "2027-05-08"
+      }
+    ]
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "נספח הארכת חוזה שכירות, עם השדות שם המשכיר, ת.ז. או ח\"פ המשכיר, שם השוכר, ת.ז. או ח\"פ השוכר ועוד",
+      "caption": "כך נראה הטופס \"נספח הארכת חוזה שכירות\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/rental-extension-addendum-form-template-phone-390.cfab0bf11cae.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 12159
+        },
+        {
+          "src": "/img/figures/templates/rental-extension-addendum-form-template-phone-390.415121476b53.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 18604
+        },
+        {
+          "src": "/img/figures/templates/rental-extension-addendum-form-template-phone-780.833cdc3890a9.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 18574
+        },
+        {
+          "src": "/img/figures/templates/rental-extension-addendum-form-template-phone-780.fdaaf0ce3523.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 38178
+        }
+      ]
+    }
+  ]
+}

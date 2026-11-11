@@ -1,0 +1,33 @@
+{
+  "facts": {
+    "name": "טופס בקשת הזמנת קייטרינג",
+    "government": false,
+    "withShot": true,
+    "form": {
+      "title": null,
+      "formTitle": "טופס בקשת הזמנת קייטרינג",
+      "labels": [
+        "שם איש/אשת הקשר להזמנה",
+        "טלפון",
+        "אימייל",
+        "דרך ההתקשרות המועדפת",
+        "סוג הלקוח/ה",
+        "תאריך האירוע"
+      ],
+      "titleBelowField": false,
+      "introShare": 0.21,
+      "fieldCount": 3,
+      "multiPage": false
+    }
+  },
+  "drawn": {
+    "kicker": "תבנית טופס",
+    "headline": "טופס בקשת הזמנת קייטרינג"
+  },
+  "lines": {
+    "headline": [
+      "טופס בקשת",
+      "הזמנת קייטרינג"
+    ]
+  }
+}

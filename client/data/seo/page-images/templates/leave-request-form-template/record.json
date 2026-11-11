@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "path": "/templates/leave-request-form-template",
+  "inputs": {
+    "content": "4cd3490af619",
+    "page": "52205b66732e",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/templates/leave-request-form-template.3bc5a61923af.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 58546,
+    "sourceType": "composite",
+    "alt": "טופס בקשת חופשה. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון."
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "טופס בקשת חופשה, עם השדות סוג ההיעדרות, תאריך התחלה, תאריך סיום, סיבת הבקשה ועוד",
+      "caption": "כך נראה \"טופס בקשת חופשה\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/leave-request-form-template-phone-390.3279e29532a2.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 11124
+        },
+        {
+          "src": "/img/figures/templates/leave-request-form-template-phone-390.f3898a243989.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 16056
+        },
+        {
+          "src": "/img/figures/templates/leave-request-form-template-phone-780.71a21ccd60ca.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 16998
+        },
+        {
+          "src": "/img/figures/templates/leave-request-form-template-phone-780.db8ff4facfa6.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 32350
+        }
+      ]
+    }
+  ]
+}

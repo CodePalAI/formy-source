@@ -1,0 +1,111 @@
+---
+title: "Signature and company stamp"
+description: "Let a signer place their company stamp in a signature field and sign over it, and keep the stamp in the PDF and in the signature evidence."
+---
+
+## What it does
+
+A signature question can ask the signer for their company stamp, the way
+Israeli business paperwork is stamped and then signed. The signer adds the
+stamp, moves it into place and signs over it, all in the same field. The
+response keeps the stamp, the signature and the combined image, and the PDF
+prints the signature on top of the stamp in one box.
+
+In the product the capability is called **חתימה וחותמת**. It comes with the
+Lite plan and above.
+
+## Set it up
+
+- In the editor, add **חתימה וחותמת** from the list of fields. It is a signature
+  question with the stamp required, and its help text asks the signer to add
+  the stamp and sign over it.
+- Or open an existing signature question and, under **חתימה וחותמת**, choose:
+  - **בלי חותמת** (the default): an ordinary signature.
+  - **רשות**: the signer may add a stamp, or sign without one.
+  - **חובה**: a signature is not sent without a stamp under it. Whether the
+    question must be signed at all is its own required setting, as with any
+    question.
+- In a [signing round](/features/document-signing), every sign step has its
+  own **חתימה וחותמת** setting, so a later signer, for example the second
+  company in an agreement, signs over their own stamp too.
+- The AI form builder and the form assistant use this setting whenever a
+  request asks for a stamp, for example "צריך חתימה וחותמת של החברה".
+
+The owner decides whether a stamp is asked for. Only the signer adds one:
+nothing in Formy lets the owner apply a stamp on a signer's behalf.
+
+## What the signer does
+
+1. **Adds the stamp**, in one of three ways:
+   - **A photo or an image file.** A photo of a stamp on white paper is
+     cleaned on the signer's own device: the paper becomes transparent, the
+     ink and its colour stay, and the stamp is cropped tight. The signer can
+     switch back to the original photo with one tap. An image that already
+     has a transparent background is used as it is.
+     PNG, JPG and phone camera photos work, up to 25 MB; SVG files are not
+     accepted.
+   - **Creating a stamp**: the company name, its ח.פ. or ע.מ. number, an
+     optional address line, a rectangular or round shape and an ink colour
+     (blue, purple, black, red or green). It is drawn the same way as
+     [the free stamp maker](https://formy.co.il/blog/digital-stamp-guide#stamp-maker).
+   - **A stamp remembered on this device**, if the signer ticked
+     "לזכור את החותמת במכשיר הזה" the first time. The remembered copy is kept
+     only in that browser, and can be forgotten with one tap.
+2. **Places it.** The stamp follows a finger or the mouse exactly and settles
+   inside the frame when released. Pinching or the mouse wheel resizes it, and
+   a two-finger twist or the rotate handle turns it, for a stamp that was
+   photographed at an angle. With the keyboard, the arrow keys
+   move it, plus and minus resize it, the square brackets rotate it, Home
+   centres it, Enter finishes and Delete removes it; Shift makes the steps
+   larger. Buttons offer the same actions.
+3. **Signs over it.** The signature is drawn on top of the stamp. Undo and
+   clear work on each layer separately, and a drawn signature can be replaced
+   by an uploaded picture of a signature.
+
+On a phone, the field opens a full-screen signing sheet with more room.
+Closing the sheet keeps what was done.
+
+When the stamp is required and missing, or the stamp is there without a
+signature, the field says what is missing and the form is not sent.
+
+## What is kept
+
+- The stamp, the signature and the combined image are stored as separate files
+  with the response. The answer to the question is the combined image, with a
+  transparent background.
+- Formy's server decodes every image and stores it again as PNG, which drops
+  any metadata the file carried. Each layer is limited to 2 MB and 2,400 pixels
+  on its longest side.
+- The signature evidence records each stamp: its SHA-256 fingerprint, where it
+  came from (a photo, a file, created in the form or remembered on the
+  device), when it was applied, and that the signer applied it. The audit trail
+  records adding and removing a stamp.
+- [The Formy record check](/features/signature-verification) also confirms
+  that the stored stamp files still match their fingerprints.
+
+## In the PDF
+
+- The stamp and the signature print together in one box, about 10 cm wide,
+  with the caption **חתימה וחותמת**. In a narrower column the box shrinks to
+  fit; it never grows past that width.
+- The completion certificate lists each stamp with a thumbnail, the question,
+  how the stamp was added and its SHA-256 fingerprint, and its audit trail
+  shows when the signer added it. In a signing round, a participant who
+  signed over a stamp is marked in the chain.
+- A blank form's PDF shows the box empty, with room for a stamp and a
+  signature.
+
+## Plans
+
+Signature and stamp comes with Lite and above: it uses the same plan feature
+as letting a signer upload a picture of their signature. On a plan without it,
+the setting shows the upgrade badge, and the API does not keep a stamp
+setting the plan does not include. If the owner of a published form moves to
+such a plan, the form keeps working as a plain signature, and responses that
+were already stamped keep their stamps.
+
+## What it is not
+
+A stamp image shows a company's details. Here it is part of an ordinary
+electronic signature with an evidence trail. It does not verify who signed or
+their authority to sign for the company, and it is not an electronic seal.

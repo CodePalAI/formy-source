@@ -1,0 +1,126 @@
+---
+title: "Batch fill (מילוי מרוכז)"
+description: "Keep a saved list for a form and create one ordinary response per ticked row, with its own running number, PDF, email copy and integrations, without sending anyone a link."
+---
+
+Batch fill creates responses on the owner's behalf from a saved list. A house committee keeps one row per apartment, ticks the apartments that paid this month, and gets one numbered receipt per apartment. The same flow covers kindergarten and club fees, course participation certificates, attendance confirmations and membership confirmations.
+
+It's the opposite of [bulk send](/features/bulk-send) (שליחה מרוכזת): bulk send sends each person a link to fill or sign, while batch fill fills the form for them and sends nobody a link.
+
+## Where it is
+
+On a saved form, open the **מילוי מרוכז** tab next to **תגובות** (`client/pages/forms/[slug]/show/batch-fill.vue`). Admins and editors of the workspace see it. Read-only members don't see the tab, and the API refuses them.
+
+| Plan | What the tab shows |
+| --- | --- |
+| Free | What batch fill does, with an upgrade prompt. |
+| Trial | The same locked state: batch fill is withheld during a trial, like bulk send. |
+| Lite and above | The list and the full flow. |
+
+Batch fill is sold with bulk send, on its plan feature: `PlanPolicy::BATCH_FILL_FEATURE` and the client's `planFeatureFor('batch_fill')` both resolve to `bulk_send`, so it has the same tiers (Lite and up) and the same trial rule, with no entitlement key of its own. Refusals carry the `batch_fill` code and feature, so upgrade prompts (through `usePlanLimitUpgrade`), the locked tab and the plan card's bullet name batch fill. An account feature flag that grants `bulk_send` unlocks batch fill too. A dedicated `batch_fill` key in `api/config/plans.php` waits for a re-seal deploy, because the plan tiers are a fingerprinted entitlement input; then only the two mappings change. When the deployment switch is off, the API answers with the `feature_unavailable` reason and the client never offers a checkout for it.
+
+## Which forms can use it
+
+The server checks eligibility on every call (`BatchFillEligibility`) and the tab explains any block. A form can't be batch filled when it:
+
+- has a signature field, or a signing round (`FormSigningStep`). The owner must never sign on someone's behalf; to collect signatures, send the form with [bulk send](/features/bulk-send), which can also put several signers on one document.
+- has a payment field.
+- has a required file upload.
+- updates a matching response instead of creating one (record matching).
+- has a required field that a list can't fill.
+
+A form that already has a list and then becomes ineligible keeps the tab, with the reason and the list still readable. A closed or draft form can still be batch filled, and the form's `max_submissions_count` is respected: the check shows how many responses still fit, and a run never goes past it.
+
+## The list
+
+The list (הרשימה) is saved per form: columns are the form fields that differ per row, and each row is a person or unit. Rows are added by:
+
+- **Pasting** from Excel or Google Sheets. The paste box detects a header row and maps headings to fields by name, splits on tabs (or commas and semicolons), handles ragged rows, and reads `1,450` and `₪350` as numbers. A preview shows every problem before anything is added.
+- **CSV import**, with a template file that has the list's columns.
+- **Contacts** from the workspace address book (name, email, phone).
+- **Typing** in the grid, with keyboard navigation, paste anywhere and undo.
+
+Values are read by the same rules as a prefilled link (`PrefillLinkValue`): phone numbers, dates in day/month/year order, and choice options by label. A value the form wouldn't accept is kept as typed and flagged so the owner can fix it. A payment card number is refused outright.
+
+The list is edited deliberately and saved with a version. Two people saving at once get a version conflict instead of overwriting each other.
+
+## A round
+
+1. Tick rows. **בלי תגובה מאז** shows the rows with no response from the list since a date, by default the first of the current month in Israel time — "who hasn't paid this month".
+2. Fill **ערכים לכל השורות** for the fields that aren't list columns. Dates start at today and form defaults are used. A value from the previous round is offered and labelled, never copied silently, so last month's "עבור" doesn't end up on this month's receipts.
+3. Change a value for one row in this round only. The list itself doesn't change.
+4. Preview the exact PDF for any row.
+5. Press **בדיקה ויצירה**. The server validates every ticked row with the form's own rules — required fields, conditional logic, formats and the `does_not_exist_in_submissions` uniqueness rule, including duplicates inside the round — and shows errors on the cells, with a jump to the first one.
+6. Read the confirmation. It lists the number of responses, the running numbers they're expected to get in list order, each kind of message with its count (owner notifications, copies to an email field through "שליחת עותק מהטופס", SMS with its credit cost) with a switch for each, every integration that will run per response, and Morning first, because the tax documents it issues can't be undone. Morning needs an explicit acknowledgement.
+7. Confirm. Progress shows on each row: waiting, created (with its number, PDF and a link) or failed (with the reason and a retry).
+
+The summary offers a ZIP of all the PDFs (the existing PDF archive export, by submission IDs, with `pdf_names: readable`) and a link to the responses. Each file is named by the response's running number and its first short visible text answer, for example `QA-001046 · משה כהן.pdf`; the id stands in for a missing number, names stay unique within the ZIP, and `manifest.jsonl` still maps every file to its response id. Every other PDF export keeps one folder per response id holding `submission.pdf`.
+
+<Warning>
+Responses can be deleted later from the responses tab. Emails, SMS messages and Morning documents that were already sent can't be recalled.
+</Warning>
+
+## How responses are created
+
+Each ticked row becomes one response through `StoreFormSubmissionJob::forBatchFill()`, the same pipeline as a submitted form:
+
+- Validation runs with respondent semantics: hidden fields are dropped and required applies only to visible fields.
+- Computed fields are evaluated, and the running number is allocated inside the same transaction, so a row that fails consumes no number.
+- The revision snapshot is stored, and `FormSubmitted` fires: PDF, notifications and integrations run as for any response.
+
+The runner (`ProcessBatchFillRun`) is queued and sequential, so numbers follow list order unless a public submission arrives in between. It works in slices on the queue, survives a reload, and resumes a run left behind by a killed worker (`formy:batch-fill-sweep`, every five minutes).
+
+Creation is idempotent. A run carries an idempotency key, each item is locked and checked before it's created, and the item is marked created in the same transaction as its response, so a double-click, retry or reload never creates a duplicate. One run can be active per form. A row locks its run before its item, the same order stop, retry and resume use, so stopping a run while a row is being written waits for that row and then ends the run.
+
+Whoever continues or retries a run creates its remaining rows, and their name goes on those responses. A run paused because the member who started it lost access can be continued by another admin or editor.
+
+Message switches apply per run. A switched-off owner notification or respondent copy is skipped for every response in the run. SMS to respondents themselves needs their consent, so batch fill never sends one. Copies to respondents count against the workspace's hourly invitation cap; when it's reached, the run pauses and resumes on its own.
+
+## Provenance
+
+A created response carries `meta.batch_fill`: the run, the row and the user who created it. The responses table and the response panel show "נוצרה במילוי מרוכז על ידי …", and exports can include it as a column.
+
+## API
+
+All routes are under `open/forms/{form}/batch-fill` and need an admin or editor of the workspace.
+
+| Method | Path | Purpose |
+| --- | --- | --- |
+| `GET` | `/` | The list, row statuses, eligibility, plan and the active run. |
+| `PUT` | `/list` | Save the list against its version (409 on conflict). |
+| `DELETE` | `/list` | Delete the list. |
+| `POST` | `/normalize` | Read pasted cells the way the list stores them. Saves nothing. |
+| `POST` | `/check` | Dry run: validate ticked rows and return the consequences. |
+| `GET`, `POST` | `/runs` | List runs, or start one with an idempotency key. |
+| `GET` | `/runs/{uuid}` | One run with its items. |
+| `POST` | `/runs/{uuid}/retry`, `/resume`, `/cancel` | Retry failed rows, resume a paused run, or stop it. |
+
+Saving, checking and starting runs are rate limited per user on top of the API's own limits.
+
+## Limits
+
+| Limit | Default | Setting |
+| --- | --- | --- |
+| Rows in a list | 1,000 | `FORMY_BATCH_FILL_MAX_LIST_ROWS` |
+| Columns in a list | 30 | `batch_fill.max_list_columns` |
+| Responses in one run | 500 | `FORMY_BATCH_FILL_MAX_RUN_ROWS` |
+| Characters in a cell | 2,000 | `batch_fill.max_cell_length` |
+| Active runs per form | 1 | — |
+| Rows the assistant proposes in one reply | 200 | `batch_fill.ai_max_rows` |
+
+## The form assistant
+
+The editor's assistant knows batch fill and suggests it when someone wants to fill many responses, for example "להפיק קבלות לכל הדיירים". When the owner pastes or dictates a list, it maps the values to the list's columns, or proposes columns when there's no list yet, and returns the rows on a card. Values are read by the same rules as the list, card numbers are removed, and a value that looks like an Israeli ID number is flagged. Nothing is saved until the owner presses **הוספה לרשימה** or **החלפת הרשימה**. The assistant never creates responses and never sends anything.
+
+## Privacy and retention
+
+List rows are personal data. They're deleted with the form and with the workspace, and the owner can delete the list at any time. A row's values are dropped from a run as soon as its response exists, because the response is the record. Values of rows that never became a response are kept for 30 days after the run ends, for a retry (`FORMY_BATCH_FILL_FAILED_ROW_RETENTION_DAYS`). Runs, which hold row status, are kept for 400 days (`FORMY_BATCH_FILL_RUN_RETENTION_DAYS`). `formy:batch-fill-prune` enforces both daily. Moving a form to the trash keeps its list; deleting the form permanently deletes the list, its rows and its runs. The full account is in `docs/security/respondent-data-privacy.md`.
+
+## Configuration
+
+| Variable | Default | Effect |
+| --- | --- | --- |
+| `FORMY_BATCH_FILL_ENABLED` | `true` | Kill switch. Off hides the tab and refuses the API with `feature_unavailable`. |
+| `FORMY_BATCH_FILL_SLICE_ROWS` | `25` | Rows one queue job creates before handing the rest to a new job. |
+| `FORMY_BATCH_FILL_SLICE_SECONDS` | `40` | Time budget of one slice, well inside the worker's timeout. |
+| `FORMY_BATCH_FILL_STALE_AFTER_MINUTES` | `10` | When a run with no progress may be taken over by a new slice. |

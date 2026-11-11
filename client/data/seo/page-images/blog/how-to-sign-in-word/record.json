@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "path": "/blog/how-to-sign-in-word",
+  "inputs": {
+    "content": "fbdad0f68fbe",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/blog/how-to-sign-in-word.6e4b0963002d.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 42998,
+    "sourceType": "digitalCreation",
+    "alt": "ארבע דרכים לחתום על מסמך Word. תמונה סרוקה, ציור, שורת חתימה וחתימה עם תעודה, ומתי עדיף טופס. מדריך בבלוג של Formy."
+  },
+  "figures": [
+    {
+      "id": "cover",
+      "alt": "ארבע דרכים לחתום על מסמך Word. תמונה סרוקה, ציור, שורת חתימה וחתימה עם תעודה, ומתי עדיף טופס. מדריך בבלוג של Formy.",
+      "width": 1200,
+      "height": 630,
+      "sourceType": "digitalCreation",
+      "files": [
+        {
+          "src": "/img/figures/blog/how-to-sign-in-word-cover-480.104cf065f5d3.avif",
+          "type": "image/avif",
+          "width": 480,
+          "height": 252,
+          "bytes": 5938
+        },
+        {
+          "src": "/img/figures/blog/how-to-sign-in-word-cover-480.4a310ddd07ea.webp",
+          "type": "image/webp",
+          "width": 480,
+          "height": 252,
+          "bytes": 10130
+        },
+        {
+          "src": "/img/figures/blog/how-to-sign-in-word-cover-800.2d5017e73f10.avif",
+          "type": "image/avif",
+          "width": 800,
+          "height": 420,
+          "bytes": 9704
+        },
+        {
+          "src": "/img/figures/blog/how-to-sign-in-word-cover-800.6fc4f5320323.webp",
+          "type": "image/webp",
+          "width": 800,
+          "height": 420,
+          "bytes": 16734
+        },
+        {
+          "src": "/img/figures/blog/how-to-sign-in-word-cover-1200.c8cbe1132e38.avif",
+          "type": "image/avif",
+          "width": 1200,
+          "height": 630,
+          "bytes": 11213
+        },
+        {
+          "src": "/img/figures/blog/how-to-sign-in-word-cover-1200.9b030a2f11ea.webp",
+          "type": "image/webp",
+          "width": 1200,
+          "height": 630,
+          "bytes": 26226
+        }
+      ]
+    }
+  ]
+}

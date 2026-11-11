@@ -1,0 +1,657 @@
+---
+title: "The AI Form Editor"
+description: "How the assistant edits a form, prepares a client's personal link, a signing round, a connection and publishing or closing the form for you to confirm, answers questions about the rest of Formy, how to protect a block from it, how to ask it to describe a change before making it, and what a turn costs."
+---
+
+The assistant in the form editor makes changes to the form you have open. You
+describe what you want in Hebrew or English; it writes everything it puts into
+the form, and its replies, in Hebrew. It prepares changes and reports which
+operations succeeded, changed nothing, or could not be applied.
+
+Supported changes are applied to the local editor, unless they need your
+confirmation. **Generating a result, applying it in the editor, and saving the
+form are separate events.** A completed AI request is not proof that a change
+was saved. Use the editor's save status before sharing the updated form.
+
+**Fact-check before publishing.** Manually review every AI-generated field, title,
+description, FAQ, image/alt text and consequential claim before sharing or saving
+changes to a live form. Calculations and legal, tax or medical text need appropriate
+source/professional verification. Work in a draft while reviewing; autosave and
+successful validation are not human review. See the
+[publishing guide](/development/google-ai-publishing) for the separate controls
+on Formy's public template catalog and the limits of those controls.
+
+## Understanding the result
+
+The change receipt is built from the resulting form, not from the assistant's
+claim that it finished. An identical update is not counted as a change. A partial
+result shows the parts that worked and the parts that were rejected; an invalid
+field, missing target, unavailable capability, or failed conditional rule does
+not disappear behind a success message.
+
+If your message contains both an edit and a question, the answer is shown
+separately from the change receipt. An explanation is not counted as an edit.
+
+Changes that introduce form-validation errors are withheld. This uses the same
+field validators as saving, with additional formula and dependency checks. A draft can already
+contain unfinished settings; correcting one does not require the assistant to
+rewrite every unrelated field.
+
+Choice edits must still allow respondents to satisfy the selection limits.
+Removing an option cannot silently leave a minimum of three choices with only
+two available, or lower that requirement without a requested adjustment.
+
+Dependent settings must change together. For example, masking a text field
+requires single-line input; leaving it multiline would still display an
+unmasked text area. Incompatible combinations are rejected rather than reported
+as successful. You can still turn off a paid setting after its capability becomes
+unavailable.
+
+Conditional changes include the static state needed for the rule to work: for
+example, "show only when" also makes the field hidden when the condition does not
+match. Removing only a rule preserves the field's other settings. To make the
+field always visible, say that explicitly. Deleting or converting a source field
+is withheld when it would leave an existing conditional question or calculation
+with a broken reference.
+
+If you edit the form while a request is running, an older result must not
+overwrite your newer work. The editor asks you to retry against its current
+state rather than applying a stale snapshot. The same protection applies while
+a destructive change is waiting for confirmation.
+
+After saving, the editor reconciles the values actually returned by the server.
+Newer edits made while the save was running stay in the editor and are queued
+for another save; they are not treated as part of the earlier saved version.
+
+Opening a rich-text block does not rewrite its stored HTML. Rich text returned
+by a save is synchronized without being treated as a new authored edit, so a
+save acknowledgement does not duplicate the text or start another rich-text
+autosave cycle. Typing and deliberately clearing the text still save normally.
+
+These checks establish what was changed, not that the assistant understood every
+part of your intention. Review the resulting behavior, especially calculations,
+conditional questions, and imported contractual text.
+
+## Rich-text formatting
+
+When you create a form, generate fields, or edit with the assistant, Markdown
+in text blocks, field help, and rich-text default answers is converted to
+formatted content before it reaches the editor. Headings, emphasis, lists,
+links, line breaks, and tables remain editable instead of appearing as raw
+Markdown. The same conversion applies to confirmation messages and notification
+email bodies, whether generated with a form or changed in chat.
+
+Use a header separator row when providing a Markdown table, and keep the same
+number of cells in each row. Put row numbers in a separate column. Simple tables
+remain tables when you edit, save, reopen, or print the form. This formatting
+does not turn a static table into answer fields or calculated totals.
+
+Field names, placeholders, choice labels, formulas, and plain-text default
+answers are not interpreted as Markdown. Existing forms are not automatically
+rewritten; ask the assistant to update an affected rich-text value.
+
+## Describing behavior, not just wording
+
+Describe what respondents should be able to enter or choose. For example:
+
+> החליפו את @חודש הדיווח ברשימה נפתחת של כל 12 חודשי השנה. אין צורך לבחור יום.
+>
+> *(Replace @Reporting month with a dropdown of all 12 months. No day selection
+> is needed.)*
+
+A label such as "choose the first of the month" on a date picker does not enforce
+that rule. Similarly, help text does not impose numeric limits or collect several
+dates. The assistant is instructed to use executable settings or an appropriate
+input type, and to explain a requirement it cannot enforce.
+
+For several vacation dates, a repeatable group can collect one actual date per
+item when the workspace supports it. Without that capability, a multiline field
+can collect one date per line, with the limitation stated explicitly. Numbered
+choices such as "vacation day 1" are not substitutes for the dates themselves.
+
+## What a turn costs
+
+Form generation and assistant edits share your monthly AI-request allowance;
+it is not a count of completed forms. A charged assistant message uses one
+request, subject to the refunds below and the document-read credit described
+under "Adding the fields from a document". Manual editing does not use AI
+requests. Your remaining allowance is shown beside the send button.
+
+Two kinds of turn are given back automatically:
+
+- **A turn that changed nothing.** If you asked a question and the assistant
+  only answered it — no block added, changed, or removed — the form is exactly
+  as it was, so the turn is refunded. Up to **6** of these are given back in each
+  calendar month, because each one is still a real call we pay for.
+- **A turn that failed.** If the generation or its execution failed on our side
+  without producing usable changes or a confirmation proposal, it is refunded
+  and does not count against the 6 above. Our outages are not your problem.
+
+A turn that prepared a client's personal link is not given back, even when the
+form itself did not change: the link is the work you asked for. One message can
+prepare links for up to five clients and is charged once. A link request that
+could not be met — an option the field does not have, a field that is not saved
+yet — produced nothing, and is given back like any other turn that changed
+nothing.
+
+A connection failure while checking a request's status is different: the job
+may still be running, and the browser cannot confirm a result or a refund.
+Do not treat an interrupted status check as proof that the request was free.
+
+## Asking it to describe a change first
+
+By default the assistant acts. It does not ask "would you like me to…", because
+the asking would itself cost you a message and change nothing.
+
+When you want to see a change before it happens, say so explicitly:
+
+> תאר לי בקצרה מה בדיוק אתה עומד לשנות ובקש ממני אישור.
+>
+> *(Briefly describe exactly what you are about to change and ask for my
+> approval.)*
+
+That instruction outranks the default. The assistant returns no changes,
+describes block by block what it would do, and waits. You then reply to go
+ahead.
+
+<Note>
+This works because you asked for it in that message. It is not a setting, and
+it does not persist — a later message without the instruction is acted on
+normally.
+</Note>
+
+Separately, and regardless of what you asked for, the editor stops and asks
+before a change would destroy answers you already have. If a turn would remove
+a block from a form that has submissions, you get a list of exactly which blocks
+and how many answers are at stake, and the change waits until you accept
+(**`כן, מחקו והמשיכו`**) or decline (**`לא, השאירו כמו שזה`**).
+
+<Note>
+On a form with no submissions yet there is nothing to lose, so removals are
+applied straight away — and the per-turn undo below puts them back.
+</Note>
+
+## Pointing at a specific block
+
+On a long form, "make it required" is ambiguous — the assistant has to guess
+which block you meant, and on a contract form with a dozen blocks it will
+sometimes guess wrong.
+
+Type **`@`** in the message box and a list of the blocks in your form appears.
+Keep typing to narrow it, then press `Enter` or tap the one you want. The block's
+name is written into your sentence:
+
+> הפכו את @דוא"ל לשדה חובה
+>
+> *(Make @Email a required field.)*
+
+Above, **`@`** is also a button on the message box itself, which opens the same
+list — useful on a phone, where the `@` key is behind a keyboard switch.
+
+A tag that matched a real block is **drawn as a tag**: the words sit in a tinted
+box inside your message. That box is the confirmation that matters. If you typed
+a name by hand and it is slightly off, the words stay plain, and the assistant
+will be guessing again.
+
+Press `Backspace` at the end of a tag to take the whole tag out at once, rather
+than a letter at a time.
+
+<Tip>
+Tags are only a pointer, not a restriction. Tagging two blocks and asking for a
+change describes *where* to look; the assistant can still add a block elsewhere
+if that is what you asked for.
+</Tip>
+
+<Note>
+If you delete a tagged block from the form, the text stays in your message — your
+words are never rewritten — but the tag stops pointing anywhere and its box
+disappears.
+</Note>
+
+<Note>
+Two blocks can share a label, and blocks you have not named yet all read the
+same. The list numbers the repeats — `שם העסק`, `שם העסק 2` — so that picking the
+second one really does point at the second one. The numbering is only in this
+list; it does not rename anything in your form.
+</Note>
+
+## Adding the fields from a document
+
+If the questions already exist on paper — a scanned intake form, a supplier's
+order sheet, a photographed contract — attach the document and say what you want
+done with it. The assistant reads the files and carries out the instruction in
+the same turn.
+
+When what you want is the document's questions in your form — *"build the form
+from this file"*, *"add all the questions from the attachment"* — the assistant
+does not retype them itself. The whole document is read the way **Create with
+AI** reads one, in parts for a long file, and every question is added in
+document order as one step, which a single undo takes back. The reply says how
+many questions were copied and, when some pages could not be read, how many
+were. If the questions take the form past your plan's field limit they are all
+still added, and the form saves once you remove the extra fields or upgrade.
+Asking to *replace* the form, or one section of it, with the file removes the
+old questions only when the file's questions come in: if the file cannot be
+read, nothing is removed and the reply says so.
+
+Get the documents into the chat whichever way is closest to hand:
+
+- **Drag them onto the panel.** Anywhere in the conversation takes the drop.
+- **Paste into the message box.** Useful for a screenshot you just cropped,
+  where there is no file on disk to attach.
+- **Use the paperclip** on the message box.
+
+You can attach several files to one message, and a message can be files alone —
+dropping three pages without typing anything asks for exactly what it looks
+like. PDFs; Word (DOC and DOCX), Excel (XLSX) and PowerPoint (PPTX) files;
+OpenDocument, CSV, RTF, plain-text, Markdown and HTML files; and PNG, JPEG,
+WebP and GIF images are accepted, up to 15MB per file and 40MB per message.
+How many files fit in one message depends on your plan, and the counter under
+the list says where you are against that limit.
+
+HEIC and HEIF photos — the format an iPhone shoots by default — are converted to
+JPEG in your browser before they are sent, because the AI provider does not read
+them. Large photos are also scaled down before upload, which is faster to send
+and makes no difference to what is read; a full-length screenshot keeps its
+length and is read in screen-sized pieces. On a browser with no decoder for HEIC,
+that one file is refused with a note asking you to save it as a JPG; the rest of
+the message is unaffected.
+
+Both text PDFs and scans need review; accepting a file does not guarantee that
+all its content can be read.
+
+<Warning>
+This extracts a new form definition. It does not preserve the original PDF
+pages, letterhead, background or field positions, or place signing fields on
+that PDF. A PDF generated from a later form submission is a new document.
+If the recipient requires the original file or an exact official layout, use
+a workflow that supports that requirement.
+</Warning>
+
+Each file appears as a row above your message with its name and size. Uploading
+starts as soon as you choose it, so it happens while you write rather than after
+you send; `×` removes a file, and nothing is charged until you send the message.
+
+If an upload fails, the file stays in the list so you can retry it without
+choosing it again. In Hebrew, unreadable server errors are replaced with a
+translated upload-failure message; specific Hebrew explanations are preserved.
+
+<Note>
+The whole message costs one message from your monthly allowance, however many
+files it carries. Removing a file before sending costs nothing.
+</Note>
+
+Compare the resulting form with your source. Long paragraphs are often
+shortened. Restore the complete wording manually before sharing, especially
+contractual clauses. Check tables, columns, handwriting and mixed
+Hebrew/numbers rather than assuming their order was preserved.
+
+The documents are uploaded to the service and sent to its configured AI
+provider (OpenAI on hosted Formy). Original files have a 30-day support access
+window, followed by automatic hourly cleanup. Unsent staged uploads are due
+for cleanup after 24 hours. Failed deletions are reported and retried. Admin
+access links are audited and expire within five minutes or at the file's
+expiry, whichever comes first.
+
+The resulting form, conversation, and request/access records are separate
+stored data and can contain information extracted from the file. Deletion
+from Formy does not establish deletion from the provider's systems. OpenAI's
+[API data policy](https://developers.openai.com/api/docs/guides/your-data)
+describes its separate retention and default no-training controls; this is
+not a promise of Zero Data Retention. Prefer blank forms and only upload
+material you are authorized to send to the service. Contact
+privacy@formy.co.il to request earlier deletion.
+
+For a one-off graphical signature on an existing PDF, the
+[free PDF-signing guide and local tool](https://formy.co.il/blog/how-to-sign-a-pdf)
+use a different workflow: the tool overlays a signature image on the file in
+your browser. Neither that download nor generating a form proves that another
+recipient completed or accepted it. Check any required signature level with
+the receiving party; importing content does not confer legal certification.
+
+## Protecting a block from the assistant
+
+Some blocks should never be touched by an edit aimed at something else: terms of
+service, a privacy notice, a signature declaration — text that was reviewed,
+possibly by a lawyer, and must stay exactly as written.
+
+Select the block, open its settings, and under
+**`הגנה מפני AI`** (*AI protection*) turn on
+**`נעילה מפני שינויי AI`** (*Lock against AI changes*).
+
+The interface describes the effect precisely:
+
+> העוזר עדיין יוכל להוסיף בלוקים סביבו, אך לא לשנות, להזיז או למחוק אותו.
+>
+> *(The assistant can still add blocks around it, but cannot change, move or
+> delete this one.)*
+
+So a locked block does not stop the assistant working on the rest of the form —
+it can still insert a new section immediately before or after. It just cannot
+alter the locked block itself. If a request would have changed it, the assistant
+says so rather than silently doing nothing:
+**`לא שונה — נעול`** (*not changed — locked*).
+
+<Tip>
+Lock the blocks you would be upset to lose *before* you start a long editing
+session, not after. It costs nothing and removes a whole category of accident.
+</Tip>
+
+## Inserting long text exactly as written
+
+Legal clauses, payment terms, and cancellation policies are usually pasted in
+verbatim, and they are usually long. Paste the full text into your message and
+say it should be inserted as written.
+
+The assistant works from the complete text of your form, so a long existing
+block is not shortened or summarised when it is moved or when something is added
+next to it.
+
+If you are inserting a clause you care about, the safe order is:
+
+1. Ask for the block to be added, with the text in your message.
+2. Check it in the editor.
+3. Lock it.
+
+## Undoing a change
+
+Every turn that changed something carries its own **`ביטול השינוי`** (*Undo this
+change*) button, right under the assistant's reply. Pressing it restores the
+form to exactly how it was before that turn — not one step back, but that whole
+turn, however many blocks it touched.
+
+When later assistant turns have been applied on top, the button says how many
+will be undone with it. If you made manual edits after those turns, the
+assistant's snapshot undo is blocked rather than erasing your newer work.
+Use the editor's ordinary undo to step back through intervening edits.
+
+The editor's ordinary undo and redo still work on top of all of this, the same
+as for a change you made by hand. Either way, you never need to ask the
+assistant to reverse something — undoing is instant and costs nothing.
+
+## Renaming the form
+
+Ask it to rename the form and it will, in the same turn as anything else you
+asked for. The new name appears on the form straight away, and undoing the turn
+puts the old one back along with any block changes it made.
+
+Renaming the form is not the same as changing a heading inside it. A heading is
+a block, and asking for "the title at the top" will change that block rather
+than the form's own name.
+
+## Changing how the form looks and behaves
+
+The assistant also changes the form itself, not only the questions in it. Ask
+in the same sentence as anything else — *"make it navy and add a progress
+bar"* — and both land in one turn, under one undo.
+
+What it can change:
+
+| Ask about | What it sets |
+| --- | --- |
+| Look and branding | Accent colour, theme, corner radius, field size, form width, dark mode, transparent background, hiding the Formy credit |
+| Filling experience | Progress bar, focusing the first field, saving a part-finished answer, confetti on submit, spam protection, the submit button's wording, letting someone fill it again |
+| Thank-you page | The design of the closing screen, its wording, a button and where it leads, or redirecting to your own page |
+| Privacy and data | Whether search engines may index it, keeping partial answers, recording IP addresses, letting respondents edit what they sent |
+| Link preview and search | The title and description that show when the form's link is shared |
+| PDF document | Producing a PDF of each response, attaching it to the emails, offering it on the thank-you screen |
+
+These are applied straight away rather than proposed, because none of them
+destroys anything: the worst case is a colour you did not want, and the undo
+button on that same reply puts it back along with everything else the turn did.
+
+Two things it is careful about. It will not invent a value it cannot verify —
+ask for "our brand blue" without saying which blue and it will ask rather than
+guess. And a setting your plan does not include is refused and named in the
+reply, instead of being applied in the editor and rejected at save.
+
+Ask for something it already has — *"make the button say שליחה"* on a form
+whose button already says that — and it says so rather than reporting a change.
+
+## Field settings it can change
+
+Besides a field's type, label, help, options and the usual switches, the
+assistant changes four field settings owners ask for in their own words:
+
+| Ask for | What it sets |
+| --- | --- |
+| *"Keep the reporter's name for next time"* | **Let respondents remember this value on their device** on a visible, editable single-line text, email or phone field, or a single-choice field — see [Prefill and field IDs](/features/prefill-and-field-ids) for what it does and does not do |
+| *"Make the mobile number type as 050-123-4567"* | An input mask on a single-line text field (`9` a digit, `a` a letter, `*` either, `?` optional) |
+| *"Show the time on a 12-hour clock"* | The time format of a date field that collects a time |
+| *"Israeli numbers only"* | Which countries a phone field's country selector offers |
+
+The rules are the field editor's own. A field cannot remember its value while
+it is hidden, disabled, multi-line or a hidden input; asking for that is refused
+with the reason, and hiding a field that remembers its value has to turn
+remembering off in the same request. A mask needs a single-line field without
+hidden input, and a pattern made of `9`, `a`, `*` and `?`. A time field built
+in the chat gets the same time zone the editor stamps by hand; there is no
+per-field time zone to change, because a time is recorded as it is entered.
+
+## What it knows about the rest of Formy
+
+Ask about anything else Formy does — a signing round, exporting responses,
+Slack, closing a form on a date, a custom domain — and the assistant answers
+from the product's capability list (`client/data/capability-knowledge/`),
+where every label it may quote is checked against the interface when the list
+is built. For each message it is given the few entries closest to what you
+asked in full, and the rest by name, so it can tell you a capability exists
+without inventing its screens.
+
+Answers follow your workspace. Something your plan does not include is
+described as exactly that, with the plan that includes it, instead of sending
+you to a screen that only shows an upgrade notice. Something this installation
+does not run — phone messages for a workspace outside the rollout, or an
+integration that is switched off — is described as unavailable, not as an
+upgrade. When it does not know, it says so and points to support rather than
+guessing.
+
+## Preparing a client's personal link
+
+Name a client and the values that differ for them, and the assistant prepares
+their personal link: the form, opening with those values already in it.
+
+> תכין לי קישור לדנה כהן עם חבילה 2 ומחיר 13,000, ושהיא לא תוכל לשנות אותם
+>
+> *(Make me a link for Dana Cohen with package 2 and price 13,000, and she can't
+> change them.)*
+
+The reply shows a card with the link, the values it carries, and buttons to
+copy and open it. **Nothing is sent** — you send the link yourself. Asking for
+the values to be unchangeable also locks exactly those fields in the form, which
+takes effect when you save and applies to everyone who opens it. The link is
+built from the saved form and every value is checked against its field before
+the card appears; a value that does not fit is explained instead.
+
+What the link can and cannot carry, and what the lock does and does not
+protect, is in [Prefill and field IDs](/features/prefill-and-field-ids#from-the-form-assistant-one-client-at-a-time).
+
+## Setting up the signing round
+
+Describe who should sign, approve, confirm they read it, or just get a copy
+after the respondent — in order — and the assistant prepares the form's signing
+round ("סבב חתימות") for you to confirm.
+
+> אחרי שהלקוח חותם גם אני רוצה לחתום, ותוסיף שהמשרד יקבל עותק: office@example.com
+>
+> *(After the client signs I want to sign too, and add that the office gets a
+> copy: office@example.com.)*
+
+The reply shows a card with the whole round as it would be saved: the
+respondent first, then each step with what is asked of them and who they are,
+anyone the change takes out of the round, and whether each response would use a
+signed document from your plan. **Nothing is saved until you press "כן, שמרו את
+הסבב".** Press "לא, השאירו כמו שזה" and nothing changes; send another message
+without answering and the card is withdrawn.
+
+What it can set up from a sentence:
+
+| Ask for | What it prepares |
+| --- | --- |
+| *"I sign after the client"* | A signing step for you, at your account's address |
+| *"A copy to the office"* | A copy-only step, to an address you wrote out |
+| *"Their manager approves, by the email they enter"* | An approval step addressed to the answer to an email question in the form |
+| *"Yossi instead of Dana"* | The same step for someone else, keeping the step's reminders and email code |
+| *"Switch the round off for now"* | The round switched off, its steps kept |
+
+**Who it will add.** You, by your account's address; anyone already in the
+round; an email question in the saved form; and any other address only when you
+wrote it out in the conversation. Name someone without an address and it asks
+for one rather than guessing it from a name or a domain.
+
+**What it keeps.** A step that stays keeps everything the chat does not
+describe — reminders, expiry, the email code, a WhatsApp or SMS channel. A step
+taken over by someone else keeps its reminders and code but goes back to email
+only, so an invitation never goes to the previous person's phone.
+
+**Checked twice.** Before the card appears, the round is checked against your
+plan's participant limit (3 on Free, 5 on Lite, 10 on Basic, no step cap on Pro
+and above, and never more than 20 in one round), against the questions the
+saved form has, and against the form's declared purpose — a form declared a
+will cannot be signed. Confirming saves it through the same check the signing
+builder uses. If the round was changed in the builder after the card appeared,
+confirming saves nothing and says so.
+
+Steps run one after another, as in the builder; steps that run side by side
+are changed in the builder. The form has to be saved first, and so does a
+question you want the round to read an address from.
+
+A confirmed round is saved at once, like a round saved in the builder, so the
+turn's undo button does not take it back: ask again, or change it in the form
+settings, under "שליחה ותגובות", in the "סבב חתימות" section.
+
+## Connecting an address you paste
+
+Paste the address a Make scenario, a Zapier "Catch Hook", an n8n workflow or
+any other webhook gave you, and the assistant prepares the connection: every
+new response, with its answers, sent to that address.
+
+> תחבר את הטופס לתרחיש שלי ב-Make, זו הכתובת https://hook.eu1.make.com/…
+>
+> *(Connect the form to my Make scenario, here is the address …)*
+
+The reply shows a card with the address and what it will receive. **Nothing is
+connected until you press "כן, חברו".** The connection is then saved exactly as
+the integrations tab saves one, and appears there, where it can be paused or
+deleted.
+
+- **Make** gets its own card; **Zapier, n8n, Activepieces, Albato and Pabbly**
+  connect through the generic webhook card, as their own guides describe.
+- **Slack and Discord** connect the same way on a plan that includes them
+  (Basic and up). On another plan the assistant says so instead.
+- **Only the address you pasted, whole.** It never writes, completes or corrects
+  an address: one cut short or with a letter changed is refused, and so is an
+  address that is not public HTTPS — for the same reasons the integrations tab
+  refuses it.
+- **Google Sheets, Google Drive, Telegram and Morning** sign in to your account,
+  which you do yourself in the integrations tab; the assistant explains how.
+
+The form has to be saved first. The same address is never connected twice.
+
+## Publishing, closing and the password
+
+Ask for the form to go online or offline, to stop taking responses now or on a
+date, or for a password, and the assistant prepares the change for you to
+confirm.
+
+| Ask for | What it prepares |
+| --- | --- |
+| *"Publish the form"* | Publishing, through the editor's own "פרסום טופס" button and its checks |
+| *"Take it offline until we update the prices"* | The form back to a draft |
+| *"Close registration on 1 December at 18:00"* | A closing date, in Israel time, and optionally the message shown after it |
+| *"Put the password Kfar-2026 on the form"* | That password, exactly as you typed it |
+| *"Remove the password"* | No password |
+
+**Nothing changes until you confirm the card.** Confirming sets the values on
+the form in the editor, as the settings tabs do, inside an undo step of its
+own, and the form's save stores them. Publishing a draft presses the editor's
+publish button for you, so email verification, your plan's limits and the
+other questions it asks still come first.
+
+**Only a password you typed.** The assistant never chooses one; ask for "a
+password" without saying which and it asks you for it. A cap on the number of
+responses ("close after 100 sign-ups") is an ordinary setting it changes
+directly, undoable from the reply.
+
+## Setting up the emails the form sends
+
+Ask for the notification in the same sentence as the form itself — *"add a
+phone field and email me whenever someone submits"* — and both land in one
+turn.
+
+| Ask for | What it sets up |
+| --- | --- |
+| A copy for you | An email to your own address on every response, with the answers printed underneath |
+| A confirmation for the respondent | An email to whoever filled the form in, addressed to the email question they answered |
+| Reply-to | Replying to your copy writes back to the person who submitted, instead of to nobody |
+| What the email carries | The answers, hidden and prefilled values, a PDF of the response, a link to edit it |
+| Stopping and restarting | Pausing either email, or both, and starting them again later |
+
+It writes the subject and the body itself, in Hebrew, and
+you can ask it to reword either at any point. Ask twice and it edits the email
+you already have rather than adding a second one beside it — however that first
+one was created, by the assistant or by you in the integrations tab.
+
+**Who it will email.** Your own address, and the email question a confirmation
+is addressed to, it works out on its own. Any other address has to come from
+you, written out in the conversation. Ask it to *"also notify the office"* and
+it will ask for the address rather than construct one from your domain — an
+email quietly forwarded to someone who never agreed to receive it is not a
+mistake you can find by looking at the form.
+
+**It pauses, it does not delete.** *"Stop the emails for now"* keeps the
+wording and stops delivery, so *"turn them back on"* the next day restores
+exactly what you had. Nothing you wrote is thrown away.
+
+**These are saved immediately.** Unlike everything else in this chat, an email
+notification is not a pending edit in the editor: it is live the moment the
+reply appears, and the turn's undo button does not take it back. The reply says
+so on the line that reports it. To change it again, ask again — or open the
+integrations tab, where it appears exactly as if you had set it up by hand.
+
+A form has to be saved before it can send anything. On a brand-new form that
+has never been saved, the assistant will say so rather than appearing to set up
+an email that has nothing to hang on.
+
+## What it will not do
+
+The assistant edits the form: its content, its structure, its name, and the
+settings listed above. It does not change your account, your billing, how long
+answers are kept, its custom code or analytics, its team, or another form. It
+sets up the form's email notifications, as described above. It prepares a
+signing round, a connection from an address you pasted, and publishing,
+closing or a password for you to confirm, and never carries out any of them on
+its own. It does not connect anything that signs in to an account (Google
+Sheets, Drive, Telegram, Morning), set up payments, change a domain, or delete
+a form or a response — it explains those instead.
+It prepares personal links but never sends one, by email, SMS or WhatsApp.
+If you ask for something outside the form, it will say so rather than
+pretending to have done it, and where it can it will tell you where the setting
+actually lives.
+
+Editor chat uses the target workspace's capabilities, not a collaborator's
+personal subscription. It must not add a repeatable group or enable a setting
+that the workspace cannot save. When possible it offers a supported alternative
+and explains what the alternative cannot enforce. New form generation shares
+the same field-behavior guidance.
+
+Existing repeatable groups can keep their field identities when their labels
+are edited, including after a plan downgrade. Replacing the child structure of
+an existing group through chat is not supported yet; use the ordinary editor.
+The assistant will not silently replace child identifiers and orphan their
+existing answers.
+
+Conditional rules can be explicitly removed. Removing a rule is distinct from
+changing a field's static hidden, required, or disabled setting; describe both
+when both need to change.
+
+## Still stuck?
+
+If the assistant is not doing what you asked, the most useful thing you can do
+is say what you expected and what happened instead, in the same message.
+
+If it still cannot help, **לא הסתדר? כתבו לתמיכה** (*Not working out? Email
+support*) sits under the message box once a conversation has started. It opens a
+mail to [support@formy.co.il](mailto:support@formy.co.il) with the form's name
+and link already filled in, so all you have to write is what you were trying to
+do. A person will answer.

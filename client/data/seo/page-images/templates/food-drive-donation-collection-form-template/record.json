@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "path": "/templates/food-drive-donation-collection-form-template",
+  "inputs": {
+    "content": "95f15e698eac",
+    "page": "e3afd389f668",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/templates/food-drive-donation-collection-form-template.811ff57b1f85.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 62115,
+    "sourceType": "composite",
+    "alt": "טופס תרומה למבצע איסוף מזון. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון.",
+    "previous": [
+      {
+        "src": "/img/og/templates/food-drive-donation-collection-form-template.3551257ac025.jpg",
+        "bytes": 62156,
+        "until": "2027-05-08"
+      }
+    ]
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "טופס תרומה למבצע איסוף מזון, עם השדות כתובת, עיר, אזור או מחוז, מיקוד ועוד",
+      "caption": "כך נראה \"טופס תרומה למבצע איסוף מזון\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/food-drive-donation-collection-form-template-phone-390.da97fdb8e600.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 13081
+        },
+        {
+          "src": "/img/figures/templates/food-drive-donation-collection-form-template-phone-390.d21ad8f2688e.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 19654
+        },
+        {
+          "src": "/img/figures/templates/food-drive-donation-collection-form-template-phone-780.040b883d08e8.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 20369
+        },
+        {
+          "src": "/img/figures/templates/food-drive-donation-collection-form-template-phone-780.d8284bf7682d.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 39712
+        }
+      ]
+    }
+  ]
+}

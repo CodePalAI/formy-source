@@ -1,0 +1,31 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/solutions/forms-for-accountants",
+    "cover": false,
+    "entry": {
+      "kicker": "רואי חשבון",
+      "headline": "קליטת לקוח ואיסוף מסמכים למשרד",
+      "visual": {
+        "phones": [
+          "/templates/customer-onboarding-form-template",
+          "/templates/client-inquiry-service-request-form-template"
+        ]
+      }
+    },
+    "names": [
+      "טופס קליטת לקוח חדש",
+      "טופס פניית לקוח ובקשת שירות"
+    ]
+  },
+  "drawn": {
+    "kicker": "רואי חשבון",
+    "headline": "קליטת לקוח ואיסוף מסמכים למשרד"
+  },
+  "lines": {
+    "headline": [
+      "קליטת לקוח",
+      "ואיסוף מסמכים למשרד"
+    ]
+  }
+}

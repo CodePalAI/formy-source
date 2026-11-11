@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "path": "/templates/mortgage-pre-approval-application-template",
+  "inputs": {
+    "content": "c3405c5dc4da",
+    "page": "5bc8ee38c92c",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/templates/mortgage-pre-approval-application-template.a55adbd23fe4.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 69698,
+    "sourceType": "composite",
+    "alt": "טופס בקשה לאישור עקרוני למשכנתה. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון.",
+    "previous": [
+      {
+        "src": "/img/og/templates/mortgage-pre-approval-application-template.f895bb34112a.jpg",
+        "bytes": 70208,
+        "until": "2027-05-08"
+      }
+    ]
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "טופס בקשה לאישור עקרוני למשכנתה, עם השדות מצב תעסוקתי, מטרת המשכנתה, סוג הנכס המבוקש, מחיר נכס משוער ועוד",
+      "caption": "כך נראה \"טופס בקשה לאישור עקרוני למשכנתה\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/mortgage-pre-approval-application-template-phone-390.5771456f60bf.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 17242
+        },
+        {
+          "src": "/img/figures/templates/mortgage-pre-approval-application-template-phone-390.278462341ced.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 26780
+        },
+        {
+          "src": "/img/figures/templates/mortgage-pre-approval-application-template-phone-780.ca97f7aea55c.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 27362
+        },
+        {
+          "src": "/img/figures/templates/mortgage-pre-approval-application-template-phone-780.35040b63adf0.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 54464
+        }
+      ]
+    }
+  ]
+}

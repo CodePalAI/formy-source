@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "path": "/templates/production-batch-log-form-template",
+  "inputs": {
+    "content": "f9c8e4a752ec",
+    "page": "935abc229de0",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/templates/production-batch-log-form-template.a0733e7837f9.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 65978,
+    "sourceType": "composite",
+    "alt": "טופס יומן ייצור ואצוות. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון."
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "טופס יומן ייצור לאצווה או להרצת ייצור, עם השדות אסמכתת ההרצה או הוראת הייצור, תאריך ההרצה ועוד",
+      "caption": "כך נראה \"טופס יומן ייצור לאצווה או להרצת ייצור\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/production-batch-log-form-template-phone-390.88b53ed8b655.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 18520
+        },
+        {
+          "src": "/img/figures/templates/production-batch-log-form-template-phone-390.6533efe3f86b.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 30270
+        },
+        {
+          "src": "/img/figures/templates/production-batch-log-form-template-phone-780.01f14aad9330.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 31812
+        },
+        {
+          "src": "/img/figures/templates/production-batch-log-form-template-phone-780.f7991eccaa5f.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 63636
+        }
+      ]
+    }
+  ]
+}

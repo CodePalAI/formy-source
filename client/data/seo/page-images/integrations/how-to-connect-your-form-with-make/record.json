@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/integrations/how-to-connect-your-form-with-make",
+  "inputs": {
+    "content": "bcdb97550c1f",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/integrations/how-to-connect-your-form-with-make.faae9154aae0.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 42036,
+    "sourceType": "digitalCreation",
+    "alt": "חיבור טפסי Formy ל-Make. מדביקים ב-Formy כתובת Webhook מ-Make, וכל תגובה חדשה נשלחת לתרחיש. מדריך חיבור של Formy."
+  },
+  "figures": []
+}

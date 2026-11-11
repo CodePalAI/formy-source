@@ -1,0 +1,33 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/solutions/agency-forms",
+    "cover": false,
+    "entry": {
+      "kicker": "סוכנויות ופרילנסרים",
+      "headline": "בריף לקוח, הצעת מחיר והסכם",
+      "visual": {
+        "phones": [
+          "/templates/customer-onboarding-form-template",
+          "/templates/creative-project-brief-form-template",
+          "/templates/price-quote-form-template"
+        ]
+      }
+    },
+    "names": [
+      "טופס קליטת לקוח חדש",
+      "בריף פרויקט קריאייטיב",
+      "הצעת מחיר חדשה"
+    ]
+  },
+  "drawn": {
+    "kicker": "סוכנויות ופרילנסרים",
+    "headline": "בריף לקוח, הצעת מחיר והסכם"
+  },
+  "lines": {
+    "headline": [
+      "בריף לקוח,",
+      "הצעת מחיר והסכם"
+    ]
+  }
+}

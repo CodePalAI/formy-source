@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/features/embed-forms",
+  "inputs": {
+    "content": "3b2a2170aaab",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/features/embed-forms.900d92d309e8.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 54555,
+    "sourceType": "composite",
+    "alt": "מטמיעים טופס באתר בהדבקת קוד. יכולת של Formy, עם צילום מסך של אפשרויות ההטמעה כחלון קופץ: צבע המעגל, אימוג׳י, מיקום בפינה ורוחב הטופס."
+  },
+  "figures": []
+}

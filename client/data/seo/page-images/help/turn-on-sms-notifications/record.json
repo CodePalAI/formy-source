@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/help/turn-on-sms-notifications",
+  "inputs": {
+    "content": "8b18ae25868e",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/help/turn-on-sms-notifications.961762af3bb7.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 54578,
+    "sourceType": "composite",
+    "alt": "איך מפעילים התראת SMS על תגובה חדשה. מאמר במרכז העזרה של Formy, עם צילום מסך של חלון ההגדרות של התראת SMS: המתג מופעל, הנמענים הם מספרים קבועים, ובשדה מופיע מספר לדוגמה."
+  },
+  "figures": []
+}

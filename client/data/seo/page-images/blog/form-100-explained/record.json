@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "path": "/blog/form-100-explained",
+  "inputs": {
+    "content": "eb536833b2c7",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/blog/form-100-explained.81d2b18e7a70.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 45015,
+    "sourceType": "digitalCreation",
+    "alt": "טופס 100: דיווח השכר החודשי לביטוח הלאומי. מה הוא כולל, הקשר לדמי לידה, ובמה הוא שונה מטופסי 1514 ו-106. מדריך בבלוג של Formy."
+  },
+  "figures": [
+    {
+      "id": "cover",
+      "alt": "טופס 100: דיווח השכר החודשי לביטוח הלאומי. מה הוא כולל, הקשר לדמי לידה, ובמה הוא שונה מטופסי 1514 ו-106. מדריך בבלוג של Formy.",
+      "width": 1200,
+      "height": 630,
+      "sourceType": "digitalCreation",
+      "files": [
+        {
+          "src": "/img/figures/blog/form-100-explained-cover-480.ce605b2cfcf7.avif",
+          "type": "image/avif",
+          "width": 480,
+          "height": 252,
+          "bytes": 6512
+        },
+        {
+          "src": "/img/figures/blog/form-100-explained-cover-480.c382c5383606.webp",
+          "type": "image/webp",
+          "width": 480,
+          "height": 252,
+          "bytes": 10252
+        },
+        {
+          "src": "/img/figures/blog/form-100-explained-cover-800.d6a4cf0b69ed.avif",
+          "type": "image/avif",
+          "width": 800,
+          "height": 420,
+          "bytes": 10088
+        },
+        {
+          "src": "/img/figures/blog/form-100-explained-cover-800.e0fc2261d4c1.webp",
+          "type": "image/webp",
+          "width": 800,
+          "height": 420,
+          "bytes": 18150
+        },
+        {
+          "src": "/img/figures/blog/form-100-explained-cover-1200.a13003036ada.avif",
+          "type": "image/avif",
+          "width": 1200,
+          "height": 630,
+          "bytes": 12307
+        },
+        {
+          "src": "/img/figures/blog/form-100-explained-cover-1200.877fe112c23c.webp",
+          "type": "image/webp",
+          "width": 1200,
+          "height": 630,
+          "bytes": 28034
+        }
+      ]
+    }
+  ]
+}

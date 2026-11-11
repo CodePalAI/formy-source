@@ -1,0 +1,33 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/templates/israeli-government-forms",
+    "cover": false,
+    "entry": {
+      "kicker": "תבניות",
+      "headline": "מאגר טפסים ממשלתיים נפוצים",
+      "visual": {
+        "phones": [
+          "/templates/form-116",
+          "/templates/form-119",
+          "/templates/form-501"
+        ]
+      }
+    },
+    "names": [
+      "איסוף מקורות הכנסה לתיאום מס",
+      "בקשת נקודות זיכוי על לימודים",
+      "תביעת מעסיק להחזר תגמולי מילואים - טופס 501"
+    ]
+  },
+  "drawn": {
+    "kicker": "תבניות",
+    "headline": "מאגר טפסים ממשלתיים נפוצים"
+  },
+  "lines": {
+    "headline": [
+      "מאגר טפסים",
+      "ממשלתיים נפוצים"
+    ]
+  }
+}

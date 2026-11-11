@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "path": "/templates/vehicle-service-booking-form-template",
+  "inputs": {
+    "content": "5ff882fcad2d",
+    "page": "d41f2e3ada19",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/templates/vehicle-service-booking-form-template.d1d23436b16d.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 62755,
+    "sourceType": "composite",
+    "alt": "טופס תיאום טיפול והזמנת שירות למוסך. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון."
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "טופס תיאום טיפול והזמנת שירות, עם השדות יצרן ודגם הרכב, מספר רישוי, שנת ייצור, סוג הטיפול הנדרש ועוד",
+      "caption": "כך נראה \"טופס תיאום טיפול והזמנת שירות\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/vehicle-service-booking-form-template-phone-390.b06f9707b894.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 13387
+        },
+        {
+          "src": "/img/figures/templates/vehicle-service-booking-form-template-phone-390.28812dfca032.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 20386
+        },
+        {
+          "src": "/img/figures/templates/vehicle-service-booking-form-template-phone-780.bcf6e2558b02.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 21516
+        },
+        {
+          "src": "/img/figures/templates/vehicle-service-booking-form-template-phone-780.75c6b5219b8b.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 41056
+        }
+      ]
+    }
+  ]
+}

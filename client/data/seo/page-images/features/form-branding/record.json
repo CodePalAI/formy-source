@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/features/form-branding",
+  "inputs": {
+    "content": "d713a6bfce27",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/features/form-branding.e726de068bcb.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 57041,
+    "sourceType": "composite",
+    "alt": "טופס בצבעים ובגופן של המותג שלכם. יכולת של Formy, עם צילום מסך של הגדרות העיצוב של טופס: צבע מודגש, גודל טקסט וגופן, לצד כפתור בצבע שנבחר."
+  },
+  "figures": []
+}

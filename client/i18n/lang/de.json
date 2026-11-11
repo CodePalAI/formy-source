@@ -1,0 +1,84 @@
+{
+    "app": {
+        "name": "Formy"
+    },
+    "forms": {
+        "maintenance": {
+            "title": "Formy wird gerade aktualisiert",
+            "description": "Das dauert ein paar Minuten. Lassen Sie diese Seite geöffnet: Das Formular lädt von selbst, sobald wir fertig sind.",
+            "retry": "Erneut versuchen",
+            "retrying": "Wird erneut versucht…",
+            "submit_paused": "Formy wird für ein paar Minuten aktualisiert. Alles, was Sie ausgefüllt haben, ist noch da. Sie können das Formular gleich erneut absenden."
+        },
+        "buttons": {
+            "submit": "Absenden",
+            "next": "Weiter",
+            "previous": "Zurück",
+            "re_fill": "Eine weitere Antwort senden"
+        },
+        "powered_by": "Bereitgestellt von",
+        "password_protected": "Dieses Formular ist passwortgeschützt.",
+        "invalid_password": "Ungültiges Passwort.",
+        "password_required": "Passwort erforderlich.",
+        "create_form_free": "Erstellen Sie Ihr Formular kostenlos mit Formy",
+        "submit": "Absenden",
+        "wrong_form_structure": "Mit der Struktur dieses Formulars stimmt etwas nicht. Wenn Sie der Formularbesitzer sind, kontaktieren Sie uns bitte.",
+        "cannot_access_here": "Auf diesen Inhalt kann hier nicht zugegriffen werden. Klicken Sie auf den Link unten, um darauf zuzugreifen.",
+        "open_form": "Formular öffnen",
+        "restricted_to_workspace": "Beschränkt auf Mitglieder des Notion-Arbeitsbereichs. Melden Sie sich an, um auf diesen Inhalt zuzugreifen.",
+        "select": {
+            "search": "Suchen",
+            "searchOrTypeToCreateNew": "Suchen oder Text eingeben, um Neues zu erstellen",
+            "typeSomethingToAddAnOption": "Text eingeben, um eine Option hinzuzufügen",
+            "noOptionAvailable": "Keine Option verfügbar",
+            "create": "Erstellen"
+        },
+        "fileInput": {
+            "chooseFiles": "Klicken Sie, um Datei(en) auszuwählen oder hierher zu ziehen | Klicken Sie, um eine Datei auszuwählen oder hierher zu ziehen",
+            "sizeLimit": "Größenbeschränkung: {count}MB pro Datei",
+            "uploadingFile": "Ihre Datei wird hochgeladen..."
+        },
+        "cameraUpload": {
+            "allowCameraPermission": "Kamerazugriff erlauben",
+            "allowCameraPermissionDescription": "Sie müssen den Kamerazugriff erlauben, bevor Sie Fotos aufnehmen können. Gehen Sie zu den Browsereinstellungen, um die Kameraerlaubnis für diese Seite zu aktivieren.",
+            "gotIt": "Verstanden!",
+            "cameraDeviceError": "Kameragerätefehler",
+            "cameraDeviceErrorDescription": "Beim Versuch, das Webcam-Gerät zu starten, ist ein unbekannter Fehler aufgetreten.",
+            "goBack": "Zurück"
+        },
+        "signatureInput": {
+            "uploadFileInstead": "Stattdessen Datei hochladen",
+            "clear": "Löschen"
+        },
+        "barcodeInput": {
+            "clickToOpenCamera": "Klicken Sie hier, um die Kamera zu öffnen"
+        },
+        "payment": {
+            "amount_to_pay": "Zu zahlender Betrag",
+            "success": "Zahlung erfolgreich",
+            "name_on_card": "Name auf Karte",
+            "billing_email": "Rechnungs-E-Mail-Adresse",
+            "payment_disclaimer": "Ihre Kreditkarte wird belastet, wenn Sie auf diesen Button klicken. Zahlungen werden sicher über Stripe abgewickelt.",
+            "errors": {
+                "missingFormOrProvider": "Fehlender Formular-Slug oder Anbieter-ID.",
+                "failedAccountDetails": "Stripe-Kontodetails konnten nicht abgerufen werden.",
+                "setupError": "Während der Stripe-Einrichtung ist ein Fehler aufgetreten.",
+                "systemNotReady": "Das Zahlungssystem ist nicht bereit. Bitte warten Sie einen Moment und versuchen Sie es erneut.",
+                "misconfigured": "Zahlungssystem falsch konfiguriert. Bitte aktualisieren und erneut versuchen.",
+                "notFullyReady": "Das Zahlungssystem ist nicht vollständig bereit. Bitte aktualisieren und erneut versuchen.",
+                "paymentRequired": "Schließen Sie die Zahlung ab, bevor Sie fortfahren können.",
+                "nameRequired": "Der Name des Karteninhabers ist erforderlich.",
+                "emailRequired": "Die Rechnungs-E-Mail-Adresse ist erforderlich.",
+                "invalidEmail": "Ungültige Rechnungs-E-Mail-Adresse.",
+                "failedIntent": "Zahlungsabsicht konnte nicht erstellt werden.",
+                "processingFailed": "Zahlungsabwicklung fehlgeschlagen."
+            }
+        },
+        "validation_error": "Validierungsfehler",
+        "validation_error_with_count": "Validierungsfehler ({count} Felder)",
+        "toggle": {
+            "yes": "Ja",
+            "no": "Nein"
+        }
+    }
+} 
