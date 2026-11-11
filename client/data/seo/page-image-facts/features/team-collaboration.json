@@ -1,0 +1,32 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/features/team-collaboration",
+    "cover": false,
+    "entry": {
+      "kicker": "עבודת צוות",
+      "headline": "סביבת עבודה משותפת, עם שלושה תפקידים",
+      "visual": {
+        "shot": "/img/product/feature-team-collaboration-he.jpg",
+        "alt": "חברי סביבת העבודה: שלושה אנשים בתפקידים מנהל, חבר וקריאה בלבד",
+        "crop": [
+          330,
+          108,
+          855,
+          452
+        ]
+      }
+    },
+    "names": []
+  },
+  "drawn": {
+    "kicker": "עבודת צוות",
+    "headline": "סביבת עבודה משותפת, עם שלושה תפקידים"
+  },
+  "lines": {
+    "headline": [
+      "סביבת עבודה משותפת,",
+      "עם שלושה תפקידים"
+    ]
+  }
+}

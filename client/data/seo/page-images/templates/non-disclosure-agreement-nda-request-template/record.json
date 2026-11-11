@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "path": "/templates/non-disclosure-agreement-nda-request-template",
+  "inputs": {
+    "content": "cb7dda24938f",
+    "page": "129765ff6152",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/templates/non-disclosure-agreement-nda-request-template.ea3687bf070f.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 65491,
+    "sourceType": "composite",
+    "alt": "טופס הסכם סודיות (NDA). תבנית ב-Formy, עם צילום מסך של הטופס בטלפון.",
+    "previous": [
+      {
+        "src": "/img/og/templates/non-disclosure-agreement-nda-request-template.4401dc2992df.jpg",
+        "bytes": 67159,
+        "until": "2027-05-08"
+      }
+    ]
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "טופס בקשת הסכם סודיות (NDA), עם השדות שם החברה או הארגון, תפקיד, מטרת ההסכם, תאריך תחילה מבוקש ועוד",
+      "caption": "כך נראה \"טופס בקשת הסכם סודיות (NDA)\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/non-disclosure-agreement-nda-request-template-phone-390.02ca876c3416.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 16302
+        },
+        {
+          "src": "/img/figures/templates/non-disclosure-agreement-nda-request-template-phone-390.5e4a076da6f0.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 25550
+        },
+        {
+          "src": "/img/figures/templates/non-disclosure-agreement-nda-request-template-phone-780.23e280a6c37b.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 25631
+        },
+        {
+          "src": "/img/figures/templates/non-disclosure-agreement-nda-request-template-phone-780.584e1de44fd0.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 50920
+        }
+      ]
+    }
+  ]
+}

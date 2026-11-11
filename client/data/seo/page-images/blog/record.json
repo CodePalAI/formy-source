@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/blog",
+  "inputs": {
+    "content": "6024e9d130db",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/blog/index.847c51f12a16.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 43689,
+    "sourceType": "digitalCreation",
+    "alt": "מדריכים לטפסים ולחתימה דיגיטלית. סקרים, טפסי ממשלה כמו טופס 101, הצהרות בריאות והרשמה לאירועים. הבלוג של Formy."
+  },
+  "figures": []
+}

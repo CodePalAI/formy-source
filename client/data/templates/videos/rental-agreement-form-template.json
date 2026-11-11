@@ -1,0 +1,98 @@
+{
+  "schema": 1,
+  "slug": "rental-agreement-form-template",
+  "version": "755b6950",
+  "recordedAt": "2026-10-19T14:20:02.301Z",
+  "uploadDate": "2026-10-16",
+  "title": "חוזה שכירות דיגיטלי: ממלאים, חותמים בטלפון ומורידים PDF",
+  "description": "סרטון קצר על תבנית חוזה השכירות של Formy: פרטי המשכיר, השוכר והנכס, תקופה ודמי שכירות, פיקדון ובטוחות, תשלומים נלווים, שתי חתימות בטלפון אחד ו-PDF חתום.",
+  "duration": 46.8,
+  "width": 1280,
+  "height": 720,
+  "media": {
+    "video": "rental-agreement-form-template.755b6950.mp4",
+    "poster": {
+      "jpg": "rental-agreement-form-template.755b6950.jpg",
+      "webp": "rental-agreement-form-template.755b6950.webp",
+      "avif": "rental-agreement-form-template.755b6950.avif"
+    },
+    "captions": "rental-agreement-form-template.755b6950.he.vtt",
+    "bytes": {
+      "video": 3883672,
+      "jpg": 67333,
+      "webp": 28372,
+      "avif": 18640,
+      "captions": 948
+    }
+  },
+  "portrait": null,
+  "chapters": [
+    {
+      "start": 0,
+      "title": "מה זה חוזה שכירות"
+    },
+    {
+      "start": 23.27,
+      "title": "חותמים בטלפון אחד"
+    },
+    {
+      "start": 36.5,
+      "title": "מה מקבלים"
+    }
+  ],
+  "cues": [
+    {
+      "start": 1.67,
+      "end": 7.7,
+      "text": "חוזה שכירות הוא ההסכם בין המשכיר לשוכר: איזה נכס, לכמה זמן ובכמה."
+    },
+    {
+      "start": 8.2,
+      "end": 12.13,
+      "text": "פרטי המשכיר והשוכר, הנכס ומטרת השכירות."
+    },
+    {
+      "start": 12.63,
+      "end": 17.3,
+      "text": "תאריכי השכירות, דמי השכירות, אופן התשלום והפיקדון."
+    },
+    {
+      "start": 17.8,
+      "end": 22.93,
+      "text": "וגם הבטוחות, ותשלומים נלווים כמו ארנונה וועד בית."
+    },
+    {
+      "start": 23.73,
+      "end": 28.4,
+      "text": "בפגישה ממלאים יחד בטלפון אחד, ומסמנים את הבטוחות."
+    },
+    {
+      "start": 28.9,
+      "end": 32.8,
+      "text": "המשכיר מסכים לחתימה אלקטרונית, וחותם באצבע."
+    },
+    {
+      "start": 33.3,
+      "end": 36,
+      "text": "גם השוכר חותם, באותו טלפון."
+    },
+    {
+      "start": 36.67,
+      "end": 40.9,
+      "text": "שולחים, ומורידים את חוזה השכירות החתום כקובץ PDF."
+    }
+  ],
+  "placement": "after-preview",
+  "youtubeId": "Wvb7is2SXc4",
+  "placements": [
+    {
+      "where": "/templates/rental-agreement-form-template (own page, TemplateVideo slot)",
+      "status": "added",
+      "format": "16:9",
+      "slot": "after-preview",
+      "owner": "worker (videos/<slug>.json) + central TemplateVideo",
+      "reason": "Primary placement: the page whose searcher is choosing a rental-contract template. The video sits right after the live form preview: the searcher wants the template itself, so the H1, the intro, the use-template CTA and the preview stay first. The video then shows what the preview cannot: filling it together and two signatures on one phone, then the signed PDF. It is not the LCP element (lazy poster, preload none) and keeps CLS at 0 (aspect-ratio frame). This matches the series (car-sale, form-116, form-1346, form-501 are all after-preview). The page gets the 16:9 only (portrait: null, orchestrator ruling 02:26)."
+    }
+  ],
+  "screenOnly": true
+}

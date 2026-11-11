@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "path": "/templates/event-sponsorship-proposal-form-template",
+  "inputs": {
+    "content": "c93bb5a707d4",
+    "page": "7363d68570b1",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/templates/event-sponsorship-proposal-form-template.96ba16ba4985.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 62813,
+    "sourceType": "composite",
+    "alt": "טופס הצעת חסות לאירוע. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון."
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "טופס הצעת חסות לאירוע, עם השדות שם האירוע, תאריך האירוע, מיקום האירוע, תיאור האירוע ועוד",
+      "caption": "כך נראה \"טופס הצעת חסות לאירוע\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/event-sponsorship-proposal-form-template-phone-390.82ffb8eaf601.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 13935
+        },
+        {
+          "src": "/img/figures/templates/event-sponsorship-proposal-form-template-phone-390.558065245da2.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 21510
+        },
+        {
+          "src": "/img/figures/templates/event-sponsorship-proposal-form-template-phone-780.5c34f6cbb5bc.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 23081
+        },
+        {
+          "src": "/img/figures/templates/event-sponsorship-proposal-form-template-phone-780.1c2cf501a49b.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 43326
+        }
+      ]
+    }
+  ]
+}

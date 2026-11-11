@@ -1,0 +1,53 @@
+{
+    "key": "lifecycle.user-registered",
+    "name": "ברוכים הבאים",
+    "description": "נשלח מיד עם ההרשמה, גם בשעות הערב. מי שכבר יצר טופס עד שההודעה יוצאת (למשל כשהיא נדחתה בגלל שבת) מקבל גרסה מותאמת: קישור לטפסים שלו במקום \"יצירת הטופס הראשון\", ובלי טיפים שכבר ביצע. מחליף את תרחיש user_registered ב-Make.com.",
+    "category": "lifecycle",
+    "trigger_key": "user.registered",
+    "body_format": "blocks",
+    "default_locale": "he",
+    "from_name": null,
+    "from_email": null,
+    "reply_to": null,
+    "is_system": true,
+    "content": {
+        "he": {
+            "subject": "{{ user.first_name }}, ברוכים הבאים לפורמי!",
+            "preheader": "{% if user.has_forms %}הטופס הראשון כבר מוכן — הנה מה שכדאי לעשות איתו{% else %}כמה דקות וכבר יש לכם טופס ראשון{% endif %}",
+            "blocks": [
+                {
+                    "type": "heading",
+                    "text": "שמחים שהצטרפת, {{ user.first_name }}"
+                },
+                {
+                    "type": "paragraph",
+                    "text": "ברוכים הבאים לפורמי - הפלטפורמה המובילה בישראל ליצירת טפסים וחתימות דיגיטליות.\n{% if user.has_forms %}ראינו שכבר יצרתם את הטופס הראשון שלכם — התחלה מצוינת.{% else %}אם לא עשיתם זאת עדיין, אתם מוזמנים ליצור את הטופס הראשון שלכם במערכת.{% endif %}"
+                },
+                {
+                    "type": "button",
+                    "text": "{% if user.has_forms %}לטפסים שלי{% else %}יצירת הטופס הראשון{% endif %}",
+                    "url": "{{ app.url }}{% if user.has_forms %}/home{% else %}/forms/create{% endif %}"
+                },
+                {
+                    "type": "paragraph",
+                    "text": "{% if user.has_forms and user.has_email_notification %}ועוד דבר אחד שכדאי לנסות:{% elsif user.has_forms or user.has_email_notification %}שני דברים שכדאי לנסות:{% else %}שלושה דברים שכדאי לנסות:{% endif %}"
+                },
+                {
+                    "type": "list",
+                    "items": [
+                        "{% unless user.has_forms %}לבחור תבנית מוכנה במקום להתחיל מדף ריק{% endunless %}",
+                        "{% unless user.has_email_notification %}לחבר התראה במייל כדי לדעת על כל תשובה{% endunless %}",
+                        "לשתף את הקישור בוואטסאפ — הטופס מותאם לנייד"
+                    ]
+                },
+                {
+                    "type": "divider"
+                },
+                {
+                    "type": "paragraph",
+                    "text": "כדי להפסיק לקבל עדכונים מסוג זה אפשר <a href=\"{{ unsubscribe_url }}\">להסיר את הכתובת מהרשימה</a> או <a href=\"{{ preferences_url }}\">לעדכן את העדפות הדיוור</a>."
+                }
+            ]
+        }
+    }
+}

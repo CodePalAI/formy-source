@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/templates",
+  "inputs": {
+    "content": "b657dbc81ef6",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/templates/index.56fc9360e629.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 95717,
+    "sourceType": "composite",
+    "alt": "מאגר תבניות טפסים לפי סוג ותחום. אוסף תבניות של Formy, עם שלוש תבניות בטלפון: \"נספח הארכת חוזה שכירות\", \"הסכם שירות ותחזוקה תקופתית\" ו\"בקשה לעיון, תיקון או מחיקה של מידע אישי\"."
+  },
+  "figures": []
+}

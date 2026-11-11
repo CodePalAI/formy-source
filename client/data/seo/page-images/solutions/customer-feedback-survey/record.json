@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/solutions/customer-feedback-survey",
+  "inputs": {
+    "content": "a3b32ccf1f3f",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/solutions/customer-feedback-survey.9fbe05b83275.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 80810,
+    "sourceType": "composite",
+    "alt": "סקר שביעות רצון עם CSAT ו-NPS. פתרון של Formy, עם שתי תבניות בטלפון: \"טופס משוב לקוחות וסקר שביעות רצון\" ו\"סקר משוב על מוצר והערכת פיצ'רים\"."
+  },
+  "figures": []
+}

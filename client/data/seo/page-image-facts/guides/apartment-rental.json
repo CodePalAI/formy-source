@@ -1,0 +1,27 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/guides/apartment-rental",
+    "cover": false,
+    "entry": {
+      "kicker": "מדריך",
+      "headline": "השכרת דירה בחתימה דיגיטלית",
+      "visual": {
+        "phone": "/templates/rental-agreement-form-template"
+      }
+    },
+    "names": [
+      "חוזה שכירות"
+    ]
+  },
+  "drawn": {
+    "kicker": "מדריך",
+    "headline": "השכרת דירה בחתימה דיגיטלית"
+  },
+  "lines": {
+    "headline": [
+      "השכרת דירה",
+      "בחתימה דיגיטלית"
+    ]
+  }
+}

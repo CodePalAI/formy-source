@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "path": "/blog/form-1514-explained",
+  "inputs": {
+    "content": "f74c75f0af37",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/blog/form-1514-explained.2fa996e25803.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 48219,
+    "sourceType": "digitalCreation",
+    "alt": "טופס 1514: אישור המעסיק לדמי אבטלה. המעסיק ממלא וחותם על תקופת ההעסקה והשכר, והעובד מצרף אותו לתביעה. מדריך בבלוג של Formy."
+  },
+  "figures": [
+    {
+      "id": "cover",
+      "alt": "טופס 1514: אישור המעסיק לדמי אבטלה. המעסיק ממלא וחותם על תקופת ההעסקה והשכר, והעובד מצרף אותו לתביעה. מדריך בבלוג של Formy.",
+      "width": 1200,
+      "height": 630,
+      "sourceType": "digitalCreation",
+      "files": [
+        {
+          "src": "/img/figures/blog/form-1514-explained-cover-480.8630d02dc1ff.avif",
+          "type": "image/avif",
+          "width": 480,
+          "height": 252,
+          "bytes": 6504
+        },
+        {
+          "src": "/img/figures/blog/form-1514-explained-cover-480.ce457ce23356.webp",
+          "type": "image/webp",
+          "width": 480,
+          "height": 252,
+          "bytes": 11274
+        },
+        {
+          "src": "/img/figures/blog/form-1514-explained-cover-800.781ad93c5308.avif",
+          "type": "image/avif",
+          "width": 800,
+          "height": 420,
+          "bytes": 10256
+        },
+        {
+          "src": "/img/figures/blog/form-1514-explained-cover-800.315db8b0b2d2.webp",
+          "type": "image/webp",
+          "width": 800,
+          "height": 420,
+          "bytes": 19106
+        },
+        {
+          "src": "/img/figures/blog/form-1514-explained-cover-1200.4ceb50e67fbe.avif",
+          "type": "image/avif",
+          "width": 1200,
+          "height": 630,
+          "bytes": 12547
+        },
+        {
+          "src": "/img/figures/blog/form-1514-explained-cover-1200.940306640732.webp",
+          "type": "image/webp",
+          "width": 1200,
+          "height": 630,
+          "bytes": 29870
+        }
+      ]
+    }
+  ]
+}

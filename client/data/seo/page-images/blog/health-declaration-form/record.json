@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "path": "/blog/health-declaration-form",
+  "inputs": {
+    "content": "94577290786e",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/blog/health-declaration-form.c58203147b31.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 88282,
+    "sourceType": "composite",
+    "alt": "טופס הצהרת בריאות דיגיטלי. מדריך בבלוג של Formy, עם שתי תבניות בטלפון: \"הצהרת בריאות למתאמן בחדר כושר\" ו\"הצהרת בריאות לחוגים, קייטנות ואירועים\"."
+  },
+  "figures": [
+    {
+      "id": "cover",
+      "alt": "טופס הצהרת בריאות דיגיטלי. מדריך בבלוג של Formy, עם שתי תבניות בטלפון: \"הצהרת בריאות למתאמן בחדר כושר\" ו\"הצהרת בריאות לחוגים, קייטנות ואירועים\".",
+      "width": 1200,
+      "height": 630,
+      "sourceType": "composite",
+      "files": [
+        {
+          "src": "/img/figures/blog/health-declaration-form-cover-480.4ac4973debfa.avif",
+          "type": "image/avif",
+          "width": 480,
+          "height": 252,
+          "bytes": 9743
+        },
+        {
+          "src": "/img/figures/blog/health-declaration-form-cover-480.b12e2b97a6d2.webp",
+          "type": "image/webp",
+          "width": 480,
+          "height": 252,
+          "bytes": 13770
+        },
+        {
+          "src": "/img/figures/blog/health-declaration-form-cover-800.fca41ac9f570.avif",
+          "type": "image/avif",
+          "width": 800,
+          "height": 420,
+          "bytes": 19598
+        },
+        {
+          "src": "/img/figures/blog/health-declaration-form-cover-800.28666a69103e.webp",
+          "type": "image/webp",
+          "width": 800,
+          "height": 420,
+          "bytes": 28638
+        },
+        {
+          "src": "/img/figures/blog/health-declaration-form-cover-1200.3f07737b5a3e.avif",
+          "type": "image/avif",
+          "width": 1200,
+          "height": 630,
+          "bytes": 30969
+        },
+        {
+          "src": "/img/figures/blog/health-declaration-form-cover-1200.6933611cc463.webp",
+          "type": "image/webp",
+          "width": 1200,
+          "height": 630,
+          "bytes": 50440
+        }
+      ]
+    }
+  ]
+}

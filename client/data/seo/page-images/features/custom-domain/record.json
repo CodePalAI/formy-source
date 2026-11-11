@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/features/custom-domain",
+  "inputs": {
+    "content": "3a645d18fafc",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/features/custom-domain.48c8f775f2ae.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 45355,
+    "sourceType": "digitalCreation",
+    "alt": "דומיין מותאם לטפסים: זמינות ותנאי חיבור. מה צריך כדי לחבר דומיין, ואיך בודקים DNS ו-HTTPS לפני שמשתפים. יכולת של Formy."
+  },
+  "figures": []
+}

@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "path": "/blog/freelancer-vs-employee-contract",
+  "inputs": {
+    "content": "83791abca648",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/blog/freelancer-vs-employee-contract.fc38688ea67c.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 64288,
+    "sourceType": "composite",
+    "alt": "הסכם עבודה עם חשבונית: עצמאי מול שכיר. מדריך בבלוג של Formy, עם צילום מסך של התבנית \"הסכם התקשרות למתן שירותים\" בטלפון."
+  },
+  "figures": [
+    {
+      "id": "cover",
+      "alt": "הסכם עבודה עם חשבונית: עצמאי מול שכיר. מדריך בבלוג של Formy, עם צילום מסך של התבנית \"הסכם התקשרות למתן שירותים\" בטלפון.",
+      "width": 1200,
+      "height": 630,
+      "sourceType": "composite",
+      "files": [
+        {
+          "src": "/img/figures/blog/freelancer-vs-employee-contract-cover-480.ab4253271c07.avif",
+          "type": "image/avif",
+          "width": 480,
+          "height": 252,
+          "bytes": 7305
+        },
+        {
+          "src": "/img/figures/blog/freelancer-vs-employee-contract-cover-480.9f12e548112c.webp",
+          "type": "image/webp",
+          "width": 480,
+          "height": 252,
+          "bytes": 11218
+        },
+        {
+          "src": "/img/figures/blog/freelancer-vs-employee-contract-cover-800.e7908ec687ac.avif",
+          "type": "image/avif",
+          "width": 800,
+          "height": 420,
+          "bytes": 12219
+        },
+        {
+          "src": "/img/figures/blog/freelancer-vs-employee-contract-cover-800.87b33db49d99.webp",
+          "type": "image/webp",
+          "width": 800,
+          "height": 420,
+          "bytes": 20182
+        },
+        {
+          "src": "/img/figures/blog/freelancer-vs-employee-contract-cover-1200.12cbcff372ac.avif",
+          "type": "image/avif",
+          "width": 1200,
+          "height": 630,
+          "bytes": 16820
+        },
+        {
+          "src": "/img/figures/blog/freelancer-vs-employee-contract-cover-1200.cfee30ce5b4e.webp",
+          "type": "image/webp",
+          "width": 1200,
+          "height": 630,
+          "bytes": 32238
+        }
+      ]
+    }
+  ]
+}

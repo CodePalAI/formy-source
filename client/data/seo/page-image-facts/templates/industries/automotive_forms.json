@@ -1,0 +1,33 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/templates/industries/automotive_forms",
+    "cover": false,
+    "entry": {
+      "kicker": "תבניות",
+      "headline": "טפסי רכב למוסכים, סוכנויות וצי רכב",
+      "visual": {
+        "phones": [
+          "/templates/vehicle-inspection-checklist-form-template",
+          "/templates/vehicle-handover-form-template",
+          "/templates/car-sale-agreement-form-template"
+        ]
+      }
+    },
+    "names": [
+      "טופס בדיקת רכב",
+      "טופס מסירה והחזרת רכב",
+      "זיכרון דברים למכירת רכב"
+    ]
+  },
+  "drawn": {
+    "kicker": "תבניות",
+    "headline": "טפסי רכב למוסכים, סוכנויות וצי רכב"
+  },
+  "lines": {
+    "headline": [
+      "טפסי רכב למוסכים,",
+      "סוכנויות וצי רכב"
+    ]
+  }
+}

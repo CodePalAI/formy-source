@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "path": "/blog/contact-form-guide",
+  "inputs": {
+    "content": "e2e5ff7538e1",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/blog/contact-form-guide.dafd131e33f7.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 66088,
+    "sourceType": "composite",
+    "alt": "טופס יצירת קשר לאתר שמביא פניות. מדריך בבלוג של Formy, עם צילום מסך של התבנית \"טופס פנייה לתמיכה ולבירורים\" בטלפון."
+  },
+  "figures": [
+    {
+      "id": "cover",
+      "alt": "טופס יצירת קשר לאתר שמביא פניות. מדריך בבלוג של Formy, עם צילום מסך של התבנית \"טופס פנייה לתמיכה ולבירורים\" בטלפון.",
+      "width": 1200,
+      "height": 630,
+      "sourceType": "composite",
+      "files": [
+        {
+          "src": "/img/figures/blog/contact-form-guide-cover-480.146d30217a8f.avif",
+          "type": "image/avif",
+          "width": 480,
+          "height": 252,
+          "bytes": 7916
+        },
+        {
+          "src": "/img/figures/blog/contact-form-guide-cover-480.52e332019b6a.webp",
+          "type": "image/webp",
+          "width": 480,
+          "height": 252,
+          "bytes": 11888
+        },
+        {
+          "src": "/img/figures/blog/contact-form-guide-cover-800.f04dc350d3d9.avif",
+          "type": "image/avif",
+          "width": 800,
+          "height": 420,
+          "bytes": 13430
+        },
+        {
+          "src": "/img/figures/blog/contact-form-guide-cover-800.9331a1f5b37a.webp",
+          "type": "image/webp",
+          "width": 800,
+          "height": 420,
+          "bytes": 21322
+        },
+        {
+          "src": "/img/figures/blog/contact-form-guide-cover-1200.40acafb0deb3.avif",
+          "type": "image/avif",
+          "width": 1200,
+          "height": 630,
+          "bytes": 17566
+        },
+        {
+          "src": "/img/figures/blog/contact-form-guide-cover-1200.075abbd95e35.webp",
+          "type": "image/webp",
+          "width": 1200,
+          "height": 630,
+          "bytes": 34080
+        }
+      ]
+    }
+  ]
+}

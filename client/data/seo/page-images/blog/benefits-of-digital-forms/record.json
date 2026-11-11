@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "path": "/blog/benefits-of-digital-forms",
+  "inputs": {
+    "content": "79abe14fa235",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/blog/benefits-of-digital-forms.6534bc2b7675.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 42506,
+    "sourceType": "digitalCreation",
+    "alt": "מה באמת משתנה כשעוזבים את הנייר. פחות טעויות, אוטומציה, ארכוב, ומתי טופס נייר עדיין עדיף. מדריך בבלוג של Formy."
+  },
+  "figures": [
+    {
+      "id": "cover",
+      "alt": "מה באמת משתנה כשעוזבים את הנייר. פחות טעויות, אוטומציה, ארכוב, ומתי טופס נייר עדיין עדיף. מדריך בבלוג של Formy.",
+      "width": 1200,
+      "height": 630,
+      "sourceType": "digitalCreation",
+      "files": [
+        {
+          "src": "/img/figures/blog/benefits-of-digital-forms-cover-480.0e9cd9769c52.avif",
+          "type": "image/avif",
+          "width": 480,
+          "height": 252,
+          "bytes": 5684
+        },
+        {
+          "src": "/img/figures/blog/benefits-of-digital-forms-cover-480.5c20749db8cb.webp",
+          "type": "image/webp",
+          "width": 480,
+          "height": 252,
+          "bytes": 9798
+        },
+        {
+          "src": "/img/figures/blog/benefits-of-digital-forms-cover-800.369597182225.avif",
+          "type": "image/avif",
+          "width": 800,
+          "height": 420,
+          "bytes": 9496
+        },
+        {
+          "src": "/img/figures/blog/benefits-of-digital-forms-cover-800.d4182c795f4d.webp",
+          "type": "image/webp",
+          "width": 800,
+          "height": 420,
+          "bytes": 16576
+        },
+        {
+          "src": "/img/figures/blog/benefits-of-digital-forms-cover-1200.38d94b71b63e.avif",
+          "type": "image/avif",
+          "width": 1200,
+          "height": 630,
+          "bytes": 10788
+        },
+        {
+          "src": "/img/figures/blog/benefits-of-digital-forms-cover-1200.06590d589b75.webp",
+          "type": "image/webp",
+          "width": 1200,
+          "height": 630,
+          "bytes": 25862
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/features/morning-integration",
+  "inputs": {
+    "content": "ebea9841ee9f",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/features/morning-integration.39f9728d2059.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 48080,
+    "sourceType": "digitalCreation",
+    "alt": "מסמך במורנינג מכל תגובה שעומדת בתנאים. הצעת מחיר, חשבון עסקה או חשבונית מס. מתחברים באישור מייל ממורנינג. יכולת של Formy."
+  },
+  "figures": []
+}

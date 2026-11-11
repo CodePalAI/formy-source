@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "path": "/blog/open-ended-survey-questions",
+  "inputs": {
+    "content": "1eaba0ce9ab3",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/blog/open-ended-survey-questions.c745f01b6bb7.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 44503,
+    "sourceType": "digitalCreation",
+    "alt": "שאלות פתוחות בסקר ואיך מנתחים תשובות. מתי עדיפה שאלה פתוחה, איך מנסחים אותה, ודוגמאות לפי סוג הסקר. מדריך בבלוג של Formy."
+  },
+  "figures": [
+    {
+      "id": "cover",
+      "alt": "שאלות פתוחות בסקר ואיך מנתחים תשובות. מתי עדיפה שאלה פתוחה, איך מנסחים אותה, ודוגמאות לפי סוג הסקר. מדריך בבלוג של Formy.",
+      "width": 1200,
+      "height": 630,
+      "sourceType": "digitalCreation",
+      "files": [
+        {
+          "src": "/img/figures/blog/open-ended-survey-questions-cover-480.fe714ba744f3.avif",
+          "type": "image/avif",
+          "width": 480,
+          "height": 252,
+          "bytes": 6087
+        },
+        {
+          "src": "/img/figures/blog/open-ended-survey-questions-cover-480.4d8383212f22.webp",
+          "type": "image/webp",
+          "width": 480,
+          "height": 252,
+          "bytes": 10274
+        },
+        {
+          "src": "/img/figures/blog/open-ended-survey-questions-cover-800.ecbda93bcce1.avif",
+          "type": "image/avif",
+          "width": 800,
+          "height": 420,
+          "bytes": 9819
+        },
+        {
+          "src": "/img/figures/blog/open-ended-survey-questions-cover-800.a1e7cdafcfc7.webp",
+          "type": "image/webp",
+          "width": 800,
+          "height": 420,
+          "bytes": 17302
+        },
+        {
+          "src": "/img/figures/blog/open-ended-survey-questions-cover-1200.1fb7a99b5219.avif",
+          "type": "image/avif",
+          "width": 1200,
+          "height": 630,
+          "bytes": 11361
+        },
+        {
+          "src": "/img/figures/blog/open-ended-survey-questions-cover-1200.f1588cdf79bf.webp",
+          "type": "image/webp",
+          "width": 1200,
+          "height": 630,
+          "bytes": 26920
+        }
+      ]
+    }
+  ]
+}

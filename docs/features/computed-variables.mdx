@@ -1,0 +1,216 @@
+---
+title: "Computed Variables"
+description: "Calculate a value from the answers a respondent has already given — a total, an elapsed time, or a quiz score — and act on it with logic."
+---
+
+A **computed** field holds a number the form works out for itself. It is never
+answered directly: it reads other fields, evaluates a formula, and stores the
+result alongside the submission.
+
+<Info>
+Computed fields are gated behind the `FORMY_COMPUTED_FIELDS` flag. The block
+stays authorable when the flag is off, but no values are written.
+</Info>
+
+## Building the calculation
+
+In number mode, a computed field is authored as a **calculation**: what to do
+(sum, difference, average, product or negate a field) and which fields to do it
+over. Choose the calculation first, then use **add field to calculation**.
+The panel lists the selected fields by name, one per row,
+with the operator in the gutter — there is no formula to read or type.
+
+You can change the calculation before adding all its fields. Removing a source
+to replace it keeps the selected operation while you work, so a negative amount
+does not unexpectedly become positive. If there are no suitable source fields
+yet, add a number field or a question with scored options first; fixed-value
+formulas can be entered under **advanced options**.
+
+Each formula has a **1,024-character limit**, including field references.
+Choices that would exceed it are disabled or explained without replacing your
+current calculation. For a large form, split the work into intermediate
+computed fields and reference their results in a final calculation. An existing
+overlong formula can still be shortened one field at a time.
+
+Underneath, the calculation is still stored as a formula referencing fields by
+id, and you can open it under **advanced options** at any time. A formula the
+guided panel cannot express — one mixing operators, or using literals and
+parentheses of its own — opens directly in the raw editor instead, and supports
+`+ - * / ( )` and unary minus:
+
+```
+{subtotal} + {tax}
+({price} * {quantity}) * 0.85
+```
+
+Write multiplication explicitly, such as `2 * ({amount})`. Missing operators,
+extra decimal points and unfinished expressions are rejected rather than
+interpreted as a different calculation.
+
+The raw editor also accepts these functions, and no others: `ABS(x)`,
+`CEIL(x)`, `FLOOR(x)`, `ROUND(x)` or `ROUND(x, decimals)` (half away from zero,
+0–10 decimals), `MIN(a, …)`, `MAX(a, …)`, and the date functions `MONTH`,
+`YEAR` and `DAY` described below. There is no `IF`, comparison or text function,
+and no `%`: write 18% VAT as `{amount} * 1.18`. A conditional amount is built
+from option scores of 0 and 1 (see [Scoring a questionnaire](#scoring-a-questionnaire)),
+for example `{price} * {client_type}`.
+
+A form evaluates up to 50 computed fields, item-list children included; above
+that, none of them is evaluated. Computed fields may read each other in a chain
+up to 16 deep.
+
+Three rules are worth knowing up front:
+
+- **A missing reference blanks the whole result.** If any field the formula
+  reads has not been answered, the computed field stays empty rather than
+  treating the gap as a zero. A half-finished form therefore shows nothing
+  instead of a misleadingly low number.
+- **The server always recalculates.** A value posted by a client for a computed
+  field is discarded. Each submission also stores a hash of the formulas (and
+  score tables) it was evaluated against, so a form edited later cannot
+  retroactively rewrite stored values.
+- **Only the answers the response keeps are counted.** An answer to a question
+  the respondent's own choices hid, or on a page their route jumped past, is
+  not stored, and no total counts it: what the respondent sees before
+  submitting is what is stored. See
+  [Conditional Logic](/features/conditional-logic#answers-to-questions-that-were-hidden-again).
+
+## Time difference mode
+
+Instead of a formula, a computed field can subtract two `date` fields and show
+the elapsed time in words (`3 שעות ו-30 דקות`), as a clock value, or in minutes.
+The stored value is always canonical **seconds**, so changing the display format
+never invalidates historical submissions.
+
+## Month, year or day from a date
+
+Choose **month, year or day from a date**, select the source date field, and
+pick the part you need. For an invoice-month column, select the **invoice
+date**, not the submission date.
+
+| Part | Example for `2026-09-09` | Formula |
+| --- | --- | --- |
+| Month | `9` | `MONTH({invoice_date})` |
+| Year | `2026` | `YEAR({invoice_date})` |
+| Day of month | `9` | `DAY({invoice_date})` |
+
+The browser and server use the calendar date as entered, without converting it
+to a different timezone. `2026-03-01T00:01:00+03:00` therefore produces month
+`3`, not `2`. Blank or invalid dates leave the result empty; clearing the source
+clears its calculated result. A date range uses its start date. A time-only
+field has no calendar month, year or day and cannot be selected here.
+
+The advanced formula editor also supports these functions, for example
+`YEAR({invoice_date}) * 100 + MONTH({invoice_date})`.
+
+## Hidden calculations inside an item list
+
+Add a calculated child in a [repeatable group](/features/repeatable-groups).
+Its field picker offers both the current item's fields and response-level
+fields. A reference to a sibling always means **this item**, never the previous
+or next item.
+
+For a hidden negative reporting amount, name the child `סכום לדוח`, choose
+**negate a field**, select the item's amount, and enable **hide from respondents**.
+With a sibling ID of `amount`, the stored formula is `-{amount}`. Entering
+`100` produces the numeric result `-100`.
+
+Hidden results are saved and included in item-row Sheets output. Calculations
+are recomputed by the server even if a client posts a forged value. Empty items
+do not become real items merely because a formula yields a value. Missing
+references and cyclic calculations stay blank instead of using stale results.
+
+Item-row Sheets columns retain numeric results, including hidden calculations;
+duration results remain seconds. Human-readable response summaries can still
+use duration formatting and display templates. Editing a saved response updates
+Formy's calculated values, but does not rewrite rows already delivered to
+Sheets.
+
+If an entire item list is removed from the form, its previously stored answers
+and labels remain read-only history when the response is edited. Values sent
+by a client for that removed list cannot replace the archived answers.
+
+## Scoring a questionnaire
+
+A `בחירה` (`select`) or multi-select question can give each answer a number of
+points, which a computed field then totals. This is how a quiz, an assessment,
+or a "what type are you" questionnaire is built.
+
+### 1. Give the answers points
+
+In the question's settings, under its list of answers, turn on **scoring**. A
+compact table appears with one box per answer, pre-filled `1, 2, 3, …` in the
+order the answers are listed — the scale most questionnaires use. Overwrite any
+box you want to price differently.
+
+- Points may be **zero, negative** (a penalty answer) or **fractional**.
+- An empty box counts as **0**.
+- On a **multi-select**, every ticked answer adds its points together.
+- The respondent never sees the points; the answer keeps its own wording
+  everywhere — in the results table, notification emails, exports and the PDF.
+
+Under the table, the editor shows the span this one question contributes, so you
+can see the range you are building towards.
+
+### 2. Total the questions
+
+Add a **computed** field. In number mode it offers a one-click **sum all scored
+questions** button, which builds the calculation for you. The button reappears
+whenever a scored question is missing from it, and adds only the missing ones,
+so a question can never be counted twice. Once the calculation covers every
+scored question, the panel collapses it to a single line — *all 12 scored
+questions in this form* — rather than listing twelve sentences.
+
+The panel also tells you the range of the scored questions actually included
+in the sum — for twelve questions scored 1–4, `12` to `48`. Summing only two
+of them shows `2` to `8`; unrelated questions do not change this range.
+
+### 3. Show a different result per band
+
+With the total in place, the computed field offers **add a result for each score
+range**. It splits the reachable total into three ranges to start with, and
+writes one paragraph block per range, each hidden until the total falls inside
+it.
+
+Automatic bands use whole-number points and are offered for sums of scored
+questions, not for subtraction, negation, products, averages, mixed formulas,
+or fractional scores. For those calculations, edit the visibility conditions
+on result text blocks directly. Fractional scores still calculate normally.
+Changing the formula does not delete any result blocks you already created.
+
+From then on the ranges are edited as a ladder in the same panel:
+
+- **Add a range.** The widest range is split in half, so the new one always has
+  room. The button stops offering itself once every single point has its own
+  range.
+- **Move a boundary.** Each row has one box: the highest score in that range.
+  The range below it follows automatically, so the ladder can never develop a
+  gap or an overlap. A value outside what the neighbouring ranges allow is
+  clamped rather than rejected.
+- **Delete a range.** It is absorbed by the range above it, and the paragraph
+  block goes with it — so deletion asks first.
+
+The outermost bounds are deliberately left open (`≤ 24`, then `> 24 and ≤ 36`,
+then `> 36`), so re-pricing an answer later can never push a total past the ends
+of the ladder. Each row also links straight to its paragraph so you can write
+the wording without hunting for the block in the form.
+
+The ladder is read back out of the blocks themselves, not from any hidden
+marker: ranges you built by hand in the logic editor show up here too, and stay
+editable.
+
+You can also reference the total in ordinary logic anywhere else in the form —
+to require an extra question above a threshold, for example — because a computed
+field is selectable in the conditions editor like any other field.
+
+<Warning>
+Scores travel to the browser inside the public form payload, because the total a
+respondent watches update is calculated client-side. Treat them as visible: a
+scoring key that must stay secret does not belong in a form.
+</Warning>
+
+### Turning scoring off
+
+Scoring is opt-in per question. A question with scoring off resolves the way it
+always did — the formula falls back to reading the first number it finds in the
+answer's wording, which is what forms built before scoring existed rely on.

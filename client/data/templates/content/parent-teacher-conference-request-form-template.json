@@ -1,0 +1,209 @@
+{
+  "schema": 1,
+  "he": {
+    "name": "תבנית לטופס בקשת פגישת הורים-מורים",
+    "short_description": "אפשרו להורים לבקש פגישה עם מחנכת, מחנך או מורה מקצועי דרך טופס ברור שמרכז נושא לשיחה, אופן הפגישה, זמינות ופרטי קשר ומקל על תיאום מסודר מול בית הספר.",
+    "seo_title": "טופס בקשת פגישת הורים-מורים בעברית — תבנית חינם | Formy",
+    "seo_description": "תבנית טופס בקשת פגישת הורים-מורים בעברית: רכזו שם תלמיד, נושא לשיחה, אופן ומועד מועדף במקום אחד. העתיקו, התאימו ושתפו תוך דקות — חינם ומותאם לנייד.",
+    "description": "<h1>טופס בקשת פגישת הורים-מורים — תיאום מסודר בין הבית לבית הספר</h1><p>תבנית זו מיועדת לבתי ספר, מחנכות ומחנכים, מורים מקצועיים, יועצות, רכזי שכבה וצוותי מזכירות שרוצים לתאם פגישות עם הורים בצורה מסודרת, מקצועית וברורה. במקום הודעות מפוזרות בוואטסאפ, פתקים שהולכים לאיבוד וטלפונים שחוזרים שוב ושוב, הטופס מרכז במקום אחד את פרטי ההורה, שם התלמיד או התלמידה, נושא השיחה, אופן הפגישה (פרונטלי, טלפוני או בווידאו) והמועד המועדף — כך שקל לחזור עם זמן מתאים ולהיערך מראש לשיחה אפקטיבית.</p><p>פגישת הורים-מורים היא אחד הרגעים המשפיעים ביותר על הקשר בין הבית לבית הספר, ותקשורת רציפה ומכבדת תורמת להישגים ולתחושת השייכות של התלמיד. טופס בקשה ברור מוריד את חסם הכניסה להורים, מאפשר לבקש פגישה בכל שעה ובכל שפה, ונותן לצוות החינוכי תור מסודר של בקשות עם כל ההקשר הדרוש.</p><h2 id='ptc-what-is'>מה זה טופס בקשת פגישת הורים-מורים</h2><p>טופס בקשת פגישת הורים-מורים הוא טופס דיגיטלי שבו הורה או אפוטרופוס משאיר בקשה לשיחה עם איש צוות חינוכי — מחנכת, מחנך, מורה מקצועי, יועצת או רכז — ומציין את נושא הפגישה, את אופן המפגש, את המועד המועדף ואת פרטי הקשר. במקום לאסוף בקשות בערוצים שונים, הצוות מקבל רשימה אחידה שקל למיין, לתעדף ולחזור אליה בלי לפספס אף פנייה. אפשר לעיין ב<a href='/templates/types/request_forms'>תבניות טפסי בקשה נוספות</a> וב<a href='/templates/types/appointment_forms'>תבניות לקביעת פגישות</a> כדי להשוות אפשרויות.</p><h2 id='ptc-when'>מתי כדאי לשלוח בקשה לפגישה</h2><p>יש כמה חלונות זמן טבעיים שבהם שיחת הורים מתבקשת:</p><ul><li><strong>ימי הורים ושיחות אישיות:</strong> כשבית הספר פותח תיאום פגישות יזום מול כלל ההורים.</li><li><strong>סוף סמסטר וחלוקת תעודות:</strong> בסוף הסמסטר הראשון (לרוב ינואר–פברואר) ובסוף שנת הלימודים, כשמסכמים הישגים והתנהגות.</li><li><strong>שיחת מעקב יזומה:</strong> כשעולה קושי לימודי, חברתי או רגשי וצריך לתאם שיחה במהירות.</li><li><strong>פנייה ביוזמת ההורה:</strong> כשהורה רוצה לעדכן את הצוות, לשתף שינוי במשפחה או להעלות נושא חשוב.</li></ul><h2 id='ptc-fields'>אילו שדות כדאי לכלול בטופס</h2><p>טופס טוב אוסף בדיוק את מה שצריך לתיאום ולהכנה, בלי להעמיס. אלה השדות המומלצים:</p><ul><li><strong>פרטי ההורה:</strong> שם מלא, אימייל וטלפון.</li><li><strong>פרטי התלמיד/ה:</strong> שם, כיתה ושם המחנכת או המורה הרלוונטי.</li><li><strong>נושא הפגישה:</strong> שדה קצר שמסביר במה מדובר, כדי שהצוות יגיע מוכן.</li><li><strong>אופן הפגישה:</strong> פרונטלי בבית הספר, טלפוני או בווידאו.</li><li><strong>מועד מועדף וחלופי:</strong> תאריך ושעה, ועדיף גם מועד גיבוי.</li><li><strong>הערות נוספות:</strong> שפה מועדפת לשיחה, צורך במתורגמן או בקשה לשיחה משותפת עם כמה מורים.</li></ul><p>עם <a href='/features/conditional-logic'>לוגיקה מותנית</a> אפשר להציג שדה קישור לווידאו רק כשנבחרה פגישה מקוונת, ועם <a href='/features/file-upload'>העלאת קבצים</a> לאפשר לצרף מסמך רלוונטי לשיחה.</p><h2 id='ptc-how-to'>איך בונים את הטופס ב-4 שלבים</h2><ol><li><strong>מעתיקים את התבנית:</strong> מתחילים מהתבנית המוכנה ומתאימים שם, לוגו ושפה למסגרת החינוכית.</li><li><strong>מגדירים שדות ומועדים:</strong> בוחרים אילו פרטים לבקש ומגדירים את חלונות השעות הפנויים לשיחה.</li><li><strong>משתפים בקישור או בהטמעה:</strong> שולחים את הקישור להורים במייל, באפליקציה או בוואטסאפ, או <a href='/features/embed-forms'>מטמיעים את הטופס</a> בעמוד הכיתה באתר בית הספר.</li><li><strong>מתאמים ומתעדכנים:</strong> כל בקשה נכנסת לרשימה מסודרת; מחברים <a href='/features/email-notifications'>התראות אימייל</a> כדי לאשר מועד ולשלוח תזכורת.</li></ol><h2 id='ptc-scheduling'>חלונות זמן, משך פגישה ותיאום יעיל</h2><p>תכנון נכון של לוח הזמנים חוסך עומס ומונע המתנות מיותרות. כמה כללי אצבע מהשטח:</p><ul><li><strong>שיחה שגרתית:</strong> 15-30 דקות בדרך כלל מספיקות לעדכון הדדי ולשאלות הורים.</li><li><strong>שיחה ממוקדת:</strong> כשיש נושא מורכב, הקצו 30-60 דקות וקבעו אותה בנפרד מהמקבץ.</li><li><strong>הפסקות ביום הורים:</strong> שלבו הפסקה קצרה כל שעתיים-שלוש כדי לשמור על קשב.</li><li><strong>מועד גיבוי:</strong> בקשת מועד חלופי כבר בטופס מצמצמת התכתבויות חוזרות.</li></ul><figure style='margin:16px 0' dir='rtl'><figcaption style='font-weight:600;color:#0f172a;margin-bottom:10px'>מסלול תיאום פגישה מקצה לקצה</figcaption><div style='display:flex;flex-wrap:wrap;gap:8px'><div style='flex:1 1 110px;border:1px solid #e2e8f0;border-radius:10px;padding:12px;background:#f8fafc;text-align:center'><div style='font-size:20px;font-weight:700;color:#0d9488'>1</div><div style='font-size:13px;color:#0f172a'>בקשה</div></div><div style='flex:1 1 110px;border:1px solid #e2e8f0;border-radius:10px;padding:12px;background:#f8fafc;text-align:center'><div style='font-size:20px;font-weight:700;color:#0d9488'>2</div><div style='font-size:13px;color:#0f172a'>אישור מועד</div></div><div style='flex:1 1 110px;border:1px solid #e2e8f0;border-radius:10px;padding:12px;background:#f8fafc;text-align:center'><div style='font-size:20px;font-weight:700;color:#0d9488'>3</div><div style='font-size:13px;color:#0f172a'>תזכורת</div></div><div style='flex:1 1 110px;border:1px solid #e2e8f0;border-radius:10px;padding:12px;background:#f8fafc;text-align:center'><div style='font-size:20px;font-weight:700;color:#0d9488'>4</div><div style='font-size:13px;color:#0f172a'>פגישה</div></div><div style='flex:1 1 110px;border:1px solid #e2e8f0;border-radius:10px;padding:12px;background:#f8fafc;text-align:center'><div style='font-size:20px;font-weight:700;color:#0d9488'>5</div><div style='font-size:13px;color:#0f172a'>סיכום ומעקב</div></div></div></figure><h2 id='ptc-by-stage'>התאמה לפי שלב חינוכי</h2><ul><li><strong>בית ספר יסודי:</strong> הדגש על תקשורת שוטפת עם המחנכת, התנהלות חברתית והרגלי למידה; לרוב שיחה אחת לפחות בשנה לכל תלמיד.</li><li><strong>חטיבת ביניים:</strong> מעבר למספר מורים מקצועיים — כדאי לאפשר לבחור עם מי לתאם ולציין נושא ממוקד.</li><li><strong>תיכון:</strong> שילוב התלמיד/ה בשיחה (שיחה בהובלת תלמיד) ודגש על מגמות, בגרויות ותכנון המשך.</li></ul><h2 id='ptc-vs-tools'>טופס דיגיטלי מול טלפונים, הודעות ופתקים</h2><p>אפשר לאסוף בקשות לפגישה בכמה דרכים, אבל לא כולן נותנות תהליך אחיד ומסודר. הנה השוואה מהירה:</p><div style='overflow-x:auto;margin:16px 0'><table style='width:100%;border-collapse:collapse;text-align:right;font-size:0.95rem' dir='rtl'><thead><tr style='background:#0f766e;color:#ffffff'><th style='padding:0.6rem;border:1px solid #cbd5e1'>קריטריון</th><th style='padding:0.6rem;border:1px solid #cbd5e1'>טלפונים, וואטסאפ ופתקים</th><th style='padding:0.6rem;border:1px solid #cbd5e1'>טופס Formy</th></tr></thead><tbody><tr><td style='padding:0.6rem;border:1px solid #e2e8f0'>ריכוז כל הבקשות במקום אחד</td><td style='padding:0.6rem;border:1px solid #e2e8f0'>מפוזר</td><td style='padding:0.6rem;border:1px solid #e2e8f0'>רשימה אחת מסודרת</td></tr><tr style='background:#f1f5f9'><td style='padding:0.6rem;border:1px solid #e2e8f0'>ניסוח אחיד עם כל הפרטים</td><td style='padding:0.6rem;border:1px solid #e2e8f0'>תלוי בהורה</td><td style='padding:0.6rem;border:1px solid #e2e8f0'>שדות קבועים לכל בקשה</td></tr><tr><td style='padding:0.6rem;border:1px solid #e2e8f0'>זמינות לבקשה בכל שעה</td><td style='padding:0.6rem;border:1px solid #e2e8f0'>מוגבל לשעות מענה</td><td style='padding:0.6rem;border:1px solid #e2e8f0'>זמין 24/7</td></tr><tr style='background:#f1f5f9'><td style='padding:0.6rem;border:1px solid #e2e8f0'>אישור ותזכורת אוטומטיים</td><td style='padding:0.6rem;border:1px solid #e2e8f0'>ידני</td><td style='padding:0.6rem;border:1px solid #e2e8f0'>אוטומטי</td></tr><tr><td style='padding:0.6rem;border:1px solid #e2e8f0'>תמיכה מלאה ב-RTL</td><td style='padding:0.6rem;border:1px solid #e2e8f0'>תלוי בכלי</td><td style='padding:0.6rem;border:1px solid #e2e8f0'>מובנה כברירת מחדל</td></tr><tr style='background:#f1f5f9'><td style='padding:0.6rem;border:1px solid #e2e8f0'>תיעוד ומעקב היסטורי</td><td style='padding:0.6rem;border:1px solid #e2e8f0'>חלקי</td><td style='padding:0.6rem;border:1px solid #e2e8f0'>מלא וניתן לייצוא</td></tr></tbody></table></div><h2 id='ptc-prepare'>איך מפיקים מהפגישה ערך מרבי</h2><p>גם הטופס הטוב ביותר הוא רק ההתחלה. כמה עקרונות מנוסים לשיחה אפקטיבית ומכבדת:</p><ul><li><strong>פותחים בחיובי:</strong> מתחילים מהחוזקות וההתקדמות לפני שמדברים על אתגרים — זה מייצר אווירה של שיתוף פעולה.</li><li><strong>מגיעים עם נתונים:</strong> ציונים, דוגמאות ועבודות הופכים את השיחה לעניינית ולא לתחושתית.</li><li><strong>מסכמים בצעדים מעשיים:</strong> כל אתגר עם המלצה ברורה למה ההורה יכול לעשות בבית.</li><li><strong>שואלים את ההורה:</strong> איך הילד או הילדה מרגישים בבית הספר, ומה חשוב למשפחה השנה.</li><li><strong>סוגרים מעגל:</strong> שולחים סיכום קצר אחרי הפגישה וקובעים מעקב במידת הצורך.</li></ul><p>שדה נושא הפגישה בטופס אוסף את הציפיות של ההורה כבר מראש, כך שאפשר להגיע ממוקדים ולחסוך זמן יקר.</p><h2 id='ptc-mistakes'>טעויות נפוצות שכדאי להימנע מהן</h2><ul><li>בקשות שמגיעות בלי נושא — מקשות על הכנה מראש.</li><li>חוסר במועד חלופי — מוביל לסבב התכתבויות מיותר.</li><li>טופס שאינו מותאם לנייד — רוב ההורים ממלאים מהטלפון.</li><li>אין אישור או תזכורת — מעלה את אחוז אי-ההגעה.</li><li>שפה אחת בלבד — חוסם הורים שנוח להם בשפה אחרת.</li></ul><h2 id='ptc-why-formy'>למה כדאי לבנות את הטופס ב-Formy</h2><p>אפשר לשגר אותו בקישור או <a href='/features/embed-forms'>להטמיע אותו</a> באתר בית הספר, להפעיל <a href='/features/conditional-logic'>לוגיקה מותנית</a> שמתאימה את השדות לסוג הפגישה, ולחבר כל בקשה ל<a href='/features/email-notifications'>התראות ולתזכורות</a>. רוצים להשלים את ערכת הטפסים של בית הספר? הכירו את <a href='/templates/student-absence-reporting-form-template'>טופס דיווח על היעדרות תלמיד</a>, את <a href='/templates/field-trip-permission-slip-form-template'>טופס אישור הורים לטיול</a> ואת <a href='/templates/teacher-professional-development-workshop-registration-form-template'>טופס הרשמה לסדנת פיתוח מקצועי למורים</a>.</p>",
+    "questions": [
+      {
+        "question": "מתי כדאי להשתמש בטופס בקשת פגישת הורים-מורים?",
+        "answer": "כדאי להשתמש בו כשאתם רוצים לאפשר להורים לבקש שיחה מסודרת עם מחנכת, מחנך או מורה מקצועי בלי להסתמך על הודעות ידניות. הטופס מתאים במיוחד לימי הורים, לתקופות הערכה, לשיחות מעקב ולכל מצב שבו חשוב לקבוע פגישה עם הקשר ברור מראש."
+      },
+      {
+        "question": "אילו פרטים התבנית אוספת?",
+        "answer": "התבנית אוספת את שם ההורה או האפוטרופוס, שם התלמיד או התלמידה, כתובת אימייל, מספר טלפון, תאריך ושעה מועדפים ונושא הפגישה. המידע הזה עוזר לצוות החינוכי להבין במה מדובר, להתאים חלון זמן נכון ולהגיע לשיחה מוכנים יותר."
+      },
+      {
+        "question": "למי התבנית מתאימה במיוחד?",
+        "answer": "התבנית מתאימה לבתי ספר, למחנכי כיתות, למורים מקצועיים, ליועצות, לרכזים ולצוותי מזכירות שרוצים לרכז בקשות לפגישות הורים במקום אחד. אפשר להתאים אותה בקלות גם למסגרות חינוך בלתי פורמליות, חטיבות ביניים ותיכונים."
+      },
+      {
+        "question": "איך הטופס הזה משפר את תהליך התיאום?",
+        "answer": "הטופס מרכז מראש את כל הפרטים שצריך כדי לתאם פגישה בצורה יעילה: מי מבקש, לגבי איזה תלמיד או תלמידה, מה נושא השיחה ומתי נוח לקיים אותה. כך קל יותר להפחית טלפונים חוזרים, למנוע פערי מידע ולנהל תהליך תיאום מקצועי ומסודר יותר מול ההורים."
+      },
+      {
+        "question": "כמה זמן כדאי להקצות לפגישת הורים?",
+        "answer": "לשיחה שגרתית של עדכון הדדי מספיקות בדרך כלל 15 עד 30 דקות. כשיש נושא מורכב שדורש דיון מעמיק, כדאי לקבוע פגישה נפרדת של 30 עד 60 דקות. שדה נושא הפגישה בטופס עוזר להעריך מראש כמה זמן צריך."
+      },
+      {
+        "question": "האם אפשר לקיים את הפגישה בווידאו או בטלפון?",
+        "answer": "כן. מוסיפים לטופס שדה אופן פגישה עם אפשרויות פרונטלי, טלפוני או בווידאו. עם לוגיקה מותנית אפשר להציג שדה קישור לפגישה מקוונת רק כשההורה בוחר במפגש דיגיטלי, כך שהטופס נשאר נקי ומדויק."
+      },
+      {
+        "question": "איך מקטינים את אחוז אי-ההגעה לפגישות?",
+        "answer": "שלושה דברים עוזרים במיוחד: אישור מיידי עם מועד הפגישה, תזכורת אוטומטית יום לפני, ואפשרות לבקש מועד חלופי כבר בטופס. חיבור להתראות אימייל הופך את כל אלה לאוטומטיים."
+      },
+      {
+        "question": "האם הטופס מתאים לחטיבת ביניים ולתיכון?",
+        "answer": "בהחלט. בחטיבה ובתיכון יש כמה מורים מקצועיים, וכדאי להוסיף לטופס שדה שם המורה או המקצוע כדי להפנות את הבקשה לאדם הנכון. בתיכון אפשר גם לשלב את התלמיד/ה בשיחה בהובלת תלמיד."
+      }
+    ],
+    "structure": {
+      "layout_rtl": true,
+      "title": "טופס בקשת פגישת הורים-מורים",
+      "description": "<p>מלאו את הפרטים הבאים כדי שבית הספר יוכל לחזור אליכם עם מועד מתאים לשיחה.</p>",
+      "submit_button_text": "שליחת בקשת הפגישה",
+      "re_fill_button_text": "שליחת בקשה נוספת",
+      "submitted_text": "<p>תודה, בקשת הפגישה נשלחה בהצלחה. נחזור אליכם בהקדם כדי לתאם מועד מתאים.</p>",
+      "properties": [
+        {
+          "id": "abfad904-dfd5-4dd2-bf17-26f3ce1c574a",
+          "type": "nf-text",
+          "required": false,
+          "hidden": false,
+          "name": "כותרת הטופס",
+          "content": "<h2>טופס בקשת פגישת הורים-מורים</h2><p>השאירו פרטים, ציינו את נושא השיחה ובחרו מועד מועדף כדי שנוכל לחזור אליכם עם תיאום מסודר.</p>"
+        },
+        {
+          "id": "6c7658d1-5674-40c6-8ea2-d4dacd314dd0",
+          "type": "text",
+          "hidden": false,
+          "required": true,
+          "name": "שם ההורה או האפוטרופוס",
+          "placeholder": "למשל: מאיה כהן"
+        },
+        {
+          "id": "fe34be1a-873a-4aa0-ae70-70af930653ff",
+          "type": "text",
+          "hidden": false,
+          "required": true,
+          "name": "שם התלמיד/ה והכיתה",
+          "placeholder": "למשל: דניאל כהן, כיתה ו'2"
+        },
+        {
+          "id": "parent-teacher-teacher",
+          "type": "text",
+          "required": false,
+          "hidden": false,
+          "name": "שם המורה או המקצוע",
+          "help": "ציינו עם מי תרצו לתאם את הפגישה או את המקצוע הרלוונטי.",
+          "placeholder": "למשל: המחנכת רות"
+        },
+        {
+          "id": "df5be11e-5e6c-4fff-ab32-52c76c26df19",
+          "type": "email",
+          "hidden": false,
+          "required": true,
+          "name": "כתובת אימייל",
+          "help": "נשלח לכתובת הזו עדכון או אישור לגבי תיאום הפגישה.",
+          "placeholder": "maya.cohen@example.com"
+        },
+        {
+          "id": "ed46d53e-f71e-41c1-8044-29a73455f5af",
+          "type": "phone_number",
+          "hidden": false,
+          "required": true,
+          "name": "מספר טלפון",
+          "help": "נשתמש במספר הזה רק אם נצטרך ליצור קשר לצורך התיאום.",
+          "placeholder": "050-123-4567"
+        },
+        {
+          "id": "parent-teacher-meeting-format",
+          "type": "select",
+          "required": false,
+          "hidden": false,
+          "without_dropdown": false,
+          "name": "אופן הפגישה",
+          "help": "בחרו איך נוח לכם לקיים את השיחה.",
+          "select": {
+            "options": [
+              {
+                "id": "parent-teacher-meeting-format-in-person",
+                "name": "פרונטלי בבית הספר"
+              },
+              {
+                "id": "parent-teacher-meeting-format-phone",
+                "name": "שיחה טלפונית"
+              },
+              {
+                "id": "parent-teacher-meeting-format-video",
+                "name": "שיחת וידאו"
+              }
+            ]
+          }
+        },
+        {
+          "id": "71ec88fd-3a00-4dce-997b-92f820dcdd33",
+          "type": "date",
+          "hidden": false,
+          "required": true,
+          "name": "תאריך מועדף לפגישה",
+          "help": "בחרו תאריך שנוח לכם, ואנחנו ננסה להתאים אליו את השיחה."
+        },
+        {
+          "id": "bde6953b-cdf8-441e-8339-e852e8bebfd0",
+          "type": "select",
+          "hidden": false,
+          "required": true,
+          "without_dropdown": false,
+          "name": "שעה מועדפת",
+          "help": "בחרו את חלון השעה שנוח לכם ביותר.",
+          "select": {
+            "options": [
+              {
+                "id": "bde6953b-cdf8-441e-8339-e852e8bebfd0-8-00-am",
+                "value": "8:00 AM",
+                "name": "08:00"
+              },
+              {
+                "id": "bde6953b-cdf8-441e-8339-e852e8bebfd0-9-00-am",
+                "value": "9:00 AM",
+                "name": "09:00"
+              },
+              {
+                "id": "bde6953b-cdf8-441e-8339-e852e8bebfd0-10-00-am",
+                "value": "10:00 AM",
+                "name": "10:00"
+              },
+              {
+                "id": "bde6953b-cdf8-441e-8339-e852e8bebfd0-11-00-am",
+                "value": "11:00 AM",
+                "name": "11:00"
+              },
+              {
+                "id": "bde6953b-cdf8-441e-8339-e852e8bebfd0-1-00-pm",
+                "value": "1:00 PM",
+                "name": "13:00"
+              },
+              {
+                "id": "bde6953b-cdf8-441e-8339-e852e8bebfd0-2-00-pm",
+                "value": "2:00 PM",
+                "name": "14:00"
+              },
+              {
+                "id": "bde6953b-cdf8-441e-8339-e852e8bebfd0-3-00-pm",
+                "value": "3:00 PM",
+                "name": "15:00"
+              },
+              {
+                "id": "bde6953b-cdf8-441e-8339-e852e8bebfd0-4-00-pm",
+                "value": "4:00 PM",
+                "name": "16:00"
+              }
+            ]
+          }
+        },
+        {
+          "id": "parent-teacher-alternate-time",
+          "type": "text",
+          "required": false,
+          "hidden": false,
+          "name": "מועד חלופי (רשות)",
+          "help": "אם יש לכם מועד גיבוי, ציינו אותו כדי לזרז את התיאום."
+        },
+        {
+          "id": "0edde09d-5cfd-4c57-95c1-3d0b2912e03d",
+          "type": "text",
+          "hidden": false,
+          "required": true,
+          "multi_lines": true,
+          "name": "נושא או סיבת הפגישה",
+          "help": "כתבו בקצרה מה תרצו לדבר עליו כדי שהצוות החינוכי יוכל להיערך מראש.",
+          "placeholder": "למשל: התקדמות לימודית, קושי חברתי, התנהלות בכיתה או שיחת מעקב"
+        }
+      ]
+    }
+  }
+}

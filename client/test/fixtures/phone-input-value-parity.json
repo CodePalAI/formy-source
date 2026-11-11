@@ -1,0 +1,12 @@
+[
+  {"name":"country picker","field":{"type":"phone_number"},"value":"IL+972501234567","expected":"+972501234567"},
+  {"name":"lowercase marker","field":{"type":"phone_number"},"value":"il+972501234567","expected":"+972501234567"},
+  {"name":"stored number","field":{"type":"phone_number"},"value":"+972501234567","expected":"+972501234567"},
+  {"name":"partial dial code","field":{"type":"phone_number"},"value":"IL+972","expected":"+972"},
+  {"name":"malformed repeated marker","field":{"type":"phone_number"},"value":"ILIL+972501234567","expected":"ILIL+972501234567"},
+  {"name":"plain text phone","field":{"type":"phone_number","use_simple_text_input":true},"value":"IL+972501234567","expected":"IL+972501234567"},
+  {"name":"ordinary text","field":{"type":"text"},"value":"IL+972501234567","expected":"IL+972501234567"},
+  {"name":"null","field":{"type":"phone_number"},"value":null,"expected":null},
+  {"name":"empty","field":{"type":"phone_number"},"value":"","expected":""},
+  {"name":"malformed object","field":{"type":"phone_number"},"value":{"value":"IL+972"},"expected":{"value":"IL+972"}}
+]

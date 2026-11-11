@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/integrations/how-to-send-an-email-submission-confirmation-to-form-respondents",
+  "inputs": {
+    "content": "ec9382ed61be",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/integrations/how-to-send-an-email-submission-confirmation-to-form-respondents.28b07e1de281.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 44617,
+    "sourceType": "digitalCreation",
+    "alt": "אישור באימייל למי שמילא את הטופס. עותק של התשובות לכתובת שהמשיב הזין בטופס, בנושא ובנוסח שלכם. מדריך חיבור של Formy."
+  },
+  "figures": []
+}

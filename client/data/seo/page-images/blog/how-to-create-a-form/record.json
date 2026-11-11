@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "path": "/blog/how-to-create-a-form",
+  "inputs": {
+    "content": "ed8ca9114247",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/blog/how-to-create-a-form.692162779520.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 57957,
+    "sourceType": "composite",
+    "alt": "איך יוצרים טופס דיגיטלי מאפס. מדריך בבלוג של Formy, עם צילום מסך של עורך הטפסים: רשימת השדות של טופס הצטרפות ללקוח חדש ותצוגה מקדימה שלו."
+  },
+  "figures": [
+    {
+      "id": "cover",
+      "alt": "איך יוצרים טופס דיגיטלי מאפס. מדריך בבלוג של Formy, עם צילום מסך של עורך הטפסים: רשימת השדות של טופס הצטרפות ללקוח חדש ותצוגה מקדימה שלו.",
+      "width": 1200,
+      "height": 630,
+      "sourceType": "composite",
+      "files": [
+        {
+          "src": "/img/figures/blog/how-to-create-a-form-cover-480.77dc1dd22661.avif",
+          "type": "image/avif",
+          "width": 480,
+          "height": 252,
+          "bytes": 6774
+        },
+        {
+          "src": "/img/figures/blog/how-to-create-a-form-cover-480.7cd2fd82ef85.webp",
+          "type": "image/webp",
+          "width": 480,
+          "height": 252,
+          "bytes": 9552
+        },
+        {
+          "src": "/img/figures/blog/how-to-create-a-form-cover-800.01c634a10fa1.avif",
+          "type": "image/avif",
+          "width": 800,
+          "height": 420,
+          "bytes": 11291
+        },
+        {
+          "src": "/img/figures/blog/how-to-create-a-form-cover-800.897b0159f571.webp",
+          "type": "image/webp",
+          "width": 800,
+          "height": 420,
+          "bytes": 17326
+        },
+        {
+          "src": "/img/figures/blog/how-to-create-a-form-cover-1200.3d614c24922a.avif",
+          "type": "image/avif",
+          "width": 1200,
+          "height": 630,
+          "bytes": 17082
+        },
+        {
+          "src": "/img/figures/blog/how-to-create-a-form-cover-1200.2959513adf94.webp",
+          "type": "image/webp",
+          "width": 1200,
+          "height": 630,
+          "bytes": 28584
+        }
+      ]
+    }
+  ]
+}

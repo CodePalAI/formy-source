@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "path": "/templates/form-250",
+  "inputs": {
+    "content": "8b783f7cf350",
+    "page": "1916da2cff2f",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/templates/form-250.d92b53254444.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 67453,
+    "sourceType": "composite",
+    "alt": "טופס 250 - בקשה למתן טיפול רפואי לנפגע עבודה. תבנית ב-Formy, עם צילום מסך שלה בטלפון.",
+    "previous": [
+      {
+        "src": "/img/og/templates/form-250.c55aa7127833.jpg",
+        "bytes": 67458,
+        "until": "2027-05-08"
+      }
+    ]
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "דיווח אירוע ופגיעה בעבודה, עם השדות שם מלא של הנפגע, מספר זהות, תפקיד או מחלקה, טלפון ליצירת קשר ועוד",
+      "caption": "כך נראית בטלפון התבנית \"דיווח אירוע ופגיעה בעבודה\" של Formy, עוד לפני שתשנו בה משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/form-250-phone-390.d7a73d243988.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 13960
+        },
+        {
+          "src": "/img/figures/templates/form-250-phone-390.548acfe8555d.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 21386
+        },
+        {
+          "src": "/img/figures/templates/form-250-phone-780.c739cecb4e31.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 22666
+        },
+        {
+          "src": "/img/figures/templates/form-250-phone-780.faf3d57b295c.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 43256
+        }
+      ]
+    }
+  ]
+}
