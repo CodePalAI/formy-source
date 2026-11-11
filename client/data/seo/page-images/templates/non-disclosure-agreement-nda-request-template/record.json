@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "path": "/templates/non-disclosure-agreement-nda-request-template",
+  "inputs": {
+    "content": "5077144bed37",
+    "page": "a25a97f04a87"
+  },
+  "card": {
+    "src": "/img/og/templates/non-disclosure-agreement-nda-request-template.4401dc2992df.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 67159,
+    "sourceType": "composite",
+    "alt": "טופס הסכם סודיות (NDA). תבנית ב-Formy, עם צילום מסך של הטופס בטלפון."
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "טופס בקשת הסכם סודיות (NDA), עם השדות שם החברה או הארגון, תפקיד, מטרת ההסכם, תאריך תחילה מבוקש ועוד",
+      "caption": "כך נראה \"טופס בקשת הסכם סודיות (NDA)\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/non-disclosure-agreement-nda-request-template-phone-390.8dbe9ad12eef.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 16036
+        },
+        {
+          "src": "/img/figures/templates/non-disclosure-agreement-nda-request-template-phone-390.d2ba7a22b365.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 24966
+        },
+        {
+          "src": "/img/figures/templates/non-disclosure-agreement-nda-request-template-phone-780.8d357089bf4c.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 25692
+        },
+        {
+          "src": "/img/figures/templates/non-disclosure-agreement-nda-request-template-phone-780.e5b8f670197e.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 50044
+        }
+      ]
+    }
+  ]
+}

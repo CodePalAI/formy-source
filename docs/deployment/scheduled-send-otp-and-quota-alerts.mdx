@@ -1,0 +1,310 @@
+---
+title: "Wiring up scheduled send, phone OTP and balance alerts"
+description: "Everything an operator has to do after this change lands for the three new capabilities to actually work in production."
+---
+
+Three capabilities shipped together, and each needs something outside the
+codebase before it does anything for a customer. Nothing here breaks if it is
+skipped — every feature degrades to the behaviour that existed before it — but
+skipping it means the feature is inert.
+
+Work through them in order. Steps 1 and 2 are required; step 3 is required only
+for phone-delivered codes.
+
+## 0. Prerequisite: run the migrations
+
+Two tables change:
+
+```bash
+php artisan migrate
+```
+
+| Migration | What it does |
+| --- | --- |
+| `2026_08_26_000000_add_scheduled_at_to_bulk_sends` | adds `bulk_sends.scheduled_at` plus a `(status, scheduled_at)` index |
+| `2026_08_26_000100_create_signature_quota_notifications_table` | records which balance warning already went out |
+
+Both are additive and reversible. Neither rewrites an existing row.
+
+<Warning>
+Run the migration **before** deploying the new scheduler entries. The release
+command queries `scheduled_at`, so a scheduler that starts first logs a column
+error every minute until the migration lands.
+</Warning>
+
+## 1. Confirm the scheduler is running
+
+Both new commands hang off Laravel's scheduler, which means they need the
+one-minute cron entry that drives everything else. If `formy:consume-ses-email-events`
+is already ticking, you have nothing to do here.
+
+Verify:
+
+```bash
+php artisan schedule:list | grep -E 'release-scheduled-bulk-sends|notify-signature-quota'
+```
+
+Expected:
+
+```
+* * * * *  php artisan formy:release-scheduled-bulk-sends
+30 7 * * *  php artisan formy:notify-signature-quota
+```
+
+If the list is empty, the host is missing the scheduler cron itself:
+
+```cron
+* * * * * cd /path/to/api && php artisan schedule:run >> /dev/null 2>&1
+```
+
+Both commands are registered through `Kernel::monitor()`, so a failure is
+reported by the existing scheduler watchdog. No new monitoring wiring is needed.
+
+### Smoke-test the release loop
+
+```bash
+php artisan formy:release-scheduled-bulk-sends
+# → scheduled bulk sends: 0 released, 0 failed
+```
+
+That output on a fresh install is success, not a no-op to investigate.
+
+## 2. Turn on balance alerts
+
+The thresholds live in `config/plans.php` under `quota_alert_thresholds` and
+default to `[100, 80]`. They need no environment variable.
+
+Check what would go out **before** the first real run — this is the one step
+worth not skipping, because the first run mails real customers:
+
+```bash
+php artisan formy:notify-signature-quota --dry-run
+```
+
+`--dry-run` sends nothing and records nothing. It prints one line per account
+that would be warned. If that list is longer than you expect, it is because
+every existing account is being evaluated for the first time and a backlog of
+accounts already sitting above 80% will all be warned on the first real run.
+That is correct behaviour, but you may want to know the number in advance.
+
+Then let the schedule pick it up, or force one run:
+
+```bash
+php artisan formy:notify-signature-quota
+```
+
+Each threshold fires **once per account per counting window**. Re-running the
+command is safe and mails nobody a second time — the uniqueness is enforced by
+a database index, not by the cache.
+
+### Alerts at the moment a document is used
+
+The daily run is a backstop. The balance is also checked right after a write
+that uses a signed document: a completed public response to a form that
+collects signatures (a `FormSubmitted` listener), a sign batch sent from bulk
+send, and a signing request created through the external API. Each queues
+`App\Jobs\Billing\CheckSignatureQuotaThresholds` after its transaction commits,
+unique per workspace until it starts, so a two-hundred-document batch queues
+one check. Free's allowance of five can cross 80% and 100% in one afternoon,
+and each email now goes out as it happens rather than the next morning (and
+the 80% one is no longer skipped).
+
+Both paths go through `App\Service\Plans\SignatureQuotaAlerts` and share the
+same unique index, so the write-time check and the daily run never send the
+same warning twice.
+
+**When one write crosses both thresholds** (a sign batch that takes an account
+from 70% to 100%), one email is sent, for 100%. The 80% threshold is recorded
+as covered in the same window without an email of its own. That record also
+stops a late 80% email: when a declined or expired chain hands a unit back and
+usage falls below 100% again, the account is not told it is "running low"
+after being told it has run out.
+
+### What the emails offer
+
+Every warning names the plan that lifts the limit and links straight to it, on
+every tier:
+
+| The owner | The button |
+| --- | --- |
+| has nothing to change (Free, a staff gift or the trial) | checkout for that plan, `/redirect/checkout?plan=…` |
+| pays for Lite or Basic | the in-app plan change with that plan preselected, `/redirect/upgrade?plan=…` (checkout refuses a second subscription) |
+| pays for Pro | the "talk to us about Unlimited" callback form, `/pricing#org-quote` |
+
+An eligible Free owner is still offered the no-card trial first. The 80% email
+uses the gate `quota_warning_email` and the 100% email `quota_exhausted_email`.
+
+The 100% email also says when the allowance resets, what a respondent now
+meets (they cannot send a form they tried to sign, and what they filled in is
+not saved), and which of the account's live forms collect signatures: up to
+five by name, then "and N more".
+
+`--dry-run` reports what the daily run would send. It cannot account for
+alerts that went out at write time in the meantime.
+
+<Note>
+Accounts on Unlimited are never warned: `signed_submissions_limit` is `null`,
+so there is no balance to run out. The same is true of any tier you set to
+unlimited later.
+</Note>
+
+### Storage alerts
+
+A workspace whose file storage (`workspace_storage_bytes`) fills up refuses
+every response that carries a file or a signature. Its account owner is warned
+at the same two points, from `plans.storage_alert_thresholds` (default
+`[100, 80]`), by `formy:notify-storage-quota` at 07:35 and by
+`App\Jobs\Billing\CheckStorageQuotaThresholds`, queued after a response to a
+form that stores files or signatures. Both go through
+`App\Service\Plans\StorageQuotaAlerts`.
+
+It differs from the signed documents in two ways. Storage belongs to the
+workspace, not the account, so each workspace is warned on its own. And it has
+no counting window: `storage_quota_notifications` keeps one row per workspace
+and threshold (migration `2026_10_12_090000_create_storage_quota_notifications_table`),
+and the row is removed when usage drops back below the threshold (files
+deleted, or a bigger plan), so the warning can fire again the next time usage
+climbs past it. One run crossing both thresholds sends only the 100% email.
+
+The emails (`StorageQuotaWarningMail`, gates `storage_warning_email` and
+`storage_exhausted_email`) state the used and total storage, name the plan
+with room and link to it like the signed-document warnings, offer an eligible
+Free owner the no-card trial only when its plan holds at least as much, and at
+100% list up to five of the workspace's live forms that take files or
+signatures.
+
+<Warning>
+The first run after this ships warns every workspace already above 80% of its
+storage, including Free workspaces that kept a paid plan's files after a trial
+or a downgrade. Check the number first:
+
+```bash
+php artisan formy:notify-storage-quota --dry-run
+```
+</Warning>
+
+## 3. Provision Twilio for phone-delivered codes
+
+Until this is done, `FORMY_MESSAGING_DRIVER` stays at its default and every
+one-time code goes out by email exactly as before. The signing page reports the
+channel the code actually used, so a fallback is visible to the signer rather
+than silent.
+
+### 3a. Set the credentials
+
+```dotenv
+FORMY_MESSAGING_DRIVER=twilio
+TWILIO_ACCOUNT_SID=AC...
+TWILIO_AUTH_TOKEN=...
+TWILIO_SMS_FROM=+972...            # or an Israeli alphanumeric sender ID
+TWILIO_WHATSAPP_FROM=+972...       # E.164, WITHOUT the "whatsapp:" prefix
+```
+
+### 3b. Register a **second** WhatsApp template
+
+This is the step that is easy to miss and produces a confusing failure.
+
+A signing invitation goes out under a *utility* template that carries a link.
+Meta does not allow a one-time code in that category, and authentication
+templates may not contain a URL — so the code needs its own approved template:
+
+```dotenv
+TWILIO_WHATSAPP_OTP_TEMPLATE_SID=HX...
+```
+
+Create it in the Twilio Content Template Builder with category
+**Authentication**, one variable, and body text matching
+`messages.signing.message.identity_code`, e.g.
+
+```
+{{1}} is your verification code. It expires in 10 minutes.
+```
+
+If you leave `TWILIO_WHATSAPP_OTP_TEMPLATE_SID` unset:
+
+- **SMS** still works — it needs no template.
+- **WhatsApp one-time codes are disabled entirely**, and fall back to email.
+
+That is deliberate, not a degradation to work around. The Twilio driver
+resolves a missing template SID to `whatsapp_template_sid` — the *invitation*
+template, which takes four variables and carries a signing URL. Letting an OTP
+through it would either fail on the variable mismatch or render the code into
+the recipient-name slot of a message containing a link, which is the Meta
+policy violation the separate template exists to prevent. So a deployment
+without the SID declines WhatsApp for codes rather than sending a malformed one.
+
+Set the SID and WhatsApp codes start working; nothing else needs changing.
+
+### 3c. Check the spend ceilings before you send anything
+
+Phone delivery costs money per message, and a signing link can be addressed
+from a form answer. Two independent limits protect that:
+
+| Limit | Where | Default |
+| --- | --- | --- |
+| Hourly per-workspace cap | `FORMY_MESSAGING_MAX_PER_WORKSPACE_PER_HOUR` | 100 |
+| Monthly plan allowance | `plans.tiers.*.limits.messaging_credits_per_month` | 0 / 25 / 150 / 500 / ∞ |
+
+The plan allowance also gates the feature: `phone_delivery` is `false` on Free,
+so a Free workspace can never spend a message credit — its codes always go by
+email. Confirm both are what you intend **before** the credentials go live.
+
+### 3d. Verify end to end
+
+```bash
+php artisan tinker
+>>> App\Services\Messaging\MessageDispatcher::make()->providerName();
+=> "twilio"
+>>> App\Services\Messaging\MessageDispatcher::make()->supports('whatsapp');
+=> true
+```
+
+Then send yourself a document with a signing step that has
+`require_identity_verification` on and a `delivery_channel` of `whatsapp`. The
+signing page should say "We sent a code on WhatsApp to the number ending NN".
+If it says "We sent a code to n***@example.com", the fallback fired — check the
+log for `signer_identity.code.phone_fallback`, which records the reason.
+
+## 4. Expose scheduled send in the client
+
+The API is live at:
+
+```
+POST /open/workspaces/{workspace}/bulk-sends/{bulkSend}/schedule
+{ "scheduled_at": "2026-09-01T09:00:00+03:00" }   // null cancels
+```
+
+`POST /bulk-sends` also accepts `scheduled_at` at creation time. `send_now`
+wins if both are supplied.
+
+The bulk-send UI does not yet render a date picker for this, so until it does,
+scheduling is API-only. The states a client needs to handle:
+
+| Status | Meaning |
+| --- | --- |
+| `scheduled` | parked; `scheduled_at` holds the moment |
+| `failed` + `failure_reason: plan_limit` | the allowance no longer covered it when the moment came |
+| `failed` + `failure_reason: release_failed` | something else went wrong; see the log |
+
+Cancelling returns the batch to `draft` with its recipients intact.
+
+## Rollback
+
+Each feature backs out independently, without a code deploy:
+
+| To disable | Do this |
+| --- | --- |
+| Phone-delivered codes | `FORMY_MESSAGING_DRIVER=null` — codes revert to email |
+| Balance alerts | `plans.quota_alert_thresholds` → `[]` (stops both the daily run and the write-time check) |
+| Storage alerts | `plans.storage_alert_thresholds` → `[]` (stops both the daily run and the write-time check) |
+| Scheduled release | remove the scheduler entry; parked batches stay parked |
+
+## What this does *not* do
+
+Stated explicitly so nobody infers it from the release notes:
+
+- It does not upload a Word or PDF contract and let you place fields on it.
+  That remains the largest gap against 2SIGN.
+- It does not add ID-photo or video signer verification.
+- It does not change what Formy may claim about signature grade. Sealing is
+  still bound to the `null` driver — see [signing-legal-signoff](/signing-legal-signoff).

@@ -1,0 +1,27 @@
+{
+  "facts": {
+    "name": "תבנית לטופס הרשמה לאירוע עסקי",
+    "government": false,
+    "withShot": true,
+    "form": {
+      "title": "הרשמה ל[שם האירוע]",
+      "formTitle": "הרשמה לאירוע",
+      "labels": [
+        "שם מלא",
+        "אימייל",
+        "טלפון נייד",
+        "חברה או ארגון",
+        "תפקיד",
+        "העדפה תזונתית"
+      ],
+      "titleBelowField": false,
+      "introShare": 0.29,
+      "fieldCount": 5,
+      "multiPage": false
+    }
+  },
+  "drawn": {
+    "kicker": "תבנית טופס",
+    "headline": "טופס הרשמה לאירוע עסקי"
+  }
+}

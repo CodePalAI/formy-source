@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "path": "/templates/newsletter-subscription-and-updates-preferences-template",
+  "inputs": {
+    "content": "92afc9b40367",
+    "page": "ea5f69979fa4"
+  },
+  "card": {
+    "src": "/img/og/templates/newsletter-subscription-and-updates-preferences-template.67d798daa794.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 61673,
+    "sourceType": "composite",
+    "alt": "טופס הרשמה לניוזלטר. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון."
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "טופס הרשמה לניוזלטר והעדפות דיוור, עם השדות אימייל, שנת סיום ועוד",
+      "caption": "כך נראה בטלפון העמוד הראשון של \"טופס הרשמה לניוזלטר והעדפות דיוור\", עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/newsletter-subscription-and-updates-preferences-template-phone-390.e3efef667eac.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 13021
+        },
+        {
+          "src": "/img/figures/templates/newsletter-subscription-and-updates-preferences-template-phone-390.5ae5a51484d5.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 19496
+        },
+        {
+          "src": "/img/figures/templates/newsletter-subscription-and-updates-preferences-template-phone-780.5effc6c27330.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 20002
+        },
+        {
+          "src": "/img/figures/templates/newsletter-subscription-and-updates-preferences-template-phone-780.92ad36438315.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 38500
+        }
+      ]
+    }
+  ]
+}

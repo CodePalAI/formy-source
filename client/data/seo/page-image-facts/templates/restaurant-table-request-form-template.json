@@ -1,0 +1,27 @@
+{
+  "facts": {
+    "name": "טופס בקשת שולחן במסעדה",
+    "government": false,
+    "withShot": true,
+    "form": {
+      "title": null,
+      "formTitle": "טופס בקשת שולחן במסעדה",
+      "labels": [
+        "שם הסועד/ת שעל שמו/ה הבקשה",
+        "טלפון",
+        "אימייל",
+        "איך נוח שנחזור אליכם",
+        "התאריך המבוקש",
+        "המושב המבוקש"
+      ],
+      "titleBelowField": false,
+      "introShare": 0.19,
+      "fieldCount": 3,
+      "multiPage": false
+    }
+  },
+  "drawn": {
+    "kicker": "תבנית טופס",
+    "headline": "טופס בקשת שולחן במסעדה"
+  }
+}

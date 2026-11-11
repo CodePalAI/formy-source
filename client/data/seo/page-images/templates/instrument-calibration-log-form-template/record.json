@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "path": "/templates/instrument-calibration-log-form-template",
+  "inputs": {
+    "content": "953a96490d06",
+    "page": "9815df9705fb"
+  },
+  "card": {
+    "src": "/img/og/templates/instrument-calibration-log-form-template.6dbd4500971e.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 67001,
+    "sourceType": "composite",
+    "alt": "טופס רישום כיול מכשירים. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון."
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "טופס רישום כיול מכשירים, עם השדות מזהה רשומת הכיול, סוג הרשומה, מזהה הרשומה הקודמת, שעת הביצוע ועוד",
+      "caption": "כך נראה \"טופס רישום כיול מכשירים\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/instrument-calibration-log-form-template-phone-390.80d33af1dc61.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 15207
+        },
+        {
+          "src": "/img/figures/templates/instrument-calibration-log-form-template-phone-390.daec8e832d50.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 23826
+        },
+        {
+          "src": "/img/figures/templates/instrument-calibration-log-form-template-phone-780.d3ed0c1dc278.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 25655
+        },
+        {
+          "src": "/img/figures/templates/instrument-calibration-log-form-template-phone-780.8506fdd784d7.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 49240
+        }
+      ]
+    }
+  ]
+}

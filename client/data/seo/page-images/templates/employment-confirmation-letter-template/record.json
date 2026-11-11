@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "path": "/templates/employment-confirmation-letter-template",
+  "inputs": {
+    "content": "9511d43b11e3",
+    "page": "d2f5a8ae2c24"
+  },
+  "card": {
+    "src": "/img/og/templates/employment-confirmation-letter-template.6945cad5c20f.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 65253,
+    "sourceType": "composite",
+    "alt": "מכתב אישור העסקה. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון."
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "אישור העסקה, עם השדות שם המעסיק או החברה, מספר ח.פ. או עוסק מורשה, כתובת המעסיק ועוד",
+      "caption": "כך נראה הטופס \"אישור העסקה\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/employment-confirmation-letter-template-phone-390.277ae5033cff.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 14628
+        },
+        {
+          "src": "/img/figures/templates/employment-confirmation-letter-template-phone-390.4f452038858f.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 21550
+        },
+        {
+          "src": "/img/figures/templates/employment-confirmation-letter-template-phone-780.3be01fbdddff.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 23176
+        },
+        {
+          "src": "/img/figures/templates/employment-confirmation-letter-template-phone-780.5dbec98762b8.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 44634
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "facts": {
+    "name": "תבנית לטופס בקשת התנדבות",
+    "government": false,
+    "withShot": true,
+    "form": {
+      "title": "טופס בקשת התנדבות",
+      "formTitle": "טופס בקשת התנדבות",
+      "labels": [
+        "שם מלא",
+        "אימייל",
+        "מספר טלפון",
+        "שנת סיום",
+        "זמינות להתנדבות",
+        "כישורים ותחומי תרומה",
+        "ניסיון רלוונטי"
+      ],
+      "titleBelowField": false,
+      "introShare": 0.08,
+      "fieldCount": 4,
+      "multiPage": false
+    }
+  },
+  "drawn": {
+    "kicker": "תבנית טופס",
+    "headline": "טופס בקשת התנדבות"
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "path": "/templates/building-committee-receipt-template",
+  "inputs": {
+    "content": "e1776efe794d",
+    "page": "3a29033b4b92"
+  },
+  "card": {
+    "src": "/img/og/templates/building-committee-receipt-template.0694763902ac.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 66369,
+    "sourceType": "composite",
+    "alt": "קבלה על תשלום ועד בית. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון."
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "קבלה חדשה לוועד הבית, עם השדות מספר קבלה, תאריך קבלת התשלום, מספר דירה, סוג התשלום ועוד",
+      "caption": "כך נראה הטופס \"קבלה חדשה לוועד הבית\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/building-committee-receipt-template-phone-390.5b1f1e527845.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 15166
+        },
+        {
+          "src": "/img/figures/templates/building-committee-receipt-template-phone-390.bc918717d5f8.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 22930
+        },
+        {
+          "src": "/img/figures/templates/building-committee-receipt-template-phone-780.821056382bad.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 23570
+        },
+        {
+          "src": "/img/figures/templates/building-committee-receipt-template-phone-780.d62ef2c09349.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 46752
+        }
+      ]
+    }
+  ]
+}

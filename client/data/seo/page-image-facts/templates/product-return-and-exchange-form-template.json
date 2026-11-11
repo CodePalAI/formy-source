@@ -1,0 +1,27 @@
+{
+  "facts": {
+    "name": "תבנית לטופס החזרת או החלפת מוצר",
+    "government": false,
+    "withShot": true,
+    "form": {
+      "title": "טופס החזרת או החלפת מוצר",
+      "formTitle": "טופס החזרת או החלפת מוצר",
+      "labels": [
+        "מספר הזמנה",
+        "שם מלא",
+        "אימייל",
+        "טלפון",
+        "סיבת ההחזרה או ההחלפה",
+        "מה תרצו לקבל?"
+      ],
+      "titleBelowField": false,
+      "introShare": 0.08,
+      "fieldCount": 5,
+      "multiPage": false
+    }
+  },
+  "drawn": {
+    "kicker": "תבנית טופס",
+    "headline": "טופס החזרת או החלפת מוצר"
+  }
+}

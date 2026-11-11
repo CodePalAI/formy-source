@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "path": "/templates/asset-disposal-record-form-template",
+  "inputs": {
+    "content": "d82ef4421124",
+    "page": "7e4ae54d33cb"
+  },
+  "card": {
+    "src": "/img/og/templates/asset-disposal-record-form-template.eb6176dad13a.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 66607,
+    "sourceType": "composite",
+    "alt": "טופס גריעת נכס והוצאתו משימוש. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון."
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "טופס גריעת נכס ורישום הוצאה משימוש, עם השדות סוג הרשומה, אסמכתת הגריעה, מספר נכס פנימי, תיאור הנכס ועוד",
+      "caption": "כך נראה \"טופס גריעת נכס ורישום הוצאה משימוש\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/asset-disposal-record-form-template-phone-390.3ede7bdafcbd.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 16175
+        },
+        {
+          "src": "/img/figures/templates/asset-disposal-record-form-template-phone-390.4a3313474f56.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 25122
+        },
+        {
+          "src": "/img/figures/templates/asset-disposal-record-form-template-phone-780.494e70acd552.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 26833
+        },
+        {
+          "src": "/img/figures/templates/asset-disposal-record-form-template-phone-780.a3f24f902e2b.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 51690
+        }
+      ]
+    }
+  ]
+}

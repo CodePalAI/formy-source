@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "path": "/templates/gym-health-declaration-form-template",
+  "inputs": {
+    "content": "f82bdd01c1e1",
+    "page": "e3d4b00db7b8"
+  },
+  "card": {
+    "src": "/img/og/templates/gym-health-declaration-form-template.7392355f442c.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 79945,
+    "sourceType": "composite",
+    "alt": "הצהרת בריאות למתאמן בחדר כושר. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון."
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "הצהרת בריאות למתאמן בחדר כושר, עם טקסט פתיחה ואחריו השדות שם מלא, מספר תעודת זהות, תאריך לידה ועוד",
+      "caption": "כך נראה הטופס \"הצהרת בריאות למתאמן בחדר כושר\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/gym-health-declaration-form-template-phone-390.ff4623ddfba1.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 20674
+        },
+        {
+          "src": "/img/figures/templates/gym-health-declaration-form-template-phone-390.dedbe9b15f66.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 34716
+        },
+        {
+          "src": "/img/figures/templates/gym-health-declaration-form-template-phone-780.b468d8980b5b.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 31947
+        },
+        {
+          "src": "/img/figures/templates/gym-health-declaration-form-template-phone-780.c50eb231f73c.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 71558
+        }
+      ]
+    }
+  ]
+}

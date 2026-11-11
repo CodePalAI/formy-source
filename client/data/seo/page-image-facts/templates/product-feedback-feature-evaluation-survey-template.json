@@ -1,0 +1,24 @@
+{
+  "facts": {
+    "name": "תבנית לסקר משוב מוצר והערכת פיצ'רים",
+    "government": false,
+    "withShot": true,
+    "form": {
+      "title": "סקר משוב על מוצר והערכת פיצ'רים",
+      "formTitle": "סקר משוב על מוצר והערכת פיצ'רים",
+      "labels": [
+        "כתובת אימייל",
+        "שביעות רצון כללית מהמוצר",
+        "באילו פיצ'רים אתם משתמשים הכי הרבה?"
+      ],
+      "titleBelowField": false,
+      "introShare": 0.08,
+      "fieldCount": 2,
+      "multiPage": false
+    }
+  },
+  "drawn": {
+    "kicker": "תבנית טופס",
+    "headline": "סקר משוב מוצר והערכת פיצ'רים"
+  }
+}

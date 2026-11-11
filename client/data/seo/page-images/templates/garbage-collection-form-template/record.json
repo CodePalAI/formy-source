@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "path": "/templates/garbage-collection-form-template",
+  "inputs": {
+    "content": "a8259828ecfe",
+    "page": "6d1e3dea4775"
+  },
+  "card": {
+    "src": "/img/og/templates/garbage-collection-form-template.fca326479941.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 58839,
+    "sourceType": "composite",
+    "alt": "טופס בקשת פינוי אשפה. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון."
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "טופס בקשת פינוי אשפה, עם השדות סוג הפסולת, תאריך פינוי מועדף, חלון זמן מועדף לפינוי ועוד",
+      "caption": "כך נראה \"טופס בקשת פינוי אשפה\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/garbage-collection-form-template-phone-390.b28488c17fc1.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 13741
+        },
+        {
+          "src": "/img/figures/templates/garbage-collection-form-template-phone-390.aca2d9defe1e.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 20644
+        },
+        {
+          "src": "/img/figures/templates/garbage-collection-form-template-phone-780.106a40fc1fce.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 22063
+        },
+        {
+          "src": "/img/figures/templates/garbage-collection-form-template-phone-780.d77b4ed127a0.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 41608
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "path": "/templates/event-ticket-purchase-form-template",
+  "inputs": {
+    "content": "4f47e380cbc2",
+    "page": "ad4b5aad511a"
+  },
+  "card": {
+    "src": "/img/og/templates/event-ticket-purchase-form-template.ed3bf4ff3319.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 63422,
+    "sourceType": "composite",
+    "alt": "טופס רכישת כרטיסים לאירוע. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון."
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "טופס רכישת כרטיסים לאירוע, עם השדות מספר כרטיסים, תאריך האירוע, שעת האירוע, מיקום האירוע ועוד",
+      "caption": "כך נראה \"טופס רכישת כרטיסים לאירוע\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/event-ticket-purchase-form-template-phone-390.8d104ff24b8b.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 14453
+        },
+        {
+          "src": "/img/figures/templates/event-ticket-purchase-form-template-phone-390.7d71fc151ec5.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 21320
+        },
+        {
+          "src": "/img/figures/templates/event-ticket-purchase-form-template-phone-780.15b7669f3f64.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 23981
+        },
+        {
+          "src": "/img/figures/templates/event-ticket-purchase-form-template-phone-780.55ba479d1b8e.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 43824
+        }
+      ]
+    }
+  ]
+}

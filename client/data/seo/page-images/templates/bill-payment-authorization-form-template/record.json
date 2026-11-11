@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "path": "/templates/bill-payment-authorization-form-template",
+  "inputs": {
+    "content": "ee1461803ac7",
+    "page": "2fc1b87d4314"
+  },
+  "card": {
+    "src": "/img/og/templates/bill-payment-authorization-form-template.a99555b563c9.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 71416,
+    "sourceType": "composite",
+    "alt": "טופס הרשאה לתשלום חשבונות. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון."
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "טופס הרשאה לתשלום חשבונות, עם השדות שם מלא, עבור מה החיוב, סכום החיוב בשקלים ועוד",
+      "caption": "כך נראה \"טופס הרשאה לתשלום חשבונות\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/bill-payment-authorization-form-template-phone-390.3c38342544de.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 18563
+        },
+        {
+          "src": "/img/figures/templates/bill-payment-authorization-form-template-phone-390.9f0a828284e1.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 27198
+        },
+        {
+          "src": "/img/figures/templates/bill-payment-authorization-form-template-phone-780.8d1422008de7.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 29528
+        },
+        {
+          "src": "/img/figures/templates/bill-payment-authorization-form-template-phone-780.c783d8e4b474.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 54928
+        }
+      ]
+    }
+  ]
+}

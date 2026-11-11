@@ -1,0 +1,27 @@
+{
+  "facts": {
+    "name": "תבנית קליטת פרטי נכס לקראת הכנת מודעה",
+    "government": false,
+    "withShot": true,
+    "form": {
+      "title": null,
+      "formTitle": "קליטת פרטי נכס",
+      "labels": [
+        "שם מוסר/ת הפרטים",
+        "טלפון ליצירת קשר",
+        "אימייל",
+        "המעמד שלכם ביחס לנכס",
+        "האם נדרשת הסכמת בעלים נוספים",
+        "מה מבקשים לעשות עם הנכס"
+      ],
+      "titleBelowField": false,
+      "introShare": 0.16,
+      "fieldCount": 3,
+      "multiPage": false
+    }
+  },
+  "drawn": {
+    "kicker": "תבנית טופס",
+    "headline": "קליטת פרטי נכס לקראת הכנת מודעה"
+  }
+}

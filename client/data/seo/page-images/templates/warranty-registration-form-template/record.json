@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "path": "/templates/warranty-registration-form-template",
+  "inputs": {
+    "content": "821e2b7812ee",
+    "page": "d7056be75660"
+  },
+  "card": {
+    "src": "/img/og/templates/warranty-registration-form-template.b1f330695f02.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 63448,
+    "sourceType": "composite",
+    "alt": "טופס רישום אחריות למוצר. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון."
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "טופס רישום אחריות למוצר, עם השדות כתובת, המספר הסידורי של המוצר, תאריך הרכישה, הוכחת רכישה ועוד",
+      "caption": "כך נראה \"טופס רישום אחריות למוצר\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/warranty-registration-form-template-phone-390.3ead3806ca84.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 14932
+        },
+        {
+          "src": "/img/figures/templates/warranty-registration-form-template-phone-390.124fdfa3f4be.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 22758
+        },
+        {
+          "src": "/img/figures/templates/warranty-registration-form-template-phone-780.c5880532e702.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 24328
+        },
+        {
+          "src": "/img/figures/templates/warranty-registration-form-template-phone-780.661674211d5c.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 45594
+        }
+      ]
+    }
+  ]
+}
