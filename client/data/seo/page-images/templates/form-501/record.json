@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "path": "/templates/form-501",
+  "inputs": {
+    "content": "a91f19deede8",
+    "page": "722d95228979",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/templates/form-501.38688600df50.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 66195,
+    "sourceType": "composite",
+    "alt": "טופס 501 - תביעת מעסיק להחזרת תגמולי מילואים. תבנית ב-Formy, עם צילום מסך שלה בטלפון."
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "תביעת מעסיק להחזר תגמולי מילואים - טופס 501, עם השדות שם המעסיק או שם החברה, מספר תיק ניכויים, ח.פ. או מספר עוסק ועוד",
+      "caption": "כך נראית בטלפון התבנית \"תביעת מעסיק להחזר תגמולי מילואים - טופס 501\" של Formy, עוד לפני שתשנו בה משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/form-501-phone-390.81eb1c6b325b.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 14174
+        },
+        {
+          "src": "/img/figures/templates/form-501-phone-390.b033f05b341a.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 22100
+        },
+        {
+          "src": "/img/figures/templates/form-501-phone-780.531304f444cf.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 21436
+        },
+        {
+          "src": "/img/figures/templates/form-501-phone-780.b28b52aae591.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 43642
+        }
+      ]
+    }
+  ]
+}

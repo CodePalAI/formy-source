@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "path": "/blog/form-116-explained",
+  "inputs": {
+    "content": "9521189dba75",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/blog/form-116-explained.803d97ad7996.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 65870,
+    "sourceType": "composite",
+    "alt": "טופס 116: איך עושים תיאום מס. מדריך בבלוג של Formy, עם צילום מסך של התבנית \"איסוף מקורות הכנסה לתיאום מס\" בטלפון."
+  },
+  "figures": [
+    {
+      "id": "cover",
+      "alt": "טופס 116: איך עושים תיאום מס. מדריך בבלוג של Formy, עם צילום מסך של התבנית \"איסוף מקורות הכנסה לתיאום מס\" בטלפון.",
+      "width": 1200,
+      "height": 630,
+      "sourceType": "composite",
+      "files": [
+        {
+          "src": "/img/figures/blog/form-116-explained-cover-480.f524bf9fd430.avif",
+          "type": "image/avif",
+          "width": 480,
+          "height": 252,
+          "bytes": 7626
+        },
+        {
+          "src": "/img/figures/blog/form-116-explained-cover-480.269989bcb52a.webp",
+          "type": "image/webp",
+          "width": 480,
+          "height": 252,
+          "bytes": 11478
+        },
+        {
+          "src": "/img/figures/blog/form-116-explained-cover-800.592af32eb728.avif",
+          "type": "image/avif",
+          "width": 800,
+          "height": 420,
+          "bytes": 13225
+        },
+        {
+          "src": "/img/figures/blog/form-116-explained-cover-800.5d9c90280e92.webp",
+          "type": "image/webp",
+          "width": 800,
+          "height": 420,
+          "bytes": 21290
+        },
+        {
+          "src": "/img/figures/blog/form-116-explained-cover-1200.58372f0bbcd3.avif",
+          "type": "image/avif",
+          "width": 1200,
+          "height": 630,
+          "bytes": 17298
+        },
+        {
+          "src": "/img/figures/blog/form-116-explained-cover-1200.6f20d1f9454d.webp",
+          "type": "image/webp",
+          "width": 1200,
+          "height": 630,
+          "bytes": 33996
+        }
+      ]
+    }
+  ]
+}

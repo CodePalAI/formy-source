@@ -1,0 +1,709 @@
+---
+title: "Native response revision boundary"
+description: "Reviewed native response writes, browser conflict behavior, writer inventory, and remaining release gates."
+---
+
+Native responses have a positive, persisted `submission_revision`. Use it
+together with the reviewed `definition_revision` before editing, deleting or
+managing an existing response. This checkpoint implements the native CAS
+boundary and matching browser contract; it does **not** register MCP response
+mutation tools or qualify the complete storage/entitlement rollout.
+
+## Revision meaning
+
+The migration initializes existing rows at `1`. This is a deployment baseline,
+not a fabricated historical edit count. Values are bounded to
+`1..9007199254740991`. The existing `revision` remains the independent
+zero-based signing pass.
+
+`SubmissionSemanticState` is the finite semantic catalog. Answer data,
+completion state/evidence, meaningful metadata, signature/routing state,
+evidence heads, and explicit related participant changes advance the revision.
+Unknown metadata is material. Object-key order is irrelevant; list order,
+missing keys and explicit null remain distinct.
+
+PDF/cache paths, observed IP addresses, derived seal/PDF records, invitation
+and view counters are operational, not new answers. Operational persistence
+still uses a fresh locked target and cannot overwrite a stale dirty answer
+object. Lazy public UUID allocation only permits null-to-generated identity.
+Rendering alone does not mint an editable-public capability or revision.
+
+The model fences ordinary and quiet saves, builder updates/increments/upserts,
+raw builder insertion, replication and deletion. New rows use generated
+identities; a deleted ID cannot be reused through native creation. A cancelled
+save/delete throws and rolls back rather than producing a successful receipt.
+The model fence is **not authorization or a SQL sandbox**. Native producers
+still need their real actor/public authority and ordered locks; privileged raw
+SQL, migrations and fixtures require explicit source review.
+
+Each real material persistence transition advances exactly once. One native
+signing transaction can contain several transitions; return its actual final
+revision, not an assumed `base + 1`. Answer no-ops retain their revision and do
+not replay submission events or provider effects. Completion cannot regress to
+partial, and observed first-completion evidence cannot be rewritten or inferred
+for legacy completed rows.
+
+`SubmissionJsonPreserver` uses bound database JSON operations to retain
+untouched decimal values, empty objects and archived nested data. Ambiguous
+browser-rounded numbers or moved-and-edited imprecise list values fail
+validation instead of selecting or inventing a different exact value. This is
+not a new arbitrary-precision native numeric editor.
+
+## Native HTTP contract
+
+| Operation | Original preconditions | Result |
+| --- | --- | --- |
+| New public answer | `expected_form_revision` | Actual synchronous saved metadata, or truthful `processing_status: accepted` without invented row identity/version |
+| Public UUID edit or partial continuation | Original form version and response version/tag | Synchronous saved metadata; no automatic retry against a new base |
+| Configured value-matched answer | Original form version; server-owned matching intent | Synchronous atomic result; no matched UUID, row revision, old answers or PDF capability disclosed |
+| Repeated public send (any of the three above) | The same preconditions, plus `send_key` and a higher `send_attempt` | Synchronous result for the response the first try stored; never a second response (see [Repeated sends](#repeated-sends)) |
+| Owner GET | Native session and form view permission | Native resource, real form/response versions, owner ETag |
+| Owner answer replacement | Original form version and response version/tag | Actual saved native resource and owner ETag |
+| Owner delete/selected delete | Original form version and exact selected ID/version map | All selected rows deleted atomically, or none |
+| Owner signing management | Original form version and response version/tag | Actual action result and current response metadata |
+| External signing/bulk preparation | Original form version | Actual native creation or immutable batch source; unchanged PAT reachability |
+
+Owner tags are `"submission-<form-id>-<row-id>-v<N>"`; public tags are
+`"response-<uuid>-v<N>"`. Supply `expected_submission_revision` or one exact
+strong `If-Match`; when both are present they must agree. Weak tags, wildcards,
+lists, wrong targets, null and invalid counters are rejected. The form input
+is always `expected_form_revision`, not the form-definition editor's
+`expected_revision`.
+
+After authorization, missing preconditions return `428`, invalid input `422`,
+stale bases `412`, and an exhausted counter `409`. A signing edit lock still
+returns `423`. The native owner read/update/delete routes remain unreachable
+to Personal Access Tokens. No partial-only public reader was introduced.
+
+Selected deletion uses
+`POST /open/forms/{form}/submissions/multi`, with `submissionIds` and
+`expected_submission_revisions` naming the same exact selection. It rejects
+duplicates, missing/extra versions, foreign/missing rows and more than 500
+items. IDs are locked in sorted order before any deletion. Hard deletion is
+terminal, not response trash/restore/undo. The existing deletion ledger records
+file/evidence cleanup; a deleted-row receipt does not claim physical erasure has
+already completed.
+
+Public matching is configured by the form, not an arbitrary client target
+query. Invalid matching configuration or a locked matching target fails;
+failure is not permission to create another row. Public numeric row IDs are
+not capabilities. Mutable UUID, draft and matching operations do not fall back
+to a legacy queued job.
+
+## Repeated sends
+
+A respondent's send can be stored while its reply is lost: a dropped mobile
+connection, a gateway that gave up, a page closed mid-send. Before send keys
+the browser could not tell, so it asked the respondent whether to send again
+and warned that the owner might get the response twice (Sentry FORMY-PHP-4J).
+
+Every public send now carries `send_key` (a random UUID the browser draws
+once per send) and `send_attempt` (1 for the first try, counting up). Both or
+neither: a malformed pair is refused with `422 submission_revision_invalid`,
+never ignored. `form_submission_send_keys` remembers, per form and key, which
+response the send stored, whether it was value-matched, the highest try seen,
+the response revision the edit was made on (`base_revision`) and the revision
+the send left (`result_revision`). `StoreFormSubmissionJob::admitSendKey()`
+decides each try under the form's row lock, which every public write takes
+first, so two tries of one send are decided one after the other.
+
+| A try arrives and... | Result |
+| --- | --- |
+| no earlier try of the key stored anything | Written as any send; the key is recorded with the response it stored |
+| an earlier try stored response R, nobody changed R since (`result_revision` still current), and the respondent could still have changed it then | R's answers are replaced by this try's: one response, one revision bump. Identical answers bump nothing and announce nothing; a field left unanswered counts as identical whether a try left it out, sent `null` or sent an empty value |
+| an earlier try stored R, but R cannot take it: someone edited it since, it is signed or locked or carries protected evidence, the form no longer takes answers (closed, full, over quota), it is a draft save for a response the send completed, or it is a payment form's completed response or one with a payment | Answered with R unchanged and `send_kept: true`. A payment form gets the same payment page back (`resume_token`) while it can still be paid; nothing new is charged or created |
+| a later try already decided (`send_attempt` not above the highest seen) | Answered with R unchanged and `send_kept: true`: a queued or delayed first try never overwrites a repeat |
+| R was deleted since | A later try writes as a new send; a stale one is answered `accepted` with `send_kept: true` and stores nothing |
+| it names a different response (`submission_hash`) than its key stored | `422 submission_revision_invalid` |
+| it is an edit (`submission_hash`) whose earlier try stored R, but R was edited by someone else since | `412 submission_revision_conflict`, as for any stale edit |
+
+An edit's repeat is checked against the revision the edit was made on, so it
+is not refused as stale by its own first try. A value-matched send's repeat
+stays on the record the first try matched unless its answers now match a
+different record. A send that stored a draft (`is_partial`) and is repeated as
+the final send completes that same draft.
+
+A kept try is told no more than its first reply told its sender
+(`StoreFormSubmissionJob::keepLanded()`). A value-matched send is answered
+from this try's own answers, never the record's: the redirect mentions and the
+conditional ending read what this sender sent, and the reply carries no
+response id, hash, revision or PDF link, as for any matched send. Otherwise
+anyone who knows a matching value could bind a key to a record once and repeat
+it later to read whatever the record holds by then. A response someone has
+changed since its send stored it (the owner's edit) is answered the same way:
+from this try's own answers, at the revision the send left (`result_revision`,
+with that revision's tag, so an edit made from it is refused as stale rather
+than overwriting the change), and without a fresh PDF link, which would render
+the current answers. Only a response nobody has changed since is answered with
+what it stored, which is the sender's own.
+
+Announcements follow what was stored, not how many tries it took. The first
+try announces the response as new. A repeat that changed the answers is
+announced as an edit (`FormSubmitted` with `isEdit`, not `matchedExisting`):
+webhooks send `form.submission.updated`, and "new response" automations (Zapier,
+`NewSubmissionAutomation`) skip it. A kept or identical repeat announces
+nothing. Files a first try uploaded stay attached: a repeat's temporary file
+references resolve to the files already moved into place.
+
+Admission (captcha, the form's open/closed and quota gates) runs for every try,
+except that a try whose key already stored a response is not turned away by
+the form's own closing, capacity or quota checks at the door: it is answered
+with that response instead. The job rechecks under its locks what replacing
+the answers needs (the form still taking answers, storage), and the
+signed-document check still runs at the door unless that response is already
+on the meter (signed and completed, or out for signature), so a repeat that
+adds a signature to an unsigned response is metered like any send while a
+repeat of a signed one is never counted twice.
+A captcha token is single-use, so a respondent
+whose first try landed ticks the captcha again before the repeat goes through.
+Repeats are always handled synchronously, so their result is real.
+
+The browser (`client/lib/forms/submission-revision.js`,
+`usePendingSubmission.js`) writes the key and try into the draft before the
+request leaves. It keeps the key until a send under it is answered with a
+stored response, so a page closed mid-send reopens ready to repeat it. When
+the reply is lost it shows `forms.send_connection_error`, and pressing Send
+repeats the send under the same key with the respondent's current answers; it
+no longer asks whether to send as a new response. A version that has to be
+replaced (the form changed, the draft could not be used) passes the key of an
+unanswered new response on. The browser repeats under a key for six days from
+its first try; the server keeps keys for seven (`forms:prune-send-keys`, run
+daily), so a clock that is off or the prune's timing never lets a repeat
+arrive after its key is gone. A key over six days old, or a draft from before
+keys, still asks before sending again.
+
+Known limit: a browser cannot tell people apart. On a shared device, a second
+person who opens the form while the first person's send is unconfirmed and
+presses Send repeats that send, replacing the first person's answers where
+the response could still take them.
+
+## Shared native seams
+
+```php
+FormSubmissionOperations::read(
+    User $actor, Form $target, int $submissionId,
+): FormSubmission;
+
+FormSubmissionOperations::replace(
+    User $actor, Form $target, int $submissionId,
+    int $expectedFormRevision, int $expectedSubmissionRevision, array $answers,
+): FormSubmission;
+
+StoreFormSubmissionJob::forOwner(
+    User $actor, FormSubmission $target,
+    int $expectedFormRevision, int $expectedSubmissionRevision, array $answers,
+): StoreFormSubmissionJob;
+
+DeleteFormSubmission::deleteReviewed(
+    User $actor, Form $target, int $expectedFormRevision, array $expectedRevisions,
+): array;
+
+SigningFlowOperations::cancel(
+    User $actor, Form $target, int $submissionId,
+    int $expectedFormRevision, int $expectedSubmissionRevision,
+): array;
+```
+
+These are instance services/factory signatures, not a generic model-patch
+interface. `FormSubmissionOperations`, `SigningFlowOperations` and the owner
+job require a genuine native `User` and repeat Gate/object checks in the locked
+callback. A `Form` model is not authority. Native retention and permanent form
+cascades use separately named server-owned entry points, not nullable users,
+zero revisions or a bypass boolean.
+
+`SigningFlowOperations::{remind,cancel,resume,reassign}` consume both original
+bases. Human participant actions continue to use their real native token,
+identity and signing-evidence flow; MCP grants cannot replace that ceremony.
+Expiry/recipient/decision changes are material; delivery observations alone
+are not.
+
+Except for the owner cancellation and manual-reminder boundaries below, owner operations use the
+existing form-definition transaction; public/maintenance operations order
+native workspace/form/response/participant locks. Those other consumers are
+**not yet migrated to the complete `NativeEntitlementRoots` read set**. Do not
+add late User locks or treat their current native transaction as proof of full
+quota-policy concurrency.
+
+### In-place answer preparation and persistence
+
+`StoreFormSubmissionJob` shares two private helpers between owner replacement,
+public creation, partial continuation and configured matching:
+`prepareSubmissionAnswers(Form): ?FormSubmission` resolves and validates the
+locked target and prepares its answer data; `persistSubmissionAnswers(?FormSubmission): bool`
+runs the existing computed/prefill/generated-ID sequence and saves the answers.
+Its boolean is the target's completion state immediately before that answer
+save, not a success or delivery receipt.
+
+Both helpers run at the original position inside the existing transaction.
+They preserve the original actor object, including token context, the held
+form and its relations, and the existing model callbacks. They introduce no
+public preparation gap, authorization DTO, journal, publication API or complete
+native-root admission. The owner route and
+`FormSubmissionOperations::replace(...): FormSubmission` remain unchanged.
+
+Keep these three observations distinct:
+
+- The original completion state, material-change decision and `storedMeta` are
+  captured at answer persistence. A no-op or operational-only save does not
+  publish another submission event.
+- Signing initiation can make later saves. `captureCommittedSubmission()`
+  separately reloads the response with participants before the dispatch tail.
+  It can run inside a nested transaction; its name does not prove that an
+  enclosing transaction or file stripe has returned. Eloquent references are
+  not immutable snapshots.
+- Event answers come from `formData`, with `submission_id` added only later;
+  the event retains the earlier `storedMeta`. The tail remains event, Drive,
+  Sheets, then invitations, with its existing errors and original invitation
+  participant objects. Drive retains its integration-ID map, including settled
+  deliveries. Sheets retains its first-response-completion rule; the lifecycle
+  email fact remains once per form.
+
+Generated UUIDs retain their existing branches: a supplied valid UUID is
+accepted, and an empty or invalid one can generate a new UUID.
+
+Running numbers (auto-increment) are the form's own record of the response.
+A value sent with a new response is ignored and the series allocates one; an
+existing response keeps the value it was issued, also when the plan no longer
+numbers new responses. The one exception is an owner edit that corrects the
+number to another value in the field's current format that no other response
+holds; a value another response holds is a validation error on that field, and
+the correction clears the series guard so the next allocation re-reads the
+stored values. A completed edit still does not allocate a missing value, and
+partial-save placeholder removal and first-completion allocation are unchanged.
+Allocation, prefixes, padding and the collision guard are described in
+[running numbers](../features/running-numbers).
+
+Preparation is still **not pure or DB-only**. The existing validator reads the
+country map, invokes Purify, storage inspection and cached prior-answer
+suggestions, and logs `computed.tamper.overwritten`. File/signature work,
+integration-registry reads, summary-cache listener construction and existing
+diagnostics retain their current timing. All seven submission consumer families
+remain registered: lifecycle announcement, generic notifications, Morning,
+cache invalidation, signature sealing, separately registered PDF, and telemetry.
+
+PDF storage inside its CAS transaction, audit callbacks before a possible
+outer stripe return, initial signing/CC publication, ordinary messaging-credit
+semantics and missing native-file/PDF consumer bridges remain separate blockers.
+This extraction does not qualify owner publication, another native writer, or
+MCP `SubmissionQuota` admission.
+
+### Native owner signing cancellation
+
+`SigningFlowOperations::cancel` enters at transaction level zero, outside any
+native entitlement scope or file-stripe lease. It resolves the form's persisted
+workspace on the server and declares that workspace as the **primary**
+`SubmissionQuota` target with the exact form/workspace mapping and native actor
+prefix. The existing roots service derives and locks the billing-owner and
+account-pooled workspace dependencies. Cancellation does not stage files,
+create adoption handles, or acquire a file lease to obtain quota authority.
+
+Within those complete roots, the existing form/response update policies and
+both original revision comparisons still run against fresh locked models.
+The operation privately measures `PlanPolicy::signedSubmissionsUsed` from the
+scope's primary workspace, applies the shared cancellation mutation, and calls
+`assertSignedUsageAfterWrite` before commit. The comparison uses current native
+usage and allowance, not a supplied counter or prior-phase allowance. Unchanged
+or decreased consumption remains allowed when a plan expires or the account is
+already over its allowance.
+
+The mutation preserves signing revisions, collected decisions/signatures, CC
+status, historical participant rows, answers and evidence. It revokes current
+revision links and releases only the existing uncollected reservations. Active
+and paused chains remain cancellable. A repeated request with an old response
+base returns `412`; with the current base it retains the existing `409`
+not-running result. Neither refusal repeats callbacks or diagnostics. Save
+vetoes, quota/history failures and database commit failures propagate and roll
+back the response, participants and tracking writes together.
+
+Ordinary model callbacks stay enabled. Original/current file tracking performs
+pure path derivation and database registration, including removed fields and
+historical PDF descriptors; it does not inspect storage. The real submission
+audit observer still runs, but routing-only cancellation does not change
+`status` and therefore does not create a completion audit event. Cancellation
+does not dispatch `FormSubmitted`, render a PDF, invoke a provider/notifier, or
+publish queued work.
+
+After the root transaction actually commits and exits, a narrowly named
+diagnostic boundary checks `SubmissionFileStripes::assertEntry` again and
+attempts each existing cancellation info record once. One failed record does
+not suppress the other. A diagnostic failure uses the existing fail-open
+reporter with a fixed sanitized exception and closed identifiers, never the
+original logging exception or its chain. If reporting also fails, one fixed
+content-free record goes directly to the PHP/SAPI error logger. If every sink
+is unavailable, diagnostic delivery cannot be guaranteed. There is no outbox,
+mutation retry, or claim that a committed cancellation rolled back.
+
+The service receipt remains exactly:
+
+```json
+{
+  "status": "cancelled",
+  "data": {
+    "id": 123,
+    "form_id": 45,
+    "form_revision": 7,
+    "submission_revision": 9,
+    "etag": "\"submission-45-123-v9\""
+  }
+}
+```
+
+The native HTTP controller retains its existing `type: "success"` envelope,
+ETag header and `Cache-Control: no-store`. A post-release diagnostic outage does
+not change this genuinely committed receipt. No authorization, revision,
+mutation, save-veto or commit exception is caught by that diagnostic boundary.
+
+Only the cancellation HTTP adapter maps native `HistoryChanged` to `409`, with
+exact body keys `type`, `code` and `message`: `type` is `error`, `code` is
+`signing_cancellation_conflict`, and the localized message asks you to reload
+and review the changed workspace permissions or plan details. No cancellation
+was applied by the refused request; the concurrent writer's changes remain.
+The response uses `Cache-Control: no-store` and includes no data, revisions or
+ETag. Authorization and precondition parsing stay outside this mapping.
+Already-unauthorized requests still return `403`, and stale original form or
+response revisions still return `412`. Service callers retain the typed
+`HistoryChanged` failure; every other entitlement failure is rethrown unchanged.
+There is no retry or global exception-handler mapping. A post-release
+diagnostic failure, even one throwing `HistoryChanged`, retains the genuinely
+committed success receipt rather than becoming a conflict. This also holds
+when the diagnostic reporter throws that failure and the fixed SAPI fallback
+record is used.
+
+The DB-only `SigningFlowService::cancelOwnerUnderQuota` seam requires the
+actual active primary quota scope, canonical actor lock, fresh target policies
+and revisions. Its own savepoint also rolls back participant changes if the
+rooted caller handles a save failure. It shares one private mutation with
+ordinary `SigningFlowService::cancel` callers. Participant decline, maintenance expiry,
+initiation, reminders, reassignment, resume and other native response writers
+retain their previous surrounding behavior and are **not qualified by this
+cancellation component**.
+
+### Period-bound messaging credit receipts
+
+`PlanPolicy::reserveMessagingCreditWithReceipt` returns immutable charge facts:
+`charged`, `denied`, `pricing_disabled` or `unlimited`, the workspace identity,
+and the exact `YYYY-MM` period for a charged unit. The existing
+`reserveMessagingCredit` entry remains boolean and uses the same admission
+policy. Pricing-disabled and unlimited admissions do not invent refundable
+charges.
+
+`PlanUsageCounter::increment` captures one period for both its upsert and its
+reread. Its optional `period` argument also lets a reservation bind that same
+period to its receipt and speculative over-limit refund. A clock rollover
+cannot read the next month's empty counter and admit an over-limit claim.
+
+Persist the receipt with its actual owning attempt in the same transaction as
+the charge. A receipt is neither authorization nor a refund capability. The
+owning attempt must lock its durable settlement state, verify the receipt's
+workspace and charged status, and atomically mark a single refund while
+calling `PlanUsageCounter::refund` with the original period. Do not reconstruct
+the period from the later clock or consult a later plan to decide whether a
+real recorded charge existed. A readonly receipt alone cannot prevent replay.
+
+This accounting seam does not activate reminder publication or qualify any
+provider, queue, native root composition or MCP `SubmissionQuota` support.
+`MessageDispatcher::send` and its provider-outcome refund path remain
+unchanged; this seam does not migrate those later refunds to stored receipts.
+
+### Native manual signing reminders
+
+`SigningFlowOperations::remind` prepares durable invitations; it does not
+acknowledge provider delivery. The existing native success envelope, `reminded`
+participant count, canonical response metadata and ETag remain. **`reminded`
+means prepared/queued, not sent or delivered.** Losing the HTTP connection
+after commit does not undo those invitations or create request-level
+idempotency. A new manual request still follows the existing cooldown and
+original form/response preconditions.
+
+Preparation uses two actual `SubmissionQuota` root entries. The first checks
+current native actor/target policies, both original revisions and the due
+participants. Outside roots it checks each recipient's usable transport and
+claims the existing shared `WorkspaceInviteCap`; it does not create another
+cap. The second entry rechecks retained authority, current locked targets,
+original revisions, recipients and cooldown before applying the shared token
+and invitation mutations. A later refusal or crash may conservatively consume
+an invitation slot; no compensation or versionless retry is performed.
+
+If **any** reviewed recipient has neither a usable native mail transport nor
+a usable selected phone channel, the whole batch returns the existing `409`
+reminder failure before cap consumption or token rotation. Log/null phone
+drivers and log/array email transports are not delivery. Native email uses a
+private instance of the existing bounded mail manager: supported concrete
+SMTP, SES/SES-v2, Mailgun or Postmark transports, with its 30-second native
+timeout/no-retry profile. Missing transport packages, custom transports and
+failover/round-robin composites are explicitly unavailable for this lane;
+a real primary cannot hide a content-logging fallback. Ordinary mail/phone
+configuration and ordinary `MessageDispatcher::send` behavior are unchanged.
+
+Due selection, routing/signing passes, CC and completed/history exclusions,
+the all-recent cooldown rule and manual `reminder_count` behavior remain.
+Partial cap admission retains the existing all-due reset: the uninvited suffix
+is pending with no token hash and updated `last_reminded_at`, retaining its
+old expiry. Reviving an expired or bounced participant advances the existing
+response semantic revision. Fresh signed usage is measured before and after
+the full mutation, so unchanged/decreased over-allowance use stays allowed
+but a new over-limit reservation cannot be borrowed from an earlier review.
+Real model, file-registration and audit callbacks remain enabled. Save vetoes,
+quota/history failures and commit failures roll back the entire preparation.
+No provider, queue, rendering, storage probing or diagnostic publication occurs
+inside its complete-root callbacks.
+
+Migration `2026_09_21_181500_create_signing_reminder_publications_table` adds
+one reminder-specific table. Each selected participant has an email row and,
+when selected, a separate phone-channel row. Immutable origin, original
+authority witness, token/recipient binding and renderer/configuration
+fingerprint prevent retargeting. The minimal replay envelope and retained
+witness are encrypted; queue jobs carry only a publication UUID, never a
+token, recipient payload, user object or scope. Existing email audit-body
+retention is separate and is not newly encrypted by this handoff.
+
+`SigningReminderPublisher::publish` claims only its own persisted intent.
+Final send admission again uses fresh complete roots, current actor/target
+policies and the original witness, then locks response, participant and
+publication. Managed phone admission locks the canonical suppression row
+before the consent row and calls the unchanged consent policy. An absent
+suppression row becomes an inactive sentinel with null opt-out/clear times,
+not a grant or restoration. Consent changes serialize with this admission;
+there is no promise to recall an already admitted provider request.
+
+Admission atomically records `attempt_started`, the real email/messaging
+ledger and any period-bound credit receipt. Only the actual in-process
+attempt whose root call **returned successfully**, on the same connection/PDO,
+may consume that one-shot transport permission. Laravel `afterCommit` alone
+cannot obtain it. Provider/mail work begins only after
+`SubmissionFileStripes::assertEntry` proves transaction level zero, no native
+scope and no file stripe. Native mail uses actual `sendNow` and the existing
+mail listeners, not a second unowned Mailable queue.
+
+Expired unstarted claims may be reclaimed after fresh checks; a stale claimant
+cannot admit or cancel a replacement claim. `attempt_started` never becomes
+pending again. A crash before network, a timeout, an invalid acknowledgement
+or a missing receipt remains `unknown` unless stronger actual ledger evidence
+resolves it. Unknown retains credit and is never automatically resent.
+Acceptance is not handset delivery. Envelope secrets are erased at terminal
+outcomes; unstarted expired links cannot be sent.
+
+For legacy phone drivers, native classification uses the actual HTTP status
+and pre-coercion acknowledgement type, retained only in a process-local
+WeakMap on the exact driver result. Cloning, serialization or result decoration
+does not invent those facts. Twilio refunds require the documented rejection
+status/code pairs: selected invalid-recipient/channel codes with `400`,
+`20003` with `401/403`, `20404` with `404`, or `20429` with `429`. GREEN-API
+requires its matching `400/401/403/404/466` rejection status. Missing evidence,
+`408`, `5xx` (even with a permanent-looking code), malformed/missing IDs and
+ambiguous responses remain unknown. A generic `retryable` flag is never proof
+of non-delivery. This conservative unmanaged accounting is an intentional
+native-reminder correction, not ordinary-send equivalence.
+
+Historical settlement grants no new send authority. It locks the immutable
+attempt and its original counter, records proven outcomes, and refunds at most
+one actually charged unit to the captured month in the same transaction.
+Deletion, downgrade or month rollover cannot retarget that charge. Participant
+delivery metadata is merged only while the original form/workspace and
+participant/token/recipient still match. Save failures propagate from
+settlement; recovery consults existing evidence and never replays transport.
+
+After preparation, email receives a normal UUID-only queue nudge and phone
+publication may run immediately outside roots. The maintained recovery entry
+is `formy:maintain-signing-reminder-publications --limit=100` (bounded to
+`1..100`), paired with the normal default-queue worker for
+`PublishSigningReminder` (`tries=1`, `timeout=120`). The command recovers missed
+wake-ups, reconciles started/unknown evidence, expires unstarted work and
+returns failure when an item cannot be processed. The Console Kernel schedules
+it every minute with `withoutOverlapping()` and the existing scheduler
+watchdog's success/failure hooks, independently of MCP exposure. With a Sentry
+DSN configured, failures and missed runs use the watchdog's error channel,
+not an additional paid cron-monitor seat. The watchdog's existing hourly
+sweep is not a promise of one-minute missing-run detection.
+
+The existing ECS scheduler runs `schedule:work`; the ordinary default-queue
+worker runs `queue:work --tries=3 --timeout=120`. The reminder job's own
+`tries=1` takes precedence over the worker default. No new queue service or
+Horizon-only configuration is needed. Deploy the migration and matching API,
+worker and scheduler images together, and verify that the scheduler and queue
+workers are running. Source wiring is not evidence of a deployed worker.
+The signing timeline's English and Hebrew success messages describe preparation
+or queueing, not delivery; unrelated bulk-send acknowledgements are unchanged.
+
+The remind-only native HTTP adapter maps precommit `HistoryChanged` to closed
+`409 {type,code,message}`, code `signing_reminder_conflict`, no-store and no
+revision/ETag disclosure. Already-unauthorized/stale requests retain their
+normal `403`/`412` semantics. Every other domain failure propagates.
+Postcommit wake-up, diagnostic or publication failures are reported against
+the durable state, never presented as a rolled-back reminder conflict.
+
+Native Twilio/GREEN-API diagnostics are content-safe before their log calls;
+the trusted message marker is diagnostic-only, not send or credit authority.
+The existing email ledger-open, ledger-send and contact-policy failure
+diagnostics now record exception class/fixed classification rather than raw
+exception messages for ordinary and native mail alike. Their event text,
+levels, ordering and failure/delivery behavior are unchanged. This does not
+suppress independent telemetry: the real registered Sentry URL scrubber and
+the existing SQL-bindings-off configuration remain relevant qualification
+boundaries.
+
+Owned PostgreSQL coverage uses the `native-signing-remind` cohort and controlled
+external transport fixtures. From the repository root, with PHP 8.3 and the
+local PostgreSQL binaries on `PATH`, run the maintained owned launcher:
+
+```bash
+php -d memory_limit=-1 scripts/test-mcp-oauth-postgres.php --backend=local --suite=native-signing-remind
+```
+
+The selector runs both preparation and publication files in its disposable
+database, with real application callbacks and independent-process barriers.
+The controlled transport and normalized delivery-receipt fixtures are not
+provider-network or webhook-authentication qualification. The source component
+does **not** install or deploy the monitored recovery schedule; its worker and
+every-minute maintenance wiring remain an integration/deployment prerequisite.
+This unit does not qualify reassign, resume, participant/public
+writers, full producer composition or MCP `SubmissionQuota` support, and it
+does not activate a module, profile, generation or public capability.
+
+## Browser state and recovery
+
+Owner edit, selection/delete and signing management retain the reviewed
+form/response bases. Successful acknowledgements replace those bases only for
+the same still-active target and request generation. Late results after
+close/reopen, form/workspace changes or ABA navigation cannot rewrite another
+screen's state.
+
+Public draft persistence and autosave retain the original form version, response
+version, UUID and local answers. Autosaves serialize against their last real
+acknowledgement. A stale or legacy versionless draft remains recoverable local
+work; loading a newer definition does not silently make it the draft's reviewed
+base. Where native public policy cannot read a partial response, conflict
+recovery stops with local work retained rather than acquiring a new row version.
+A send whose reply was lost is repeated under its send key rather than
+reviewed as a new response; see [Repeated sends](#repeated-sends).
+
+Bulk confirmation freezes the form version, recipient payload and visible
+selection. Navigation cancels the old confirmation context. The automation
+request example uses the actual reviewed form version and is not copyable when
+that version is absent or invalid.
+
+## Writer inventory and maintenance
+
+`api/resources/contracts/submission-writers.php` records semantic persistence,
+signing, creation, lifecycle deletion, derived artifacts, observations, linked
+records, staff exclusions, storage gates and controlled fixtures. The focused
+`SubmissionWriterCoverageTest` rejects missing sources, duplicate
+classifications and newly detected writer candidates. The send-key ledger
+(`public_send_keys`) is classified beside the native answer writers as a
+linked record: it names which response a send stored and never writes
+answers itself; `StoreFormSubmissionJob` remains the writer.
+
+The scanner strips comments and conservatively checks response/participant
+references with ORM mutations, raw builder escapes and literal SQL writes in
+application, seeder and PHP script sources. It is a drift sentinel, **not
+whole-program data-flow analysis**: aliases propagated across files, dynamic
+table names or added writes inside already-classified sources still need
+review and behavior tests. A false positive must receive a documented
+classification, not be excluded by weakening the scan.
+
+No native generic response import, mass answer-edit, answer-history restore,
+response soft-delete/restore or response undo endpoint is implemented here.
+Form/contact imports, form history/undo and archived repeater answers are
+different workflows.
+
+Run targeted Pest tests for the affected source family, frontend lint and
+changed component/composable tests, and the real PostgreSQL suite:
+
+```bash
+PATH=/path/to/php-8.3/bin:/path/to/postgresql-16/bin:$PATH \
+  php scripts/test-mcp-oauth-postgres.php --backend=local --suite=native-submissions
+```
+
+That runner provisions and stops its own disposable PostgreSQL instance; do not
+point qualification at another worktree's database. The backend CI runs
+`--suite=native-submissions` as a distinct required step, separately from the
+form-definition/lifecycle and MCP composite-runtime suites.
+
+The dedicated genuine-callback cancellation cohort uses:
+
+```bash
+PATH=/path/to/php-8.3/bin:/path/to/postgresql-16/bin:$PATH \
+  php scripts/test-mcp-oauth-postgres.php --backend=local --suite=native-signing-cancel
+```
+
+This selector runs `tests/Postgres/NativeSigningCancellationTest.php` and its
+owned `native-signing-cancel-worker.php`. It exercises real native HTTP,
+callbacks, save/commit rollback, current quota comparisons, post-release
+diagnostics and independent-process row/pooled-quota races. The quota contender
+uses the actual complete-root/quota APIs; it is not qualification of another
+native producer. The generation-zero pivot-drift control specifically retains
+the existing `HistoryChanged` denial during initial fact capture, before the
+domain callback; it is not evidence that arbitrary outer-transaction pivot
+writes are qualified generation-one writers. No retry or translation to the
+later authorization error is added. A separate controlled-pivot race exercises
+real JWT authentication, the native HTTP Kernel, controller and default
+exception handler. Its preserved fail-first result was a closed `500` with
+only a `message` key. The cancellation-only adapter now returns the closed
+`409` above, with unchanged protected rows, participants, tokens and usage,
+zero mutation callbacks/effects, and released roots. Separate fault-injected
+controls after genuine root admission verify that every other entitlement
+failure reaches the default handler unchanged; these controls do not qualify
+each failure's underlying domain cause. Post-release diagnostic failures are
+also exercised through the actual HTTP boundary. These are in-process Kernel
+checks, not browser or ingress qualification. The existing
+signing-management/revision-cycle feature tests use committed isolated SQLite
+fixtures so production DB-zero entry is not relaxed for a test transaction.
+CI's `Postgres tests (native)` job, which the `Migrations (Postgres)` check
+requires, runs the complete `native-signing-cancel` selector in its own
+eight-minute step. The maintained harness source check
+rejects a missing, filtered or optional cancellation step; local qualification
+does not itself claim a hosted CI result.
+
+The native manual-reminder preparation and publication cohorts use:
+
+```bash
+PATH=/path/to/php-8.3/bin:/path/to/postgresql-16/bin:$PATH \
+  php scripts/test-mcp-oauth-postgres.php --backend=local --suite=native-signing-remind
+```
+
+This runs both `NativeSigningReminderPreparationTest.php` and
+`NativeSigningReminderPublicationTest.php` without a filter. It exercises actual
+native HTTP, callbacks, original-period accounting, independent-process races,
+one-shot queue publication and operational recovery with controlled external
+transport. It does not qualify live provider networks, webhook authentication,
+other signing producers or MCP `SubmissionQuota` support. The same complete
+selector is required in its own eight-minute CI step in `Postgres tests (native)`;
+the maintained test-process deadline remains 180 seconds. Source guards reject
+missing, filtered or optional reminder CI wiring. Local execution does not
+claim a hosted CI run or deployed recovery.
+
+## Coordinated release gates
+
+Ship migration, native API, browser callers and workers together. Drain/review
+old queued jobs and scheduled/prepared batches before cutover. Serialized jobs
+without their admitted form version and batches with null historical
+`form_revision` fail closed; never backfill those intents from today's form or
+retry a stale intent with a freshly loaded base.
+
+Complete entitlement-root consumption requires a separately qualified
+storage/preparation/adoption boundary and provider-publication work. Current
+upload/native side-effect paths retain existing behavior and are not a proof
+that storage, HTTP or sync-queue work is safe under complete roots. The separate
+[local file component](/development/native-submission-files) implements
+disabled standalone inventory, accounting, local staging/adoption and erasure.
+Other native consumers and their post-lock publication remain unmigrated; the
+DB-only owner cancellation exception above is not a full storage/entitlement
+rollout. Its native roots require the existing migrated policy state and a
+current configuration fingerprint. Test fixture maintenance/epoch advances do
+not certify an operator's production drain. This component changes no
+generation, public/admission/module default or MCP readiness:
+`SubmissionQuota` remains unsupported for MCP.
+
+MCP unsigned scalar/explicit-delete adapters, operation-specific approval,
+durable result profiles and policy registration remain separate. Unqualified
+external, signing, fiscal, repeater and upload effects must remain unavailable,
+not degrade into a read adapter that writes.
+
+The existing export-v1 source witness/capture is unchanged. A future export-v2
+must bind an immutable, private exact row/revision map together with its
+original query/field/order/date/status bounds. New live revisions can reject
+stale source use; they cannot rebase an approved capture, change its historical
+row count, or retrofit v1 authority. Partial/XLSX expansion and
+production/client rollout remain explicit gates. The Excel dependency now
+requires the `3.1.70` disk-confinement fix; that patch does not qualify new MCP
+export formats or response producers.

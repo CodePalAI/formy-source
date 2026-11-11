@@ -1,0 +1,32 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/help/summary-totals-and-breakdown",
+    "cover": false,
+    "entry": {
+      "kicker": "מרכז העזרה",
+      "headline": "איך רואים סכום ופילוח בסיכום",
+      "visual": {
+        "shot": "/img/product/help-summary-breakdown-he.jpg",
+        "alt": "הכרטיס סכום בסיכום התגובות: סה״כ, ממוצע, מינימום ומקסימום, ופילוח לפי סוג תשלום",
+        "crop": [
+          550,
+          280,
+          550,
+          466
+        ]
+      }
+    },
+    "names": []
+  },
+  "drawn": {
+    "kicker": "מרכז העזרה",
+    "headline": "איך רואים סכום ופילוח בסיכום"
+  },
+  "lines": {
+    "headline": [
+      "איך רואים סכום",
+      "ופילוח בסיכום"
+    ]
+  }
+}

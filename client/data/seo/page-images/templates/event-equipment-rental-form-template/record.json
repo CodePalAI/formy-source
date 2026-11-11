@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "path": "/templates/event-equipment-rental-form-template",
+  "inputs": {
+    "content": "02efae7180b7",
+    "page": "d0e0175387d2",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/templates/event-equipment-rental-form-template.e445a77d357e.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 66736,
+    "sourceType": "composite",
+    "alt": "טופס השכרת ציוד לאירועים. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון."
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "טופס השכרת ציוד לאירועים, עם השדות מזהה ההשכרה, שלב הרשומה, תאריך מילוי הרשומה, שם העסק המשכיר ועוד",
+      "caption": "כך נראה \"טופס השכרת ציוד לאירועים\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/event-equipment-rental-form-template-phone-390.7d4b24bb1def.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 19687
+        },
+        {
+          "src": "/img/figures/templates/event-equipment-rental-form-template-phone-390.3127625791aa.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 30658
+        },
+        {
+          "src": "/img/figures/templates/event-equipment-rental-form-template-phone-780.b485a0bd3b3c.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 31979
+        },
+        {
+          "src": "/img/figures/templates/event-equipment-rental-form-template-phone-780.ec77064e2ae2.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 63400
+        }
+      ]
+    }
+  ]
+}

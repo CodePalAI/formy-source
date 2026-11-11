@@ -1,0 +1,392 @@
+{
+  "schema": 1,
+  "he": {
+    "name": "תבנית לטופס בקשת רכש חומרה או תוכנה",
+    "short_description": "אספו בקשות לרכישת מחשבים, ציוד היקפי, רישיונות וכלי תוכנה בטופס שמרכז צורך עסקי, מפרט ואישורי המשך כדי לקצר טיפול ולמנוע חוסרים.",
+    "description": "<h1>טופס בקשת רכש חומרה או תוכנה</h1><p>תבנית זו מיועדת לארגונים, לצוותי IT, לרכש, לתפעול ולמנהלים שרוצים לנהל בקשות לרכישת חומרה או תוכנה בצורה מסודרת, ברורה וקלה יותר לאישור. במקום לרכז בקשות דרך מיילים, הודעות או מסמכים חלקיים, אפשר לאסוף בטופס אחד את פרטי המבקש, המחלקה, סוג הפריט, שם המוצר, המפרט הנדרש והקבצים הרלוונטיים, כך שקל יותר להבין את הצורך, לבדוק התאמה ולהמשיך לאישור או להזמנה בלי סבבי השלמות מיותרים.</p><h2>מתי ולמה להשתמש בתבנית</h2><p>כדאי להשתמש בטופס הזה כאשר עובד או מנהל צריכים לבקש מחשב חדש, ציוד היקפי, רישיון תוכנה, הרחבת כלי קיים או רכיב אחר שנדרש לעבודה השוטפת. טופס בקשת רכש מסודר עוזר לצוותי IT ורכש לקבל תמונה מדויקת יותר כבר מהשלב הראשון, לצמצם בלבול בין צורך עסקי לצורך טכני, ולתעד כל בקשה בצורה שנוחה לבדיקה, לתמחור ולהמשך טיפול.</p><h2>למי התבנית מתאימה</h2><p>התבנית מתאימה לחברות, לארגונים, למחלקות IT, לרכש, לכספים, למנהלי צוותים ולכל גוף שמבקש לרכז רכישות חומרה ותוכנה במסלול ברור ואחיד. היא שימושית במיוחד כאשר יש כמה גורמים מאשרים, כשצריך לאסוף מפרט מדויק לפני רכישה, או כשחשוב להבדיל בין בקשת ציוד פיזי לבין רישיון או שירות תוכנה.</p><h2>אילו פרטים חשוב לאסוף לפני שמאשרים רכישה</h2><p>מומלץ לבקש שם מלא, מחלקה, אימייל, סוג פריט, שם המוצר, מפרט או דרישות טכניות וכל קובץ תומך רלוונטי. שילוב כזה עוזר להבין מה בדיוק נדרש, האם יש חלופה קיימת, איזה תקציב או אישור נדרשים, ואיך לקדם את הבקשה בלי לחזור שוב ושוב למבקש להשלמות בסיסיות.</p><p>כשסוג הפריט הוא תוכנה, הטופס מציג עוד ארבע שאלות: מי הספק, איזה רישיון (מנוי חודשי, מנוי שנתי, רישיון קבוע או הוספת משתמשים לרישיון קיים), לכמה משתמשים, ומתי מתחדש הרישיון הקיים. מהתשובות אפשר לדעת אם כבר יש רישיון שאפשר להרחיב, ומה העלות לאורך שנה, לא רק בחודש הראשון. השאלה \"למה צריך את הפריט?\" מופיעה בכל בקשה, חומרה או תוכנה, כי זה הדבר הראשון שהמנהל שמאשר את הבקשה צריך לדעת.</p>",
+    "questions": [
+      {
+        "question": "מתי נכון להשתמש בטופס בקשת רכש חומרה או תוכנה?",
+        "answer": "כדאי להשתמש בו בכל מצב שבו צריך לבקש מחשב, מסך, ציוד היקפי, רישיון תוכנה או כלי עבודה דיגיטלי חדש. כך כל בקשה מגיעה בפורמט אחיד עם המידע שהצוותים המאשרים צריכים כדי להתחיל לטפל בה מהר יותר."
+      },
+      {
+        "question": "למה חשוב להבדיל בין חומרה לתוכנה כבר בשלב הבקשה?",
+        "answer": "כאשר סוג הפריט ברור מראש, קל יותר לנתב את הבקשה לגורם המתאים, לבדוק אם נדרש רכש, הקצאת רישיון, התקנה או אישור אבטחה, ולצמצם עיכובים שנוצרים כשאין מספיק הקשר טכני או תפעולי."
+      },
+      {
+        "question": "אילו פרטים כדאי לכלול כדי לזרז אישור וטיפול?",
+        "answer": "מומלץ לבקש שם מלא, מחלקה, אימייל, סוג פריט, שם המוצר או הרישיון, מפרט או דרישות טכניות, הסבר קצר למה הפריט נדרש, וכל קובץ תומך רלוונטי. בבקשה לתוכנה כדאי לשאול גם על הספק, על סוג הרישיון, על מספר המשתמשים ועל מועד החידוש של הרישיון הקיים. כך מקבלים תמונה מדויקת יותר על הצורך העסקי והטכני כבר מהשלב הראשון."
+      },
+      {
+        "question": "למי התבנית הזו מתאימה במיוחד?",
+        "answer": "התבנית מתאימה לצוותי IT, רכש, תפעול, כספים ומנהלים בארגונים שרוצים לרכז בקשות רכישה בתהליך דיגיטלי ברור. היא טובה במיוחד כאשר יש כמה גורמים מאשרים או כשחשוב לשמור על תיעוד מסודר לכל בקשה."
+      }
+    ],
+    "structure": {
+      "layout_rtl": true,
+      "title": "טופס בקשת רכש חומרה או תוכנה",
+      "description": "<p>מלאו את הפרטים הבאים כדי לבקש רכישת חומרה או תוכנה, לשתף מפרט רלוונטי ולעזור לנו לבדוק, לאשר ולקדם את הבקשה בצורה מסודרת.</p>",
+      "submit_button_text": "שליחת בקשת הרכש",
+      "re_fill_button_text": "פתיחת בקשה נוספת",
+      "submitted_text": "<p>תודה, בקשת הרכש התקבלה בהצלחה. נעבור על הפרטים ונעדכן אתכם בהמשך תהליך הבדיקה, האישור או ההזמנה.</p>",
+      "properties": [
+        {
+          "id": "d6a71b86-7d97-4a14-808d-8cd7ce531720",
+          "type": "nf-text",
+          "name": "פתיחת הטופס",
+          "align": "right",
+          "content": "<h1>טופס בקשת רכש חומרה או תוכנה</h1><p>מלאו את הטופס כדי לפרט איזה ציוד או תוכנה אתם צריכים, למה הבקשה נדרשת ואילו פרטים יעזרו לנו לקדם אותה במהירות.</p>"
+        },
+        {
+          "id": "a9b969c9-39f3-4cca-8d28-568f0dccb45d",
+          "type": "text",
+          "required": true,
+          "name": "שם המבקש/ת",
+          "placeholder": "למשל: יעל כהן"
+        },
+        {
+          "id": "735cc0e2-693d-4c02-ba56-562771e23cd3",
+          "type": "text",
+          "required": true,
+          "name": "מחלקה",
+          "placeholder": "למשל: שיווק"
+        },
+        {
+          "id": "718e9a86-687f-4d26-99dc-34318b14dba3",
+          "type": "email",
+          "required": true,
+          "name": "אימייל",
+          "placeholder": "name@example.com"
+        },
+        {
+          "id": "f0fc09f3-9407-4200-8f20-9b2f9d267853",
+          "type": "select",
+          "required": true,
+          "name": "סוג הפריט",
+          "placeholder": "בחרו סוג פריט",
+          "select": {
+            "options": [
+              {
+                "name": "חומרה"
+              },
+              {
+                "name": "תוכנה"
+              }
+            ]
+          }
+        },
+        {
+          "id": "7c6dafc5-7595-4e1a-b415-7e3beda19e6f",
+          "type": "text",
+          "required": true,
+          "name": "שם הפריט או המוצר",
+          "placeholder": "למשל: MacBook Pro"
+        },
+        {
+          "id": "f8cd7e6b-84a3-4b82-9e43-3185f23e8087",
+          "type": "text",
+          "required": true,
+          "name": "מפרט / דרישות טכניות",
+          "help": "פרטו כאן דרישות טכניות, תצורה נדרשת, שימוש צפוי או כל מידע שיעזור לנו לבדוק התאמה ולתמחר נכון.",
+          "placeholder": "למשל: מחשב נייד עם 32GB RAM ו-1TB SSD עבור עריכת וידאו, או רישיון שנתי ל-3 משתמשים"
+        },
+        {
+          "id": "hwsw-software-vendor",
+          "type": "text",
+          "required": false,
+          "name": "ספק התוכנה",
+          "placeholder": "למשל: Adobe, או המשווק שלה בישראל",
+          "hidden": true,
+          "logic": {
+            "conditions": {
+              "operatorIdentifier": "and",
+              "children": [
+                {
+                  "identifier": "f0fc09f3-9407-4200-8f20-9b2f9d267853",
+                  "value": {
+                    "operator": "equals",
+                    "value": "תוכנה",
+                    "property_meta": {
+                      "id": "f0fc09f3-9407-4200-8f20-9b2f9d267853",
+                      "type": "select"
+                    }
+                  }
+                }
+              ]
+            },
+            "actions": [
+              "show-block"
+            ]
+          }
+        },
+        {
+          "id": "hwsw-licence-type",
+          "type": "select",
+          "required": false,
+          "name": "סוג הרישיון",
+          "without_dropdown": true,
+          "hidden": true,
+          "select": {
+            "options": [
+              {
+                "id": "hwsw-licence-type-1",
+                "name": "מנוי חודשי"
+              },
+              {
+                "id": "hwsw-licence-type-2",
+                "name": "מנוי שנתי"
+              },
+              {
+                "id": "hwsw-licence-type-3",
+                "name": "רישיון קבוע"
+              },
+              {
+                "id": "hwsw-licence-type-4",
+                "name": "הוספת משתמשים לרישיון קיים"
+              }
+            ]
+          },
+          "logic": {
+            "conditions": {
+              "operatorIdentifier": "and",
+              "children": [
+                {
+                  "identifier": "f0fc09f3-9407-4200-8f20-9b2f9d267853",
+                  "value": {
+                    "operator": "equals",
+                    "value": "תוכנה",
+                    "property_meta": {
+                      "id": "f0fc09f3-9407-4200-8f20-9b2f9d267853",
+                      "type": "select"
+                    }
+                  }
+                }
+              ]
+            },
+            "actions": [
+              "show-block"
+            ]
+          }
+        },
+        {
+          "id": "hwsw-seats",
+          "type": "number",
+          "required": false,
+          "name": "לכמה משתמשים?",
+          "placeholder": "למשל: 5",
+          "hidden": true,
+          "logic": {
+            "conditions": {
+              "operatorIdentifier": "and",
+              "children": [
+                {
+                  "identifier": "f0fc09f3-9407-4200-8f20-9b2f9d267853",
+                  "value": {
+                    "operator": "equals",
+                    "value": "תוכנה",
+                    "property_meta": {
+                      "id": "f0fc09f3-9407-4200-8f20-9b2f9d267853",
+                      "type": "select"
+                    }
+                  }
+                }
+              ]
+            },
+            "actions": [
+              "show-block"
+            ]
+          }
+        },
+        {
+          "id": "hwsw-renewal-date",
+          "type": "date",
+          "required": false,
+          "name": "מתי מתחדש הרישיון הקיים?",
+          "help": "אם הבקשה היא חידוש, או הוספת משתמשים לרישיון שכבר יש לכם.",
+          "hidden": true,
+          "logic": {
+            "conditions": {
+              "operatorIdentifier": "and",
+              "children": [
+                {
+                  "identifier": "f0fc09f3-9407-4200-8f20-9b2f9d267853",
+                  "value": {
+                    "operator": "equals",
+                    "value": "תוכנה",
+                    "property_meta": {
+                      "id": "f0fc09f3-9407-4200-8f20-9b2f9d267853",
+                      "type": "select"
+                    }
+                  }
+                }
+              ]
+            },
+            "actions": [
+              "show-block"
+            ]
+          }
+        },
+        {
+          "id": "hwsw-justification",
+          "type": "text",
+          "required": false,
+          "name": "למה צריך את הפריט?",
+          "help": "מי ישתמש בו, לאיזו עבודה, ומה יקרה אם הוא לא יגיע בזמן.",
+          "placeholder": "למשל: רישיון לעובדת החדשה בצוות העיצוב, שמתחילה בתחילת החודש",
+          "multi_lines": true
+        },
+        {
+          "id": "a198d3c5-5e79-4fe2-9c59-794845f8730c",
+          "type": "files",
+          "name": "קבצים מצורפים",
+          "help": "אפשר לצרף כאן הצעת מחיר, מפרט טכני, קישור למסמך אפיון או כל קובץ אחר שיסייע בבדיקת הבקשה.",
+          "placeholder": "העלאת קבצים"
+        }
+      ]
+    }
+  },
+  "fallback": {
+    "id": 178,
+    "created_at": "2023-09-08T16:52:07.000000Z",
+    "updated_at": "2023-09-08T16:52:07.000000Z",
+    "slug": "hardware-or-software-purchase-request-form-template",
+    "name": "Hardware or Software Purchase Request Form Template",
+    "short_description": "Streamline procurement processes with our Hardware or Software Purchase Request Form template.",
+    "description": "<h2>Hardware or Software Purchase Request Form</h2><p>This form template is designed to facilitate the process of requesting hardware or software purchases within an organization.</p><h2>When and Why to Use This Form</h2><p>This form should be used whenever an employee needs to request new hardware or software for their work-related tasks. By using this form, the request process becomes organized, ensuring that all necessary information is provided and that requests are properly documented.</p><h2>Target Audience and Benefits</h2><p>The target audience for this form includes employees, managers, and IT personnel. This form provides a centralized and efficient way for employees to communicate their needs, enables managers to review and approve requests, and assists IT personnel in processing and fulfilling the requests in a timely manner.</p><h2>Why Choose Formy</h2><p>Formy is the ideal tool for building this form template. With Formy, users can easily duplicate this template in just a few seconds, saving time and effort. Additionally, Formy offers seamless integration with various other tools through its webhook or Zapier integration, allowing for further automation and streamlining of the request process.</p>",
+    "image_url": "/img/templates/photo-1580894908361-967195033215.jpg",
+    "cover_image_url": null,
+    "publicly_listed": true,
+    "industries": [
+      "it_forms"
+    ],
+    "types": [
+      "request_forms",
+      "purchase_forms"
+    ],
+    "related_templates": [],
+    "creator_id": null,
+    "share_url": "https://formy.co.il/templates/hardware-or-software-purchase-request-form-template",
+    "is_new": false,
+    "from_prod": true,
+    "questions": [
+      {
+        "question": "מתי כדאי להשתמש בטופס בקשת רכישת חומרה או תוכנה?",
+        "answer": "כדאי להשתמש בו כאשר עובד צריך מחשב, ציוד היקפי, רישיון תוכנה, כלי SaaS או כל רכישה טכנולוגית לצורכי עבודה. הטופס מתאים לארגונים בישראל שרוצים לנהל בקשות IT בצורה מסודרת ולא דרך הודעות מפוזרות."
+      },
+      {
+        "question": "למה חשוב לתעד בקשות רכישה בטופס?",
+        "answer": "טופס מסודר מבטיח שכל בקשה כוללת צורך עסקי, פריט מבוקש, תקציב, דחיפות ואישור מנהל. כך קל יותר לתעדף, לבדוק תאימות למדיניות הארגון ולמנוע רכישות כפולות או לא מאושרות."
+      },
+      {
+        "question": "למי התבנית הזו מתאימה?",
+        "answer": "התבנית מתאימה לעובדים שמגישים בקשות, מנהלים שמאשרים, צוותי IT, רכש ותפעול שמטפלים באספקה. היא שימושית במיוחד בחברות צומחות שבהן צריך תהליך אחיד לציוד, תוכנות והרשאות."
+      },
+      {
+        "question": "אילו פרטים כדאי לאסוף בבקשת רכישה?",
+        "answer": "כדאי לאסוף שם עובד, מחלקה, פריט מבוקש, ספק מועדף, עלות משוערת, סיבת הבקשה, דחיפות, מועד נדרש ואישור מנהל. אם מדובר בתוכנה, כדאי להוסיף מספר משתמשים, רמת הרשאה ושיקולי אבטחת מידע."
+      },
+      {
+        "question": "למה כדאי לבנות את הטופס ב-Formy?",
+        "answer": "Formy מאפשרת ליצור טופס בקשת רכש בעברית, להתאים שדות ואישורים לתהליך הפנימי, ולרכז את כל הבקשות במקום אחד. כך צוותי IT ורכש יכולים לעבוד מהר יותר ולצמצם חוסרים במידע כבר מהשליחה הראשונה."
+      }
+    ],
+    "structure": {
+      "color": "#64748b",
+      "title": "Hardware or Software Purchase Request Form",
+      "properties": [
+        {
+          "id": "d6a71b86-7d97-4a14-808d-8cd7ce531720",
+          "name": "Title",
+          "type": "nf-text",
+          "align": "left",
+          "content": "<h1>Hardware or Software Purchase Request Form</h1>"
+        },
+        {
+          "id": "a9b969c9-39f3-4cca-8d28-568f0dccb45d",
+          "help": null,
+          "name": "Requester Name",
+          "type": "text",
+          "hidden": false,
+          "required": true,
+          "placeholder": "John Doe"
+        },
+        {
+          "id": "735cc0e2-693d-4c02-ba56-562771e23cd3",
+          "help": null,
+          "name": "Department",
+          "type": "text",
+          "hidden": false,
+          "required": true,
+          "placeholder": "Marketing"
+        },
+        {
+          "id": "718e9a86-687f-4d26-99dc-34318b14dba3",
+          "help": null,
+          "name": "Email",
+          "type": "email",
+          "hidden": false,
+          "required": true,
+          "placeholder": "johndoe@example.com"
+        },
+        {
+          "id": "f0fc09f3-9407-4200-8f20-9b2f9d267853",
+          "help": null,
+          "name": "Item Type",
+          "type": "select",
+          "hidden": false,
+          "select": {
+            "options": [
+              {
+                "name": "Hardware",
+                "value": "hardware"
+              },
+              {
+                "name": "Software",
+                "value": "software"
+              }
+            ]
+          },
+          "required": true,
+          "placeholder": null,
+          "without_dropdown": true
+        },
+        {
+          "id": "7c6dafc5-7595-4e1a-b415-7e3beda19e6f",
+          "help": null,
+          "name": "Item Name",
+          "type": "text",
+          "hidden": false,
+          "required": true,
+          "placeholder": "MacBook Pro"
+        },
+        {
+          "id": "f8cd7e6b-84a3-4b82-9e43-3185f23e8087",
+          "help": null,
+          "name": "Specifications",
+          "type": "text",
+          "hidden": false,
+          "required": true,
+          "multi_lines": true,
+          "placeholder": null
+        },
+        {
+          "id": "a198d3c5-5e79-4fe2-9c59-794845f8730c",
+          "help": "Attach any relevant documents or files.",
+          "name": "Attachments",
+          "type": "files",
+          "hidden": false,
+          "placeholder": null
+        }
+      ],
+      "description": "<p>Please fill out this form to request a hardware or software purchase.</p>",
+      "re_fillable": false,
+      "use_captcha": false,
+      "redirect_url": null,
+      "submitted_text": "<p>Your request has been submitted. We will review it and get back to you soon.</p>",
+      "uppercase_labels": false,
+      "submit_button_text": "Submit",
+      "re_fill_button_text": "Fill Again"
+    }
+  },
+  "local_order": 90
+}

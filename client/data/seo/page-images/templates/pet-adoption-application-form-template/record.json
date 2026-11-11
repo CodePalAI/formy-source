@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "path": "/templates/pet-adoption-application-form-template",
+  "inputs": {
+    "content": "b8b2caf78964",
+    "page": "477f9629b932",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/templates/pet-adoption-application-form-template.dd56a2fe4729.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 76730,
+    "sourceType": "composite",
+    "alt": "טופס בקשת אימוץ בעל חיים. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון."
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "טופס בקשת אימוץ בעל חיים, עם השדות סוג בעל החיים, שם מלא, יישוב ועוד",
+      "caption": "כך נראה \"טופס בקשת אימוץ בעל חיים\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/pet-adoption-application-form-template-phone-390.0ce18585b943.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 19943
+        },
+        {
+          "src": "/img/figures/templates/pet-adoption-application-form-template-phone-390.cac48dd4a73b.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 31398
+        },
+        {
+          "src": "/img/figures/templates/pet-adoption-application-form-template-phone-780.759904331323.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 30856
+        },
+        {
+          "src": "/img/figures/templates/pet-adoption-application-form-template-phone-780.0d53779b2b37.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 65236
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/integrations/how-to-trigger-a-webhook-on-a-new-form-submission",
+  "inputs": {
+    "content": "d378908bfb5d",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/integrations/how-to-trigger-a-webhook-on-a-new-form-submission.3033aba87e56.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 49315,
+    "sourceType": "digitalCreation",
+    "alt": "הפעלת Webhook כשמתקבלת תגובה חדשה. כל תגובה נשלחת לכתובת שלכם, ואפשר להגביל את השליחה לפי תנאים. מדריך חיבור של Formy."
+  },
+  "figures": []
+}

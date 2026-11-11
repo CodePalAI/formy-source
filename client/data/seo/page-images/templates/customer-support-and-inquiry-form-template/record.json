@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "path": "/templates/customer-support-and-inquiry-form-template",
+  "inputs": {
+    "content": "38abd3066c50",
+    "page": "0c509501b358",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/templates/customer-support-and-inquiry-form-template.9655b8af4471.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 63982,
+    "sourceType": "composite",
+    "alt": "טופס פנייה לתמיכה ולבירורים. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון."
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "טופס פנייה לתמיכה ולבירורים, עם השדות סוג הפנייה, נושא הפנייה, פרטי הפנייה ועוד",
+      "caption": "כך נראה \"טופס פנייה לתמיכה ולבירורים\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/customer-support-and-inquiry-form-template-phone-390.b402e707578d.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 15773
+        },
+        {
+          "src": "/img/figures/templates/customer-support-and-inquiry-form-template-phone-390.cc9d6692fb95.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 23890
+        },
+        {
+          "src": "/img/figures/templates/customer-support-and-inquiry-form-template-phone-780.9fe750bdd399.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 25147
+        },
+        {
+          "src": "/img/figures/templates/customer-support-and-inquiry-form-template-phone-780.7411a3cd89aa.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 47506
+        }
+      ]
+    }
+  ]
+}

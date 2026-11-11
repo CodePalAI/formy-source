@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/",
+  "inputs": {
+    "content": "809017524b02",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/home/index.714aad214968.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 91121,
+    "sourceType": "composite",
+    "alt": "כל טופס של העסק, דיגיטלי ועם חתימה. דף הבית של Formy, עם שלוש תבניות בטלפון: \"הסכם עבודה אישי\", \"חוזה שכירות\" ו\"טופס יומן עבודה\"."
+  },
+  "figures": []
+}

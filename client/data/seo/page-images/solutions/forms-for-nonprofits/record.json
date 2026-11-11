@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/solutions/forms-for-nonprofits",
+  "inputs": {
+    "content": "59c168608f4b",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/solutions/forms-for-nonprofits.29a73de21f4f.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 85455,
+    "sourceType": "composite",
+    "alt": "תרומות, מתנדבים, חברים ובקשות מענק. פתרון של Formy, עם שלוש תבניות בטלפון: \"טופס תרומה\", \"טופס בקשת התנדבות\" ו\"טופס הרשמה לחברות\"."
+  },
+  "figures": []
+}

@@ -1,0 +1,33 @@
+{
+  "facts": {
+    "name": "תבנית לטופס דוח אי התאמה והכלה",
+    "government": false,
+    "withShot": true,
+    "form": {
+      "title": null,
+      "formTitle": "טופס דוח אי התאמה והכלה מיידית",
+      "labels": [
+        "אסמכתת הדוח",
+        "תאריך הדיווח",
+        "שם המדווח",
+        "היכן התגלתה אי ההתאמה",
+        "המוצר, התהליך או הפריט",
+        "אצווה, מק\"ט או מזהה ייצור"
+      ],
+      "titleBelowField": false,
+      "introShare": 0,
+      "fieldCount": 5,
+      "multiPage": false
+    }
+  },
+  "drawn": {
+    "kicker": "תבנית טופס",
+    "headline": "טופס דוח אי התאמה והכלה"
+  },
+  "lines": {
+    "headline": [
+      "טופס דוח",
+      "אי התאמה והכלה"
+    ]
+  }
+}

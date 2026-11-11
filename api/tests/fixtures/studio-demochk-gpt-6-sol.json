@@ -1,0 +1,292 @@
+{
+    "version": 1,
+    "meta": {
+        "model": "gpt-6-sol",
+        "suite": "golden",
+        "recorded_at": "2026-10-24T18:17:27+00:00"
+    },
+    "tapes": {
+        "DEMO-CHK#0": [
+            {
+                "call": "understand",
+                "answer": {
+                    "intent": "question",
+                    "forms": [],
+                    "title_he": "טפסים עם פקס בלי וואטסאפ",
+                    "equivalents": [],
+                    "search": [
+                        {
+                            "kind": "phrase",
+                            "phrase": "פקס",
+                            "morphology": "he_prefixes",
+                            "digits_flexible": false
+                        },
+                        {
+                            "kind": "phrase",
+                            "phrase": "פקסימיליה",
+                            "morphology": "he_prefixes",
+                            "digits_flexible": false
+                        },
+                        {
+                            "kind": "phrase",
+                            "phrase": "וואטסאפ",
+                            "morphology": "he_prefixes",
+                            "digits_flexible": false
+                        },
+                        {
+                            "kind": "phrase",
+                            "phrase": "ווטסאפ",
+                            "morphology": "he_prefixes",
+                            "digits_flexible": false
+                        }
+                    ],
+                    "query": {
+                        "all": [
+                            {
+                                "phrase": "פקס",
+                                "morphology": "he_prefixes",
+                                "digits_flexible": false,
+                                "not": null
+                            },
+                            {
+                                "phrase": null,
+                                "morphology": null,
+                                "digits_flexible": null,
+                                "not": {
+                                    "phrase": "וואטסאפ",
+                                    "morphology": "he_prefixes",
+                                    "digits_flexible": false
+                                }
+                            },
+                            {
+                                "phrase": null,
+                                "morphology": null,
+                                "digits_flexible": null,
+                                "not": {
+                                    "phrase": "ווטסאפ",
+                                    "morphology": "he_prefixes",
+                                    "digits_flexible": false
+                                }
+                            }
+                        ],
+                        "any": [],
+                        "variants_of": null,
+                        "filters": {
+                            "folders": [],
+                            "form_codes": [],
+                            "language": null,
+                            "doc_type": [],
+                            "tagged": null,
+                            "has_old_logo": null,
+                            "version_year_lte": null,
+                            "version_year_gte": null
+                        },
+                        "sort": null,
+                        "group_by": null
+                    },
+                    "ops": [],
+                    "scope": null,
+                    "clarify": null,
+                    "unsupported": null
+                },
+                "input_tokens": 4538,
+                "output_tokens": 383
+            }
+        ],
+        "DEMO-CHK#1": [
+            {
+                "call": "understand",
+                "answer": {
+                    "intent": "question",
+                    "forms": [],
+                    "title_he": "טפסים עם פקס בלי וואטסאפ",
+                    "equivalents": [],
+                    "search": [
+                        {
+                            "kind": "phrase",
+                            "phrase": "פקס",
+                            "morphology": "he_prefixes",
+                            "digits_flexible": false
+                        },
+                        {
+                            "kind": "phrase",
+                            "phrase": "פקסימיליה",
+                            "morphology": "he_prefixes",
+                            "digits_flexible": false
+                        },
+                        {
+                            "kind": "phrase",
+                            "phrase": "וואטסאפ",
+                            "morphology": "he_prefixes",
+                            "digits_flexible": false
+                        },
+                        {
+                            "kind": "phrase",
+                            "phrase": "ווטסאפ",
+                            "morphology": "he_prefixes",
+                            "digits_flexible": false
+                        }
+                    ],
+                    "query": {
+                        "all": [
+                            {
+                                "phrase": "וואטסאפ",
+                                "morphology": "he_prefixes",
+                                "digits_flexible": false,
+                                "not": {
+                                    "phrase": "וואטסאפ",
+                                    "morphology": "he_prefixes",
+                                    "digits_flexible": false
+                                }
+                            },
+                            {
+                                "phrase": "ווטסאפ",
+                                "morphology": "he_prefixes",
+                                "digits_flexible": false,
+                                "not": {
+                                    "phrase": "ווטסאפ",
+                                    "morphology": "he_prefixes",
+                                    "digits_flexible": false
+                                }
+                            }
+                        ],
+                        "any": [
+                            {
+                                "phrase": "פקס",
+                                "morphology": "he_prefixes",
+                                "digits_flexible": false
+                            },
+                            {
+                                "phrase": "פקסימיליה",
+                                "morphology": "he_prefixes",
+                                "digits_flexible": false
+                            }
+                        ],
+                        "variants_of": null,
+                        "filters": {
+                            "folders": [],
+                            "form_codes": [],
+                            "language": null,
+                            "doc_type": [],
+                            "tagged": null,
+                            "has_old_logo": null,
+                            "version_year_lte": null,
+                            "version_year_gte": null
+                        },
+                        "sort": null,
+                        "group_by": null
+                    },
+                    "ops": [],
+                    "scope": null,
+                    "clarify": null,
+                    "unsupported": null
+                },
+                "input_tokens": 4538,
+                "output_tokens": 401
+            }
+        ],
+        "DEMO-CHK#2": [
+            {
+                "call": "understand",
+                "answer": {
+                    "intent": "question",
+                    "forms": [],
+                    "title_he": "טפסים עם פקס ללא וואטסאפ",
+                    "equivalents": [
+                        {
+                            "of": "פקס",
+                            "language": "ar",
+                            "phrase": "فاكس"
+                        },
+                        {
+                            "of": "וואטסאפ",
+                            "language": "ar",
+                            "phrase": "واتساب"
+                        }
+                    ],
+                    "search": [
+                        {
+                            "kind": "phrase",
+                            "phrase": "פקס",
+                            "morphology": "he_prefixes",
+                            "digits_flexible": false
+                        },
+                        {
+                            "kind": "phrase",
+                            "phrase": "פקסימיליה",
+                            "morphology": "he_prefixes",
+                            "digits_flexible": false
+                        },
+                        {
+                            "kind": "phrase",
+                            "phrase": "וואטסאפ",
+                            "morphology": "he_prefixes",
+                            "digits_flexible": false
+                        },
+                        {
+                            "kind": "phrase",
+                            "phrase": "ווטסאפ",
+                            "morphology": "he_prefixes",
+                            "digits_flexible": false
+                        }
+                    ],
+                    "query": {
+                        "all": [
+                            {
+                                "phrase": null,
+                                "morphology": null,
+                                "digits_flexible": null,
+                                "not": {
+                                    "phrase": "וואטסאפ",
+                                    "morphology": "he_prefixes",
+                                    "digits_flexible": false
+                                }
+                            },
+                            {
+                                "phrase": null,
+                                "morphology": null,
+                                "digits_flexible": null,
+                                "not": {
+                                    "phrase": "ווטסאפ",
+                                    "morphology": "he_prefixes",
+                                    "digits_flexible": false
+                                }
+                            }
+                        ],
+                        "any": [
+                            {
+                                "phrase": "פקס",
+                                "morphology": "he_prefixes",
+                                "digits_flexible": false
+                            },
+                            {
+                                "phrase": "פקסימיליה",
+                                "morphology": "he_prefixes",
+                                "digits_flexible": false
+                            }
+                        ],
+                        "variants_of": null,
+                        "filters": {
+                            "folders": [],
+                            "form_codes": [],
+                            "language": null,
+                            "doc_type": [],
+                            "tagged": null,
+                            "has_old_logo": null,
+                            "version_year_lte": null,
+                            "version_year_gte": null
+                        },
+                        "sort": null,
+                        "group_by": null
+                    },
+                    "ops": [],
+                    "scope": null,
+                    "clarify": null,
+                    "unsupported": null
+                },
+                "input_tokens": 4538,
+                "output_tokens": 399
+            }
+        ]
+    }
+}

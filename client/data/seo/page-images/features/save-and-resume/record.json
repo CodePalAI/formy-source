@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/features/save-and-resume",
+  "inputs": {
+    "content": "20ac925bbdba",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/features/save-and-resume.b42b7aeac21f.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 53494,
+    "sourceType": "composite",
+    "alt": "סוגרים את הדף, חוזרים, והתשובות עדיין שם. יכולת של Formy, עם צילום מסך של הגדרת שמירה אוטומטית של תגובת הטופס פועלת, כדי שמשיבים ימשיכו מאוחר יותר."
+  },
+  "figures": []
+}

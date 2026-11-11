@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "path": "/templates/facility-cleaning-checklist-form-template",
+  "inputs": {
+    "content": "7d4918b045d1",
+    "page": "882a7b7a3804",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/templates/facility-cleaning-checklist-form-template.afce0bff8a1b.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 74931,
+    "sourceType": "composite",
+    "alt": "צ'ק ליסט ניקיון למקום. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון."
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "צ'ק ליסט ניקיון למקום, עם השדות אתר או מבנה, חדר או אזור ספציפי, גרסת הצ'ק ליסט, משמרת ועוד",
+      "caption": "כך נראה הטופס \"צ'ק ליסט ניקיון למקום\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/facility-cleaning-checklist-form-template-phone-390.911b03149b70.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 20993
+        },
+        {
+          "src": "/img/figures/templates/facility-cleaning-checklist-form-template-phone-390.06e645f7841d.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 33266
+        },
+        {
+          "src": "/img/figures/templates/facility-cleaning-checklist-form-template-phone-780.8dd5c68aea92.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 32625
+        },
+        {
+          "src": "/img/figures/templates/facility-cleaning-checklist-form-template-phone-780.3903b4885ebd.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 68254
+        }
+      ]
+    }
+  ]
+}

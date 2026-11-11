@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/guides/field-inspection",
+  "inputs": {
+    "content": "0a1e655aa531",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/guides/field-inspection.083fc90b8ea7.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 56213,
+    "sourceType": "composite",
+    "alt": "דוח ביקורת בשטח מהטלפון. מדריך של Formy, עם צילום מסך של התבנית \"יומן טיפולים ותחזוקת ציוד\" בטלפון."
+  },
+  "figures": []
+}

@@ -1,0 +1,33 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/solutions/digital-forms",
+    "cover": false,
+    "entry": {
+      "kicker": "עסקים בישראל",
+      "headline": "טופס דיגיטלי עם חתימה דיגיטלית",
+      "visual": {
+        "phones": [
+          "/templates/rental-agreement-form-template",
+          "/templates/field-trip-permission-slip-form-template",
+          "/templates/work-log-form-template"
+        ]
+      }
+    },
+    "names": [
+      "חוזה שכירות",
+      "טופס אישור הורים לטיול",
+      "טופס יומן עבודה"
+    ]
+  },
+  "drawn": {
+    "kicker": "עסקים בישראל",
+    "headline": "טופס דיגיטלי עם חתימה דיגיטלית"
+  },
+  "lines": {
+    "headline": [
+      "טופס דיגיטלי",
+      "עם חתימה דיגיטלית"
+    ]
+  }
+}

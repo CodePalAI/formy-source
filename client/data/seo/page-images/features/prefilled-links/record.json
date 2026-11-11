@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/features/prefilled-links",
+  "inputs": {
+    "content": "af50f75ef4f6",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/features/prefilled-links.8c0ee8616a9b.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 60351,
+    "sourceType": "composite",
+    "alt": "קישור אישי שנפתח עם הפרטים של הלקוח. יכולת של Formy, עם צילום מסך של טופס שנפתח עם שם הלקוח, חבילה נבחרת ומחיר חודשי שכבר מולאו, וחלקם נעולים."
+  },
+  "figures": []
+}

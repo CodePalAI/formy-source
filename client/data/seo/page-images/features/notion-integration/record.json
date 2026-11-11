@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/features/notion-integration",
+  "inputs": {
+    "content": "c16c852d30cb",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/features/notion-integration.76163d1348ea.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 50590,
+    "sourceType": "digitalCreation",
+    "alt": "חיבור טופס ל-Notion דרך Webhook או Make. אין מחבר Notion מובנה: המערכת המקבלת יוצרת את הרשומה, ובודקים אותה שם. יכולת של Formy."
+  },
+  "figures": []
+}

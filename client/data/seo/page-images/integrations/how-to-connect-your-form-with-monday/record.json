@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/integrations/how-to-connect-your-form-with-monday",
+  "inputs": {
+    "content": "0272f9ad9988",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/integrations/how-to-connect-your-form-with-monday.ea2209560a03.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 47960,
+    "sourceType": "digitalCreation",
+    "alt": "חיבור טופס ל-monday.com: פריט חדש לכל תגובה. דרך Make: כל תגובה, גם בטופס עם חתימה, נכנסת כפריט עם קישור ל-PDF. מדריך חיבור של Formy."
+  },
+  "figures": []
+}

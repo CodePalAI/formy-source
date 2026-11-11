@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "path": "/blog/form-501-explained",
+  "inputs": {
+    "content": "8808b3c5b476",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/blog/form-501-explained.8f1724e7d4ed.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 65182,
+    "sourceType": "composite",
+    "alt": "טופס 501: החזר תגמולי מילואים למעסיק. מדריך בבלוג של Formy, עם צילום מסך של התבנית \"תביעת מעסיק להחזר תגמולי מילואים - טופס 501\" בטלפון."
+  },
+  "figures": [
+    {
+      "id": "cover",
+      "alt": "טופס 501: החזר תגמולי מילואים למעסיק. מדריך בבלוג של Formy, עם צילום מסך של התבנית \"תביעת מעסיק להחזר תגמולי מילואים - טופס 501\" בטלפון.",
+      "width": 1200,
+      "height": 630,
+      "sourceType": "composite",
+      "files": [
+        {
+          "src": "/img/figures/blog/form-501-explained-cover-480.71bea1865246.avif",
+          "type": "image/avif",
+          "width": 480,
+          "height": 252,
+          "bytes": 7646
+        },
+        {
+          "src": "/img/figures/blog/form-501-explained-cover-480.71955364d17a.webp",
+          "type": "image/webp",
+          "width": 480,
+          "height": 252,
+          "bytes": 11996
+        },
+        {
+          "src": "/img/figures/blog/form-501-explained-cover-800.c29e5b5431cb.avif",
+          "type": "image/avif",
+          "width": 800,
+          "height": 420,
+          "bytes": 13165
+        },
+        {
+          "src": "/img/figures/blog/form-501-explained-cover-800.f23e1fb1c963.webp",
+          "type": "image/webp",
+          "width": 800,
+          "height": 420,
+          "bytes": 22076
+        },
+        {
+          "src": "/img/figures/blog/form-501-explained-cover-1200.bd979e6c4a39.avif",
+          "type": "image/avif",
+          "width": 1200,
+          "height": 630,
+          "bytes": 15764
+        },
+        {
+          "src": "/img/figures/blog/form-501-explained-cover-1200.cddf923d636c.webp",
+          "type": "image/webp",
+          "width": 1200,
+          "height": 630,
+          "bytes": 33938
+        }
+      ]
+    }
+  ]
+}

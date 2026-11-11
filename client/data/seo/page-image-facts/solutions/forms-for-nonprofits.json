@@ -1,0 +1,33 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/solutions/forms-for-nonprofits",
+    "cover": false,
+    "entry": {
+      "kicker": "עמותות",
+      "headline": "תרומות, מתנדבים, חברים ובקשות מענק",
+      "visual": {
+        "phones": [
+          "/templates/donation-form-template",
+          "/templates/volunteer-application-form-template",
+          "/templates/membership-registration-template"
+        ]
+      }
+    },
+    "names": [
+      "טופס תרומה",
+      "טופס בקשת התנדבות",
+      "טופס הרשמה לחברות"
+    ]
+  },
+  "drawn": {
+    "kicker": "עמותות",
+    "headline": "תרומות, מתנדבים, חברים ובקשות מענק"
+  },
+  "lines": {
+    "headline": [
+      "תרומות, מתנדבים,",
+      "חברים ובקשות מענק"
+    ]
+  }
+}
