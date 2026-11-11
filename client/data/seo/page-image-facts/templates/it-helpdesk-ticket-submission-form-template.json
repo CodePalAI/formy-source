@@ -1,0 +1,32 @@
+{
+  "facts": {
+    "name": "תבנית לטופס פתיחת קריאה למוקד תמיכה ב-IT",
+    "government": false,
+    "withShot": true,
+    "form": {
+      "title": "טופס פתיחת קריאה למוקד תמיכה ב-IT",
+      "formTitle": "טופס פתיחת קריאה למוקד תמיכה ב-IT",
+      "labels": [
+        "שם מלא",
+        "אימייל",
+        "מחלקה",
+        "סוג התקלה",
+        "תיאור התקלה"
+      ],
+      "titleBelowField": false,
+      "introShare": 0.08,
+      "fieldCount": 4,
+      "multiPage": false
+    }
+  },
+  "drawn": {
+    "kicker": "תבנית טופס",
+    "headline": "טופס פתיחת קריאה למוקד תמיכה ב-IT"
+  },
+  "lines": {
+    "headline": [
+      "טופס פתיחת קריאה",
+      "למוקד תמיכה ב-IT"
+    ]
+  }
+}

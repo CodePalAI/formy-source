@@ -1,0 +1,27 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/blog/form-116-explained",
+    "cover": true,
+    "entry": {
+      "kicker": "טפסים ממשלתיים",
+      "headline": "טופס 116: איך עושים תיאום מס",
+      "visual": {
+        "phone": "/templates/form-116"
+      }
+    },
+    "names": [
+      "איסוף מקורות הכנסה לתיאום מס"
+    ]
+  },
+  "drawn": {
+    "kicker": "טפסים ממשלתיים",
+    "headline": "טופס 116: איך עושים תיאום מס"
+  },
+  "lines": {
+    "headline": [
+      "טופס 116:",
+      "איך עושים תיאום מס"
+    ]
+  }
+}

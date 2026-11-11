@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "path": "/blog/anonymous-survey-guide",
+  "inputs": {
+    "content": "2c95cdb44d3a",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/blog/anonymous-survey-guide.5f69b9eeff74.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 41780,
+    "sourceType": "digitalCreation",
+    "alt": "סקר אנונימי שאנשים עונים עליו בכנות. אילו שדות מזהים להשמיט ואיך לנסח את ההבטחה לאנונימיות. מדריך בבלוג של Formy."
+  },
+  "figures": [
+    {
+      "id": "cover",
+      "alt": "סקר אנונימי שאנשים עונים עליו בכנות. אילו שדות מזהים להשמיט ואיך לנסח את ההבטחה לאנונימיות. מדריך בבלוג של Formy.",
+      "width": 1200,
+      "height": 630,
+      "sourceType": "digitalCreation",
+      "files": [
+        {
+          "src": "/img/figures/blog/anonymous-survey-guide-cover-480.eec498c7e472.avif",
+          "type": "image/avif",
+          "width": 480,
+          "height": 252,
+          "bytes": 5821
+        },
+        {
+          "src": "/img/figures/blog/anonymous-survey-guide-cover-480.f705b86677e9.webp",
+          "type": "image/webp",
+          "width": 480,
+          "height": 252,
+          "bytes": 9742
+        },
+        {
+          "src": "/img/figures/blog/anonymous-survey-guide-cover-800.a09a61eb6764.avif",
+          "type": "image/avif",
+          "width": 800,
+          "height": 420,
+          "bytes": 9296
+        },
+        {
+          "src": "/img/figures/blog/anonymous-survey-guide-cover-800.c0af6ff291c7.webp",
+          "type": "image/webp",
+          "width": 800,
+          "height": 420,
+          "bytes": 16368
+        },
+        {
+          "src": "/img/figures/blog/anonymous-survey-guide-cover-1200.cbe2d63dfba6.avif",
+          "type": "image/avif",
+          "width": 1200,
+          "height": 630,
+          "bytes": 10978
+        },
+        {
+          "src": "/img/figures/blog/anonymous-survey-guide-cover-1200.7c8f4e4b9aec.webp",
+          "type": "image/webp",
+          "width": 1200,
+          "height": 630,
+          "bytes": 25536
+        }
+      ]
+    }
+  ]
+}

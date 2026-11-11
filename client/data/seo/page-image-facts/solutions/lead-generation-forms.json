@@ -1,0 +1,33 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/solutions/lead-generation-forms",
+    "cover": false,
+    "entry": {
+      "kicker": "לידים ופניות",
+      "headline": "איסוף לידים והכנה לשיחת המשך",
+      "visual": {
+        "phones": [
+          "/templates/sales-lead-capture-form-template",
+          "/templates/client-inquiry-service-request-form-template",
+          "/templates/newsletter-subscription-and-updates-preferences-template"
+        ]
+      }
+    },
+    "names": [
+      "טופס לידים למכירות",
+      "טופס פניית לקוח ובקשת שירות",
+      "טופס הרשמה לניוזלטר והעדפות דיוור"
+    ]
+  },
+  "drawn": {
+    "kicker": "לידים ופניות",
+    "headline": "איסוף לידים והכנה לשיחת המשך"
+  },
+  "lines": {
+    "headline": [
+      "איסוף לידים",
+      "והכנה לשיחת המשך"
+    ]
+  }
+}

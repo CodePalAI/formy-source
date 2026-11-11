@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/templates/israeli-government-forms",
+  "inputs": {
+    "content": "a5fa8b63e294",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/templates/israeli-government-forms.c3a5d0df75f8.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 88644,
+    "sourceType": "composite",
+    "alt": "מאגר טפסים ממשלתיים נפוצים. אוסף תבניות של Formy, עם שלוש תבניות בטלפון: \"איסוף מקורות הכנסה לתיאום מס\", \"בקשת נקודות זיכוי על לימודים\" ו\"תביעת מעסיק להחזר תגמולי מילואים - טופס 501\"."
+  },
+  "figures": []
+}

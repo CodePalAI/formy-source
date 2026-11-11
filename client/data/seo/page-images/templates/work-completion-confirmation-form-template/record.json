@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "path": "/templates/work-completion-confirmation-form-template",
+  "inputs": {
+    "content": "825587e61669",
+    "page": "70f2e95e6220",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/templates/work-completion-confirmation-form-template.05e88d2fad62.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 67194,
+    "sourceType": "composite",
+    "alt": "טופס אישור על ביצוע עבודה. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון.",
+    "previous": [
+      {
+        "src": "/img/og/templates/work-completion-confirmation-form-template.be06326e6b13.jpg",
+        "bytes": 67128,
+        "until": "2027-05-08"
+      }
+    ]
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "טופס אישור על ביצוע עבודה, עם השדות שם נותן השירות או העסק, שם הלקוח או המזמין, הערות נוספות ועוד",
+      "caption": "כך נראה \"טופס אישור על ביצוע עבודה\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/work-completion-confirmation-form-template-phone-390.ab7825956ed9.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 17032
+        },
+        {
+          "src": "/img/figures/templates/work-completion-confirmation-form-template-phone-390.a7c1159f7c6d.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 25876
+        },
+        {
+          "src": "/img/figures/templates/work-completion-confirmation-form-template-phone-780.5687d0ef91d2.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 26901
+        },
+        {
+          "src": "/img/figures/templates/work-completion-confirmation-form-template-phone-780.3f358b7bb35f.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 52010
+        }
+      ]
+    }
+  ]
+}

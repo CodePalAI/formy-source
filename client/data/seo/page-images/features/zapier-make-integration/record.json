@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/features/zapier-make-integration",
+  "inputs": {
+    "content": "5adb7cff1cab",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/features/zapier-make-integration.1df361a1563d.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 55965,
+    "sourceType": "composite",
+    "alt": "מה נתמך בחיבור ל-Zapier, Make ו-n8n. יכולת של Formy, עם צילום מסך של חלון החיבור ל-Make: ארבעה שלבים להשגת כתובת ה-Webhook מהתרחיש."
+  },
+  "figures": []
+}

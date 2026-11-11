@@ -1,0 +1,26 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/compare/tally",
+    "cover": false,
+    "entry": {
+      "kicker": "השוואה",
+      "headline": "Formy מול Tally",
+      "sub": "חתימה ו-PDF, סבב חותמים, תיעוד החתימה ומתי להישאר עם Tally"
+    },
+    "names": []
+  },
+  "drawn": {
+    "kicker": "השוואה",
+    "headline": "Formy מול Tally",
+    "sub": "חתימה ו-PDF, סבב חותמים, תיעוד החתימה ומתי להישאר עם Tally"
+  },
+  "lines": {
+    "headline": [
+      "Formy מול Tally"
+    ],
+    "sub": [
+      "חתימה ו-PDF, סבב חותמים, תיעוד החתימה ומתי להישאר עם Tally"
+    ]
+  }
+}

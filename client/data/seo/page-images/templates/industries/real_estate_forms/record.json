@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/templates/industries/real_estate_forms",
+  "inputs": {
+    "content": "b530d12333a4",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/templates/industries--real-estate-forms.f3a15df85eae.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 89328,
+    "sourceType": "composite",
+    "alt": "טפסים למשכירים ולוועד הבית. אוסף תבניות של Formy, עם שלוש תבניות בטלפון: \"חוזה שכירות\", \"קבלה על תשלום לוועד הבית\" ו\"פרוטוקול אסיפת דיירים\"."
+  },
+  "figures": []
+}

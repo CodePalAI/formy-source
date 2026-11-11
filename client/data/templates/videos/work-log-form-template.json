@@ -1,0 +1,102 @@
+{
+  "schema": 1,
+  "slug": "work-log-form-template",
+  "version": "a070e0f1",
+  "recordedAt": "2026-10-19T14:26:24.889Z",
+  "uploadDate": "2026-10-16",
+  "title": "יומן עבודה דיגיטלי: דיווח יומי מהשטח, ישר מהנייד",
+  "description": "תבנית ליומן עבודה יומי לקבלנים ולצוותי שטח: תאריך, עובד ואתר, שעות, מה בוצע, חומרים ותקלות. ממלאים מהנייד עם תמונה וחתימה, וכל היומנים מגיעים לטבלה אחת ולקובץ PDF.",
+  "duration": 47.9,
+  "width": 1280,
+  "height": 720,
+  "media": {
+    "video": "work-log-form-template.a070e0f1.mp4",
+    "poster": {
+      "jpg": "work-log-form-template.a070e0f1.jpg",
+      "webp": "work-log-form-template.a070e0f1.webp",
+      "avif": "work-log-form-template.a070e0f1.avif"
+    },
+    "captions": "work-log-form-template.a070e0f1.he.vtt",
+    "bytes": {
+      "video": 4114445,
+      "jpg": 66642,
+      "webp": 27074,
+      "avif": 18747,
+      "captions": 850
+    }
+  },
+  "portrait": null,
+  "chapters": [
+    {
+      "start": 0,
+      "title": "יומן עבודה דיגיטלי"
+    },
+    {
+      "start": 15.83,
+      "title": "ממלאים מהשטח"
+    },
+    {
+      "start": 29.53,
+      "title": "מה מקבלים"
+    }
+  ],
+  "cues": [
+    {
+      "start": 1.67,
+      "end": 5.6,
+      "text": "יומן עבודה דיגיטלי: דיווח אחד לכל יום עבודה."
+    },
+    {
+      "start": 6.1,
+      "end": 11.27,
+      "text": "תאריך, עובד ואתר, שעות, ומה בוצע היום."
+    },
+    {
+      "start": 11.77,
+      "end": 15.5,
+      "text": "וגם חומרים, תקלות ועיכובים."
+    },
+    {
+      "start": 16.3,
+      "end": 19.4,
+      "text": "בסוף היום ממלאים מהנייד, ישר מהאתר,"
+    },
+    {
+      "start": 20.73,
+      "end": 22.6,
+      "text": "מצרפים תמונה מהעבודה,"
+    },
+    {
+      "start": 24.7,
+      "end": 27.47,
+      "text": "חותמים באצבע, ושולחים את היומן."
+    },
+    {
+      "start": 30,
+      "end": 34.13,
+      "text": "כל היומנים בטבלה אחת: כל עובד, כל אתר."
+    },
+    {
+      "start": 34.63,
+      "end": 38.03,
+      "text": "פותחים יומן, ורואים את כל הפרטים,"
+    },
+    {
+      "start": 39.3,
+      "end": 42.57,
+      "text": "ומורידים אותו כקובץ PDF, עם התמונה."
+    }
+  ],
+  "placement": "after-preview",
+  "youtubeId": "lMvsgwLk8aM",
+  "placements": [
+    {
+      "where": "/templates/work-log-form-template (own page, TemplateVideo, placement after-preview)",
+      "status": "added",
+      "format": "16:9",
+      "owner": "worker (client/data/templates/videos/work-log-form-template.json, 2b4707785) + central TemplateVideo",
+      "reason": "Primary and only home (VOLUME MODE: no placements beyond the template page). The video follows the live preview: it shows the form filled from the phone at the site and what the owner gets (the table and one log PDF)."
+    }
+  ],
+  "screenOnly": true
+}

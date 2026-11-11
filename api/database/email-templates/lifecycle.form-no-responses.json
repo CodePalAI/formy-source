@@ -1,0 +1,49 @@
+{
+    "key": "lifecycle.form-no-responses",
+    "name": "טופס ללא תשובות",
+    "description": "יומיים לאחר יצירת הטופס כשאין בו תשובות. מחליף form_no_responses_2d.",
+    "category": "lifecycle",
+    "trigger_key": "form.no_responses",
+    "body_format": "blocks",
+    "default_locale": "he",
+    "from_name": null,
+    "from_email": null,
+    "reply_to": null,
+    "is_system": true,
+    "content": {
+        "he": {
+            "subject": "{{ form.title }} עדיין מחכה לתשובה ראשונה",
+            "preheader": "כמה רעיונות להעלות את שיעור המענה",
+            "blocks": [
+                {
+                    "type": "heading",
+                    "text": "אין עדיין תשובות ל{{ form.title }}"
+                },
+                {
+                    "type": "paragraph",
+                    "text": "שלום {{ user.first_name }}, הטופס פעיל אבל טרם התקבלו בו תשובות. ברוב המקרים זו שאלה של חשיפה, לא של הטופס עצמו."
+                },
+                {
+                    "type": "list",
+                    "items": [
+                        "לשלוח את הקישור ישירות, ולא רק לפרסם אותו",
+                        "לקצר את הטופס — כל שאלה מיותרת מורידה מענה",
+                        "לכתוב בפתיח כמה זמן המילוי לוקח"
+                    ]
+                },
+                {
+                    "type": "button",
+                    "text": "עריכת הטופס",
+                    "url": "{{ form.edit_url }}"
+                },
+                {
+                    "type": "divider"
+                },
+                {
+                    "type": "paragraph",
+                    "text": "כדי להפסיק לקבל עדכונים מסוג זה אפשר <a href=\"{{ unsubscribe_url }}\">להסיר את הכתובת מהרשימה</a> או <a href=\"{{ preferences_url }}\">לעדכן את העדפות הדיוור</a>."
+                }
+            ]
+        }
+    }
+}

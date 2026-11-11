@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "path": "/templates/employee-exit-interview-form-template",
+  "inputs": {
+    "content": "bf8e56f403e4",
+    "page": "24cb738f152d",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/templates/employee-exit-interview-form-template.6e3c18c46479.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 60358,
+    "sourceType": "composite",
+    "alt": "טופס ראיון עזיבה לעובדים. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון.",
+    "previous": [
+      {
+        "src": "/img/og/templates/employee-exit-interview-form-template.f557fdf198fb.jpg",
+        "bytes": 61840,
+        "until": "2027-05-08"
+      }
+    ]
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "טופס ראיון עזיבה לעובדים, עם השדות שם העובד, מספר עובד, החוויה הכוללת בארגון, קבצים מצורפים ועוד",
+      "caption": "כך נראה \"טופס ראיון עזיבה לעובדים\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/employee-exit-interview-form-template-phone-390.514f5dbbf114.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 12948
+        },
+        {
+          "src": "/img/figures/templates/employee-exit-interview-form-template-phone-390.b66f1a9be9de.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 19584
+        },
+        {
+          "src": "/img/figures/templates/employee-exit-interview-form-template-phone-780.752a0d6db522.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 19318
+        },
+        {
+          "src": "/img/figures/templates/employee-exit-interview-form-template-phone-780.c163fd528c2f.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 39510
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/features/slack-integration",
+    "cover": false,
+    "entry": {
+      "kicker": "חיבור ל-Slack",
+      "headline": "הודעה בערוץ Slack על כל הגשת טופס",
+      "visual": {
+        "shot": "/img/product/feature-slack-integration-he.jpg",
+        "alt": "הגדרת התראת Slack פעילה: כתובת Webhook של Slack והודעת התראה על שליחה חדשה לטופס",
+        "crop": [
+          55,
+          150,
+          1100,
+          580
+        ]
+      }
+    },
+    "names": []
+  },
+  "drawn": {
+    "kicker": "חיבור ל-Slack",
+    "headline": "הודעה בערוץ Slack על כל הגשת טופס"
+  },
+  "lines": {
+    "headline": [
+      "הודעה בערוץ Slack",
+      "על כל הגשת טופס"
+    ]
+  }
+}

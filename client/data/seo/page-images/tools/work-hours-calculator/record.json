@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/tools/work-hours-calculator",
+  "inputs": {
+    "content": "da16e7b6e8cc",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/tools/work-hours-calculator.6c41a524f24d.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 41509,
+    "sourceType": "digitalCreation",
+    "alt": "מחשבון שעות עבודה ושעות נוספות. מזינים כניסה, יציאה והפסקה ומקבלים שעות נטו, שעות נוספות וערך שכר. כלי של Formy."
+  },
+  "figures": []
+}

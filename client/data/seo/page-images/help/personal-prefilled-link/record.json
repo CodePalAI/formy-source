@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/help/personal-prefilled-link",
+  "inputs": {
+    "content": "1c169b9f1986",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/help/personal-prefilled-link.428631aafe0f.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 57174,
+    "sourceType": "composite",
+    "alt": "איך שולחים קישור אישי עם מילוי מראש. מאמר במרכז העזרה של Formy, עם צילום מסך של טופס בטלפון שבו השם דנה כהן כבר ממולא, וחבילה 2 והמחיר החודשי נעולים."
+  },
+  "figures": []
+}

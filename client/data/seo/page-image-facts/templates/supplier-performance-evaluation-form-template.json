@@ -1,0 +1,33 @@
+{
+  "facts": {
+    "name": "תבנית לטופס הערכת ספק",
+    "government": false,
+    "withShot": true,
+    "form": {
+      "title": null,
+      "formTitle": "טופס הערכת ספק לתקופה מוגדרת",
+      "labels": [
+        "אסמכתת ההערכה",
+        "שם הספק",
+        "מזהה ספק פנימי",
+        "קטגוריית האספקה",
+        "סוג ההתקשרות",
+        "תחילת תקופת ההערכה",
+        "סוף תקופת ההערכה"
+      ],
+      "titleBelowField": false,
+      "introShare": 0,
+      "fieldCount": 4,
+      "multiPage": false
+    }
+  },
+  "drawn": {
+    "kicker": "תבנית טופס",
+    "headline": "טופס הערכת ספק"
+  },
+  "lines": {
+    "headline": [
+      "טופס הערכת ספק"
+    ]
+  }
+}

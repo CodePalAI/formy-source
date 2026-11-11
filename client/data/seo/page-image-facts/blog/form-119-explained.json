@@ -1,0 +1,27 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/blog/form-119-explained",
+    "cover": true,
+    "entry": {
+      "kicker": "טפסים ממשלתיים",
+      "headline": "טופס 119: נקודות זיכוי על לימודים",
+      "visual": {
+        "phone": "/templates/form-119"
+      }
+    },
+    "names": [
+      "בקשת נקודות זיכוי על לימודים"
+    ]
+  },
+  "drawn": {
+    "kicker": "טפסים ממשלתיים",
+    "headline": "טופס 119: נקודות זיכוי על לימודים"
+  },
+  "lines": {
+    "headline": [
+      "טופס 119:",
+      "נקודות זיכוי על לימודים"
+    ]
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "path": "/templates/alumni-career-development-survey-template",
+  "inputs": {
+    "content": "d0ec53b458e5",
+    "page": "35b530d0eb27",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/templates/alumni-career-development-survey-template.71cd7b286dae.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 63556,
+    "sourceType": "composite",
+    "alt": "סקר פיתוח קריירה לבוגרים. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון.",
+    "previous": [
+      {
+        "src": "/img/og/templates/alumni-career-development-survey-template.b8f0cfc4f27d.jpg",
+        "bytes": 65701,
+        "until": "2027-05-08"
+      }
+    ]
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "סקר פיתוח קריירה לבוגרים, עם השדות תחום עיסוק, שביעות רצון מהעבודה, קורות חיים ועוד",
+      "caption": "כך נראה הטופס \"סקר פיתוח קריירה לבוגרים\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/alumni-career-development-survey-template-phone-390.f4c4da57bc6e.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 14499
+        },
+        {
+          "src": "/img/figures/templates/alumni-career-development-survey-template-phone-390.257e11aa5e42.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 22614
+        },
+        {
+          "src": "/img/figures/templates/alumni-career-development-survey-template-phone-780.79eafc549fa7.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 22240
+        },
+        {
+          "src": "/img/figures/templates/alumni-career-development-survey-template-phone-780.63380a5103f2.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 45662
+        }
+      ]
+    }
+  ]
+}

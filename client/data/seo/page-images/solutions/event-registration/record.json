@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/solutions/event-registration",
+  "inputs": {
+    "content": "3383febe4440",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/solutions/event-registration.ba2177d5816b.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 90006,
+    "sourceType": "composite",
+    "alt": "רישום לאירועים ואישור הגעה. פתרון של Formy, עם שלוש תבניות בטלפון: \"הרשמה לאירוע\", \"טופס אישור הגעה ורישום אורחים לטקס סיום\" ו\"טופס אישור הגעה ועדכון פרטים למפגש בוגרים\"."
+  },
+  "figures": []
+}

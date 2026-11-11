@@ -1,0 +1,28 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/features/notion-integration",
+    "cover": false,
+    "entry": {
+      "kicker": "חיבור ל-Notion",
+      "headline": "חיבור טופס ל-Notion דרך Webhook או Make",
+      "sub": "אין מחבר Notion מובנה: המערכת המקבלת יוצרת את הרשומה, ובודקים אותה שם"
+    },
+    "names": []
+  },
+  "drawn": {
+    "kicker": "חיבור ל-Notion",
+    "headline": "חיבור טופס ל-Notion דרך Webhook או Make",
+    "sub": "אין מחבר Notion מובנה: המערכת המקבלת יוצרת את הרשומה, ובודקים אותה שם"
+  },
+  "lines": {
+    "headline": [
+      "חיבור טופס ל-Notion",
+      "דרך Webhook או Make"
+    ],
+    "sub": [
+      "אין מחבר Notion מובנה: המערכת המקבלת",
+      "יוצרת את הרשומה, ובודקים אותה שם"
+    ]
+  }
+}

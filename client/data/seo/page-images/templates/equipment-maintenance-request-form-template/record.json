@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "path": "/templates/equipment-maintenance-request-form-template",
+  "inputs": {
+    "content": "0e15e4e7f7d4",
+    "page": "860a2384bbbb",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/templates/equipment-maintenance-request-form-template.71bf3501689f.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 61539,
+    "sourceType": "composite",
+    "alt": "טופס בקשת תחזוקת ציוד. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון.",
+    "previous": [
+      {
+        "src": "/img/og/templates/equipment-maintenance-request-form-template.8c38fb3c278d.jpg",
+        "bytes": 64293,
+        "until": "2027-05-08"
+      }
+    ]
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "טופס בקשת תחזוקת ציוד, עם השדות שם הציוד, מספר זיהוי או מספר סידורי, תיאור התקלה ועוד",
+      "caption": "כך נראה \"טופס בקשת תחזוקת ציוד\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/equipment-maintenance-request-form-template-phone-390.cce1294e2acb.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 13224
+        },
+        {
+          "src": "/img/figures/templates/equipment-maintenance-request-form-template-phone-390.e131cdcb4c88.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 20144
+        },
+        {
+          "src": "/img/figures/templates/equipment-maintenance-request-form-template-phone-780.246885a938b1.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 19986
+        },
+        {
+          "src": "/img/figures/templates/equipment-maintenance-request-form-template-phone-780.696114bea8e7.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 39514
+        }
+      ]
+    }
+  ]
+}

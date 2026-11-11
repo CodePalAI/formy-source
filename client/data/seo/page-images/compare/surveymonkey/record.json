@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/compare/surveymonkey",
+  "inputs": {
+    "content": "3fd97b384df1",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/compare/surveymonkey.cd83adfa80ff.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 42547,
+    "sourceType": "digitalCreation",
+    "alt": "Formy מול SurveyMonkey. סקרים וטפסים, חתימה ו-PDF בטופס, ומתי להישאר עם SurveyMonkey. השוואה של Formy."
+  },
+  "figures": []
+}

@@ -1,0 +1,35 @@
+{
+  "facts": {
+    "name": "תבנית לטופס בקשת סיוע",
+    "government": false,
+    "withShot": true,
+    "form": {
+      "title": "טופס בקשת סיוע",
+      "formTitle": "טופס בקשת סיוע",
+      "labels": [
+        "שם מלא",
+        "אימייל",
+        "מספר טלפון",
+        "כתובת",
+        "עיר",
+        "אזור / מחוז",
+        "מיקוד",
+        "תאריך לידה",
+        "איש קשר לחירום"
+      ],
+      "titleBelowField": false,
+      "introShare": 0.08,
+      "fieldCount": 8,
+      "multiPage": false
+    }
+  },
+  "drawn": {
+    "kicker": "תבנית טופס",
+    "headline": "טופס בקשת סיוע"
+  },
+  "lines": {
+    "headline": [
+      "טופס בקשת סיוע"
+    ]
+  }
+}
