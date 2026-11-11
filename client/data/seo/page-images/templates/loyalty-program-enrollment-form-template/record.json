@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "path": "/templates/loyalty-program-enrollment-form-template",
+  "inputs": {
+    "content": "41db48c3879a",
+    "page": "20b31851fde7"
+  },
+  "card": {
+    "src": "/img/og/templates/loyalty-program-enrollment-form-template.7b267a46b248.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 66320,
+    "sourceType": "composite",
+    "alt": "טופס הצטרפות למועדון לקוחות. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון."
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "טופס הצטרפות למועדון לקוחות, עם השדות תאריך לידה, כתובת, עיר, אזור או מחוז ועוד",
+      "caption": "כך נראה \"טופס הצטרפות למועדון לקוחות\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/loyalty-program-enrollment-form-template-phone-390.34a43b0f8b37.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 15065
+        },
+        {
+          "src": "/img/figures/templates/loyalty-program-enrollment-form-template-phone-390.22121394e747.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 23186
+        },
+        {
+          "src": "/img/figures/templates/loyalty-program-enrollment-form-template-phone-780.6fac0a64af53.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 24120
+        },
+        {
+          "src": "/img/figures/templates/loyalty-program-enrollment-form-template-phone-780.81c5b35990a6.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 47262
+        }
+      ]
+    }
+  ]
+}

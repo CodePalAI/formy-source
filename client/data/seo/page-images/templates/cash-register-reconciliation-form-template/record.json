@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "path": "/templates/cash-register-reconciliation-form-template",
+  "inputs": {
+    "content": "e8cf52ed3d12",
+    "page": "e8f3264fc70f"
+  },
+  "card": {
+    "src": "/img/og/templates/cash-register-reconciliation-form-template.4e6a10bfc22d.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 78465,
+    "sourceType": "composite",
+    "alt": "טופס סגירת קופה והתאמת מזומן. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון."
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "טופס סגירת קופה והתאמת מזומן, עם השדות מזהה הקופה, מזהה המשמרת, תאריך ושעת הסגירה, מטבע ועוד",
+      "caption": "כך נראה \"טופס סגירת קופה והתאמת מזומן\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/cash-register-reconciliation-form-template-phone-390.8c4871c2a517.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 21401
+        },
+        {
+          "src": "/img/figures/templates/cash-register-reconciliation-form-template-phone-390.6bd5e44bb02a.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 34010
+        },
+        {
+          "src": "/img/figures/templates/cash-register-reconciliation-form-template-phone-780.592d2f8bf1c8.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 32561
+        },
+        {
+          "src": "/img/figures/templates/cash-register-reconciliation-form-template-phone-780.85f51701746f.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 70876
+        }
+      ]
+    }
+  ]
+}

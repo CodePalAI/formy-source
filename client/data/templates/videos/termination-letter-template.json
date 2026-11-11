@@ -1,0 +1,99 @@
+{
+  "schema": 1,
+  "slug": "termination-letter-template",
+  "version": "f3e093af",
+  "recordedAt": "2026-10-19T14:07:58.348Z",
+  "uploadDate": "2026-10-16",
+  "title": "מכתב סיום העסקה ומכתב פיטורים: תבנית עם חתימה אלקטרונית ו-PDF",
+  "description": "סרטון קצר על תבנית מכתב סיום העסקה של Formy: פרטי המעסיק והעובד, סוג הסיום ומועדו, הודעה מוקדמת, שימוע ופיצויים, חתימה אלקטרונית מהנייד ו-PDF חתום.",
+  "duration": 41.7,
+  "width": 1280,
+  "height": 720,
+  "media": {
+    "video": "termination-letter-template.f3e093af.mp4",
+    "poster": {
+      "jpg": "termination-letter-template.f3e093af.jpg",
+      "webp": "termination-letter-template.f3e093af.webp",
+      "avif": "termination-letter-template.f3e093af.avif"
+    },
+    "captions": "termination-letter-template.f3e093af.he.vtt",
+    "bytes": {
+      "video": 3498559,
+      "jpg": 66734,
+      "webp": 28920,
+      "avif": 20048,
+      "captions": 798
+    }
+  },
+  "portrait": null,
+  "chapters": [
+    {
+      "start": 0,
+      "title": "מה זה מכתב סיום העסקה"
+    },
+    {
+      "start": 13.17,
+      "title": "פרטי הסיום וחתימה מהנייד"
+    },
+    {
+      "start": 26.83,
+      "title": "מה מקבלים"
+    }
+  ],
+  "cues": [
+    {
+      "start": 1.67,
+      "end": 7.13,
+      "text": "למעסיקים ולמשאבי אנוש: מכתב סיום העסקה, שמסכם את כל פרטי הסיום."
+    },
+    {
+      "start": 7.63,
+      "end": 12.83,
+      "text": "בפנים: פרטי המעסיק ומורשה החתימה, ופרטי העובד או העובדת."
+    },
+    {
+      "start": 13.33,
+      "end": 18.47,
+      "text": "סוג הסיום ומועדו, הודעה מוקדמת, שימוע ופיצויים."
+    },
+    {
+      "start": 19.27,
+      "end": 21.97,
+      "text": "ממלאים מהנייד, בלי להדפיס."
+    },
+    {
+      "start": 22.47,
+      "end": 26.03,
+      "text": "מסכימים לחתימה אלקטרונית, וחותמים באצבע."
+    },
+    {
+      "start": 27,
+      "end": 30.87,
+      "text": "מפיקים, ומורידים את המכתב החתום כקובץ PDF."
+    },
+    {
+      "start": 35.1,
+      "end": 38.27,
+      "text": "וכל מכתב נשמר אצלכם, עם כל הפרטים."
+    }
+  ],
+  "placement": "after-preview",
+  "youtubeId": "DPv62YKFZo4",
+  "placements": [
+    {
+      "where": "/templates/termination-letter-template (own page, TemplateVideo, placement after-preview)",
+      "status": "added",
+      "format": "16:9",
+      "owner": "worker (client/data/templates/videos/termination-letter-template.json, d22f18752) + central TemplateVideo",
+      "reason": "Primary home. GSC 28 d: 210 impressions, 4 clicks, position 34.6. The page leads with the preview and the use-template button. Right after the preview, the 53 s showcase shows what the template adds over a Word letter: both parties and the terms in one form, filled on the phone, signed electronically, and a signed PDF from the thank-you page. hero would push the preview below the fold on mobile."
+    },
+    {
+      "where": "video sitemap and VideoObject JSON-LD",
+      "status": "added",
+      "format": "16:9",
+      "owner": "automatic (lib/seo/video-sitemap.js and the template page runtime read the data file)",
+      "reason": "Comes with the data file; nothing to edit."
+    }
+  ],
+  "screenOnly": true
+}

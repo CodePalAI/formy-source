@@ -1,0 +1,26 @@
+{
+  "facts": {
+    "name": "בריף תכנון טיול ללקוח",
+    "government": false,
+    "withShot": true,
+    "form": {
+      "title": null,
+      "formTitle": "בריף תכנון טיול",
+      "labels": [
+        "שם איש הקשר",
+        "דוא\"ל",
+        "טלפון",
+        "נקודת היציאה",
+        "היעד או האזור המבוקש"
+      ],
+      "titleBelowField": false,
+      "introShare": 0.16,
+      "fieldCount": 5,
+      "multiPage": false
+    }
+  },
+  "drawn": {
+    "kicker": "תבנית טופס",
+    "headline": "בריף תכנון טיול ללקוח"
+  }
+}

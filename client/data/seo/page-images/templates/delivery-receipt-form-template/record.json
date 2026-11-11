@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "path": "/templates/delivery-receipt-form-template",
+  "inputs": {
+    "content": "ce77be73cb6a",
+    "page": "3ce352c73395"
+  },
+  "card": {
+    "src": "/img/og/templates/delivery-receipt-form-template.7c25f4aaab78.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 65701,
+    "sourceType": "composite",
+    "alt": "טופס אישור מסירת משלוח. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון."
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "טופס אישור מסירה ותיעוד חוסרים ונזקים, עם השדות אסמכתת המשלוח או ההזמנה, העסק השולח, שליח או חברת הובלה ועוד",
+      "caption": "כך נראה \"טופס אישור מסירה ותיעוד חוסרים ונזקים\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/delivery-receipt-form-template-phone-390.f13bf55ee775.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 17804
+        },
+        {
+          "src": "/img/figures/templates/delivery-receipt-form-template-phone-390.c114b13354df.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 27916
+        },
+        {
+          "src": "/img/figures/templates/delivery-receipt-form-template-phone-780.7e8f234c4383.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 29770
+        },
+        {
+          "src": "/img/figures/templates/delivery-receipt-form-template-phone-780.639067a4e441.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 59140
+        }
+      ]
+    }
+  ]
+}

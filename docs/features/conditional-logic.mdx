@@ -1,0 +1,305 @@
+---
+title: "Conditional Logic"
+description: "Show, hide, require, disable or fill a field based on the answers a respondent has already given, branch between pages and endings — evaluated in the browser as they type, and again on the server when they submit."
+---
+
+**Conditional logic** turns a flat questionnaire into one that adapts. A rule
+watches the answers already given and, when they match, changes what a field
+does: reveals a follow-up question, hides an irrelevant section, or promotes a
+field to required.
+
+Every field carries at most one rule, opened from its settings under **`לוגיקה
+מתקדמת`** (*advanced logic*). A rule has two halves — **`כשהתנאים הבאים
+מתקיימים`** (*when these conditions are met*) and **`אז`** (*then*) — and does
+nothing until both are filled in.
+
+## Conditions
+
+A condition reads one field, picks a comparison, and supplies a value:
+
+> `כאשר` **סוג הפנייה** `שווה ל` **תלונה**
+
+The comparisons offered depend on the field being read, so a date offers
+`לפני` / `אחרי` / `בשבוע האחרון` while a multi-select offers `מכיל` and a
+checkbox offers only `מסומן` / `לא מסומן`. Text fields additionally compare
+length and match regular expressions, and any field type can be tested for
+`ריק` / `לא ריק`.
+
+### Fixed values and field references
+
+Under **`מקור הערך`** (*value source*) a condition compares against either a
+**`ערך קבוע`** (*fixed value*) you type, or **`שדה בטופס`** (*another field*).
+Comparing two fields is what makes rules like "the end date is before the start
+date" possible without a computed field.
+
+A referenced field that is later deleted, or changed to an incomparable type,
+is reported in the editor rather than silently ignored.
+
+### Groups
+
+**`הוספת קבוצת תנאים`** (*add a condition group*) nests conditions so they are
+evaluated together, the way parentheses work in arithmetic. Conditions inside a
+group are joined by **`וגם`** (*and*) or **`או`** (*or*), and groups can be
+nested inside groups.
+
+<Info>
+A condition that was never finished — no comparison chosen, or no value where
+the comparison needs one — is **dropped before evaluation** rather than treated
+as false, so a half-written rule never silently starts hiding fields. Note that
+this means *unfilled*, not *empty*: `שווה ל` with the box deliberately left
+blank is a real comparison against an empty answer, and it is enforced. The
+editor flags an unfinished row with *"באחד התנאים חסר ערך, ולכן הוא לא ייבדק
+בעת שליחת הטופס"*, and saving a form whose logic cannot be evaluated at all
+offers to strip the broken rule instead of shipping it.
+</Info>
+
+## Actions
+
+Under **`מה לעשות בשדה הזה`** (*what to do with this field*), a rule may apply
+any combination of:
+| Action | Effect |
+| --- | --- |
+| `הצגת שדה` | Reveal a field whose own setting is hidden |
+| `הסתרת שדה` | Hide a field that is otherwise shown |
+| `הפיכת השדה לחובה` | Require an answer |
+| `הפיכת השדה לרשות` | Drop the requirement |
+| `הפעלת שדה` | Enable a disabled field |
+| `השבתת שדה` | Make the field read-only |
+| `מילוי הערך` | Put a value in the field and lock it |
+
+The list is filtered to what the field can actually do, which prevents rules
+that contradict themselves:
+
+- **Display-only blocks** — paragraph, image, video, audio, divider, page break
+  and custom code — can only be shown or hidden. They hold no answer, so
+  requiring or disabling one is meaningless.
+- A field **already required** in its own settings offers only
+  `הפיכת השדה לרשות`, `הסתרת שדה` and `השבתת שדה`.
+- A field **already hidden** in its own settings offers only `הצגת שדה` and
+  `הפיכת השדה לחובה`.
+- A hidden field is never required — the editor states this outright with
+  *"שדות מוסתרים לא יכולים להיות שדות חובה"*.
+
+## Building a dependent sub-question
+
+The common case — a follow-up that only appears for one answer — is two steps:
+
+1. Add the follow-up field and set it to **hidden** in its own settings.
+2. Open **`לוגיקה מתקדמת`** on it, add the condition
+   *`כאשר` <the earlier question> `שווה ל` <the triggering answer>*, and choose
+   the action **`הצגת שדה`**.
+
+Combine it with `הפיכת השדה לחובה` in the same rule and the follow-up becomes
+mandatory exactly when it is visible.
+
+### Reusing a rule
+
+Rules are usually written once and repeated across a section, so the panel
+offers **`העתקה משדה`** (*copy from a field*) and **`העתקה לשדות`** (*copy to
+fields*) rather than making you rebuild them field by field.
+
+`העתקה לשדות` only lists fields the rule would actually be legal on. A
+`מילוי הערך` rule is not offered to a field that cannot hold a value, and a
+fixed value is not offered to a choice field that does not have that option —
+otherwise the copy would land on a field you never opened and break it there.
+When nothing on the form qualifies, the picker says so rather than showing an
+empty list.
+
+## Filling in a value
+
+**`מילוי הערך`** writes an answer instead of changing whether a field is asked.
+Under **`מקור הערך`** it takes either a **`ערך קבוע`** (*fixed value*) or
+**`שדה בטופס`** (*another field's answer*), and it is how a form tags its own
+submissions — an internal priority, a routing category, a copy of the contact
+email into the billing email — without asking the respondent for something they
+should not have to think about.
+
+While the rule applies, the field is **locked**. A value that is plainly not
+yours to edit reads as the form working; the same value silently reverting under
+the cursor reads as a form that is broken. On a hidden field nothing is visible
+at all and the value simply travels with the submission.
+
+<Info>
+A field the rules are filling in **stops being required**, even if its own
+settings say otherwise, because the respondent has no way to supply a value for
+it. If the rule copies from a question that was left blank, nothing lands there
+and the form still sends. Where you need a guarantee, mark the field being
+*copied from* as required — the editor says so when it spots the mismatch.
+</Info>
+
+The editor also warns when a rule copies from a question that comes **later** in
+the form (it will still be empty when this field is reached), and when a
+condition reads the very field the rule writes (it settles on the starting value
+and then stops changing).
+
+## Branching between pages
+
+On a multi-page form the **page break** carries its own rule, under the same
+`לוגיקה מתקדמת`, with one extra action:
+
+| Action | Effect |
+| --- | --- |
+| `דילוג לעמוד` | Send the respondent to a later page instead of the next one |
+
+The rule lives on the break because the break *is* the branch — it owns the
+**`המשך`** button. Answering "where does this page go?" means opening that one
+block rather than auditing every field on the page.
+
+Only later pages are offered as destinations. A backward jump is refused
+outright: a respondent cannot tell a loop from a frozen form.
+
+<Info>
+**Questions on a page that was jumped over are not asked, and so are not
+required.** A branch that skips the business-details page does not then reject
+the submission over the company number on it, and an answer typed there before
+the branch changed is not kept (see
+[below](#answers-to-questions-that-were-hidden-again)). Pages whose every field
+is hidden by logic are passed over the same way, so a page that empties itself
+out never appears as a blank step with nothing on it but a `המשך` button.
+</Info>
+
+## Ending on a different note
+
+Under **`סיום`**, the thank-you screen can branch too: a list of rules, each
+with the same condition editor, choosing either a different closing message or a
+redirect to a different address. The first rule whose conditions match wins, and
+a submission matching none of them gets the form's ordinary ending.
+
+This is what lets one intake form thank a customer, route a supplier to a
+supplier portal, and send an urgent complaint somewhere with a phone number on
+it — without splitting into three forms.
+
+## Seeing all of it at once
+
+Once a form has any rule at all, the editor's top bar offers
+**`בדיקת לוגיקה`** (*check the logic*). It opens a panel listing every rule on
+the form in one place — field rules, page branches and ending rules together —
+written as sentences rather than as settings.
+
+Rules that are identical are shown once, naming every field they are on, so a
+rule copied across eight fields reads as one line rather than eight. If one copy
+has drifted out of step with the rest, it splits back out on its own.
+
+Above the list, **`מילוי לדוגמה`** (*sample answers*) lets you answer the
+questions the rules actually read and watch which rules light up as
+**`מופעל עכשיו`**. It is a way to check a branch without filling in the whole
+form as a respondent, and the answers are yours alone — they are never submitted
+and are cleared when the panel closes.
+
+The panel also flags rules that cannot work: one that reads a field that was
+deleted, a branch pointing at a page that no longer exists, a rule whose
+condition reads the field it writes. Each one is a link back to the field it is
+on.
+
+## Changing the answers a list offers
+
+A rule can also be attached to a **single answer** rather than to a whole field.
+In the option list of a `select` or multi-select, each row has a funnel button
+that opens the same condition editor — so "offer this answer when…" is written
+exactly like "show this field when…".
+
+An option with no conditions is always offered, which is every option in every
+form built before this existed.
+
+This is what makes a dependent list work: give each town the condition
+*`כאשר` `אזור` `שווה ל` `צפון`*, and a respondent who picks a different region
+never sees it.
+
+<Info>
+It is deliberately more general than a linked pair of dropdowns. An option can
+depend on **any combination** of earlier answers — several fields, `וגם`/`או`
+groups, a computed total — not on one designated parent field.
+</Info>
+
+Two behaviours worth knowing:
+
+- **An answer that goes out of scope is dropped.** Change the region after
+  choosing a town and the town clears itself, rather than leaving the form
+  holding a choice the respondent can no longer see. An answer typed into an
+  "other" box is never dropped this way, because it was never one of the
+  options.
+- **The list is narrowed on the server too.** An option that is not on offer is
+  not an acceptable answer, so a submission cannot name an option the
+  respondent was never shown.
+
+If a list gets long enough that per-option conditions become tedious, the older
+pattern still works: build one field per branch and show them with field-level
+logic.
+
+## Evaluation, and why it happens twice
+
+Logic runs **in the browser** as the respondent types, which is what makes
+fields appear and disappear live.
+
+It also runs **again on the server** when the form is submitted, against the
+same conditions. This is not a double-check for its own sake: the browser is not
+a trustworthy place to decide whether a field was required. A field the rules
+say is hidden is not validated, so a respondent is never blocked by a
+requirement on a question they were never shown — and a crafted submission
+cannot skip a requirement by claiming a field was hidden when the rules say it
+was not.
+
+The same reasoning covers the newer actions. What a `מילוי הערך` rule writes is
+decided on the server, not accepted from the payload, so a tag or a routing
+value says the same thing however the submission arrived. And the server walks
+the same route through the pages that the browser walked, from the same answers,
+so it can tell a question left blank from a question that was branched past.
+
+Computed fields participate on both sides, so a rule can key off a running total
+or a quiz score exactly like any other field. See
+[Computed Variables](/features/computed-variables).
+
+## Answers to questions that were hidden again
+
+A respondent can answer a follow-up, then change the answer that revealed it, so
+the follow-up disappears. Or they can fill in a page, then change an earlier
+answer so that a `דילוג לעמוד` branch jumps past it. The browser keeps what was
+typed, and changing the answer back brings it back, but **the response does not
+keep it**. When the form is submitted, the server evaluates every rule on the
+answers sent, walks the same route through the pages that the browser walked,
+and drops the answers to questions the respondent's own choices hid or jumped
+past. An answer they took off the screen is not stored, counted in a total,
+handed to an integration, used in a redirect or printed. The same applies to a
+saved draft and to a respondent editing their own response.
+
+**A total counts only the answers that are kept.** The total the respondent
+sees before submitting is the one stored, and it adds up exactly the answers
+stored. Dropping an answer can lower a total, and the lower total can in turn
+hide a question or send the route past a page; the browser and the server
+follow that chain to the same place. A total that has lost an answer it needs
+shows nothing, as it does when a question was never answered.
+
+A question that only a dropped answer showed is dropped as well. The browser,
+which still holds the dropped answer, can go on showing such a question, so a
+rule is best kept from reading an answer on another branch.
+
+The notification email and the PDF read the stored response through the same
+rules. A question a rule revealed appears in both, and a question a rule hid
+appears in neither. In the PDF settings, **`צירוף שדות מוסתרים`** (*include
+hidden fields*) prints hidden answers a response still holds, as the email's own
+hidden-fields setting does. A paragraph in the PDF that mentions an answer reads
+the same answers.
+
+Some values are kept on purpose:
+
+- A field hidden in its own settings with no rule, such as a UTM parameter or a
+  routing key, is plumbing the author set up. It keeps its value.
+- A field a `מילוי הערך` rule fills keeps the value the rule wrote, even when
+  the same rule hides it.
+- A generated id or reference number is the form's own record of the response.
+  It keeps its value even when a rule keeps its field off the screen.
+- A focused form, which asks one question at a time, takes no `דילוג לעמוד`
+  branch, so nothing on it is jumped past.
+- An owner editing a response from the responses table edits exactly what is
+  stored. Nothing is dropped, and every answer counts in the totals.
+
+## Logic on integrations
+
+Integrations carry the same condition editor, under **`מתי האינטגרציה תרוץ?`**
+(*when should this integration run?*). The conditions read the submission that
+was just received, and an integration left without conditions always runs.
+
+This is how one form sends a Slack notification only for urgent requests, or
+writes to a spreadsheet only for a particular branch, without splitting into two
+forms. When a submission does not match, the integration is skipped and the run
+is recorded as *"התנאים להרצת האינטגרציה לא התקיימו"* rather than as a failure.

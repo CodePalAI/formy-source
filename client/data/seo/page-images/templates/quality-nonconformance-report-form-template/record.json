@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "path": "/templates/quality-nonconformance-report-form-template",
+  "inputs": {
+    "content": "6c0ca9e66e08",
+    "page": "1325504dc08e"
+  },
+  "card": {
+    "src": "/img/og/templates/quality-nonconformance-report-form-template.79c7ee4a2c73.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 65918,
+    "sourceType": "composite",
+    "alt": "טופס דוח אי התאמה והכלה. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון."
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "טופס דוח אי התאמה והכלה מיידית, עם השדות אסמכתת הדוח, תאריך הדיווח, שם המדווח ועוד",
+      "caption": "כך נראה \"טופס דוח אי התאמה והכלה מיידית\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/quality-nonconformance-report-form-template-phone-390.3361324b5f5f.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 18874
+        },
+        {
+          "src": "/img/figures/templates/quality-nonconformance-report-form-template-phone-390.10840eeaf977.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 29872
+        },
+        {
+          "src": "/img/figures/templates/quality-nonconformance-report-form-template-phone-780.d6c68f9c83a5.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 31445
+        },
+        {
+          "src": "/img/figures/templates/quality-nonconformance-report-form-template-phone-780.ab270c711fee.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 61792
+        }
+      ]
+    }
+  ]
+}

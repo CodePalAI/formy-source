@@ -1,0 +1,29 @@
+{
+  "facts": {
+    "name": "יומן הדברה דיגיטלי",
+    "government": false,
+    "withShot": true,
+    "form": {
+      "title": "יומן הדברה",
+      "formTitle": "יומן הדברה",
+      "labels": [
+        "שם הלקוח / שם העסק",
+        "כתובת האתר",
+        "טלפון ליצירת קשר",
+        "תאריך ושעת הביצוע",
+        "סוג הביקור",
+        "סוג המזיק שטופל",
+        "אזורי הטיפול",
+        "שיטת ההדברה"
+      ],
+      "titleBelowField": false,
+      "introShare": 0.05,
+      "fieldCount": 4,
+      "multiPage": false
+    }
+  },
+  "drawn": {
+    "kicker": "תבנית טופס",
+    "headline": "יומן הדברה דיגיטלי"
+  }
+}

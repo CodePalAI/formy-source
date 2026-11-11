@@ -1,0 +1,25 @@
+{
+  "facts": {
+    "name": "תבנית לסקר הערכת קורס",
+    "government": false,
+    "withShot": true,
+    "form": {
+      "title": "סקר הערכת קורס",
+      "formTitle": "סקר הערכת קורס",
+      "labels": [
+        "שם הקורס",
+        "שם המרצה או המנחה",
+        "דירוג כללי",
+        "דרגו את מרכיבי הקורס"
+      ],
+      "titleBelowField": false,
+      "introShare": 0.08,
+      "fieldCount": 8,
+      "multiPage": false
+    }
+  },
+  "drawn": {
+    "kicker": "תבנית טופס",
+    "headline": "סקר הערכת קורס"
+  }
+}

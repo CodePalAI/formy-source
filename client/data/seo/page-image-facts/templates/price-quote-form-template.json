@@ -1,0 +1,27 @@
+{
+  "facts": {
+    "name": "תבנית לטופס הצעת מחיר",
+    "government": false,
+    "withShot": true,
+    "form": {
+      "title": "הצעת מחיר חדשה",
+      "formTitle": "הצעת מחיר מ[שם העסק]",
+      "labels": [
+        "פרטי העסק",
+        "מספר הצעה",
+        "תאריך ההצעה",
+        "סוג הלקוח",
+        "שם הלקוח או החברה",
+        "מייל"
+      ],
+      "titleBelowField": false,
+      "introShare": 0.21,
+      "fieldCount": 4,
+      "multiPage": false
+    }
+  },
+  "drawn": {
+    "kicker": "תבנית טופס",
+    "headline": "טופס הצעת מחיר"
+  }
+}

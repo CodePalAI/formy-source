@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "path": "/templates/event-exhibitor-application-form-template",
+  "inputs": {
+    "content": "96889cf50144",
+    "page": "5a7f80f0880d"
+  },
+  "card": {
+    "src": "/img/og/templates/event-exhibitor-application-form-template.97ea38d1b47c.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 59547,
+    "sourceType": "composite",
+    "alt": "טופס בקשת דוכן למציגים. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון."
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "טופס בקשת דוכן למציגים, עם השדות מזהה הבקשה, שם האירוע או היריד, מהדורה או שנה, שם העסק המציג ועוד",
+      "caption": "כך נראה \"טופס בקשת דוכן למציגים\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/event-exhibitor-application-form-template-phone-390.a41fd1aee38d.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 13191
+        },
+        {
+          "src": "/img/figures/templates/event-exhibitor-application-form-template-phone-390.865992d6a4bc.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 19096
+        },
+        {
+          "src": "/img/figures/templates/event-exhibitor-application-form-template-phone-780.48a261923a1a.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 22509
+        },
+        {
+          "src": "/img/figures/templates/event-exhibitor-application-form-template-phone-780.848e24ba0780.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 39832
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "path": "/templates/equipment-maintenance-request-form-template",
+  "inputs": {
+    "content": "a7e3167fe62e",
+    "page": "611ef113cdad"
+  },
+  "card": {
+    "src": "/img/og/templates/equipment-maintenance-request-form-template.8c38fb3c278d.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 64293,
+    "sourceType": "composite",
+    "alt": "טופס בקשת תחזוקת ציוד. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון."
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "טופס בקשת תחזוקת ציוד, עם השדות שם הציוד, מספר זיהוי או מספר סידורי, תיאור התקלה ועוד",
+      "caption": "כך נראה \"טופס בקשת תחזוקת ציוד\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/equipment-maintenance-request-form-template-phone-390.f6febc91d371.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 14424
+        },
+        {
+          "src": "/img/figures/templates/equipment-maintenance-request-form-template-phone-390.3d03aa73dab6.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 22296
+        },
+        {
+          "src": "/img/figures/templates/equipment-maintenance-request-form-template-phone-780.2af96258a0a8.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 22244
+        },
+        {
+          "src": "/img/figures/templates/equipment-maintenance-request-form-template-phone-780.74a717f1441c.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 44630
+        }
+      ]
+    }
+  ]
+}

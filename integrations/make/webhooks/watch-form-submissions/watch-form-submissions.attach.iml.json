@@ -1,0 +1,36 @@
+{
+    "url": "/external/make/webhook",
+    "method": "POST",
+
+    "body": {
+        "form_id": "{{parameters.formId}}",
+        // Injected by Make: the endpoint it just generated for this scenario.
+        "hookUrl": "{{webhook.url}}"
+    },
+
+    "response": {
+        // Persisted onto the webhook record and read back as `{{webhook.*}}`
+        // by detach. The form id is stored rather than re-read from the
+        // module's parameters because detach has to work after the scenario's
+        // configuration is gone.
+        "data": {
+            "integrationId": "{{body.id}}",
+            "formId": "{{body.form_id}}",
+            "hookUrl": "{{body.hook_url}}"
+        },
+
+        "error": {
+            "message": "[{{statusCode}}] Formy could not register this trigger: {{ifempty(body.message, 'unknown error')}}",
+            "403": {
+                "message": "This token cannot manage integrations on that form. The token needs the manage-integrations ability, and its owner needs edit access to the form.",
+                "type": "InvalidConfigurationError"
+            },
+            // Either the form id (a form that no longer exists) or the hook
+            // address (Formy only delivers to public https addresses).
+            "422": {
+                "message": "[422] Formy could not register this trigger for that form and hook address: {{ifempty(body.message, 'the values sent were rejected.')}}",
+                "type": "InvalidConfigurationError"
+            }
+        }
+    }
+}

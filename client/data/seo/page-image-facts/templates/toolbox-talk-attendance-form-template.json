@@ -1,0 +1,27 @@
+{
+  "facts": {
+    "name": "טופס נוכחות בתדריך בטיחות",
+    "government": false,
+    "withShot": true,
+    "form": {
+      "title": null,
+      "formTitle": "טופס נוכחות בתדריך בטיחות",
+      "labels": [
+        "מזהה התדריך",
+        "נושא התדריך",
+        "גרסת חומר התדריך",
+        "קישור לחומר התדריך",
+        "אתר או אזור העבודה",
+        "מועד התדריך"
+      ],
+      "titleBelowField": false,
+      "introShare": 0.27,
+      "fieldCount": 5,
+      "multiPage": false
+    }
+  },
+  "drawn": {
+    "kicker": "תבנית טופס",
+    "headline": "טופס נוכחות בתדריך בטיחות"
+  }
+}

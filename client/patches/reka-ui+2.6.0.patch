@@ -1,0 +1,102 @@
+diff --git a/node_modules/reka-ui/dist/Toast/FocusProxy.cjs b/node_modules/reka-ui/dist/Toast/FocusProxy.cjs
+index f07f2b7..601a6e5 100644
+--- a/node_modules/reka-ui/dist/Toast/FocusProxy.cjs
++++ b/node_modules/reka-ui/dist/Toast/FocusProxy.cjs
+@@ -12,7 +12,7 @@ var FocusProxy_vue_vue_type_script_setup_true_lang_default = /* @__PURE__ */ (0,
+ 		const providerContext = require_Toast_ToastProvider.injectToastProviderContext();
+ 		return (_ctx, _cache) => {
+ 			return (0, vue.openBlock)(), (0, vue.createBlock)((0, vue.unref)(require_VisuallyHidden_VisuallyHidden.VisuallyHidden_default), {
+-				"aria-hidden": "true",
++				"aria-hidden": "false",
+ 				tabindex: "0",
+ 				style: { "position": "fixed" },
+ 				onFocus: _cache[0] || (_cache[0] = (event) => {
+diff --git a/node_modules/reka-ui/dist/Toast/FocusProxy.js b/node_modules/reka-ui/dist/Toast/FocusProxy.js
+index 053e0e8..3b7dd72 100644
+--- a/node_modules/reka-ui/dist/Toast/FocusProxy.js
++++ b/node_modules/reka-ui/dist/Toast/FocusProxy.js
+@@ -11,7 +11,7 @@ var FocusProxy_vue_vue_type_script_setup_true_lang_default = /* @__PURE__ */ def
+ 		const providerContext = injectToastProviderContext();
+ 		return (_ctx, _cache) => {
+ 			return openBlock(), createBlock(unref(VisuallyHidden_default), {
+-				"aria-hidden": "true",
++				"aria-hidden": "false",
+ 				tabindex: "0",
+ 				style: { "position": "fixed" },
+ 				onFocus: _cache[0] || (_cache[0] = (event) => {
+diff --git a/node_modules/reka-ui/dist/Toast/ToastRootImpl.cjs b/node_modules/reka-ui/dist/Toast/ToastRootImpl.cjs
+index 8cd28be..b943e5b 100644
+--- a/node_modules/reka-ui/dist/Toast/ToastRootImpl.cjs
++++ b/node_modules/reka-ui/dist/Toast/ToastRootImpl.cjs
+@@ -81,7 +81,7 @@ var ToastRootImpl_vue_vue_type_script_setup_true_lang_default = /* @__PURE__ */
+ 			if (isNonPointerEvent) providerContext.isClosePausedRef.value = false;
+ 			emits("close");
+ 		}
+-		const announceTextContent = (0, vue.computed)(() => currentElement.value ? require_Toast_utils.getAnnounceTextContent(currentElement.value) : null);
++		const announceTextContent = (0, vue.computed)(() => currentElement.value ? require_Toast_utils.getAnnounceTextContent(currentElement.value).join(" ") : null);
+ 		if (props.type && !["foreground", "background"].includes(props.type)) {
+ 			const error = "Invalid prop `type` supplied to `Toast`. Expected `foreground | background`.";
+ 			throw new Error(error);
+@@ -142,7 +142,6 @@ var ToastRootImpl_vue_vue_type_script_setup_true_lang_default = /* @__PURE__ */
+ 			}, [(0, vue.createVNode)((0, vue.unref)(CollectionItem), null, {
+ 				default: (0, vue.withCtx)(() => [(0, vue.createVNode)((0, vue.unref)(require_Primitive_Primitive.Primitive), (0, vue.mergeProps)({
+ 					ref: (0, vue.unref)(forwardRef),
+-					role: "alert",
+ 					"aria-live": "off",
+ 					"aria-atomic": "true",
+ 					tabindex: "0"
+diff --git a/node_modules/reka-ui/dist/Toast/ToastRootImpl.js b/node_modules/reka-ui/dist/Toast/ToastRootImpl.js
+index fbe7052..88553e9 100644
+--- a/node_modules/reka-ui/dist/Toast/ToastRootImpl.js
++++ b/node_modules/reka-ui/dist/Toast/ToastRootImpl.js
+@@ -80,7 +80,7 @@ var ToastRootImpl_vue_vue_type_script_setup_true_lang_default = /* @__PURE__ */
+ 			if (isNonPointerEvent) providerContext.isClosePausedRef.value = false;
+ 			emits("close");
+ 		}
+-		const announceTextContent = computed(() => currentElement.value ? getAnnounceTextContent(currentElement.value) : null);
++		const announceTextContent = computed(() => currentElement.value ? getAnnounceTextContent(currentElement.value).join(" ") : null);
+ 		if (props.type && !["foreground", "background"].includes(props.type)) {
+ 			const error = "Invalid prop `type` supplied to `Toast`. Expected `foreground | background`.";
+ 			throw new Error(error);
+@@ -141,7 +141,6 @@ var ToastRootImpl_vue_vue_type_script_setup_true_lang_default = /* @__PURE__ */
+ 			}, [createVNode(unref(CollectionItem), null, {
+ 				default: withCtx(() => [createVNode(unref(Primitive), mergeProps({
+ 					ref: unref(forwardRef),
+-					role: "alert",
+ 					"aria-live": "off",
+ 					"aria-atomic": "true",
+ 					tabindex: "0"
+diff --git a/node_modules/reka-ui/src/Toast/FocusProxy.vue b/node_modules/reka-ui/src/Toast/FocusProxy.vue
+index b583cab..39491e8 100644
+--- a/node_modules/reka-ui/src/Toast/FocusProxy.vue
++++ b/node_modules/reka-ui/src/Toast/FocusProxy.vue
+@@ -11,7 +11,7 @@ const providerContext = injectToastProviderContext()
+ 
+ <template>
+   <VisuallyHidden
+-    aria-hidden="true"
++    aria-hidden="false"
+     tabindex="0"
+     style="position: fixed"
+     @focus="(event: FocusEvent) => {
+diff --git a/node_modules/reka-ui/src/Toast/ToastRootImpl.vue b/node_modules/reka-ui/src/Toast/ToastRootImpl.vue
+index 2b6d5e4..cf7792e 100644
+--- a/node_modules/reka-ui/src/Toast/ToastRootImpl.vue
++++ b/node_modules/reka-ui/src/Toast/ToastRootImpl.vue
+@@ -117,7 +117,7 @@ function handleClose(event?: PointerEvent) {
+   emits('close')
+ }
+ 
+-const announceTextContent = computed(() => currentElement.value ? getAnnounceTextContent(currentElement.value) : null)
++const announceTextContent = computed(() => currentElement.value ? getAnnounceTextContent(currentElement.value).join(' ') : null)
+ 
+ if (props.type && !['foreground', 'background'].includes(props.type)) {
+   const error = 'Invalid prop `type` supplied to `Toast`. Expected `foreground | background`.'
+@@ -194,7 +194,6 @@ provideToastRootContext({ onClose: handleClose })
+     <CollectionItem>
+       <Primitive
+         :ref="forwardRef"
+-        role="alert"
+         aria-live="off"
+         aria-atomic="true"
+         tabindex="0"

@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "path": "/templates/catering-order-request-form-template",
+  "inputs": {
+    "content": "c6eaa451c547",
+    "page": "2e3ebd8b8f87"
+  },
+  "card": {
+    "src": "/img/og/templates/catering-order-request-form-template.90f451b0c987.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 71770,
+    "sourceType": "composite",
+    "alt": "טופס בקשת הזמנת קייטרינג. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון."
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "טופס בקשת הזמנת קייטרינג, עם השדות דרך ההתקשרות המועדפת, סוג הלקוח, תאריך האירוע ועוד",
+      "caption": "כך נראה \"טופס בקשת הזמנת קייטרינג\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/catering-order-request-form-template-phone-390.9b9eb3cb838b.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 18558
+        },
+        {
+          "src": "/img/figures/templates/catering-order-request-form-template-phone-390.40f418982238.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 28552
+        },
+        {
+          "src": "/img/figures/templates/catering-order-request-form-template-phone-780.bdfdca3e539e.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 28339
+        },
+        {
+          "src": "/img/figures/templates/catering-order-request-form-template-phone-780.277f32c67307.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 60672
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "path": "/templates/childcare-health-and-allergy-form-template",
+  "inputs": {
+    "content": "c8e673f4bafc",
+    "page": "829098a50416"
+  },
+  "card": {
+    "src": "/img/og/templates/childcare-health-and-allergy-form-template.b33eabfab200.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 85033,
+    "sourceType": "composite",
+    "alt": "טופס מידע רפואי ואלרגיות למעון יום ולמשפחתון. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון."
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "מידע רפואי ואלרגיות לצוות המעון, עם טקסט פתיחה ואחריו השדות שם הילד או הילדה, שם ההורה או האפוטרופוס הממלא ועוד",
+      "caption": "כך נראה הטופס \"מידע רפואי ואלרגיות לצוות המעון\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/childcare-health-and-allergy-form-template-phone-390.f6a40df78ea7.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 20805
+        },
+        {
+          "src": "/img/figures/templates/childcare-health-and-allergy-form-template-phone-390.35ea3c95f067.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 35728
+        },
+        {
+          "src": "/img/figures/templates/childcare-health-and-allergy-form-template-phone-780.6d9c89ca977e.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 30807
+        },
+        {
+          "src": "/img/figures/templates/childcare-health-and-allergy-form-template-phone-780.ab313b2b1be2.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 75494
+        }
+      ]
+    }
+  ]
+}

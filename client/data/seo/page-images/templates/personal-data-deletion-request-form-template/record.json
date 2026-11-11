@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "path": "/templates/personal-data-deletion-request-form-template",
+  "inputs": {
+    "content": "df2dc3ba5707",
+    "page": "0df451cf98c6"
+  },
+  "card": {
+    "src": "/img/og/templates/personal-data-deletion-request-form-template.22f29eb7b845.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 85276,
+    "sourceType": "composite",
+    "alt": "טופס בקשה לעיון, תיקון או מחיקה של מידע אישי. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון."
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "בקשה לעיון, לתיקון או למחיקה של מידע אישי, עם טקסט פתיחה ואחריו השדות שם מלא, כתובת דואר אלקטרוני לתשובה וטלפון",
+      "caption": "כך נראה הטופס \"בקשה לעיון, לתיקון או למחיקה של מידע אישי\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/personal-data-deletion-request-form-template-phone-390.b6b6db2571c8.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 26781
+        },
+        {
+          "src": "/img/figures/templates/personal-data-deletion-request-form-template-phone-390.2b3857d2f8c9.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 43410
+        },
+        {
+          "src": "/img/figures/templates/personal-data-deletion-request-form-template-phone-780.4d2dc3168445.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 41987
+        },
+        {
+          "src": "/img/figures/templates/personal-data-deletion-request-form-template-phone-780.b506bf3db08e.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 87790
+        }
+      ]
+    }
+  ]
+}

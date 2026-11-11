@@ -1,0 +1,26 @@
+{
+  "facts": {
+    "name": "טופס השכרת ציוד לאירועים",
+    "government": false,
+    "withShot": true,
+    "form": {
+      "title": "הצדדים להשכרה",
+      "formTitle": "טופס השכרת ציוד לאירועים",
+      "labels": [
+        "מזהה ההשכרה",
+        "שלב הרשומה",
+        "תאריך מילוי הרשומה",
+        "מזהה רשומה קודמת באותה השכרה",
+        "שם העסק המשכיר"
+      ],
+      "titleBelowField": true,
+      "introShare": 0,
+      "fieldCount": 3,
+      "multiPage": false
+    }
+  },
+  "drawn": {
+    "kicker": "תבנית טופס",
+    "headline": "טופס השכרת ציוד לאירועים"
+  }
+}

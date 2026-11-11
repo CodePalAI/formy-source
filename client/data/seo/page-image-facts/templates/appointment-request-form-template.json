@@ -1,0 +1,27 @@
+{
+  "facts": {
+    "name": "תבנית לטופס בקשת תור",
+    "government": false,
+    "withShot": true,
+    "form": {
+      "title": "טופס בקשת תור",
+      "formTitle": "טופס בקשת תור",
+      "labels": [
+        "שם מלא",
+        "כתובת אימייל",
+        "מספר טלפון",
+        "תאריך ושעה מועדפים",
+        "סיבת הפנייה",
+        "פרטים נוספים"
+      ],
+      "titleBelowField": false,
+      "introShare": 0.08,
+      "fieldCount": 5,
+      "multiPage": false
+    }
+  },
+  "drawn": {
+    "kicker": "תבנית טופס",
+    "headline": "טופס בקשת תור"
+  }
+}

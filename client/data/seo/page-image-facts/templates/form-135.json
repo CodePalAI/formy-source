@@ -1,0 +1,24 @@
+{
+  "facts": {
+    "name": "טופס 135 - מדריך ושאלון הכנה פרטי",
+    "government": true,
+    "withShot": true,
+    "form": {
+      "title": null,
+      "formTitle": "שאלון הכנה פרטי לקראת טופס 135",
+      "labels": [
+        "שנת המס שבודקים",
+        "מה ידוע לכם על התאמת מסלול 135?",
+        "מקורות הכנסה בשנת המס הנבדקת"
+      ],
+      "titleBelowField": false,
+      "introShare": 0.39,
+      "fieldCount": 2,
+      "multiPage": false
+    }
+  },
+  "drawn": {
+    "kicker": "טופס 135",
+    "headline": "מדריך ושאלון הכנה פרטי"
+  }
+}

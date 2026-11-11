@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "path": "/templates/childcare-incident-record-form-template",
+  "inputs": {
+    "content": "c7dadd4b1006",
+    "page": "6fc4d21b65a8"
+  },
+  "card": {
+    "src": "/img/og/templates/childcare-incident-record-form-template.8f130793735c.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 78667,
+    "sourceType": "composite",
+    "alt": "טופס תיעוד אירוע ויידוע הורים במסגרת לגיל הרך. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון."
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "תיעוד אירוע במסגרת לגיל הרך, עם השדות סוג המסגרת, מזהה הילד ברשומות המסגרת, הקבוצה או הכיתה ועוד",
+      "caption": "כך נראה הטופס \"תיעוד אירוע במסגרת לגיל הרך\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/childcare-incident-record-form-template-phone-390.e6d4c1095ee9.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 22786
+        },
+        {
+          "src": "/img/figures/templates/childcare-incident-record-form-template-phone-390.9ec3214ad69e.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 36762
+        },
+        {
+          "src": "/img/figures/templates/childcare-incident-record-form-template-phone-780.9a329f2869e5.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 35627
+        },
+        {
+          "src": "/img/figures/templates/childcare-incident-record-form-template-phone-780.00f6de1e0f83.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 75112
+        }
+      ]
+    }
+  ]
+}

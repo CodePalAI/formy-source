@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "path": "/templates/mortgage-pre-approval-application-template",
+  "inputs": {
+    "content": "9d9aa1133460",
+    "page": "ea8033a37511"
+  },
+  "card": {
+    "src": "/img/og/templates/mortgage-pre-approval-application-template.f895bb34112a.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 70208,
+    "sourceType": "composite",
+    "alt": "טופס בקשה לאישור עקרוני למשכנתה. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון."
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "טופס בקשה לאישור עקרוני למשכנתה, עם השדות מצב תעסוקתי, מטרת המשכנתה, סוג הנכס המבוקש, מחיר נכס משוער ועוד",
+      "caption": "כך נראה \"טופס בקשה לאישור עקרוני למשכנתה\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/mortgage-pre-approval-application-template-phone-390.ab0dc5df3719.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 17334
+        },
+        {
+          "src": "/img/figures/templates/mortgage-pre-approval-application-template-phone-390.ec1ef83f1cf2.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 27032
+        },
+        {
+          "src": "/img/figures/templates/mortgage-pre-approval-application-template-phone-780.da8765485f1c.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 27695
+        },
+        {
+          "src": "/img/figures/templates/mortgage-pre-approval-application-template-phone-780.ee7857521d88.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 54976
+        }
+      ]
+    }
+  ]
+}
