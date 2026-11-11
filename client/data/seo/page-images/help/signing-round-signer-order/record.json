@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/help/signing-round-signer-order",
+  "inputs": {
+    "content": "ff7163da9606",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/help/signing-round-signer-order.5652d1bdd455.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 60439,
+    "sourceType": "composite",
+    "alt": "איך מגדירים סבב חתימות עם סדר חותמים. מאמר במרכז העזרה של Formy, עם צילום מסך של הגדרות סבב החתימות וסדר הסבב: משיב הטופס, אישור מנהלת התפעול וחתימת נציגת העסק."
+  },
+  "figures": []
+}

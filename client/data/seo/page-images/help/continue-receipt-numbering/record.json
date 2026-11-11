@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/help/continue-receipt-numbering",
+  "inputs": {
+    "content": "e0a87f7271d1",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/help/continue-receipt-numbering.1a87cbeb0a3e.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 66826,
+    "sourceType": "composite",
+    "alt": "איך ממשיכים מספור מפנקס קבלות קיים. מאמר במרכז העזרה של Formy, עם צילום מסך של הגדרות המספר הרץ האוטומטי, שבהן התגובה הבאה תקבל, לדוגמה, את המספר 2027-0057."
+  },
+  "figures": []
+}

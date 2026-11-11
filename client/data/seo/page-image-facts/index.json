@@ -1,0 +1,34 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/",
+    "cover": false,
+    "entry": {
+      "kicker": "לעסקים ולארגונים",
+      "headline": "כל טופס של העסק, דיגיטלי ועם חתימה",
+      "noun": "דף הבית של Formy",
+      "visual": {
+        "phones": [
+          "/templates/employment-agreement-form-template",
+          "/templates/rental-agreement-form-template",
+          "/templates/work-log-form-template"
+        ]
+      }
+    },
+    "names": [
+      "הסכם עבודה אישי",
+      "חוזה שכירות",
+      "טופס יומן עבודה"
+    ]
+  },
+  "drawn": {
+    "kicker": "לעסקים ולארגונים",
+    "headline": "כל טופס של העסק, דיגיטלי ועם חתימה"
+  },
+  "lines": {
+    "headline": [
+      "כל טופס של העסק,",
+      "דיגיטלי ועם חתימה"
+    ]
+  }
+}

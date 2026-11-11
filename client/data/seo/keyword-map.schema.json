@@ -1,0 +1,50 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://formy.co.il/schemas/keyword-map.json",
+  "title": "Formy keyword map",
+  "type": "object",
+  "required": ["clusters"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "description": { "type": "string" },
+    "lastReviewed": { "type": "string" },
+    "owners": { "type": "array", "items": { "type": "string" } },
+    "intentLegend": { "type": "object" },
+    "clusters": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "label", "primaryTarget", "keywords"],
+        "properties": {
+          "id": { "type": "string" },
+          "label": { "type": "string" },
+          "primaryTarget": { "type": "string", "pattern": "^/" },
+          "status": {
+            "type": "string",
+            "enum": ["live", "planned"],
+            "description": "Omit for a live cluster. 'planned' registers the owner of an intent before its primaryTarget page is built; remove it (and flip the keywords to live) in the commit that ships the page."
+          },
+          "note": { "type": "string" },
+          "keywords": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["keyword", "intent", "target", "status"],
+              "properties": {
+                "keyword": { "type": "string", "minLength": 1 },
+                "intent": {
+                  "type": "string",
+                  "enum": ["transactional", "commercial", "comparison", "informational", "navigational-gov"]
+                },
+                "target": { "type": "string", "pattern": "^/" },
+                "status": { "type": "string", "enum": ["live", "planned", "backlog"] }
+              },
+              "additionalProperties": false
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  }
+}

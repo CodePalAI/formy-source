@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/compare/tally",
+  "inputs": {
+    "content": "684fcd4cc2c9",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/compare/tally.b2ac8de314fb.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 36877,
+    "sourceType": "digitalCreation",
+    "alt": "Formy מול Tally. חתימה ו-PDF, סבב חותמים, תיעוד החתימה ומתי להישאר עם Tally. השוואה של Formy."
+  },
+  "figures": []
+}

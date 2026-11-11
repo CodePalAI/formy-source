@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/help/batch-fill-from-a-list",
+  "inputs": {
+    "content": "8ed86d039936",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/help/batch-fill-from-a-list.7810d6cec819.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 64879,
+    "sourceType": "composite",
+    "alt": "איך יוצרים תגובה לכל שורה ברשימה. מאמר במרכז העזרה של Formy, עם צילום מסך של הלשונית מילוי מרוכז, עם הכותרת תגובה לכל שורה ברשימה ושלושה צעדים ממוספרים."
+  },
+  "figures": []
+}

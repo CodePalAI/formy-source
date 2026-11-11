@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "path": "/templates/parent-teacher-conference-request-form-template",
+  "inputs": {
+    "content": "11878ad92a39",
+    "page": "a85ba5da4d5d",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/templates/parent-teacher-conference-request-form-template.9d9d356dbce8.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 69079,
+    "sourceType": "composite",
+    "alt": "טופס בקשת פגישת הורים-מורים. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון.",
+    "previous": [
+      {
+        "src": "/img/og/templates/parent-teacher-conference-request-form-template.90b50d7618a5.jpg",
+        "bytes": 71016,
+        "until": "2027-05-08"
+      }
+    ]
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "טופס בקשת פגישת הורים-מורים, עם השדות שם ההורה או האפוטרופוס, שם התלמיד והכיתה, שם המורה או המקצוע ועוד",
+      "caption": "כך נראה \"טופס בקשת פגישת הורים-מורים\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/parent-teacher-conference-request-form-template-phone-390.ee405556a54a.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 16000
+        },
+        {
+          "src": "/img/figures/templates/parent-teacher-conference-request-form-template-phone-390.c0ad18c835b0.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 25170
+        },
+        {
+          "src": "/img/figures/templates/parent-teacher-conference-request-form-template-phone-780.a74abb5b00f8.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 27801
+        },
+        {
+          "src": "/img/figures/templates/parent-teacher-conference-request-form-template-phone-780.01b28204253b.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 50538
+        }
+      ]
+    }
+  ]
+}

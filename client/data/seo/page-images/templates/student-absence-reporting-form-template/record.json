@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "path": "/templates/student-absence-reporting-form-template",
+  "inputs": {
+    "content": "9e1e9697b901",
+    "page": "311edcda57f6",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/templates/student-absence-reporting-form-template.bb5d57dabc0a.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 59918,
+    "sourceType": "composite",
+    "alt": "טופס דיווח היעדרות תלמידים. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון.",
+    "previous": [
+      {
+        "src": "/img/og/templates/student-absence-reporting-form-template.9a26ad822023.jpg",
+        "bytes": 59938,
+        "until": "2027-05-08"
+      }
+    ]
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "טופס דיווח היעדרות תלמידים, עם השדות שם התלמיד, מספר תלמיד, תאריך ההיעדרות, סיבת ההיעדרות ועוד",
+      "caption": "כך נראה \"טופס דיווח היעדרות תלמידים\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/student-absence-reporting-form-template-phone-390.ebf73645a154.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 11912
+        },
+        {
+          "src": "/img/figures/templates/student-absence-reporting-form-template-phone-390.247f04e00b92.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 17734
+        },
+        {
+          "src": "/img/figures/templates/student-absence-reporting-form-template-phone-780.d97ccbf2bad2.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 18824
+        },
+        {
+          "src": "/img/figures/templates/student-absence-reporting-form-template-phone-780.411b7a032c2c.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 35610
+        }
+      ]
+    }
+  ]
+}

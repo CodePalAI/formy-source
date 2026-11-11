@@ -1,0 +1,32 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/features/form-branding",
+    "cover": false,
+    "entry": {
+      "kicker": "מיתוג טפסים",
+      "headline": "טופס בצבעים ובגופן של המותג שלכם",
+      "visual": {
+        "shot": "/img/product/feature-form-branding-he.jpg",
+        "alt": "הגדרות העיצוב של טופס: צבע מודגש, גודל טקסט וגופן, לצד כפתור בצבע שנבחר",
+        "crop": [
+          300,
+          325,
+          900,
+          555
+        ]
+      }
+    },
+    "names": []
+  },
+  "drawn": {
+    "kicker": "מיתוג טפסים",
+    "headline": "טופס בצבעים ובגופן של המותג שלכם"
+  },
+  "lines": {
+    "headline": [
+      "טופס בצבעים ובגופן",
+      "של המותג שלכם"
+    ]
+  }
+}

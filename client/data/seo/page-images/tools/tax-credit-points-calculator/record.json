@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/tools/tax-credit-points-calculator",
+  "inputs": {
+    "content": "cd69eeac1832",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/tools/tax-credit-points-calculator.3c90835024ec.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 39803,
+    "sourceType": "digitalCreation",
+    "alt": "מחשבון נקודות זיכוי לטופס 101. מסמנים מין וילדים ומקבלים את הנקודות, את הסעיפים בחלק ח ואת שוויין. כלי של Formy."
+  },
+  "figures": []
+}

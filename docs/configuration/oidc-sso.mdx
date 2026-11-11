@@ -1,0 +1,27 @@
+---
+title: Enterprise SSO Roadmap
+description: Current Formy posture for enterprise SSO and future Auth0/WorkOS integration
+---
+
+Formy does not ship OpnForm Enterprise OIDC/SSO code. The old OIDC endpoints and settings surface are disabled in the Formy production build so the product can be sold without relying on OpnForm's proprietary Enterprise module.
+
+## Current State
+
+- Native email/password login and signup remain the primary authentication flow.
+- Google OAuth can remain available where configured as a standard OAuth integration.
+- The `/auth/oidc/options`, OIDC callback, OIDC linking, and workspace OIDC settings endpoints return disabled/fallback responses.
+- Feature flags expose `oidc.available=false`, `oidc.forced=false`, and `oidc.settings_enabled=false`.
+
+## Future Auth0/WorkOS Integration
+
+Enterprise SSO can be added later through a Formy-owned integration, without making Auth0 the default login system for every user.
+
+Recommended shape:
+
+1. Keep native Formy login/signup for regular users.
+2. Add a Formy-owned identity provider abstraction for the planned workspace/domain SSO.
+3. Store provider configuration and subject mappings in Formy-owned tables.
+4. Route only opted-in enterprise domains/workspaces to Auth0 or WorkOS.
+5. Provision or link users through the existing Formy user/workspace model.
+
+This keeps the planned enterprise SSO feature commercially viable while avoiding dependency on OpnForm Enterprise code.

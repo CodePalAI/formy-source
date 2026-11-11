@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "path": "/blog/digital-signature-business-use-cases",
+  "inputs": {
+    "content": "440248dd2bfc",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/blog/digital-signature-business-use-cases.11ff10dc08b4.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 62400,
+    "sourceType": "composite",
+    "alt": "אילו מסמכים להעביר בכל מחלקה וענף. מדריך בבלוג של Formy, עם צילום מסך של הגדרות סבב החתימות: אישור מנהלת התפעול, חתימת נציגת העסק ועותק להנהלת החשבונות."
+  },
+  "figures": [
+    {
+      "id": "cover",
+      "alt": "אילו מסמכים להעביר בכל מחלקה וענף. מדריך בבלוג של Formy, עם צילום מסך של הגדרות סבב החתימות: אישור מנהלת התפעול, חתימת נציגת העסק ועותק להנהלת החשבונות.",
+      "width": 1200,
+      "height": 630,
+      "sourceType": "composite",
+      "files": [
+        {
+          "src": "/img/figures/blog/digital-signature-business-use-cases-cover-480.23d72883b715.avif",
+          "type": "image/avif",
+          "width": 480,
+          "height": 252,
+          "bytes": 7329
+        },
+        {
+          "src": "/img/figures/blog/digital-signature-business-use-cases-cover-480.e21972631fd7.webp",
+          "type": "image/webp",
+          "width": 480,
+          "height": 252,
+          "bytes": 10982
+        },
+        {
+          "src": "/img/figures/blog/digital-signature-business-use-cases-cover-800.e8c480188018.avif",
+          "type": "image/avif",
+          "width": 800,
+          "height": 420,
+          "bytes": 12971
+        },
+        {
+          "src": "/img/figures/blog/digital-signature-business-use-cases-cover-800.3c2c6e55e49a.webp",
+          "type": "image/webp",
+          "width": 800,
+          "height": 420,
+          "bytes": 20718
+        },
+        {
+          "src": "/img/figures/blog/digital-signature-business-use-cases-cover-1200.aad1bef34e68.avif",
+          "type": "image/avif",
+          "width": 1200,
+          "height": 630,
+          "bytes": 19200
+        },
+        {
+          "src": "/img/figures/blog/digital-signature-business-use-cases-cover-1200.fe4e6ba402bd.webp",
+          "type": "image/webp",
+          "width": 1200,
+          "height": 630,
+          "bytes": 34112
+        }
+      ]
+    }
+  ]
+}

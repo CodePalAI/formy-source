@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "path": "/templates/form-119",
+  "inputs": {
+    "content": "391df41d08f5",
+    "page": "0452be11a1ef",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/templates/form-119.00937e34535b.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 62706,
+    "sourceType": "composite",
+    "alt": "טופס 119 - נקודות זיכוי על תואר ולימודי מקצוע. תבנית ב-Formy, עם צילום מסך שלה בטלפון.",
+    "previous": [
+      {
+        "src": "/img/og/templates/form-119.79c80ab4d2f6.jpg",
+        "bytes": 62664,
+        "until": "2027-05-08"
+      }
+    ]
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "בקשת נקודות זיכוי על לימודים, עם השדות מספר זהות, סוג התואר או ההסמכה, תחום הלימודים ועוד",
+      "caption": "כך נראית בטלפון התבנית \"בקשת נקודות זיכוי על לימודים\" של Formy, עוד לפני שתשנו בה משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/form-119-phone-390.a9bec0893032.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 14880
+        },
+        {
+          "src": "/img/figures/templates/form-119-phone-390.3a590f4f4ada.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 22044
+        },
+        {
+          "src": "/img/figures/templates/form-119-phone-780.d84b4bfa3fdc.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 24473
+        },
+        {
+          "src": "/img/figures/templates/form-119-phone-780.7ec9b7b87852.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 44964
+        }
+      ]
+    }
+  ]
+}

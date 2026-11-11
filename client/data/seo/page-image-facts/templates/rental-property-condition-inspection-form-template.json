@@ -1,0 +1,34 @@
+{
+  "facts": {
+    "name": "תבנית בדיקת מצב נכס בכניסה וביציאה",
+    "government": false,
+    "withShot": true,
+    "form": {
+      "title": null,
+      "formTitle": "בדיקת מצב נכס",
+      "labels": [
+        "אסמכתת הנכס או היחידה",
+        "כתובת הנכס",
+        "אסמכתת השכירות",
+        "כיוון הבדיקה",
+        "תאריך הבדיקה",
+        "מי רשם/ה את הבדיקה",
+        "מי נכח/ה בבדיקה"
+      ],
+      "titleBelowField": false,
+      "introShare": 0,
+      "fieldCount": 4,
+      "multiPage": false
+    }
+  },
+  "drawn": {
+    "kicker": "תבנית טופס",
+    "headline": "בדיקת מצב נכס בכניסה וביציאה"
+  },
+  "lines": {
+    "headline": [
+      "בדיקת מצב נכס",
+      "בכניסה וביציאה"
+    ]
+  }
+}

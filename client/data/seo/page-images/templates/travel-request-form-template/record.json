@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "path": "/templates/travel-request-form-template",
+  "inputs": {
+    "content": "656ca87c136c",
+    "page": "d81cbb0ce147",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/templates/travel-request-form-template.4b63623909cf.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 57848,
+    "sourceType": "composite",
+    "alt": "טופס בקשת נסיעה. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון."
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "טופס בקשת נסיעה, עם השדות יעד הנסיעה, תאריך יציאה, תאריך חזרה, מספר נוסעים ועוד",
+      "caption": "כך נראה \"טופס בקשת נסיעה\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/travel-request-form-template-phone-390.8c522b74116e.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 13452
+        },
+        {
+          "src": "/img/figures/templates/travel-request-form-template-phone-390.f9cc1c94306d.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 19362
+        },
+        {
+          "src": "/img/figures/templates/travel-request-form-template-phone-780.8907ab8b6b99.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 21087
+        },
+        {
+          "src": "/img/figures/templates/travel-request-form-template-phone-780.7ddeaf11c847.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 40148
+        }
+      ]
+    }
+  ]
+}
