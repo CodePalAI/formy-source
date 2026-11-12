@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/integrations/how-to-enable-discord-notifications-for-your-form",
+  "inputs": {
+    "content": "3cb961df6eef",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/integrations/how-to-enable-discord-notifications-for-your-form.573f16957c7a.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 45919,
+    "sourceType": "digitalCreation",
+    "alt": "התראות Discord לטפסי Formy. הודעה בערוץ Discord בכל פעם שמתקבלת תגובה חדשה לטופס. מדריך חיבור של Formy."
+  },
+  "figures": []
+}

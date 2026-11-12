@@ -1,0 +1,719 @@
+<template>
+  <div dir="rtl" class="min-h-full bg-surface text-ink-800">
+    <!-- Hero -->
+    <section
+      class="relative overflow-hidden border-b border-ink-100 bg-gradient-to-b from-white to-surface-sunken/70 px-5 py-14 sm:px-6 sm:py-20 lg:px-10"
+      aria-labelledby="tools-hero-heading"
+    >
+      <div class="pointer-events-none absolute inset-x-0 -top-24 h-64 bg-brand-gradient opacity-[0.06] blur-3xl" aria-hidden="true" />
+      <div class="relative mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-12 lg:gap-14">
+        <div class="lg:col-span-7">
+          <nav aria-label="פירורי לחם" class="mb-6 text-sm text-ink-500">
+            <ol class="flex flex-wrap items-center gap-2">
+              <li><NuxtLink to="/" class="hover:text-brand-700">בית</NuxtLink></li>
+              <li aria-hidden="true">/</li>
+              <li aria-current="page" class="font-semibold text-ink-700">כלים ומחשבונים</li>
+            </ol>
+          </nav>
+          <p class="text-sm font-semibold text-brand-700">
+            כלים ומחשבונים חינם · בעברית · בלי הרשמה
+          </p>
+          <h1
+            id="tools-hero-heading"
+            class="mt-4 text-balance text-3xl font-bold leading-tight text-ink-950 sm:text-5xl lg:text-6xl lg:leading-tight"
+          >
+            כלים ומחשבונים חינם לטפסים, מס וחתימה דיגיטלית
+          </h1>
+          <p class="mt-6 max-w-2xl text-pretty text-lg leading-8 text-ink-700 sm:text-xl sm:leading-9">
+            ריכזנו במקום אחד את הכלים והמחשבונים החינמיים של {{ appName }} — מחולל חתימה גרפית, מחולל חותמת דיגיטלית, בדיקת חתימה דיגיטלית, מחשבון נקודות זיכוי ועוד. כולם בעברית מלאה, רצים בדפדפן שלכם, בלי הרשמה ובלי התקנה — ומחוברים ישירות לטפסים הדיגיטליים שאתם בונים.
+          </p>
+          <!-- TLDR answer-first block (GEO / AI Overviews lift these first lines) -->
+          <div
+            id="tldr"
+            class="mt-6 max-w-2xl rounded-lg border border-brand-100 bg-brand-50/40 p-4 text-sm leading-6 text-ink-800"
+            aria-label="תקציר מהיר"
+          >
+            <p class="text-xs font-semibold uppercase tracking-wider text-brand-700">תקציר מהיר</p>
+            <p class="mt-2">
+              <strong class="font-semibold text-ink-900">הכלים של {{ appName }}</strong> הם אוסף מחשבונים וכלים חינמיים בעברית לטפסים ישראליים, מס וחתימה דיגיטלית. כל כלי רץ <strong class="font-semibold text-ink-900">בדפדפן בלבד</strong> — בלי העלאה לשרת, בלי הרשמה ובלי תשלום. כרגע זמינים {{ liveTools.length }} כלים עצמאיים ב־{{ toolCategories.length }} קטגוריות לפי המשימה, כולם מותאמים לישראל ומקושרים לטופס דיגיטלי שאפשר למלא, לחתום ולשלוח.
+            </p>
+          </div>
+          <div class="mt-8 flex flex-wrap items-center gap-3">
+            <a
+              href="#tools"
+              class="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-brand-gradient-strong px-6 py-3 text-base font-bold text-white shadow-glow-brand t-fast hover:brightness-105"
+            >
+              לכל הכלים
+              <span class="iconify i-lucide:arrow-down h-4 w-4" aria-hidden="true" />
+            </a>
+            <NuxtLink
+              :to="primaryCta.to"
+              class="inline-flex min-h-12 items-center justify-center rounded-lg border border-ink-200 bg-white px-6 py-3 text-base font-semibold text-ink-800 t-fast hover:border-brand-300 hover:bg-brand-50/70 hover:no-underline"
+            >
+              {{ primaryCta.label }}
+            </NuxtLink>
+          </div>
+          <ul class="mt-8 flex flex-wrap gap-2" aria-label="יתרונות הכלים">
+            <li
+              v-for="proof in heroProof"
+              :key="proof"
+              class="rounded-full border border-ink-100 bg-white px-3 py-1.5 text-xs font-medium text-ink-600"
+            >
+              {{ proof }}
+            </li>
+          </ul>
+          <OwnerReviewNote class="mt-6 max-w-2xl text-sm leading-6 text-ink-600" />
+        </div>
+        <div class="lg:col-span-5">
+          <!-- Decorative featured-tools preview (no image dependency) -->
+          <div class="rounded-2xl border border-ink-100 bg-white p-5 shadow-pop sm:p-6">
+            <p class="text-xs font-semibold uppercase tracking-wider text-brand-700">הכלים הפופולריים</p>
+            <ul class="mt-4 grid gap-3">
+              <li
+                v-for="tool in featuredTools"
+                :key="tool.to"
+              >
+                <NuxtLink
+                  :to="tool.to"
+                  class="group flex items-center gap-4 rounded-xl border border-ink-100 bg-surface-sunken/40 p-4 t-fast hover:border-brand-200 hover:bg-white hover:no-underline hover:shadow-pop"
+                >
+                  <span :class="['inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg', tool.accentClass]">
+                    <span :class="['iconify h-5 w-5', tool.icon]" aria-hidden="true" />
+                  </span>
+                  <span class="min-w-0">
+                    <span class="block text-sm font-bold leading-snug text-ink-900">{{ tool.name }}</span>
+                    <span class="mt-0.5 block truncate text-xs text-ink-500">{{ tool.tagline }}</span>
+                  </span>
+                  <span class="iconify i-lucide:arrow-left ms-auto h-4 w-4 shrink-0 text-ink-300 t-fast group-hover:text-brand-600" aria-hidden="true" />
+                </NuxtLink>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick stats strip -->
+    <section
+      aria-label="נתונים מהירים על הכלים"
+      class="border-b border-ink-100 bg-white px-5 py-6 sm:px-6 lg:px-10"
+    >
+      <dl class="mx-auto grid max-w-7xl gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div
+          v-for="stat in quickStats"
+          :key="stat.label"
+          class="flex items-baseline gap-3 rounded-lg bg-surface-sunken/40 p-4"
+        >
+          <dt class="text-2xl font-bold text-brand-700 sm:text-3xl">{{ stat.value }}</dt>
+          <dd class="text-sm leading-5 text-ink-700">{{ stat.label }}</dd>
+        </div>
+      </dl>
+    </section>
+
+    <!-- In-page nav -->
+    <nav
+      aria-label="ניווט פנים-עמוד"
+      class="sticky top-[var(--site-navbar-height)] z-10 border-b border-ink-100 bg-white/85 backdrop-blur px-5 py-3 sm:px-6 lg:px-10"
+    >
+      <ol class="mx-auto flex max-w-7xl flex-wrap items-center gap-x-5 gap-y-2 text-sm font-medium text-ink-600">
+        <li v-for="item in sectionNav" :key="item.id">
+          <a :href="`#${item.id}`" class="hover:text-brand-700">{{ item.label }}</a>
+        </li>
+      </ol>
+    </nav>
+
+    <!-- Tool catalog -->
+    <section
+      id="tools"
+      class="px-5 py-16 sm:px-6 sm:py-20 lg:px-10"
+      aria-labelledby="tools-catalog-heading"
+    >
+      <div class="mx-auto max-w-7xl">
+        <div class="max-w-3xl">
+          <p class="text-sm font-semibold text-brand-700">כל הכלים</p>
+          <h2 id="tools-catalog-heading" class="mt-3 text-3xl font-bold text-ink-950 sm:text-4xl">
+            הכלים והמחשבונים החינמיים של {{ appName }}
+          </h2>
+          <p class="mt-3 text-base leading-7 text-ink-700">
+            לכל כלי: למה הוא משמש, איך הוא עוזר לכם להשלים טופס או מסמך, וקישור ישיר לפתיחה. כולם חינמיים, בעברית, ורצים בדפדפן בלי הרשמה.
+          </p>
+        </div>
+
+        <div class="mt-10 space-y-12">
+          <div
+            v-for="category in toolCategories"
+            :id="category.id"
+            :key="category.id"
+            class="scroll-mt-32"
+          >
+            <header class="flex items-start gap-4">
+              <div :class="['inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-xl', category.accentClass]">
+                <span :class="['iconify h-6 w-6', category.icon]" aria-hidden="true" />
+              </div>
+              <div>
+                <h3 class="text-xl font-bold text-ink-900 sm:text-2xl">{{ category.label }}</h3>
+                <p class="mt-1 max-w-2xl text-sm leading-6 text-ink-600">{{ category.description }}</p>
+              </div>
+            </header>
+
+            <ol class="mt-6 grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
+              <li
+                v-for="tool in category.tools"
+                :key="tool.to"
+                class="group flex h-full flex-col rounded-xl border border-ink-100 bg-white p-6 shadow-xs t-fast hover:border-brand-200 hover:shadow-pop"
+              >
+                <div class="flex items-start justify-between gap-3">
+                  <div :class="['inline-flex h-11 w-11 items-center justify-center rounded-lg', tool.accentClass]">
+                    <span :class="['iconify h-5 w-5', tool.icon]" aria-hidden="true" />
+                  </div>
+                  <span class="rounded-full bg-emerald-50 px-2.5 py-1 text-[11px] font-semibold text-emerald-700">
+                    חינם
+                  </span>
+                </div>
+                <h4 class="mt-4 text-lg font-bold leading-snug text-ink-900">
+                  <NuxtLink :to="tool.to" class="t-fast hover:text-brand-700 hover:no-underline">
+                    {{ tool.name }}
+                    <span class="absolute inset-0" aria-hidden="true" />
+                  </NuxtLink>
+                </h4>
+                <p class="mt-2 flex-1 text-sm leading-6 text-ink-600">
+                  {{ tool.description }}
+                </p>
+                <ul v-if="tool.tags?.length" class="mt-4 flex flex-wrap gap-2">
+                  <li
+                    v-for="tag in tool.tags"
+                    :key="tag"
+                    class="rounded-full border border-ink-100 bg-surface-sunken/50 px-2.5 py-1 text-[11px] font-medium text-ink-600"
+                  >
+                    {{ tag }}
+                  </li>
+                </ul>
+                <span class="relative mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-700">
+                  פתיחת הכלי
+                  <span class="iconify i-lucide:arrow-left h-4 w-4 t-fast group-hover:-translate-x-0.5" aria-hidden="true" />
+                </span>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Calculators inside our guides (embed-only, honest framing) -->
+    <section
+      id="in-guides"
+      class="border-y border-ink-100 bg-surface-sunken/40 px-5 py-16 sm:px-6 sm:py-20 lg:px-10"
+      aria-labelledby="tools-guides-heading"
+    >
+      <div class="mx-auto max-w-7xl">
+        <div class="max-w-3xl">
+          <p class="text-sm font-semibold text-brand-700">מחשבונים בתוך המדריכים</p>
+          <h2 id="tools-guides-heading" class="mt-3 text-3xl font-bold text-ink-950 sm:text-4xl">
+            מחשבונים שחיים בתוך המדריך עצמו
+          </h2>
+          <p class="mt-3 text-base leading-7 text-ink-700">
+            חלק מהמחשבונים שלנו לא קיבלו עמוד נפרד, אלא יושבים בתוך המדריך לטופס הרלוונטי — כדי שתקבלו את התשובה בדיוק במקום שבו אתם צריכים אותה. לחצו כדי לפתוח את המדריך ולהשתמש במחשבון בתוכו.
+          </p>
+        </div>
+        <ol class="mt-10 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+          <li v-for="tool in embeddedTools" :key="tool.to">
+            <NuxtLink
+              :to="tool.to"
+              class="group flex h-full flex-col rounded-xl border border-ink-100 bg-white p-6 shadow-xs t-fast hover:border-brand-200 hover:no-underline hover:shadow-pop"
+            >
+              <div class="flex items-start justify-between gap-3">
+                <div :class="['inline-flex h-11 w-11 items-center justify-center rounded-lg', tool.accentClass]">
+                  <span :class="['iconify h-5 w-5', tool.icon]" aria-hidden="true" />
+                </div>
+                <span class="rounded-full bg-ink-50 px-2.5 py-1 text-[11px] font-semibold text-ink-600">
+                  בתוך המדריך
+                </span>
+              </div>
+              <h3 class="mt-4 text-base font-bold leading-snug text-ink-900 group-hover:text-brand-700">
+                {{ tool.name }}
+              </h3>
+              <p class="mt-2 flex-1 text-sm leading-6 text-ink-600">{{ tool.description }}</p>
+              <span class="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-700">
+                {{ tool.linkLabel }}
+                <span class="iconify i-lucide:arrow-left h-4 w-4 t-fast group-hover:-translate-x-0.5" aria-hidden="true" />
+              </span>
+            </NuxtLink>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Why Formy tools -->
+    <section
+      id="why"
+      class="px-5 py-16 sm:px-6 sm:py-20 lg:px-10"
+      aria-labelledby="tools-why-heading"
+    >
+      <div class="mx-auto max-w-7xl">
+        <div class="max-w-3xl">
+          <p class="text-sm font-semibold text-brand-700">למה הכלים האלה</p>
+          <h2 id="tools-why-heading" class="mt-3 text-3xl font-bold text-ink-950 sm:text-4xl">
+            חינמיים, פרטיים ומחוברים לטופס אמיתי
+          </h2>
+          <p class="mt-4 text-base leading-7 text-ink-700">
+            רוב הכלים החינמיים ברשת מבקשים הרשמה, מציפים בפרסומות או מעלים את הקובץ שלכם לשרת. אצלנו זה אחרת: כל כלי רץ אצלכם בדפדפן, בעברית מלאה, ומוביל ישירות לפעולה האמיתית — טופס דיגיטלי שאפשר למלא, לחתום ולשלוח.
+          </p>
+        </div>
+        <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div
+            v-for="prop in valueProps"
+            :key="prop.title"
+            class="rounded-xl border border-ink-100 bg-white p-6 shadow-xs"
+          >
+            <div :class="['inline-flex h-10 w-10 items-center justify-center rounded-lg', prop.accentClass]">
+              <span :class="['iconify h-5 w-5', prop.icon]" aria-hidden="true" />
+            </div>
+            <h3 class="mt-4 text-lg font-bold text-ink-900">{{ prop.title }}</h3>
+            <p class="mt-2 text-sm leading-6 text-ink-600">{{ prop.description }}</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bridge: from tool to a real form -->
+    <section
+      id="how"
+      class="border-y border-ink-100 bg-surface-sunken/40 px-5 py-16 sm:px-6 sm:py-20 lg:px-10"
+      aria-labelledby="tools-how-heading"
+    >
+      <div class="mx-auto max-w-7xl">
+        <div class="max-w-3xl">
+          <p class="text-sm font-semibold text-brand-700">איך זה מתחבר לטפסים</p>
+          <h2 id="tools-how-heading" class="mt-3 text-3xl font-bold text-ink-950 sm:text-4xl">
+            מהכלי החינמי לטופס חתום ומסודר — בארבעה שלבים
+          </h2>
+          <p class="mt-3 text-base leading-7 text-ink-700">
+            הכלים נותנים לכם תוצאה מיידית — חתימה, חותמת, או חישוב. אבל הערך האמיתי הוא להשתמש בהם בתוך טופס {{ appName }}: לאסוף חתימות, להפיק PDF ולשלוח אוטומטית.
+          </p>
+        </div>
+        <ol class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <li
+            v-for="(step, index) in workflowSteps"
+            :key="step.title"
+            class="relative rounded-xl border border-ink-100 bg-white p-6 shadow-xs"
+          >
+            <div class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-brand-50 text-base font-bold text-brand-700 ring-1 ring-inset ring-brand-200">
+              {{ index + 1 }}
+            </div>
+            <h3 class="mt-4 text-base font-bold leading-tight text-ink-900">{{ step.title }}</h3>
+            <p class="mt-2 text-sm leading-6 text-ink-600">{{ step.description }}</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Related hubs -->
+    <section
+      id="related"
+      class="px-5 py-16 sm:px-6 sm:py-20 lg:px-10"
+      aria-labelledby="tools-related-heading"
+    >
+      <div class="mx-auto max-w-7xl">
+        <div class="max-w-3xl">
+          <p class="text-sm font-semibold text-brand-700">להמשך</p>
+          <h2 id="tools-related-heading" class="mt-3 text-3xl font-bold text-ink-950 sm:text-4xl">
+            מאגרים ומדריכים קשורים
+          </h2>
+        </div>
+        <ul class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <li v-for="hub in relatedHubs" :key="hub.to">
+            <NuxtLink
+              :to="hub.to"
+              class="flex h-full items-start gap-3 rounded-lg border border-ink-100 bg-white p-5 shadow-sm t-fast hover:border-brand-300 hover:no-underline hover:shadow-pop"
+            >
+              <span :class="['iconify mt-0.5 h-5 w-5 shrink-0 text-brand-600', hub.icon]" aria-hidden="true" />
+              <span>
+                <span class="block font-semibold text-ink-900">{{ hub.title }}</span>
+                <span class="mt-1 block text-sm leading-6 text-ink-500">{{ hub.text }}</span>
+              </span>
+            </NuxtLink>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section
+      id="faq"
+      class="border-t border-ink-100 bg-surface-sunken/40 px-5 py-16 sm:px-6 sm:py-20 lg:px-10"
+      aria-labelledby="tools-faq-heading"
+    >
+      <div class="mx-auto max-w-3xl">
+        <p class="text-sm font-semibold text-brand-700">שאלות נפוצות</p>
+        <h2 id="tools-faq-heading" class="mt-3 text-3xl font-bold text-ink-950 sm:text-4xl">
+          שאלות נפוצות על הכלים והמחשבונים
+        </h2>
+        <dl class="mt-8 divide-y divide-ink-100">
+          <div v-for="item in faqItems" :key="item.question" class="py-5">
+            <dt class="text-lg font-semibold text-ink-950">{{ item.question }}</dt>
+            <dd class="mt-2 text-base leading-8 text-ink-600">{{ item.answer }}</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="px-5 py-16 sm:px-6 sm:py-20 lg:px-10" aria-labelledby="tools-cta-heading">
+      <div class="mx-auto max-w-5xl rounded-2xl border border-brand-100 bg-brand-50/40 p-8 text-center sm:p-12">
+        <h2 id="tools-cta-heading" class="text-2xl font-bold text-ink-950 sm:text-3xl">
+          השתמשתם בכלי? עכשיו הפכו אותו לטופס דיגיטלי
+        </h2>
+        <p class="mx-auto mt-4 max-w-2xl text-base leading-7 text-ink-700">
+          בנו טופס בעברית עם שדה חתימה, מילוי מהנייד והפקת PDF — בחינם, בלי כרטיס אשראי. הכלים שלמעלה משלימים בדיוק את מה שהטופס צריך.
+        </p>
+        <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+          <NuxtLink
+            :to="primaryCta.to"
+            class="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-brand-gradient-strong px-6 py-3 text-base font-bold text-white shadow-glow-brand t-fast hover:brightness-105"
+          >
+            {{ primaryCta.label }}
+            <span class="iconify i-lucide:arrow-left h-4 w-4" aria-hidden="true" />
+          </NuxtLink>
+          <NuxtLink
+            to="/templates"
+            class="inline-flex min-h-12 items-center justify-center rounded-lg border border-ink-200 bg-white px-6 py-3 text-base font-semibold text-ink-800 t-fast hover:border-brand-300 hover:bg-white hover:no-underline"
+          >
+            עיון בתבניות מוכנות
+          </NuxtLink>
+        </div>
+      </div>
+    </section>
+  </div>
+</template>
+
+<script setup>
+definePageMeta({
+  middleware: ['root-redirect', 'self-hosted'],
+})
+
+defineRouteRules({
+  swr: 3600,
+})
+
+const runtimeConfig = useRuntimeConfig()
+const { isAuthenticated, isLocalActorMode } = useCurrentActor()
+
+const appName = computed(() => runtimeConfig.public.appName || 'Formy')
+const seoOrigin = computed(() => String(runtimeConfig.public.appUrl || '').replace(/\/$/, ''))
+const canonicalUrl = computed(() => (seoOrigin.value ? `${seoOrigin.value}/tools` : '/tools'))
+const ogImage = computed(() => (seoOrigin.value ? `${seoOrigin.value}/img/social-preview.jpg` : '/img/social-preview.jpg'))
+const absoluteUrl = (path) => (seoOrigin.value ? `${seoOrigin.value}${path}` : path)
+
+const isSelfHosted = computed(
+  () => !!useFeatureFlag('self_hosted', false) && !useFeatureFlag('allow_public_registration', false)
+)
+const shouldGoDashboard = useMarketingCtaAuth({ isAuthenticated, isLocalActorMode })
+
+const primaryCta = computed(() => {
+  if (shouldGoDashboard.value) {
+    return { to: { name: 'forms-create', query: { ref: 'tools_hub' } }, label: 'יצירת טופס דיגיטלי' }
+  }
+  if (isSelfHosted.value) {
+    return { to: { name: 'login', query: { ref: 'tools_hub' } }, label: 'כניסה ליצירת טופס' }
+  }
+  return { to: { name: 'register', query: { ref: 'tools_hub' } }, label: 'התחלה בחינם' }
+})
+
+const lastUpdatedIso = '2026-11-05'
+
+// --- Tool catalog (live standalone /tools pages) -----------------------------
+const toolCategories = [
+  {
+    id: 'signature',
+    label: 'חתימה, חותמת ואימות',
+    description: 'כלים ליצירת חתימה וחותמת דיגיטלית ולבדיקת מסמך חתום — הכול בדפדפן, בלי העלאה לשרת.',
+    icon: 'i-lucide:pen-tool',
+    accentClass: 'bg-violet-50 text-violet-700',
+    tools: [
+      {
+        name: 'מחולל חתימה גרפית',
+        to: '/tools/signature-maker',
+        description: 'ציירו על המסך או הקלידו את השם, בחרו סגנון חתימה, והורידו אותה כקובץ PNG עם רקע שקוף — מוכן להדבקה ב-Word, ב-PDF ובמייל.',
+        icon: 'i-lucide:pen-tool',
+        accentClass: 'bg-violet-50 text-violet-700',
+        tags: ['ציור או הקלדה', 'PNG שקוף', 'בלי הרשמה'],
+      },
+      {
+        name: 'מחולל חותמת דיגיטלית',
+        to: '/blog/digital-stamp-guide#stamp-maker',
+        description: 'עצבו חותמת חברה, עוסק מורשה או חותמת עגולה עם שם ומספר ח.פ, והורידו PNG שקוף להטבעה על מסמך, חשבונית או PDF.',
+        icon: 'i-lucide:stamp',
+        accentClass: 'bg-amber-50 text-amber-700',
+        tags: ['חותמת חברה', 'PNG שקוף', 'עוסק מורשה'],
+      },
+      {
+        name: 'בדיקת חתימה דיגיטלית',
+        to: '/tools/signature-verification',
+        description: 'גררו מסמך חתום או קובץ ‎.signed‎ והכלי יזהה אם יש בו חתימה דיגיטלית, מי חתם ומתי — ויפנה אתכם לאימות התקינות המלא.',
+        icon: 'i-lucide:file-check',
+        accentClass: 'bg-emerald-50 text-emerald-700',
+        tags: ['PDF ו-.signed', 'בדפדפן בלבד', 'אימות חותם'],
+      },
+    ],
+  },
+  {
+    id: 'tax',
+    label: 'מס ונקודות זיכוי',
+    description: 'כמה נקודות זיכוי מגיעות לכם ומה הן שוות בשקלים, לפני שממלאים את טופס 101.',
+    icon: 'i-lucide:calculator',
+    accentClass: 'bg-sky-50 text-sky-700',
+    tools: [
+      {
+        name: 'מחשבון נקודות זיכוי 2026',
+        to: '/tools/tax-credit-points-calculator',
+        description: 'סמנו מין וילדים וקבלו כמה נקודות זיכוי מגיעות לכם בטופס 101 ומה השווי הכספי שלהן בשקלים — מעודכן ל-2026.',
+        icon: 'i-lucide:calculator',
+        accentClass: 'bg-sky-50 text-sky-700',
+        tags: ['מותאם לטופס 101', 'שווי בשקלים', '2026'],
+      },
+    ],
+  },
+  {
+    id: 'work',
+    label: 'שעות עבודה',
+    description: 'כמה שעות עבדתם, כמה מהן שעות נוספות, ודוח נוכחות שבועי או חודשי להורדה ולהדפסה.',
+    icon: 'i-lucide:timer',
+    accentClass: 'bg-teal-50 text-teal-700',
+    tools: [
+      {
+        name: 'מחשבון שעות עבודה ושעות נוספות',
+        to: '/tools/work-hours-calculator',
+        description: 'הזינו שעת כניסה, יציאה והפסקה וקבלו סך שעות נטו, פירוט שעות נוספות (125%/150%) וערך שכר. כולל דוח נוכחות שבועי או חודשי להורדה והדפסה — נלווה ליומן העבודה הדיגיטלי.',
+        icon: 'i-lucide:timer',
+        accentClass: 'bg-sky-50 text-sky-700',
+        tags: ['שעות נוספות', 'דוח נוכחות', '2026'],
+      },
+    ],
+  },
+  {
+    id: 'business',
+    label: 'עסק, חשבוניות והצעות מחיר',
+    description: 'כלים לעסק קטן ולעצמאים — לחשב מע״מ, לבנות הצעת מחיר מקצועית ולהפיק מסמך מוכן לשליחה ללקוח.',
+    icon: 'i-lucide:briefcase',
+    accentClass: 'bg-emerald-50 text-emerald-700',
+    tools: [
+      {
+        name: 'מחולל הצעת מחיר',
+        to: '/tools/price-quote-generator',
+        description: 'מלאו פרטי עסק, לקוח ופריטים. המע״מ מתווסף למחירים או מחולץ מהם, ההנחה והסכומים מחושבים, ומורידים הצעת מחיר כ-PDF. בלי Word ובלי הרשמה.',
+        icon: 'i-lucide:file-text',
+        accentClass: 'bg-sky-50 text-sky-700',
+        tags: ['הוספה וחילוץ מע״מ', 'ייצוא PDF', 'בלי הרשמה'],
+      },
+    ],
+  },
+]
+
+const liveTools = computed(() => toolCategories.flatMap((c) => c.tools))
+
+const featuredTools = [
+  { name: 'מחולל חתימה גרפית', tagline: 'ציירו חתימה והורידו PNG שקוף', to: '/tools/signature-maker', icon: 'i-lucide:pen-tool', accentClass: 'bg-violet-50 text-violet-700' },
+  { name: 'מחולל חותמת דיגיטלית', tagline: 'חותמת חברה או עוסק מורשה', to: '/blog/digital-stamp-guide#stamp-maker', icon: 'i-lucide:stamp', accentClass: 'bg-amber-50 text-amber-700' },
+  { name: 'בדיקת חתימה דיגיטלית', tagline: 'מי חתם על המסמך ומתי', to: '/tools/signature-verification', icon: 'i-lucide:file-check', accentClass: 'bg-emerald-50 text-emerald-700' },
+  { name: 'מחשבון נקודות זיכוי', tagline: 'כמה מגיע לכם בטופס 101', to: '/tools/tax-credit-points-calculator', icon: 'i-lucide:calculator', accentClass: 'bg-sky-50 text-sky-700' },
+  { name: 'מחולל הצעת מחיר', tagline: 'הצעת מחיר עם מע״מ, כ-PDF', to: '/tools/price-quote-generator', icon: 'i-lucide:file-text', accentClass: 'bg-emerald-50 text-emerald-700' },
+]
+
+// --- Calculators that exist ONLY inside a guide (no standalone /tools page) ---
+// Anything that ships a standalone page belongs in toolCategories above, not
+// here — listing it twice told the reader the tool was still "coming soon".
+const embeddedTools = [
+  {
+    name: 'מחשבון פיצויי פיטורים וגמר חשבון',
+    to: '/blog/form-161-explained',
+    description: 'אמדו את פיצויי הפיטורים לפי שכר ושנות ותק — מחשבון בתוך המדריך לטופס 161 (הודעת פרישה ופיצויים).',
+    linkLabel: 'למדריך טופס 161',
+    icon: 'i-lucide:briefcase',
+    accentClass: 'bg-slate-50 text-slate-700',
+  },
+  {
+    name: 'מחשבון תיאום מס (טופס 116)',
+    to: '/templates/form-116#form-116-calculator',
+    description: 'שני מעסיקים, או משכורת וקצבה? המחשבון משווה את המס שמנוכה מההכנסה הנוספת בלי תיאום, 47%, לניכוי עם תיאום לפי מדרגות 2026. הוא בתוך העמוד של טופס 116, עם המקורות ודוגמה מחושבת.',
+    linkLabel: 'לעמוד טופס 116',
+    icon: 'i-lucide:percent',
+    accentClass: 'bg-sky-50 text-sky-700',
+  },
+]
+
+const heroProof = [
+  'חינם, בלי הרשמה',
+  'רץ בדפדפן — בלי העלאה לשרת',
+  'מותאם לישראל',
+  'מחובר לטופס דיגיטלי',
+]
+
+const quickStats = computed(() => [
+  { value: liveTools.value.length, label: 'כלים עצמאיים זמינים עכשיו' },
+  { value: toolCategories.length, label: 'קטגוריות לפי המשימה שאתם צריכים' },
+  { value: '₪0', label: 'עלות — הכול חינם' },
+  { value: '0', label: 'שדות הרשמה לפני שימוש' },
+])
+
+const sectionNav = [
+  { id: 'tools', label: 'כל הכלים' },
+  { id: 'in-guides', label: 'מחשבונים במדריכים' },
+  { id: 'why', label: 'למה הכלים' },
+  { id: 'how', label: 'איך זה עובד' },
+  { id: 'faq', label: 'שאלות נפוצות' },
+]
+
+// Rendered into the FAQ answer AND into FAQPage JSON-LD, so it is derived from
+// toolCategories rather than hand-written: a hand-written list drifted out of
+// sync with the catalog and named 13 tools while the count rendered 16.
+const liveToolNames = computed(() => liveTools.value.map((tool) => tool.name))
+const hebrewList = (items) =>
+  items.length <= 1 ? items.join('') : `${items.slice(0, -1).join(', ')} ו${items[items.length - 1]}`
+
+const valueProps = [
+  { title: 'חינמיים לגמרי', description: 'כל כלי וכל מחשבון בעמוד הזה זמינים בחינם, בלי הגבלת שימוש ובלי לבקש פרטי תשלום.', icon: 'i-lucide:gift', accentClass: 'bg-emerald-50 text-emerald-700' },
+  { title: 'בלי הרשמה', description: 'אפשר להשתמש מיד, בלי לפתוח חשבון ובלי למסור אימייל. נרשמים רק כשרוצים לבנות טופס.', icon: 'i-lucide:user-x', accentClass: 'bg-sky-50 text-sky-700' },
+  { title: 'פרטיים — רצים בדפדפן', description: 'הכלים מעבדים את המידע אצלכם במכשיר. חתימות וקבצים לא עולים לשרת ולא נשמרים אצלנו.', icon: 'i-lucide:shield-check', accentClass: 'bg-violet-50 text-violet-700' },
+  { title: 'בעברית מלאה, RTL', description: 'ממשק עברית מימין לשמאל, מספרים ושקלים מותאמים — בלי בלגן של כלים שתורגמו חלקית.', icon: 'i-lucide:languages', accentClass: 'bg-amber-50 text-amber-700' },
+  { title: 'מותאמים לישראל', description: 'נקודות זיכוי, תיאום מס, טופס 101 וחתימה לפי חוק חתימה אלקטרונית — מכוונים לכללים בישראל.', icon: 'i-lucide:map-pin', accentClass: 'bg-rose-50 text-rose-700' },
+  { title: 'מחוברים לטופס אמיתי', description: 'כל כלי מוביל לפעולה הבאה: לבנות טופס דיגיטלי, לאסוף חתימות ולהפיק PDF — לא רק חישוב חד-פעמי.', icon: 'i-lucide:link', accentClass: 'bg-indigo-50 text-indigo-700' },
+]
+
+const workflowSteps = [
+  { title: 'בחרו כלי', description: 'מחולל חתימה, מחולל חותמת, בדיקת חתימה או מחשבון — לפי מה שאתם צריכים עכשיו.' },
+  { title: 'קבלו תוצאה מיידית', description: 'חתימה כ-PNG, חותמת, זיהוי חתימה במסמך או חישוב מס — תוך שניות, בדפדפן.' },
+  { title: 'בנו טופס דיגיטלי', description: 'הוסיפו שדה חתימה, מילוי מהנייד והפקת PDF, או התחילו מתבנית מוכנה בעברית.' },
+  { title: 'אספו, חתמו ושלחו', description: 'כל הגשה הופכת ל-PDF מסודר עם מועד השליחה לפי שעון השרת, ונשלחת אוטומטית למי שצריך.' },
+]
+
+const relatedHubs = [
+  { to: '/templates/israeli-government-forms', title: 'מאגר טפסים ממשלתיים', text: 'טופס 101, 106, 116, 119, 161 ועוד — הסבר בעברית וקישור למקור הרשמי.', icon: 'i-lucide:landmark' },
+  { to: '/features/digital-signature', title: 'חתימה דיגיטלית בטפסים', text: 'איך עובד שדה חתימה בתוך טופס, התוקף המשפטי בישראל ומתי כל רמה מתאימה.', icon: 'i-lucide:signature' },
+  { to: '/templates', title: 'מאגר התבניות', text: 'מאות תבניות טפסים מוכנות בעברית — מילוי, חתימה ושליחה בלי להתחיל מאפס.', icon: 'i-lucide:layout-template' },
+]
+
+const faqItems = [
+  {
+    question: 'האם הכלים והמחשבונים בחינם?',
+    answer: `כן. כל ${liveTools.value.length} הכלים והמחשבונים בעמוד הזה זמינים בחינם, בלי הגבלת שימוש ובלי לבקש פרטי תשלום. נרשמים ל-${appName.value} רק כשרוצים לבנות ולשלוח טופס דיגיטלי.`,
+  },
+  {
+    question: 'צריך הרשמה כדי להשתמש?',
+    answer: 'לא. אפשר לפתוח כל כלי ולהשתמש בו מיד, בלי לפתוח חשבון ובלי למסור אימייל. ההרשמה נדרשת רק אם בוחרים להמשיך ולבנות טופס שמאסוף תשובות וחתימות.',
+  },
+  {
+    question: 'מה קורה למידע שאני מזין? האם הוא נשמר?',
+    answer: 'הכלים רצים בדפדפן שלכם ומעבדים את המידע מקומית במכשיר. חתימה שאתם מציירים או קובץ שאתם בודקים אינם עולים לשרת ואינם נשמרים אצלנו — חשוב במיוחד במסמכים רגישים.',
+  },
+  {
+    question: 'מה הקשר בין הכלים האלה לטפסים?',
+    answer: `${appName.value} היא מערכת לבניית טפסים דיגיטליים בעברית. הכלים כאן משלימים את התהליך: יוצרים תמונת חתימה או חותמת להדבקה, בודקים מסמך שקיבלתם, או מחשבים נתון שצריך לטופס — ואז ממשיכים לבנות טופס שאפשר למלא, לחתום ולשלוח.`,
+  },
+  {
+    question: 'אילו כלים זמינים כרגע?',
+    answer: `כרגע זמינים ${liveTools.value.length} כלים עצמאיים: ${hebrewList(liveToolNames.value)}. בנוסף יש מחשבונים שחיים בתוך המדריך הרלוונטי — כמו מחשבון פיצויי פיטורים במדריך לטופס 161. אנחנו מוסיפים כלים חדשים באופן שוטף.`,
+  },
+  {
+    question: 'האם הכלים עובדים בנייד?',
+    answer: 'כן. כל הכלים רצים בדפדפן ומותאמים לטלפון ולמחשב. מחולל החתימה אפילו נוח יותר בנייד — אפשר לצייר את החתימה ישירות עם האצבע.',
+  },
+  {
+    question: 'האם המחשבונים מהווים ייעוץ מס או ייעוץ מקצועי?',
+    answer: 'לא. המחשבונים נועדו לאומדן ולהבנה כללית בלבד ואינם מהווים ייעוץ מס, פנסיוני או משפטי. לפני הגשה או החלטה כדאי לאמת את הנתונים מול המקור הרשמי (רשות המסים, ביטוח לאומי) או מול איש מקצוע.',
+  },
+]
+
+const seoTitle = computed(() => `כלים ומחשבונים חינם לטפסים, מס וחתימה דיגיטלית | ${appName.value}`)
+const seoDescription = 'אוסף כלים ומחשבונים חינמיים בעברית: מחולל חתימה, מחולל חותמת, בדיקת חתימה דיגיטלית ומחשבוני מס ושכר 2026 — בלי הרשמה, רצים בדפדפן ומחוברים לטופס דיגיטלי.'
+const seoKeywords = 'כלים ומחשבונים, כלים חינם, מחשבונים חינם, כלים אונליין חינם, מחשבון נקודות זיכוי, מחולל חתימה גרפית, מחולל חותמת דיגיטלית, בדיקת חתימה דיגיטלית, מחשבון תיאום מס, כלים לעסק חינם, כלים בעברית, מחשבונים לעסק, Formy'
+
+useOpnSeoMeta({
+  title: seoTitle,
+  description: seoDescription,
+  keywords: seoKeywords,
+  ogTitle: seoTitle,
+  ogDescription: seoDescription,
+  ogType: 'website',
+  ogLocale: 'he_IL',
+  ogSiteName: () => appName.value,
+  ogUrl: canonicalUrl,
+  ogImage,
+  ogImageAlt: () => `${appName.value} — כלים ומחשבונים חינם לטפסים, מס וחתימה דיגיטלית`,
+  twitterCard: 'summary_large_image',
+  twitterTitle: seoTitle,
+  twitterDescription: seoDescription,
+  twitterImage: ogImage,
+  breadcrumbs: [
+    { name: 'בית', url: '/' },
+    { name: 'כלים ומחשבונים', url: '/tools' },
+  ],
+})
+
+useHead({
+  script: [
+    {
+      type: 'application/ld+json',
+      key: 'tools-hub-webpage-jsonld',
+      innerHTML: computed(() => JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'CollectionPage',
+        '@id': `${canonicalUrl.value}#webpage`,
+        url: canonicalUrl.value,
+        name: seoTitle.value,
+        description: seoDescription,
+        headline: 'כלים ומחשבונים חינם לטפסים, מס וחתימה דיגיטלית',
+        inLanguage: 'he-IL',
+        datePublished: '2026-06-28',
+        dateModified: lastUpdatedIso,
+        isPartOf: seoOrigin.value ? { '@id': `${seoOrigin.value}/#website` } : undefined,
+        publisher: seoOrigin.value ? { '@id': `${seoOrigin.value}/#organization` } : undefined,
+        about: [
+          { '@type': 'Thing', name: 'כלים ומחשבונים חינם' },
+          { '@type': 'Thing', name: 'מחשבון נקודות זיכוי' },
+          { '@type': 'Thing', name: 'מחולל חתימה גרפית' },
+          { '@type': 'Thing', name: 'מחולל חותמת דיגיטלית' },
+          { '@type': 'Thing', name: 'בדיקת חתימה דיגיטלית' },
+          { '@type': 'Thing', name: 'תיאום מס' },
+        ],
+        mainEntity: { '@id': `${canonicalUrl.value}#tools-list` },
+      })),
+    },
+    {
+      type: 'application/ld+json',
+      key: 'tools-hub-itemlist-jsonld',
+      innerHTML: computed(() => JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'ItemList',
+        '@id': `${canonicalUrl.value}#tools-list`,
+        name: 'הכלים והמחשבונים החינמיים של Formy',
+        inLanguage: 'he-IL',
+        numberOfItems: liveTools.value.length,
+        itemListOrder: 'https://schema.org/ItemListOrderAscending',
+        itemListElement: liveTools.value.map((tool, index) => ({
+          '@type': 'ListItem',
+          position: index + 1,
+          name: tool.name,
+          description: tool.description,
+          url: absoluteUrl(tool.to),
+        })),
+      })),
+    },
+    {
+      type: 'application/ld+json',
+      key: 'tools-hub-faq-jsonld',
+      innerHTML: computed(() => JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        '@id': `${canonicalUrl.value}#faq`,
+        inLanguage: 'he-IL',
+        isPartOf: seoOrigin.value ? { '@id': `${seoOrigin.value}/#website` } : undefined,
+        mainEntity: faqItems.map((item) => ({
+          '@type': 'Question',
+          name: item.question,
+          acceptedAnswer: { '@type': 'Answer', text: item.answer },
+        })),
+      })),
+    },
+  ],
+})
+</script>

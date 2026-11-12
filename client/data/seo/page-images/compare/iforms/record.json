@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/compare/iforms",
+  "inputs": {
+    "content": "8c53a731842b",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/compare/iforms.7b96c198bbcb.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 39502,
+    "sourceType": "digitalCreation",
+    "alt": "Formy מול iForms. מספר תבניות מול נפח מסמכים חתומים, תרחישי שימוש ומגבלות המסלולים. השוואה של Formy."
+  },
+  "figures": []
+}

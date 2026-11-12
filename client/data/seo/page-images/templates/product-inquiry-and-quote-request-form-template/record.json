@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "path": "/templates/product-inquiry-and-quote-request-form-template",
+  "inputs": {
+    "content": "a5ee5af827c6",
+    "page": "9eb26d5a523f",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/templates/product-inquiry-and-quote-request-form-template.1905bcc88c93.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 67419,
+    "sourceType": "composite",
+    "alt": "טופס בירור מוצר ובקשת הצעת מחיר. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון."
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "טופס בירור מוצר ובקשת הצעת מחיר, עם השדות שם מלא, שם המוצר המבוקש, כמות מבוקשת ועוד",
+      "caption": "כך נראה \"טופס בירור מוצר ובקשת הצעת מחיר\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/product-inquiry-and-quote-request-form-template-phone-390.45b0653e721e.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 17694
+        },
+        {
+          "src": "/img/figures/templates/product-inquiry-and-quote-request-form-template-phone-390.040713c89f57.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 25944
+        },
+        {
+          "src": "/img/figures/templates/product-inquiry-and-quote-request-form-template-phone-780.5e1124293404.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 28606
+        },
+        {
+          "src": "/img/figures/templates/product-inquiry-and-quote-request-form-template-phone-780.aba7e487e432.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 53240
+        }
+      ]
+    }
+  ]
+}

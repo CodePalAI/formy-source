@@ -1,0 +1,242 @@
+{
+  "schema": 1,
+  "he": {
+    "name": "תבנית לטופס דיווח על אירוע סייבר",
+    "short_description": "אספו דיווחים על פישינג, גישה לא מורשית, דליפת מידע ותקלות אבטחה בטופס שמסייע לצוותי IT ואבטחת מידע להגיב מהר יותר ובצורה מסודרת.",
+    "description": "<h1>טופס דיווח על אירוע סייבר</h1><p>תבנית זו מיועדת לצוותי אבטחת מידע, IT, SOC, תפעול, קומפליינס ומנהלים שרוצים לקבל דיווחים על אירועי סייבר בצורה ברורה, עקבית ומהירה לטיפול. במקום לאסוף מידע דרך מיילים, צ'אטים או שיחות שבהם חסרים פרטים קריטיים, אפשר לרכז במקום אחד את מועד האירוע, המיקום או המערכת שנפגעה, תיאור המקרה, ההשפעה העסקית והצעדים שכבר ננקטו.</p><h2>מתי ולמה להשתמש בתבנית</h2><p>כדאי להשתמש בטופס הזה כשיש חשד לפישינג, גישה לא מורשית, נוזקה, דליפת נתונים, השבתת שירות, פעילות חריגה או כל אירוע אבטחה שדורש תיעוד ראשוני מסודר. טופס דיווח על אירוע סייבר עוזר לצמצם חוסרים במידע, להאיץ ניתוב לגורם הנכון, ולבנות תהליך תגובה שמאפשר גם חקירה יעילה יותר וגם הפקת לקחים בהמשך.</p><h2>למי התבנית מתאימה</h2><p>התבנית מתאימה לצוותי אבטחת מידע, SOC, הלפדסק פנימי, מנהלי מערכות, צוותי תשתיות, DevOps, קומפליינס וארגונים שרוצים לאפשר לעובדים או לספקים לדווח על אירועי אבטחה במסלול ברור. היא שימושית במיוחד כאשר חשוב לקבל דיווח אחיד מכלל הארגון, לשמור ראיות רלוונטיות ולחבר כל מקרה להמשך בדיקה, הסלמה או תחקיר.</p><h2>אילו פרטים חשוב לאסוף בדיווח כזה</h2><p>דיווח טוב על אירוע סייבר צריך לכלול תאריך ושעת גילוי, מיקום פיזי או כתובת IP, תיאור ברור של מה שקרה, ההשפעה על משתמשים או מערכות, הצעדים שכבר ננקטו וכל קובץ, צילום מסך או לוג שיכול לעזור בחקירה. ככל שהמידע הראשוני מדויק יותר, כך הצוות המטפל יכול להבין מהר יותר את חומרת האירוע, לתעדף תגובה ולהפחית סיכון עסקי או תפעולי.</p>",
+    "questions": [
+      {
+        "question": "מתי נכון להשתמש בטופס דיווח על אירוע סייבר?",
+        "answer": "כדאי להשתמש בו בכל פעם שיש חשד לאירוע אבטחה, גם אם עדיין לא ברור מה חומרתו: פישינג, גישה לא מורשית, קובץ חשוד, דליפת מידע, תקלה במערכת אבטחה או פעילות חריגה. דיווח מוקדם ומסודר מאפשר לצוות להגיב מהר יותר ולבדוק אם נדרש טיפול דחוף."
+      },
+      {
+        "question": "אילו פרטים חשוב לכלול בדיווח הראשוני?",
+        "answer": "מומלץ לכלול תאריך ושעה, מיקום או מערכת מושפעת, תיאור ברור של מה שקרה, ההשפעה העסקית או התפעולית, הצעדים שכבר ננקטו וקבצים תומכים כמו צילומי מסך או לוגים. כך הצוות המטפל מקבל תמונה טובה יותר כבר מהשלב הראשון."
+      },
+      {
+        "question": "למי התבנית הזו מתאימה במיוחד?",
+        "answer": "התבנית מתאימה לצוותי אבטחת מידע, IT, SOC, הלפדסק פנימי, תשתיות, DevOps וקומפליינס, וגם לארגונים שרוצים לאפשר לעובדים לדווח על אירועי אבטחה בצורה ברורה ואחידה. היא מתאימה גם לספקי שירות שמנהלים אירועי לקוח וצריכים תיעוד מסודר."
+      },
+      {
+        "question": "למה חשוב לעבוד עם טופס אחיד לדיווח על אירועי סייבר?",
+        "answer": "טופס אחיד מפחית חוסרים, מונע פספוס של פרטים קריטיים ומאפשר לנתב כל דיווח לגורם הנכון במהירות. בנוסף, הוא יוצר בסיס עקבי לתחקור, לדיווח פנימי, לעמידה בדרישות רגולציה ולהפקת לקחים."
+      }
+    ],
+    "structure": {
+      "layout_rtl": true,
+      "title": "טופס דיווח על אירוע סייבר",
+      "description": "<p>מלאו את הטופס כדי לדווח על אירוע אבטחת מידע, לשתף את הפרטים הידועים לכם ולצרף קבצים שיסייעו לצוות לבדוק ולהגיב במהירות.</p>",
+      "submit_button_text": "שליחת הדיווח",
+      "re_fill_button_text": "דיווח על אירוע נוסף",
+      "submitted_text": "<p>תודה. הדיווח התקבל בהצלחה ויועבר לבדיקה בהקדם. אם יידרשו פרטים נוספים ניצור איתכם קשר.</p>",
+      "properties": [
+        {
+          "name": "פתיח",
+          "align": "right",
+          "content": "<h1>טופס דיווח על אירוע סייבר</h1><p>מלאו את הפרטים הידועים לכם כעת כדי שנוכל לבדוק את האירוע, להעריך את ההשפעה ולפעול במהירות.</p>"
+        },
+        {
+          "name": "תאריך גילוי האירוע",
+          "help": "בחרו את התאריך שבו האירוע התרחש או התגלה לראשונה."
+        },
+        {
+          "name": "שעת גילוי האירוע",
+          "help": "אם השעה אינה מדויקת, כתבו הערכה סבירה שתסייע לצוות לשחזר את רצף האירועים.",
+          "placeholder": "לדוגמה: 14:30"
+        },
+        {
+          "name": "מיקום האירוע / מערכת מושפעת",
+          "help": "אפשר לציין מחלקה, תחנת עבודה, שרת, שירות, כתובת IP או כל מזהה אחר שיסייע לאתר את האירוע.",
+          "placeholder": "למשל: תחנת עבודה 12"
+        },
+        {
+          "name": "תיאור האירוע",
+          "help": "פרטו מה קרה, איך גיליתם את האירוע, אילו הודעות קיבלתם ומה נראה חריג.",
+          "placeholder": "תארו בקצרה את מהלך האירוע, ההקשר והסימנים שזיהיתם"
+        },
+        {
+          "name": "השפעת האירוע",
+          "help": "כתבו מי או מה הושפעו כרגע מהאירוע ומה רמת הפגיעה שאתם מזהים.",
+          "placeholder": "למשל: משתמשים לא הצליחו להתחבר, מידע נחשף או שירות הושבת"
+        },
+        {
+          "name": "צעדים שכבר ננקטו",
+          "help": "ציינו מה כבר נעשה כדי לבלום את האירוע או לצמצם את הנזק.",
+          "placeholder": "למשל: ניתוק מהרשת, החלפת סיסמה, חסימת משתמש או פתיחת קריאה לצוות ה-IT"
+        },
+        {
+          "name": "קבצים, צילומי מסך או לוגים",
+          "help": "צרפו קבצים, צילומי מסך, הודעות שגיאה, לוגים או כל ראיה אחרת שתסייע לבדיקה."
+        }
+      ]
+    }
+  },
+  "fallback": {
+    "id": "fallback-cybersecurity-incident-report-form-template",
+    "slug": "cybersecurity-incident-report-form-template",
+    "name": "Cybersecurity Incident Report Form Template",
+    "short_description": "Collect phishing, unauthorized access, data exposure, and service disruption reports with a structured intake form for security and IT teams.",
+    "description": "<h1>Cybersecurity Incident Report Form</h1><p>Use this template to capture the first facts about a suspected security incident in one clear workflow. Teams can document when the issue was discovered, which system or location was affected, what was observed, the current impact, the actions already taken, and any supporting evidence that should be reviewed.</p><h2>Why and When to Use This Form</h2><p>This form is useful whenever employees, vendors, or internal teams need a consistent way to report phishing attempts, malware alerts, account compromise, suspicious activity, data leaks, or other cybersecurity events. A standard intake reduces missing details and helps the right responders triage incidents faster.</p><h2>Who This Template Is For</h2><p>The template is well suited for security operations, IT help desks, infrastructure teams, compliance functions, and organizations that want a formal incident intake process. It is especially helpful when the same reporting flow must serve both technical teams and non-technical employees.</p><h2>What Information Should Be Collected</h2><p>A strong incident report should capture the discovery date and time, the impacted asset or service, a concise event summary, the observed business or operational impact, the containment steps already completed, and any screenshots, files, or logs that can support investigation.</p><h2>Why Build This in Formy</h2><p>Formy makes it easy to publish a polished incident intake flow with mobile-friendly layout support, branded copy, and a structure that can later connect to alerts, automation, and internal response workflows.</p>",
+    "image_url": "/img/templates/photo-1510511459019-5dda7724fd87.jpg",
+    "cover_image_url": null,
+    "types": [
+      "field_report_forms",
+      "audit_forms",
+      "incident_report_forms"
+    ],
+    "industries": [
+      "cybersecurity_forms",
+      "technology_forms",
+      "it_forms"
+    ],
+    "related_templates": [],
+    "questions": [
+      {
+        "question": "מתי כדאי להשתמש בטופס דיווח אירוע סייבר?",
+        "answer": "כדאי להשתמש בו בכל מקרה של פישינג, נוזקה, גישה לא מורשית, דליפת מידע, פעילות חשודה או אירוע שדורש בדיקה של צוות אבטחת מידע. טופס מסודר עוזר לארגונים בישראל לקבל דיווח ראשוני ברור ומהיר."
+      },
+      {
+        "question": "אילו פרטים חשוב להעביר לצוות התגובה?",
+        "answer": "חשוב לכלול תאריך ושעת גילוי, מערכת או מיקום מושפעים, תיאור האירוע, השפעה ידועה, פעולות שכבר בוצעו, רמת דחיפות וראיות כמו צילומי מסך, לוגים או קבצים חשודים. מידע כזה מקצר את זמן הטריאז׳."
+      },
+      {
+        "question": "למי התבנית הזו מתאימה?",
+        "answer": "התבנית מתאימה לצוותי אבטחת מידע, IT, SOC, help desk, ציות, תפעול וארגונים שרוצים לאפשר לעובדים לדווח על אירועי אבטחה בצורה אחידה. היא שימושית במיוחד כאשר צריך תיעוד ראשוני לצורך המשך חקירה."
+      },
+      {
+        "question": "למה טופס תקני עדיף על הודעה חופשית?",
+        "answer": "טופס תקני מצמצם מידע חסר, יוצר רשומת אירוע אחידה ומסייע לצוות להבין חומרה, השפעה והמשך טיפול מהר יותר. במקום לחפש פרטים בשרשורי צ׳אט, כל הנתונים החשובים נמצאים במקום אחד."
+      },
+      {
+        "question": "למה כדאי לבנות את הטופס ב-Formy?",
+        "answer": "Formy מאפשרת להקים טופס דיווח סייבר בעברית, להתאים שדות לתהליך התגובה שלכם, לקבל קבצים תומכים ולחבר הגשות להתראות או המשך טיפול. כך אפשר להפעיל נקודת דיווח מקצועית בלי פיתוח ארוך."
+      }
+    ],
+    "structure": {
+      "color": "#0f766e",
+      "title": "Cybersecurity Incident Report Form",
+      "description": "<p>Complete this form to report a security incident, share what you know so far, and attach evidence that will help the team investigate quickly.</p>",
+      "properties": [
+        {
+          "id": "cybersecurity-incident-report-intro",
+          "name": "Introduction",
+          "type": "nf-text",
+          "width": "full",
+          "hidden": false,
+          "required": false,
+          "align": "left",
+          "placeholder": "",
+          "content": "<h1>Cybersecurity Incident Report Form</h1><p>Share the facts you know right now so the security or IT team can assess the incident and respond quickly.</p>"
+        },
+        {
+          "id": "cybersecurity-incident-report-date",
+          "help": "Select the date when the issue was first noticed or confirmed.",
+          "name": "Incident Discovery Date",
+          "type": "date",
+          "width": "1/2",
+          "hidden": false,
+          "required": true,
+          "with_time": false,
+          "placeholder": ""
+        },
+        {
+          "id": "cybersecurity-incident-report-time",
+          "help": "Enter the best known time, even if it is an estimate.",
+          "name": "Incident Discovery Time",
+          "type": "text",
+          "width": "1/2",
+          "hidden": false,
+          "required": false,
+          "multi_lines": false,
+          "placeholder": "For example: 14:30",
+          "generates_uuid": false,
+          "max_char_limit": 100,
+          "hide_field_name": false,
+          "show_char_limit": false
+        },
+        {
+          "id": "cybersecurity-incident-report-location",
+          "help": "Name the system, service, team, workstation, IP, or physical location involved.",
+          "name": "Incident Location / Affected System",
+          "type": "text",
+          "width": "full",
+          "hidden": false,
+          "required": true,
+          "multi_lines": false,
+          "placeholder": "For example: file server, workstation 12, or 192.168.1.24",
+          "generates_uuid": false,
+          "max_char_limit": 250,
+          "hide_field_name": false,
+          "show_char_limit": false
+        },
+        {
+          "id": "cybersecurity-incident-report-description",
+          "help": "Summarize what happened, how it was detected, and what looked suspicious.",
+          "name": "Incident Description",
+          "type": "text",
+          "width": "full",
+          "hidden": false,
+          "required": true,
+          "multi_lines": true,
+          "placeholder": "Describe the event, the context, and the signs you observed",
+          "generates_uuid": false,
+          "max_char_limit": 1500,
+          "hide_field_name": false,
+          "show_char_limit": true
+        },
+        {
+          "id": "cybersecurity-incident-report-impact",
+          "help": "Describe who or what is affected right now and how serious the disruption appears to be.",
+          "name": "Incident Impact",
+          "type": "text",
+          "width": "full",
+          "hidden": false,
+          "required": false,
+          "multi_lines": true,
+          "placeholder": "For example: users could not sign in, data may have been exposed, or service was interrupted",
+          "generates_uuid": false,
+          "max_char_limit": 1200,
+          "hide_field_name": false,
+          "show_char_limit": true
+        },
+        {
+          "id": "cybersecurity-incident-report-actions",
+          "help": "List any containment or response steps already completed.",
+          "name": "Actions Already Taken",
+          "type": "text",
+          "width": "full",
+          "hidden": false,
+          "required": false,
+          "multi_lines": true,
+          "placeholder": "For example: disconnected from network, reset password, blocked account, or opened an IT ticket",
+          "generates_uuid": false,
+          "max_char_limit": 1200,
+          "hide_field_name": false,
+          "show_char_limit": true
+        },
+        {
+          "id": "cybersecurity-incident-report-attachments",
+          "help": "Upload screenshots, files, logs, or other supporting evidence.",
+          "name": "Attachments, Screenshots, or Logs",
+          "type": "files",
+          "width": "full",
+          "hidden": false,
+          "placeholder": null
+        }
+      ],
+      "re_fillable": false,
+      "use_captcha": false,
+      "redirect_url": null,
+      "submitted_text": "<p>Thank you. Your report has been submitted and will be reviewed as soon as possible. We will contact you if more details are needed.</p>",
+      "uppercase_labels": false,
+      "submit_button_text": "Submit Report",
+      "re_fill_button_text": "Report Another Incident"
+    },
+    "publicly_listed": true,
+    "creator_id": null,
+    "share_url": "https://formy.co.il/templates/cybersecurity-incident-report-form-template",
+    "is_new": false,
+    "from_prod": false
+  },
+  "local_order": 91
+}

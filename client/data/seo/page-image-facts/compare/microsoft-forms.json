@@ -1,0 +1,26 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/compare/microsoft-forms",
+    "cover": false,
+    "entry": {
+      "kicker": "השוואה",
+      "headline": "Formy מול Microsoft Forms",
+      "sub": "איך אוספים קבצים מלקוחות מחוץ לארגון, ומתי להישאר עם Microsoft"
+    },
+    "names": []
+  },
+  "drawn": {
+    "kicker": "השוואה",
+    "headline": "Formy מול Microsoft Forms",
+    "sub": "איך אוספים קבצים מלקוחות מחוץ לארגון, ומתי להישאר עם Microsoft"
+  },
+  "lines": {
+    "headline": [
+      "Formy מול Microsoft Forms"
+    ],
+    "sub": [
+      "איך אוספים קבצים מלקוחות מחוץ לארגון, ומתי להישאר עם Microsoft"
+    ]
+  }
+}

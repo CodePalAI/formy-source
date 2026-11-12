@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "path": "/templates/donor-feedback-and-satisfaction-survey-template",
+  "inputs": {
+    "content": "dd3425ca0561",
+    "page": "22c8c160a914",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/templates/donor-feedback-and-satisfaction-survey-template.2d30ea1b34e7.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 66778,
+    "sourceType": "composite",
+    "alt": "סקר משוב ושביעות רצון תורמים. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון.",
+    "previous": [
+      {
+        "src": "/img/og/templates/donor-feedback-and-satisfaction-survey-template.e09632c07c00.jpg",
+        "bytes": 66719,
+        "until": "2027-05-08"
+      }
+    ]
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "סקר משוב ושביעות רצון תורמים, עם השדות אימייל, הערות נוספות ועוד",
+      "caption": "כך נראה הטופס \"סקר משוב ושביעות רצון תורמים\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/donor-feedback-and-satisfaction-survey-template-phone-390.5e3a1d9fc9e9.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 16911
+        },
+        {
+          "src": "/img/figures/templates/donor-feedback-and-satisfaction-survey-template-phone-390.ac20c637b72f.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 24414
+        },
+        {
+          "src": "/img/figures/templates/donor-feedback-and-satisfaction-survey-template-phone-780.2b35dcab5cfe.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 27570
+        },
+        {
+          "src": "/img/figures/templates/donor-feedback-and-satisfaction-survey-template-phone-780.92e1fc62aa51.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 49960
+        }
+      ]
+    }
+  ]
+}

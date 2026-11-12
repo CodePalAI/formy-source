@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/solutions/forms-for-schools",
+  "inputs": {
+    "content": "c0ce2e74f60e",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/solutions/forms-for-schools.dbfe9dc6a586.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 85643,
+    "sourceType": "composite",
+    "alt": "רישום תלמידים, אישורי הורים וחוגים. פתרון של Formy, עם שלוש תבניות בטלפון: \"טופס הרשמה ללימודים\", \"טופס אישור הורים לטיול\" ו\"טופס בקשת מלגה\"."
+  },
+  "figures": []
+}

@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/templates/industries/automotive_forms",
+  "inputs": {
+    "content": "960ef0a08813",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/templates/industries--automotive-forms.a67cde9e1777.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 80552,
+    "sourceType": "composite",
+    "alt": "טפסי רכב למוסכים, סוכנויות וצי רכב. אוסף תבניות של Formy, עם שלוש תבניות בטלפון: \"טופס בדיקת רכב\", \"טופס מסירה והחזרת רכב\" ו\"זיכרון דברים למכירת רכב\"."
+  },
+  "figures": []
+}

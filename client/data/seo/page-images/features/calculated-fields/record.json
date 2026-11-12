@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/features/calculated-fields",
+  "inputs": {
+    "content": "382abace32ba",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/features/calculated-fields.252a9f3d7c17.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 57687,
+    "sourceType": "composite",
+    "alt": "טופס שמחשב סכום, מע״מ וציון. יכולת של Formy, עם צילום מסך של טופס הזמנת מארזים שמחשב סכום לפני מע״מ, מע״מ 18% וסה״כ לתשלום."
+  },
+  "figures": []
+}

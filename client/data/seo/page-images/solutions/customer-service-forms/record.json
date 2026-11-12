@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/solutions/customer-service-forms",
+  "inputs": {
+    "content": "8f53cc6808c6",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/solutions/customer-service-forms.3517a7dfa0a2.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 83779,
+    "sourceType": "composite",
+    "alt": "פניות, תלונות ומשוב במקום אחד. פתרון של Formy, עם שלוש תבניות בטלפון: \"טופס פניית לקוח ובקשת שירות\", \"טופס תלונת לקוח\" ו\"טופס משוב לקוחות וסקר שביעות רצון\"."
+  },
+  "figures": []
+}

@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/features/anti-spam-captcha",
+  "inputs": {
+    "content": "5526404e032f",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/features/anti-spam-captcha.02ad8a0163e6.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 50786,
+    "sourceType": "composite",
+    "alt": "עוצרים בוטים לפני שההגשה נשמרת. יכולת של Formy, עם צילום מסך של הגדרות האבטחה של טופס, עם הגנה מפני בוטים פועלת ו-reCAPTCHA כספק."
+  },
+  "figures": []
+}

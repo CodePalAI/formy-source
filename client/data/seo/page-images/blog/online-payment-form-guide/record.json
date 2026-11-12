@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "path": "/blog/online-payment-form-guide",
+  "inputs": {
+    "content": "f18c579cbfed",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/blog/online-payment-form-guide.bb6827dae65b.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 50648,
+    "sourceType": "composite",
+    "alt": "טופס תשלום: מה בודקים לפני גבייה. מדריך בבלוג של Formy, עם צילום מסך של הודעת תודה אחרי הרשמה, עם קישור לתשלום מקדמה לדוגמה של 100 ₪ בעמוד התשלום של העסק."
+  },
+  "figures": [
+    {
+      "id": "cover",
+      "alt": "טופס תשלום: מה בודקים לפני גבייה. מדריך בבלוג של Formy, עם צילום מסך של הודעת תודה אחרי הרשמה, עם קישור לתשלום מקדמה לדוגמה של 100 ₪ בעמוד התשלום של העסק.",
+      "width": 1200,
+      "height": 630,
+      "sourceType": "composite",
+      "files": [
+        {
+          "src": "/img/figures/blog/online-payment-form-guide-cover-480.087bb3e1f95b.avif",
+          "type": "image/avif",
+          "width": 480,
+          "height": 252,
+          "bytes": 6199
+        },
+        {
+          "src": "/img/figures/blog/online-payment-form-guide-cover-480.3af98910a2be.webp",
+          "type": "image/webp",
+          "width": 480,
+          "height": 252,
+          "bytes": 9356
+        },
+        {
+          "src": "/img/figures/blog/online-payment-form-guide-cover-800.f66d8f546380.avif",
+          "type": "image/avif",
+          "width": 800,
+          "height": 420,
+          "bytes": 10716
+        },
+        {
+          "src": "/img/figures/blog/online-payment-form-guide-cover-800.831d99724891.webp",
+          "type": "image/webp",
+          "width": 800,
+          "height": 420,
+          "bytes": 17204
+        },
+        {
+          "src": "/img/figures/blog/online-payment-form-guide-cover-1200.60b4cf4253db.avif",
+          "type": "image/avif",
+          "width": 1200,
+          "height": 630,
+          "bytes": 15317
+        },
+        {
+          "src": "/img/figures/blog/online-payment-form-guide-cover-1200.ca6d1fc30a5d.webp",
+          "type": "image/webp",
+          "width": 1200,
+          "height": 630,
+          "bytes": 28340
+        }
+      ]
+    }
+  ]
+}

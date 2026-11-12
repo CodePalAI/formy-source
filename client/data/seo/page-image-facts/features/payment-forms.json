@@ -1,0 +1,32 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/features/payment-forms",
+    "cover": false,
+    "entry": {
+      "kicker": "תשלומים",
+      "headline": "טופס תשלום: זמינות, זכאות ומגבלות",
+      "visual": {
+        "shot": "/img/product/feature-payment-forms-he.jpg",
+        "alt": "עמוד תודה אחרי הרשמה, עם קישור לתשלום מקדמה בעמוד התשלום של העסק",
+        "crop": [
+          100,
+          30,
+          1000,
+          527
+        ]
+      }
+    },
+    "names": []
+  },
+  "drawn": {
+    "kicker": "תשלומים",
+    "headline": "טופס תשלום: זמינות, זכאות ומגבלות"
+  },
+  "lines": {
+    "headline": [
+      "טופס תשלום:",
+      "זמינות, זכאות ומגבלות"
+    ]
+  }
+}

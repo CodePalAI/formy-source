@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/compare/comsign",
+  "inputs": {
+    "content": "b7c6a06819bc",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/compare/comsign.7c700b41b388.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 37692,
+    "sourceType": "digitalCreation",
+    "alt": "Formy מול קומסיין. מתי צריך תעודה מגורם מאשר, ומתי חתימה אלקטרונית רגילה מספיקה. השוואה של Formy."
+  },
+  "figures": []
+}

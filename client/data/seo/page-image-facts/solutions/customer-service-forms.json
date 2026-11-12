@@ -1,0 +1,33 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/solutions/customer-service-forms",
+    "cover": false,
+    "entry": {
+      "kicker": "שירות לקוחות",
+      "headline": "פניות, תלונות ומשוב במקום אחד",
+      "visual": {
+        "phones": [
+          "/templates/client-inquiry-service-request-form-template",
+          "/templates/customer-complaint-form-template",
+          "/templates/customer-feedback-and-survey-form-template"
+        ]
+      }
+    },
+    "names": [
+      "טופס פניית לקוח ובקשת שירות",
+      "טופס תלונת לקוח",
+      "טופס משוב לקוחות וסקר שביעות רצון"
+    ]
+  },
+  "drawn": {
+    "kicker": "שירות לקוחות",
+    "headline": "פניות, תלונות ומשוב במקום אחד"
+  },
+  "lines": {
+    "headline": [
+      "פניות, תלונות",
+      "ומשוב במקום אחד"
+    ]
+  }
+}

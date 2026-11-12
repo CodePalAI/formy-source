@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "path": "/templates/rental-enquiry-application-form-template",
+  "inputs": {
+    "content": "853143496770",
+    "page": "04c9236bf65d",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/templates/rental-enquiry-application-form-template.cb382da2d12a.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 65911,
+    "sourceType": "composite",
+    "alt": "פנייה לשכירת דירה. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון."
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "פנייה לשכירת דירה, עם השדות מזהה הנכס או המודעה, כתובת הנכס או האזור, שם הפונה ועוד",
+      "caption": "כך נראה הטופס \"פנייה לשכירת דירה\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/rental-enquiry-application-form-template-phone-390.a3c150aa3a9f.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 18072
+        },
+        {
+          "src": "/img/figures/templates/rental-enquiry-application-form-template-phone-390.2a3146bebd70.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 27294
+        },
+        {
+          "src": "/img/figures/templates/rental-enquiry-application-form-template-phone-780.25af4c919491.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 27139
+        },
+        {
+          "src": "/img/figures/templates/rental-enquiry-application-form-template-phone-780.5f83d4c5d0fb.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 56654
+        }
+      ]
+    }
+  ]
+}
