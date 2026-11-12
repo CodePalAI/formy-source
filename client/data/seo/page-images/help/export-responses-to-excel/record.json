@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/help/export-responses-to-excel",
+  "inputs": {
+    "content": "727dcd6a6acf",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/help/export-responses-to-excel.755230eaa423.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 53863,
+    "sourceType": "composite",
+    "alt": "איך מייצאים תשובות לאקסל. מאמר במרכז העזרה של Formy, עם צילום מסך של החלון ייצוא תגובות, עם סוג הקובץ גיליון Excel מסומן ולצדו CSV, JSON ו-PDF."
+  },
+  "figures": []
+}

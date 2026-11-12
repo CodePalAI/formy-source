@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/features/barcode-scanner-field",
+  "inputs": {
+    "content": "15c216f60149",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/features/barcode-scanner-field.c0a316013105.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 58080,
+    "sourceType": "composite",
+    "alt": "סריקת ברקוד ו-QR במצלמת הטלפון. יכולת של Formy, עם צילום מסך של שדה סריקת ברקוד בטופס קליטת מלאי, עם תמונת המצלמה בתוך השדה."
+  },
+  "figures": []
+}

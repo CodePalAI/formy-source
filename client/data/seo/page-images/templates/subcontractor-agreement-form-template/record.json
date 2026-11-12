@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "path": "/templates/subcontractor-agreement-form-template",
+  "inputs": {
+    "content": "e7dbcbd596f0",
+    "page": "6c33e682a43f",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/templates/subcontractor-agreement-form-template.6507401c094f.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 74571,
+    "sourceType": "composite",
+    "alt": "הסכם קבלן משנה. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון."
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "הסכם קבלן משנה, עם טקסט פתיחה ואחריו השדות מעמד העסק של הקבלן, שם הקבלן או שם החברה, כתובת העסק ועוד",
+      "caption": "כך נראה בטלפון העמוד הראשון של הטופס \"הסכם קבלן משנה\", עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/subcontractor-agreement-form-template-phone-390.2cc26d733f2d.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 18398
+        },
+        {
+          "src": "/img/figures/templates/subcontractor-agreement-form-template-phone-390.e7a9cb263052.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 31054
+        },
+        {
+          "src": "/img/figures/templates/subcontractor-agreement-form-template-phone-780.5dd7ccd6bca5.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 26963
+        },
+        {
+          "src": "/img/figures/templates/subcontractor-agreement-form-template-phone-780.fd6db3fdc992.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 63668
+        }
+      ]
+    }
+  ]
+}

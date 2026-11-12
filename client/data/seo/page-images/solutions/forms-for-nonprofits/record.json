@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "path": "/solutions/forms-for-nonprofits",
+  "inputs": {
+    "content": "6a2ea2edb7fe",
+    "renderer": "6025e46db414",
+    "hero": "b3d1376bab38"
+  },
+  "card": {
+    "src": "/img/og/solutions/forms-for-nonprofits.29a73de21f4f.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 85455,
+    "sourceType": "composite",
+    "alt": "תרומות, מתנדבים, חברים ובקשות מענק. פתרון של Formy, עם שלוש תבניות בטלפון: \"טופס תרומה\", \"טופס בקשת התנדבות\" ו\"טופס הרשמה לחברות\"."
+  },
+  "figures": [
+    {
+      "id": "hero",
+      "alt": "שלוש תבניות של Formy בטלפון: \"טופס תרומה\", \"טופס בקשת התנדבות\" ו\"טופס הרשמה לחברות\"",
+      "caption": "כך נראות בטלפון התבניות האלה, עוד לפני שתשנו בהן משהו.",
+      "width": 1200,
+      "height": 900,
+      "sourceType": "composite",
+      "files": [
+        {
+          "src": "/img/figures/solutions/forms-for-nonprofits-hero-800.e28dc1133f4e.avif",
+          "type": "image/avif",
+          "width": 800,
+          "height": 600,
+          "bytes": 25138
+        },
+        {
+          "src": "/img/figures/solutions/forms-for-nonprofits-hero-800.702c69c995d0.webp",
+          "type": "image/webp",
+          "width": 800,
+          "height": 600,
+          "bytes": 35856
+        },
+        {
+          "src": "/img/figures/solutions/forms-for-nonprofits-hero-1200.945c59cd3494.avif",
+          "type": "image/avif",
+          "width": 1200,
+          "height": 900,
+          "bytes": 40492
+        },
+        {
+          "src": "/img/figures/solutions/forms-for-nonprofits-hero-1200.d5c1a804f3ac.webp",
+          "type": "image/webp",
+          "width": 1200,
+          "height": 900,
+          "bytes": 59204
+        }
+      ]
+    }
+  ]
+}

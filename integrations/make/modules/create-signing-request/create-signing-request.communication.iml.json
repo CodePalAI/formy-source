@@ -1,0 +1,57 @@
+[
+    {
+        // The signing endpoint refuses a request that does not name the form
+        // revision it was prepared against (428) or names an older one (412).
+        // An automation sends the document as it stands when the scenario runs,
+        // so the current revision is read first, from Formy's REST API.
+        "url": "/open/forms/{{parameters.formId}}",
+        "method": "GET",
+        "response": {
+            "temp": {
+                "revision": "{{body.definition_revision}}"
+            },
+            "error": {
+                "404": {
+                    "message": "[404] Formy could not find that document for this token. Either it was deleted, or the token belongs to a workspace that does not contain it.",
+                    "type": "DataError"
+                }
+            }
+        }
+    },
+    {
+        "url": "/external/forms/{{parameters.formId}}/signing-requests",
+        "method": "POST",
+
+        "body": {
+            "expected_form_revision": "{{temp.revision}}",
+            "email": "{{parameters.email}}",
+            // Formy keys answers by field id, so the picked-field / value pairs
+            // are folded into one object here rather than sent as a list.
+            "data": "{{toCollection(parameters.data, 'key', 'value')}}"
+        },
+
+        "response": {
+            "output": "{{body}}",
+            "error": {
+                "message": "[{{statusCode}}] {{ifempty(body.message, 'Formy could not send this document.')}}",
+                "404": {
+                    "message": "[404] Formy could not find that document for this token. Either it was deleted, or the token belongs to a workspace that does not contain it.",
+                    "type": "DataError"
+                },
+                "412": {
+                    // Someone saved the form between the two requests.
+                    "message": "[412] The document changed in Formy while it was being sent, so nothing was sent. Run the scenario again.",
+                    "type": "DataError"
+                },
+                "422": {
+                    // Covers every refusal worth acting on: a document with no
+                    // signing step, a prefill key naming no field, a workspace
+                    // over its signed-document allowance. Formy's own message
+                    // says which.
+                    "message": "[422] Formy refused to send the document: {{ifempty(body.message, 'check that it has a signing step and that every prefilled field exists on it.')}}",
+                    "type": "DataError"
+                }
+            }
+        }
+    }
+]

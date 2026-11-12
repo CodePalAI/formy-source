@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/templates/industries/construction_forms",
+  "inputs": {
+    "content": "9b44898babc5",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/templates/industries--construction-forms.b3565f0ea4b1.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 90582,
+    "sourceType": "composite",
+    "alt": "טפסים לקבלנים ולאתר בנייה. אוסף תבניות של Formy, עם שלוש תבניות בטלפון: \"טופס יומן עבודה\", \"טופס הערכת בטיחות לפני תחילת עבודה\" ו\"טופס רשימת ליקויים לפני מסירה\"."
+  },
+  "figures": []
+}

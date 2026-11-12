@@ -1,0 +1,32 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/features/privacy-compliance",
+    "cover": false,
+    "entry": {
+      "kicker": "פרטיות ושמירת מידע",
+      "headline": "מה נשמר, איפה, ואיך מוחקים תגובות",
+      "visual": {
+        "shot": "/img/product/feature-privacy-compliance-he.jpg",
+        "alt": "מחיקה אוטומטית של תגובות אחרי חצי שנה, עם אזהרה שהמחיקה בלתי הפיכה",
+        "crop": [
+          240,
+          352,
+          670,
+          458
+        ]
+      }
+    },
+    "names": []
+  },
+  "drawn": {
+    "kicker": "פרטיות ושמירת מידע",
+    "headline": "מה נשמר, איפה, ואיך מוחקים תגובות"
+  },
+  "lines": {
+    "headline": [
+      "מה נשמר, איפה,",
+      "ואיך מוחקים תגובות"
+    ]
+  }
+}

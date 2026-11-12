@@ -1,0 +1,26 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/features/prefilled-links",
+    "cover": false,
+    "entry": {
+      "kicker": "קישור ממולא מראש",
+      "headline": "קישור אישי שנפתח עם הפרטים של הלקוח",
+      "visual": {
+        "shot": "/img/product/prefilled-links-phone-he.jpg",
+        "alt": "טופס שנפתח עם שם הלקוח, חבילה נבחרת ומחיר חודשי שכבר מולאו, וחלקם נעולים"
+      }
+    },
+    "names": []
+  },
+  "drawn": {
+    "kicker": "קישור ממולא מראש",
+    "headline": "קישור אישי שנפתח עם הפרטים של הלקוח"
+  },
+  "lines": {
+    "headline": [
+      "קישור אישי שנפתח",
+      "עם הפרטים של הלקוח"
+    ]
+  }
+}

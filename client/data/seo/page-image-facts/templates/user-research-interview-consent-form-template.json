@@ -1,0 +1,31 @@
+{
+  "facts": {
+    "name": "הסכמה לראיון מחקר משתמשים",
+    "government": false,
+    "withShot": true,
+    "form": {
+      "title": null,
+      "formTitle": "הסכמה לראיון מחקר משתמשים",
+      "labels": [
+        "שם המחקר",
+        "גרסת מסמך ההסבר",
+        "שם החוקר או החוקרת האחראים",
+        "כתובת דוא\"ל ליצירת קשר עם החוקר"
+      ],
+      "titleBelowField": false,
+      "introShare": 0.16,
+      "fieldCount": 4,
+      "multiPage": false
+    }
+  },
+  "drawn": {
+    "kicker": "תבנית טופס",
+    "headline": "הסכמה לראיון מחקר משתמשים"
+  },
+  "lines": {
+    "headline": [
+      "הסכמה לראיון",
+      "מחקר משתמשים"
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/help/add-calculated-field",
+  "inputs": {
+    "content": "378f71712b15",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/help/add-calculated-field.fc8bc4620839.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 56986,
+    "sourceType": "composite",
+    "alt": "איך מוסיפים שדה מחושב לטופס. מאמר במרכז העזרה של Formy, עם צילום מסך של טופס הזמנה בטלפון שמחשב בזמן המילוי סכום לפני מע״מ, מע״מ 18% וסה״כ לתשלום."
+  },
+  "figures": []
+}

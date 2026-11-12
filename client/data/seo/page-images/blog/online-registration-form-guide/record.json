@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "path": "/blog/online-registration-form-guide",
+  "inputs": {
+    "content": "40d916853b67",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/blog/online-registration-form-guide.9c505dbb23f9.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 67718,
+    "sourceType": "composite",
+    "alt": "טופס הרשמה לקורס, לסדנה או לחוג. מדריך בבלוג של Formy, עם צילום מסך של התבנית \"טופס הרשמה להשתלמות מקצועית למורים\" בטלפון."
+  },
+  "figures": [
+    {
+      "id": "cover",
+      "alt": "טופס הרשמה לקורס, לסדנה או לחוג. מדריך בבלוג של Formy, עם צילום מסך של התבנית \"טופס הרשמה להשתלמות מקצועית למורים\" בטלפון.",
+      "width": 1200,
+      "height": 630,
+      "sourceType": "composite",
+      "files": [
+        {
+          "src": "/img/figures/blog/online-registration-form-guide-cover-480.2c6d714c4b3e.avif",
+          "type": "image/avif",
+          "width": 480,
+          "height": 252,
+          "bytes": 8092
+        },
+        {
+          "src": "/img/figures/blog/online-registration-form-guide-cover-480.83edfcbbe92d.webp",
+          "type": "image/webp",
+          "width": 480,
+          "height": 252,
+          "bytes": 12194
+        },
+        {
+          "src": "/img/figures/blog/online-registration-form-guide-cover-800.03079e48d0de.avif",
+          "type": "image/avif",
+          "width": 800,
+          "height": 420,
+          "bytes": 14103
+        },
+        {
+          "src": "/img/figures/blog/online-registration-form-guide-cover-800.8bfa0650b2c5.webp",
+          "type": "image/webp",
+          "width": 800,
+          "height": 420,
+          "bytes": 22124
+        },
+        {
+          "src": "/img/figures/blog/online-registration-form-guide-cover-1200.9f207493bb37.avif",
+          "type": "image/avif",
+          "width": 1200,
+          "height": 630,
+          "bytes": 18819
+        },
+        {
+          "src": "/img/figures/blog/online-registration-form-guide-cover-1200.b80209e45f17.webp",
+          "type": "image/webp",
+          "width": 1200,
+          "height": 630,
+          "bytes": 35820
+        }
+      ]
+    }
+  ]
+}

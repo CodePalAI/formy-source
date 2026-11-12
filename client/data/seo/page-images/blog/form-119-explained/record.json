@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "path": "/blog/form-119-explained",
+  "inputs": {
+    "content": "3a5715584b6d",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/blog/form-119-explained.1aac6f8ddab7.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 63210,
+    "sourceType": "composite",
+    "alt": "טופס 119: נקודות זיכוי על לימודים. מדריך בבלוג של Formy, עם צילום מסך של התבנית \"בקשת נקודות זיכוי על לימודים\" בטלפון."
+  },
+  "figures": [
+    {
+      "id": "cover",
+      "alt": "טופס 119: נקודות זיכוי על לימודים. מדריך בבלוג של Formy, עם צילום מסך של התבנית \"בקשת נקודות זיכוי על לימודים\" בטלפון.",
+      "width": 1200,
+      "height": 630,
+      "sourceType": "composite",
+      "files": [
+        {
+          "src": "/img/figures/blog/form-119-explained-cover-480.60ae18621cfd.avif",
+          "type": "image/avif",
+          "width": 480,
+          "height": 252,
+          "bytes": 7566
+        },
+        {
+          "src": "/img/figures/blog/form-119-explained-cover-480.d3f0289fd9fb.webp",
+          "type": "image/webp",
+          "width": 480,
+          "height": 252,
+          "bytes": 11426
+        },
+        {
+          "src": "/img/figures/blog/form-119-explained-cover-800.c3fa36fd4f39.avif",
+          "type": "image/avif",
+          "width": 800,
+          "height": 420,
+          "bytes": 12798
+        },
+        {
+          "src": "/img/figures/blog/form-119-explained-cover-800.d6b6e21e1ccd.webp",
+          "type": "image/webp",
+          "width": 800,
+          "height": 420,
+          "bytes": 20420
+        },
+        {
+          "src": "/img/figures/blog/form-119-explained-cover-1200.c302b26990a4.avif",
+          "type": "image/avif",
+          "width": 1200,
+          "height": 630,
+          "bytes": 16143
+        },
+        {
+          "src": "/img/figures/blog/form-119-explained-cover-1200.c84fe594e4e5.webp",
+          "type": "image/webp",
+          "width": 1200,
+          "height": 630,
+          "bytes": 32312
+        }
+      ]
+    }
+  ]
+}

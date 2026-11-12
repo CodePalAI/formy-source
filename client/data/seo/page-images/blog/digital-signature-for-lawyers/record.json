@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "path": "/blog/digital-signature-for-lawyers",
+  "inputs": {
+    "content": "e3f423db84a5",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/blog/digital-signature-for-lawyers.d8b2a9685721.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 63345,
+    "sourceType": "composite",
+    "alt": "עורכי דין: בדיקת התאמה לפני החתמת לקוחות. מדריך בבלוג של Formy, עם צילום מסך של הגדרות השליחה והתגובות, עם המתג הפעיל לצירוף תעודת השלמת חתימה אלקטרונית."
+  },
+  "figures": [
+    {
+      "id": "cover",
+      "alt": "עורכי דין: בדיקת התאמה לפני החתמת לקוחות. מדריך בבלוג של Formy, עם צילום מסך של הגדרות השליחה והתגובות, עם המתג הפעיל לצירוף תעודת השלמת חתימה אלקטרונית.",
+      "width": 1200,
+      "height": 630,
+      "sourceType": "composite",
+      "files": [
+        {
+          "src": "/img/figures/blog/digital-signature-for-lawyers-cover-480.0e9951acd72a.avif",
+          "type": "image/avif",
+          "width": 480,
+          "height": 252,
+          "bytes": 7719
+        },
+        {
+          "src": "/img/figures/blog/digital-signature-for-lawyers-cover-480.f0437aaf1343.webp",
+          "type": "image/webp",
+          "width": 480,
+          "height": 252,
+          "bytes": 11926
+        },
+        {
+          "src": "/img/figures/blog/digital-signature-for-lawyers-cover-800.f2ff51e9c0a8.avif",
+          "type": "image/avif",
+          "width": 800,
+          "height": 420,
+          "bytes": 13966
+        },
+        {
+          "src": "/img/figures/blog/digital-signature-for-lawyers-cover-800.f8d925fcfb07.webp",
+          "type": "image/webp",
+          "width": 800,
+          "height": 420,
+          "bytes": 21760
+        },
+        {
+          "src": "/img/figures/blog/digital-signature-for-lawyers-cover-1200.86733077b05a.avif",
+          "type": "image/avif",
+          "width": 1200,
+          "height": 630,
+          "bytes": 20353
+        },
+        {
+          "src": "/img/figures/blog/digital-signature-for-lawyers-cover-1200.72b26bf181f0.webp",
+          "type": "image/webp",
+          "width": 1200,
+          "height": 630,
+          "bytes": 34398
+        }
+      ]
+    }
+  ]
+}

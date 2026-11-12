@@ -1,0 +1,356 @@
+---
+title: WhatsApp & SMS Setup
+description: Deliver signing requests over the channel your recipients actually read
+---
+
+Saving a contact's phone number and sending a message are separate operations.
+You can save mobile and landline numbers even when messaging is disabled.
+Contacts still require an email address.
+
+With a configured provider, Formy can send signing invitations, reminders and
+verification codes over WhatsApp or SMS. Saving a phone number does not enable
+these channels, connect a WhatsApp account or send anything automatically.
+
+For Formy's current **Micropay SMS + direct Meta WhatsApp** rollout, follow
+the [direct Meta onboarding guide](/configuration/direct-meta-whatsapp-onboarding).
+It includes the new sender setup, independent channel switches, credential
+installation, templates, consented pilot and signed callbacks. The GREEN-API
+and Twilio sections below remain references for existing installations.
+
+<Note>
+  An invitation email is always sent, regardless of the chosen channel.
+  A WhatsApp message is a notification:
+  it can be deleted, or arrive on a handset the recipient has since replaced.
+  The email is the durable copy of a signing invitation. Verification codes
+  can use the selected phone channel and fall back to email when it is
+  unavailable. Choosing WhatsApp for invitations never removes the email copy.
+</Note>
+
+## Enterprise contract exclusions
+
+An active new-style contract (`readiness_version >= 1`), including its grace period, can explicitly exclude SMS
+or WhatsApp delivery with `features.sms: false` or `features.whatsapp: false`.
+That exclusion takes precedence over a workspace pilot, installation-wide
+rollout, the plan tier and recipient consent. It applies to invitations,
+reminders, verification codes, bulk sends and submission notifications, before
+calling a provider or charging a message. Workspace capabilities and the AI
+assistant reflect the same restrictions.
+
+Legacy contracts retain their existing rollout behavior, even when a stored
+channel value is false; deployment does not introduce a new deny for them.
+Missing or null new-style feature values do not introduce an exclusion. An
+explicitly purchased `true` channel still requires provider configuration,
+rollout admission or a contract grant, recipient permission where required,
+and available quota. A `messages` quota of `0` is an empty pool, not unlimited.
+Email delivery remains available. These restrictions do not remove saved
+contact numbers or the option to contact Formy support through WhatsApp.
+
+## Default: nothing is sent
+
+Like the email driver, messaging defaults to `log`. A fresh install exercises
+the whole path and writes the message it *would* have sent to the log, with the
+phone number masked. Nothing leaves the building and no credentials are needed.
+This driver simulates success for development; it is not proof of delivery.
+The public feature flags report both phone channels as unavailable.
+Verification codes fall back to email instead of simulating a phone delivery.
+
+```bash
+FORMY_MESSAGING_DRIVER=log   # default
+```
+
+Use `FORMY_MESSAGING_DRIVER=null` when you want messaging disabled rather than
+simulated. The signing editor warns that requests will go out by email only.
+Do not interpret a plan's messaging allowance as provider activation.
+
+## Existing WhatsApp installations with GREEN-API
+
+The existing `green_api` driver sends WhatsApp text through a linked WhatsApp
+account. It does not send SMS, and it does not require Twilio credentials or
+Twilio message templates, including for verification codes.
+
+<Steps>
+  <Step title="Create a sender instance">
+    Register in the [GREEN-API console](https://console.green-api.com), verify
+    your email and create an instance on a suitable plan. Use a Formy-owned
+    sending account, separate from your customers' recipient numbers.
+  </Step>
+  <Step title="Link the WhatsApp account">
+    Open the instance's QR code. In the sender's WhatsApp or WhatsApp Business
+    mobile app, choose **Linked Devices** and **Link a device**, then scan it.
+    Follow the [official account setup](https://green-api.com/en/docs/before-start/)
+    and wait for the instance state to become `authorized`.
+  </Step>
+  <Step title="Prepare the server-side configuration">
+    Copy the instance's `apiUrl`, `idInstance` and `apiTokenInstance` into the
+    matching configuration below. Store the token in your secret manager,
+    not in source control or a browser-visible environment variable.
+  </Step>
+</Steps>
+
+Configure the sender instance's values on the API and queue workers:
+
+```bash
+FORMY_MESSAGING_DRIVER=green_api
+GREEN_API_URL=https://your-instance-host.api.greenapi.com
+GREEN_API_INSTANCE_ID=your-instance-id
+GREEN_API_TOKEN=your-instance-token
+GREEN_API_TIMEOUT_SECONDS=10
+```
+
+Copy the API URL and credentials from your own instance rather than reusing
+another application's sender or credentials. The linked account is Formy's
+sender; a contact's business landline is a recipient, not an account you need
+to link as the sender.
+
+<Warning>
+  The token is part of the provider request URL. Keep it in your deployment's
+  secret store, never in client configuration, screenshots or logs. A linked
+  WhatsApp account is subject to WhatsApp's account limits and anti-abuse
+  enforcement.
+</Warning>
+
+The driver posts text to `sendMessage` using a recipient chat ID such as
+`97286304506@c.us`. A returned `idMessage` means the provider accepted the
+message, not that the recipient read it. Formy does not send PDF attachments
+through this driver. `GREEN_API_MEDIA_URL` is reserved for media support and
+is not required for the current text-only path.
+
+The legacy `FORMY_MESSAGING_DRIVER` selection is deployment-wide. Selecting
+`green_api` enables only WhatsApp; per-channel driver overrides can now route
+SMS separately. Merely adding
+environment values to a secret store is not enough: your deployment must inject
+them into both the API and queue-worker containers.
+
+### Authorization and delivery status
+
+Check [GetStateInstance](https://green-api.com/en/docs/api/account/GetStateInstance/)
+before enabling the sender. Nonblank credentials alone do not establish that
+the account is linked: the state can be `notAuthorized`, `starting`, `blocked`
+or `suspended`.
+
+GREEN-API can accept a message into its queue while waiting for authorization.
+That message can arrive after a verification code expires. The current Formy
+driver checks credentials and the send response, not live account state.
+An authorization/readiness gate is required before an unattended OTP rollout.
+
+For actual delivery tracking, implement an authenticated webhook endpoint for
+[outgoing message statuses](https://green-api.com/en/docs/api/receiving/notifications-format/outgoing-message/OutgoingMessageStatus/).
+Correlate events by `idMessage`; distinguish `sent`, `delivered`, `read`,
+`failed` and `noAccount`. Configure `webhookUrlToken` and validate it according
+to the [webhook endpoint documentation](https://green-api.com/en/docs/api/receiving/technology-webhook-endpoint/).
+Formy does not currently consume these events.
+
+## SMS with Micropay
+
+Micropay is the non-Twilio SMS integration. Its ordinary SMS API can
+carry Formy's own signing links and verification-code text; adopting it does
+not require moving code generation or identity verification to the provider.
+
+<Warning>
+  Installing a token does not activate SMS. Use the independent
+  `FORMY_SMS_DRIVER=micropay` selector, verified sender configuration,
+  recipient permission records, either a pilot workspace allowlist or the
+  explicit `FORMY_SMS_ALL_WORKSPACES` authorization, and the
+  `FORMY_SMS_ENABLED` switch. Unknown driver names now fail explicitly rather
+  than resolving to the log simulator.
+</Warning>
+
+<Steps>
+  <Step title="Create and fund the SMS account">
+    Use [Micropay signup](https://www.micropay.co.il/_register.php?get=1&utm_mp=mp_site)
+    and complete telephone verification. Review the
+    [current SMS packages](https://site.micropay.co.il/pricing.php) and arrange
+    the balance needed for your rollout. Registration alone does not establish
+    a production sending allowance.
+  </Step>
+  <Step title="Create a scoped API token">
+    Open **ניהול חשבון ותתי מנהלים**, then **טוקנים לממשקים**, create a token
+    and enable **שירותי סמס**. Follow
+    [Micropay's authentication instructions](https://site.micropay.co.il/api/auth.php).
+    The ordinary SMS path does not need telephony permissions, an API username
+    or a password in addition to this token.
+  </Step>
+  <Step title="Approve the sender">
+    Request approval for the textual sender `Formy`. Confirm the exact
+    brand-approval process with [Micropay support](https://site.micropay.co.il/contact.php);
+    do not assume an unapproved sender falls back to a working default.
+    If you choose a numeric sender, verify a number you control through the
+    [sender verification process](https://site.micropay.co.il/api/sender-verify.php).
+    A recipient's business landline is not your sender credential.
+  </Step>
+  <Step title="Install the server-side token">
+    Store the API token in your secret manager and supply it to Laravel as
+    `MICROPAY_API_TOKEN`. Keep the approved sender identity for the transport
+    setup. Do not paste the token into chat, frontend configuration or
+    deployment logs. Installing the token does not activate SMS.
+  </Step>
+</Steps>
+
+### Credential installation on Formy's managed deployment
+
+The token is the `MICROPAY_API_TOKEN` key of the `formy/prod/app` secret in
+AWS Secrets Manager; Terraform never manages its value. Populate it privately
+with `python3 scripts/secrets/app_secret.py set MICROPAY_API_TOKEN`, then set
+the GitHub repository variable `MICROPAY_CREDENTIALS_ENABLED=true` and deploy.
+The workflow refuses to deploy while the key is missing or empty.
+
+The shared Laravel configuration injects `MICROPAY_API_TOKEN` into the API,
+queue workers and scheduler, with the execution role granted access to that
+secret. Laravel reads it as `messaging.micropay.api_token`.
+The token is not included in the Nuxt task, browser configuration or source
+images. For rotation, replace the key's value privately with `app_secret.py set` and
+redeploy the Laravel tasks so they load the new version.
+
+This switch only installs credentials. It does not change
+`FORMY_MESSAGING_DRIVER`, enable a channel, or send a message. The Micropay
+sender, recipient permission and rollout readiness gates still apply before SMS
+activation. `FORMY_SMS_ALL_WORKSPACES=true` opens SMS to eligible paid workspaces,
+not Free, and does not change quotas or open WhatsApp.
+Keep the provider token restricted to SMS and the production outbound IP.
+
+### Implementation and readiness
+
+| Area | Current behavior |
+|---|---|
+| SMS adapter | JSON `POST` to Micropay with `token`, `from`, `msg` and string `list`; requires application-level `status: 1`, `message: "OK"` and a positive numeric `data.taskId`. |
+| Channel routing | Independent `FORMY_SMS_DRIVER=micropay` and `FORMY_WHATSAPP_DRIVER=meta_cloud`, with separate enablement. Legacy global driver configuration remains supported. |
+| Phone formatting | E.164 stays in Formy's database; the Micropay adapter converts Israeli recipients to national digits. Landlines remain WhatsApp-only. |
+| Safe readiness | Per-channel feature flags, approved sender gates, consent, authorized rollout, quotas and hourly caps; email remains the fallback. All-workspaces SMS still excludes Free; WhatsApp retains its separate pilot allowlist. |
+| Production deployment | Credential injection switches remain separate from `FORMY_SMS_ENABLED` and `FORMY_WHATSAPP_ENABLED`; Meta imports existing secret containers and guards their values. |
+| Failure handling | Definitive rejections fail/refund; ambiguous outcomes stay unknown and are not automatically retried. Tokens, codes and full recipient numbers stay out of provider logs. |
+
+Follow the [Micropay SMS contract](https://site.micropay.co.il/api/send-sms.php)
+and [JSON conventions](https://site.micropay.co.il/api/conventions.php), rather
+than using the provider's separate managed-OTP endpoint. Hebrew SMS length
+affects charges; Formy's message-count allowance is not a quote for the
+provider's final bill.
+
+### Controlled activation order
+
+Deploy the disabled wiring first. Populate the
+existing secret containers privately, confirm sender approval/account authorization,
+then enable only the configured channels and redeploy every sending process.
+
+Use authorized test recipients to confirm actual arrival of a Hebrew SMS,
+a WhatsApp signing link and an unexpired verification code before opening the
+pilot to customers. Do not use a customer's contact as a test destination
+without permission.
+
+Micropay can later report final status through its
+[delivery-report webhook](https://site.micropay.co.il/api/webhook-dlr.php).
+Its JSON callback correlates `msgid` with the send's `taskId`, plus the recipient
+`phone`, and reports `ok` or `nd`. Implement and secure that receiver before
+configuring the callback; Formy has no Micropay delivery-report endpoint today.
+
+## Existing Twilio installations
+
+This section is a reference for installations already using the Twilio driver.
+It is not required for GREEN-API.
+
+Twilio covers both SMS and WhatsApp from one account and works in Israel.
+
+```bash
+FORMY_MESSAGING_DRIVER=twilio
+
+TWILIO_ACCOUNT_SID=ACxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+TWILIO_AUTH_TOKEN=your-auth-token
+
+# SMS sender: an E.164 number, or an alphanumeric sender ID where permitted.
+TWILIO_SMS_FROM=+972500000000
+
+# WhatsApp sender in E.164, WITHOUT the "whatsapp:" prefix — Formy adds it.
+TWILIO_WHATSAPP_FROM=+972500000000
+
+# Required for business-initiated WhatsApp (see below).
+TWILIO_WHATSAPP_TEMPLATE_SID=HXxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+```
+
+<Warning>
+  Do not include the `whatsapp:` prefix in `TWILIO_WHATSAPP_FROM`. It is the
+  most common setup mistake, produces `whatsapp:whatsapp:+972…`, and fails with
+  an error that never mentions the duplication. Formy strips a stray prefix
+  defensively, but the config is clearer without it.
+</Warning>
+
+### WhatsApp needs an approved template
+
+WhatsApp only allows freeform messages inside a 24-hour window opened by the
+recipient. A signing invitation is always business-initiated, so it always
+needs a pre-approved template. Without one Twilio rejects the send with error
+`63016`.
+
+Create the template in the Twilio console with four ordered variables:
+
+| Variable | Contents |
+|---|---|
+| `{{1}}` | Recipient name |
+| `{{2}}` | Document name |
+| `{{3}}` | Sender name |
+| `{{4}}` | Signing link |
+
+Submit it for approval in Hebrew and English if you serve both.
+For verification codes, configure `TWILIO_WHATSAPP_OTP_TEMPLATE_SID` with a
+separate authentication-category template. Without it, Twilio verification
+codes fall back to email; this restriction does not apply to GREEN-API.
+
+## Verifying it works
+
+The `/content/feature-flags` endpoint reports what the running deployment can
+actually do:
+
+```json
+{ "messaging": { "sms": false, "whatsapp": true, "provider": "green_api" } }
+```
+
+The signing builder reads the same payload. If a channel shows "not configured
+yet" in the editor, that response is the thing to check — the editor is not
+guessing. These flags report configuration, not a live provider health check.
+Confirm the sender is connected and use an authorized test recipient to
+establish that messages actually arrive before promising delivery to customers.
+
+The form's WhatsApp share button is separate again: it opens the user's own
+WhatsApp with a prefilled message. That manual share action does not use these
+providers or prove that automated messaging is configured.
+
+## Other providers
+
+`FORMY_MESSAGING_DRIVER=null` disables messaging entirely and reports the
+channels as unavailable. The editor lets you save the channel with a
+configuration warning, and every send falls back to email.
+
+To add a different provider, implement
+`App\Services\Messaging\Contracts\MessagingProvider` and register it in
+`MessageDispatcher::resolveProvider()`. The contract is three methods;
+`GreenApiProvider` demonstrates the WhatsApp-only implementation.
+
+## Spend protection
+
+Messaging is capped per workspace per hour, separately from and much more
+tightly than the email invitation cap:
+
+```bash
+FORMY_MESSAGING_MAX_PER_WORKSPACE_PER_HOUR=100   # default
+```
+
+This exists because a public form whose signing step takes its recipient from a
+form answer lets a stranger choose who you pay to message. Reaching the cap
+stops further messages for that hour; it does not break the signing round,
+which continues over email.
+
+## Phone numbers
+
+Numbers are stored in E.164 and parsed leniently on input: `052-234-5678`,
+`0522345678`, `+972-52-234-5678` and a number pasted out of a Hebrew document
+complete with invisible direction marks all resolve to the same thing.
+
+Landlines are accepted when creating, editing and importing contacts.
+`08-6304506`, `086304506` and `+97286304506` all store as `+97286304506`.
+You do not need to supply a private mobile number instead.
+
+SMS delivery still requires a mobile-capable number. A WhatsApp recipient can
+use a landline if that number has an active WhatsApp account. Parsing a number
+does not check whether that account exists.
+
+A fixed landline is rejected when configuring an SMS signing step. If a
+landline reaches an SMS delivery or verification-code path later, Formy uses
+email instead of attempting SMS. WhatsApp steps retain the landline.

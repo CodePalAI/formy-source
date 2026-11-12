@@ -1,0 +1,26 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/compare/easydo",
+    "cover": false,
+    "entry": {
+      "kicker": "השוואה",
+      "headline": "Formy מול EasyDo",
+      "sub": "שליחות מול מסמכים חתומים, תבניות, טפסים ומתי להישאר עם EasyDo"
+    },
+    "names": []
+  },
+  "drawn": {
+    "kicker": "השוואה",
+    "headline": "Formy מול EasyDo",
+    "sub": "שליחות מול מסמכים חתומים, תבניות, טפסים ומתי להישאר עם EasyDo"
+  },
+  "lines": {
+    "headline": [
+      "Formy מול EasyDo"
+    ],
+    "sub": [
+      "שליחות מול מסמכים חתומים, תבניות, טפסים ומתי להישאר עם EasyDo"
+    ]
+  }
+}

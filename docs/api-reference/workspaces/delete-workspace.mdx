@@ -1,0 +1,42 @@
+---
+openapi: delete /open/workspaces/{workspaceId}
+---
+
+# Delete Workspace
+
+Permanently remove a workspace. This operation is irreversible and will remove all associated forms, submissions, and settings.
+
+## Authentication & Scope
+
+Requires a signed-in session as an **admin** of the workspace. **Personal Access Tokens cannot call this endpoint**: deleting a workspace cascades to every form and response in it, so `api/config/sanctum-routes.php` leaves it out and a token gets `404`, whatever its abilities.
+
+<Note>
+  Corrected on 2026-10-17 (SEO #32) against `api/config/sanctum-routes.php`; the public reference is [formy.co.il/developers/api](https://formy.co.il/developers/api#abilities). This page used to say a token with `workspaces-write` could call it.
+</Note>
+
+## Request
+
+```http
+DELETE /open/workspaces/{workspaceId} HTTP/1.1
+Host: formy.co.il
+Authorization: Bearer <token>
+```
+
+### Path Parameters
+
+| Parameter   | Type   | Description                                |
+|-------------|--------|--------------------------------------------|
+| workspaceId | number | ID of the workspace to delete.             |
+
+## Response
+
+`200 OK` – Confirmation message and the ID of the deleted workspace.
+
+```json
+{
+  "message": "Workspace deleted.",
+  "workspace_id": 12
+}
+```
+
+`403 Forbidden` – The token lacks `workspaces-write` or you lack permission.

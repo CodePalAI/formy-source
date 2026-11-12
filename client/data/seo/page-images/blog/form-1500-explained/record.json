@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "path": "/blog/form-1500-explained",
+  "inputs": {
+    "content": "a2b7494110d7",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/blog/form-1500-explained.7b94c7504bd4.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 49163,
+    "sourceType": "digitalCreation",
+    "alt": "טופס 1500: איך מגישים תביעה לדמי אבטלה. בטופס המקוון, בטופס המשולב עם הרישום לשירות התעסוקה או בטופס ידני. מדריך בבלוג של Formy."
+  },
+  "figures": [
+    {
+      "id": "cover",
+      "alt": "טופס 1500: איך מגישים תביעה לדמי אבטלה. בטופס המקוון, בטופס המשולב עם הרישום לשירות התעסוקה או בטופס ידני. מדריך בבלוג של Formy.",
+      "width": 1200,
+      "height": 630,
+      "sourceType": "digitalCreation",
+      "files": [
+        {
+          "src": "/img/figures/blog/form-1500-explained-cover-480.3bcd6a7bceb4.avif",
+          "type": "image/avif",
+          "width": 480,
+          "height": 252,
+          "bytes": 6824
+        },
+        {
+          "src": "/img/figures/blog/form-1500-explained-cover-480.232571e1f027.webp",
+          "type": "image/webp",
+          "width": 480,
+          "height": 252,
+          "bytes": 11518
+        },
+        {
+          "src": "/img/figures/blog/form-1500-explained-cover-800.4c25beb21dde.avif",
+          "type": "image/avif",
+          "width": 800,
+          "height": 420,
+          "bytes": 10512
+        },
+        {
+          "src": "/img/figures/blog/form-1500-explained-cover-800.d0ea0cb01271.webp",
+          "type": "image/webp",
+          "width": 800,
+          "height": 420,
+          "bytes": 19684
+        },
+        {
+          "src": "/img/figures/blog/form-1500-explained-cover-1200.9987ed32ac9f.avif",
+          "type": "image/avif",
+          "width": 1200,
+          "height": 630,
+          "bytes": 12872
+        },
+        {
+          "src": "/img/figures/blog/form-1500-explained-cover-1200.4e9c5b96622b.webp",
+          "type": "image/webp",
+          "width": 1200,
+          "height": 630,
+          "bytes": 30086
+        }
+      ]
+    }
+  ]
+}

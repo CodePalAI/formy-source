@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/developers/embed",
+  "inputs": {
+    "content": "2289e701690d",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/developers/embed.4471c03f30b2.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 47198,
+    "sourceType": "digitalCreation",
+    "alt": "Embed a form with the JavaScript SDK. Formy developer docs, with two SDK calls that move the embedded form to its next page and submit it."
+  },
+  "figures": []
+}
