@@ -1,0 +1,59 @@
+{
+  "name": "Formy: send a document for signature on every new submission",
+  "type": "SHARED",
+  "summary": "",
+  "description": "When a Formy form receives a new submission, send another Formy form to the submitter for signature, with answers already filled in.",
+  "tags": [],
+  "blogUrl": "",
+  "metadata": {},
+  "author": "Formy",
+  "categories": [],
+  "pieces": [
+    "@formy-il/piece-formy"
+  ],
+  "flows": [
+    {
+      "displayName": "Formy: send a document for signature on every new submission",
+      "trigger": {
+        "name": "trigger",
+        "valid": true,
+        "displayName": "New Submission",
+        "nextAction": {
+          "name": "step_1",
+          "type": "PIECE",
+          "valid": true,
+          "settings": {
+            "input": {
+              "auth": "{{connections['formy']}}",
+              "workspace": null,
+              "form": null,
+              "signerEmail": "{{trigger.output.answers['Email']}}",
+              "answers": {}
+            },
+            "pieceName": "@formy-il/piece-formy",
+            "actionName": "create_signing_request",
+            "pieceVersion": "0.1.0",
+            "propertySettings": {}
+          },
+          "displayName": "Create Signing Request",
+          "lastUpdatedDate": "2026-10-18T19:42:04.514Z"
+        },
+        "lastUpdatedDate": "2026-10-18T19:42:04.514Z",
+        "type": "PIECE_TRIGGER",
+        "settings": {
+          "propertySettings": {},
+          "pieceName": "@formy-il/piece-formy",
+          "pieceVersion": "0.1.0",
+          "triggerName": "new_submission",
+          "input": {
+            "auth": "{{connections['formy']}}",
+            "workspace": null,
+            "form": null
+          }
+        }
+      },
+      "schemaVersion": "27",
+      "valid": false
+    }
+  ]
+}

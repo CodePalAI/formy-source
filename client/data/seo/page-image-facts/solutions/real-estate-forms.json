@@ -1,0 +1,33 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/solutions/real-estate-forms",
+    "cover": false,
+    "entry": {
+      "kicker": "נדל״ן ותיווך",
+      "headline": "מהפנייה לנכס ועד פרוטוקול המסירה",
+      "visual": {
+        "phones": [
+          "/templates/property-listing-intake-form-template",
+          "/templates/client-inquiry-service-request-form-template",
+          "/templates/rental-property-condition-inspection-form-template"
+        ]
+      }
+    },
+    "names": [
+      "קליטת פרטי נכס",
+      "טופס פניית לקוח ובקשת שירות",
+      "בדיקת מצב נכס"
+    ]
+  },
+  "drawn": {
+    "kicker": "נדל״ן ותיווך",
+    "headline": "מהפנייה לנכס ועד פרוטוקול המסירה"
+  },
+  "lines": {
+    "headline": [
+      "מהפנייה לנכס",
+      "ועד פרוטוקול המסירה"
+    ]
+  }
+}

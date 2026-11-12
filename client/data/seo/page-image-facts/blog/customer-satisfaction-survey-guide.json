@@ -1,0 +1,27 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/blog/customer-satisfaction-survey-guide",
+    "cover": true,
+    "entry": {
+      "kicker": "סקרים",
+      "headline": "איך מודדים שביעות רצון לקוחות",
+      "visual": {
+        "phone": "/templates/customer-feedback-and-survey-form-template"
+      }
+    },
+    "names": [
+      "טופס משוב לקוחות וסקר שביעות רצון"
+    ]
+  },
+  "drawn": {
+    "kicker": "סקרים",
+    "headline": "איך מודדים שביעות רצון לקוחות"
+  },
+  "lines": {
+    "headline": [
+      "איך מודדים",
+      "שביעות רצון לקוחות"
+    ]
+  }
+}

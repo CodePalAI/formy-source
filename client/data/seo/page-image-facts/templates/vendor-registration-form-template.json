@@ -1,0 +1,29 @@
+{
+  "facts": {
+    "name": "תבנית לטופס פתיחת ספק חדש",
+    "government": false,
+    "withShot": true,
+    "form": {
+      "title": "פתיחת ספק חדש ב[שם הארגון]",
+      "formTitle": "טופס פתיחת ספק חדש",
+      "labels": [
+        "שם העסק הרשום",
+        "שם מסחרי",
+        "סוג העסק"
+      ],
+      "titleBelowField": false,
+      "introShare": 0.32,
+      "fieldCount": 2,
+      "multiPage": false
+    }
+  },
+  "drawn": {
+    "kicker": "תבנית טופס",
+    "headline": "טופס פתיחת ספק חדש"
+  },
+  "lines": {
+    "headline": [
+      "טופס פתיחת ספק חדש"
+    ]
+  }
+}

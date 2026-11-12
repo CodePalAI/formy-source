@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "path": "/templates/training-and-development-needs-assessment-form-template",
+  "inputs": {
+    "content": "ede6843897c1",
+    "page": "176961287131",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/templates/training-and-development-needs-assessment-form-template.061389e616a4.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 59595,
+    "sourceType": "composite",
+    "alt": "טופס מיפוי צרכי הדרכה ופיתוח. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון.",
+    "previous": [
+      {
+        "src": "/img/og/templates/training-and-development-needs-assessment-form-template.173ca40282ca.jpg",
+        "bytes": 59620,
+        "until": "2027-05-08"
+      }
+    ]
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "טופס מיפוי צרכי הדרכה ופיתוח, עם השדות שם העובד, מספר עובד, מחלקה, תפקיד ועוד",
+      "caption": "כך נראה \"טופס מיפוי צרכי הדרכה ופיתוח\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/training-and-development-needs-assessment-form-template-phone-390.9405397dfba3.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 12783
+        },
+        {
+          "src": "/img/figures/templates/training-and-development-needs-assessment-form-template-phone-390.5b4baf9ef07d.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 20574
+        },
+        {
+          "src": "/img/figures/templates/training-and-development-needs-assessment-form-template-phone-780.0dcf18ede5b0.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 20578
+        },
+        {
+          "src": "/img/figures/templates/training-and-development-needs-assessment-form-template-phone-780.e2c9b9ab1c62.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 40460
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "path": "/blog/form-106-explained",
+  "inputs": {
+    "content": "4cfc818db12a",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/blog/form-106-explained.bd26cce83cc0.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 46110,
+    "sourceType": "digitalCreation",
+    "alt": "טופס 106: מה כתוב בו ואיך מוציאים אותו. האישור השנתי על משכורת וניכוי מס, שהמעסיק מוסר עד 31 במרץ. מדריך בבלוג של Formy."
+  },
+  "figures": [
+    {
+      "id": "cover",
+      "alt": "טופס 106: מה כתוב בו ואיך מוציאים אותו. האישור השנתי על משכורת וניכוי מס, שהמעסיק מוסר עד 31 במרץ. מדריך בבלוג של Formy.",
+      "width": 1200,
+      "height": 630,
+      "sourceType": "digitalCreation",
+      "files": [
+        {
+          "src": "/img/figures/blog/form-106-explained-cover-480.7480b8563198.avif",
+          "type": "image/avif",
+          "width": 480,
+          "height": 252,
+          "bytes": 6262
+        },
+        {
+          "src": "/img/figures/blog/form-106-explained-cover-480.d81feb0b7a22.webp",
+          "type": "image/webp",
+          "width": 480,
+          "height": 252,
+          "bytes": 10792
+        },
+        {
+          "src": "/img/figures/blog/form-106-explained-cover-800.2e888d6adf5b.avif",
+          "type": "image/avif",
+          "width": 800,
+          "height": 420,
+          "bytes": 10234
+        },
+        {
+          "src": "/img/figures/blog/form-106-explained-cover-800.40f222c4a17f.webp",
+          "type": "image/webp",
+          "width": 800,
+          "height": 420,
+          "bytes": 18178
+        },
+        {
+          "src": "/img/figures/blog/form-106-explained-cover-1200.8fada59c3b85.avif",
+          "type": "image/avif",
+          "width": 1200,
+          "height": 630,
+          "bytes": 12035
+        },
+        {
+          "src": "/img/figures/blog/form-106-explained-cover-1200.4cd6b99c266a.webp",
+          "type": "image/webp",
+          "width": 1200,
+          "height": 630,
+          "bytes": 28586
+        }
+      ]
+    }
+  ]
+}

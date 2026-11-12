@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "path": "/templates/employee-equipment-handover-form-template",
+  "inputs": {
+    "content": "a3c02bb0cdfb",
+    "page": "d452e882323d",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/templates/employee-equipment-handover-form-template.0d6e30c97d21.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 64379,
+    "sourceType": "composite",
+    "alt": "טופס מסירת ציוד לעובד והחזרתו. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון."
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "טופס מסירת ציוד לעובד והחזרתו, עם השדות סוג הפעולה, אסמכתת הציוד או ההעברה, שם העובד, מספר עובד ועוד",
+      "caption": "כך נראה \"טופס מסירת ציוד לעובד והחזרתו\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/employee-equipment-handover-form-template-phone-390.e488e2f35d02.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 14502
+        },
+        {
+          "src": "/img/figures/templates/employee-equipment-handover-form-template-phone-390.52d014da4ac8.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 22374
+        },
+        {
+          "src": "/img/figures/templates/employee-equipment-handover-form-template-phone-780.a61ea89de257.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 25211
+        },
+        {
+          "src": "/img/figures/templates/employee-equipment-handover-form-template-phone-780.f4ea83bf851f.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 47010
+        }
+      ]
+    }
+  ]
+}

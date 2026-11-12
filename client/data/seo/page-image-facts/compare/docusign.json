@@ -1,0 +1,27 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/compare/docusign",
+    "cover": false,
+    "entry": {
+      "kicker": "השוואה",
+      "headline": "Formy מול DocuSign",
+      "sub": "איך כל אחת מתמחרת: משתמשים, מעטפות, מטבע, ומתי DocuSign מתאימה יותר"
+    },
+    "names": []
+  },
+  "drawn": {
+    "kicker": "השוואה",
+    "headline": "Formy מול DocuSign",
+    "sub": "איך כל אחת מתמחרת: משתמשים, מעטפות, מטבע, ומתי DocuSign מתאימה יותר"
+  },
+  "lines": {
+    "headline": [
+      "Formy מול DocuSign"
+    ],
+    "sub": [
+      "איך כל אחת מתמחרת: משתמשים, מעטפות,",
+      "מטבע, ומתי DocuSign מתאימה יותר"
+    ]
+  }
+}

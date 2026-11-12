@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/authors/tomer-gal",
+  "inputs": {
+    "content": "f60dd066c731",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/authors/tomer-gal.4c14e0a8ede9.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 33373,
+    "sourceType": "digitalCreation",
+    "alt": "תומר גל. שותף מייסד ו-CTO ב-Formy, כותב המדריכים וההשוואות באתר. עמוד הכותב באתר של Formy."
+  },
+  "figures": []
+}

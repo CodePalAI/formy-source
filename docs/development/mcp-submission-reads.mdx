@@ -1,0 +1,259 @@
+---
+title: "Scoped MCP submission reads"
+description: "Authorized PostgreSQL submission pages, historical details and exact response summaries, with explicit resource and disclosure boundaries."
+---
+
+This module implements three real operations: `submissions.query`,
+`submissions.detail`, and `submissions.analytics`. They run through the existing
+OAuth authority, immutable runtime registry, original-argument validator and
+safe result contracts. They are not production route registration, exports,
+artifact retrieval, traffic analytics or complete production MCP.
+
+## Compose the qualified runtime
+
+You need PostgreSQL 16 or later, the real persisted `definition_revision`
+migration, the qualified OAuth/read runtime and genuine native read scopes.
+Unsupported database engines fail closed; SQLite is not an approximate
+submission execution backend.
+
+Bind the canonical `OperationRegistry`, `OperationSchemaRegistry`, and a
+dedicated `CursorCodec` before the single runtime registration. Then supply
+the module as additional adapters in your protected composition:
+
+```php
+use App\Service\Mcp\Runtime\McpRuntimeRegistration;
+use App\Service\Mcp\Submissions\SubmissionReadModule;
+
+McpRuntimeRegistration::register($app, SubmissionReadModule::adapters($app));
+```
+
+Do not register the seven-read runtime first and then register again. Combine
+qualified extra modules in that one call. The adapters retain no actor,
+credential, request, model, query or result. An executable schema alone does
+not make an operation discoverable.
+
+The default-off [guarded resource installation](/development/mcp-read-runtime#guarded-installation)
+now performs this composition after real OAuth authentication. It binds
+`SubmissionReadBudget` from the strictly bounded `mcp.formy.submissions`
+configuration. Its native `--suite=resource` test uses the actual provider route,
+not the module qualification fixture's manual route.
+
+Without a dedicated cursor key, `submissions.query` is omitted and unknown-tool
+calls are rejected; detail remains independently available and summary has no
+cursor dependency, but still requires its native capability. There is no
+`APP_KEY` fallback in that low-level module API. The installed resource is
+stricter: a missing cursor secret rejects the whole bootstrap, not just the
+paginated tool. Resource enablement and real-client qualification remain
+separate release gates.
+
+## Authority and existing plan rules
+
+Every read requires a freshly validated credential, current workspace membership,
+the existing form-view policy, exact consent/token-scope intersections and a
+locked current form revision. Readonly members retain their existing read
+permission; membership removal and connection revocation invalidate access.
+Unselected tenants, forms and foreign submission IDs remain concealed.
+
+Use `submissions.read` for query/detail and `submissions.aggregate` for summary.
+Every returned, filtered, ordered, grouped or field-counted response field also
+requires `data.sensitive.read`. That requirement applies even to zero matches:
+labels, caller flags and empty results do not declassify respondent data.
+Secret-input/password values are never readable.
+
+Resolve the complete referenced field set from authoritative current/removed
+definitions. A repeater child requires its own consent and the explicit parent
+descriptor; a parent never grants every child. Missing field selections are
+not wildcards.
+
+Response summary uses `PlanPolicy::assertCanViewResponseSummary`, which is
+available on every plan, not the separate paid traffic-analytics feature.
+Explicit `partial` query/summary filters retain the existing
+`partial_submissions` entitlement. Those predicates run inside the genuine
+`WorkspaceRead` scope acquired by the common authority entry, including after
+warmed billing/feature-flag caches change. `McpLiveEntitlements::refresh()`
+requires that active scope and returns its fresh workspace; cache invalidation
+alone is no longer accepted.
+
+Completed query is source-qualified plan-independent. Detail has no `status`
+input and can read an already-collected completed or partial record without a
+new plan gate, including after downgrade. Neither path acquires unnecessary
+billable-owner or native policy roots. Response summary always reads the native
+`response_summary` predicate, even when it is enabled for every plan.
+
+All compiled native capabilities remain unavailable at generation zero. The
+protected dispatcher currently rejects partial query as `operation_unavailable`,
+and fixed summary/history tools are omitted. This is an implementation-readiness
+gate, not a new paid-plan limit. Internal real-root qualification is distinct from
+permission to expose these variants. The immutable capability is not replaced
+with a test flag, fake scope or a profile inferred from caller input.
+
+## Query and detail contracts
+
+| Input | Meaning |
+| --- | --- |
+| `workspace_id`, `form_id` | Required positive safe integer IDs; no implicit tenant |
+| `fields` | Query/detail: 1-100 distinct explicit output references |
+| `submission_id` | Detail only: exact ID scoped to the selected form |
+| `status` | Query/summary: required `completed` or `partial`; never signing `routing_status` |
+| `filters` | Query/summary: required list, up to 10 ANDed comparisons |
+| `order` | Query: required list of up to 3 scalar field/direction pairs |
+| `limit`, `cursor` | Query: required 1-50 page size and explicit `null` on the first page |
+| `created_at` | Optional query/summary system-time window; never inferred |
+
+The eight filter operators are `eq`, `neq`, `lt`, `lte`, `gt`, `gte`,
+`is_null`, and `is_missing`. Comparisons use tagged, field-compatible scalar
+values. Present JSON null differs from a missing field. `eq null` matches
+present null; `neq null` matches present nonnull values. Other comparisons
+exclude missing/null. Empty strings, whitespace, false and zero are preserved.
+
+```json
+{
+  "workspace_id": 12,
+  "form_id": 42,
+  "status": "completed",
+  "fields": ["amount"],
+  "filters": [],
+  "order": [{"field_id": "amount", "direction": "desc"}],
+  "limit": 20,
+  "cursor": null,
+  "created_at": {
+    "from": "2026-09-01T00:00:00+03:00",
+    "before": "2026-10-01T00:00:00+03:00"
+  }
+}
+```
+
+Windows require at least one nonnull `from` or `before` bound. Bounds require an
+explicit offset or `Z`, real Gregorian dates, at most six fractional digits and
+offsets no larger than 14 hours. Unknown `-00:00` offsets are rejected. The
+validator normalizes to UTC without rounding. `from` is inclusive; `before`
+is exclusive. The same window scopes source budgets, pages and aggregates.
+Omitting it does not silently select a recent interval. Equivalent offset
+representations have the same cursor binding.
+
+Ordering uses missing/null/value ranks, PostgreSQL C text collation and the
+requested direction. Database ID ascending is always the final tie-break.
+Empty `order` means ID ascending. Ordering text must fit the cursor's character
+and encoded-byte limits; values are never shortened to produce a cursor.
+
+The encrypted cursor binds operation/version, current authority fingerprint,
+complete normalized query, field selection and persisted definition revision.
+Tampering, expiry, changed scope/query and intervening definition edits require
+restarting. These are live pages, not a frozen export or snapshot: concurrent
+answer edits can move rows across an ordering boundary.
+
+## Exact summaries and content-free counts
+
+Summary requires `group_by` (0-3 distinct scalar fields), `metrics` (1-20),
+and `limit` (1-50 groups), in addition to query scope/status/filters.
+Field metrics are `count`, `missing`, `null`, `sum`, `min`, and `max`.
+The numeric metrics require compatible numeric fields. Values remain decimal
+strings through PostgreSQL, PDO and projection; they never pass through PHP
+binary floats. Input/cell precision is 18 integer and 6 fractional digits;
+aggregate values allow 22 integer digits for the complete bounded sum.
+
+Each denominator is every qualifying submission in that group. `count` counts
+present nonnull values, including empty strings, false, zero and empty
+collections. Missing and null are distinct counts. Numeric metrics with no
+contributors return null. An empty ungrouped universe has one group with zero
+counts/null numeric metrics; an empty grouped universe has no groups.
+`truncated` means omitted complete groups, never sampled rows.
+
+The exclusive metric `{"kind":"records"}` counts only system IDs/status/time.
+It has no `field_id`, cannot combine with other metrics, response filters or
+grouping, and uses an explicit empty `FieldSelection` rather than a wildcard.
+It still requires live selected-form aggregate authority and any partial
+entitlement, but does not require response-sensitive disclosure. Its single
+group has no keys; `value` equals the denominator and `truncated` is false.
+This exact data-free `COUNT(id)` uses the statement deadline without the
+field-data candidate cap.
+
+The validated result envelope has `kind: result`, the canonical operation,
+`version: 1`, `state: read`, and typed `data`. Summary data declares
+`source: actual_submissions` and `timezone: UTC`. The SDK structured result and
+compatibility text contain the same validated envelope.
+
+## Historical data and files
+
+SQL selects only requested values and allowlisted current/archived/captured
+field metadata. No raw form/submission resource, defaults, settings, full
+snapshot, IP address, attribution or signing evidence crosses this boundary.
+Numeric JSON lexemes are extracted as text before PHP decodes the projection.
+
+Captured repeater labels retain `submission_snapshot` provenance. Absent
+snapshots use explicit `current_fallback`. A later child absent from a captured
+snapshot may be shown as missing with fallback metadata only when no historical
+entry contains that child's value. Unknown recorded fields, incompatible
+snapshots and malformed disclosure flags never gain fabricated metadata.
+
+Files, signatures and URL-upload fields select presence/type only; stored
+paths, bearer URLs and binary contents are not transferred to PHP. Without a
+separately authorized artifact reference, this module returns:
+
+```json
+{"kind":"redacted","reason":"artifact_reference_unavailable"}
+```
+
+It does not invent artifact UUIDs or empty successful downloads. The shared
+projector's opt-in redaction leaves its previous strict default unchanged.
+
+## Resource bounds and failures
+
+`SubmissionReadBudget` defaults to 10,000 candidate rows, 16 MiB source bytes,
+2,000 ms per SQL statement and 1,000 distinct groups. These are hard bounded
+configuration inputs, not caller-controlled arguments. The maximum permitted
+statement budget is 5,000 ms. Selected projections and final trees also obey
+the shared byte/node/depth/list bounds and runtime serialized response ceiling.
+
+Default unfiltered ID pages examine only the next indexed limit-plus-one rows.
+Filters, field ordering and field aggregates require the complete status/window
+candidate universe to fit the budget. Budget and result use the same statement;
+an oversized universe returns `limit_exceeded`, never an exact-looking sample.
+Narrow your explicit window or use a simpler bounded query; no hidden time
+clipping or retry loop changes its meaning.
+
+Each read uses a nested savepoint and restores the caller's statement timeout,
+including after actual PostgreSQL cancellation. Expected limit, scope,
+entitlement, cursor and unsupported-value failures use the fixed `ErrorEnvelope`
+with `isError: true`. Invalid stored snapshot/output contracts and unexpected SQL
+failures become private internal JSON-RPC failures, not partial successful
+responses or raw SQL/bindings. OAuth failures retain their HTTP challenge/status.
+
+The migration adds `(form_id,status,id)` and
+`(form_id,status,created_at,id)` indices, concurrently on PostgreSQL and outside
+a migration transaction. If concurrent creation is interrupted, inspect and
+remove only the incomplete named indices before retrying; the migration does
+not silently accept an existing invalid index.
+
+## Qualification and remaining boundaries
+
+Use PHP 8.3 and the guarded disposable database harness:
+
+```bash
+php -d memory_limit=-1 scripts/test-mcp-oauth-postgres.php --suite=submissions
+```
+
+Select a working local Docker context for that command when needed. The runner
+creates, verifies and removes its own PostgreSQL database/container; it never
+uses a shared/default database or another checkout's stack.
+
+Tests exercise actual OAuth consent/token issuance, HTTP/SDK dispatch of all
+three adapters, live role/grant/entitlement/revocation boundaries, raw whitespace,
+cursor revision/authority binding, native decimal/JSON behavior, windows,
+historical data, corruption, redaction, real lock timeout and private errors.
+Measured domain query counts are 12 for one row and 12 for 50 rows. Actual
+`EXPLAIN ANALYZE` selects both scoped indices without planner-forcing settings.
+
+The existing REST summary retains its response format and accumulation behavior;
+only its base form/status/date scope is extracted into `SubmissionReadQuery`.
+It does not acquire MCP's new time-window or result contract implicitly.
+
+Averages, traffic/trend analytics, global text search, repeated-child
+filter/order/group/metric quantifiers, date-range/time-only answers,
+fractional-second date answers, exports and artifact retrieval remain
+unsupported. Value shapes outside the reviewed field constraints also fail closed. Production
+enablement still requires coordinated protected registration, the full writer
+revision migration and client qualification.
+
+See [safe contracts](/development/mcp-safe-contracts) and the
+[authorized runtime](/development/mcp-read-runtime) for shared interfaces.

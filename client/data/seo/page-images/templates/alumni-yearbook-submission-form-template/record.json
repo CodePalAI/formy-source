@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "path": "/templates/alumni-yearbook-submission-form-template",
+  "inputs": {
+    "content": "39651c5ec5cb",
+    "page": "bab545234d83",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/templates/alumni-yearbook-submission-form-template.8a38f80a3edc.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 62374,
+    "sourceType": "composite",
+    "alt": "טופס הגשה לספר מחזור בוגרים. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון.",
+    "previous": [
+      {
+        "src": "/img/og/templates/alumni-yearbook-submission-form-template.64479fb66f15.jpg",
+        "bytes": 62300,
+        "until": "2027-05-08"
+      }
+    ]
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "טופס הגשה לספר מחזור בוגרים, עם השדות שם מלא, שנת סיום, העלאת תמונה ועוד",
+      "caption": "כך נראה \"טופס הגשה לספר מחזור בוגרים\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/alumni-yearbook-submission-form-template-phone-390.6b62cf9ccdea.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 16384
+        },
+        {
+          "src": "/img/figures/templates/alumni-yearbook-submission-form-template-phone-390.aa8f28ab2d93.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 23874
+        },
+        {
+          "src": "/img/figures/templates/alumni-yearbook-submission-form-template-phone-780.287ad7252194.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 26658
+        },
+        {
+          "src": "/img/figures/templates/alumni-yearbook-submission-form-template-phone-780.19c8452df0a0.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 49146
+        }
+      ]
+    }
+  ]
+}

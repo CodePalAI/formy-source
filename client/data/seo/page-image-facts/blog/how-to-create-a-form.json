@@ -1,0 +1,32 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/blog/how-to-create-a-form",
+    "cover": true,
+    "entry": {
+      "kicker": "בניית טפסים",
+      "headline": "איך יוצרים טופס דיגיטלי מאפס",
+      "visual": {
+        "shot": "/img/product/form-editor-he.jpg",
+        "alt": "עורך הטפסים: רשימת השדות של טופס הצטרפות ללקוח חדש ותצוגה מקדימה שלו",
+        "crop": [
+          780,
+          0,
+          774,
+          590
+        ]
+      }
+    },
+    "names": []
+  },
+  "drawn": {
+    "kicker": "בניית טפסים",
+    "headline": "איך יוצרים טופס דיגיטלי מאפס"
+  },
+  "lines": {
+    "headline": [
+      "איך יוצרים",
+      "טופס דיגיטלי מאפס"
+    ]
+  }
+}

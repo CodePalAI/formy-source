@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/integrations/how-to-add-a-payment-field-and-start-accepting-payments-with-stripe",
+  "inputs": {
+    "content": "9d2cc1eacacb",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/integrations/how-to-add-a-payment-field-and-start-accepting-payments-with-stripe.1356566c69e5.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 45933,
+    "sourceType": "digitalCreation",
+    "alt": "חיבור Stripe: זמינות וזכאות לתשלום בטופס. תשלום חד-פעמי בטופס, כשהחיבור זמין לחשבון עסק זכאי. מדריך חיבור של Formy."
+  },
+  "figures": []
+}

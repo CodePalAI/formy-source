@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/templates/industries/human_resources_forms",
+  "inputs": {
+    "content": "3379f76ce486",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/templates/industries--human-resources-forms.7984f57fa81f.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 84250,
+    "sourceType": "composite",
+    "alt": "טפסי משאבי אנוש וגיוס עובדים. אוסף תבניות של Formy, עם שלוש תבניות בטלפון: \"טופס מועמדות לעבודה\", \"הסכם עבודה אישי\" ו\"טופס אישור קריאת מדיניות משאבי אנוש\"."
+  },
+  "figures": []
+}

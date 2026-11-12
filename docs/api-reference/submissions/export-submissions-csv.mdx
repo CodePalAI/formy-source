@@ -1,0 +1,151 @@
+---
+openapi: post /open/forms/{id}/submissions/export
+---
+
+# Export submissions
+
+Download spreadsheet data, structured JSON, canonical PDFs, or uploaded files for a form. Choose all submissions, a selected set (including one submission), or the complete result of a search across every page.
+
+## Authentication & Scope
+
+Requires a signed-in session with permission to view the form. Personal Access Tokens cannot call this session-only endpoint (`404`); this upgrade does not grant new permissions.
+
+## Request
+
+```http
+POST /open/forms/{id}/submissions/export HTTP/1.1
+Host: formy.co.il
+Content-Type: application/json
+Authorization: Bearer <token>
+```
+
+### Path Parameters
+
+| Parameter | Type   | Description             |
+| --------- | ------ | ----------------------- |
+| id        | number | Numeric ID of the form. |
+
+### Body Parameters
+
+| Field | Type | Required | Description |
+| ----- | ---- | -------- | ----------- |
+| `format` | string | No | `csv` (backward-compatible default), `xlsx`, `json`, `pdf_zip`, or `attachments_zip`. |
+| `columns` | object | Yes | Field IDs mapped to booleans for data exports. Supports existing and removed fields, `created_at`, supported `meta.attribution.*` columns, and `status` when partial submissions are enabled. Send `{}` for archives; columns do not alter PDF or attachment contents. |
+| `submissionIds` | integer[] | No | Select up to 10,000 distinct internal submission IDs belonging to this form. Omit, use `null`, or use `[]` for all matching submissions. |
+| `search` | string | No | Up to 1,000 characters. Searches answer values with the same matching rules as the submissions listing. |
+| `status` | string | No | `all` (default), `completed`, or `partial`, matching the listing. Completed excludes partial submissions. |
+
+Selections and filters intersect. Do not send only the IDs loaded on the current page when you want all matching results: send `search` and `status` without `submissionIds`.
+
+Example payload exporting two fields and the created_at timestamp:
+
+```json
+{
+    "format": "xlsx",
+    "search": "ישראל",
+    "status": "completed",
+    "columns": {
+        "field_name": true,
+        "field_email": true,
+        "created_at": true
+    }
+}
+```
+
+To export one submission, include `"submissionIds": [123]`. The same endpoint and formats work for individual and bulk exports.
+
+## Formats
+
+| Format | Contents | Media type |
+| ------ | -------- | ---------- |
+| `xlsx` | Excel workbook with explicit text cells, numeric cells for reliable number/rating/scale/slider values, frozen headings, filters, and locale-aware RTL layout. | `application/vnd.openxmlformats-officedocument.spreadsheetml.sheet` |
+| `csv` | UTF-8 CSV with BOM, escaped formula-like respondent text, and signed links for uploaded files. | `text/csv` |
+| `json` | Versioned schema, stable field IDs and labels, typed raw answers, and only requested metadata. | `application/json` |
+| `pdf_zip` | One canonical server-rendered PDF per submission plus `manifest.jsonl`. A signed submission whose answers were edited after it was signed has no signed PDF: its manifest line is `"kind": "pdf_withheld"` with `"reason": "edited_after_signing"`, and the rest of the archive is still produced. | `application/zip` |
+| `attachments_zip` | All actual currently referenced registered uploads plus `manifest.jsonl`. | `application/zip` |
+
+CSV retains the existing automatic status column when partial submissions are enabled and `columns.status` is omitted. Set it to `false` to omit it. XLSX and JSON include status only when requested. Every data export includes the stable, encoded submission `id`.
+
+When a restored field ID appears in both active and removed properties, the active definition supplies its label and type. Historical definitions cannot turn a current phone or text field into a numeric spreadsheet column.
+
+XLSX preserves text IDs, phone numbers, leading zeros, and literal formula text without executing formulas. Use JSON when you need lossless raw values: arrays, booleans, numbers, nulls, and unescaped strings are retained. JSON file answers contain their stored filenames, not downloaded file bytes; spreadsheet file answers contain expiring signed links.
+
+To bound spreadsheet memory use, XLSX supports at most 250,000 cells (including headings), 32 MiB of XML-escaped cell text, and Excel's 32,767-character per-cell limit. Exceeding a limit fails explicitly without truncation; select fewer columns/submissions or use CSV/JSON.
+
+### JSON structure
+
+```json
+{
+    "schema_version": 1,
+    "form": {"id": 10, "name": "Contact form"},
+    "fields": [
+        {"id": "id", "label": "id", "type": "identifier"},
+        {"id": "field_name", "label": "Name", "type": "text"}
+    ],
+    "submissions": [
+        {"id": "aBc123", "field_name": "ישראל"}
+    ]
+}
+```
+
+Private metadata such as signing evidence, IP addresses, and internal storage paths are not included in JSON. Missing requested answers are `null`.
+
+### Archive behavior
+
+- PDF exports use the same canonical renderer and freshness checks as individual PDF downloads. They do not merge documents or modify immutable signing-stage originals. Form PDF settings control the document contents; the `columns` map does not redact PDFs.
+- PDF archives require enabled, production-capable PDF rendering. Disabled rendering is rejected with `422`; rendering or storage failures fail the whole job rather than returning stale or incomplete PDFs.
+- Attachment archives include all current uploaded files belonging to each selected submission and form, including hidden and removed upload fields. Historical replacements and canonical PDFs are not included. The `columns` map does not filter attachments.
+- Moving a form between workspaces does not invalidate its registered uploads. Access follows the form's current permissions; each archived file must still match that form, submission, and referenced filename.
+- External URLs and inline signature data are not registered uploads and are never fetched. The manifest explicitly records them as `non_upload` with reason `external_url` or `inline_signature`.
+- A missing or unregistered referenced upload fails the entire job. An archive containing submissions with no uploaded files still contains its manifest.
+- Archive entries are grouped by encoded submission ID. Filenames are sanitized and prefixed with a unique sequence number. `manifest.jsonl` contains one JSON object per line describing submissions and files, field IDs/labels, and archive-relative names, never private storage paths.
+
+## Responses
+
+### Immediate download
+
+For up to 1,000 matching submissions, CSV, XLSX, and JSON return `200 OK` with the appropriate media type and `Content-Disposition: attachment`. A downloadable JSON file also uses `application/json`; check `Content-Disposition` before interpreting the body as an async response.
+
+### Background export
+
+More than 1,000 matching submissions, and **all ZIP archives**, return `200 OK` with a job descriptor:
+
+```json
+{
+    "message": "Export started. Large export will be processed in the background.",
+    "job_id": "169399ca-b573-4f12-94b0-b5ddfc680d8c",
+    "is_async": true
+}
+```
+
+<Note>
+Use the `job_id` to poll the [Export Status endpoint](/api-reference/submissions/export-status). Wait for `status: "completed"` before downloading `file_url`. A failed job returns `status: "failed"` and `error_message`, without a downloadable partial file.
+</Note>
+
+Filters are evaluated on the server when processing begins. The export freezes its maximum submission ID and captures the exact matching IDs in newest-first order in a disk-backed snapshot using one ID-only query. Answers are then fetched in fixed batches of up to 250 IDs. New arrivals, previously excluded submissions, and timestamp edits cannot shift that membership or ordering. A captured submission that is missing or no longer matches when its batch is read fails the export explicitly, even if another submission enters the filter and the overall count stays the same. Answer values are read during processing; this is a membership snapshot, not a long-running transaction that freezes all answer values. The same rules apply to immediate and queued exports.
+
+Job status is bound to the requesting user and form. Permission is checked when requesting, processing, and downloading the export; removing the requester's access invalidates an existing download link. Download URLs are signed, expire according to the workspace's external-file-link policy, and return private, non-cacheable attachment responses.
+
+### Temporary-file lifecycle
+
+The existing Laravel scheduler runs `forms:exports-cleanup` hourly without overlapping runs. It lazily scans only direct files in `exports/temp/` on the configured default disk:
+
+- Current UUID-named artifacts remain while their export-job cache entry exists. Once that entry expires, an artifact can be removed if it is older than the 15-minute export timeout plus a 15-minute safety margin.
+- Legacy non-UUID CSV files have direct signed-storage URLs rather than job-bound downloads. They remain for the maximum supported link lifetime (720 hours / 30 days) plus 24 hours of grace before becoming eligible for removal.
+- Other filenames, nested directories, submission uploads, and canonical/signing-stage PDFs are untouched. Cache or storage failures stop cleanup conservatively and are reported through existing scheduler monitoring.
+
+Local generation files normally disappear when an export is delivered or fails. Each new `storage/app/export-work/<uuid>` directory also carries a small ownership marker and, for queued exports, its job ID. This lets cleanup reclaim copied uploads, partial archives, membership snapshots, and spreadsheet caches left behind when a worker exits without running its cleanup code:
+
+- Only direct UUID directories with a valid matching ownership marker are eligible. Unmarked or malformed directories are retained for manual verification.
+- Fresh work is protected for the full 15-minute job timeout plus 15-minute margin. Work associated with an existing job cache entry is retained.
+- The cleanup command reclaims abandoned work on its own host. Each new export also conservatively reclaims old work on that worker, covering deployments where queue workers and the scheduler have separate local disks.
+- Directory and marker symlinks are skipped. Links within an owned abandoned directory are removed without following their targets. Cache-check failures retain potentially live work.
+
+Keep the Laravel scheduler running to reclaim expired published artifacts. Expiry makes a link unusable immediately; physical deletion follows on a later cleanup run. A worker-private abandoned directory is reclaimed by that worker's next export, or by running the same cleanup command on that host.
+
+### Errors
+
+- `403`: You cannot view the form, or the download signature is invalid or expired.
+- `404`: The job does not belong to this user/form, the job expired, the stored file is gone, or a Personal Access Token calls the session-only endpoint.
+- `422`: Invalid format, columns, filter, or selection; no matching submissions; or PDF rendering is disabled.
+- Queued failures: permission revoked, missing uploads, render/storage failure, or changed scope. No partial archive is published.

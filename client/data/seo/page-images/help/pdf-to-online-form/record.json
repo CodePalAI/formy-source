@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/help/pdf-to-online-form",
+  "inputs": {
+    "content": "1cacb7403189",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/help/pdf-to-online-form.247152435d0b.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 68298,
+    "sourceType": "composite",
+    "alt": "איך מעבירים טופס PDF לטופס מקוון. מאמר במרכז העזרה של Formy, עם צילום מסך של קובץ PDF של הסכם מתן שירותים, ועליו השדות שם הלקוח או הלקוחה ואימייל במקומם."
+  },
+  "figures": []
+}
