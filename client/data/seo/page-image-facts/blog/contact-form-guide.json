@@ -1,0 +1,27 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/blog/contact-form-guide",
+    "cover": true,
+    "entry": {
+      "kicker": "טפסים לאתר",
+      "headline": "טופס יצירת קשר לאתר שמביא פניות",
+      "visual": {
+        "phone": "/templates/customer-support-and-inquiry-form-template"
+      }
+    },
+    "names": [
+      "טופס פנייה לתמיכה ולבירורים"
+    ]
+  },
+  "drawn": {
+    "kicker": "טפסים לאתר",
+    "headline": "טופס יצירת קשר לאתר שמביא פניות"
+  },
+  "lines": {
+    "headline": [
+      "טופס יצירת קשר",
+      "לאתר שמביא פניות"
+    ]
+  }
+}

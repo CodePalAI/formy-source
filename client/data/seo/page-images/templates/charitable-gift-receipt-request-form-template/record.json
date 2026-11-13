@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "path": "/templates/charitable-gift-receipt-request-form-template",
+  "inputs": {
+    "content": "824ea2e9c8ff",
+    "page": "eeaa7c90a1d3",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/templates/charitable-gift-receipt-request-form-template.bb1bbd82bfb4.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 66076,
+    "sourceType": "composite",
+    "alt": "טופס בקשת קבלה על תרומה. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון.",
+    "previous": [
+      {
+        "src": "/img/og/templates/charitable-gift-receipt-request-form-template.694a72ee14ce.jpg",
+        "bytes": 66088,
+        "until": "2027-05-08"
+      }
+    ]
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "טופס בקשת קבלה על תרומה, עם השדות סכום התרומה, תאריך התרומה, סוג התרומה ועוד",
+      "caption": "כך נראה \"טופס בקשת קבלה על תרומה\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/charitable-gift-receipt-request-form-template-phone-390.71427e7aaee4.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 15804
+        },
+        {
+          "src": "/img/figures/templates/charitable-gift-receipt-request-form-template-phone-390.afb2912abd5a.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 23808
+        },
+        {
+          "src": "/img/figures/templates/charitable-gift-receipt-request-form-template-phone-780.93fc481ee6b1.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 25591
+        },
+        {
+          "src": "/img/figures/templates/charitable-gift-receipt-request-form-template-phone-780.6419c3e5aadf.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 49632
+        }
+      ]
+    }
+  ]
+}

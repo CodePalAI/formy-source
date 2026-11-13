@@ -1,0 +1,27 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/blog/rental-agreement-guide",
+    "cover": true,
+    "entry": {
+      "kicker": "שכירות",
+      "headline": "נספח הארכת חוזה שכירות: מה חייב להופיע",
+      "visual": {
+        "phone": "/templates/rental-extension-addendum-form-template"
+      }
+    },
+    "names": [
+      "נספח הארכת חוזה שכירות"
+    ]
+  },
+  "drawn": {
+    "kicker": "שכירות",
+    "headline": "נספח הארכת חוזה שכירות: מה חייב להופיע"
+  },
+  "lines": {
+    "headline": [
+      "נספח הארכת חוזה שכירות:",
+      "מה חייב להופיע"
+    ]
+  }
+}

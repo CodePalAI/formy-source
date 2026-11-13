@@ -1,0 +1,97 @@
+{
+  "schema": 1,
+  "slug": "personal-trainer-agreement-form-template",
+  "version": "f5ad7e28",
+  "recordedAt": "2026-10-19T18:39:34.623Z",
+  "uploadDate": "2026-10-16",
+  "title": "הסכם אימון אישי דיגיטלי: ממלאים, חותמים בטלפון ומורידים PDF",
+  "description": "סרטון קצר על תבנית הסכם האימון האישי של Formy: פרטי המאמן והמתאמן, חבילת האימונים, תשלום ומדיניות ביטול, שתי חתימות בטלפון אחד ו-PDF חתום.",
+  "duration": 43.3,
+  "width": 1280,
+  "height": 720,
+  "media": {
+    "video": "personal-trainer-agreement-form-template.f5ad7e28.mp4",
+    "poster": {
+      "jpg": "personal-trainer-agreement-form-template.f5ad7e28.jpg",
+      "webp": "personal-trainer-agreement-form-template.f5ad7e28.webp",
+      "avif": "personal-trainer-agreement-form-template.f5ad7e28.avif"
+    },
+    "captions": "personal-trainer-agreement-form-template.f5ad7e28.he.vtt",
+    "bytes": {
+      "video": 3835007,
+      "jpg": 69510,
+      "webp": 29200,
+      "avif": 19212,
+      "captions": 925
+    }
+  },
+  "portrait": null,
+  "chapters": [
+    {
+      "start": 0,
+      "title": "מה זה הסכם אימון אישי"
+    },
+    {
+      "start": 11.7,
+      "title": "מה יש בתבנית"
+    },
+    {
+      "start": 22.07,
+      "title": "חותמים בטלפון אחד"
+    }
+  ],
+  "cues": [
+    {
+      "start": 1.67,
+      "end": 7.27,
+      "text": "הסכם אימון אישי הוא ההסכם שלכם עם המתאמן: החבילה, המחיר והתנאים."
+    },
+    {
+      "start": 7.77,
+      "end": 11.37,
+      "text": "יש בו את פרטי שני הצדדים, וגם איש קשר לחירום."
+    },
+    {
+      "start": 11.87,
+      "end": 17,
+      "text": "סוג האימון, מספר האימונים, התדירות ותקופת ההסכם."
+    },
+    {
+      "start": 17.5,
+      "end": 21.73,
+      "text": "המחיר ואמצעי התשלום, ומדיניות ביטול אימונים."
+    },
+    {
+      "start": 22.53,
+      "end": 26.4,
+      "text": "באימון הראשון ממלאים יחד, ומאשרים את התנאים."
+    },
+    {
+      "start": 26.9,
+      "end": 30.77,
+      "text": "המתאמן מסכים לחתימה אלקטרונית, וחותם באצבע."
+    },
+    {
+      "start": 31.27,
+      "end": 33.97,
+      "text": "גם המאמנת חותמת, באותו טלפון."
+    },
+    {
+      "start": 34.67,
+      "end": 39.13,
+      "text": "שולחים, ומורידים את ההסכם החתום כקובץ PDF."
+    }
+  ],
+  "placement": "after-preview",
+  "youtubeId": "Tjax5gEVYxw",
+  "placements": [
+    {
+      "where": "/templates/personal-trainer-agreement-form-template (own page, TemplateVideo, placement after-preview)",
+      "status": "added",
+      "format": "16:9",
+      "owner": "worker (client/data/templates/videos/personal-trainer-agreement-form-template.json) + central TemplateVideo",
+      "reason": "Primary and only home (VOLUME MODE: no placements beyond the template page)"
+    }
+  ],
+  "screenOnly": true
+}

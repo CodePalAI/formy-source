@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/integrations/how-to-enable-slack-notifications-on-your-form",
+  "inputs": {
+    "content": "0d0eebfa98af",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/integrations/how-to-enable-slack-notifications-on-your-form.9534966ca262.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 44364,
+    "sourceType": "digitalCreation",
+    "alt": "התראות Slack לטפסי Formy. בוחרים סביבת עבודה וערוץ, ומקבלים הודעה על כל תגובה חדשה. מדריך חיבור של Formy."
+  },
+  "figures": []
+}

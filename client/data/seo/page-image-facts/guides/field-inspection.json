@@ -1,0 +1,27 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/guides/field-inspection",
+    "cover": false,
+    "entry": {
+      "kicker": "מדריך",
+      "headline": "דוח ביקורת בשטח מהטלפון",
+      "visual": {
+        "phone": "/templates/equipment-maintenance-service-log-form-template"
+      }
+    },
+    "names": [
+      "יומן טיפולים ותחזוקת ציוד"
+    ]
+  },
+  "drawn": {
+    "kicker": "מדריך",
+    "headline": "דוח ביקורת בשטח מהטלפון"
+  },
+  "lines": {
+    "headline": [
+      "דוח ביקורת",
+      "בשטח מהטלפון"
+    ]
+  }
+}

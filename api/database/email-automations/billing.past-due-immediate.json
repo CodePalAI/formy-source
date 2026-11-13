@@ -1,0 +1,26 @@
+{
+  "key": "billing.past-due-immediate",
+  "name": "תשלום נכשל — הודעה מיידית",
+  "description": "שלב ברצף הגבייה. מחליף את תרחיש past_due ב-Make.com, שנתב לפי שדה stage.",
+  "trigger_event": "subscription.past_due",
+  "trigger_filters": {
+    "stage": "payment_failed"
+  },
+  "exit_events": [
+    "subscription.payment_recovered"
+  ],
+  "goal_event": "subscription.payment_recovered",
+  "goal_window_hours": 168,
+  "reentry_policy": "after_completion",
+  "status": "shadow",
+  "steps": [
+    {
+      "position": 1,
+      "type": "send",
+      "template_key": "transactional.subscription-past-due",
+      "conditions": [
+        "subscription.still_past_due"
+      ]
+    }
+  ]
+}

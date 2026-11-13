@@ -1,0 +1,168 @@
+{
+  "schema": 1,
+  "he": {
+    "name": "תבנית לסקר משוב ושביעות רצון מהקהל",
+    "short_description": "אספו משוב כן מהקהל ומדדו את שביעות הרצון אחרי כנסים, הרצאות, סדנאות והופעות בסקר ברור שמסייע לשפר את התוכן, את ההפקה ואת חוויית המשתתפים.",
+    "seo_title": "תבנית לסקר משוב ושביעות רצון מהקהל בעברית | Formy",
+    "seo_description": "תבנית חינמית לסקר משוב ושביעות רצון מהקהל בעברית: מדדו חוויית משתתפים אחרי כנס, הרצאה או סדנה, חשבו NPS ושפרו את האירוע הבא. בנו סקר מקצועי ב-Formy בדקות.",
+    "description": "<p>תבנית הסקר הזו עוזרת למפיקי אירועים, מרצים, מנהלי שיווק וצוותי תוכן לאסוף משוב כן וברור מהקהל מיד בתום כנס, הרצאה, סדנה, וובינר או הופעה. במקום להסתמך על תחושות בטן או על כמה תגובות אקראיות, מקבלים תמונה מדידה ומלאה של חוויית המשתתפים ושל הערך האמיתי שהאירוע יצר, ואפשר להפוך כל אירוע להזדמנות לשיפור.</p><h2 id=\"benchmarks\">מה המספרים מלמדים על משוב מאירועים</h2><p>מחקרי סקרי אירועים של SurveyMonkey ו-Eventbrite מספקים נקודות ייחוס שכדאי להכיר לפני שמנתחים תוצאות. הנתונים הבאים הם ממוצעים כלליים בענף, ושימושיים בעיקר להשוואה עצמית לאורך זמן:</p><div style=\"display:flex;flex-wrap:wrap;gap:12px;margin:16px 0\"><div style=\"flex:1 1 150px;border:1px solid #e5e7eb;border-radius:10px;padding:14px;background:#f8fafc\"><div style=\"font-size:26px;font-weight:800;color:#1e4fd0\">53</div><div style=\"font-size:13px;color:#475569;line-height:1.5\">NPS ממוצע לאירועים — מדד נאמנות והמלצה</div></div><div style=\"flex:1 1 150px;border:1px solid #e5e7eb;border-radius:10px;padding:14px;background:#f8fafc\"><div style=\"font-size:26px;font-weight:800;color:#1e4fd0\">82%</div><div style=\"font-size:13px;color:#475569;line-height:1.5\">מהמשתתפים מדרגים אירוע טוב מאוד או מצוין</div></div><div style=\"flex:1 1 150px;border:1px solid #e5e7eb;border-radius:10px;padding:14px;background:#f8fafc\"><div style=\"font-size:26px;font-weight:800;color:#1e4fd0\">81%</div><div style=\"font-size:13px;color:#475569;line-height:1.5\">מדרגים את אורך האירוע בדיוק נכון</div></div><div style=\"flex:1 1 150px;border:1px solid #e5e7eb;border-radius:10px;padding:14px;background:#f8fafc\"><div style=\"font-size:26px;font-weight:800;color:#1e4fd0\">24 שעות</div><div style=\"font-size:13px;color:#475569;line-height:1.5\">חלון הזהב לשליחת הסקר אחרי האירוע</div></div></div><h2 id=\"rating-distribution\">איך נראה דירוג טיפוסי של אירוע</h2><p>כך מתפלגות בממוצע התשובות לשאלה הבסיסית ביותר בסקר אירוע — איך הייתם מדרגים את האירוע בסך הכול. השוו את התוצאות שלכם לקנה המידה הענפי:</p><div style=\"margin:14px 0;max-width:520px\"><div style=\"margin:8px 0\"><div style=\"display:flex;justify-content:space-between;font-size:13px;color:#475569;margin-bottom:4px\"><span>מצוין</span><span>45%</span></div><div style=\"background:#eef2ff;border-radius:6px;height:14px\"><div style=\"width:45%;background:#1e4fd0;height:14px;border-radius:6px\"></div></div></div><div style=\"margin:8px 0\"><div style=\"display:flex;justify-content:space-between;font-size:13px;color:#475569;margin-bottom:4px\"><span>טוב מאוד</span><span>37%</span></div><div style=\"background:#eef2ff;border-radius:6px;height:14px\"><div style=\"width:37%;background:#1e4fd0;height:14px;border-radius:6px\"></div></div></div><div style=\"margin:8px 0\"><div style=\"display:flex;justify-content:space-between;font-size:13px;color:#475569;margin-bottom:4px\"><span>טוב</span><span>13%</span></div><div style=\"background:#eef2ff;border-radius:6px;height:14px\"><div style=\"width:13%;background:#4f7be8;height:14px;border-radius:6px\"></div></div></div><div style=\"margin:8px 0\"><div style=\"display:flex;justify-content:space-between;font-size:13px;color:#475569;margin-bottom:4px\"><span>סביר</span><span>4%</span></div><div style=\"background:#eef2ff;border-radius:6px;height:14px\"><div style=\"width:4%;background:#94a3b8;height:14px;border-radius:6px\"></div></div></div><div style=\"margin:8px 0\"><div style=\"display:flex;justify-content:space-between;font-size:13px;color:#475569;margin-bottom:4px\"><span>חלש</span><span>1%</span></div><div style=\"background:#eef2ff;border-radius:6px;height:14px\"><div style=\"width:2%;background:#cbd5e1;height:14px;border-radius:6px\"></div></div></div></div><p style=\"font-size:12px;color:#64748b\">מקור: מחקר סקרי אירועים של SurveyMonkey ו-Eventbrite. הנתונים מובאים כקנה מידה השוואתי בלבד.</p><h2 id=\"key-questions\">חמש השאלות שכל סקר משוב לקהל צריך לכלול</h2><p>מחקר על אלפי אירועים מצביע על חמש שאלות ליבה שמספקות את התובנות המשמעותיות ביותר:</p><ol><li><strong>דירוג כללי של האירוע</strong> — שאלת פתיחה שנותנת מדד מהיר לשביעות הרצון הכוללת.</li><li><strong>סבירות להמליץ (NPS)</strong> — בסולם 0 עד 10, השאלה שממנה מחשבים את ה-NPS ומזהים שגרירים מול מבקרים.</li><li><strong>אורך האירוע</strong> — קצר מדי, ארוך מדי או בדיוק נכון, כדי לכוון את משך התוכן בפעם הבאה.</li><li><strong>רמת הארגון וההפקה</strong> — עד כמה האירוע התנהל בצורה חלקה ומסודרת.</li><li><strong>איכות הצוות והשירות</strong> — יחס, מקצועיות וזמינות הצוות והמתנדבים.</li></ol><p>אפשר להוסיף שאלות פתוחות על מה היה הכי בעל ערך ומה כדאי לשפר, ולהפעיל <a href=\"/features/conditional-logic\">לוגיקה מותנית</a> כדי לשאול שאלת המשך רק את מי שנתן ציון נמוך — כך שומרים על סקר קצר אך מעמיק.</p><h2 id=\"comparison\">סקר מובנה מול איסוף משוב מפוזר</h2><p>אפשר לבקש משוב בעל פה, בקבוצת וואטסאפ או במייל פתוח, אבל סקר מובנה מנצח בכל פרמטר שחשוב לקבלת החלטות:</p><table style=\"width:100%;border-collapse:collapse;font-size:14px;margin:12px 0\"><thead><tr style=\"background:#eef2ff\"><th style=\"border:1px solid #e5e7eb;padding:8px;text-align:right\">פרמטר</th><th style=\"border:1px solid #e5e7eb;padding:8px;text-align:right\">וואטסאפ / מייל / בעל פה</th><th style=\"border:1px solid #e5e7eb;padding:8px;text-align:right\">סקר Formy</th></tr></thead><tbody><tr><td style=\"border:1px solid #e5e7eb;padding:8px\">זמן הקמה</td><td style=\"border:1px solid #e5e7eb;padding:8px\">ידני ומפוזר</td><td style=\"border:1px solid #e5e7eb;padding:8px\">דקות — משכפלים תבנית מוכנה</td></tr><tr><td style=\"border:1px solid #e5e7eb;padding:8px\">אחוזי מענה</td><td style=\"border:1px solid #e5e7eb;padding:8px\">נמוכים ולא עקביים</td><td style=\"border:1px solid #e5e7eb;padding:8px\">גבוהים — קישור אחד, דקה למילוי</td></tr><tr><td style=\"border:1px solid #e5e7eb;padding:8px\">ניתוח כמותי</td><td style=\"border:1px solid #e5e7eb;padding:8px\">כמעט בלתי אפשרי</td><td style=\"border:1px solid #e5e7eb;padding:8px\">דירוגים וגרפים אוטומטיים</td></tr><tr><td style=\"border:1px solid #e5e7eb;padding:8px\">מובייל ועברית RTL</td><td style=\"border:1px solid #e5e7eb;padding:8px\">לא אחיד</td><td style=\"border:1px solid #e5e7eb;padding:8px\">מותאם מלא לעברית ולמובייל</td></tr><tr><td style=\"border:1px solid #e5e7eb;padding:8px\">השוואה לאורך זמן</td><td style=\"border:1px solid #e5e7eb;padding:8px\">קשה לשחזר</td><td style=\"border:1px solid #e5e7eb;padding:8px\">מדדים עקביים בין אירועים</td></tr><tr><td style=\"border:1px solid #e5e7eb;padding:8px\">אנונימיות</td><td style=\"border:1px solid #e5e7eb;padding:8px\">חלקית</td><td style=\"border:1px solid #e5e7eb;padding:8px\">אפשר להסתיר פרטי קשר לחלוטין</td></tr></tbody></table><h2 id=\"anonymous\">סקר אנונימי שמביא תשובות כנות</h2><p>כשמבטיחים אנונימיות, אנשים פתוחים יותר לשתף ביקורת אמיתית. אפשר להגדיר את פרטי הקשר כשדות לא חובה, או להסיר אותם לגמרי, ולקבל <a href=\"/solutions/online-survey-builder\">סקר אונליין</a> שמתמקד בתוכן. למדריך מלא ראו את <a href=\"/blog/anonymous-survey-guide\">המדריך לבניית סקר אנונימי</a>.</p><h2 id=\"use-cases\">רעיונות לשימוש לפי סוג אירוע</h2><ul><li>כנסים מקצועיים וימי עיון — מדדו ערך תוכן, מרצים ולוגיסטיקה.</li><li>וובינרים והדרכות אונליין — שלבו עם <a href=\"/templates/course-evaluation-survey-template\">סקר הערכת קורס</a>.</li><li>הופעות ואירועי תרבות — בדקו חוויית קהל, מקום וקצב.</li><li>ערב לקוחות והשקות מוצר — חברו ל<a href=\"/templates/customer-feedback-and-survey-form-template\">סקר שביעות רצון לקוחות</a>.</li><li>מפגשי קהילה ועמותות — אספו רעיונות ונושאים למפגש הבא.</li><li>אירועים פנים-ארגוניים — קבלו משוב על כנסי עובדים והכשרות.</li><li>מסיבת סוף שנה, אירוע חנוכה ואירועי חג בארגון: שאלו גם אם המשתתפים היו מגיעים שוב, כדי להחליט אם לחזור על האירוע בשנה הבאה ובאיזה פורמט.</li></ul><h2 id=\"why-formy\">מדריכים קשורים</h2><p>רוצים להעמיק? קראו את <a href=\"/blog/how-to-build-a-survey\">המדריך לבניית סקר</a> ואת <a href=\"/blog/customer-satisfaction-survey-guide\">המדריך למדידת שביעות רצון</a>, או הכירו את <a href=\"/solutions/online-survey-builder\">פתרון בניית הסקרים</a> של Formy.</p>",
+    "questions": [
+      {
+        "question": "מתי נכון לשלוח את סקר המשוב לקהל?",
+        "answer": "הזמן הטוב ביותר הוא מיד בסיום האירוע או ביום שאחרי, כשהחוויה עדיין טרייה אצל המשתתפים. כך מקבלים אחוזי מענה גבוהים יותר ותשובות מדויקות שמשקפות באמת את מה שעבד ומה שצריך לשפר."
+      },
+      {
+        "question": "למה חשוב למדוד שביעות רצון של קהל?",
+        "answer": "מדידה מסודרת חושפת מה הניע ערך אמיתי, אילו חלקים פחות התחברו ומה כדאי לחזק. זה מאפשר לקבל החלטות מבוססות נתונים על תוכן, מבנה ההפקה והחוויה הכוללת, ולא להסתמך רק על תחושות של חלק קטן מהמשתתפים."
+      },
+      {
+        "question": "למי הסקר הזה מתאים במיוחד?",
+        "answer": "הסקר מתאים למפיקי כנסים, מארגני אירועים, מרצים, צוותי שיווק ותוכן, ארגונים שמפעילים סדנאות, ועמותות שמקיימות מפגשי קהילה. בכל פעם שיש קהל שרוצים להבין לעומק, התבנית הזו נותנת מסגרת ברורה לאיסוף משוב."
+      },
+      {
+        "question": "אילו שאלות כדאי לכלול בסקר?",
+        "answer": "מומלץ לשלב דירוג כללי של האירוע, שאלת המלצה (NPS), שאלה על אורך האירוע, שאלה על רמת הארגון, שאלה על איכות הצוות, ושתי שאלות פתוחות על מה היה הכי בעל ערך ומה כדאי לשפר. כך מקבלים גם נתונים מדידים להשוואה וגם תובנות איכותניות שמכוונות לפעולה."
+      },
+      {
+        "question": "איך יודעים אם כדאי לקיים שוב את אותו אירוע?",
+        "answer": "שואלים את המשתתפים ישירות. בתבנית יש שאלה \"האם הייתם מגיעים שוב לאירוע כזה?\" עם שלוש תשובות: כן, כן עם שינויים, או לא. כשמצליבים אותה עם שביעות הרצון הכללית, רואים אם האירוע עבד. ומי שענה \"כן, עם שינויים\" מסביר בדרך כלל בשאלה \"מה כדאי לשפר\" מה לשנות. אם שואלים את אותן שאלות אחרי כל אירוע, אפשר להשוות בין השנים."
+      },
+      {
+        "question": "איך מחשבים NPS בסקר אירוע?",
+        "answer": "שואלים בסולם 0 עד 10 עד כמה סביר שימליצו על האירוע. מי שענה 9 או 10 הם שגרירים, 7 עד 8 ניטרליים, ו-0 עד 6 מבקרים. מפחיתים את אחוז המבקרים מאחוז השגרירים ומקבלים את ציון ה-NPS. ממוצע הענף לאירועים הוא סביב 53, אז כל ציון גבוה ממנו נחשב טוב."
+      },
+      {
+        "question": "כמה שאלות כדאי שיהיו בסקר משוב לקהל?",
+        "answer": "כדי לשמור על אחוזי מענה גבוהים מומלץ סקר קצר של חמש עד שמונה שאלות שאפשר למלא בתוך דקה. אם רוצים להעמיק בלי להאריך, מפעילים לוגיקה מותנית ששואלת שאלת המשך רק את מי שדירג נמוך, ושומרת על חוויה קצרה לרוב המשתתפים."
+      },
+      {
+        "question": "האם אפשר לקיים את הסקר באופן אנונימי?",
+        "answer": "בהחלט. אפשר להפוך את שדות פרטי הקשר ללא חובה או להסיר אותם לגמרי, ולהבטיח למשתתפים שהמשוב אנונימי. סקר אנונימי בדרך כלל מקבל תשובות כנות ומפורטות יותר, במיוחד כשמבקשים ביקורת בונה על האירוע."
+      }
+    ],
+    "structure": {
+      "layout_rtl": true,
+      "title": "סקר משוב ושביעות רצון מהקהל",
+      "description": "<p>תודה שהשתתפתם! נשמח אם תקדישו כמה דקות לשיתוף משוב כן על החוויה. הדירוגים וההערות שלכם יעזרו לנו לשפר את התוכן, את ההפקה ואת האירועים הבאים.</p>",
+      "submit_button_text": "שליחת המשוב",
+      "re_fill_button_text": "מילוי הסקר מחדש",
+      "submitted_text": "<p>תודה רבה על המשוב! התשובות שלכם התקבלו ויעזרו לנו לשפר את האירועים והתוכן הבאים.</p>",
+      "properties": [
+        {
+          "id": "9d66c93a-123d-4d2d-8ee0-7edbd8ca661e",
+          "type": "nf-text",
+          "name": "פתיחת הסקר",
+          "align": "right",
+          "content": "<h2>סקר משוב ושביעות רצון מהקהל</h2><p>נשמח לדעת איך חוויתם את האירוע. כמה שאלות קצרות יעזרו לנו להבין מה עבד טוב ומה כדאי לחזק בפעם הבאה.</p>"
+        },
+        {
+          "id": "0c038565-ac03-4ae5-be19-e3d8205677f9",
+          "type": "text",
+          "required": true,
+          "name": "שם מלא",
+          "placeholder": "למשל: דנה כהן"
+        },
+        {
+          "id": "ed834565-8407-48b9-ac6d-e57e0761b773",
+          "type": "email",
+          "required": true,
+          "name": "אימייל",
+          "placeholder": "dana@example.com"
+        },
+        {
+          "id": "59e8e305-a182-4328-aa2f-45dd5076fc98",
+          "type": "number",
+          "required": true,
+          "help": "המידע הזה עוזר לנו להבין את הרכב הקהל ולהתאים את התוכן בעתיד.",
+          "name": "גיל",
+          "placeholder": "למשל: 32"
+        },
+        {
+          "id": "a91bda49-630d-46b9-b227-e4ba21b3c0c3",
+          "type": "select",
+          "required": true,
+          "name": "מגדר",
+          "select": {
+            "options": [
+              {
+                "name": "גבר",
+                "value": "male"
+              },
+              {
+                "name": "אישה",
+                "value": "female"
+              },
+              {
+                "name": "אחר / מעדיפ/ה לא לציין",
+                "value": "other"
+              }
+            ]
+          }
+        },
+        {
+          "id": "audience-overall-satisfaction",
+          "type": "rating",
+          "required": false,
+          "name": "שביעות רצון כללית",
+          "help": "דרגו את החוויה הכוללת שלכם באירוע, מכוכב אחד עד חמישה.",
+          "rating_max_value": 5
+        },
+        {
+          "id": "6eb33c52-d9f7-4731-a584-08d9150e32f6",
+          "type": "number",
+          "required": true,
+          "help": "דרגו בסולם 1 עד 5 עד כמה הייתם ממליצים לחברים או לקולגות להגיע לאירוע דומה.",
+          "name": "באיזו מידה תמליצו על האירוע לחברים ולקולגות?"
+        },
+        {
+          "id": "audience-come-again",
+          "type": "select",
+          "required": false,
+          "name": "האם הייתם מגיעים שוב לאירוע כזה?",
+          "without_dropdown": true,
+          "select": {
+            "options": [
+              {
+                "id": "audience-come-again-1",
+                "name": "כן"
+              },
+              {
+                "id": "audience-come-again-2",
+                "name": "כן, עם שינויים"
+              },
+              {
+                "id": "audience-come-again-3",
+                "name": "לא"
+              }
+            ]
+          }
+        },
+        {
+          "id": "e0a17fab-82a3-49b3-afb3-8b69e7f9a29c",
+          "type": "text",
+          "required": true,
+          "help": "ספרו מה היה הכי משמעותי, מועיל או מהנה עבורכם.",
+          "name": "מה הכי אהבתם באירוע?",
+          "placeholder": "למשל: התוכן המקצועי, האווירה, הדוגמאות מהשטח...",
+          "multi_lines": true
+        },
+        {
+          "id": "34919402-06ce-4dcf-ba66-ee071a31822d",
+          "type": "text",
+          "required": true,
+          "help": "נשמח להבין מה כדאי לחזק או לשנות בפעם הבאה.",
+          "name": "מה כדאי לשפר באירועים הבאים?",
+          "placeholder": "למשל: יותר זמן לשאלות, התאמת קצב, סידורי הישיבה...",
+          "multi_lines": true
+        },
+        {
+          "id": "67744a48-70dc-48c9-907e-2003f81c8454",
+          "type": "text",
+          "help": "שתפו אותנו בכל מחשבה שתעזור לנו להשתפר, או בנושא שתרצו שנכסה בפעמים הבאות.",
+          "name": "הערות, הצעות או נושאים נוספים",
+          "multi_lines": true
+        }
+      ]
+    }
+  }
+}

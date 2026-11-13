@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/features/paper-form-to-digital",
+  "inputs": {
+    "content": "32b85f4fb023",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/features/paper-form-to-digital.58efe7ff8129.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 43622,
+    "sourceType": "digitalCreation",
+    "alt": "הופכים טופס נייר, PDF או Word לטופס דיגיטלי. מעלים את הקובץ, ה-AI בונה טיוטה, ואתם בודקים ומפרסמים. יכולת של Formy."
+  },
+  "figures": []
+}

@@ -1,0 +1,32 @@
+# Production-only image: takes the formy-api image (php-fpm) and adds
+# nginx + supervisord on top so a single ECS container can serve HTTP
+# (port 80) without a sidecar. The dev path (docker-compose.dev.yml)
+# keeps using the unmodified formy-api image with its own ingress nginx.
+#
+# Build:
+#   docker build -f docker/Dockerfile.api-web \
+#     --build-arg API_IMAGE=$ECR/formy-api:$SHA -t $ECR/formy-api-web:$SHA .
+#
+# The default only satisfies BuildKit's InvalidDefaultArgInFrom check: without
+# --build-arg API_IMAGE the build fails at the first RUN, as scratch has no shell.
+
+ARG API_IMAGE=scratch
+FROM ${API_IMAGE}
+
+USER root
+
+RUN apk add --no-cache nginx supervisor curl \
+    && mkdir -p /run/nginx /var/log/supervisor
+
+COPY docker/nginx.prod.conf /etc/nginx/http.d/default.conf
+COPY docker/supervisord.conf /etc/supervisord.conf
+
+EXPOSE 80
+
+# Override the upstream entrypoint so php-fpm doesn't run alone — let
+# supervisord launch nginx and php-fpm together. The opnform-entrypoint
+# script still runs (it's invoked by supervisord for the php-fpm
+# program) so role detection, migrations, and cache warmup happen as
+# normal for the api role.
+ENTRYPOINT []
+CMD ["/usr/bin/supervisord", "-n", "-c", "/etc/supervisord.conf"]

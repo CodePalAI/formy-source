@@ -1,0 +1,33 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/help/signing-round-signer-order",
+    "cover": false,
+    "entry": {
+      "kicker": "מרכז העזרה",
+      "headline": "איך מגדירים סבב חתימות עם סדר חותמים",
+      "visual": {
+        "shot": "/img/product/signing-round-settings-he.jpg",
+        "alt": "הגדרות סבב החתימות וסדר הסבב: משיב הטופס, אישור מנהלת התפעול וחתימת נציגת העסק",
+        "crop": [
+          225,
+          30,
+          955,
+          595
+        ]
+      }
+    },
+    "names": []
+  },
+  "drawn": {
+    "kicker": "מרכז העזרה",
+    "headline": "איך מגדירים סבב חתימות עם סדר חותמים"
+  },
+  "lines": {
+    "headline": [
+      "איך מגדירים",
+      "סבב חתימות",
+      "עם סדר חותמים"
+    ]
+  }
+}

@@ -1,0 +1,46 @@
+.idea/*
+Homestead.json
+Homestead.yaml
+npm-debug.log
+yarn-error.log
+.DS_Store
+public/.DS_Store
+*.DS_Store
+docker-compose.override.yml
+/.make.*
+dist/
+
+# Generated dependencies, build output, and runtime caches
+node_modules/
+client/node_modules/
+**/__pycache__/
+*.pyc
+*.csv.lock
+api/storage/framework/disposable_domains.json
+api/storage/mcp-private/
+
+# Environment files
+.env
+api/.env
+client/.env
+.env.*
+api/.env.*
+client/.env.*
+!.env.example
+!api/.env.example
+!client/.env.example
+!client/.env.e2e
+
+# Local dev stack state written by scripts/codex-worktree-up.sh
+# (logs, pids and a generated env file — never commit)
+.e2e/
+
+# Playwright run artifacts (reports, traces, videos)
+.playwright/
+
+# Playwright MCP scratch captures (network dumps, console logs)
+.playwright-mcp/
+
+# Make Apps SDK credential for `integrations/make` deploys. The extension
+# expects the raw API token in a plain file; it must never be committed.
+.secrets/

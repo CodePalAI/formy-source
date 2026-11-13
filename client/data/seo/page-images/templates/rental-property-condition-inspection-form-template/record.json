@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "path": "/templates/rental-property-condition-inspection-form-template",
+  "inputs": {
+    "content": "4e68d802cb3f",
+    "page": "6e2895d7da62",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/templates/rental-property-condition-inspection-form-template.27bb41b68f2e.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 70016,
+    "sourceType": "composite",
+    "alt": "בדיקת מצב נכס בכניסה וביציאה. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון."
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "בדיקת מצב נכס, עם השדות אסמכתת הנכס או היחידה, כתובת הנכס, אסמכתת השכירות ועוד",
+      "caption": "כך נראה הטופס \"בדיקת מצב נכס\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/rental-property-condition-inspection-form-template-phone-390.60de8952fe02.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 16205
+        },
+        {
+          "src": "/img/figures/templates/rental-property-condition-inspection-form-template-phone-390.ec2db08868f5.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 27382
+        },
+        {
+          "src": "/img/figures/templates/rental-property-condition-inspection-form-template-phone-780.a0c7a2a9a72d.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 28117
+        },
+        {
+          "src": "/img/figures/templates/rental-property-condition-inspection-form-template-phone-780.860c4afe7882.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 56736
+        }
+      ]
+    }
+  ]
+}

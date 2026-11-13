@@ -1,0 +1,94 @@
+---
+title: "JavaScript SDK"
+description: "Control embedded Formy forms and subscribe to form events."
+---
+
+<Note>
+  On formy.co.il the SDK is on: the embed code in a form's **Share** tab already
+  loads `formy-sdk.min.js`. A self-hosted install turns it on with
+  `FORMY_V2_SDK_BRIDGE=true`. While that flag is off, the Share tab hands out the
+  older `iframe.min.js` embed instead.
+</Note>
+
+## Installation
+
+Add the SDK after the Formy iframe. The iframe `id` must match the form slug.
+
+```html
+<iframe
+  id="my-form"
+  src="https://formy.co.il/forms/my-form"
+  style="border:0;width:100%;"
+></iframe>
+<script src="https://formy.co.il/widgets/formy-sdk.min.js"></script>
+```
+
+The SDK discovers Formy iframes automatically. Communication uses a per-frame
+token and locks messages to the iframe's origin after the handshake.
+
+The SDK is available as `window.formy`. Code written against the SDK's earlier
+global name keeps working.
+
+## Events
+
+Subscribe globally or to one form instance:
+
+```javascript
+formy.on('submit', ({ data, submissionId }) => {
+  console.log(submissionId, data)
+})
+
+formy.get('my-form').on('pageChange', ({ currentPage }) => {
+  console.log(currentPage)
+})
+```
+
+Available events include `ready`, `submitStart`, `submit`, `submitError`,
+`dataChange`, `error`, `pageChange`, `nextPage`, `previousPage`, and `reset`.
+
+<Warning>
+  On formy.co.il one submission currently emits `submit` **twice**: once
+  relaying the `form-submitted` message every embedded form posts to its parent
+  (`form.id` is the form's number, with `completionTime`), and once from the SDK
+  channel (`form.id` is the iframe id, with `submissionId` when the form returns
+  one). Guard a handler that counts conversions so it runs once. Verified on
+  2026-10-17 by running the SDK in JSDOM; see
+  [formy.co.il/developers/embed](https://formy.co.il/developers/embed#events).
+</Warning>
+
+`formy.create(slug, options)` builds the iframe with a relative address
+(`/forms/<slug>`), so it only works on Formy's own pages. On another site,
+paste the iframe from the share tab instead.
+
+## Form methods
+
+```javascript
+const form = formy.get('my-form')
+
+await form.setField('email-field-id', 'user@example.com')
+await form.setFields({
+  'name-field-id': 'Dana',
+  'email-field-id': 'user@example.com',
+})
+
+const data = form.getData()
+await form.nextPage()
+await form.previousPage()
+await form.submit()
+await form.reset()
+```
+
+Other field helpers include `getField`, `clearField`, `clearAll`, `getErrors`,
+and `focusFirstError`. Navigation helpers include `goToPage`, `canGoNext`, and
+`canGoPrevious`.
+
+## Listener cleanup
+
+```javascript
+const handler = payload => console.log(payload)
+
+formy.on('submit', handler)
+formy.off('submit', handler)
+```
+
+Use `once` for a listener that should run a single time.

@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/solutions",
+  "inputs": {
+    "content": "ba182ff86cf0",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/solutions/index.00d30bda1116.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 44356,
+    "sourceType": "digitalCreation",
+    "alt": "טפסים לפי תחום ולפי משימה. בתי ספר, עמותות, רואי חשבון ותיווך, וגם הרשמה לאירועים, סקרים ולידים. הפתרונות של Formy."
+  },
+  "figures": []
+}

@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/help/save-and-continue-later",
+  "inputs": {
+    "content": "ad7f10acac46",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/help/save-and-continue-later.441f1d2bbdd9.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 48673,
+    "sourceType": "digitalCreation",
+    "alt": "איך מאפשרים למשיבים לשמור ולהמשיך אחר כך. קישור במייל שפותח את הטופס בכל מכשיר, עם מה שכבר מילאו ובשלב שבו עצרו. מאמר במרכז העזרה של Formy."
+  },
+  "figures": []
+}

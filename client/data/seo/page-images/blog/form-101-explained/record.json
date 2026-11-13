@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "path": "/blog/form-101-explained",
+  "inputs": {
+    "content": "997e8ea3b24c",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/blog/form-101-explained.6b7c2f584644.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 45899,
+    "sourceType": "digitalCreation",
+    "alt": "טופס 101: כרטיס העובד ובקשת ההקלות במס. מי ממלא אותו ומתי, ומה שווה נקודת זיכוי ב-2026: 242 ₪ לחודש. מדריך בבלוג של Formy."
+  },
+  "figures": [
+    {
+      "id": "cover",
+      "alt": "טופס 101: כרטיס העובד ובקשת ההקלות במס. מי ממלא אותו ומתי, ומה שווה נקודת זיכוי ב-2026: 242 ₪ לחודש. מדריך בבלוג של Formy.",
+      "width": 1200,
+      "height": 630,
+      "sourceType": "digitalCreation",
+      "files": [
+        {
+          "src": "/img/figures/blog/form-101-explained-cover-480.d9ba35b6bfdf.avif",
+          "type": "image/avif",
+          "width": 480,
+          "height": 252,
+          "bytes": 6590
+        },
+        {
+          "src": "/img/figures/blog/form-101-explained-cover-480.4177ee0a5e1a.webp",
+          "type": "image/webp",
+          "width": 480,
+          "height": 252,
+          "bytes": 10546
+        },
+        {
+          "src": "/img/figures/blog/form-101-explained-cover-800.d58752d24b0c.avif",
+          "type": "image/avif",
+          "width": 800,
+          "height": 420,
+          "bytes": 10208
+        },
+        {
+          "src": "/img/figures/blog/form-101-explained-cover-800.fd28f188d99f.webp",
+          "type": "image/webp",
+          "width": 800,
+          "height": 420,
+          "bytes": 18468
+        },
+        {
+          "src": "/img/figures/blog/form-101-explained-cover-1200.374b62445eb2.avif",
+          "type": "image/avif",
+          "width": 1200,
+          "height": 630,
+          "bytes": 12469
+        },
+        {
+          "src": "/img/figures/blog/form-101-explained-cover-1200.d2750eccf183.webp",
+          "type": "image/webp",
+          "width": 1200,
+          "height": 630,
+          "bytes": 28840
+        }
+      ]
+    }
+  ]
+}

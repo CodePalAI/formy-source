@@ -1,0 +1,38 @@
+{
+    "key": "transactional.verify-nudge-3",
+    "name": "אימות כתובת — תזכורת אחרונה (יום 7)",
+    "description": "התזכורת האחרונה לאימות. אומרת שזו האחרונה ומציעה יציאה אנושית למי שנרשם בכתובת שגויה.",
+    "category": "transactional",
+    "trigger_key": "user.email_unverified",
+    "body_format": "blocks",
+    "default_locale": "he",
+    "from_name": null,
+    "from_email": null,
+    "reply_to": null,
+    "is_system": true,
+    "content": {
+        "he": {
+            "subject": "תזכורת אחרונה לאימות הכתובת",
+            "preheader": "אחרי זה לא נזכיר שוב",
+            "blocks": [
+                {
+                    "type": "heading",
+                    "text": "התזכורת האחרונה"
+                },
+                {
+                    "type": "paragraph",
+                    "text": "שלום {{ user.first_name }}, זו הפעם האחרונה שנזכיר. הכתובת {{ user.email }} עדיין ממתינה לאימות, וכאן קישור חדש ותקף."
+                },
+                {
+                    "type": "button",
+                    "text": "אימות הכתובת",
+                    "url": "{{ verification_url }}"
+                },
+                {
+                    "type": "paragraph",
+                    "text": "אם נרשמתם בטעות בכתובת שגויה, או שהאימות פשוט לא עובד — אפשר להשיב למייל הזה ואדם אמיתי יטפל בזה."
+                }
+            ]
+        }
+    }
+}

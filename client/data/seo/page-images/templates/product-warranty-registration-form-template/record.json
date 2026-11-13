@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "path": "/templates/product-warranty-registration-form-template",
+  "inputs": {
+    "content": "1077b8cdf563",
+    "page": "d246ff0407fc",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/templates/product-warranty-registration-form-template.6aac691870bd.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 59388,
+    "sourceType": "composite",
+    "alt": "טופס רישום אחריות למוצר. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון.",
+    "previous": [
+      {
+        "src": "/img/og/templates/product-warranty-registration-form-template.9b5aa003133e.jpg",
+        "bytes": 63008,
+        "until": "2027-05-08"
+      }
+    ]
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "טופס רישום אחריות למוצר, עם השדות דגם המוצר, מספר סידורי, תאריך רכישה, אסמכתת רכישה ועוד",
+      "caption": "כך נראה \"טופס רישום אחריות למוצר\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/product-warranty-registration-form-template-phone-390.c79e3136d72b.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 12743
+        },
+        {
+          "src": "/img/figures/templates/product-warranty-registration-form-template-phone-390.5fe4ded644d7.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 18750
+        },
+        {
+          "src": "/img/figures/templates/product-warranty-registration-form-template-phone-780.d5ee0f2af299.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 19285
+        },
+        {
+          "src": "/img/figures/templates/product-warranty-registration-form-template-phone-780.83d0d6a3288d.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 37144
+        }
+      ]
+    }
+  ]
+}

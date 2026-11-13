@@ -1,0 +1,27 @@
+{
+  "key": "engagement.first-submission",
+  "name": "התשובה הראשונה התקבלה",
+  "description": "מזל טוב על התשובה הראשונה בטופס. ממתין חמש דקות כדי שהתראת המייל של הטופס תספיק לצאת, ולא נשלח כשההתראה כבר הביאה לבעלים את התשובה עצמה, או כשההודעה נדחתה ובינתיים הגיעו תשובות נוספות.",
+  "trigger_event": "form.first_submission",
+  "trigger_filters": null,
+  "exit_events": null,
+  "reentry_policy": "once",
+  "status": "shadow",
+  "steps": [
+    {
+      "position": 1,
+      "type": "wait",
+      "wait_minutes": 5
+    },
+    {
+      "position": 2,
+      "type": "send",
+      "template_key": "lifecycle.form-first-submission",
+      "conditions": [
+        "form.still_exists",
+        "form.owner_not_already_notified",
+        "form.first_response_still_news"
+      ]
+    }
+  ]
+}

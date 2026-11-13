@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "path": "/templates/employee-offboarding-checklist-form-template",
+  "inputs": {
+    "content": "834a4f63425c",
+    "page": "de9e54d95ecb",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/templates/employee-offboarding-checklist-form-template.aa4b785d066a.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 66491,
+    "sourceType": "composite",
+    "alt": "צ׳קליסט עזיבת עובד בארגון. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון."
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "צ׳קליסט עזיבת עובד, עם השדות אסמכתת העזיבה, מזהה העובד, מחלקה או צוות, המנהל הישיר ועוד",
+      "caption": "כך נראה הטופס \"צ׳קליסט עזיבת עובד\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/employee-offboarding-checklist-form-template-phone-390.ca146dc6e499.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 16756
+        },
+        {
+          "src": "/img/figures/templates/employee-offboarding-checklist-form-template-phone-390.6462ac248326.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 26254
+        },
+        {
+          "src": "/img/figures/templates/employee-offboarding-checklist-form-template-phone-780.81679fb0e779.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 26173
+        },
+        {
+          "src": "/img/figures/templates/employee-offboarding-checklist-form-template-phone-780.a101e5dc2bef.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 54458
+        }
+      ]
+    }
+  ]
+}

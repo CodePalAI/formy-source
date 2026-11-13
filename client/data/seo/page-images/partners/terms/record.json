@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/partners/terms",
+  "inputs": {
+    "content": "f46781ad3f09",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/partners/terms.0a26a50a8a25.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 41255,
+    "sourceType": "digitalCreation",
+    "alt": "תנאי תוכנית השותפים של Formy. איך לקוח משויך אליכם, איך מחושבת העמלה ומתי היא משולמת."
+  },
+  "figures": []
+}

@@ -1,0 +1,92 @@
+{
+  "schema": 1,
+  "slug": "delivery-receipt-form-template",
+  "version": "a4355c38",
+  "recordedAt": "2026-10-19T19:34:25.005Z",
+  "uploadDate": "2026-10-16",
+  "title": "טופס אישור מסירת משלוח: מה התקבל, מה חסר, וחתימת המקבל מהנייד",
+  "description": "תבנית לטופס אישור מסירת משלוח: אסמכתת המשלוח, מה הוזמן מול מה שהתקבל בפועל, מצב המסירה, פירוט חוסרים ונזקים, ואישור המקבל עם חתימה באצבע מהנייד. כל מסירה נשמרת אצלכם, ואפשר להוריד אותה כקובץ PDF.",
+  "duration": 47.4,
+  "width": 1280,
+  "height": 720,
+  "media": {
+    "video": "delivery-receipt-form-template.a4355c38.mp4",
+    "poster": {
+      "jpg": "delivery-receipt-form-template.a4355c38.jpg",
+      "webp": "delivery-receipt-form-template.a4355c38.webp",
+      "avif": "delivery-receipt-form-template.a4355c38.avif"
+    },
+    "captions": "delivery-receipt-form-template.a4355c38.he.vtt",
+    "bytes": {
+      "video": 4474614,
+      "jpg": 73715,
+      "webp": 31478,
+      "avif": 21602,
+      "captions": 889
+    }
+  },
+  "portrait": null,
+  "chapters": [
+    {
+      "start": 0,
+      "title": "מה זה אישור מסירת משלוח"
+    },
+    {
+      "start": 13.53,
+      "title": "במעמד המסירה"
+    },
+    {
+      "start": 32.63,
+      "title": "מה מקבלים"
+    }
+  ],
+  "cues": [
+    {
+      "start": 1.67,
+      "end": 7.13,
+      "text": "בטופס אישור מסירת משלוח מתעדים מה הלקוח קיבל בפועל, גם כשמשהו חסר."
+    },
+    {
+      "start": 7.63,
+      "end": 13.2,
+      "text": "בפנים: פרטי המשלוח, מה הוזמן מול מה שהתקבל, ומצב המסירה."
+    },
+    {
+      "start": 14,
+      "end": 17.97,
+      "text": "במעמד המסירה, רושמים כמה ארגזים התקבלו בפועל,"
+    },
+    {
+      "start": 18.47,
+      "end": 22.17,
+      "text": "מסמנים שהמשלוח חלקי, ומפרטים מה חסר."
+    },
+    {
+      "start": 23.63,
+      "end": 30.13,
+      "text": "המקבלת מאשרת את מה שנרשם, כולל מה שחסר, חותמת באצבע על המסך, ושומרת."
+    },
+    {
+      "start": 33.1,
+      "end": 37.97,
+      "text": "אצלכם, כל המסירות בטבלה אחת: מה הוזמן ומה התקבל."
+    },
+    {
+      "start": 38.47,
+      "end": 42.67,
+      "text": "וכל אישור אפשר להוריד כקובץ PDF, עם החתימה."
+    }
+  ],
+  "placement": "after-preview",
+  "youtubeId": "xl0PLhvYbfo",
+  "placements": [
+    {
+      "where": "/templates/delivery-receipt-form-template (own page, TemplateVideo, placement after-preview)",
+      "status": "added",
+      "format": "16:9",
+      "owner": "worker (client/data/templates/videos/delivery-receipt-form-template.json) + central TemplateVideo",
+      "reason": "Primary and only home (VOLUME MODE: no placements beyond the template page). Click-to-play right after the live preview. A supplier or courier who is deciding on this form sees a partial delivery recorded on a phone, the recipient confirming and finger-signing, then the owner's table and the signed PDF."
+    }
+  ],
+  "screenOnly": true
+}

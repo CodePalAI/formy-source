@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "path": "/templates/purchase-order-form-template",
+  "inputs": {
+    "content": "028db122802b",
+    "page": "5c7317716596",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/templates/purchase-order-form-template.835fac1c2854.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 63367,
+    "sourceType": "composite",
+    "alt": "טופס הזמנת רכש. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון."
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "טופס הזמנת רכש, עם השדות מספר הזמנת הרכש, תאריך ההזמנה, שם העסק הרוכש, ספק או חברה ועוד",
+      "caption": "כך נראה \"טופס הזמנת רכש\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/purchase-order-form-template-phone-390.0d63305c45f6.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 15303
+        },
+        {
+          "src": "/img/figures/templates/purchase-order-form-template-phone-390.9e4222898505.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 24706
+        },
+        {
+          "src": "/img/figures/templates/purchase-order-form-template-phone-780.84cb9c68d618.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 24950
+        },
+        {
+          "src": "/img/figures/templates/purchase-order-form-template-phone-780.6afe1925cbf6.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 50782
+        }
+      ]
+    }
+  ]
+}
