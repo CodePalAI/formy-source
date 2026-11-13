@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "path": "/solutions/event-registration",
+  "inputs": {
+    "content": "5792c77b02b4",
+    "renderer": "6025e46db414",
+    "hero": "b3d1376bab38"
+  },
+  "card": {
+    "src": "/img/og/solutions/event-registration.ba2177d5816b.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 90006,
+    "sourceType": "composite",
+    "alt": "רישום לאירועים ואישור הגעה. פתרון של Formy, עם שלוש תבניות בטלפון: \"הרשמה לאירוע\", \"טופס אישור הגעה ורישום אורחים לטקס סיום\" ו\"טופס אישור הגעה ועדכון פרטים למפגש בוגרים\"."
+  },
+  "figures": [
+    {
+      "id": "hero",
+      "alt": "שלוש תבניות של Formy בטלפון: \"הרשמה לאירוע\", \"טופס אישור הגעה ורישום אורחים לטקס סיום\" ו\"טופס אישור הגעה ועדכון פרטים למפגש בוגרים\"",
+      "caption": "כך נראות בטלפון התבניות האלה, עוד לפני שתשנו בהן משהו.",
+      "width": 1200,
+      "height": 900,
+      "sourceType": "composite",
+      "files": [
+        {
+          "src": "/img/figures/solutions/event-registration-hero-800.c54763432381.avif",
+          "type": "image/avif",
+          "width": 800,
+          "height": 600,
+          "bytes": 28034
+        },
+        {
+          "src": "/img/figures/solutions/event-registration-hero-800.13a9c97c6d88.webp",
+          "type": "image/webp",
+          "width": 800,
+          "height": 600,
+          "bytes": 40462
+        },
+        {
+          "src": "/img/figures/solutions/event-registration-hero-1200.33ed3fbe3343.avif",
+          "type": "image/avif",
+          "width": 1200,
+          "height": 900,
+          "bytes": 44488
+        },
+        {
+          "src": "/img/figures/solutions/event-registration-hero-1200.b308d234cb16.webp",
+          "type": "image/webp",
+          "width": 1200,
+          "height": 900,
+          "bytes": 66430
+        }
+      ]
+    }
+  ]
+}

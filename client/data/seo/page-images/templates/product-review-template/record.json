@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "path": "/templates/product-review-template",
+  "inputs": {
+    "content": "944c036b6fd5",
+    "page": "bde15d520422",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/templates/product-review-template.3456a92f8ade.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 58192,
+    "sourceType": "composite",
+    "alt": "טופס חוות דעת על מוצר. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון.",
+    "previous": [
+      {
+        "src": "/img/og/templates/product-review-template.2785aebcb1d1.jpg",
+        "bytes": 59820,
+        "until": "2027-05-08"
+      }
+    ]
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "טופס חוות דעת על מוצר, עם השדות שם המוצר, דירוג, חוות דעת ותמונת המוצר",
+      "caption": "כך נראה \"טופס חוות דעת על מוצר\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/product-review-template-phone-390.a89a22001160.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 13101
+        },
+        {
+          "src": "/img/figures/templates/product-review-template-phone-390.4f01c5db2f05.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 20380
+        },
+        {
+          "src": "/img/figures/templates/product-review-template-phone-780.5502ad6700a0.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 19970
+        },
+        {
+          "src": "/img/figures/templates/product-review-template-phone-780.64e9e5f06854.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 40006
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "path": "/templates/shift-handover-report-form-template",
+  "inputs": {
+    "content": "ff8c60c331e0",
+    "page": "7b3fdceea120",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/templates/shift-handover-report-form-template.3616f85bcea0.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 71334,
+    "sourceType": "composite",
+    "alt": "דוח העברת משמרת. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון."
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "דוח העברת משמרת, עם השדות אסמכתת המשמרת, תאריך המשמרת, סוג המשמרת, שם המנהל היוצא ועוד",
+      "caption": "כך נראה הטופס \"דוח העברת משמרת\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/shift-handover-report-form-template-phone-390.d66a54196005.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 17592
+        },
+        {
+          "src": "/img/figures/templates/shift-handover-report-form-template-phone-390.4cab552b9ce1.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 27474
+        },
+        {
+          "src": "/img/figures/templates/shift-handover-report-form-template-phone-780.70e368406412.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 25753
+        },
+        {
+          "src": "/img/figures/templates/shift-handover-report-form-template-phone-780.01cf070e9ebb.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 58072
+        }
+      ]
+    }
+  ]
+}

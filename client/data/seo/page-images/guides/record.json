@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/guides",
+  "inputs": {
+    "content": "2da8bcb878cb",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/guides/index.3976148c477b.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 41254,
+    "sourceType": "digitalCreation",
+    "alt": "עבודה מקצה לקצה ב-Formy. קליטת עובד חדש, השכרת דירה, מהצעת מחיר לחשבונית ודוח ביקורת בשטח. המדריכים של Formy."
+  },
+  "figures": []
+}

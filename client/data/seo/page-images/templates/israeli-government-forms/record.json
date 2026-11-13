@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "path": "/templates/israeli-government-forms",
+  "inputs": {
+    "content": "58025af513f5",
+    "renderer": "6025e46db414",
+    "hero": "b3d1376bab38"
+  },
+  "card": {
+    "src": "/img/og/templates/israeli-government-forms.7d568bb52d2d.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 87687,
+    "sourceType": "composite",
+    "alt": "מאגר טפסים ממשלתיים נפוצים. אוסף תבניות של Formy, עם שלוש תבניות בטלפון: \"איסוף מקורות הכנסה לתיאום מס\", \"דיווח אירוע ופגיעה בעבודה\" ו\"בקשת נקודות זיכוי על לימודים\".",
+    "previous": [
+      {
+        "src": "/img/og/templates/israeli-government-forms.c3a5d0df75f8.jpg",
+        "bytes": 88644,
+        "until": "2027-05-11"
+      }
+    ]
+  },
+  "figures": [
+    {
+      "id": "hero",
+      "alt": "שלוש תבניות של Formy בטלפון: \"איסוף מקורות הכנסה לתיאום מס\", \"דיווח אירוע ופגיעה בעבודה\" ו\"בקשת נקודות זיכוי על לימודים\"",
+      "caption": "כך נראות בטלפון התבניות של Formy לטופס 116, לטופס 250 ולטופס 119, עוד לפני שתשנו בהן משהו. את הטפסים הרשמיים עצמם מגישים בדרך שכל רשות קבעה.",
+      "width": 1200,
+      "height": 900,
+      "sourceType": "composite",
+      "files": [
+        {
+          "src": "/img/figures/templates/israeli-government-forms-hero-800.7e555bfcff27.avif",
+          "type": "image/avif",
+          "width": 800,
+          "height": 600,
+          "bytes": 25521
+        },
+        {
+          "src": "/img/figures/templates/israeli-government-forms-hero-800.2c543a2bf57d.webp",
+          "type": "image/webp",
+          "width": 800,
+          "height": 600,
+          "bytes": 36408
+        },
+        {
+          "src": "/img/figures/templates/israeli-government-forms-hero-1200.92f0a6c47faf.avif",
+          "type": "image/avif",
+          "width": 1200,
+          "height": 900,
+          "bytes": 41013
+        },
+        {
+          "src": "/img/figures/templates/israeli-government-forms-hero-1200.7248cb4e11e5.webp",
+          "type": "image/webp",
+          "width": 1200,
+          "height": 900,
+          "bytes": 60352
+        }
+      ]
+    }
+  ]
+}

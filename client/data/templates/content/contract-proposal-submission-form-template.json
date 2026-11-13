@@ -1,0 +1,439 @@
+{
+  "schema": 1,
+  "he": {
+    "name": "תבנית לטופס הגשת הצעת חוזה",
+    "short_description": "אספו פרטי מבקש, צד שני, היקף התקשרות, לוחות זמנים ומסמכים בטופס שמסייע לצוותים משפטיים ועסקיים לבדוק הצעות חוזה מהר יותר ועם פחות השלמות.",
+    "description": "<h1>טופס הגשת הצעת חוזה</h1><p>תבנית זו מיועדת לצוותים משפטיים, רכש, מכירות B2B, שותפויות, תפעול והנהלה שרוצים לקבל הצעות חוזה או בקשות להתקשרות בצורה מסודרת כבר מהשלב הראשון. במקום לאסוף את פרטי העסקה דרך מיילים, מסמכים מפוזרים והשלמות חוזרות, הטופס מרכז במקום אחד את פרטי המבקש, סוג ההסכם, שם הצד השני, מסגרת הזמן, ההיקף המסחרי והמסמכים הנלווים שנדרשים לבדיקה יעילה יותר.</p><h2>מתי ולמה להשתמש בתבנית</h2><p>כדאי להשתמש בטופס הזה כאשר צריך לפתוח תהליך סביב הסכם חדש, חידוש חוזה, נספח, הסכם ספק, הסכם שירות או כל בקשת התקשרות שצריכה לעבור בדיקה, ניסוח או אישור. טופס דיגיטלי ברור עוזר ליישר ציפיות בין הצדדים, לצמצם חוסרים במידע ולהעביר את הבקשה לגורם הנכון בלי לעכב את התהליך העסקי.</p><h2>למי התבנית מתאימה</h2><p>התבנית מתאימה למחלקות משפטיות, מנהלי מכירות, רכש, שותפויות, הצלחת לקוח, הנהלה ותפעול בכל ארגון שמנהל חוזים והתקשרויות באופן שוטף. היא שימושית במיוחד כאשר יש כמה מאשרים בתהליך, כשצריך להבין מהר את ההקשר העסקי, או כשחשוב לרכז גם הערות וגם קבצים נלווים לפני שמתחילים ניסוח או בדיקה.</p><h2>אילו פרטים חשוב לאסוף לפני בדיקת חוזה</h2><p>מומלץ לבקש שם מלא, אימייל עבודה, חברה, סוג ההתקשרות, פרטי הצד השני, מועד תחילה מבוקש, יעד לחתימה, היקף כספי משוער, תקציר של היקף העבודה ותנאים מסחריים או הערות לאישור. כך קל יותר להבין מה צריך לקרות, מי מעורב, מה הדחיפות ומהם החומרים שצריך לבדוק כבר בתחילת הדרך.</p>",
+    "questions": [
+      {
+        "question": "מתי נכון להשתמש בטופס הגשת הצעת חוזה?",
+        "answer": "כדאי להשתמש בו כאשר צריך לפתוח הסכם חדש, לבקש חידוש חוזה, להוסיף נספח או להעביר בקשת התקשרות לבדיקה משפטית ועסקית. כך כל בקשה מתחילה עם מבנה אחיד ומידע מספק במקום להסתמך על מיילים והשלמות ידניות."
+      },
+      {
+        "question": "אילו פרטים חשוב לכלול לפני שמעבירים חוזה לבדיקה?",
+        "answer": "מומלץ לכלול את פרטי המבקש, החברה, סוג ההסכם, שם הצד השני, מועד תחילה, יעד לחתימה, היקף כספי משוער, תקציר של ההתקשרות ומסמכים נלווים. שילוב כזה נותן לצוות המשפטי והעסקי תמונת מצב ראשונית ברורה יותר ומקצר חזרה על שאלות בסיסיות."
+      },
+      {
+        "question": "למי התבנית הזו מתאימה במיוחד?",
+        "answer": "התבנית מתאימה לצוותים משפטיים, רכש, מכירות B2B, שותפויות, תפעול והנהלה בארגונים שמנהלים הסכמים באופן קבוע. היא טובה במיוחד במצבים שבהם כמה גורמים צריכים לראות את אותה בקשה ולעבוד מול אותו סט נתונים."
+      },
+      {
+        "question": "איך טופס דיגיטלי משפר את זמן הבדיקה והאישור?",
+        "answer": "כאשר כל בקשה מגיעה באותו מבנה, קל יותר לזהות מה חסר, לתעדף לפי דחיפות, לנתב לגורם המטפל ולפתוח את הבדיקה עם פחות פינג-פונג מול המבקש. זה חוסך זמן, מפחית עיכובים ומשפר את איכות המידע כבר בתחילת התהליך."
+      }
+    ],
+    "structure": {
+      "layout_rtl": true,
+      "title": "טופס הגשת הצעת חוזה",
+      "description": "<p>מלאו את הפרטים הבאים כדי לרכז את ההצעה, הצדדים המעורבים והמסמכים הנלווים, ולאפשר בדיקה משפטית ועסקית מהירה ומדויקת יותר.</p>",
+      "submit_button_text": "שליחת הצעת החוזה",
+      "re_fill_button_text": "פתיחת הצעה נוספת",
+      "submitted_text": "<p>תודה. הצעת החוזה התקבלה בהצלחה ונעבור עליה בהקדם לצורך בדיקה, המשך ניסוח או קידום לאישור.</p>",
+      "properties": [
+        {
+          "name": "פתיחת הטופס",
+          "align": "right",
+          "content": "<h1>טופס הגשת הצעת חוזה</h1><p>מלאו את הטופס כדי לשתף את פרטי ההתקשרות, הדחיפות והמסמכים שחשובים לבדיקה מהירה ומסודרת יותר.</p>"
+        },
+        {
+          "name": "שם מלא",
+          "placeholder": "למשל: נועה לוי"
+        },
+        {
+          "name": "אימייל עבודה",
+          "placeholder": "name@company.co.il"
+        },
+        {
+          "name": "חברה / ארגון",
+          "placeholder": "למשל: קבוצת דוגמה בע\"מ"
+        },
+        {
+          "name": "מספר טלפון",
+          "placeholder": "050-123-4567"
+        },
+        {
+          "help": "בחרו את סוג ההתקשרות או ההצעה שאתם מבקשים להעביר לבדיקה.",
+          "name": "סוג ההתקשרות המבוקש",
+          "placeholder": "בחרו סוג התקשרות",
+          "select": {
+            "options": [
+              {
+                "name": "הסכם חדש"
+              },
+              {
+                "name": "חידוש הסכם קיים"
+              },
+              {
+                "name": "נספח או תוספת להסכם"
+              },
+              {
+                "name": "הסכם ספק"
+              },
+              {
+                "name": "הסכם שירות"
+              },
+              {
+                "name": "אחר"
+              }
+            ]
+          }
+        },
+        {
+          "name": "שם הצד השני / הלקוח / הספק",
+          "placeholder": "למשל: חברת דלתא פתרונות"
+        },
+        {
+          "name": "מועד תחילה מבוקש"
+        },
+        {
+          "name": "יעד לחתימה"
+        },
+        {
+          "help": "אם יש הערכה ראשונית, בחרו את טווח ההיקף הכספי של ההתקשרות.",
+          "name": "היקף כספי משוער",
+          "placeholder": "בחרו טווח היקף כספי",
+          "select": {
+            "options": [
+              {
+                "name": "עד 25,000 ש\"ח"
+              },
+              {
+                "name": "25,000 עד 100,000 ש\"ח"
+              },
+              {
+                "name": "100,000 עד 500,000 ש\"ח"
+              },
+              {
+                "name": "מעל 500,000 ש\"ח"
+              },
+              {
+                "name": "עדיין לא סוכם"
+              }
+            ]
+          }
+        },
+        {
+          "help": "סמנו את רמת הדחיפות כדי לעזור לנו לתעדף את הבקשה נכון.",
+          "name": "רמת דחיפות",
+          "placeholder": "בחרו רמת דחיפות",
+          "select": {
+            "options": [
+              {
+                "name": "רגילה"
+              },
+              {
+                "name": "דחופה השבוע"
+              },
+              {
+                "name": "קריטית עם דדליין קבוע"
+              }
+            ]
+          }
+        },
+        {
+          "help": "תארו בקצרה את היקף ההתקשרות, השירותים, התוצרים או ההקשר העסקי שחשוב שנבין מראש.",
+          "name": "תקציר ההתקשרות / היקף העבודה",
+          "placeholder": "למשל: הסכם שירות שנתי לניהול קמפיינים דיגיטליים, כולל SLA, יעדי ביצוע ותמחור חודשי"
+        },
+        {
+          "help": "אפשר לציין כאן תנאים מסחריים, מאשרים פנימיים, סיכונים, הערות מיוחדות או כל מידע חשוב להמשך הבדיקה.",
+          "name": "תנאים מסחריים / הערות לאישור",
+          "placeholder": "כתבו כאן תנאים מרכזיים, הערות לאישור או נקודות רגישות שחשוב להביא בחשבון"
+        },
+        {
+          "help": "אפשר לצרף טיוטת חוזה, הצעת מחיר, מסמך אפיון, מצגת או כל קובץ אחר שיסייע בבדיקה.",
+          "name": "מסמכים נלווים",
+          "placeholder": "העלאת מסמכים"
+        }
+      ]
+    }
+  },
+  "fallback": {
+    "id": 85,
+    "created_at": "2026-05-02T00:00:00.000000Z",
+    "updated_at": "2026-05-02T00:00:00.000000Z",
+    "slug": "contract-proposal-submission-form-template",
+    "name": "Contract Proposal Submission Form Template",
+    "short_description": "Collect requester details, counterparties, scope, timelines, and supporting files in one contract proposal intake form for legal and business review.",
+    "description": "<p>The Contract Proposal Submission Form template helps legal, procurement, sales, partnerships, and operations teams collect the details required to review and prepare a contract request in one structured intake flow.</p><h2>When to use this template</h2><p>Use this form when you need to submit a new agreement, renewal, addendum, vendor agreement, service contract, or another commercial request for review. It captures requester details, counterparties, proposed timelines, commercial context, and supporting files before drafting or approval begins.</p><h2>Who this template is for</h2><p>This template is a strong fit for in-house legal teams, business development managers, procurement teams, partnership managers, account teams, and operations leaders who need a consistent intake process for contracts.</p><h2>Why build it with Formy</h2><p>Formy makes it easy to duplicate this template, adapt the fields to your review flow, publish a polished form experience, and route each submission to the right next step without starting from scratch.</p>",
+    "image_url": "/img/templates/photo-1450101499163-c8848c66ca85.jpg",
+    "cover_image_url": null,
+    "types": [
+      "proposal_forms",
+      "legal_forms"
+    ],
+    "industries": [],
+    "related_templates": [
+      "non-disclosure-agreement-nda-request-template",
+      "legal-petition-form-template",
+      "client-inquiry-service-request-form-template",
+      "product-inquiry-and-quote-request-form-template"
+    ],
+    "questions": [],
+    "structure": {
+      "color": "#64748b",
+      "layout_rtl": false,
+      "title": "Contract Proposal Submission Form",
+      "description": "<p>Complete this form to submit a contract proposal for legal and business review.</p>",
+      "properties": [
+        {
+          "id": "contract-proposal-header",
+          "help": "",
+          "name": "Form Header",
+          "type": "nf-text",
+          "width": "full",
+          "hidden": false,
+          "content": "<h1>Contract Proposal Submission Form</h1><p>Complete the form below to submit a contract request for legal and commercial review.</p>",
+          "required": false,
+          "placeholder": ""
+        },
+        {
+          "id": "contract-proposal-full-name",
+          "help": "",
+          "name": "Full Name",
+          "type": "text",
+          "width": "1/2",
+          "hidden": false,
+          "required": true,
+          "multi_lines": false,
+          "placeholder": "Enter your full name",
+          "generates_uuid": false,
+          "max_char_limit": 250,
+          "hide_field_name": false,
+          "show_char_limit": false
+        },
+        {
+          "id": "contract-proposal-work-email",
+          "help": "",
+          "name": "Work Email",
+          "type": "email",
+          "width": "1/2",
+          "hidden": false,
+          "required": true,
+          "placeholder": "name@company.com",
+          "max_char_limit": 320
+        },
+        {
+          "id": "contract-proposal-company-name",
+          "help": "",
+          "name": "Company / Organization",
+          "type": "text",
+          "width": "1/2",
+          "hidden": false,
+          "required": true,
+          "multi_lines": false,
+          "placeholder": "Enter your company or organization",
+          "generates_uuid": false,
+          "max_char_limit": 250,
+          "hide_field_name": false,
+          "show_char_limit": false
+        },
+        {
+          "id": "contract-proposal-phone-number",
+          "help": "",
+          "name": "Phone Number",
+          "type": "text",
+          "width": "1/2",
+          "hidden": false,
+          "required": false,
+          "multi_lines": false,
+          "placeholder": "Enter your phone number",
+          "generates_uuid": false,
+          "max_char_limit": 50,
+          "hide_field_name": false,
+          "show_char_limit": false
+        },
+        {
+          "id": "contract-proposal-type",
+          "help": "Select the type of agreement or proposal you need reviewed.",
+          "name": "Proposal Type",
+          "type": "select",
+          "width": "1/2",
+          "hidden": false,
+          "select": {
+            "options": [
+              {
+                "id": "new-agreement",
+                "name": "New Agreement"
+              },
+              {
+                "id": "renewal",
+                "name": "Renewal"
+              },
+              {
+                "id": "addendum",
+                "name": "Addendum"
+              },
+              {
+                "id": "vendor-agreement",
+                "name": "Vendor Agreement"
+              },
+              {
+                "id": "service-agreement",
+                "name": "Service Agreement"
+              },
+              {
+                "id": "other",
+                "name": "Other"
+              }
+            ]
+          },
+          "required": true,
+          "placeholder": "",
+          "without_dropdown": false
+        },
+        {
+          "id": "contract-proposal-counterparty",
+          "help": "",
+          "name": "Counterparty Name",
+          "type": "text",
+          "width": "1/2",
+          "hidden": false,
+          "required": true,
+          "multi_lines": false,
+          "placeholder": "Enter the client, vendor, or partner name",
+          "generates_uuid": false,
+          "max_char_limit": 250,
+          "hide_field_name": false,
+          "show_char_limit": false
+        },
+        {
+          "id": "contract-proposal-effective-date",
+          "help": "",
+          "name": "Requested Effective Date",
+          "type": "date",
+          "width": "1/2",
+          "hidden": false,
+          "required": false,
+          "with_time": false,
+          "placeholder": ""
+        },
+        {
+          "id": "contract-proposal-signing-deadline",
+          "help": "",
+          "name": "Target Signing Deadline",
+          "type": "date",
+          "width": "1/2",
+          "hidden": false,
+          "required": false,
+          "with_time": false,
+          "placeholder": ""
+        },
+        {
+          "id": "contract-proposal-value",
+          "help": "Choose the approximate financial scope, if known.",
+          "name": "Estimated Contract Value",
+          "type": "select",
+          "width": "1/2",
+          "hidden": false,
+          "select": {
+            "options": [
+              {
+                "id": "under-25000",
+                "name": "Under $25,000"
+              },
+              {
+                "id": "25000-100000",
+                "name": "$25,000-$100,000"
+              },
+              {
+                "id": "100000-500000",
+                "name": "$100,000-$500,000"
+              },
+              {
+                "id": "over-500000",
+                "name": "Over $500,000"
+              },
+              {
+                "id": "undecided",
+                "name": "Not finalized yet"
+              }
+            ]
+          },
+          "required": false,
+          "placeholder": "",
+          "without_dropdown": false
+        },
+        {
+          "id": "contract-proposal-priority",
+          "help": "Tell us how quickly this request needs review.",
+          "name": "Priority Level",
+          "type": "select",
+          "width": "1/2",
+          "hidden": false,
+          "select": {
+            "options": [
+              {
+                "id": "standard",
+                "name": "Standard"
+              },
+              {
+                "id": "urgent",
+                "name": "Urgent This Week"
+              },
+              {
+                "id": "critical",
+                "name": "Critical Deadline"
+              }
+            ]
+          },
+          "required": false,
+          "placeholder": "",
+          "without_dropdown": false
+        },
+        {
+          "id": "contract-proposal-summary",
+          "help": "Describe the scope, deliverables, and business context for this request.",
+          "name": "Scope of Work / Commercial Summary",
+          "type": "text",
+          "width": "full",
+          "hidden": false,
+          "required": true,
+          "multi_lines": true,
+          "placeholder": "Describe the scope, services, deliverables, and commercial context",
+          "generates_uuid": false,
+          "max_char_limit": 1500,
+          "hide_field_name": false,
+          "show_char_limit": true
+        },
+        {
+          "id": "contract-proposal-notes",
+          "help": "Add pricing terms, approvers, risks, or any notes that should be considered during review.",
+          "name": "Key Terms or Approval Notes",
+          "type": "text",
+          "width": "full",
+          "hidden": false,
+          "required": false,
+          "multi_lines": true,
+          "placeholder": "Add pricing terms, approvers, risks, or special notes",
+          "generates_uuid": false,
+          "max_char_limit": 1200,
+          "hide_field_name": false,
+          "show_char_limit": false
+        },
+        {
+          "id": "contract-proposal-documents",
+          "help": "Upload a draft agreement, pricing sheet, scope document, or any supporting files.",
+          "name": "Supporting Documents",
+          "type": "files",
+          "width": "full",
+          "hidden": false,
+          "placeholder": null
+        }
+      ],
+      "re_fillable": false,
+      "use_captcha": false,
+      "redirect_url": null,
+      "submitted_text": "<p>Thank you. Your contract proposal has been submitted and will be reviewed shortly.</p>",
+      "uppercase_labels": false,
+      "submit_button_text": "Submit Contract Proposal",
+      "re_fill_button_text": "Start Another Submission"
+    },
+    "publicly_listed": true,
+    "creator_id": null,
+    "share_url": "https://formy.co.il/templates/contract-proposal-submission-form-template",
+    "is_new": false,
+    "from_prod": false
+  },
+  "local_order": 94
+}

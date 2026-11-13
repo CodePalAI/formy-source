@@ -1,0 +1,8 @@
+[
+    {
+        // Not set in the trigger, where the form comes from the webhook.
+        "name": "formId",
+        "label": "Form ID",
+        "type": "text"
+    }
+]

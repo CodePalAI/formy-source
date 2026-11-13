@@ -1,0 +1,95 @@
+{
+  "schema": 1,
+  "slug": "car-sale-agreement-form-template",
+  "version": "2311c387",
+  "recordedAt": "2026-10-19T14:11:13.934Z",
+  "uploadDate": "2026-10-16",
+  "title": "זיכרון דברים למכירת רכב: טופס עם חתימת המוכר והקונה",
+  "description": "סרטון קצר על תבנית זיכרון הדברים למכירת רכב של Formy: פרטי המוכר, הקונה והרכב, מחיר ותשלום, מועדי מסירה והעברת בעלות, שתי חתימות בטלפון אחד ו-PDF חתום.",
+  "posterAlt": "מתוך הסרטון: תחתית הטופס בטלפון, עם חתימות המוכר והקונה באצבע, תאריך החתימה וכפתור שמירת זיכרון הדברים, לצד הכותרת זיכרון דברים למכירת רכב",
+  "duration": 47.1,
+  "width": 1280,
+  "height": 720,
+  "media": {
+    "video": "car-sale-agreement-form-template.2311c387.mp4",
+    "poster": {
+      "jpg": "car-sale-agreement-form-template.2311c387.jpg",
+      "webp": "car-sale-agreement-form-template.2311c387.webp",
+      "avif": "car-sale-agreement-form-template.2311c387.avif"
+    },
+    "captions": "car-sale-agreement-form-template.2311c387.he.vtt",
+    "bytes": {
+      "video": 3769787,
+      "jpg": 59437,
+      "webp": 24284,
+      "avif": 16429,
+      "captions": 909
+    }
+  },
+  "portrait": null,
+  "chapters": [
+    {
+      "start": 0,
+      "title": "מה זה זיכרון דברים"
+    },
+    {
+      "start": 22.6,
+      "title": "חותמים בטלפון אחד"
+    },
+    {
+      "start": 36.8,
+      "title": "מה מקבלים"
+    }
+  ],
+  "cues": [
+    {
+      "start": 1.67,
+      "end": 8.63,
+      "text": "זיכרון דברים למכירת רכב מסכם את העסקה: מה נמכר, באיזה מחיר, ומתי עוברת הבעלות."
+    },
+    {
+      "start": 9.13,
+      "end": 15.77,
+      "text": "יש בו פרטי המוכר והקונה, ופרטי הרכב: דגם, מספר רישוי, שנה וקילומטראז'."
+    },
+    {
+      "start": 16.27,
+      "end": 22.27,
+      "text": "המחיר, המקדמה ואופן התשלום, ומועדי המסירה והעברת הבעלות."
+    },
+    {
+      "start": 23.07,
+      "end": 27.53,
+      "text": "ממלאים יחד בטלפון אחד, ומאשרים שהרכב נמכר במצבו."
+    },
+    {
+      "start": 28.03,
+      "end": 31.57,
+      "text": "המוכר מסכים לחתימה אלקטרונית, וחותם באצבע."
+    },
+    {
+      "start": 32.07,
+      "end": 34.57,
+      "text": "גם הקונה חותם, באותו טלפון."
+    },
+    {
+      "start": 36.97,
+      "end": 41.5,
+      "text": "שולחים, ומורידים את זיכרון הדברים החתום כקובץ PDF."
+    }
+  ],
+  "placement": "after-preview",
+  "youtubeId": "1uhcioF0OYw",
+  "placements": [
+    {
+      "where": "/templates/car-sale-agreement-form-template (own page, TemplateVideo, placement after-preview)",
+      "status": "added",
+      "format": "16:9",
+      "owner": "worker (videos/<slug>.json) + central TemplateVideo",
+      "commit": "faa3297fa",
+      "reason": "Primary home: someone searching 'זיכרון דברים למכירת רכב' lands here (1,165 impressions in 28 days, position 11.3). Right after the preview has shown the fields, the video answers the page's real question: how the two of us sign it and what we get. Verified on the shared preview SSR (2026-10-15 23:43): the video section H2 renders right after the hero/preview, before 'בקצרה'; labelled play facade, he captions track, 4 chapters, transcript; VideoObject + video sitemap entry.",
+      "checked": "2026-10-15"
+    }
+  ],
+  "screenOnly": true
+}

@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "path": "/templates/restaurant-table-request-form-template",
+  "inputs": {
+    "content": "516dbb8dcb6c",
+    "page": "c84c5addb0ad",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/templates/restaurant-table-request-form-template.ac36e8813129.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 70123,
+    "sourceType": "composite",
+    "alt": "טופס בקשת שולחן במסעדה. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון.",
+    "previous": [
+      {
+        "src": "/img/og/templates/restaurant-table-request-form-template.3159c4f38a52.jpg",
+        "bytes": 70590,
+        "until": "2027-05-08"
+      }
+    ]
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "טופס בקשת שולחן במסעדה, עם השדות שם הסועד שעל שמו הבקשה, התאריך המבוקש, המושב המבוקש ועוד",
+      "caption": "כך נראה \"טופס בקשת שולחן במסעדה\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/restaurant-table-request-form-template-phone-390.694fb6d7976c.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 18663
+        },
+        {
+          "src": "/img/figures/templates/restaurant-table-request-form-template-phone-390.17cc43121c9a.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 28298
+        },
+        {
+          "src": "/img/figures/templates/restaurant-table-request-form-template-phone-780.68112b164c88.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 29777
+        },
+        {
+          "src": "/img/figures/templates/restaurant-table-request-form-template-phone-780.16fc5e496e92.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 59482
+        }
+      ]
+    }
+  ]
+}

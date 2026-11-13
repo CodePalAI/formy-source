@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/compare/microsoft-forms",
+  "inputs": {
+    "content": "fe42c3240eff",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/compare/microsoft-forms.57b953f87340.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 40636,
+    "sourceType": "digitalCreation",
+    "alt": "Formy מול Microsoft Forms. איך אוספים קבצים מלקוחות מחוץ לארגון, ומתי להישאר עם Microsoft. השוואה של Formy."
+  },
+  "figures": []
+}

@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/features/file-upload",
+  "inputs": {
+    "content": "e8182d0902bf",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/features/file-upload.e0bf39572070.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 55373,
+    "sourceType": "composite",
+    "alt": "מצרפים PDF ותמונות בתוך הטופס. יכולת של Formy, עם צילום מסך של טופס מסמכים לדוח השנתי, עם שני קבצים שהועלו לשדה טופס 106 ואישורים שנתיים."
+  },
+  "figures": []
+}

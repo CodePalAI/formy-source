@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/compare/wix",
+  "inputs": {
+    "content": "2584c2be150e",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/compare/wix.24a804ac4f59.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 42364,
+    "sourceType": "digitalCreation",
+    "alt": "Formy מול Wix Forms. טפסים בלי אתר Wix, שדה חתימה, PDF לכל תגובה ומתי להישאר עם Wix Forms. השוואה של Formy."
+  },
+  "figures": []
+}

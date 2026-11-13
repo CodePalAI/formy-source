@@ -1,0 +1,31 @@
+diff --git a/node_modules/nuxt/dist/index.mjs b/node_modules/nuxt/dist/index.mjs
+index 69420fb..849c16c 100644
+--- a/node_modules/nuxt/dist/index.mjs
++++ b/node_modules/nuxt/dist/index.mjs
+@@ -4470,9 +4470,13 @@ async function restoreCacheFromFile(cwd, cacheFile) {
+         consola.warn(`Skipping unsafe cache path: ${file.name}`);
+         continue;
+       }
++      const data = file.data ?? (file.type === "file" && file.size === 0 ? new Uint8Array(0) : void 0);
++      if (file.type !== "file" || !(data instanceof Uint8Array) || data.byteLength !== file.size) {
++        throw new Error(`Invalid build cache entry: ${file.name}`);
++      }
+       await mkdir(dirname(filePath), { recursive: true });
+       const existingStats = await stat(filePath).catch(() => null);
+-      const cachedSize = file.data?.byteLength ?? 0;
++      const cachedSize = data.byteLength;
+       if (existingStats?.isFile() && existingStats.size === cachedSize) {
+         const lastModified = Number.parseInt(file.attrs?.mtime?.toString().padEnd(13, "0") || "0");
+         if (existingStats.mtime.getTime() >= lastModified) {
+@@ -4481,9 +4485,9 @@ async function restoreCacheFromFile(cwd, cacheFile) {
+         }
+       }
+       fd = await open(filePath, "w");
+-      await fd.writeFile(file.data);
++      await fd.writeFile(data);
+     } catch (err) {
+-      console.error(err);
++      throw new Error(`Failed to restore build cache entry: ${file.name}`, { cause: err });
+     } finally {
+       await fd?.close();
+     }

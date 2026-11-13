@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/features/send-for-signature",
+  "inputs": {
+    "content": "1c87be374321",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/features/send-for-signature.ef0540eec6c2.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 64753,
+    "sourceType": "composite",
+    "alt": "שולחים מסמך לחתימה, לחותם אחד או לכמה. יכולת של Formy, עם צילום מסך של הגדרות סבב חתימות פעיל, עם סדר הסבב מהמשיב ועד עותק להנהלת החשבונות."
+  },
+  "figures": []
+}

@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/features/webhooks",
+  "inputs": {
+    "content": "ce4388ff45ea",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/features/webhooks.35bddb3dc8a1.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 54422,
+    "sourceType": "composite",
+    "alt": "כל תגובה נשלחת כ-JSON למערכת שלכם. יכולת של Formy, עם צילום מסך של הגדרת Webhook לטופס: כתובת היעד, ושליחת כל תגובה ב-POST עם JSON."
+  },
+  "figures": []
+}

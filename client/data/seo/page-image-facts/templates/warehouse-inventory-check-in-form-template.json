@@ -1,0 +1,33 @@
+{
+  "facts": {
+    "name": "תבנית לטופס קליטת מלאי במחסן",
+    "government": false,
+    "withShot": true,
+    "form": {
+      "title": "טופס קליטת מלאי",
+      "formTitle": "טופס קליטת מלאי",
+      "labels": [
+        "סריקת ברקוד המוצר",
+        "שם המוצר",
+        "כמות שהתקבלה",
+        "מצב הפריט",
+        "הערות",
+        "דוא\"ל המקבל/ת במחסן"
+      ],
+      "titleBelowField": false,
+      "introShare": 0.05,
+      "fieldCount": 4,
+      "multiPage": false
+    }
+  },
+  "drawn": {
+    "kicker": "תבנית טופס",
+    "headline": "טופס קליטת מלאי במחסן"
+  },
+  "lines": {
+    "headline": [
+      "טופס קליטת",
+      "מלאי במחסן"
+    ]
+  }
+}
