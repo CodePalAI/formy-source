@@ -1,0 +1,52 @@
+// A Nuxt module (nuxt.config.ts) that hides the in-content images showing an
+// older version of what they show. It never fails a build: when it cannot
+// tell, it hides nothing, except the template card thumbnails, which are
+// then all left out (a card without one shows its placeholder).
+//
+// - A page's own covers and figures drawn before the page changed
+//   (stale.mjs): it lists those pages in runtimeConfig.public.pageImagesStale,
+//   which usePageImages, the blog's list and the image sitemap leave out.
+// - The template card thumbnails (stale.mjs, templateThumbForms()): it gives
+//   the server what it needs to build each template's form as its page does,
+//   as the server-only module #template-thumb-forms, which /_templates/thumbs
+//   reads. A Formy-owned template whose figure shows an older form gets none.
+// - The copies of a product capture that changed since they were made
+//   (capture-records.mjs): it lists those captures in
+//   runtimeConfig.public.captureCopiesStale, and pages show the capture
+//   itself without them (composables/useCaptureSources.js).
+//
+// It prints how to make each one again.
+export default async function pageImagesStale(_options, nuxt) {
+  let stale = []
+  let forms = null
+  try {
+    const { rerenderCommand, staleImageLists } = await import('./stale.mjs')
+    const lists = staleImageLists()
+    stale = lists.figures
+    forms = lists.templateThumbs.forms
+    for (const path of stale) {
+      console.warn(`[page-images] ${path}: its images show an older version of the page, so it shows none; run \`${rerenderCommand(path)}\``)
+    }
+    for (const slug of lists.templateThumbs.older) {
+      console.warn(`[page-images] /templates/${slug}: its phone figure shows an older form, so neither its page nor its cards show it; run \`${rerenderCommand(`/templates/${slug}`)}\``)
+    }
+  } catch (error) {
+    console.warn(`[page-images] could not tell which in-content images are stale, so none are hidden, and the template cards show no thumbnails: ${error?.message || error}`)
+  }
+  nuxt.options.runtimeConfig.public.pageImagesStale = stale
+  const thumbForms = `export default ${JSON.stringify(forms)}\n`
+  nuxt.options.nitro.virtual ||= {}
+  nuxt.options.nitro.virtual['#template-thumb-forms'] = () => thumbForms
+
+  let captures = []
+  try {
+    const { CAPTURES_COMMAND, staleCaptures } = await import('./capture-records.mjs')
+    captures = staleCaptures()
+    for (const path of captures) {
+      console.warn(`[captures] ${path}: changed or gone since its smaller copies were made, so pages show it without them; run \`${CAPTURES_COMMAND}\``)
+    }
+  } catch (error) {
+    console.warn(`[captures] could not tell which capture copies are stale, so none are hidden: ${error?.message || error}`)
+  }
+  nuxt.options.runtimeConfig.public.captureCopiesStale = captures
+}

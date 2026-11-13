@@ -1,0 +1,515 @@
+---
+title: "Native local submission-file component"
+description: "Disabled staging, unrouted private owner reads and composed committed usage, with explicit consumer and publication cutover gates."
+---
+
+The backend contains a standalone local staging/adoption component under
+`App\Service\Forms\Submissions\Files`. It is **disabled**, and no existing upload,
+answer, signing, browser or MCP producer calls it. Its component qualification
+does not qualify the complete native storage rollout or enable response tools.
+An owner-only read component is implemented but has **no production route or
+file-resource dispatcher**. Existing workspace, billing and backoffice usage
+projections include managed committed bytes without enabling file producers.
+An owner-update completion release fence is also implemented but remains
+**unwired and unqualified**. It supplies coordination evidence, not a durable
+completion recorder, consumer identity or publisher.
+Pure completion-data codecs are present under
+`App\Service\Forms\Submissions\Completion`. Their pure-data contract tests are
+qualified, but the codecs remain **unwired**. Their immutable descriptions do
+not issue live authority or qualify native persistence and publication.
+
+The staging/adoption boundary uses the real `SubmissionQuota` roots and native response CAS.
+It does not replace authentication, whole-answer validation, human signing,
+CAPTCHA, operation-specific approval or the MCP execution ledger.
+
+## Typed entry points
+
+Create one `SubmissionFileTarget` with `ownerCreate`, `ownerUpdate` or
+`publicAnswer(PublicSubmissionFileAuthority)`. Owner factories require the
+canonical persisted native `User`; token-bearing users and policy-subject
+subclasses are rejected rather than stripped into broader browser authority.
+This does not change legacy PAT reachability.
+
+`ownerUpdate` requires both original form and response revisions. Create
+requires the reviewed form revision, not a nullable owner/update bypass. Use
+`target->field($id)` for each top-level writable upload field.
+
+| Interface | Contract |
+| --- | --- |
+| `prepare(intent, source): PreparedSubmissionFile` | Authorize, reserve conservative capacity, inspect/copy real bytes outside roots, reauthorize and mark ready |
+| `withPrepared(target, preparedFiles, callback, fence = null): mixed` | Verify same-issuer handles, enter fresh complete roots and the accounting suffix, then invoke DB-only response work; the optional fence adds completion release coordination |
+| Callback arguments | `NativeEntitlementScope`, fresh `Form`, nullable existing `FormSubmission`, `SubmissionFileAdoption` |
+| `adoption->attach(scope, row, intent, prepared): AdoptedSubmissionFile` | Bind one verified generation to its real persisted response and transfer its charge once |
+| `prepared->reference(): string` | Opaque `native-file:<uuid>:<generation>` identity, not a URL or retrieval grant |
+
+Prepared handles belong to the issuing staging instance's `WeakMap`. Keep that
+instance and target through the request; a constructed, cloned, serialized or
+different-instance handle cannot authorize adoption. Intent/source/public
+authority objects reject PHP and JSON serialization. Request bodies, passwords,
+temporary-upload tokens and signature bytes are not persisted as authority.
+
+`withPrepared([])` still requires the explicit target and performs fresh
+authorization, roots and original CAS. Unchanged genuine stored references
+after a downgrade need no new preparation or charge.
+
+For creation, the callback can put each descriptive reference into the new
+row's initial answer payload, persist the native row once, then attach. The
+component rejects historical/foreign rows and multiple created targets.
+For update, attach the complete prepared set before the native answer save.
+Every attached object must have an actual matching reference in the final
+persisted row. Failed CAS, missing references and expired attachment roll back
+the row, registry and accounting together.
+
+These are trusted application composition interfaces, not an arbitrary
+model-write tool. The callback must use the reviewed native answer writer,
+preserve lossless JSON semantics and return its bounded publication plan.
+
+## Native authority and lock phases
+
+An initial I/O-free preflight may acquire native roots and an existing response
+lock. It releases its entire transaction **before** storage construction or
+stripe acquisition. Its row model, permission decision and usage are not
+adoption authority.
+
+The composite phases use this order:
+
+1. Acquire the complete deduplicated, sorted fixed POSIX stripe set at DB
+   transaction level zero. Acquisition is nonblocking.
+2. Acquire real `SubmissionQuota` roots with the canonical owner prefix, or the
+   deliberate guest prefix of the current public request.
+3. Lock the global capacity singleton, sorted durable workspace budgets and
+   sorted inventory rows.
+4. Load the fresh form and take the existing response `FOR UPDATE`, then repeat
+   Gate, role, blocked-account, field/feature and original form/row CAS checks.
+5. Perform DB-only response work and verify its persisted references before
+   committing and releasing stripes.
+
+Reservation and adoption recompute pending and managed committed accounting
+while the suffix locks are held. Legacy committed bytes are re-read under the
+already-held workspace root; there is no late workspace lock or preflight
+`usedBytes()` lease. Adoption rechecks the current product limit, not merely
+the original reservation. Public form admission hydrates the actual completed
+count rather than trusting the model's cached count.
+
+Public file authority requires the exact current container-bound HTTP request,
+persisted route form, original versions and unchanged request/header digest.
+Fresh guest Gate/password, UUID/edit/partial eligibility, signing edit lock and
+field rules are repeated under roots. It does not borrow a logged-in owner's
+password bypass. The tests exercise the real native upload route, middleware
+and `FormUploadRequest` through a **test-only** consumer, including request
+replacement and stale-base negatives.
+
+That evidence is not a production whole-answer ceremony. CAPTCHA, signer
+identity/evidence and response-processor composition remain held. Signature
+PNG decoding/re-encoding is implemented and tested, but **signature attachment
+fails closed** until its genuine signing/evidence consumer is qualified.
+
+## Completion release coordination
+
+`SubmissionFileStaging::issueCompletionReleaseFence(target)` accepts only an
+authorized `ownerUpdate` target. Keep the exact target, staging instance and
+issued fence. The issuer admits the actual fence through its `WeakMap`; copied
+IDs or a constructed fence are not interchangeable. A valid invocation
+consumes its fence even if subsequent work fails.
+
+The completion path must pass that fence as the fourth `withPrepared` argument,
+including when the prepared-file list is empty. A server-generated non-file
+coordinate joins the same sorted, deduplicated set of 64 stripes. It never
+becomes a file ID, inventory row, quota charge or file-I/O permission. Existing
+three-argument callers keep their interface, but release failures are now
+reported rather than silently returned as success.
+
+| Interface | Evidence boundary |
+| --- | --- |
+| `heldCompletionRelease(fence)` | Returns the actual held backend, new-file cohort and complete stripe union; obtain it inside the real DB-only writer callback |
+| `completionReleaseDisposition(fence)` | Separately reports callback return, rooted-write return, invocation end, commit observation and release disposition |
+| `completionReleaseProof(fence)` | Returns a live issuer-registered proof only after the invocation ends and all release checks succeed outside DB/native roots |
+| `CompletionReleaseManifest::record()` / `fromRecord(record)` | Encodes descriptive versioned metadata, never a service principal or publication grant |
+| `SubmissionFileStripes::recover(manifest)` | Reacquires and positively releases the exact recorded existing-backend union without a caller work callback |
+| `SubmissionFileStripes::assertReleaseProof(proof, manifest)` | Checks the live proof instance and exact manifest binding; a descriptive copy does not pass |
+
+A future producer must persist the held manifest atomically with its own
+authenticated durable completion and accepted snapshot. The file component
+does not create that completion record or establish its origin. The manifest
+describes the actual new-file cohort, not retained files that were not locked.
+
+The commit observer registers inside the current level-one native write
+transaction on its actual connection and PDO. `commit_observed` records the
+matching `afterCommit` boundary; `commit_unconfirmed` does **not** mean rollback.
+Neither callback return nor rooted-write return substitutes for that
+observation. Resolve ambiguous database outcomes using the genuine durable
+receipt before considering another mutation.
+
+The release path attempts unlock and close for every opened handle, recording
+both results even when one fails. Descriptor/path/backend checks must also
+confirm the recorded identities. An unknown release or changed boundary
+produces no proof, retains the closed/uncertain owner in that process and
+blocks subsequent file cohorts. `SubmissionFileReleaseException` retains the
+original work failure separately from release and boundary failures. A
+committed response with an unconfirmed release remains publication-held; do
+not repeat the write.
+
+Recovery opens the existing backend without initialization, directory/file
+creation, permission repair or `Storage::build`. Its additional identity record
+binds the root, lock directory, initialized marker and all 64 stripe nodes.
+A free replacement pathname cannot stand in for the producer's locked inode.
+The coordination-only store rejects file write, inspect, read, erase and
+ordinary work callbacks. Do not infer release from a PID's absence or elapsed
+time, and do not interpret a supplied manifest as the original completion
+without authenticating its durable record.
+
+Even a genuine physical release proof establishes neither database commit nor
+current actor, file-read, approval or publication authority. The native
+completion recorder, live consumer authority, origin-aware workers and
+result-aware publisher remain separate cutover requirements.
+
+## Completion data contracts
+
+The completion codecs accept closed data records, preserve raw answer and schema
+JSON, and return independent copies through explicit accessors. They reject
+executable values, live service objects and unsupported control fields rather
+than invoking serializers or inferring authority from supplied flags.
+
+| Interface | Data boundary |
+| --- | --- |
+| `CompletionLimits::fromPreparationAllowance(value)` | Uses the actual configured new-file allowance within the fixed component ceilings |
+| `PotentialCompletionAdmission::fromValue(value, limits)` | Describes conservative, mutation-free prospective selections and capacity |
+| `CompletionEnvelope::fromValue(value, potential, limits)` | Checks the accepted snapshot, immutable origin, selected obligations, source evidence and bounds against the potential admission |
+| `CompletionFileEvidence::fromSnapshot(value)` | Checks closed Legacy/Managed occurrence provenance; the envelope separately enforces its configured capacity |
+| `CompletionReceipt::fromObservation(value)` | Describes bounded family-specific observations without authenticating their issuer or issuing replay permission |
+
+Selected files retain their exact original and accepted slots, collection and
+container shape, raw references, and complete source records. Duplicate
+references in different slots remain distinct occurrences. Managed evidence
+includes the original object identity, immutable content and registration
+facts; it does not replace the current file authorization or physical read.
+Legacy evidence includes the canonical disk, path, decoded name and key.
+Decoded names `0`, `.` and `..` are refused because their canonical paths
+describe directories, not files. Legal zero/dot-containing filenames, spaces,
+plus spelling and single URL decoding remain unchanged.
+
+The envelope permits at most 100 total selected file occurrences, including
+Legacy files, while unique new preparations also obey the lower configured
+allowance. Original and accepted source documents and all retained occurrence
+facts count against the unchanged 2 MiB potential/accepted aggregate; repeated
+facts are not free. A future recorder must reserve receipt headroom and enforce
+the complete retained plaintext budget across its rows. These codecs do not
+persist, encrypt, expire or publish records.
+
+An external family's `accepted` or `delivered` observation requires a started
+attempt and the matching evidence kind; a local callback or bridge row cannot
+settle an external send. Explicit local Diagnostic observations can describe
+their own local completion, never provider acceptance or delivery. Historical
+snapshots, descriptive hashes, receipts and even genuine release proofs still
+require the separate live authorization and publication boundaries.
+
+## Private owner reads
+
+Parse the exact stored identity with
+`SubmissionFileReference::fromString(string): SubmissionFileReference`;
+`value(): string` returns that same identity. Parsing, UUID possession and
+constructing a descriptor do not grant access. Exact native references remain
+excluded from legacy path resolution; similar-looking legacy filenames keep
+their existing behavior.
+
+Both read methods take the same explicit native arguments:
+
+```php
+SubmissionFileReader::describeOwner(
+    User $actor, Form $form, int $submissionId,
+    string $fieldId, SubmissionFileReference $reference,
+): SubmissionFileDescriptor;
+
+SubmissionFileReader::readOwner(
+    User $actor, Form $form, int $submissionId,
+    string $fieldId, SubmissionFileReference $reference,
+): SubmissionFileContent;
+```
+
+These are trusted native application composition methods, not OAuth/PAT
+adapters. The reader checks the exact persisted `User` class and absence of a
+current access token **before** reloading the actor. Do not convert an MCP
+policy subject or remote principal into a local user to call them. A user
+object alone is not a remote provenance credential.
+
+The entry point rejects an inherited transaction, native scope or stripe
+lease, even if it appears compatible. Bounded concealed discovery is only a
+hint; it does not authorize bytes or hold victim roots. The reader freezes
+the discovered workspace and exact form/row/field/reference tuple, acquires
+the existing exact POSIX stripe at DB0, then performs these phases:
+
+1. Enter a complete `WorkspaceRead` set with the positive workspace, exact
+   form-to-workspace mapping and explicit actor prefix. The existing root
+   service sorts and locks all dependent owners plus the actor, global state,
+   workspace/form and facts. A readonly actor need not be a dependent owner.
+2. Reload the canonical actor, live form and row. Recheck blocked state and
+   native `view` policies without trusting the caller's warmed memberships.
+   Bind the exact live answer reference, adopted inventory UUID/generation,
+   tenant/field/row, backend, committed charge and file registry. Return only
+   detached primitive file facts, then entirely leave the roots.
+3. At DB0 with no native scope, verify the bounded real local file under the
+   same stripe. Check regular single-link file identity, directories, stripe
+   identity, byte count and digest. `describeOwner` also inspects the actual
+   bytes; it does not return unchecked database metadata.
+4. Enter a **new** complete root run and repeat fresh actor/view/tuple and
+   registry checks. Require the same immutable file facts, not equal
+   entitlement witnesses across the two phases. Only then return the
+   descriptor or verified in-memory content.
+
+The descriptor exposes only `reference`, `formId`, `submissionId`, `fieldId`,
+`fileName`, `mimeType` and `size`. Content exposes `descriptor()` and `body()`;
+it has no stream or lazy callback, hides bytes from debug output, and rejects
+PHP/JSON serialization and unserialization. No disk, physical path, URL or
+reusable grant is returned.
+
+Retained reads depend on current ownership/view and exact collected data, not
+new-upload admission. They use the existing v1 hard allocation ceiling of
+64 MiB, not today's plan/configured upload limit. Disabled admission, a real
+plan downgrade, partial-capture ineligibility, a removed field definition or
+the old preparation deadline do not by themselves revoke collected content.
+Unrelated answer revisions do not replace the exact file binding. Deleted
+rows, removed references, inaccessible/trashed forms, relocation, actor
+revocation and changed file facts fail closed.
+
+The root's unchanged/time fences and callback-free discovery retries remain
+unchanged; the reader never retries a started callback or bypasses failed
+roots. Failure after local I/O discards the private buffer and descriptor.
+The final successful rooted projection is the authorization point. Later
+revocation cannot recall already disclosed bytes. Local bounded reads do not
+promise a filesystem timeout, remote write fencing or power-loss recovery.
+
+## Local sources and backend boundary
+
+Sources are closed: `UploadedFile`, a maintained Laravel `Crypt`-bound local
+temporary upload, native PNG signature bytes, or the form's current same-origin
+logo/cover asset. There is no caller-selected disk/path, remote URL fetch,
+presigned upload, SQL or shell operation.
+
+Use the maintained upload inspector, MIME allowlist and SVG sanitizer.
+Inspection uses actual bounded bytes, not client size/MIME. Temporary input
+checks UUID/name/form/workspace/field/row/size/expiry and copies rather than
+deletes the source. Signature decoding limits decoded pixels and re-encodes a
+real PNG; it is not signing evidence.
+
+Only `local_posix_single_host_v1` is accepted. The component checks the actual
+local adapter/mount, private dedicated root and fixed lock inodes. Its durable
+backend binding includes the configured host UUID, hostname, root device/inode
+and stripe identities. Keys are server-generated UUID/generation paths in a
+separate `objects` tree; they never overwrite an adopted key.
+
+S3, NFS, unqualified adapters and multinode storage are rejected. Local mount
+observation is not proof of a network-backed overlay's hidden lower layers:
+the operator must supply a genuinely single-host local filesystem. Host/root/
+lock replacement fails closed and needs an explicit recovery/drain procedure,
+not automatic adoption of another disk.
+
+The qualified crash model is **worker/process death with a functioning local
+filesystem**. It is not a power-loss, disk-corruption, backup/restore or remote
+write-fencing guarantee.
+
+## Persistence and recovery
+
+| Table | Meaning |
+| --- | --- |
+| `submission_file_capacity` | Serialized backend binding and global pending object/byte totals |
+| `submission_file_budgets` | Durable per-workspace pending objects/bytes and managed committed bytes |
+| `submission_file_objects` | Immutable UUID/generation, principal/tenant/field/bases/key/reservation; inspected metadata, state, charge and final response |
+| `form_submission_file_deletions` | Existing sole scheduler, extended with exact inventory UUID/generation and cleanup deadline |
+
+Inventory and budgets deliberately have no parent foreign keys. They survive
+User, Workspace, Form and response deletion. Terminal inventory remains as an
+erased tombstone; generations are never reissued.
+
+The normal states are `reserved -> writing -> ready -> adopted`.
+Unadopted failure/expiry or an existing response-deletion intent can transition
+to `cleanup_pending -> erased`. The response deletion transaction records
+managed intent without dispatching a managed job under a held stripe.
+The existing retry command/worker performs physical erasure later.
+
+Maintenance acquires the same stripes, then only the durable global/budget/
+inventory suffix. It never reenters native roots or updates a missing parent's
+soft counter. An adopted live reference prevents erasure. Physical deletion
+runs outside DB roots, followed by one atomic credit and intent retirement.
+Unadopted erasure releases only the conservative pending charge; adopted
+erasure releases only managed committed bytes.
+
+Cleanup proves a bounded owned directory empty under the stripe. For an
+unwritten generation it can create that empty local directory and inspect it,
+rather than treating a negative `exists()` result as proof. Unexpected entries,
+links, mismatched tuples, I/O failures and uncertain writes retain the charge
+and intent. A crash after unlink is recovered by repeating that positive proof.
+
+Cleanup works with admission disabled or capacity exhausted. Missing cleanup
+intents and overdue cleanup backlogs block new admission. Backpressure is not a
+promise that an unavailable filesystem will be erased within a fixed duration.
+Never repair uncertain accounting by deleting the last inventory/intent.
+
+## Cross-workspace move guard
+
+You cannot move an existing form to another workspace while **any** managed
+`submission_file_objects` row belongs to its Form ID. This includes pending,
+writing, adopted, abandoned, cleanup and erased generations, even when admission
+is disabled, configuration is unavailable or the preparation deadline has passed.
+Deleting the physical file does not remove its immutable origin or terminal
+inventory, so it does not unlock a move.
+
+The native `Form::save` boundary takes the persisted Form lock and checks the
+original definition revision before looking for inventory on the same database
+connection. It refuses the move before incrementing the revision or invoking
+model events. This covers native HTTP moves, shared definition operations,
+direct model saves and `saveQuietly`; maintained unversioned builder writes
+remain rejected. The guard performs no storage I/O and does not consult
+admission, entitlement generation, file state or capacity settings.
+
+An authorized HTTP move with a valid original precondition returns **422** with
+the localized `errors.workspace_id` message
+`messages.form.workspace_move_managed_files`. The form, creator, flags,
+definition revision/ETag, response rows, file identities, accounting and audit
+state remain unchanged. Existing source/destination authorization, missing/stale
+preconditions, destination entitlements and save-veto behavior remain in place.
+Same-workspace no-ops and ordinary non-move edits still work. Legacy-only files,
+inventory for a different form and forms without managed inventory do not block
+an otherwise permitted move.
+
+Reservation already holds the same Form lock under complete native roots before
+creating inventory. If reservation wins, a waiting move sees that inventory and
+refuses. If the move wins, preparation against the original workspace/revision
+fails before reservation or adoption; it must not silently adopt a new target.
+The maintained `--suite=submission-files --backend=local` PostgreSQL selector
+exercises both orders with independent processes and actual lock waits, for
+shared operations and quiet model saves.
+
+Apply the inventory migration before deploying this guard. A missing inventory
+table is an installation error and fails closed; there is no `hasTable`,
+configuration or disabled-admission bypass. This is a conservative prerequisite,
+**not** managed-file transfer support, producer activation or quota readiness.
+A future move implementation must separately qualify origin, accounting,
+reference and read-authority transfer semantics.
+
+## Guarded configuration
+
+`api/config/submission-files.php` fixes `enabled` to `false`. It has no
+production enablement switch in this component lease. The backend marker,
+dedicated private root and host UUID must be explicit.
+
+Every admission limit is mandatory; no implicit product defaults are supplied:
+
+| Environment variable | Meaning |
+| --- | --- |
+| `SUBMISSION_FILES_OBJECTS_PER_WRITE` | Maximum prepared handles in one response operation |
+| `SUBMISSION_FILES_WORKSPACE_PENDING_OBJECTS` | Per-workspace pending count |
+| `SUBMISSION_FILES_GLOBAL_PENDING_OBJECTS` | Aggregate pending count |
+| `SUBMISSION_FILES_GLOBAL_PENDING_BYTES` | Mandatory aggregate conservative byte ceiling |
+| `SUBMISSION_FILES_OBJECT_BYTES` | Per-object operational cap, intersected with native field/workspace policy |
+| `SUBMISSION_FILES_ADOPTION_SECONDS` | Immutable candidate adoption window |
+| `SUBMISSION_FILES_CLEANUP_SECONDS` | Cleanup deadline used for backpressure, not a write lease |
+
+Configuration rejects nonpositive, malformed or inconsistent values and has
+defensive finite maxima. The test fixture's small values are qualification
+inputs, not recommended production settings.
+
+Reservation uses the stricter native/configured per-file maximum before source
+inspection, so a small upload near a plan limit can be rejected conservatively.
+All bytes remain reserved until adoption transfers actual inspected bytes, or
+local erasure is proven. Pending bytes are not completed customer usage.
+
+## Usage readers and remaining consumer cutover
+
+| Source | Current component boundary and next change |
+| --- | --- |
+| `WorkspaceStorageService::usedBytes` / `PlanPolicy::assertCanStoreFile` | Composes legacy plus managed committed bytes. The component adds freshly locked pending accounting to capacity decisions. |
+| `WorkspaceStorageService::{add,remove,recalculate}` / `RecalculateWorkspaceStorage` | Still own/report only the legacy soft counter and flat legacy tree. Recount cannot erase managed or pending values. |
+| `WorkspaceResource::toArray` / nested `FormResource` collections | Publish legacy plus managed committed bytes. Batch only already-visible workspace wrappers, retaining guest/conditional omissions, pagination and keys. |
+| `CustomerBillingService::{overview,workspaceUsage,usageTotals}` | Batch only the existing authorized admin workspace IDs and sum the composed metrics exactly once. |
+| Backoffice `AnalyticsController::storageHealth` | Aggregate composed live-workspace usage and bounded top results in SQL; this remains staff reporting, not a customer MCP tool. |
+| `Workspace` cast / `getMaxStorageBytesAttribute` | Raw legacy value and plan-limit accessor, not a composed usage reader. |
+| `PlanUsageBanner.vue` / billing settings `Billing.vue` | Consume the resource/billing projections above; qualify the same units and near-limit behavior during coordinated cutover. |
+| `StoreFormSubmissionJob`, `PublicFormController::answer` | Still perform legacy incoming-byte inspection and writes/accounting. Replace these with prepared DB-only references and real `SubmissionQuota` entry; do not nest the new boundary inside their old transactions. |
+| `FormUploadRequest`, `TemporaryUploadService`, `FileUploadController`, `StorageFile` | Local upload receipts still lack the new field-bound token/handle composition. Preserve existing clients until requests, source validation and current-reference rules migrate together. |
+| `SubmissionFilePathService` / file registry and deletion services | Share the exact native-reference parser and retain cleanup identities. The separate owner reader does not activate legacy URL/rendering/provider consumers. |
+
+`managedCommittedBytesFor(list<int>)` deduplicates selected positive workspace
+IDs and queries batches of at most 500. It never reads pending bytes as usage.
+`committedUsageSummary(limit)` uses a live Workspace join, aggregate query and
+bounded top query (limit 1-100); it does not materialize every workspace in PHP.
+Orphan budgets survive as erasure accounting and are not reassigned or added
+to another live workspace. Invalid managed counters fail rather than becoming
+zero.
+
+Resource serialization uses a scalar memo on the current `Request` only.
+It is a read-response presentation snapshot, **not** authorization, a quota
+lease or accounting state. Repeated nested workspace projections share that
+snapshot. A same-request write does not refresh an already-rendered snapshot;
+post-write admission/accounting must use its fresh rooted values, and a new
+response request obtains a new projection. No model/global Workspace accessor
+or permission cache is added. Legacy recount commands still measure the flat
+legacy tree and must not overwrite managed inventory/budget values.
+
+Before native producer cutover, qualify owner/public validation, initial
+creation and reviewed updates, lossless answer persistence, retained-file and
+replacement-reference behavior, authorized native reference resolution, actual
+upload/browser clients, and explicit draining of old queued jobs. Cover PDF,
+signature/seal/evidence, external-send, Drive/Sheets/notification and fiscal
+effects individually; a file component does not move them outside roots.
+
+Database `afterCommit` still runs **before stripe release**. A producer must
+return its explicit bounded publication/result plan, release stripes, then run
+its named recoverable publisher. Do not intercept Laravel's global transaction
+manager or infer safe publication from `dispatchSync`/`queue=sync`. The component
+guards its own storage APIs; it cannot make arbitrary callback I/O safe. The
+optional completion fence observes commit and physical release separately; it
+does not move effects out of the transaction or publish them.
+
+MCP producers also need their actual common authority/result/profile
+composition before those roots, not a worker policy-view `User` or a fabricated
+OAuth credential. Provider wiring, routes, capability generation, remote
+backends, export-v2 and native consumer activation remain separate leases.
+`SubmissionQuota` remains unsupported for production catalogue adoption until
+every relevant native writer and storage/publication path is qualified. This
+reader's `WorkspaceRead` evidence does not confer mutation readiness. Export-v1
+formats and entitlement/advisory gates are unchanged.
+
+## Qualification
+
+`CompletionEnvelopeTest.php` passed all 308 cases across 73 declarations with
+969 assertions, including canonical directory-name regressions and immutable
+occurrence bindings. Qualification compared every JUnit identity with an
+independently source-derived expected set: no missing, extra or duplicate cases,
+and no failure, error, skipped, warning, risky or incomplete results. This is
+functional coverage for the pure data contracts, not qualification of live
+authority, native persistence, file consumers, publication or resource limits.
+
+`CompletionReleaseTest.php` and `CompletionReleaseFailureTest.php` add 18
+authored cases for the completion fence and recovery boundary. They are
+**not yet executed or qualified**. The two intentional unknown-release cases
+use separate PHPUnit processes and retain their private fixtures. Successful
+fixture cleanup requires positive descriptor-release records, exited
+DB/native roots and no uncertain stripe owner; an incomplete test retains its
+fixtures. This source coverage does not extend existing PostgreSQL or
+multiworker qualification.
+
+Run the focused Pest component files and the native response-writer drift
+check. The real-process suite uses the maintained isolated PostgreSQL launcher:
+
+```bash
+PATH=/path/to/php-8.3/bin:/path/to/postgresql-16/bin:$PATH \
+  php scripts/test-mcp-oauth-postgres.php --backend=local --suite=submission-files
+```
+
+It provisions and stops its own database. The suite uses real local files and
+POSIX locks, actual native roots, process barriers and worker termination.
+It covers original CAS and lock order, global capacity, stale pending/committed
+usage, role/plan/quota changes during I/O, write/adopt/expiry races and crash
+recovery. CI runs this selector as a separate isolated PostgreSQL step alongside
+the native response-revision and private-export suites. It does not validate
+another checkout's Docker stack or enable any production generation.
+
+Reader cases additionally prove two independent complete root prefixes,
+fresh readonly actors, I/O outside roots, downgrade retention, revocation in
+the I/O gap, final-root serialization against concurrent actor changes,
+reviewed response deletion versus physical erasure, rejected form relocation
+and reader-process death. Focused Pest coverage includes exact provenance,
+malformed/tampered references and metadata, link/stripe replacement, inherited
+scope rejection, callback/time fences, retained partial/removed-field content,
+and batched committed-usage projections. HTTP coverage uses test-only native
+composition and does not register production download routes.

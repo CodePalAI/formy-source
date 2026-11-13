@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/features/google-sheets-integration",
+  "inputs": {
+    "content": "8aa1c5c9fc1e",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/features/google-sheets-integration.cbf1f1ad4dc3.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 49216,
+    "sourceType": "digitalCreation",
+    "alt": "תשובות הטופס נכנסות כשורות ל-Google Sheets. חיבור ישיר, בלי שירות מתווך. סטטוס ואחראי טיפול נקבעים בגיליון עצמו. יכולת של Formy."
+  },
+  "figures": []
+}

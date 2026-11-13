@@ -1,0 +1,31 @@
+﻿<!doctype html>
+<html lang="he" dir="rtl" xmlns:w="urn:schemas-microsoft-com:office:word">
+<head>
+<meta charset="utf-8">
+<title>נספח הארכת חוזה שכירות</title>
+<style>
+  @page { size: A4; margin: 20mm; }
+  body { font-family: 'Rubik','Heebo','Assistant','Arial',sans-serif; color: #1f2937; line-height: 1.9; font-size: 12pt; }
+  h1 { font-size: 17pt; text-align: center; margin: 0 0 4px; color: #111827; }
+  .sub { text-align: center; font-size: 10pt; color: #6b7280; margin: 0 0 22px; }
+  ol.clauses { padding-inline-start: 20px; margin: 0; }
+  ol.clauses li { margin-bottom: 12px; text-align: justify; }
+  p.closing { margin-top: 18px; font-weight: 700; }
+  table.signs { width: 100%; margin-top: 26px; border-collapse: collapse; }
+  .sign-cell { width: 33%; padding: 0 12px; vertical-align: top; font-size: 10pt; color: #6b7280; }
+  .sign-line { border-bottom: 1px solid #4b5563; height: 34px; }
+  .sign-date { height: 26px; margin-top: 14px; }
+  .note { margin-top: 26px; border-top: 1px solid #e5e7eb; padding-top: 10px; font-size: 9pt; color: #9ca3af; text-align: center; }
+</style>
+</head>
+<body>
+
+<div class="doc">
+  <h1>נספח הארכת חוזה שכירות</h1>
+  <p class="sub">נספח לחוזה שכירות קיים</p>
+  <ol class="clauses"><li>נספח זה נערך ונחתם ביום ____________ ומהווה חלק בלתי נפרד מחוזה השכירות שנחתם ביום ____________ בין ____________, ת.ז. / ח.פ. ____________ (להלן: &quot;המשכיר&quot;) לבין ____________, ת.ז. / ח.פ. ____________ (להלן: &quot;השוכר&quot;), בנוגע לנכס שברחוב ____________ (להלן: &quot;החוזה המקורי&quot; ו-&quot;הנכס&quot; בהתאמה).</li><li>תקופת השכירות לפי החוזה המקורי מסתיימת ביום ____________. הצדדים מסכימים בזאת להאריך את תקופת השכירות בנכס, כך שתחל ביום ____________ ותסתיים ביום ____________ (להלן: &quot;תקופת ההארכה&quot;).</li><li>דמי השכירות בתקופת ההארכה יעמדו על סך ____________ ש&quot;ח לחודש, וישולמו על ידי השוכר ביום ____________ בכל חודש, באותו אופן תשלום שנקבע בחוזה המקורי. דמי השכירות לא יעודכנו במהלך תקופת ההארכה.</li><li>כל הבטוחות שנמסרו על פי החוזה המקורי — לרבות פיקדון, שטר חוב, המחאת ביטחון או ערבות — ימשיכו לחול במלואן גם על תקופת ההארכה, ויוחזרו או ישוחררו בתום תקופת ההארכה בהתאם לתנאי החוזה המקורי.</li><li>למעט השינויים המפורטים בנספח זה, כל יתר סעיפי החוזה המקורי, על נספחיו, נשארים בתוקף ללא שינוי ויחולו גם על תקופת ההארכה.</li><li>נספח זה ממצה את הסכמות הצדדים בעניין הארכת תקופת השכירות, וכל שינוי בו ייעשה בכתב ובחתימת שני הצדדים.</li></ol><p class="closing">ולראיה באו הצדדים על החתום:</p>
+  <table class="signs"><tr><td class="sign-cell"><div class="sign-line"></div><span>חתימת המשכיר</span><div class="sign-line sign-date"></div><span>תאריך</span></td><td class="sign-cell"><div class="sign-line"></div><span>חתימת השוכר</span><div class="sign-line sign-date"></div><span>תאריך</span></td></tr></table>
+  <p class="note">הנוסח כללי ואינו מהווה ייעוץ משפטי · נוצר בחינם ב-Formy</p>
+</div>
+</body>
+</html>

@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "path": "/templates/healthcare-provider-feedback-form-template",
+  "inputs": {
+    "content": "113590370449",
+    "page": "edd4b07fd7de",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/templates/healthcare-provider-feedback-form-template.e3a63ef54e2d.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 68665,
+    "sourceType": "composite",
+    "alt": "טופס משוב מאנשי צוות רפואי. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון."
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "טופס משוב מאנשי צוות רפואי, עם השדות שם המטופל, תאריך הביקור, חוויית הטיפול הכוללת ועוד",
+      "caption": "כך נראה \"טופס משוב מאנשי צוות רפואי\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/healthcare-provider-feedback-form-template-phone-390.5f6d7d7b519f.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 16655
+        },
+        {
+          "src": "/img/figures/templates/healthcare-provider-feedback-form-template-phone-390.e80c52b014e8.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 24342
+        },
+        {
+          "src": "/img/figures/templates/healthcare-provider-feedback-form-template-phone-780.bd9732f71ec0.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 25360
+        },
+        {
+          "src": "/img/figures/templates/healthcare-provider-feedback-form-template-phone-780.4ab9b8c21c00.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 50300
+        }
+      ]
+    }
+  ]
+}

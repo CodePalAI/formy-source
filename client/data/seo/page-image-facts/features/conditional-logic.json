@@ -1,0 +1,32 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/features/conditional-logic",
+    "cover": false,
+    "entry": {
+      "kicker": "לוגיקה מותנית",
+      "headline": "מציגים ומסתירים שדות לפי התשובות",
+      "visual": {
+        "shot": "/img/product/help-logic-editor-he.jpg",
+        "alt": "הגדרת לוגיקה לשדה: כשסוג הפנייה שווה לתלונה, השדה מוצג והופך לחובה",
+        "crop": [
+          10,
+          320,
+          510,
+          492
+        ]
+      }
+    },
+    "names": []
+  },
+  "drawn": {
+    "kicker": "לוגיקה מותנית",
+    "headline": "מציגים ומסתירים שדות לפי התשובות"
+  },
+  "lines": {
+    "headline": [
+      "מציגים ומסתירים",
+      "שדות לפי התשובות"
+    ]
+  }
+}

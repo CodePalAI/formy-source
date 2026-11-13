@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/features/appointment-booking",
+  "inputs": {
+    "content": "7f5154e9864f",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/features/appointment-booking.75e3178eb6e5.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 70631,
+    "sourceType": "composite",
+    "alt": "טופס בקשה לתור, עם תאריך ושעה מועדפים. יכולת של Formy, עם צילום מסך של טופס בקשה לתור, עם לוח שנה פתוח לבחירת תאריך ובחירת שעה מועדפת."
+  },
+  "figures": []
+}

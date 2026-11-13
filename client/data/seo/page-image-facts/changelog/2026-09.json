@@ -1,0 +1,31 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/changelog/2026-09",
+    "cover": false,
+    "entry": {
+      "kicker": "מה חדש ב-Formy",
+      "headline": "העדכונים בספטמבר 2026",
+      "visual": {
+        "shot": "/img/product/original-pdf-respondent-phone-he.jpg",
+        "alt": "הסכם מתן שירותים לדוגמה שמוצג בתוך טופס, וקישור להורדת ה-PDF המקורי",
+        "crop": [
+          30,
+          90,
+          720,
+          480
+        ]
+      }
+    },
+    "names": []
+  },
+  "drawn": {
+    "kicker": "מה חדש ב-Formy",
+    "headline": "העדכונים בספטמבר 2026"
+  },
+  "lines": {
+    "headline": [
+      "העדכונים בספטמבר 2026"
+    ]
+  }
+}

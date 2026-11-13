@@ -1,0 +1,975 @@
+{
+  "schema": 1,
+  "he": {
+    "name": "תבנית לטופס בדיקת רכב וצ'ק ליסט",
+    "short_description": "תבנית בעברית לטופס בדיקת רכב מקיף: צ'ק ליסט של מנוע, בלמים, צמיגים, מערכת חשמל, מרכב ופנים, עם סימון תקין/דורש טיפול, צירוף תמונות וחתימה — למוסכים, שמאים ובדיקות לפני קנייה.",
+    "seo_title": "טופס בדיקת רכב בעברית — צ'ק ליסט לפני קנייה | Formy",
+    "seo_description": "צרו טופס בדיקת רכב וצ'ק ליסט בעברית: בדיקת מנוע, בלמים, צמיגים, חשמל ומרכב, סימון תקין או דורש טיפול, צירוף תמונות וחתימה. מתאים למוסכים ושמאים.",
+    "description": "<h1>טופס בדיקת רכב וצ'ק ליסט</h1><p>תבנית זו מיועדת למוסכים, לבודקי רכב, לשמאים, למכוני בדיקה, לחברות ליסינג וצי רכב ולכל מי שמבצע בדיקת רכב מסודרת — לפני קנייה, במסירה, בקבלה לטיפול או בבדיקה תקופתית. במקום דפי בדיקה ידניים שמתפזרים, הצ'ק ליסט הדיגיטלי מרכז את כל מערכות הרכב בטופס אחד, עם סימון מצב לכל פריט, צירוף תמונות וחתימה.</p><h2 id=\"inspection-when\">מתי משתמשים בטופס בדיקת רכב</h2><p>הטופס שימושי בבדיקת רכב לפני קנייה (יד שנייה), בבדיקת קבלה ומסירה ברכב ליסינג או שכירות, בבדיקה תקופתית של צי רכב, בקבלת רכב לטיפול במוסך, ובתיעוד מצב הרכב לפני ואחרי עבודה. הוא יוצר אסמכתא ברורה ומתועדת על מצב הרכב בנקודת זמן מסוימת.</p><h2 id=\"inspection-what\">מה בודקים בצ'ק ליסט רכב</h2><p>בדיקת רכב טובה עוברת על המנוע ונוזלי המנוע, מערכת הבלמים, הצמיגים והלחצים, מערכת ההיגוי והמתלים, מערכת החשמל והתאורה, המצבר, מערכת המיזוג והאקלים, המרכב והצבע, הזכוכיות, הפנים והריפודים, מערכת הבטיחות והכריות, וקריאת מד המרחק. לכל פריט מסמנים אם הוא תקין, דורש טיפול או לא נבדק, ומוסיפים הערה ותמונה במידת הצורך.</p><h2 id=\"inspection-who\">למי התבנית מתאימה</h2><p>התבנית מתאימה למוסכים, לבודקי רכב עצמאיים, למכוני בדיקה מורשים, לשמאי רכב, לחברות ליסינג והשכרה, למנהלי צי רכב, לסוחרי רכב ולמגרשי מכוניות. היא מתאימה גם לקונים פרטיים שרוצים לתעד בדיקה לפני רכישה.</p><h2 id=\"inspection-before-buying\">בדיקת רכב לפני קנייה</h2><p>בקנייה של רכב יד שנייה, בדיקה מסודרת חוסכת הפתעות יקרות. צ'ק ליסט דיגיטלי מאפשר לעבור שיטתית על כל המערכות, לצלם ליקויים, לתעד את קריאת מד המרחק ואת מצב הרכב, ולשמור דוח מסודר שאפשר להציג למוכר או לשמאי. כך ההחלטה מבוססת על מידע ולא על תחושה.</p><h2 id=\"inspection-formy\">למה לבנות את הצ'ק ליסט ב-Formy</h2><p>כל בדיקה נשמרת, אפשר לצרף תמונות, להפיק דוח PDF מסודר, ולחבר את התהליך ל<a href=\"/solutions/digital-forms\">טפסים דיגיטליים</a> ול<a href=\"/templates/types/inspection_forms\">טפסי בדיקה</a> אחרים. צירוף תמונות לטופס זמין ממסלול Lite.</p><h2 id=\"inspection-related\">טפסי רכב נוספים שמשתלבים עם בדיקת הרכב</h2><p>בדיקת רכב היא חלק מתהליך רחב יותר. בזמן <a href=\"/templates/vehicle-handover-form-template\">מסירת רכב</a> כדאי לתעד את מצב הרכב יחד עם הבדיקה, ליקויים שמתגלים אפשר לרשום ב<a href=\"/templates/vehicle-damage-report-form-template\">טופס דיווח נזק לרכב</a>, ואת המשך הטיפול לתאם דרך <a href=\"/templates/vehicle-service-booking-form-template\">טופס תיאום טיפול למוסך</a>. את כל תבניות הרכב תמצאו ב<a href=\"/templates/industries/automotive_forms\">מרכז טפסי הרכב</a>.</p>",
+    "questions": [
+      {
+        "question": "מה זה טופס בדיקת רכב?",
+        "answer": "טופס בדיקת רכב הוא צ'ק ליסט דיגיטלי שעובר שיטתית על מערכות הרכב — מנוע, בלמים, צמיגים, חשמל, מרכב ופנים — ומסמן לכל פריט אם הוא תקין, דורש טיפול או לא נבדק. אפשר לצרף תמונות, להוסיף הערות ולחתום, וכך מתקבלת אסמכתא מתועדת על מצב הרכב בנקודת זמן מסוימת."
+      },
+      {
+        "question": "מה בודקים בצ'ק ליסט רכב?",
+        "answer": "בדיקה טובה כוללת את המנוע ונוזליו, הבלמים, הצמיגים והלחצים, ההיגוי והמתלים, מערכת החשמל והתאורה, המצבר, המזגן, המרכב והצבע, הזכוכיות, הפנים, מערכות הבטיחות וקריאת מד המרחק. לכל פריט מסמנים את מצבו ומוסיפים הערה ותמונה לפי הצורך."
+      },
+      {
+        "question": "הטופס מתאים לבדיקת רכב לפני קנייה?",
+        "answer": "כן. בקניית רכב יד שנייה הצ'ק ליסט עוזר לעבור על כל המערכות, לצלם ליקויים, לתעד את קריאת מד המרחק ואת מצב הרכב, ולשמור דוח מסודר להצגה למוכר או לשמאי. כך ההחלטה מבוססת על מידע ולא על תחושה."
+      },
+      {
+        "question": "למי התבנית מתאימה?",
+        "answer": "התבנית מתאימה למוסכים, בודקי רכב, מכוני בדיקה, שמאי רכב, חברות ליסינג והשכרה, מנהלי צי רכב, סוחרי רכב ומגרשי מכוניות, וגם לקונים פרטיים שרוצים לתעד בדיקה לפני רכישה."
+      },
+      {
+        "question": "אפשר לצרף תמונות ולחתום בטופס?",
+        "answer": "כן. בכל בדיקה אפשר לצרף תמונות של ליקויים ושל מצב הרכב, להוסיף הערות חופשיות, ולהחתים את הבודק או הלקוח לאישור. כך הדוח מתועד באופן מלא וניתן להפקה כ-PDF מסודר. צירוף תמונות לטופס זמין ממסלול Lite."
+      },
+      {
+        "question": "למה כדאי להשתמש ב-Formy?",
+        "answer": "כל בדיקה נשמרת אוטומטית, אפשר לצרף תמונות, להפיק דוח ולחבר את התהליך להמשך טיפול ולאוטומציות."
+      }
+    ],
+    "structure": {
+      "color": "#2563eb",
+      "layout_rtl": true,
+      "title": "טופס בדיקת רכב",
+      "description": "<p>עברו על מערכות הרכב, סמנו את מצב כל פריט, צרפו תמונות לליקויים וחתמו בסיום.</p>",
+      "properties": [
+        {
+          "id": "vehicle-inspection-checklist-form-template-header",
+          "help": "",
+          "name": "כותרת הטופס",
+          "type": "nf-text",
+          "align": "right",
+          "width": "full",
+          "hidden": false,
+          "content": "<h1>טופס בדיקת רכב</h1><p>עברו על מערכות הרכב, סמנו את מצב כל פריט, צרפו תמונות לליקויים וחתמו בסיום.</p>",
+          "required": false,
+          "placeholder": ""
+        },
+        {
+          "id": "vehicle-inspection-checklist-form-template-vehicle-make",
+          "help": "",
+          "name": "יצרן ודגם הרכב",
+          "type": "text",
+          "width": "1/2",
+          "hidden": false,
+          "required": true,
+          "multi_lines": false,
+          "placeholder": "למשל: טויוטה קורולה",
+          "generates_uuid": false,
+          "max_char_limit": 250,
+          "hide_field_name": false,
+          "show_char_limit": false
+        },
+        {
+          "id": "vehicle-inspection-checklist-form-template-vehicle-plate",
+          "help": "",
+          "name": "מספר רישוי",
+          "type": "text",
+          "width": "1/2",
+          "hidden": false,
+          "required": true,
+          "multi_lines": false,
+          "placeholder": "למשל: 12-345-67",
+          "generates_uuid": false,
+          "max_char_limit": 250,
+          "hide_field_name": false,
+          "show_char_limit": false
+        },
+        {
+          "id": "vehicle-inspection-checklist-form-template-vehicle-year",
+          "help": "",
+          "name": "שנת ייצור",
+          "type": "text",
+          "width": "1/2",
+          "hidden": false,
+          "required": false,
+          "multi_lines": false,
+          "placeholder": "למשל: 2019",
+          "generates_uuid": false,
+          "max_char_limit": 10,
+          "hide_field_name": false,
+          "show_char_limit": false
+        },
+        {
+          "id": "vehicle-inspection-checklist-form-template-vehicle-odometer",
+          "help": "",
+          "name": "קילומטראז' (קריאת מד המרחק)",
+          "type": "text",
+          "width": "1/2",
+          "hidden": false,
+          "required": false,
+          "multi_lines": false,
+          "placeholder": "למשל: 86,000 ק\"מ",
+          "generates_uuid": false,
+          "max_char_limit": 20,
+          "hide_field_name": false,
+          "show_char_limit": false
+        },
+        {
+          "id": "vehicle-inspection-checklist-form-template-inspector",
+          "help": "",
+          "name": "שם הבודק",
+          "type": "text",
+          "width": "1/2",
+          "hidden": false,
+          "required": false,
+          "multi_lines": false,
+          "placeholder": "שם הבודק או המוסך",
+          "generates_uuid": false,
+          "max_char_limit": 250,
+          "hide_field_name": false,
+          "show_char_limit": false
+        },
+        {
+          "id": "vehicle-inspection-checklist-form-template-inspection-date",
+          "help": "",
+          "name": "תאריך הבדיקה",
+          "type": "date",
+          "width": "1/2",
+          "hidden": false,
+          "required": true,
+          "placeholder": ""
+        },
+        {
+          "id": "vehicle-inspection-checklist-form-template-engine",
+          "help": "",
+          "name": "מנוע ונוזלי מנוע",
+          "type": "select",
+          "width": "1/2",
+          "hidden": false,
+          "required": false,
+          "placeholder": "",
+          "select": {
+            "options": [
+              {
+                "name": "תקין",
+                "id": "engine-ok"
+              },
+              {
+                "name": "דורש טיפול",
+                "id": "engine-needs-service"
+              },
+              {
+                "name": "לא נבדק",
+                "id": "engine-not-checked"
+              }
+            ]
+          }
+        },
+        {
+          "id": "vehicle-inspection-checklist-form-template-brakes",
+          "help": "",
+          "name": "מערכת בלמים",
+          "type": "select",
+          "width": "1/2",
+          "hidden": false,
+          "required": false,
+          "placeholder": "",
+          "select": {
+            "options": [
+              {
+                "name": "תקין",
+                "id": "brakes-ok"
+              },
+              {
+                "name": "דורש טיפול",
+                "id": "brakes-needs-service"
+              },
+              {
+                "name": "לא נבדק",
+                "id": "brakes-not-checked"
+              }
+            ]
+          }
+        },
+        {
+          "id": "vehicle-inspection-checklist-form-template-tires",
+          "help": "",
+          "name": "צמיגים ולחצים",
+          "type": "select",
+          "width": "1/2",
+          "hidden": false,
+          "required": false,
+          "placeholder": "",
+          "select": {
+            "options": [
+              {
+                "name": "תקין",
+                "id": "tires-ok"
+              },
+              {
+                "name": "דורש טיפול",
+                "id": "tires-needs-service"
+              },
+              {
+                "name": "לא נבדק",
+                "id": "tires-not-checked"
+              }
+            ]
+          }
+        },
+        {
+          "id": "vehicle-inspection-checklist-form-template-steering",
+          "help": "",
+          "name": "היגוי ומתלים",
+          "type": "select",
+          "width": "1/2",
+          "hidden": false,
+          "required": false,
+          "placeholder": "",
+          "select": {
+            "options": [
+              {
+                "name": "תקין",
+                "id": "steering-ok"
+              },
+              {
+                "name": "דורש טיפול",
+                "id": "steering-needs-service"
+              },
+              {
+                "name": "לא נבדק",
+                "id": "steering-not-checked"
+              }
+            ]
+          }
+        },
+        {
+          "id": "vehicle-inspection-checklist-form-template-electrical",
+          "help": "",
+          "name": "חשמל ותאורה",
+          "type": "select",
+          "width": "1/2",
+          "hidden": false,
+          "required": false,
+          "placeholder": "",
+          "select": {
+            "options": [
+              {
+                "name": "תקין",
+                "id": "electrical-ok"
+              },
+              {
+                "name": "דורש טיפול",
+                "id": "electrical-needs-service"
+              },
+              {
+                "name": "לא נבדק",
+                "id": "electrical-not-checked"
+              }
+            ]
+          }
+        },
+        {
+          "id": "vehicle-inspection-checklist-form-template-battery",
+          "help": "",
+          "name": "מצבר",
+          "type": "select",
+          "width": "1/2",
+          "hidden": false,
+          "required": false,
+          "placeholder": "",
+          "select": {
+            "options": [
+              {
+                "name": "תקין",
+                "id": "battery-ok"
+              },
+              {
+                "name": "דורש טיפול",
+                "id": "battery-needs-service"
+              },
+              {
+                "name": "לא נבדק",
+                "id": "battery-not-checked"
+              }
+            ]
+          }
+        },
+        {
+          "id": "vehicle-inspection-checklist-form-template-ac",
+          "help": "",
+          "name": "מיזוג ואקלים",
+          "type": "select",
+          "width": "1/2",
+          "hidden": false,
+          "required": false,
+          "placeholder": "",
+          "select": {
+            "options": [
+              {
+                "name": "תקין",
+                "id": "ac-ok"
+              },
+              {
+                "name": "דורש טיפול",
+                "id": "ac-needs-service"
+              },
+              {
+                "name": "לא נבדק",
+                "id": "ac-not-checked"
+              }
+            ]
+          }
+        },
+        {
+          "id": "vehicle-inspection-checklist-form-template-body",
+          "help": "",
+          "name": "מרכב וצבע",
+          "type": "select",
+          "width": "1/2",
+          "hidden": false,
+          "required": false,
+          "placeholder": "",
+          "select": {
+            "options": [
+              {
+                "name": "תקין",
+                "id": "body-ok"
+              },
+              {
+                "name": "דורש טיפול",
+                "id": "body-needs-service"
+              },
+              {
+                "name": "לא נבדק",
+                "id": "body-not-checked"
+              }
+            ]
+          }
+        },
+        {
+          "id": "vehicle-inspection-checklist-form-template-glass",
+          "help": "",
+          "name": "זכוכיות ומראות",
+          "type": "select",
+          "width": "1/2",
+          "hidden": false,
+          "required": false,
+          "placeholder": "",
+          "select": {
+            "options": [
+              {
+                "name": "תקין",
+                "id": "glass-ok"
+              },
+              {
+                "name": "דורש טיפול",
+                "id": "glass-needs-service"
+              },
+              {
+                "name": "לא נבדק",
+                "id": "glass-not-checked"
+              }
+            ]
+          }
+        },
+        {
+          "id": "vehicle-inspection-checklist-form-template-interior",
+          "help": "",
+          "name": "פנים וריפודים",
+          "type": "select",
+          "width": "1/2",
+          "hidden": false,
+          "required": false,
+          "placeholder": "",
+          "select": {
+            "options": [
+              {
+                "name": "תקין",
+                "id": "interior-ok"
+              },
+              {
+                "name": "דורש טיפול",
+                "id": "interior-needs-service"
+              },
+              {
+                "name": "לא נבדק",
+                "id": "interior-not-checked"
+              }
+            ]
+          }
+        },
+        {
+          "id": "vehicle-inspection-checklist-form-template-safety",
+          "help": "",
+          "name": "מערכות בטיחות וכריות אוויר",
+          "type": "select",
+          "width": "1/2",
+          "hidden": false,
+          "required": false,
+          "placeholder": "",
+          "select": {
+            "options": [
+              {
+                "name": "תקין",
+                "id": "safety-ok"
+              },
+              {
+                "name": "דורש טיפול",
+                "id": "safety-needs-service"
+              },
+              {
+                "name": "לא נבדק",
+                "id": "safety-not-checked"
+              }
+            ]
+          }
+        },
+        {
+          "id": "vehicle-inspection-checklist-form-template-notes",
+          "help": "",
+          "name": "הערות וממצאים נוספים",
+          "type": "text",
+          "width": "full",
+          "hidden": false,
+          "required": false,
+          "multi_lines": true,
+          "placeholder": "פרטו ליקויים, תקלות או המלצות לטיפול",
+          "generates_uuid": false,
+          "max_char_limit": 2000,
+          "hide_field_name": false,
+          "show_char_limit": true
+        },
+        {
+          "id": "vehicle-inspection-checklist-form-template-photos",
+          "help": "אפשר לצרף תמונות של ליקויים ושל מצב הרכב.",
+          "name": "צירוף תמונות לליקויים",
+          "type": "files",
+          "width": "full",
+          "hidden": false,
+          "required": false,
+          "multiple": true,
+          "placeholder": null
+        },
+        {
+          "id": "vehicle-inspection-checklist-form-template-signature",
+          "help": "",
+          "name": "חתימת הבודק או הלקוח",
+          "type": "signature",
+          "width": "full",
+          "hidden": false,
+          "required": false,
+          "placeholder": null
+        }
+      ],
+      "re_fillable": true,
+      "use_captcha": false,
+      "redirect_url": null,
+      "submitted_text": "<p>תודה, בדיקת הרכב נשמרה בהצלחה. אפשר להפיק דוח מסודר או לבצע בדיקה נוספת.</p>",
+      "uppercase_labels": false,
+      "submit_button_text": "שמירת הבדיקה",
+      "re_fill_button_text": "בדיקת רכב נוספת",
+      "pdf_settings": {
+        "enabled": true,
+        "show_on_thank_you": true
+      }
+    }
+  },
+  "fallback": {
+    "id": 1001,
+    "created_at": "2026-06-04T00:00:00.000000Z",
+    "updated_at": "2026-06-04T00:00:00.000000Z",
+    "slug": "vehicle-inspection-checklist-form-template",
+    "name": "תבנית לטופס בדיקת רכב וצ'ק ליסט",
+    "short_description": "תבנית בעברית לטופס בדיקת רכב מקיף: צ'ק ליסט של מנוע, בלמים, צמיגים, מערכת חשמל, מרכב ופנים, עם סימון תקין/דורש טיפול, צירוף תמונות וחתימה — למוסכים, שמאים ובדיקות לפני קנייה.",
+    "seo_title": "טופס בדיקת רכב בעברית — צ'ק ליסט לפני קנייה | Formy",
+    "seo_description": "צרו טופס בדיקת רכב וצ'ק ליסט בעברית: בדיקת מנוע, בלמים, צמיגים, חשמל ומרכב, סימון תקין או דורש טיפול, צירוף תמונות וחתימה. מתאים למוסכים ושמאים.",
+    "description": "<h1>טופס בדיקת רכב וצ'ק ליסט</h1><p>תבנית זו מיועדת למוסכים, לבודקי רכב, לשמאים, למכוני בדיקה, לחברות ליסינג וצי רכב ולכל מי שמבצע בדיקת רכב מסודרת — לפני קנייה, במסירה, בקבלה לטיפול או בבדיקה תקופתית. במקום דפי בדיקה ידניים שמתפזרים, הצ'ק ליסט הדיגיטלי מרכז את כל מערכות הרכב בטופס אחד, עם סימון מצב לכל פריט, צירוף תמונות וחתימה.</p><h2 id=\"inspection-when\">מתי משתמשים בטופס בדיקת רכב</h2><p>הטופס שימושי בבדיקת רכב לפני קנייה (יד שנייה), בבדיקת קבלה ומסירה ברכב ליסינג או שכירות, בבדיקה תקופתית של צי רכב, בקבלת רכב לטיפול במוסך, ובתיעוד מצב הרכב לפני ואחרי עבודה. הוא יוצר אסמכתא ברורה ומתועדת על מצב הרכב בנקודת זמן מסוימת.</p><h2 id=\"inspection-what\">מה בודקים בצ'ק ליסט רכב</h2><p>בדיקת רכב טובה עוברת על המנוע ונוזלי המנוע, מערכת הבלמים, הצמיגים והלחצים, מערכת ההיגוי והמתלים, מערכת החשמל והתאורה, המצבר, מערכת המיזוג והאקלים, המרכב והצבע, הזכוכיות, הפנים והריפודים, מערכת הבטיחות והכריות, וקריאת מד המרחק. לכל פריט מסמנים אם הוא תקין, דורש טיפול או לא נבדק, ומוסיפים הערה ותמונה במידת הצורך.</p><h2 id=\"inspection-who\">למי התבנית מתאימה</h2><p>התבנית מתאימה למוסכים, לבודקי רכב עצמאיים, למכוני בדיקה מורשים, לשמאי רכב, לחברות ליסינג והשכרה, למנהלי צי רכב, לסוחרי רכב ולמגרשי מכוניות. היא מתאימה גם לקונים פרטיים שרוצים לתעד בדיקה לפני רכישה.</p><h2 id=\"inspection-before-buying\">בדיקת רכב לפני קנייה</h2><p>בקנייה של רכב יד שנייה, בדיקה מסודרת חוסכת הפתעות יקרות. צ'ק ליסט דיגיטלי מאפשר לעבור שיטתית על כל המערכות, לצלם ליקויים, לתעד את קריאת מד המרחק ואת מצב הרכב, ולשמור דוח מסודר שאפשר להציג למוכר או לשמאי. כך ההחלטה מבוססת על מידע ולא על תחושה.</p><h2 id=\"inspection-formy\">למה לבנות את הצ'ק ליסט ב-Formy</h2><p>עם Formy אפשר להעתיק את התבנית, להתאים את רשימת הבדיקה למערכות ולסטנדרט שלכם, ולפרסם טופס בדיקת רכב שנוח למלא מהנייד גם בשטח. כל בדיקה נשמרת, אפשר לצרף תמונות, להפיק דוח PDF מסודר, ולחבר את התהליך ל<a href=\"/solutions/digital-forms\">טפסים דיגיטליים</a> ול<a href=\"/templates/types/inspection_forms\">טפסי בדיקה</a> אחרים. צירוף תמונות לטופס זמין ממסלול Lite.</p>",
+    "fill_cta_label": null,
+    "fill_cta_url": null,
+    "download_label": null,
+    "download_url": null,
+    "image_url": "/img/templates/photo-1599256621730-535171e28e50.jpg",
+    "cover_image_url": null,
+    "types": [
+      "inspection_forms",
+      "report_forms",
+      "tracking_forms"
+    ],
+    "industries": [
+      "automotive_forms"
+    ],
+    "related_templates": [
+      "vehicle-handover-form-template",
+      "vehicle-service-booking-form-template",
+      "vehicle-damage-report-form-template",
+      "trade-in-valuation-request-form-template"
+    ],
+    "questions": [
+      {
+        "question": "מה זה טופס בדיקת רכב?",
+        "answer": "טופס בדיקת רכב הוא צ'ק ליסט דיגיטלי שעובר שיטתית על מערכות הרכב — מנוע, בלמים, צמיגים, חשמל, מרכב ופנים — ומסמן לכל פריט אם הוא תקין, דורש טיפול או לא נבדק. אפשר לצרף תמונות, להוסיף הערות ולחתום, וכך מתקבלת אסמכתא מתועדת על מצב הרכב בנקודת זמן מסוימת."
+      },
+      {
+        "question": "מה בודקים בצ'ק ליסט רכב?",
+        "answer": "בדיקה טובה כוללת את המנוע ונוזליו, הבלמים, הצמיגים והלחצים, ההיגוי והמתלים, מערכת החשמל והתאורה, המצבר, המזגן, המרכב והצבע, הזכוכיות, הפנים, מערכות הבטיחות וקריאת מד המרחק. לכל פריט מסמנים את מצבו ומוסיפים הערה ותמונה לפי הצורך."
+      },
+      {
+        "question": "הטופס מתאים לבדיקת רכב לפני קנייה?",
+        "answer": "כן. בקניית רכב יד שנייה הצ'ק ליסט עוזר לעבור על כל המערכות, לצלם ליקויים, לתעד את קריאת מד המרחק ואת מצב הרכב, ולשמור דוח מסודר להצגה למוכר או לשמאי. כך ההחלטה מבוססת על מידע ולא על תחושה."
+      },
+      {
+        "question": "למי התבנית מתאימה?",
+        "answer": "התבנית מתאימה למוסכים, בודקי רכב, מכוני בדיקה, שמאי רכב, חברות ליסינג והשכרה, מנהלי צי רכב, סוחרי רכב ומגרשי מכוניות, וגם לקונים פרטיים שרוצים לתעד בדיקה לפני רכישה."
+      },
+      {
+        "question": "אפשר לצרף תמונות ולחתום בטופס?",
+        "answer": "כן. בכל בדיקה אפשר לצרף תמונות של ליקויים ושל מצב הרכב, להוסיף הערות חופשיות, ולהחתים את הבודק או הלקוח לאישור. כך הדוח מתועד באופן מלא וניתן להפקה כ-PDF מסודר. צירוף תמונות לטופס זמין ממסלול Lite."
+      },
+      {
+        "question": "למה כדאי להשתמש ב-Formy?",
+        "answer": "Formy מאפשרת להעתיק תבנית מוכנה, להתאים את רשימת הבדיקה לסטנדרט שלכם, ולפרסם טופס בדיקת רכב נוח למילוי מהנייד גם בשטח. כל בדיקה נשמרת אוטומטית, אפשר לצרף תמונות, להפיק דוח ולחבר את התהליך להמשך טיפול ולאוטומציות."
+      }
+    ],
+    "structure": {
+      "color": "#2563eb",
+      "layout_rtl": true,
+      "title": "טופס בדיקת רכב",
+      "description": "<p>עברו על מערכות הרכב, סמנו את מצב כל פריט, צרפו תמונות לליקויים וחתמו בסיום.</p>",
+      "properties": [
+        {
+          "id": "vehicle-inspection-checklist-form-template-header",
+          "help": "",
+          "name": "כותרת הטופס",
+          "type": "nf-text",
+          "align": "right",
+          "width": "full",
+          "hidden": false,
+          "content": "<h1>טופס בדיקת רכב</h1><p>עברו על מערכות הרכב, סמנו את מצב כל פריט, צרפו תמונות לליקויים וחתמו בסיום.</p>",
+          "required": false,
+          "placeholder": ""
+        },
+        {
+          "id": "vehicle-inspection-checklist-form-template-vehicle-make",
+          "help": "",
+          "name": "יצרן ודגם הרכב",
+          "type": "text",
+          "width": "1/2",
+          "hidden": false,
+          "required": true,
+          "multi_lines": false,
+          "placeholder": "למשל: טויוטה קורולה",
+          "generates_uuid": false,
+          "max_char_limit": 250,
+          "hide_field_name": false,
+          "show_char_limit": false
+        },
+        {
+          "id": "vehicle-inspection-checklist-form-template-vehicle-plate",
+          "help": "",
+          "name": "מספר רישוי",
+          "type": "text",
+          "width": "1/2",
+          "hidden": false,
+          "required": true,
+          "multi_lines": false,
+          "placeholder": "למשל: 12-345-67",
+          "generates_uuid": false,
+          "max_char_limit": 250,
+          "hide_field_name": false,
+          "show_char_limit": false
+        },
+        {
+          "id": "vehicle-inspection-checklist-form-template-vehicle-year",
+          "help": "",
+          "name": "שנת ייצור",
+          "type": "text",
+          "width": "1/2",
+          "hidden": false,
+          "required": false,
+          "multi_lines": false,
+          "placeholder": "למשל: 2019",
+          "generates_uuid": false,
+          "max_char_limit": 10,
+          "hide_field_name": false,
+          "show_char_limit": false
+        },
+        {
+          "id": "vehicle-inspection-checklist-form-template-vehicle-odometer",
+          "help": "",
+          "name": "קילומטראז' (קריאת מד המרחק)",
+          "type": "text",
+          "width": "1/2",
+          "hidden": false,
+          "required": false,
+          "multi_lines": false,
+          "placeholder": "למשל: 86,000 ק\"מ",
+          "generates_uuid": false,
+          "max_char_limit": 20,
+          "hide_field_name": false,
+          "show_char_limit": false
+        },
+        {
+          "id": "vehicle-inspection-checklist-form-template-inspector",
+          "help": "",
+          "name": "שם הבודק",
+          "type": "text",
+          "width": "1/2",
+          "hidden": false,
+          "required": false,
+          "multi_lines": false,
+          "placeholder": "שם הבודק או המוסך",
+          "generates_uuid": false,
+          "max_char_limit": 250,
+          "hide_field_name": false,
+          "show_char_limit": false
+        },
+        {
+          "id": "vehicle-inspection-checklist-form-template-inspection-date",
+          "help": "",
+          "name": "תאריך הבדיקה",
+          "type": "date",
+          "width": "1/2",
+          "hidden": false,
+          "required": true,
+          "placeholder": ""
+        },
+        {
+          "id": "vehicle-inspection-checklist-form-template-engine",
+          "help": "",
+          "name": "מנוע ונוזלי מנוע",
+          "type": "select",
+          "width": "1/2",
+          "hidden": false,
+          "required": false,
+          "placeholder": "",
+          "select": {
+            "options": [
+              {
+                "name": "תקין",
+                "id": "engine-ok"
+              },
+              {
+                "name": "דורש טיפול",
+                "id": "engine-needs-service"
+              },
+              {
+                "name": "לא נבדק",
+                "id": "engine-not-checked"
+              }
+            ]
+          }
+        },
+        {
+          "id": "vehicle-inspection-checklist-form-template-brakes",
+          "help": "",
+          "name": "מערכת בלמים",
+          "type": "select",
+          "width": "1/2",
+          "hidden": false,
+          "required": false,
+          "placeholder": "",
+          "select": {
+            "options": [
+              {
+                "name": "תקין",
+                "id": "brakes-ok"
+              },
+              {
+                "name": "דורש טיפול",
+                "id": "brakes-needs-service"
+              },
+              {
+                "name": "לא נבדק",
+                "id": "brakes-not-checked"
+              }
+            ]
+          }
+        },
+        {
+          "id": "vehicle-inspection-checklist-form-template-tires",
+          "help": "",
+          "name": "צמיגים ולחצים",
+          "type": "select",
+          "width": "1/2",
+          "hidden": false,
+          "required": false,
+          "placeholder": "",
+          "select": {
+            "options": [
+              {
+                "name": "תקין",
+                "id": "tires-ok"
+              },
+              {
+                "name": "דורש טיפול",
+                "id": "tires-needs-service"
+              },
+              {
+                "name": "לא נבדק",
+                "id": "tires-not-checked"
+              }
+            ]
+          }
+        },
+        {
+          "id": "vehicle-inspection-checklist-form-template-steering",
+          "help": "",
+          "name": "היגוי ומתלים",
+          "type": "select",
+          "width": "1/2",
+          "hidden": false,
+          "required": false,
+          "placeholder": "",
+          "select": {
+            "options": [
+              {
+                "name": "תקין",
+                "id": "steering-ok"
+              },
+              {
+                "name": "דורש טיפול",
+                "id": "steering-needs-service"
+              },
+              {
+                "name": "לא נבדק",
+                "id": "steering-not-checked"
+              }
+            ]
+          }
+        },
+        {
+          "id": "vehicle-inspection-checklist-form-template-electrical",
+          "help": "",
+          "name": "חשמל ותאורה",
+          "type": "select",
+          "width": "1/2",
+          "hidden": false,
+          "required": false,
+          "placeholder": "",
+          "select": {
+            "options": [
+              {
+                "name": "תקין",
+                "id": "electrical-ok"
+              },
+              {
+                "name": "דורש טיפול",
+                "id": "electrical-needs-service"
+              },
+              {
+                "name": "לא נבדק",
+                "id": "electrical-not-checked"
+              }
+            ]
+          }
+        },
+        {
+          "id": "vehicle-inspection-checklist-form-template-battery",
+          "help": "",
+          "name": "מצבר",
+          "type": "select",
+          "width": "1/2",
+          "hidden": false,
+          "required": false,
+          "placeholder": "",
+          "select": {
+            "options": [
+              {
+                "name": "תקין",
+                "id": "battery-ok"
+              },
+              {
+                "name": "דורש טיפול",
+                "id": "battery-needs-service"
+              },
+              {
+                "name": "לא נבדק",
+                "id": "battery-not-checked"
+              }
+            ]
+          }
+        },
+        {
+          "id": "vehicle-inspection-checklist-form-template-ac",
+          "help": "",
+          "name": "מיזוג ואקלים",
+          "type": "select",
+          "width": "1/2",
+          "hidden": false,
+          "required": false,
+          "placeholder": "",
+          "select": {
+            "options": [
+              {
+                "name": "תקין",
+                "id": "ac-ok"
+              },
+              {
+                "name": "דורש טיפול",
+                "id": "ac-needs-service"
+              },
+              {
+                "name": "לא נבדק",
+                "id": "ac-not-checked"
+              }
+            ]
+          }
+        },
+        {
+          "id": "vehicle-inspection-checklist-form-template-body",
+          "help": "",
+          "name": "מרכב וצבע",
+          "type": "select",
+          "width": "1/2",
+          "hidden": false,
+          "required": false,
+          "placeholder": "",
+          "select": {
+            "options": [
+              {
+                "name": "תקין",
+                "id": "body-ok"
+              },
+              {
+                "name": "דורש טיפול",
+                "id": "body-needs-service"
+              },
+              {
+                "name": "לא נבדק",
+                "id": "body-not-checked"
+              }
+            ]
+          }
+        },
+        {
+          "id": "vehicle-inspection-checklist-form-template-glass",
+          "help": "",
+          "name": "זכוכיות ומראות",
+          "type": "select",
+          "width": "1/2",
+          "hidden": false,
+          "required": false,
+          "placeholder": "",
+          "select": {
+            "options": [
+              {
+                "name": "תקין",
+                "id": "glass-ok"
+              },
+              {
+                "name": "דורש טיפול",
+                "id": "glass-needs-service"
+              },
+              {
+                "name": "לא נבדק",
+                "id": "glass-not-checked"
+              }
+            ]
+          }
+        },
+        {
+          "id": "vehicle-inspection-checklist-form-template-interior",
+          "help": "",
+          "name": "פנים וריפודים",
+          "type": "select",
+          "width": "1/2",
+          "hidden": false,
+          "required": false,
+          "placeholder": "",
+          "select": {
+            "options": [
+              {
+                "name": "תקין",
+                "id": "interior-ok"
+              },
+              {
+                "name": "דורש טיפול",
+                "id": "interior-needs-service"
+              },
+              {
+                "name": "לא נבדק",
+                "id": "interior-not-checked"
+              }
+            ]
+          }
+        },
+        {
+          "id": "vehicle-inspection-checklist-form-template-safety",
+          "help": "",
+          "name": "מערכות בטיחות וכריות אוויר",
+          "type": "select",
+          "width": "1/2",
+          "hidden": false,
+          "required": false,
+          "placeholder": "",
+          "select": {
+            "options": [
+              {
+                "name": "תקין",
+                "id": "safety-ok"
+              },
+              {
+                "name": "דורש טיפול",
+                "id": "safety-needs-service"
+              },
+              {
+                "name": "לא נבדק",
+                "id": "safety-not-checked"
+              }
+            ]
+          }
+        },
+        {
+          "id": "vehicle-inspection-checklist-form-template-notes",
+          "help": "",
+          "name": "הערות וממצאים נוספים",
+          "type": "text",
+          "width": "full",
+          "hidden": false,
+          "required": false,
+          "multi_lines": true,
+          "placeholder": "פרטו ליקויים, תקלות או המלצות לטיפול",
+          "generates_uuid": false,
+          "max_char_limit": 2000,
+          "hide_field_name": false,
+          "show_char_limit": true
+        },
+        {
+          "id": "vehicle-inspection-checklist-form-template-photos",
+          "help": "אפשר לצרף תמונות של ליקויים ושל מצב הרכב.",
+          "name": "צירוף תמונות לליקויים",
+          "type": "files",
+          "width": "full",
+          "hidden": false,
+          "required": false,
+          "multiple": true,
+          "placeholder": null
+        },
+        {
+          "id": "vehicle-inspection-checklist-form-template-signature",
+          "help": "",
+          "name": "חתימת הבודק או הלקוח",
+          "type": "signature",
+          "width": "full",
+          "hidden": false,
+          "required": false,
+          "placeholder": null
+        }
+      ],
+      "re_fillable": true,
+      "use_captcha": false,
+      "redirect_url": null,
+      "submitted_text": "<p>תודה, בדיקת הרכב נשמרה בהצלחה. אפשר להפיק דוח מסודר או לבצע בדיקה נוספת.</p>",
+      "uppercase_labels": false,
+      "submit_button_text": "שמירת הבדיקה",
+      "re_fill_button_text": "בדיקת רכב נוספת",
+      "pdf_settings": {
+        "enabled": true,
+        "show_on_thank_you": true
+      }
+    },
+    "publicly_listed": true,
+    "creator_id": null,
+    "share_url": "https://formy.co.il/templates/vehicle-inspection-checklist-form-template",
+    "is_new": true,
+    "from_prod": false
+  },
+  "local_order": 100
+}

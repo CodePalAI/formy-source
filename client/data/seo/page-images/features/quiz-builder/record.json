@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/features/quiz-builder",
+  "inputs": {
+    "content": "530865df7191",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/features/quiz-builder.c62005e6537b.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 53754,
+    "sourceType": "composite",
+    "alt": "בוחן עם ניקוד אוטומטי ותוצאה לכל ממלא. יכולת של Formy, עם צילום מסך של סוף של בוחן: ציון 3 מתוך 3 והודעת הצלחה מעל כפתור שליחת הבוחן."
+  },
+  "figures": []
+}

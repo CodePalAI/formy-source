@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "path": "/blog/bulk-update-pdf-word-forms",
+  "inputs": {
+    "content": "87513e570f46",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/blog/bulk-update-pdf-word-forms.84fa131efaad.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 43842,
+    "sourceType": "digitalCreation",
+    "alt": "עדכון שם, טלפון או לוגו במאות טפסים. מיפוי הספרייה, מלכודות העברית בקובצי PDF, גרסאות וחזרה אחורה. מדריך בבלוג של Formy."
+  },
+  "figures": [
+    {
+      "id": "cover",
+      "alt": "עדכון שם, טלפון או לוגו במאות טפסים. מיפוי הספרייה, מלכודות העברית בקובצי PDF, גרסאות וחזרה אחורה. מדריך בבלוג של Formy.",
+      "width": 1200,
+      "height": 630,
+      "sourceType": "digitalCreation",
+      "files": [
+        {
+          "src": "/img/figures/blog/bulk-update-pdf-word-forms-cover-480.50fe3d921dd9.avif",
+          "type": "image/avif",
+          "width": 480,
+          "height": 252,
+          "bytes": 6070
+        },
+        {
+          "src": "/img/figures/blog/bulk-update-pdf-word-forms-cover-480.b59a1737ad5f.webp",
+          "type": "image/webp",
+          "width": 480,
+          "height": 252,
+          "bytes": 10236
+        },
+        {
+          "src": "/img/figures/blog/bulk-update-pdf-word-forms-cover-800.af55b9113faf.avif",
+          "type": "image/avif",
+          "width": 800,
+          "height": 420,
+          "bytes": 9886
+        },
+        {
+          "src": "/img/figures/blog/bulk-update-pdf-word-forms-cover-800.42194dd5ed32.webp",
+          "type": "image/webp",
+          "width": 800,
+          "height": 420,
+          "bytes": 16970
+        },
+        {
+          "src": "/img/figures/blog/bulk-update-pdf-word-forms-cover-1200.591c2bfb3836.avif",
+          "type": "image/avif",
+          "width": 1200,
+          "height": 630,
+          "bytes": 11346
+        },
+        {
+          "src": "/img/figures/blog/bulk-update-pdf-word-forms-cover-1200.a0dc1a76a5d4.webp",
+          "type": "image/webp",
+          "width": 1200,
+          "height": 630,
+          "bytes": 26734
+        }
+      ]
+    }
+  ]
+}

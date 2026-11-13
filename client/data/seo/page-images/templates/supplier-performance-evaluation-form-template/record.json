@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "path": "/templates/supplier-performance-evaluation-form-template",
+  "inputs": {
+    "content": "8a4714a1c785",
+    "page": "717260f8a4ce",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/templates/supplier-performance-evaluation-form-template.84e0f8a7bbfa.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 65235,
+    "sourceType": "composite",
+    "alt": "טופס הערכת ספק. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון."
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "טופס הערכת ספק לתקופה מוגדרת, עם השדות אסמכתת ההערכה, שם הספק, מזהה ספק פנימי, קטגוריית האספקה ועוד",
+      "caption": "כך נראה \"טופס הערכת ספק לתקופה מוגדרת\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/supplier-performance-evaluation-form-template-phone-390.2986c3f6369b.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 16089
+        },
+        {
+          "src": "/img/figures/templates/supplier-performance-evaluation-form-template-phone-390.081661c888e8.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 25922
+        },
+        {
+          "src": "/img/figures/templates/supplier-performance-evaluation-form-template-phone-780.06e6ac6fde41.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 27176
+        },
+        {
+          "src": "/img/figures/templates/supplier-performance-evaluation-form-template-phone-780.238611144bb8.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 53800
+        }
+      ]
+    }
+  ]
+}
