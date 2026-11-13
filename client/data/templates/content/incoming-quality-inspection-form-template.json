@@ -1,0 +1,826 @@
+{
+  "schema": 1,
+  "he": {
+    "name": "ביקורת קבלה של חומר נכנס",
+    "h1": "טופס ביקורת קבלה - בדיקת חומר נכנס מול המפרט המתועד",
+    "seo_title": "טופס ביקורת קבלה | תבנית בדיקת איכות לחומר נכנס - Formy",
+    "seo_description": "תבנית בעברית לביקורת קבלה: אסמכתת משלוח, ספק, אצווה, כמות שנבדקה, המפרט, התוצאה שנמדדה, קריטריון הקבלה, עובר/נכשל והחלטה מאושרת.",
+    "questions": [
+      {
+        "question": "במה הטופס הזה שונה מטופס קליטת מלאי במחסן?",
+        "answer": "קליטת מלאי מתעדת שהמשלוח הגיע: ברקוד, פריט, כמות, מצב חיצוני ומי קלט. ביקורת קבלה מתעדת בדיקה מול מפרט: מה נבדק, איזו תוצאה נמדדה בפועל, מהו קריטריון הקבלה המתועד, האם הבדיקה עברה או נכשלה ואיזו החלטה אושרה לגבי החומר. אלה שתי רשומות שונות ואפשר להשתמש בשתיהן."
+      },
+      {
+        "question": "למה התוצאה שנמדדה וקריטריון הקבלה הם שני שדות נפרדים?",
+        "answer": "כדי שהתיעוד יישאר בר-בדיקה. התוצאה שנמדדה היא מה שנצפה בפועל, וקריטריון הקבלה הוא מה שהמסמך שלכם דורש. כששני אלה נרשמים יחד בשדה אחד אי אפשר לבדוק בדיעבד אם ההכרעה נגזרה מהמדידה או מהתרשמות. הטופס אינו מחשב את ההכרעה עבורכם - הבודק מסמן אותה במפורש."
+      },
+      {
+        "question": "איך מתעדים בדיקה חוזרת אחרי כשל?",
+        "answer": "פותחים רשומה חדשה, מסמנים בה שהיא בדיקה חוזרת ורושמים את מזהה הרשומה הקודמת בשדה הקישור. אין לערוך את הרשומה שנכשלה ואין להחליף בה את התוצאה, כי אז נמחק התיעוד של הכשל המקורי. אין בטופס מנגנון היסטוריה או קטע חוזר, ולכן כל סבב בדיקה נשמר כהגשה נפרדת ומקושרת."
+      }
+    ],
+    "structure": {
+      "title": "ביקורת קבלה של חומר נכנס",
+      "description": "<p>ממלאים רשומה אחת לכל אצווה ולכל סבב בדיקה. רשמו את התוצאה שנמדדה בנפרד מקריטריון הקבלה, וסמנו החלטה מפורשת. שמירת הרשומה אינה שחרור החומר לשימוש.</p>",
+      "language": "he",
+      "layout_rtl": true,
+      "color": "#0f766e",
+      "presentation_style": "classic",
+      "submit_button_text": "שמירת רשומת הביקורת",
+      "submitted_text": "<p>רשומת הביקורת נשמרה עם התוצאה וההחלטה שנרשמו בפועל בטופס. שמירה אינה שחרור מלאי, אינה אישור איכות ואינה קובעת שהחומר התקבל - אם סימנתם כשל, אי-הכרעה או עיכוב, זה מה שנשמר. המשך הטיפול, ההודעה לספק והעדכון במערכת המלאי מתבצעים אצלכם. לבדיקה חוזרת פתחו רשומה חדשה וקשרו אותה למזהה הרשומה הזו.</p>",
+      "re_fill_button_text": "רשומת ביקורת נוספת",
+      "re_fillable": true,
+      "use_captcha": false,
+      "auto_save": false,
+      "enable_partial_submissions": false,
+      "properties": [
+        {
+          "id": "incoming-inspection-reference",
+          "name": "מזהה רשומת הביקורת",
+          "type": "text",
+          "required": true,
+          "max_char_limit": 100,
+          "placeholder": "למשל: QC-DEMO-118",
+          "help": "מזהה קצר וייחודי לרשומה הזו. הוא ישמש לקישור אם תידרש בדיקה חוזרת."
+        },
+        {
+          "id": "incoming-record-type",
+          "name": "סוג הרשומה",
+          "type": "select",
+          "required": true,
+          "without_dropdown": true,
+          "select": {
+            "options": [
+              {
+                "id": "initial-inspection",
+                "name": "ביקורת קבלה ראשונה לאצווה הזו"
+              },
+              {
+                "id": "retest",
+                "name": "בדיקה חוזרת לרשומה קודמת"
+              }
+            ]
+          }
+        },
+        {
+          "id": "incoming-linked-record-reference",
+          "name": "מזהה הרשומה הקודמת",
+          "type": "text",
+          "required": false,
+          "max_char_limit": 100,
+          "help": "למילוי רק בבדיקה חוזרת. אין לערוך את הרשומה שנכשלה - היא נשארת כתיעוד של הכשל המקורי."
+        },
+        {
+          "id": "incoming-inspection-date",
+          "name": "תאריך הביקורת",
+          "type": "date",
+          "required": true,
+          "with_time": false,
+          "prefill_today": false
+        },
+        {
+          "id": "incoming-inspector-name",
+          "name": "שם הבודק/ת",
+          "type": "text",
+          "required": true,
+          "max_char_limit": 150,
+          "help": "מי ביצע את הבדיקה בפועל."
+        },
+        {
+          "id": "incoming-inspector-email",
+          "name": "אימייל הבודק/ת",
+          "type": "email",
+          "required": false,
+          "help": "לפניות בירור על הרשומה. אינו נשלח אוטומטית לספק."
+        },
+        {
+          "id": "incoming-receipt-reference",
+          "name": "מספר תעודת משלוח או קבלה",
+          "type": "text",
+          "required": true,
+          "max_char_limit": 100,
+          "help": "האסמכתה שהגיעה עם החומר."
+        },
+        {
+          "id": "incoming-purchase-order-reference",
+          "name": "מספר הזמנת הרכש",
+          "type": "text",
+          "required": false,
+          "max_char_limit": 100,
+          "help": "אם ההזמנה מתועדת אצלכם. הטופס אינו מושך נתונים מההזמנה."
+        },
+        {
+          "id": "incoming-supplier-name",
+          "name": "שם הספק",
+          "type": "text",
+          "required": true,
+          "max_char_limit": 150
+        },
+        {
+          "id": "incoming-item-name",
+          "name": "שם הפריט או החומר",
+          "type": "text",
+          "required": true,
+          "max_char_limit": 200
+        },
+        {
+          "id": "incoming-item-code",
+          "name": "מק\"ט או מספר חלק",
+          "type": "text",
+          "required": false,
+          "max_char_limit": 100
+        },
+        {
+          "id": "incoming-lot-number",
+          "name": "מספר אצווה או לוט",
+          "type": "text",
+          "required": true,
+          "max_char_limit": 100,
+          "help": "אם לספק אין מספר אצווה, רשמו מזהה פנימי שקבעתם ושמרו על אותו כלל."
+        },
+        {
+          "id": "incoming-quantity-unit",
+          "name": "יחידת מידה",
+          "type": "text",
+          "required": true,
+          "max_char_limit": 40,
+          "placeholder": "למשל: יחידות, ק\"ג, מטרים"
+        },
+        {
+          "id": "incoming-received-quantity",
+          "name": "כמות שהתקבלה",
+          "type": "number",
+          "required": true,
+          "min_value": 0,
+          "help": "הכמות שנמסרה בפועל, ביחידת המידה שרשמתם."
+        },
+        {
+          "id": "incoming-inspected-quantity",
+          "name": "כמות שנבדקה",
+          "type": "number",
+          "required": true,
+          "min_value": 0,
+          "help": "כמה נבדק בפועל מתוך הכמות שהתקבלה. אם נבדק הכול, רשמו את אותה כמות."
+        },
+        {
+          "id": "incoming-sampling-basis",
+          "name": "איך נקבעה כמות הדגימה",
+          "type": "text",
+          "required": false,
+          "multi_lines": true,
+          "max_char_limit": 600,
+          "help": "הנוהל או ההחלטה שלפיהם נבחרה הדגימה. Formy אינה מציעה ואינה מאשרת תוכנית דגימה סטטיסטית."
+        },
+        {
+          "id": "incoming-specification-reference",
+          "name": "מסמך המפרט או הדרישה",
+          "type": "text",
+          "required": true,
+          "max_char_limit": 200,
+          "help": "שם או מספר המסמך שלפיו נבדק החומר. אם אין מסמך, רשמו זאת במפורש."
+        },
+        {
+          "id": "incoming-specification-revision",
+          "name": "גרסת המפרט",
+          "type": "text",
+          "required": false,
+          "max_char_limit": 60,
+          "help": "מספר או תאריך הגרסה, אם המסמך מנוהל בגרסאות."
+        },
+        {
+          "id": "incoming-check-description",
+          "name": "מה נבדק",
+          "type": "text",
+          "required": true,
+          "multi_lines": true,
+          "max_char_limit": 1200,
+          "show_char_limit": true,
+          "help": "הגדירו את הבדיקה שהמנהל/ת קבע/ה: המאפיין שנבדק והאופן שבו נבדק."
+        },
+        {
+          "id": "incoming-check-method",
+          "name": "שיטת הבדיקה",
+          "type": "select",
+          "required": true,
+          "without_dropdown": true,
+          "select": {
+            "options": [
+              {
+                "id": "visual",
+                "name": "בדיקה חזותית"
+              },
+              {
+                "id": "measurement",
+                "name": "מדידה בכלי מדידה"
+              },
+              {
+                "id": "document-review",
+                "name": "בדיקת מסמכי הספק"
+              },
+              {
+                "id": "functional",
+                "name": "בדיקה תפקודית או ניסוי"
+              },
+              {
+                "id": "other-method",
+                "name": "שיטה אחרת - פירוט בשדה מה נבדק"
+              }
+            ]
+          }
+        },
+        {
+          "id": "incoming-measured-result",
+          "name": "התוצאה שנמדדה בפועל",
+          "type": "text",
+          "required": true,
+          "multi_lines": true,
+          "max_char_limit": 1200,
+          "show_char_limit": true,
+          "help": "רשמו את מה שנצפה או נמדד בלבד, כולל יחידות. אל תרשמו כאן תקין או פסול - ההכרעה נרשמת בשדה נפרד."
+        },
+        {
+          "id": "incoming-acceptance-criterion",
+          "name": "קריטריון הקבלה המתועד",
+          "type": "text",
+          "required": true,
+          "multi_lines": true,
+          "max_char_limit": 1200,
+          "show_char_limit": true,
+          "help": "מה המסמך שלכם דורש, למשל טווח מותר או תנאי סף. שדה נפרד מהתוצאה כדי שאפשר יהיה לבדוק בדיעבד על מה נשענה ההכרעה."
+        },
+        {
+          "id": "incoming-criterion-source",
+          "name": "מקור הקריטריון",
+          "type": "select",
+          "required": true,
+          "without_dropdown": true,
+          "select": {
+            "options": [
+              {
+                "id": "specification-document",
+                "name": "מסמך מפרט פנימי"
+              },
+              {
+                "id": "purchase-order",
+                "name": "הזמנת הרכש או ההסכם מול הספק"
+              },
+              {
+                "id": "supplier-datasheet",
+                "name": "דף נתונים או אישור של הספק"
+              },
+              {
+                "id": "internal-standard",
+                "name": "נוהל או תקן פנימי אחר"
+              },
+              {
+                "id": "not-documented",
+                "name": "אין קריטריון מתועד - נרשמה הערכה בלבד"
+              }
+            ]
+          }
+        },
+        {
+          "id": "incoming-check-outcome",
+          "name": "תוצאת הבדיקה מול הקריטריון",
+          "type": "select",
+          "required": true,
+          "without_dropdown": true,
+          "select": {
+            "options": [
+              {
+                "id": "pass",
+                "name": "עובר - התוצאה עומדת בקריטריון"
+              },
+              {
+                "id": "fail",
+                "name": "נכשל - התוצאה אינה עומדת בקריטריון"
+              },
+              {
+                "id": "not-assessed",
+                "name": "לא הוכרע - לא ניתן היה לקבוע"
+              }
+            ]
+          }
+        },
+        {
+          "id": "incoming-not-assessed-reason",
+          "name": "אם נכשל או לא הוכרע - הסבר",
+          "type": "text",
+          "required": false,
+          "multi_lines": true,
+          "max_char_limit": 800,
+          "help": "למשל: חסר כלי מדידה מכויל, המפרט אינו חד-משמעי או הדגימה אינה מייצגת."
+        },
+        {
+          "id": "incoming-nonconforming-quantity",
+          "name": "כמות שנמצאה חורגת",
+          "type": "number",
+          "required": false,
+          "min_value": 0,
+          "help": "מתוך הכמות שנבדקה. אין כאן חישוב אחוזים או הסקה על שאר האצווה."
+        },
+        {
+          "id": "incoming-discrepancy-notes",
+          "name": "תיאור הפער",
+          "type": "text",
+          "required": false,
+          "multi_lines": true,
+          "max_char_limit": 1500,
+          "show_char_limit": true,
+          "help": "מה בדיוק נמצא, היכן ובאיזה היקף. עובדות בלבד, בלי ייחוס אשם."
+        },
+        {
+          "id": "incoming-material-location",
+          "name": "מיקום החומר בזמן מילוי הרשומה",
+          "type": "text",
+          "required": true,
+          "max_char_limit": 200,
+          "placeholder": "למשל: אזור המתנה 3",
+          "help": "חשוב במיוחד כשההחלטה היא עיכוב, כדי שהחומר לא ייצא לשימוש בטעות."
+        },
+        {
+          "id": "incoming-disposition",
+          "name": "ההחלטה לגבי החומר",
+          "type": "select",
+          "required": true,
+          "without_dropdown": true,
+          "select": {
+            "options": [
+              {
+                "id": "accept",
+                "name": "קבלה - החומר מאושר לשימוש"
+              },
+              {
+                "id": "hold-pending-review",
+                "name": "עיכוב - החומר מוחזק עד בירור"
+              },
+              {
+                "id": "reject-pending-authorized-review",
+                "name": "דחייה - בכפוף לאישור הגורם המוסמך"
+              }
+            ]
+          }
+        },
+        {
+          "id": "incoming-disposition-authorized-by",
+          "name": "מי אישר/ה את ההחלטה",
+          "type": "text",
+          "required": true,
+          "max_char_limit": 150,
+          "help": "שם ותפקיד הגורם המוסמך אצלכם. רישום שם הוא תיעוד ואינו חתימה אלקטרונית."
+        },
+        {
+          "id": "incoming-followup-notes",
+          "name": "המשך טיפול נדרש",
+          "type": "text",
+          "required": false,
+          "multi_lines": true,
+          "max_char_limit": 1000,
+          "help": "למשל פנייה לספק, מיון או בדיקה חוזרת. הטופס אינו יוצר משימה, התראה או תזכורת."
+        },
+        {
+          "id": "incoming-evidence-photo",
+          "name": "תמונה של הממצא",
+          "type": "files",
+          "required": false,
+          "help": "אופציונלי. העלאת קבצים בידי ממלאים אינה זמינה במסלול Free. אל תעלו מסמכים טכניים מסווגים או כאלה הכפופים לבקרת ייצוא."
+        },
+        {
+          "id": "incoming-supplier-document",
+          "name": "מסמך מלווה של הספק",
+          "type": "files",
+          "required": false,
+          "help": "אופציונלי, למשל תעודת בדיקה. חלים אותם סייגי מסלול ואותה הגבלה על מסמכים מסווגים או מוגבלי ייצוא."
+        },
+        {
+          "id": "incoming-inspector-signature",
+          "name": "חתימת הבודק/ת",
+          "type": "signature",
+          "required": false,
+          "help": "אופציונלי כדי לאפשר שימוש גם בלי חתימה. הגשות חתומות נספרות במסלול - נכון לגרסה זו 5 בחודש ב-Free ו-25 ב-Lite."
+        }
+      ]
+    }
+  },
+  "fallback": {
+    "id": "fallback-incoming-quality-inspection-form-template",
+    "slug": "incoming-quality-inspection-form-template",
+    "name": "ביקורת קבלה של חומר נכנס",
+    "h1": "טופס ביקורת קבלה - בדיקת חומר נכנס מול המפרט המתועד",
+    "seo_title": "טופס ביקורת קבלה | תבנית בדיקת איכות לחומר נכנס - Formy",
+    "seo_description": "תבנית בעברית לביקורת קבלה: אסמכתת משלוח, ספק, אצווה, כמות שנבדקה, המפרט, התוצאה שנמדדה, קריטריון הקבלה, עובר/נכשל והחלטה מאושרת.",
+    "short_description": "תעדו בדיקת קבלה אחת לכל אצווה: מה נבדק, מה נמדד בפועל, מהו קריטריון הקבלה, האם עבר או נכשל ואיזו החלטה אושרה. שמירת הרשומה אינה שחרור החומר לשימוש.",
+    "description": "<h2>ביקורת קבלה, לא קליטת מלאי</h2><p>התבנית מיועדת ליצרנים קטנים, למחסני חומרי גלם ולצוותי איכות שצריכים להכריע אם חומר שהגיע עומד במפרט המתועד שלהם לפני שהוא משוחרר לייצור. היא מתעדת בדיקה: מה נבדק, מה נמדד בפועל, מהו קריטריון הקבלה ואיזו החלטה אושרה. זה שונה מ<a href=\"/templates/warehouse-inventory-check-in-form-template\">טופס קליטת מלאי במחסן</a>, שמתעד שהמשלוח הגיע ובאיזו כמות, ושונה מ<a href=\"/templates/purchase-order-form-template\">טופס הזמנת רכש</a>, שמתעד מה הוזמן ובאילו תנאים מסחריים. אפשר להשתמש בשלושתם באותו תהליך.</p><h2>מה להכין לפני המילוי</h2><p>הכינו את תעודת המשלוח ומספר הזמנת הרכש אם יש, את שם הספק, את מזהה הפריט ואת מספר האצווה, ואת המסמך שלפיו נבדקים החומרים כולל מספר הגרסה. הכינו גם את כלי המדידה הרלוונטיים ואת ההחלטה מי מוסמך אצלכם לאשר קבלה, עיכוב או דחייה. אם אין לכם מסמך מפרט, אפשר עדיין להשתמש בטופס - אבל סמנו במקור הקריטריון שאין קריטריון מתועד, כדי שהרשומה תשקף זאת בכנות.</p><h2>איך מגדירים את הבדיקות שלכם</h2><p>העתיקו את התבנית לחשבון וערכו את שדה מה נבדק כך שיתאר את הבדיקה שאתם באמת מבצעים על החומר הזה: מידה קריטית, בדיקה חזותית, בדיקת תעודות או ניסוי תפקודי. אפשר להוסיף שדות לבדיקות נוספות או להסיר שדות שאינם רלוונטיים. שימו לב שאין בטופס קטע חוזר או מנגנון היסטוריה, ולכן הכלל הוא רשומה אחת לכל אצווה ולכל סבב בדיקה. אל תערכו הגשה קיימת כדי לתעד אצווה אחרת או בדיקה מאוחרת יותר.</p><h2>דוגמה בדיונית: אצווה שעברה ואצווה שנכשלה</h2><p>ברשומה QC-DEMO-118 התקבלו 500 יחידות פרופיל אלומיניום מספק, נבדקו 20 יחידות מול מפרט SPEC-77 גרסה C, נמדד עובי 2.02 מ\"מ מול קריטריון של 2.00 עד 2.05 מ\"מ, הבדיקה סומנה עוברת והחומר אושר לשימוש בידי מנהל האיכות. ברשומה QC-DEMO-119, מאותו ספק ובאצווה אחרת, נמדד עובי 2.11 מ\"מ מול אותו קריטריון, הבדיקה סומנה נכשלת והחומר עוכב באזור המתנה 3. לאחר מיון אצל הספק נפתחה רשומה שלישית מסוג בדיקה חוזרת שקושרה למזהה QC-DEMO-119, ובה נמדד 2.03 מ\"מ. שלוש הרשומות נשמרות בנפרד, והרשומה שנכשלה נשארת על כנה.</p><h2>מה הטופס הזה אינו עושה</h2><p>הטופס מתעד ואינו מחליט. הוא אינו משחרר מלאי אוטומטית, אינו מעדכן מערכת ERP או מלאי, אינו מחשב אחוז פסולים ואינו מסיק ממדגם על כלל האצווה. הוא אינו ממליץ על תוכנית דגימה סטטיסטית ואינו קובע גודל מדגם. הוא אינו מהווה הסמכה לפי ISO 9001, IATF 16949 או AS9100, אינו מבטיח עמידה ברגולציה או בדרישות לקוח, ואינו מחליף נוהל איכות מאושר או כלי מדידה מכוילים. Formy אינה שולחת הודעה לספק ואינה יוצרת משימת מעקב. אחריות ההכרעה נשארת אצל הגורם המוסמך אצלכם.</p><h2>העלאות, חתימה ומסלולים</h2><p>שדות התמונה והמסמך של הספק הם אופציונליים, כך שאפשר להשתמש בטופס במסלול חינמי בלי העלאות: נכון לגרסה זו העלאת קבצים בידי ממלאים אינה זמינה במסלול Free. גם שדה החתימה אופציונלי, והגשות חתומות נמדדות במסלול - 5 בחודש קלנדרי ב-Free ו-25 בתקופת חיוב ב-Lite. בדקו את <a href=\"/pricing\">המסלולים העדכניים</a> לפני שאתם מסתמכים עליהם. אל תעלו לטופס ציבורי שרטוטים או מסמכים טכניים מסווגים, קנייניים או כפופים לבקרת ייצוא, והגדירו הרשאות גישה ושמירה בהתאם לרגישות המידע.</p><h2>טפסים לשלבים אחרים בשרשרת</h2><p>לשלב ההזמנה מול הספק ראו <a href=\"/templates/purchase-order-form-template\">טופס הזמנת רכש</a>. לתיעוד עצם קליטת המשלוח והכמות במחסן ראו <a href=\"/templates/warehouse-inventory-check-in-form-template\">טופס קליטת מלאי</a>. לתיעוד טיפולים ותקלות בציוד שלכם, שהוא נכס פנימי ולא חומר שהתקבל מספק, ראו <a href=\"/templates/equipment-maintenance-service-log-form-template\">יומן טיפולים בציוד</a>.</p>",
+    "image_url": "/img/templates/photo-1581595219315-a187dd40c322.jpg",
+    "cover_image_url": null,
+    "types": [
+      "inspection_forms",
+      "report_forms"
+    ],
+    "industries": [
+      "manufacturing_forms"
+    ],
+    "related_templates": [
+      "warehouse-inventory-check-in-form-template",
+      "purchase-order-form-template",
+      "equipment-maintenance-service-log-form-template"
+    ],
+    "questions": [
+      {
+        "question": "במה הטופס הזה שונה מטופס קליטת מלאי במחסן?",
+        "answer": "קליטת מלאי מתעדת שהמשלוח הגיע: ברקוד, פריט, כמות, מצב חיצוני ומי קלט. ביקורת קבלה מתעדת בדיקה מול מפרט: מה נבדק, איזו תוצאה נמדדה בפועל, מהו קריטריון הקבלה המתועד, האם הבדיקה עברה או נכשלה ואיזו החלטה אושרה לגבי החומר. אלה שתי רשומות שונות ואפשר להשתמש בשתיהן."
+      },
+      {
+        "question": "למה התוצאה שנמדדה וקריטריון הקבלה הם שני שדות נפרדים?",
+        "answer": "כדי שהתיעוד יישאר בר-בדיקה. התוצאה שנמדדה היא מה שנצפה בפועל, וקריטריון הקבלה הוא מה שהמסמך שלכם דורש. כששני אלה נרשמים יחד בשדה אחד אי אפשר לבדוק בדיעבד אם ההכרעה נגזרה מהמדידה או מהתרשמות. הטופס אינו מחשב את ההכרעה עבורכם - הבודק מסמן אותה במפורש."
+      },
+      {
+        "question": "איך מתעדים בדיקה חוזרת אחרי כשל?",
+        "answer": "פותחים רשומה חדשה, מסמנים בה שהיא בדיקה חוזרת ורושמים את מזהה הרשומה הקודמת בשדה הקישור. אין לערוך את הרשומה שנכשלה ואין להחליף בה את התוצאה, כי אז נמחק התיעוד של הכשל המקורי. אין בטופס מנגנון היסטוריה או קטע חוזר, ולכן כל סבב בדיקה נשמר כהגשה נפרדת ומקושרת."
+      }
+    ],
+    "structure": {
+      "title": "ביקורת קבלה של חומר נכנס",
+      "description": "<p>ממלאים רשומה אחת לכל אצווה ולכל סבב בדיקה. רשמו את התוצאה שנמדדה בנפרד מקריטריון הקבלה, וסמנו החלטה מפורשת. שמירת הרשומה אינה שחרור החומר לשימוש.</p>",
+      "language": "he",
+      "layout_rtl": true,
+      "color": "#0f766e",
+      "presentation_style": "classic",
+      "submit_button_text": "שמירת רשומת הביקורת",
+      "submitted_text": "<p>רשומת הביקורת נשמרה עם התוצאה וההחלטה שנרשמו בפועל בטופס. שמירה אינה שחרור מלאי, אינה אישור איכות ואינה קובעת שהחומר התקבל - אם סימנתם כשל, אי-הכרעה או עיכוב, זה מה שנשמר. המשך הטיפול, ההודעה לספק והעדכון במערכת המלאי מתבצעים אצלכם. לבדיקה חוזרת פתחו רשומה חדשה וקשרו אותה למזהה הרשומה הזו.</p>",
+      "re_fill_button_text": "רשומת ביקורת נוספת",
+      "re_fillable": true,
+      "use_captcha": false,
+      "auto_save": false,
+      "enable_partial_submissions": false,
+      "properties": [
+        {
+          "id": "incoming-inspection-reference",
+          "name": "מזהה רשומת הביקורת",
+          "type": "text",
+          "required": true,
+          "max_char_limit": 100,
+          "placeholder": "למשל: QC-DEMO-118",
+          "help": "מזהה קצר וייחודי לרשומה הזו. הוא ישמש לקישור אם תידרש בדיקה חוזרת."
+        },
+        {
+          "id": "incoming-record-type",
+          "name": "סוג הרשומה",
+          "type": "select",
+          "required": true,
+          "without_dropdown": true,
+          "select": {
+            "options": [
+              {
+                "id": "initial-inspection",
+                "name": "ביקורת קבלה ראשונה לאצווה הזו"
+              },
+              {
+                "id": "retest",
+                "name": "בדיקה חוזרת לרשומה קודמת"
+              }
+            ]
+          }
+        },
+        {
+          "id": "incoming-linked-record-reference",
+          "name": "מזהה הרשומה הקודמת",
+          "type": "text",
+          "required": false,
+          "max_char_limit": 100,
+          "help": "למילוי רק בבדיקה חוזרת. אין לערוך את הרשומה שנכשלה - היא נשארת כתיעוד של הכשל המקורי."
+        },
+        {
+          "id": "incoming-inspection-date",
+          "name": "תאריך הביקורת",
+          "type": "date",
+          "required": true,
+          "with_time": false,
+          "prefill_today": false
+        },
+        {
+          "id": "incoming-inspector-name",
+          "name": "שם הבודק/ת",
+          "type": "text",
+          "required": true,
+          "max_char_limit": 150,
+          "help": "מי ביצע את הבדיקה בפועל."
+        },
+        {
+          "id": "incoming-inspector-email",
+          "name": "אימייל הבודק/ת",
+          "type": "email",
+          "required": false,
+          "help": "לפניות בירור על הרשומה. אינו נשלח אוטומטית לספק."
+        },
+        {
+          "id": "incoming-receipt-reference",
+          "name": "מספר תעודת משלוח או קבלה",
+          "type": "text",
+          "required": true,
+          "max_char_limit": 100,
+          "help": "האסמכתה שהגיעה עם החומר."
+        },
+        {
+          "id": "incoming-purchase-order-reference",
+          "name": "מספר הזמנת הרכש",
+          "type": "text",
+          "required": false,
+          "max_char_limit": 100,
+          "help": "אם ההזמנה מתועדת אצלכם. הטופס אינו מושך נתונים מההזמנה."
+        },
+        {
+          "id": "incoming-supplier-name",
+          "name": "שם הספק",
+          "type": "text",
+          "required": true,
+          "max_char_limit": 150
+        },
+        {
+          "id": "incoming-item-name",
+          "name": "שם הפריט או החומר",
+          "type": "text",
+          "required": true,
+          "max_char_limit": 200
+        },
+        {
+          "id": "incoming-item-code",
+          "name": "מק\"ט או מספר חלק",
+          "type": "text",
+          "required": false,
+          "max_char_limit": 100
+        },
+        {
+          "id": "incoming-lot-number",
+          "name": "מספר אצווה או לוט",
+          "type": "text",
+          "required": true,
+          "max_char_limit": 100,
+          "help": "אם לספק אין מספר אצווה, רשמו מזהה פנימי שקבעתם ושמרו על אותו כלל."
+        },
+        {
+          "id": "incoming-quantity-unit",
+          "name": "יחידת מידה",
+          "type": "text",
+          "required": true,
+          "max_char_limit": 40,
+          "placeholder": "למשל: יחידות, ק\"ג, מטרים"
+        },
+        {
+          "id": "incoming-received-quantity",
+          "name": "כמות שהתקבלה",
+          "type": "number",
+          "required": true,
+          "min_value": 0,
+          "help": "הכמות שנמסרה בפועל, ביחידת המידה שרשמתם."
+        },
+        {
+          "id": "incoming-inspected-quantity",
+          "name": "כמות שנבדקה",
+          "type": "number",
+          "required": true,
+          "min_value": 0,
+          "help": "כמה נבדק בפועל מתוך הכמות שהתקבלה. אם נבדק הכול, רשמו את אותה כמות."
+        },
+        {
+          "id": "incoming-sampling-basis",
+          "name": "איך נקבעה כמות הדגימה",
+          "type": "text",
+          "required": false,
+          "multi_lines": true,
+          "max_char_limit": 600,
+          "help": "הנוהל או ההחלטה שלפיהם נבחרה הדגימה. Formy אינה מציעה ואינה מאשרת תוכנית דגימה סטטיסטית."
+        },
+        {
+          "id": "incoming-specification-reference",
+          "name": "מסמך המפרט או הדרישה",
+          "type": "text",
+          "required": true,
+          "max_char_limit": 200,
+          "help": "שם או מספר המסמך שלפיו נבדק החומר. אם אין מסמך, רשמו זאת במפורש."
+        },
+        {
+          "id": "incoming-specification-revision",
+          "name": "גרסת המפרט",
+          "type": "text",
+          "required": false,
+          "max_char_limit": 60,
+          "help": "מספר או תאריך הגרסה, אם המסמך מנוהל בגרסאות."
+        },
+        {
+          "id": "incoming-check-description",
+          "name": "מה נבדק",
+          "type": "text",
+          "required": true,
+          "multi_lines": true,
+          "max_char_limit": 1200,
+          "show_char_limit": true,
+          "help": "הגדירו את הבדיקה שהמנהל/ת קבע/ה: המאפיין שנבדק והאופן שבו נבדק."
+        },
+        {
+          "id": "incoming-check-method",
+          "name": "שיטת הבדיקה",
+          "type": "select",
+          "required": true,
+          "without_dropdown": true,
+          "select": {
+            "options": [
+              {
+                "id": "visual",
+                "name": "בדיקה חזותית"
+              },
+              {
+                "id": "measurement",
+                "name": "מדידה בכלי מדידה"
+              },
+              {
+                "id": "document-review",
+                "name": "בדיקת מסמכי הספק"
+              },
+              {
+                "id": "functional",
+                "name": "בדיקה תפקודית או ניסוי"
+              },
+              {
+                "id": "other-method",
+                "name": "שיטה אחרת - פירוט בשדה מה נבדק"
+              }
+            ]
+          }
+        },
+        {
+          "id": "incoming-measured-result",
+          "name": "התוצאה שנמדדה בפועל",
+          "type": "text",
+          "required": true,
+          "multi_lines": true,
+          "max_char_limit": 1200,
+          "show_char_limit": true,
+          "help": "רשמו את מה שנצפה או נמדד בלבד, כולל יחידות. אל תרשמו כאן תקין או פסול - ההכרעה נרשמת בשדה נפרד."
+        },
+        {
+          "id": "incoming-acceptance-criterion",
+          "name": "קריטריון הקבלה המתועד",
+          "type": "text",
+          "required": true,
+          "multi_lines": true,
+          "max_char_limit": 1200,
+          "show_char_limit": true,
+          "help": "מה המסמך שלכם דורש, למשל טווח מותר או תנאי סף. שדה נפרד מהתוצאה כדי שאפשר יהיה לבדוק בדיעבד על מה נשענה ההכרעה."
+        },
+        {
+          "id": "incoming-criterion-source",
+          "name": "מקור הקריטריון",
+          "type": "select",
+          "required": true,
+          "without_dropdown": true,
+          "select": {
+            "options": [
+              {
+                "id": "specification-document",
+                "name": "מסמך מפרט פנימי"
+              },
+              {
+                "id": "purchase-order",
+                "name": "הזמנת הרכש או ההסכם מול הספק"
+              },
+              {
+                "id": "supplier-datasheet",
+                "name": "דף נתונים או אישור של הספק"
+              },
+              {
+                "id": "internal-standard",
+                "name": "נוהל או תקן פנימי אחר"
+              },
+              {
+                "id": "not-documented",
+                "name": "אין קריטריון מתועד - נרשמה הערכה בלבד"
+              }
+            ]
+          }
+        },
+        {
+          "id": "incoming-check-outcome",
+          "name": "תוצאת הבדיקה מול הקריטריון",
+          "type": "select",
+          "required": true,
+          "without_dropdown": true,
+          "select": {
+            "options": [
+              {
+                "id": "pass",
+                "name": "עובר - התוצאה עומדת בקריטריון"
+              },
+              {
+                "id": "fail",
+                "name": "נכשל - התוצאה אינה עומדת בקריטריון"
+              },
+              {
+                "id": "not-assessed",
+                "name": "לא הוכרע - לא ניתן היה לקבוע"
+              }
+            ]
+          }
+        },
+        {
+          "id": "incoming-not-assessed-reason",
+          "name": "אם נכשל או לא הוכרע - הסבר",
+          "type": "text",
+          "required": false,
+          "multi_lines": true,
+          "max_char_limit": 800,
+          "help": "למשל: חסר כלי מדידה מכויל, המפרט אינו חד-משמעי או הדגימה אינה מייצגת."
+        },
+        {
+          "id": "incoming-nonconforming-quantity",
+          "name": "כמות שנמצאה חורגת",
+          "type": "number",
+          "required": false,
+          "min_value": 0,
+          "help": "מתוך הכמות שנבדקה. אין כאן חישוב אחוזים או הסקה על שאר האצווה."
+        },
+        {
+          "id": "incoming-discrepancy-notes",
+          "name": "תיאור הפער",
+          "type": "text",
+          "required": false,
+          "multi_lines": true,
+          "max_char_limit": 1500,
+          "show_char_limit": true,
+          "help": "מה בדיוק נמצא, היכן ובאיזה היקף. עובדות בלבד, בלי ייחוס אשם."
+        },
+        {
+          "id": "incoming-material-location",
+          "name": "מיקום החומר בזמן מילוי הרשומה",
+          "type": "text",
+          "required": true,
+          "max_char_limit": 200,
+          "placeholder": "למשל: אזור המתנה 3",
+          "help": "חשוב במיוחד כשההחלטה היא עיכוב, כדי שהחומר לא ייצא לשימוש בטעות."
+        },
+        {
+          "id": "incoming-disposition",
+          "name": "ההחלטה לגבי החומר",
+          "type": "select",
+          "required": true,
+          "without_dropdown": true,
+          "select": {
+            "options": [
+              {
+                "id": "accept",
+                "name": "קבלה - החומר מאושר לשימוש"
+              },
+              {
+                "id": "hold-pending-review",
+                "name": "עיכוב - החומר מוחזק עד בירור"
+              },
+              {
+                "id": "reject-pending-authorized-review",
+                "name": "דחייה - בכפוף לאישור הגורם המוסמך"
+              }
+            ]
+          }
+        },
+        {
+          "id": "incoming-disposition-authorized-by",
+          "name": "מי אישר/ה את ההחלטה",
+          "type": "text",
+          "required": true,
+          "max_char_limit": 150,
+          "help": "שם ותפקיד הגורם המוסמך אצלכם. רישום שם הוא תיעוד ואינו חתימה אלקטרונית."
+        },
+        {
+          "id": "incoming-followup-notes",
+          "name": "המשך טיפול נדרש",
+          "type": "text",
+          "required": false,
+          "multi_lines": true,
+          "max_char_limit": 1000,
+          "help": "למשל פנייה לספק, מיון או בדיקה חוזרת. הטופס אינו יוצר משימה, התראה או תזכורת."
+        },
+        {
+          "id": "incoming-evidence-photo",
+          "name": "תמונה של הממצא",
+          "type": "files",
+          "required": false,
+          "help": "אופציונלי. העלאת קבצים בידי ממלאים אינה זמינה במסלול Free. אל תעלו מסמכים טכניים מסווגים או כאלה הכפופים לבקרת ייצוא."
+        },
+        {
+          "id": "incoming-supplier-document",
+          "name": "מסמך מלווה של הספק",
+          "type": "files",
+          "required": false,
+          "help": "אופציונלי, למשל תעודת בדיקה. חלים אותם סייגי מסלול ואותה הגבלה על מסמכים מסווגים או מוגבלי ייצוא."
+        },
+        {
+          "id": "incoming-inspector-signature",
+          "name": "חתימת הבודק/ת",
+          "type": "signature",
+          "required": false,
+          "help": "אופציונלי כדי לאפשר שימוש גם בלי חתימה. הגשות חתומות נספרות במסלול - נכון לגרסה זו 5 בחודש ב-Free ו-25 ב-Lite."
+        }
+      ]
+    }
+  },
+  "local_order": 50
+}

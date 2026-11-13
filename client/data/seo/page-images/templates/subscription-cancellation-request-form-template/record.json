@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "path": "/templates/subscription-cancellation-request-form-template",
+  "inputs": {
+    "content": "e57c865f96e4",
+    "page": "be6214413497",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/templates/subscription-cancellation-request-form-template.07704f0f5849.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 65821,
+    "sourceType": "composite",
+    "alt": "טופס בקשת ביטול מנוי. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון."
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "טופס בקשת ביטול מנוי, עם השדות מספר תעודת זהות, מספר מנוי או מזהה לקוח, מועד ביטול מבוקש ועוד",
+      "caption": "כך נראה \"טופס בקשת ביטול מנוי\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/subscription-cancellation-request-form-template-phone-390.27868b243fa9.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 17545
+        },
+        {
+          "src": "/img/figures/templates/subscription-cancellation-request-form-template-phone-390.231165f6853c.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 25920
+        },
+        {
+          "src": "/img/figures/templates/subscription-cancellation-request-form-template-phone-780.117d666b56bf.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 29365
+        },
+        {
+          "src": "/img/figures/templates/subscription-cancellation-request-form-template-phone-780.a6f9b0aa400b.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 53326
+        }
+      ]
+    }
+  ]
+}

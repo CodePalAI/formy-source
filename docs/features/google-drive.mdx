@@ -1,0 +1,302 @@
+---
+title: "Google Drive"
+description: "Save the files a form collects straight into your Drive, sorted into subfolders named after the answers that came with them."
+---
+
+Every file a respondent uploads is delivered to your Google Drive, into a folder
+Formy creates. With **subfolders from form fields** switched on, each file lands
+in a folder named after the submission itself — *מרכז החינוך / 2026* — instead of
+in one pile you sort by hand.
+
+## Connecting
+
+Add the integration, choose the Google account, and name the root folder. Leave
+the name empty and the form's own title is used.
+
+<Info>
+Formy uses Google's limited `drive.file` permission: files the app creates or
+files you explicitly choose through Google Picker, not blanket access to Drive.
+This Drive integration still creates its own destination folder rather than
+offering existing folders. Google Sheets separately supports choosing an
+existing spreadsheet through Google's file chooser when
+[Google Picker is configured](/configuration/integrations-setup).
+</Info>
+
+## Sorting into subfolders
+
+The **subfolders** field is a path built from form fields, written with the same
+field picker used for an email subject:
+
+```
+{מוסד}/{שנה}
+```
+
+A submission from *מרכז החינוך* for *2026* puts its files in
+`root / מרכז החינוך / 2026`, creating whichever folders do not exist yet.
+
+A few rules keep the result usable, because every part of that path came from a
+respondent:
+
+- **A field left unanswered becomes `ללא ערך`** rather than disappearing.
+  Dropping the level would quietly move a whole branch of files up into the
+  folder belonging to somebody else.
+- **A `/` inside an answer does not create a folder level.** Only the separators
+  you wrote count.
+- Characters a synced folder cannot hold are removed, long names are trimmed,
+  and the path stops at five levels deep.
+
+## What each plan includes
+
+| | Delivery to Drive | Subfolders from fields |
+| --- | --- | --- |
+| Free | — | — |
+| Lite | ✓ | — |
+| Basic and above | ✓ | ✓ |
+
+Delivery follows the same plan that lets a form collect files at all: a plan
+that can gather files can deliver them. Sorting them by answer is the part gated
+at Basic.
+
+An enabled `drive_folder_routing` account flag, granted from the admin panel,
+also unlocks subfolders on Lite (it grants only the routing; delivery still
+needs file uploads). Below Lite, the `file_upload` account flag grants the
+uploads and with them delivery, so a Free account comped with both flags gets
+delivery and subfolders. The flag is checked on the workspace's admin
+owners, like every account flag. An absent or disabled flag never removes
+routing a plan includes, and revoking it behaves like a downgrade. Adding the
+flag to `api/config/feature-flags.php` changed the native entitlement
+fingerprint, so it shipped with a re-seal.
+
+If a workspace is downgraded after a path was written, **files keep arriving** —
+they simply all land in the root folder, and the integration's history says so
+rather than reporting a plain success.
+
+## What the history reports
+
+- **Files were saved to Drive, in: …** — the folder they went to.
+- **No files were attached to this response** — nothing was sent, rather than a
+  success that sends you hunting for a file that never existed.
+- **…but to the root folder only** — delivered, sorting withheld by plan.
+
+## Verified delivery receipts (deployment-gated)
+
+The durable delivery path is implemented behind
+`GOOGLE_DRIVE_DELIVERY_RECEIPTS_ENABLED=false`, in addition to the existing
+`GOOGLE_DRIVE_INTEGRATION_ENABLED` switch. It is **not enabled by default**.
+It supplies verified file and containing-folder links to coordinated consumers
+such as Google Sheets; this backend capability alone does not make the Sheets
+owner setting available or release-ready.
+
+<Note>
+  **Code default vs formy.co.il.** The switch above is off in a fresh,
+  self-hosted install. **formy.co.il runs it on**: the production repository
+  variables set `GOOGLE_DRIVE_DELIVERY_RECEIPTS_ENABLED=true` (since
+  2026-09-15), and SEO #22 confirmed the behaviour in production on 2026-10-17:
+  an upload is verified (folder, size, checksum) before it is reported as saved,
+  and retried after a failure. Describe production from this note, and a
+  self-hosted install from the default. Checked again on 2026-10-17 (SEO #32).
+</Note>
+
+Original answers and stored files remain unchanged. No historical responses are
+backfilled, existing Sheet rows are not rewritten, and no Drive sharing or OAuth
+scope is changed. A folder link may open a folder containing other responses.
+The recipient still needs the existing Google permissions.
+
+### Delivery and recovery
+
+- Completed responses register immutable Drive deliveries in the submission
+  transaction, before Sheets registration. Partial responses do not dispatch
+  uploads. Replaying the same answer snapshot reuses its delivery; a legitimate
+  completed-response edit with different answers gets a separate Drive delivery.
+  That does not give Sheets permission to append an already-delivered response.
+- The snapshot pins the form schema, answers, Google account and routing settings.
+  Routing uses the existing Drive resolver and plan policy. Once destination
+  resolution begins, the selected folder path is frozen for this delivery,
+  including any downgrade to root-only routing. Later owner edits cannot repoint
+  it or be overwritten when Formy remembers a runtime root ID.
+- Stored uploads are recognized through `SubmissionFilePathService`, including
+  signatures and URL fields configured for uploads. Field/file order is retained.
+  Repeated references to the same stored object upload once; distinct objects
+  with identical names or contents are not merged. External URLs and inline data
+  URIs are not claimed as Drive copies.
+- Before bytes are sent, Formy persists a Google-generated file ID. An uncertain
+  retry uses that same ID and a newly opened stream. A successful upload or a 409
+  is not enough: a GET using the pinned account must match the ID, server-owned
+  marker, account binding, actual parent folder and binary checksum/size.
+  Malformed acknowledgements and foreign collisions never become verified links.
+- Each dedicated job processes one folder level or one file. It has one queue
+  attempt and a 240-second timeout; the durable lease is at least 300 seconds.
+  Configured queue visibility/retry-after must exceed 240 seconds (the repository
+  default is 300). Recovery never retries the general notification listener.
+- `drive:recover-deliveries` runs every five minutes through the existing,
+  monitored Laravel scheduler. It recovers expired leases, redispatches lost
+  registration/continuation jobs, and resumes repaired original bindings.
+  Retries wait 60, 300 and 1,800 seconds by default, then stop with an unavailable
+  or uncertain outcome rather than repeatedly contacting Google.
+
+The per-delivery states distinguish `pending`, `processing`, `succeeded`,
+`no_files`, `skipped`, `blocked`, `missing_files`, `partial`, `failed`,
+`uncertain` and `cancelled`. Retrying uncertainty remains waiting; exhausted
+uncertainty needs attention. Missing/partial files never produce success-shaped
+links or a silent Formy-link fallback. Owner-only integration history records the
+outcome and counts, without raw provider responses or credentials. Waiting does
+not generate failure mail.
+
+An operator can inspect recovery without writes:
+
+```bash
+php artisan drive:recover-deliveries --dry-run --limit=100
+```
+
+After repairing a known cause, an explicitly authorized operator can retry one
+unavailable delivery with `--retry=<delivery-id>`. This preserves all generated
+IDs and verified files; it cannot switch the Google account, reroute the original
+delivery, or recover a snapshot that has expired. It can make real Google
+requests through the queue and is not a read-only inspection command.
+
+Settled frozen answer payloads expire after 14 days by default
+(`google_drive.delivery_payload_days`). Verified file/folder evidence remains.
+Deleting the source response/form/workspace removes its Drive delivery records
+through foreign-key cascades; this does not delete the customer's Google files.
+
+### Internal consumer contract
+
+These are server-side services, not public form API fields:
+
+```php
+DriveDeliveryRegistrar::register(
+    Form $form, array $answers, ?int $submissionId,
+    bool $wasAlreadyCompleted, bool $isPartial, ?array $meta = null,
+): array; // integration ID => delivery ID, including skipped/no-files rows
+
+DriveDeliveryRegistrar::findForSnapshot(
+    Form $form, array $answers, int $submissionId, int $integrationId,
+): ?DriveSubmissionDelivery;
+
+DriveDeliveryResultResolver::resolve(
+    DriveSubmissionDelivery $delivery,
+): DriveDeliveryOutcome;
+```
+
+The registrar is in `App\Service\Integrations\Drive`; models are in
+`App\Models\Integration`. The lookup uses form, workspace, submission, selected
+integration and a canonical answer fingerprint, excluding the event's
+`submission_id` metadata. It never selects the latest delivery for a response.
+
+`DriveDeliveryOutcome` exposes `status` (`ready`, `pending`, `unavailable`),
+`reason`, and `filesByField[fieldId]`. Each ordered verified file has `source_key`,
+`id`, `link`, `folder_id`, and `folder_link`. The opaque `source_key` identifies
+the stored object (disk and full storage path), not its name or contents, and is
+reused for repeated references within the delivery.
+`sourceIndexesByField[fieldId]` gives the original
+answer positions corresponding to that list, allowing consumers to preserve
+interleaved external URLs instead of replacing or dropping them. An unanswered
+optional field has an empty list; unavailable outcomes contain no partial links.
+Consumers must not freeze a pending result into an immutable Sheets append.
+
+`FormSubmitted` accepts a defaulted fourth `deliveryContext` argument:
+`['version' => 1, 'drive_delivery_ids' => [integrationId => deliveryId]]`.
+The property itself also defaults to `[]` for old queued events. An owned
+delivery suppresses legacy Drive execution even when the receipt gate is later
+disabled; old direct events without durable ownership keep the legacy path.
+
+### Google editor and viewer URL contract
+
+Google defines [`webViewLink`](https://developers.google.com/workspace/drive/api/reference/rest/v3/files)
+as a link to the relevant Google editor **or** viewer. It is not restricted to
+`drive.google.com`: [Office editing](https://support.google.com/docs/answer/9406611?hl=en)
+lets Docs, Sheets and Slides edit uploaded Office files while preserving their
+original Office formats. An editor URL therefore does not imply that a binary
+upload was converted into a native Google Workspace file.
+
+The trusted URL allowlist includes the exact verified file ID in the documented
+[Docs](https://developers.google.com/workspace/docs/api/how-tos/overview),
+[Sheets](https://developers.google.com/workspace/sheets/api/guides/concepts) and
+[Slides](https://developers.google.com/workspace/slides/api/guides/overview) editor
+paths on `https://docs.google.com`, as well as the existing Drive viewer/open
+paths. Credentials, foreign hosts, non-HTTPS ports, conflicting/duplicate IDs,
+and unapproved paths are rejected; accepting editor links does not weaken the
+receipt's account, marker, parent-folder, checksum or size checks.
+
+An unfamiliar view URL is **not** evidence that a successful upload failed.
+A matching ID in the upload acknowledgement proceeds to the independent receipt
+GET. Only after that GET verifies the file's full identity may an unrecognized,
+missing or untrusted view URL be discarded in favor of
+`https://drive.google.com/file/d/<verified-id>/view`. This canonical link preserves
+any [`resourceKey`](https://developers.google.com/workspace/drive/api/guides/resource-keys)
+returned in that file's verified metadata; it does not copy parameters from an
+untrusted URL or change sharing permissions. URL unfamiliarity alone never
+causes another upload. Malformed acknowledgements without a valid matching ID,
+or metadata that fails identity verification, cannot use this fallback.
+
+### Rollout and remaining release evidence
+
+Apply the additive Drive migration and deploy/restart all compatible API,
+queue and scheduler workers before enabling the receipt gate or any consuming
+Sheets setting. Keep the gate off until the full Sheets integration and owner
+UX are ready. Turning it off holds unfinished owned work; it must not cause a
+legacy upload or a Formy-link fallback. Re-enabling it lets bounded recovery
+resume retained snapshots.
+
+Gates control execution, not the ownership of an already adopted Sheets policy.
+New completed responses still register immutable receipts for active, same-form
+Drive connections explicitly selected by an existing Sheets connection's
+`data.attachment_link_mode` (`drive_file` or `drive_folder`) and
+`data.drive_integration_id`. This includes the `google_sheets` and
+`google_sheets_v2` storage discriminators and does not depend on Sheets deployment
+gates. Pausing the consumer does not remove its saved selection; deleting it or
+changing its mode to `formy` removes that selection for future responses.
+Unreferenced Drive connections retain the legacy path while receipts are off.
+Partial responses still do not register uploads. The dedicated runner remains
+held behind both Drive flags; existing account checks and snapshot retention
+limits still apply, so expired snapshots are never reconstructed or backfilled.
+
+The synthetic tests cover registration, ordering/deduplication, routing,
+bindings, partial/missing files, generated IDs, 409 verification, stale claims,
+lost acknowledgements and local receipt failures. A separate database-only
+check verifies real PostgreSQL race behavior with concurrent PHP processes:
+
+- Concurrent registrations converge on the same immutable snapshot and one
+  deduplicated file manifest; changed snapshots remain separate.
+- Competing inserts wait for an uncommitted winner, then fail with PostgreSQL
+  `23505` on the actual delivery/file unique constraints.
+- Three competing claimants produce exactly one current token and one attempt.
+- Concurrent recovery passes reclaim an expired lease only once. A stale
+  finisher cannot overwrite the new owner, and a recovery pass holding an old
+  read cannot revoke an intervening new claim.
+
+The test explicitly observes independent backend PIDs and PostgreSQL row/index
+lock waits (`pg_stat_activity` and `pg_blocking_pids`); it does not infer a race
+from sequential calls or mock a database lock. These five checks passed on
+PostgreSQL 16.14 / PHP 8.3.30 on 2026-09-14.
+
+#### Repeating the PostgreSQL-only check
+
+From the worktree root, using its already-running, test-owned Codex database
+container (replace this example container/port with that worktree's values):
+
+```bash
+/path/to/php8.3 -d memory_limit=-1 scripts/test-drive-postgres.php \
+  --container=opnform-codex-2196-db-1 --port=22196
+```
+
+The launcher privately reads `api/.env.codex`, verifies that the named container's
+Compose working directory and loopback port belong to this checkout, and creates
+a **new uniquely named database** from `template0`. It migrates only that new
+database, not the running development database, and does not copy or seed customer
+data. Each process verifies the database name, OID, owner and random run marker
+before booting Laravel. Application caches are isolated under the run's
+project-local directory rather than modifying the running stack's caches.
+
+HTTP is forbidden, mail/queue/events are faked, and OAuth fixture tokens are
+empty. Each worker and lock wait has a bounded timeout. Cleanup re-verifies the
+exact database identity before dropping it, without `FORCE` or cluster-wide
+session termination, then confirms its absence and removes the private runtime
+files. `tests/Postgres/DriveConcurrencyTest.php` is opt-in and does not change the
+normal SQLite test guard or use `RefreshDatabase`.
+
+This closes the narrowly tested PostgreSQL ownership/constraint evidence gap,
+**not** the live Google, shared-drive permissions, or real queue-worker
+visibility/termination evidence gaps. Release still requires explicit authorization for a
+test-owned Google account with synthetic files, plus end-to-end verification
+of both Sheets row modes. Customer Google resources must not be used.

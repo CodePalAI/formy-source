@@ -1,0 +1,33 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/templates",
+    "cover": false,
+    "entry": {
+      "kicker": "תבניות",
+      "headline": "מאגר תבניות טפסים לפי סוג ותחום",
+      "visual": {
+        "phones": [
+          "/templates/rental-extension-addendum-form-template",
+          "/templates/maintenance-agreement-form-template",
+          "/templates/personal-data-deletion-request-form-template"
+        ]
+      }
+    },
+    "names": [
+      "נספח הארכת חוזה שכירות",
+      "הסכם שירות ותחזוקה תקופתית",
+      "בקשה לעיון, תיקון או מחיקה של מידע אישי"
+    ]
+  },
+  "drawn": {
+    "kicker": "תבניות",
+    "headline": "מאגר תבניות טפסים לפי סוג ותחום"
+  },
+  "lines": {
+    "headline": [
+      "מאגר תבניות טפסים",
+      "לפי סוג ותחום"
+    ]
+  }
+}

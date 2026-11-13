@@ -1,0 +1,27 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/blog/event-registration-form-guide",
+    "cover": true,
+    "entry": {
+      "kicker": "טפסי הרשמה",
+      "headline": "טופס הרשמה לאירוע ואישור הגעה",
+      "visual": {
+        "phone": "/templates/business-event-registration-form-template"
+      }
+    },
+    "names": [
+      "הרשמה לאירוע"
+    ]
+  },
+  "drawn": {
+    "kicker": "טפסי הרשמה",
+    "headline": "טופס הרשמה לאירוע ואישור הגעה"
+  },
+  "lines": {
+    "headline": [
+      "טופס הרשמה",
+      "לאירוע ואישור הגעה"
+    ]
+  }
+}

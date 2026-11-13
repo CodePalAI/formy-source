@@ -1,0 +1,42 @@
+{
+    "key": "transactional.subscription-past-due-day-7",
+    "name": "גבייה נכשלה — יום 7",
+    "description": "הטפסים והתשובות שלכם נשמרים גם לאחר הביטול.",
+    "category": "transactional",
+    "trigger_key": "subscription.past_due",
+    "body_format": "blocks",
+    "default_locale": "he",
+    "from_name": null,
+    "from_email": null,
+    "reply_to": null,
+    "is_system": true,
+    "content": {
+        "he": {
+            "subject": "החשבון ב{{ app.name }} עומד להיסגר",
+            "preheader": "עדכון אמצעי תשלום לוקח דקה",
+            "blocks": [
+                {
+                    "type": "heading",
+                    "text": "זו התזכורת האחרונה"
+                },
+                {
+                    "type": "paragraph",
+                    "text": "שלום {{ user.first_name }}, לא הצלחנו לגבות את התשלום עבור {{ subscription.plan }}. בלי עדכון אמצעי תשלום התוכנית תבוטל והחשבון יחזור למסלול החינמי."
+                },
+                {
+                    "type": "panel",
+                    "text": "תוכנית: {{ subscription.plan }}{% if subscription.amount %} · סכום: {{ subscription.amount }}{% endif %}"
+                },
+                {
+                    "type": "button",
+                    "text": "עדכון אמצעי תשלום",
+                    "url": "{{ subscription.update_url }}"
+                },
+                {
+                    "type": "paragraph",
+                    "text": "הטפסים והתשובות שלכם נשמרים גם לאחר הביטול."
+                }
+            ]
+        }
+    }
+}

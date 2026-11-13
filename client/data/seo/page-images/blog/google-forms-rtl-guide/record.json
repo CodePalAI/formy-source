@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "path": "/blog/google-forms-rtl-guide",
+  "inputs": {
+    "content": "4010b91bc054",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/blog/google-forms-rtl-guide.3673c6da0c9c.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 45961,
+    "sourceType": "digitalCreation",
+    "alt": "עברית ו-RTL: הבעיות ומה אפשר לעקוף. שינוי שפת החשבון מיישר את הטופס רק במסך העריכה שלכם, לא אצל הנמענים. מדריך בבלוג של Formy."
+  },
+  "figures": [
+    {
+      "id": "cover",
+      "alt": "עברית ו-RTL: הבעיות ומה אפשר לעקוף. שינוי שפת החשבון מיישר את הטופס רק במסך העריכה שלכם, לא אצל הנמענים. מדריך בבלוג של Formy.",
+      "width": 1200,
+      "height": 630,
+      "sourceType": "digitalCreation",
+      "files": [
+        {
+          "src": "/img/figures/blog/google-forms-rtl-guide-cover-480.bb9903f58b07.avif",
+          "type": "image/avif",
+          "width": 480,
+          "height": 252,
+          "bytes": 6259
+        },
+        {
+          "src": "/img/figures/blog/google-forms-rtl-guide-cover-480.14ffe96f01b2.webp",
+          "type": "image/webp",
+          "width": 480,
+          "height": 252,
+          "bytes": 10660
+        },
+        {
+          "src": "/img/figures/blog/google-forms-rtl-guide-cover-800.d15305f1deac.avif",
+          "type": "image/avif",
+          "width": 800,
+          "height": 420,
+          "bytes": 9954
+        },
+        {
+          "src": "/img/figures/blog/google-forms-rtl-guide-cover-800.aa21cd1e519e.webp",
+          "type": "image/webp",
+          "width": 800,
+          "height": 420,
+          "bytes": 18238
+        },
+        {
+          "src": "/img/figures/blog/google-forms-rtl-guide-cover-1200.bc33642a379c.avif",
+          "type": "image/avif",
+          "width": 1200,
+          "height": 630,
+          "bytes": 12239
+        },
+        {
+          "src": "/img/figures/blog/google-forms-rtl-guide-cover-1200.472782572811.webp",
+          "type": "image/webp",
+          "width": 1200,
+          "height": 630,
+          "bytes": 28076
+        }
+      ]
+    }
+  ]
+}

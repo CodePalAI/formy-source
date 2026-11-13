@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "path": "/",
+  "inputs": {
+    "content": "81135b05d8dd",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/home/index.c18f5a8fdca5.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 90299,
+    "sourceType": "composite",
+    "alt": "כל טופס של העסק, דיגיטלי ועם חתימה. דף הבית של Formy, עם שלוש תבניות בטלפון: \"מכתב אישור העסקה\", \"חוזה שכירות\" ו\"טופס יומן עבודה\".",
+    "previous": [
+      {
+        "src": "/img/og/home/index.fe624e71389c.jpg",
+        "bytes": 90390,
+        "until": "2027-05-11"
+      },
+      {
+        "src": "/img/og/home/index.714aad214968.jpg",
+        "bytes": 91121,
+        "until": "2027-05-11"
+      }
+    ]
+  },
+  "figures": []
+}

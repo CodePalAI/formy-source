@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "path": "/templates/gym-health-declaration-form-template",
+  "inputs": {
+    "content": "c08acad9287e",
+    "page": "85d534dd06bf",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/templates/gym-health-declaration-form-template.7220cffa4dce.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 79914,
+    "sourceType": "composite",
+    "alt": "הצהרת בריאות למתאמן בחדר כושר. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון.",
+    "previous": [
+      {
+        "src": "/img/og/templates/gym-health-declaration-form-template.7392355f442c.jpg",
+        "bytes": 79945,
+        "until": "2027-05-08"
+      }
+    ]
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "הצהרת בריאות למתאמן בחדר כושר, עם טקסט פתיחה ואחריו השדות שם מלא, מספר תעודת זהות, תאריך לידה ועוד",
+      "caption": "כך נראה הטופס \"הצהרת בריאות למתאמן בחדר כושר\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/gym-health-declaration-form-template-phone-390.9f91ffd843c2.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 20578
+        },
+        {
+          "src": "/img/figures/templates/gym-health-declaration-form-template-phone-390.849d86737d26.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 34304
+        },
+        {
+          "src": "/img/figures/templates/gym-health-declaration-form-template-phone-780.997d0571cdc9.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 31530
+        },
+        {
+          "src": "/img/figures/templates/gym-health-declaration-form-template-phone-780.6d279fecdf99.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 69516
+        }
+      ]
+    }
+  ]
+}

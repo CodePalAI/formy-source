@@ -1,0 +1,45 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/templates/israeli-government-forms",
+    "cover": false,
+    "entry": {
+      "kicker": "תבניות",
+      "headline": "מאגר טפסים ממשלתיים נפוצים",
+      "visual": {
+        "phones": [
+          "/templates/form-116",
+          "/templates/form-250",
+          "/templates/form-119"
+        ]
+      },
+      "hero": {
+        "phones": [
+          "/templates/form-116",
+          "/templates/form-250",
+          "/templates/form-119"
+        ]
+      }
+    },
+    "names": [
+      "איסוף מקורות הכנסה לתיאום מס",
+      "דיווח אירוע ופגיעה בעבודה",
+      "בקשת נקודות זיכוי על לימודים"
+    ],
+    "heroNames": [
+      "איסוף מקורות הכנסה לתיאום מס",
+      "דיווח אירוע ופגיעה בעבודה",
+      "בקשת נקודות זיכוי על לימודים"
+    ]
+  },
+  "drawn": {
+    "kicker": "תבניות",
+    "headline": "מאגר טפסים ממשלתיים נפוצים"
+  },
+  "lines": {
+    "headline": [
+      "מאגר טפסים",
+      "ממשלתיים נפוצים"
+    ]
+  }
+}

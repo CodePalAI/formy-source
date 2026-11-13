@@ -1,0 +1,27 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/compare/wix",
+    "cover": false,
+    "entry": {
+      "kicker": "השוואה",
+      "headline": "Formy מול Wix Forms",
+      "sub": "טפסים בלי אתר Wix, שדה חתימה, PDF לכל תגובה ומתי להישאר עם Wix Forms"
+    },
+    "names": []
+  },
+  "drawn": {
+    "kicker": "השוואה",
+    "headline": "Formy מול Wix Forms",
+    "sub": "טפסים בלי אתר Wix, שדה חתימה, PDF לכל תגובה ומתי להישאר עם Wix Forms"
+  },
+  "lines": {
+    "headline": [
+      "Formy מול Wix Forms"
+    ],
+    "sub": [
+      "טפסים בלי אתר Wix, שדה חתימה,",
+      "PDF לכל תגובה ומתי להישאר עם Wix Forms"
+    ]
+  }
+}

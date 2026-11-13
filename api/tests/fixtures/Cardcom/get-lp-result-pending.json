@@ -1,0 +1,29 @@
+{
+  "ResponseCode": 5119,
+  "Description": "עסקה ממתינה או לא הושלמה",
+  "TerminalNumber": 1000,
+  "LowProfileId": "2c61a9b2-d432-45f0-b7ac-cbae4fc0a29c",
+  "TranzactionId": 0,
+  "ReturnValue": "att_fixture_return_value",
+  "Operation": "ChargeOnly",
+  "UIValues": {
+    "CardOwnerEmail": "",
+    "CardOwnerName": "",
+    "CardOwnerPhone": "",
+    "CardOwnerIdentityNumber": "",
+    "NumOfPayments": 0,
+    "CardYear": 0,
+    "CardMonth": 0,
+    "CustomFields": [],
+    "IsAbroadCard": false
+  },
+  "DocumentInfo": null,
+  "TokenInfo": null,
+  "SuspendedInfo": null,
+  "TranzactionInfo": null,
+  "ExternalPaymentVector": null,
+  "Country": null,
+  "UTM": null,
+  "IssuerAuthCodeDescription": null,
+  "AccountId": null
+}

@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "path": "/templates/trade-in-valuation-request-form-template",
+  "inputs": {
+    "content": "a85d7c74c717",
+    "page": "dad64997fc27",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/templates/trade-in-valuation-request-form-template.9fef2d2f7dfa.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 62156,
+    "sourceType": "composite",
+    "alt": "טופס בקשת הערכת שווי לטרייד-אין. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון.",
+    "previous": [
+      {
+        "src": "/img/og/templates/trade-in-valuation-request-form-template.55f44f66e24f.jpg",
+        "bytes": 62288,
+        "until": "2027-05-08"
+      }
+    ]
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "טופס בקשת הערכת שווי לטרייד-אין, עם השדות יצרן ודגם הרכב, מספר רישוי, שנת ייצור, יד (מספר בעלים) ועוד",
+      "caption": "כך נראה \"טופס בקשת הערכת שווי לטרייד-אין\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/trade-in-valuation-request-form-template-phone-390.3f3e12f8566a.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 12223
+        },
+        {
+          "src": "/img/figures/templates/trade-in-valuation-request-form-template-phone-390.a73d06a0b18c.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 18532
+        },
+        {
+          "src": "/img/figures/templates/trade-in-valuation-request-form-template-phone-780.78d2b8fe903e.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 19300
+        },
+        {
+          "src": "/img/figures/templates/trade-in-valuation-request-form-template-phone-780.0cbed39611da.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 37518
+        }
+      ]
+    }
+  ]
+}

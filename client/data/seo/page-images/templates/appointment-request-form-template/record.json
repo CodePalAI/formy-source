@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "path": "/templates/appointment-request-form-template",
+  "inputs": {
+    "content": "7866be446a8c",
+    "page": "55b658235c94",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/templates/appointment-request-form-template.3077c783c546.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 61841,
+    "sourceType": "composite",
+    "alt": "טופס בקשת תור. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון.",
+    "previous": [
+      {
+        "src": "/img/og/templates/appointment-request-form-template.9b54af95ccb1.jpg",
+        "bytes": 62226,
+        "until": "2027-05-08"
+      }
+    ]
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "טופס בקשת תור, עם השדות שם מלא, תאריך ושעה מועדפים, סיבת הפנייה ועוד",
+      "caption": "כך נראה \"טופס בקשת תור\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/appointment-request-form-template-phone-390.70d22c081886.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 14809
+        },
+        {
+          "src": "/img/figures/templates/appointment-request-form-template-phone-390.688264be4c57.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 22008
+        },
+        {
+          "src": "/img/figures/templates/appointment-request-form-template-phone-780.44d88ed227a6.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 23520
+        },
+        {
+          "src": "/img/figures/templates/appointment-request-form-template-phone-780.99c5d531fba2.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 43818
+        }
+      ]
+    }
+  ]
+}

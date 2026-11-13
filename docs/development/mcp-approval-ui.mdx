@@ -1,0 +1,405 @@
+---
+title: "MCP operation approval UI"
+description: "Private first-party review, fresh verification and bounded decision receipts."
+---
+
+The operation approval page is separate from OAuth connection consent. Connecting
+an application does not approve an operation. Opening or binding an operation
+review does not execute it. A successful approval decision can commit the frozen
+changes or enqueue work; only the returned receipt describes the server's outcome.
+
+<Warning>
+Keep this layer disabled until you integrate the qualified approval routes,
+safe actor/client bind metadata and the matching closed production preview
+contracts. Frontend fixture journeys do not qualify live Laravel, PostgreSQL,
+domain adapters or external delivery.
+</Warning>
+
+## Runtime configuration
+
+The browser route is
+`/settings/mcp/approvals/{approval_id}#handoff={lowercase_hex64}`. Do not serve the UI
+under `/mcp/`: ingress reserves that route family for the API.
+
+Enable both `NUXT_PUBLIC_MCP_ENABLED` and the separate
+`NUXT_PUBLIC_MCP_APPROVALS_ENABLED` only in a qualified deployment. Both default to
+off. The existing `NUXT_PUBLIC_MCP_RESOURCE`, `NUXT_PUBLIC_MCP_ISSUER`,
+`NUXT_PUBLIC_APP_URL` and `NUXT_PUBLIC_API_BASE` must be configured. The issuer is a
+canonical HTTPS origin, not a path prefix. Browser requests use the origin of
+`public.apiBase`, with root `/mcp/approvals` paths, not `/api/mcp`.
+
+The client never infers identity or authority from URL query parameters. The
+current actor must be a real authenticated Formy JWT subject, not a local actor,
+impersonated account, MCP credential or personal API token. The bind response must
+identify that same actor and the persisted application's safe identity. Client
+names are unverified plain text; the page never fetches an application icon.
+
+## Private document and sign-in
+
+The critical pre-Nuxt script removes the fragment, extra query parameters and
+router history state before app instrumentation starts. A one-shot closure
+retains the handoff only in memory, isolated from OAuth consent by purpose and
+approval ID. The secret-free UUID path can resume the existing SPA sign-in and
+MFA flow without changing route guards.
+
+Reloading or leaving the document loses the handoff. The client does not persist
+it in cookies, local/session storage, Nuxt state, TanStack query or mutation
+caches, return URLs, telemetry, logs or error objects. A JWT rotation after bind
+invalidates the review, even for the same user. A new private handoff entered
+inside an existing SPA tab forces a new document with a temporary non-secret
+`_mcp_document` marker; the early script removes that marker too.
+
+The entire document remains telemetry-disabled through SPA sign-in and MFA,
+including non-MCP request URLs. The route is client-rendered, `no-store`,
+`no-referrer`, `noindex` and protected by `frame-ancestors 'none'` and
+`X-Frame-Options: DENY`. Public form embedding keeps its existing behavior.
+
+## Frozen review and fresh verification
+
+The user explicitly confirms the signed-in account before the first bind request.
+Bind and decision tokens are not query data. The renderer accepts only the closed,
+versioned production previews declared in
+`client/lib/mcp/approval-previews.js`; unknown variants, versions, keys or malformed
+values block the review. Never render an arbitrary adapter object or generic JSON,
+and never promote the core's synthetic test preview to a production schema.
+
+The supported `form_authoring` version 1 contract covers only
+`forms.fields.draft`, `forms.settings.draft`, `forms.calculations.draft` and
+`forms.logic.draft`, each at operation version 1. It includes the exact form,
+workspace and revision; complete typed before/after facts; affected and referenced
+field IDs; counts; fixed consequences; and quota deltas. All affected fields must
+also appear among the referenced fields. Composite IDs remain verbatim
+`group::child` values.
+
+Change keys and fact names must be unique, before/after values must differ, and
+additions/removals use explicit absent tags. Removal, non-draft and no-change
+consequences must agree with the records; quota delta must match additions,
+duplications and removals. The backend additionally canonical-matches the entire
+preview frozen in `proposal.changes.preview`, not merely its schema, target or
+displayed fingerprint. The browser does not reconstruct that internal proposal.
+
+The qualified native authoring addition in
+`57052fd91b459e61864234bb9859de403a7a010c` includes
+`standard_automated_safety_processing` for actual changed definitions. Render it
+only when present in the frozen preview: standard platform processing follows
+the save, and neither approval nor a saved result proves that processing has
+completed. The consequence list remains unique with a maximum of 12 entries.
+Older sealed version 1 changed previews can omit the additive enum member;
+do not rewrite them or impose the current projector's consequence order.
+Actual no-op previews still contain only `no_change`.
+The fixed `relative_position` fact records zero-based order among retained fields,
+while `position` records absolute zero-based order. Preserve both as inert typed
+before/after facts, not executable patch paths.
+
+Missing, explicit null, empty text and empty lists remain distinct. The renderer
+does not evaluate calculation/logic text, linkify URLs, interpret Markdown or
+fetch images. It rejects previews over the actual 64-KiB UTF-8 JSON boundary or
+10,000-node budget, rather than truncating them. Its byte accounting includes
+the server's escaping of Unicode line/paragraph separators. A fixed
+`not_applicable` cost means no customer-requested paid action is included.
+It does not assert zero platform or provider-processing cost. Sending, recipient selection, financial operations and other
+domain operations need separately qualified closed previews; they are not
+implicitly supported by this authoring contract.
+
+### Restricted native trash review
+
+The trash profile of `form_lifecycle` version 1 supports only `forms.trash`
+operation version 1, with `single` and `trash` variants. Its contract source is
+qualified lifecycle commit `c60242d6350b6fb8232520095d08696b84b6621e`
+(source `9424bfefce659e4c046b1aadf8d1e90baea0003c`), including
+`TrashSchemas`, `TrashPreviewContract` and `TrashResult`.
+
+Review 1-25 exact targets in one workspace, ordered by unique ascending form ID.
+`single` contains exactly one target. Each target shows its literal untrusted
+title, original expected revision, IDs, visibility and `trash` or `no_op`
+transition. IDs/revisions are positive safe integers and titles are bounded to
+1-500 Unicode code points. Titles are plain text, never links, images or HTML.
+Counts must equal the actual targets and transitions; the reader does not sort,
+truncate, coerce or default malformed data.
+
+A changed selection has exactly the ordered consequences `hides_forms`,
+`prevents_new_submissions`, `preserves_submissions_and_versions` and
+`does_not_recall_prior_deliveries`. A wholly unchanged selection has only
+`no_change`, zero changes and no revision or deletion-timestamp increment.
+Quota is exactly empty and the preview effect is `not_executed`.
+
+The dependency notice describes the restricted operation, not additional
+approved effects. Forms with integrations, legacy webhook hooks, signing steps
+or journey visits are rejected. The view does not invent a dependency count,
+promise to disable integrations, erase journeys or recall earlier deliveries.
+Native dependency and revision changes can still make the operation stale.
+The existing exact actor/JWT/handoff/password/current-MFA checks are unchanged.
+Unknown families, versions, properties and consequences remain blocked;
+other lifecycle operations are not implicitly supported.
+
+### Native visibility review: publish and draft
+
+The separately qualified `forms.visibility` operation version 1 supports
+`variant: "draft"` and `variant: "publish"`. Its closed `form_lifecycle` version 1
+preview has 11 required root keys from `UnpublishSchemas` and
+`UnpublishPreviewContract`; the draft profile was first qualified in
+`55d693d70cf2354ef6ca1cd04b4c667f8916213c`. Schema qualification does not enable
+the native adapter, change readiness or qualify real operation browser execution.
+Close, restore and other variants remain rejected. The renderer picks the closed
+profile from the variant of the preview under review, and reads a recorded result
+against the profile of the preview the person approved, never the result's own
+variant.
+
+Review 1-25 unique ascending form IDs in one workspace, with exact frozen
+revisions and literal titles. A `draft` target must be `no_op`; a `public` or
+`closed` target must be `unpublish`. Counts match those transitions exactly.
+Changed previews contain the six fixed ordered consequences:
+`public_form_and_edit_links_unavailable`,
+`preserves_submissions_versions_and_integrations`,
+`does_not_cancel_issued_signing_requests`,
+`does_not_recall_prior_deliveries`,
+`other_links_and_jobs_keep_existing_access_checks` and
+`normal_platform_safety_checks`. All-no-op previews contain only `no_change`.
+The cost is `not_applicable`, quota is empty and effect remains `not_executed`.
+
+Unlike restricted trash, this operation does not require child dependencies to
+be absent. It preserves integrations, signing requests, submissions and history.
+Public form and response-edit loaders refuse draft forms, but issued signing
+requests retain independent access checks. An invite can still resolve a pointer
+before the public loader refuses access. Do not promise universal link revocation,
+canceled jobs or recalled deliveries. Normal platform safety checks are not proof
+that separate processing has completed, or a claim of zero platform cost.
+
+For `publish`, a `public` target must be `no_op`; a `draft` or `closed` target
+must be `publish`. Changed previews contain the six fixed ordered consequences:
+`public_form_and_links_available`,
+`responses_run_integrations_and_notifications`,
+`counts_toward_active_form_limit`, `requires_verified_email`,
+`first_publication_follows_native_publishing` and
+`normal_platform_safety_checks`. All-no-op previews contain only `no_change`.
+The quota list stays empty, so the page states the active-form slot in its quota
+row (`mcp.approval.publish.quota_impact`) instead of "no quota changes", and its
+dependency notice says that verification, capacity, access and revisions are
+checked again before anything is published. Recorded outcomes are `published`
+and `already_public`.
+
+The renderer shares only the inert lifecycle layout and closed validation helpers
+with trash; each variant's transitions, dependency notice and recorded-outcome
+copy are separate. Existing actor/session/handoff/current-MFA verification and
+no-store transport are unchanged. No result, status or cancellation route is added.
+
+### Frozen native export review
+
+The `submission_export_snapshot` version 1 reader implements only the
+`submissions.export` operation version 1 preview from qualified export commit
+`e94006ecb86787fcf0275ad7cc73aa6785df2262`. Its 26 required root keys are closed;
+the exact schema is `ExportSchemas::preview()`. No generic JSON fallback, live
+form-title lookup, answer values, destination, private digest, prospective artifact
+UUID or generated URL is accepted.
+
+The additive XLSX format follows export commit
+`4a67067291d6e126be19a6a6dc5b45c55860ce92`. Preview, operation and renderer versions
+remain 1, and the data profile remains `typed_submission_rows_v1`. This adds no
+producer, capability or default activation; JSON and CSV keep their existing
+accepted shapes.
+
+The view distinguishes `field_ids` (1-100 selected response fields, in the original
+order) from `referenced_field_ids` (the exact sorted union of selected fields,
+filter/order references and repeater parents, at most 250). Closed field metadata
+must cover that union exactly, including parent-qualified `group::child` IDs.
+Finite field types, provenance and required/hidden flags stay visible; current
+or fallback metadata does not assert historical labels. Selecting a parent does
+not implicitly include every child.
+
+Review either exact unique submission IDs (1-500) or the frozen query, with at
+most 10 typed field predicates and three ordering entries. Null, missing, empty
+text, decimal strings, booleans, calendar dates and canonical UTC timestamps
+remain distinct. Optional creation-time windows are half-open and compared at
+the backend's microsecond precision, including valid explicit offsets. The view
+never evaluates or linkifies a filter literal, silently drops a condition or
+rounds a decimal.
+
+The exact complete capture can contain 0-500 completed submissions; an explicit
+ID selection must match its row count. An empty query capture still requests a
+structured file, not a no-op. The intended output is one file, **not one effect per
+row**. The shared receipt remains unchanged: before commit it can truthfully have
+zero persisted effects. A committed export has one file effect.
+
+The qualified formats are typed CSV, JSON and XLSX, not a conventional flattened
+spreadsheet. CSV carries typed root cells plus submission metadata; repeater
+rows stay nested. XLSX contains one worksheet of explicit text cells, including
+IDs and timestamps, with canonical typed JSON answer cells and nested repeater
+rows. It does not use native spreadsheet numeric/date cells, formulas or file
+hyperlinks. The English and Hebrew review describe this text-cell profile rather
+than promising a formatted numeric/date spreadsheet or attachment downloads.
+
+Redacted cells, exact file bytes (1-262144), capture time and
+the 1-3600-second retention bound remain explicit. Later matching submissions
+are excluded; changed selected/query values, membership or form revision cause
+refusal, never a rebased selection. The reader keeps the actual 64-KiB/10,000-node
+preview budget, not the private proposal's larger budget.
+
+The fixed `expires_no_later_than` must equal capture time plus retention, not a
+deadline restarted by approval or retrieval. The existing private review expires
+at the earliest decision, approval or snapshot deadline. Crossing that bound
+during an in-flight decision is uncertain, not grounds to retry. Backend
+validation remains authoritative and can shorten availability further.
+
+Approval does not authorize retrieval. Saved bytes require the actual effect
+and successful operation plus renewed, original same-connection authority and
+the backend's protected artifact checks. This renderer adds no browser result,
+download, status or cancellation endpoint, and no availability promise.
+
+The backend XLSX artifact MIME is exactly
+`application/vnd.openxmlformats-officedocument.spreadsheetml.sheet`, without a
+charset. It is not an additional preview or generic receipt field: the existing
+closed readers reject extra MIME/result/download members rather than treating
+format recognition as retrieval authority.
+
+### Bounded cancellation review
+
+The `operation_cancellation` version 1 reader accepts only `operations.cancel`
+operation version 1. It implements the frozen v2 source-declared
+`CancellationSchemas` contract: 14 required preview keys, six required native
+result keys and the shared 13-key nested target receipt. The source declaration
+and contract fixtures do **not** qualify a backend implementation, locks,
+authority, worker behavior or browser composition. This component adds no
+network path, registration, capability or rollout activation.
+
+The closed target grammar is version 1 of `forms.fields.draft`,
+`forms.settings.draft`, `forms.calculations.draft`, `forms.logic.draft`,
+`forms.trash`, `forms.visibility` and `submissions.export`. Recognizing a historical
+format is not evidence that a target is currently available or cancellable.
+The pending native contract fixture uses `forms.trash`, not a fabricated pending
+Direct authoring operation.
+
+Review the exact canonical target UUID, origin and version, state at preparation,
+source proof mode, planned items, maximum potentially stoppable items and source
+authority horizon. The command's own UUID must differ from the target's UUID.
+Pending proof requires `awaiting_approval`, inclusion of the pending approval
+and a zero unstarted-item bound. Committed proof requires `queued` or `running`
+and excludes pending approval. Counts are integers from zero to 500, with the
+unstarted bound no greater than the planned count. Planned effects are not
+response rows or persisted work items: a pending export can plan one file while
+its persisted target receipt still has zero items.
+
+The five warnings retain their exact order: work continues until confirmation,
+in-flight effects may complete, accepted effects are not recalled, uncertain
+effects are not retried, and there is no rollback. A maximum is not a guaranteed
+stop count. An in-flight item is relevant only to a possible future retry proven
+not sent; the request cannot recall it. Opening, binding, denying, expiring or
+refusing a stale review is not a target cancellation confirmation. A pending
+source becoming committed requires a new review, never proof-mode promotion.
+
+The private review displays and enforces the earliest approval, decision or
+source `expires_no_later_than` deadline. The source horizon is a canonical UTC
+second timestamp, not a retention extension. Current password/MFA, exact-session
+binding, secret cleanup, no automatic retry and in-flight uncertainty handling
+remain unchanged.
+
+### Fresh account verification
+
+An approval requires a current password. If the server requires two-factor
+verification, accept only a current six-digit TOTP or an unused eight-character
+canonical recovery code. Do not infer freshness from JWT issue time.
+`passwordless_supported` is currently false; the page explains that passwordless
+and SSO-only approval is unsupported and still offers denial.
+
+The verification inputs are local to the form. Every attempted decision clears
+them immediately, including denial. Unmount and document leave clear them too.
+The dedicated transport is no-store, uses the exact captured bearer, omits
+cookies, refuses HTTP redirects and performs no retry or token refresh.
+
+| Response | Browser behavior |
+| --- | --- |
+| `403 reauthentication_required` | Clear inputs; allow an explicit fresh-credential retry with the same decision token. |
+| Five failed verifications observed in this tab | Disable further approval attempts; retain denial. Earlier attempts elsewhere may reach the server limit sooner. |
+| `429 too_many_attempts` | Disable approval; retain denial. Rebinding does not reset the server's attempt count. |
+| `403 invalid_approval` | Discard the proof. This includes a changed/expired decision token or a different JWT. |
+| `410 approval_expired` | Discard the expired review. |
+| `409 approval_consumed` | Do not infer whether another tab approved or denied it. Check the existing operation. |
+| `403 revoked` / `409 stale_proposal` | Discard the review; never substitute new grants, targets, revisions or proposal data. |
+| Missing/malformed decision response, network loss or an ambiguous server failure | Treat the outcome as unknown; never automatically resubmit. Work might already have started. |
+
+## Receipts and continuation boundaries
+
+The response is the shared 14-state operation receipt, not a redirect or an
+assumed delivery confirmation. The UI checks the exact bound operation ID, type
+and version; closed fields; item/count bounds; outcome codes; and counter
+consistency. Provider acceptance is separate from completion and delivery.
+Cancellation does not count as failure, and an uncertain effect is not safe to
+retry automatically. Item IDs are opaque one-based positions, not recipient IDs.
+
+The page displays a snapshot, not live progress. This backend slice provides only
+`POST /mcp/approvals/{id}/bind` and `POST /mcp/approvals/{id}/decision` for browsers.
+There is no browser status, result polling, cancellation, artifact download or
+resume API. The client does not invent those endpoints or use delegated MCP
+credentials to call internal ledger methods. Users must return to the connected
+application to check an existing operation before requesting more work.
+
+The standalone `McpTrashResult` presenter and `readMcpTrashResult` reader are
+**not wired to this page**. They prepare only the exact closed native
+`form_lifecycle_result` version 1 projection for a future qualified result seam.
+They require the original verified preview: operation/variant, item order,
+workspace/form IDs, previous revisions and outcomes must all match. `trashed`
+advances the original revision by exactly one; `already_trashed` leaves it
+unchanged. Each strong ETag must equal `"form-{form_id}-v{revision}"`; counts
+must match the outcomes and effect must be `committed`.
+
+This presenter describes a historical recorded result, not the form's current
+state after a later restore or edit. It does not reconstruct results from a
+queued/succeeded receipt, accept new fields in the decision envelope, query a
+live form for substituted revisions, or authorize a download. Keep it unused
+until the real authenticated result endpoint and composition are qualified.
+
+The standalone `McpUnpublishResult` and `readMcpUnpublishResult` are likewise
+**not wired to this page**. Their closed nine-key `form_lifecycle_result` version
+1 projection additionally requires `observation: "recorded"`, `forms.visibility`
+version 1 and `variant: "draft"`. Every item must match the original verified
+preview's target, order and prior revision. `unpublished` advances exactly one
+revision; `already_draft` leaves it unchanged. Exact ETags and counts are checked.
+This is a recorded result, never an assertion of the form's current visibility.
+A receipt, changed preview, live visibility property or unknown result key is
+not a substitute for the original-preview-bound projection.
+
+For `operations.cancel`, the decision receipt belongs to the **command**, not its
+target. The command has zero own effects, counters, artifact IDs and outcomes.
+Its success can mean a cancellation request was committed or a no-op was
+recorded; it does not prove that all target work stopped. The receipt title and
+count explanation make that distinction explicit without reconstructing a
+target result.
+
+The standalone `McpCancellationResult` and `readMcpCancellationResult` are
+**not wired to the approval page**. They require the exact original preview and
+the six-key native projection, not a common receipt or invented result wrapper.
+The result has no `kind`, `version`, `observation`, current-state field or URL.
+The nested receipt's target UUID, origin and version must match the preview.
+Its counts, item outcomes and artifact identifiers are historical observations
+at cancellation commit, not current availability or download authority.
+
+`cancellation_requested` records the target cancellation flag; it can report
+zero newly stopped items while the target remains running. `already_requested`
+and `no_unstarted_work` make no new target change and require false/zero
+transition values; the latter records a false cancellation flag and can retain
+a succeeded target. Cancelling a pending approval requires the pending source,
+the requested outcome and a cancelled zero-item target. Newly stopped items
+cannot exceed the preview's bound, and rollback is always `not_performed`.
+Unknown properties, inconsistent receipts, proof-mode drift and unsupported
+origins fail visibly closed. This historical presenter makes no new data request.
+
+## Qualification boundaries
+
+The bounded lifecycle installation cohort exercises the real OAuth-issued
+authority, SDK continuation and first-party bind/password/current-second-factor
+decision boundary. It preserves this page's preview/receipt-only contract:
+retained lifecycle results remain available through the authenticated SDK
+`operations.result` path, not an invented browser result endpoint. Its frozen
+old-issuer fixture does not certify policy3/CIMD or production browser/ingress
+composition.
+
+Use the existing Node 22 runtime for lint, tests and a production client build.
+The opt-in MCP Playwright fixture suites use the actual client, route guards and
+sign-in/MFA components with deterministic API responses. Traces and video are
+disabled to avoid credential-bearing artifacts.
+
+Before enabling deployment, qualify real bind/decision requests against the
+integrated backend and its actual closed preview adapters, including current MFA,
+JWT rotation, expiry, attempt exhaustion, revoked authority, stale revisions and
+uncertain responses. Passwordless fresh proof, further domain preview variants,
+browser continuation/status/cancellation and external-effect qualification are
+separate implementation gates.

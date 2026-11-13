@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "path": "/templates/loan-application-form-template",
+  "inputs": {
+    "content": "6f0ede9a98d6",
+    "page": "cb8c1a658230",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/templates/loan-application-form-template.4a5729c52691.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 67790,
+    "sourceType": "composite",
+    "alt": "טופס בקשת הלוואה. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון.",
+    "previous": [
+      {
+        "src": "/img/og/templates/loan-application-form-template.6a8a1eac9710.jpg",
+        "bytes": 67496,
+        "until": "2027-05-08"
+      }
+    ]
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "טופס בקשת הלוואה, עם השדות סכום ההלוואה המבוקש, מטרת ההלוואה, מצב תעסוקתי ועוד",
+      "caption": "כך נראה \"טופס בקשת הלוואה\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/loan-application-form-template-phone-390.b48a3026708e.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 16693
+        },
+        {
+          "src": "/img/figures/templates/loan-application-form-template-phone-390.d5993b5bc715.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 24674
+        },
+        {
+          "src": "/img/figures/templates/loan-application-form-template-phone-780.c550f41dd062.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 28237
+        },
+        {
+          "src": "/img/figures/templates/loan-application-form-template-phone-780.d5940f824af7.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 51662
+        }
+      ]
+    }
+  ]
+}
