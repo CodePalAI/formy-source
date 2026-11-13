@@ -1,0 +1,417 @@
+---
+title: "Repeatable Groups"
+description: "One response that carries a list — three budget lines on one invoice, four participants on one registration — and, where it is wanted, one spreadsheet row per line."
+---
+
+Some answers are a list. An invoice split across three budget categories. A
+registration with four participants. A reimbursement claim with six expenses.
+
+Before this, the only way to record N of something was to submit the form N
+times. That duplicates every other answer, uploads the same invoice N times,
+and leaves the owner with N submissions they cannot tell apart. **`רשימת פריטים`**
+(*item list*) is one field that holds the list instead.
+
+One person fills the form once. One submission. One uploaded file. And — where
+the owner asks for it — one spreadsheet row per item.
+
+## Adding one
+
+In the editor's block list, add **`רשימת פריטים`**. The settings panel opens on
+**`מה מופיע בכל פריט?`** (*what appears in each item?*) with three starting
+points:
+
+| Starter | Gives you |
+| --- | --- |
+| **`סעיף וסכום`** | A category dropdown and an amount |
+| **`משתתפים`** | A full name and an email |
+| **`רשימה ריקה`** | Nothing; you build the item yourself |
+
+A starter is a starting point, not a template. Everything in it can be renamed,
+retyped or removed.
+
+Select a field's name under **`שדות בכל פריט`** to open its settings. Other
+fields stay compact, so a long option list does not hide the next field's
+settings. The field's type and hidden/required/conditional state remain visible
+when its settings are closed.
+
+Each item can hold up to **10** fields, from a fixed list: text, number,
+dropdown, date, email, phone, checkbox, link and calculated value. Deliberately no file upload, no
+signature and no payment inside an item — see [What it does not
+do](#what-it-does-not-do).
+
+**`כמה פריטים אפשר להוסיף`** (*how many items can be added*) sets the minimum
+and maximum. Each list allows up to 100 items; the default cap is 20.
+Across all lists, a response can contain at most 1,000 repeated cells
+(answered items multiplied by their child fields). Blank items do not count.
+
+An optional list can be left empty. Once it is started, its minimum applies.
+Any answered items satisfy that minimum; spare blank rows before or between
+them do not have to be filled.
+
+**`כיתוב כפתור ההוספה`** and **`שם לכל פריט`** control what the respondent
+reads: the button that adds a row, and the word for each one — *item*,
+*participant*, *expense*, *line*.
+
+Items stay **side by side**, including the third item. A narrower form scrolls
+the item list horizontally instead of wrapping cards or widening the page.
+When items extend beyond the visible area, **`לפריט הבא`** and
+**`לפריט הקודם`** appear above the list. These buttons move only the list,
+without scrolling the page. Respondents can also swipe or scroll within the
+list, or focus its scroll region and use the arrow keys. Questions within
+each item remain vertically arranged. Adding an item moves focus into its
+first editable field.
+
+The remove button can clear an optional list's final answer, including values
+from fields that were later removed. Blank controls remain so the list can be
+answered again. **Undo** restores the removed answer; starting a new answer in
+its place dismisses undo rather than risking overwriting the new input.
+
+## Hidden and required fields
+
+Turning on **`הסתרה מהמשיבים`** clears **`שדה חובה`** and disables it until
+the field is shown again. A respondent cannot be required to answer an
+invisible question. A deliberately hidden calculation still runs and is saved.
+
+For a field shown by a condition, **`חובה למלא כשהשדה מוצג`** means the
+question is required only in items where that condition is met. Remove the
+display condition before choosing permanent hiding; the editor explains this
+instead of silently discarding the condition.
+
+## Let respondents add a choice
+
+Open a dropdown inside the item list and enable
+**`משיבים יכולים להוסיף אפשרויות`**. A respondent can choose an existing
+option or enter a new answer. This works in item fields as well as ordinary
+form fields, and typing behaves the same way in both — see
+[typing in a dropdown](/features/choice-fields#typing-in-a-dropdown).
+
+The new answer belongs to that response. It does **not** change the option
+catalog for everyone or reveal other respondents' answers. Custom choices
+need a text dropdown; the editor explains incompatible image-list settings.
+Unsupported item controls are not offered as switches that disappear on save.
+
+The handle beside each choice supports both dragging and an accessible menu.
+Choose **`הזזה למעלה`** or **`הזזה למטה`** to change the order without dragging;
+keyboard focus follows the moved choice. Deleting a choice moves focus to a
+remaining choice rather than losing the editing position.
+
+## Show a question according to another answer
+
+For example, show `תת סעיף תקציבי` only for particular budget categories:
+
+1. Open **`רשימת פריטים`** and select **`תת סעיף תקציבי`**.
+2. Choose **`הצגה לפי תשובה`**.
+3. In **`באותו פריט`**, select **`סעיף תקציבי`**, then the comparison and
+   answer that should show the subcategory.
+4. Choose **`שמירת התנאי`**. A readable summary shows what was saved.
+
+Each item is evaluated independently. Choosing one category in the first item
+does not reveal the subcategory in every other item. **`בשאר הטופס`** offers
+supported response-level fields, such as an invoice date. A condition cannot
+read another item, another list, or treat an entire list as one answer.
+
+Phone comparisons use the number with its dialling code, such as `+972` for
+Israel, without the country selector's internal letters. This is consistent
+while filling, during validation, and after saving. A phone field configured as
+plain text keeps the exact text entered.
+
+Configured defaults on permanently hidden response-level fields are resolved
+before item conditions and calculations are checked. An empty submitted value
+cannot temporarily bypass the condition. Explicit `0` and `false` remain real
+answers rather than being replaced with a default.
+
+Automatically generated submission IDs are not offered as condition sources:
+they are created after the answers are validated. Calculations that depend on
+those IDs are also unavailable as visibility conditions. Use a value already
+known while the respondent is filling in the form instead.
+
+Additional conditions can be joined with *and* or *or*. The editor rejects
+missing references, incompatible comparisons, and circular dependencies.
+An unfinished edit stays local until **Save condition**; cancelling leaves the
+last saved condition unchanged.
+
+If an earlier answer changes and a question no longer applies, its old answer
+is excluded from saved responses, partial responses, browser draft storage,
+and exports. It remains temporarily available in the current filling session,
+so changing back can restore it. Its old validation errors no longer block
+submission. In tabular output its cell is empty; later values never shift
+into the wrong columns.
+
+Deliberately hidden reporting calculations are different: they remain saved.
+Calculations and totals use applicable answers rather than stale answers to
+questions that have disappeared. Historical responses are not re-evaluated
+against conditions added later.
+
+If every input in a required list is conditional, the editor warns that at
+least one question must be answerable whenever the list is required. Conditions
+do not silently cancel an explicit item minimum. Change when the list is shown
+or required if respondents should be able to skip that part of the form.
+
+## Move an existing field into a list
+
+Drag a supported field into the list's highlighted drop area, rather than
+before or after the list. Without dragging, open the field's settings and choose
+**`העברה לרשימת פריטים`**, then choose the destination. The same action is also
+available from the move button beside the field in the block list.
+
+The field will appear in **every new item**. Formy checks supported settings,
+capacity, and references before moving it. If a formula, notification, or other
+setting would no longer have a clear answer to use, the move is blocked with
+an explanation. It does not silently drop settings or choose an arbitrary item.
+
+Moving is one undoable editor action. Responses collected before the move keep
+the original field and value; they are not copied into every historical item.
+Editing another answer or completing an existing draft preserves that original
+value at its old location. Archived answers are read-only: an edit cannot replace
+them with submitted values for fields that are no longer on the form.
+Existing populated spreadsheet columns are not repurposed as a different
+answer scope.
+
+Duplicating a list also copies its display conditions. References to fields
+in the same item follow the new list; references to fields elsewhere in the
+form stay unchanged. Existing responses are not copied into the new list.
+
+## Recipe: an invoice split across budget lines
+
+The case this was built for. An organisation pays one ₪300 invoice that belongs
+to three budget categories, ₪100 each. The bookkeeper needs three lines. The
+finance office needs one invoice file. Nobody wants to fill the form three
+times.
+
+1. Add the usual response-level fields: supplier, invoice number, date, and a
+   **file upload** for the invoice itself. These are outside the list, so the
+   invoice is uploaded **once**.
+2. Add a **`רשימת פריטים`**, starting from **`סעיף וסכום`**. Rename the item to
+   `סעיף תקציבי` in **`שם לכל פריט`**, so the respondent reads *add budget
+   line*, not *add item*.
+3. Turn on **`הצגת סיכום של הפריטים`** (*show a total*) and point it at the
+   amount. The respondent now sees the lines adding up as they type.
+4. Turn on **`הסכום חייב להתאים לשדה אחר`** (*the total must match another
+   field*) and point it at the invoice total. The form will not submit while
+   ₪100 + ₪100 + ₪50 does not equal ₪300. **This is the setting that turns a
+   form into a control.** A splitting error is caught by the person who made
+   it, at the moment they made it, rather than by an accountant three weeks
+   later.
+5. For a negative accounting amount, add a **calculated** child named
+   `סכום לדוח`. Insert the item's amount field and choose **`היפוך סימן של שדה`**
+   (*negate a field*), then enable **`הסתרה מהמשיבים`**. The formula is
+   `-{amount}` if the amount field's ID is `amount`. A ₪100 item stores `-100`
+   without asking the respondent to enter it.
+6. Add a response-level calculated field named `חודש`. Choose
+   **`חודש, שנה או יום מתוך תאריך`**, select the invoice date, and choose the
+   month. An invoice dated September 9 produces `9`, not the submission month.
+7. In the form's Google Sheets connection, choose **`שורה לכל פריט ברשימה`**
+   (*one row per item*). Three rows arrive, each carrying the supplier, the
+   invoice number, date, month and link to the one uploaded file, plus that
+   item's category, amount and hidden reporting amount.
+8. In the connection's column display settings, choose **field names only**
+   to omit the list-name prefix. Turn off **show technical columns** to hide
+   the submission reference and item number from the working sheet.
+
+The bookkeeper filters and totals by budget category. The invoice was uploaded
+once. The respondent filled one form.
+
+### Calculations inside each item
+
+A child calculation reads sibling fields from **the same item**, plus
+response-level fields such as the invoice date. It cannot read a different
+item or group. Hidden calculations still persist in responses and reach the
+item-row Sheets output; they are not editable respondent inputs.
+
+Blank items are ignored even if a calculation could produce a constant or use
+a response-level value. At least one visible input must be filled. An unanswered
+or invalid dependency leaves the calculation blank rather than inventing zero.
+The server recalculates on submission and on response edits, ignoring supplied
+calculated values. A calculated numeric child can also be the group's total
+field.
+
+Hiding a field controls presentation, not confidentiality: formulas and their
+inputs can still be inspected in the browser. See
+[Computed Variables](/features/computed-variables).
+
+## Recipe: a registration with several participants
+
+The same field with none of the accounting.
+
+1. Response-level fields: the organisation, a contact person, a phone number.
+2. A **`רשימת פריטים`** from **`משתתפים`**, with `שם מלא`, `אימייל`, and a
+   dropdown for a session or a shirt size. Rename the item to `משתתף`.
+3. Set the maximum to whatever a group booking realistically is.
+4. Leave the total off. There is nothing to add up.
+5. Choose **`שורה לכל פריט ברשימה`** in the Sheets connection, and the
+   attendance list builds itself: one row per person, each carrying the
+   organisation and the contact.
+
+No total, no matching field, no amounts. The same field.
+
+## One row per item
+
+The choice lives in two places, and it means the same thing in both.
+
+**In a Google Sheets connection**, **`מה תהיה כל תגובה בגיליון?`** (*what should
+each response become in the sheet?*) offers:
+
+- **`שורה אחת לכל תגובה`** — the existing behaviour, unchanged.
+- **`שורה לכל פריט ברשימה`** — a response with three items arrives as three
+  rows, each carrying the rest of the answers too.
+
+**In an export**, **`מבנה השורות`** offers the same two, for **Excel and CSV
+only**. JSON, PDF and ZIP stay record-level: a PDF of a response is a document,
+not a table, and flattening it would produce three copies of the same document.
+
+### The row format is fixed once the connection is created
+
+This is the one thing to get right first. After the connection exists,
+**`מבנה השורות`** shows what was chosen and cannot be changed.
+
+That is not a limitation waiting to be lifted. Changing it would change the
+sheet's header signature underneath rows already in it, and a spreadsheet whose
+columns mean different things above and below an invisible line is a corrupted
+book. To change format, create a second connection to a **new tab**.
+
+Two more rules with the same reason behind them:
+
+- **Only the first completed response is delivered.** Editing a response later
+  does not rewrite rows already in the sheet.
+- **Nothing in Formy edits or deletes a row Google already has.** An append
+  cannot be taken back.
+
+### Column names and technical columns
+
+Before saving a new connection, expand **Show all columns** in the preview
+to inspect every heading, including hidden calculated fields. The compact
+preview initially shows six columns; the ellipsis does not mean later fields
+will be omitted from the sheet.
+
+These two display preferences **can be changed on an existing item-row
+connection**; no replacement connection is needed.
+
+| Setting | Result |
+| --- | --- |
+| List name and field name | The existing default, for example `Budget lines: Amount` |
+| Field names only | `Amount`, without the list prefix; duplicate names receive `(2)`, `(3)`, and so on |
+| Show technical columns | The existing default: submission reference and item number are visible |
+| Hide technical columns | Only the connection's owned technical columns are hidden in Google Sheets |
+
+Hiding does not delete the reference or item number. Formy retains them to
+reconcile delivery and avoid duplicate rows; they can be shown again. Existing
+answer data and manually added columns are not removed. Legacy connections
+retain their original display until an owner explicitly changes these options.
+These preferences apply to the Sheets connection, not to separate CSV/Excel
+exports.
+
+### Removing the two tracking columns
+
+Physical removal is a separate, **gated capability**, not another meaning of
+the hide switch. When it is enabled for the deployment, open the connection's
+**`עמודות בגיליון`** settings and choose
+**`הסרת מזהה התגובה ומספר הפריט`**. The confirmation names the file, tab and
+two columns. A normal Save never performs removal.
+
+Formy checks the destination and outstanding deliveries first. If removal is
+safe, it removes only the identified tracking columns from the same file and
+tab, preserving business rows and manual columns. It does not resend old
+responses or change the row format. Formulas referring to the removed columns
+may be affected. Do not move or delete columns while the operation is running,
+and do not delete these columns manually as a substitute.
+
+After removal, the settings show that the columns were removed instead of
+offering to unhide them. An interrupted operation shows a recovery state;
+uncertainty is not reported as success. See
+[Hiding versus removal](/configuration/integrations-setup#item-row-columns-hiding-versus-removal)
+for availability and destination requirements.
+
+### Where attachment links open
+
+File links continue to open in Formy by default. When the separate Drive-link
+capability is enabled, **`קישורים לקבצים`** lets the owner choose the actual
+uploaded **file** or its containing **folder** in Google Drive. The setting
+applies to new responses in either row format, without another upload for each
+item. Existing sheet links and Google sharing permissions do not change. See
+[Attachment links](/configuration/integrations-setup#choosing-where-uploaded-file-links-open)
+for setup and waiting/error behavior.
+
+## When something looks wrong
+
+**The sheet is missing a response.** Formy emails the workspace owners when a
+delivery fails or when its outcome could not be determined — it does not fail
+silently. The email names the cause and the one action that fixes it. If a
+delivery's outcome was *uncertain*, the rows may or may not be there. Where
+tracking columns are still present, search for the reference in the email.
+After verified tracking-column removal, that reference is no longer a visible
+sheet column; use the connection's delivery warning to follow up with support.
+Do not manually add replacement rows or recreate the connection to retry an
+uncertain delivery: either can leave duplicate amounts in the report.
+
+**The connection stopped writing.** Fix the cause the email names — usually
+reconnecting the Google account or restoring edit access to the file — then
+switch the connection off and back on in the form's Google Sheets settings. The
+responses that were waiting are sent then. They were never lost; they are in
+Formy the whole time.
+This resumes already-queued deliveries, not responses first submitted while
+the connection was paused. Export those responses if you need to add them
+to your reporting file.
+
+**The connection is still being prepared.** Settings show preparation status
+and any setup error separately from the saved destination. Use **Check setup
+status** to refresh a slow preparation without closing settings. If preparation
+failed, correct its cause and save the same connection to retry setup. A retry
+reuses its checkpointed spreadsheet and tab; deleting and recreating is not required.
+
+**The destination is not the one you expected.** Open the connection's saved
+spreadsheet and tab, rather than searching Drive by a name that several files
+can share. A new connection defaults to a new spreadsheet. Reusing an existing
+file is an explicit choice. Deleting a connection leaves old Google files and
+rows intact, but they are not automatically adopted by its replacement.
+
+**A respondent cannot submit.** If **`הסכום חייב להתאים לשדה אחר`** is on, the
+items must add up to that field exactly. That is the point. The form says which
+number it is waiting for.
+
+**The items are in Formy but not in the sheet.** Check the connection is on,
+and that it was created with **`שורה לכל פריט ברשימה`**. A connection created
+as one-row-per-response will never split, and cannot be converted — create a
+second connection to a new tab.
+
+**You need the rows some other way.** Export as Excel or CSV with
+**`שורה לכל פריט`**. Export never depends on Google, on the connection, or on
+anything having been delivered.
+
+## What it does not do
+
+Stated plainly, because each of these is a reasonable thing to expect:
+
+- **No file upload, signature or payment inside an item.** Each of those is a
+  document, a legal act or a transaction. Repeating one inside a list makes it
+  ambiguous which item a signature signed or which line a payment paid — and
+  the answer has to be unambiguous.
+- **No group inside a group.** A list of lists is a spreadsheet, and the tool
+  for that is a spreadsheet.
+- **No form-level formula reading an individual item.** Calculations within
+  an item can read its siblings and response-level fields. A form-level formula
+  cannot choose a row from a list; use the group's built-in total for aggregation.
+- **No conditions reading a different item or list.** A child condition can
+  read its own item and supported response-level fields, not an arbitrary row.
+- **No per-option conditions inside item dropdowns.** Use a field's display
+  condition to decide whether the question applies.
+- **No importing an existing spreadsheet's layout.** The connection builds its
+  own tab with its own header.
+- **No backfilling history.** Turning the feature on does not rewrite responses
+  collected before it.
+- **No syncing edits back from Google.** Rows are appended. What happens to
+  them afterwards in the customer's own file is theirs.
+
+## Availability
+
+Repeatable groups are included by default on **Basic and higher** plans; no
+account feature flag is required. Free and Lite workspaces still see the field
+in the block list, tagged **`בייסיק`** (Basic). Selecting or dragging it offers
+an upgrade to Basic instead of adding a field that cannot be saved.
+
+An enabled `repeatable_groups` account flag also grants access on Free or Lite.
+An absent or disabled account flag does not remove access included in a plan.
+Existing item lists remain editable after a downgrade.
+
+The one-row-per-item Sheets connection needs a form that already has a
+**`רשימת פריטים`** — the connection screen says so, and names the block to add,
+rather than offering a choice that would do nothing.

@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "path": "/blog/how-to-sign-a-pdf",
+  "inputs": {
+    "content": "23d1a3763fd8",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/blog/how-to-sign-a-pdf.e55b86c4764f.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 56719,
+    "sourceType": "composite",
+    "alt": "איך חותמים על PDF במחשב ובטלפון. מדריך בבלוג של Formy, עם צילום מסך של המסמך המקורי בטלפון: הסכם מתן שירותים לדוגמה וקישור להורדת ה-PDF המקורי."
+  },
+  "figures": [
+    {
+      "id": "cover",
+      "alt": "איך חותמים על PDF במחשב ובטלפון. מדריך בבלוג של Formy, עם צילום מסך של המסמך המקורי בטלפון: הסכם מתן שירותים לדוגמה וקישור להורדת ה-PDF המקורי.",
+      "width": 1200,
+      "height": 630,
+      "sourceType": "composite",
+      "files": [
+        {
+          "src": "/img/figures/blog/how-to-sign-a-pdf-cover-480.8cbaacb3ff20.avif",
+          "type": "image/avif",
+          "width": 480,
+          "height": 252,
+          "bytes": 6315
+        },
+        {
+          "src": "/img/figures/blog/how-to-sign-a-pdf-cover-480.a090f8fe0cca.webp",
+          "type": "image/webp",
+          "width": 480,
+          "height": 252,
+          "bytes": 9510
+        },
+        {
+          "src": "/img/figures/blog/how-to-sign-a-pdf-cover-800.ff270a42ec43.avif",
+          "type": "image/avif",
+          "width": 800,
+          "height": 420,
+          "bytes": 10472
+        },
+        {
+          "src": "/img/figures/blog/how-to-sign-a-pdf-cover-800.a0c3d5b72897.webp",
+          "type": "image/webp",
+          "width": 800,
+          "height": 420,
+          "bytes": 16736
+        },
+        {
+          "src": "/img/figures/blog/how-to-sign-a-pdf-cover-1200.3e72aa3a28de.avif",
+          "type": "image/avif",
+          "width": 1200,
+          "height": 630,
+          "bytes": 15406
+        },
+        {
+          "src": "/img/figures/blog/how-to-sign-a-pdf-cover-1200.ec4d4d966d72.webp",
+          "type": "image/webp",
+          "width": 1200,
+          "height": 630,
+          "bytes": 27748
+        }
+      ]
+    }
+  ]
+}

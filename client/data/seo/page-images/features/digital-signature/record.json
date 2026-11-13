@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/features/digital-signature",
+  "inputs": {
+    "content": "f7d684909f59",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/features/digital-signature.81219d74e9fe.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 52689,
+    "sourceType": "composite",
+    "alt": "הלקוח חותם מהנייד על טופס או על PDF. יכולת של Formy, עם צילום מסך של שדה חתימת הלקוח בטופס אישור ביצוע עבודה, עם חתימה מצוירת וכפתור אישור וסיום."
+  },
+  "figures": []
+}

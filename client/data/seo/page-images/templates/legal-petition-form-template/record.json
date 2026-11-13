@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "path": "/templates/legal-petition-form-template",
+  "inputs": {
+    "content": "5a76d3764c27",
+    "page": "e97ffa9f918e",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/templates/legal-petition-form-template.3b4f898f34ad.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 65092,
+    "sourceType": "composite",
+    "alt": "טופס עתירה משפטית. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון.",
+    "previous": [
+      {
+        "src": "/img/og/templates/legal-petition-form-template.6eb60f426070.jpg",
+        "bytes": 65418,
+        "until": "2027-05-08"
+      }
+    ]
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "טופס עתירה משפטית, עם השדות נושא העתירה, פרטי העתירה, מסמכים תומכים ועוד",
+      "caption": "כך נראה \"טופס עתירה משפטית\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/legal-petition-form-template-phone-390.436bad371bb3.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 16007
+        },
+        {
+          "src": "/img/figures/templates/legal-petition-form-template-phone-390.0e38ed5fcdef.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 23480
+        },
+        {
+          "src": "/img/figures/templates/legal-petition-form-template-phone-780.daaa2a63394c.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 25544
+        },
+        {
+          "src": "/img/figures/templates/legal-petition-form-template-phone-780.825f9efc89f2.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 48568
+        }
+      ]
+    }
+  ]
+}

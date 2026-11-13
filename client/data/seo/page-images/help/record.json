@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/help",
+  "inputs": {
+    "content": "20a683573020",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/help/index.10aacb66d9c0.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 42838,
+    "sourceType": "digitalCreation",
+    "alt": "מרכז העזרה של Formy. סבב חתימות, שדה מחושב, הטמעה באתר, ייצוא לאקסל, Google Drive ועוד."
+  },
+  "figures": []
+}

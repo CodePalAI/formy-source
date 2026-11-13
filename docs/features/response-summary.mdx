@@ -1,0 +1,65 @@
+---
+title: "Response Summary and Totals"
+description: "Add up the numbers in your responses, compare them by month, payment kind or any choice, and read averages, without exporting to a spreadsheet."
+---
+
+A form's **Summary** tab (סיכום) shows every question at a glance. For number
+answers it adds them up, so a treasurer can read the income of the last six
+months, split by apartment or by month, without exporting to Excel.
+
+The Summary tab is available on every plan.
+
+## What a number card shows
+
+| Field | Leads with | Also shows |
+| --- | --- | --- |
+| Number field | **Total** (סה״כ) | Average, minimum, maximum, answers |
+| Calculated field (number) | **Total**, with a currency or unit taken from its display template | Average, minimum, maximum, answers |
+| Calculated field (time difference) | **Total time** (סה״כ זמן), in the field's own duration format | Average, minimum, maximum, answers |
+| Scale or slider | Average | Minimum, maximum, answers |
+
+Totals keep the decimals your answers use and add thousands separators, so
+`350`, `1,200.5` and `350` add up to `1,900.5`.
+
+A scale or a slider records a judgement, not a quantity, so its card leads with
+the average and shows no total.
+
+## Choose which responses count
+
+- **Date range**: the picker at the top of the tab. Days are counted in your
+  browser's time zone, so for owners in Israel a response sent at 01:00 on
+  October 1 counts on October 1 and in October. If the browser reports a zone
+  the server doesn't recognise, days are counted in Israel time.
+- **Status**: when the form saves partial responses, choose completed, partial
+  or all.
+
+## Break a total down
+
+Under each number card, **Break down by** (פילוח לפי) splits the total:
+
+- **Response month** (חודש התגובה), in calendar order.
+- A choice question, a checkbox, a short text answer such as an apartment
+  number, or a number field. Text answers that differ only in spaces or letter
+  case count as one group.
+- A date field, by month.
+
+Groups are ranked by their total (by their number of answers for a scale or a
+slider). After the ten largest, the rest are folded into **Others** (אחרים),
+and answers with no value for the chosen field appear as **(empty)** ((ריק)).
+With a multiple-choice question, a response counts in each option it chose,
+so the groups add up to more than the total.
+
+Each card remembers the last breakdown you chose for it in this browser.
+
+## Large forms
+
+The summary reads the latest 10,000 responses in the selected range. When the
+range holds more, the cards say that the totals cover the latest 10,000 and
+how many responses the range holds. For a full report beyond that, export the
+responses.
+
+## The AI assistant
+
+The AI assistant cannot read responses. When you ask it for totals or a
+breakdown, it explains where to find them and links to the Summary tab. It never
+states an amount or a count itself.

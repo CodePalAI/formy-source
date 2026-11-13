@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/help/check-signed-document",
+  "inputs": {
+    "content": "5572bf34d7bb",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/help/check-signed-document.ae4695da138e.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 52224,
+    "sourceType": "composite",
+    "alt": "איך בודקים מסמך שנחתם ב-Formy. מאמר במרכז העזרה של Formy, עם צילום מסך של תוצאת הבדיקה של הסכם חתום: גיבובי התוכן ויומן הפעולות תואמים, וארבע בדיקות שאומתו."
+  },
+  "figures": []
+}

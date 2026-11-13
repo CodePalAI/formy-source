@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "path": "/templates/client-feedback-form-template",
+  "inputs": {
+    "content": "8fd494712af7",
+    "page": "dd147dc7d27e",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/templates/client-feedback-form-template.b18e22aa2202.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 56419,
+    "sourceType": "composite",
+    "alt": "טופס משוב לקוח. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון."
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "טופס משוב לקוח, עם השדות שם הלקוח, שם הפרויקט, שביעות רצון כללית, משוב והערות ועוד",
+      "caption": "כך נראה \"טופס משוב לקוח\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/client-feedback-form-template-phone-390.818d3aa56d29.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 9786
+        },
+        {
+          "src": "/img/figures/templates/client-feedback-form-template-phone-390.28ad2acb8ec5.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 14286
+        },
+        {
+          "src": "/img/figures/templates/client-feedback-form-template-phone-780.5a0dd76b5e23.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 15974
+        },
+        {
+          "src": "/img/figures/templates/client-feedback-form-template-phone-780.11f4b67f1b40.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 28106
+        }
+      ]
+    }
+  ]
+}

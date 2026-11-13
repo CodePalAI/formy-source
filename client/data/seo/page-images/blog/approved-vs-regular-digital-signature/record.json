@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "path": "/blog/approved-vs-regular-digital-signature",
+  "inputs": {
+    "content": "1592270413ee",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/blog/approved-vs-regular-digital-signature.e3085bd6be11.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 45384,
+    "sourceType": "digitalCreation",
+    "alt": "סוגי החתימה בחוק ומתי צריך כל אחת. ההגדרות בסעיף 1 לחוק, מה כל סוג מוכיח לפי סעיף 3, ומי הגורמים המאשרים. מדריך בבלוג של Formy."
+  },
+  "figures": [
+    {
+      "id": "cover",
+      "alt": "סוגי החתימה בחוק ומתי צריך כל אחת. ההגדרות בסעיף 1 לחוק, מה כל סוג מוכיח לפי סעיף 3, ומי הגורמים המאשרים. מדריך בבלוג של Formy.",
+      "width": 1200,
+      "height": 630,
+      "sourceType": "digitalCreation",
+      "files": [
+        {
+          "src": "/img/figures/blog/approved-vs-regular-digital-signature-cover-480.47d23b848403.avif",
+          "type": "image/avif",
+          "width": 480,
+          "height": 252,
+          "bytes": 5945
+        },
+        {
+          "src": "/img/figures/blog/approved-vs-regular-digital-signature-cover-480.c4daafc6e733.webp",
+          "type": "image/webp",
+          "width": 480,
+          "height": 252,
+          "bytes": 10458
+        },
+        {
+          "src": "/img/figures/blog/approved-vs-regular-digital-signature-cover-800.baba2408510e.avif",
+          "type": "image/avif",
+          "width": 800,
+          "height": 420,
+          "bytes": 9688
+        },
+        {
+          "src": "/img/figures/blog/approved-vs-regular-digital-signature-cover-800.48147b91f3f7.webp",
+          "type": "image/webp",
+          "width": 800,
+          "height": 420,
+          "bytes": 17842
+        },
+        {
+          "src": "/img/figures/blog/approved-vs-regular-digital-signature-cover-1200.481619401561.avif",
+          "type": "image/avif",
+          "width": 1200,
+          "height": 630,
+          "bytes": 11738
+        },
+        {
+          "src": "/img/figures/blog/approved-vs-regular-digital-signature-cover-1200.86085302fc41.webp",
+          "type": "image/webp",
+          "width": 1200,
+          "height": 630,
+          "bytes": 27470
+        }
+      ]
+    }
+  ]
+}

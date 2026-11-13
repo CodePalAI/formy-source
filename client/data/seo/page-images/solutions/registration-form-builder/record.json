@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/solutions/registration-form-builder",
+  "inputs": {
+    "content": "f690927496fb",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/solutions/registration-form-builder.2299d1f843da.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 42614,
+    "sourceType": "digitalCreation",
+    "alt": "טופס הרשמה דיגיטלי. מתאימים שדות, אוספים פרטי קשר והעדפות, ומעבירים כל הרשמה להמשך טיפול. פתרון של Formy."
+  },
+  "figures": []
+}

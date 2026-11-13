@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/changelog/2026-10",
+  "inputs": {
+    "content": "b7f6249f3557",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/changelog/2026-10.884d13671599.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 45518,
+    "sourceType": "composite",
+    "alt": "העדכונים באוקטובר 2026. חודש ביומן השינויים של Formy, עם צילום מסך של השאלה \"מה עוזר AI לדוגמה יוכל לראות\", כשנבחר \"את הטפסים בלבד\", בלי התגובות שהתקבלו."
+  },
+  "figures": []
+}

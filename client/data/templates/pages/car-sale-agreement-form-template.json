@@ -1,0 +1,102 @@
+{
+  "schema": 1,
+  "slug": "car-sale-agreement-form-template",
+  "seo_title": "זיכרון דברים למכירת רכב: לחתימה בטלפון או להדפסה | Formy",
+  "seo_description": "זיכרון דברים למכירת רכב בעברית: פרטי המוכר, הקונה והרכב, מחיר ותשלום, מסירה והעברת בעלות. שניכם חותמים בטלפון ומורידים PDF, או מדפיסים נוסח ריק.",
+  "intro": "זיכרון דברים למכירת רכב מסכם בכתב עסקה בין מוכר לקונה פרטיים: מי הצדדים, איזה רכב נמכר, המחיר ואופן התשלום, ומתי מוסרים את הרכב ומעבירים את הבעלות. בתבנית הזו ממלאים את הפרטים יחד בטלפון, שניכם חותמים באצבע, ומורידים את זיכרון הדברים החתום כ-PDF.",
+  "sources": [
+    {
+      "title": "רישום שינוי בעלות ברכב",
+      "url": "https://www.gov.il/he/service/ownership-vehicles-transfer",
+      "publisher": "משרד התחבורה והבטיחות בדרכים",
+      "accessed": "2026-11-05"
+    },
+    {
+      "title": "חסימת העברת בעלות בדואר: הודעת משרד התחבורה מ-5 באוגוסט 2026",
+      "url": "https://www.gov.il/he/pages/news-0508-2",
+      "publisher": "משרד התחבורה והבטיחות בדרכים",
+      "accessed": "2026-11-05"
+    },
+    {
+      "title": "חסימה והסרת חסימה להעברת בעלות על רכב בדואר באמצעות האזור האישי",
+      "url": "https://www.gov.il/he/service/blocking-transfer-of-ownership",
+      "publisher": "משרד התחבורה והבטיחות בדרכים",
+      "accessed": "2026-11-05"
+    },
+    {
+      "title": "טבלאות אגרות רישוי, פרק 3 (מ-1 באפריל 2026)",
+      "url": "https://www.gov.il/he/pages/drivers-car-license-fee-boards?chapterIndex=3",
+      "publisher": "משרד התחבורה והבטיחות בדרכים",
+      "accessed": "2026-11-05"
+    },
+    {
+      "title": "דוחות תנועה: שאלות נפוצות",
+      "url": "https://www.gov.il/he/pages/police_traffic_department_reports_faq",
+      "publisher": "משטרת ישראל",
+      "accessed": "2026-11-05"
+    },
+    {
+      "title": "עיון בשעבודים ומשכונות",
+      "url": "https://www.gov.il/he/service/pawn_perusal",
+      "publisher": "רשות התאגידים, משרד המשפטים",
+      "accessed": "2026-11-05"
+    },
+    {
+      "title": "תעריפי אגרות יחידת המשכונות 2026",
+      "url": "https://www.gov.il/he/pages/271220221",
+      "publisher": "רשות התאגידים, משרד המשפטים",
+      "accessed": "2026-11-05"
+    },
+    {
+      "title": "מידע על רכבים לפי מספר רישוי",
+      "url": "https://www.gov.il/he/pages/private_vehicle_hoard",
+      "publisher": "משרד התחבורה והבטיחות בדרכים",
+      "accessed": "2026-11-05"
+    },
+    {
+      "title": "היסטוריית כלי רכב פרטיים (מאגר הנתונים)",
+      "url": "https://data.gov.il/dataset/shinui_mivne",
+      "publisher": "משרד התחבורה והבטיחות בדרכים",
+      "accessed": "2026-11-05"
+    },
+    {
+      "title": "מדריך חוק לצמצום השימוש במזומן, פרק 6",
+      "url": "https://www.gov.il/he/pages/law-guide-to-reducing-cash-use?chapterIndex=6",
+      "publisher": "רשות המסים בישראל",
+      "accessed": "2026-11-05"
+    },
+    {
+      "title": "פקודת התעבורה [נוסח חדש], סעיף 27ב",
+      "url": "https://www.nevo.co.il/law_html/law01/p230_001.htm",
+      "publisher": "נבו",
+      "accessed": "2026-11-05"
+    },
+    {
+      "title": "חוק החוזים (חלק כללי), תשל\"ג-1973, סעיפים 2 ו-23",
+      "url": "https://www.nevo.co.il/law_html/law00/71888.htm",
+      "publisher": "נבו",
+      "accessed": "2026-11-05"
+    },
+    {
+      "title": "חוק המכר, תשכ\"ח-1968, סעיפים 16, 18 ו-33",
+      "url": "https://www.nevo.co.il/law_html/law00/72489.htm",
+      "publisher": "נבו",
+      "accessed": "2026-11-05"
+    },
+    {
+      "title": "חוק מכירת רכב משומש (זכאות למידע וגילוי נאות), תשס\"ח-2008, סעיף 4",
+      "url": "https://www.nevo.co.il/law_html/law00/4072.htm",
+      "publisher": "נבו",
+      "accessed": "2026-11-05"
+    },
+    {
+      "title": "חוק חתימה אלקטרונית, תשס\"א-2001, סעיף 3",
+      "url": "https://www.nevo.co.il/law_html/law00/72042.htm",
+      "publisher": "נבו",
+      "accessed": "2026-11-05"
+    }
+  ],
+  "last_reviewed": "2026-11-05",
+  "download_url": "/files/car-sale-agreement-blank.pdf",
+  "download_label": "הורדת נוסח להדפסה (PDF)"
+}

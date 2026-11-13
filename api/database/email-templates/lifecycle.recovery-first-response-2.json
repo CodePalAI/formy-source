@@ -1,0 +1,49 @@
+{
+    "key": "lifecycle.recovery-first-response-2",
+    "name": "שחזור: טופס בלי תגובות — תזכורת אחרונה",
+    "description": "ההודעה השנייה והאחרונה. עוברת מהפצה לטופס עצמו, כי אם ההפצה נעשתה והתגובות לא הגיעו, הבעיה במקום אחר.",
+    "category": "lifecycle",
+    "trigger_key": "form.created",
+    "body_format": "blocks",
+    "default_locale": "he",
+    "from_name": null,
+    "from_email": null,
+    "reply_to": null,
+    "is_system": true,
+    "content": {
+        "he": {
+            "subject": "אנשים נכנסים ל\"{{ form.title }}\" ולא מסיימים?",
+            "preheader": "בדרך כלל זו שאלה אחת יותר מדי",
+            "blocks": [
+                {
+                    "type": "heading",
+                    "text": "אם הקישור כבר הופץ, כדאי להסתכל על הטופס"
+                },
+                {
+                    "type": "paragraph",
+                    "text": "שלום {{ user.first_name }}, ל\"{{ form.title }}\" עדיין אין תגובות. אם כבר שלחת את הקישור, שווה לבדוק שני דברים בטופס עצמו."
+                },
+                {
+                    "type": "paragraph",
+                    "text": "ראשית, מספר השדות: כל שדה חובה נוסף מוריד את שיעור הסיום. שנית, שדות שאפשר לוותר עליהם — טלפון וכתובת הם הסיבה הנפוצה ביותר לנטישה באמצע."
+                },
+                {
+                    "type": "button",
+                    "text": "עריכת הטופס",
+                    "url": "{{ form.editor_url }}"
+                },
+                {
+                    "type": "paragraph",
+                    "text": "זו התזכורת האחרונה על הטופס הזה. אם בא לכם שנעיף מבט ונאמר מה היינו משנים — השיבו למייל הזה."
+                },
+                {
+                    "type": "divider"
+                },
+                {
+                    "type": "paragraph",
+                    "text": "כדי להפסיק לקבל עדכונים מסוג זה אפשר <a href=\"{{ unsubscribe_url }}\">להסיר את הכתובת מהרשימה</a> או <a href=\"{{ preferences_url }}\">לעדכן את העדפות הדיוור</a>."
+                }
+            ]
+        }
+    }
+}

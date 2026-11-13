@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "path": "/developers/mcp",
+  "inputs": {
+    "content": "802cafc8b6c0",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/developers/mcp.ca6306e6a7a7.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 44469,
+    "sourceType": "digitalCreation",
+    "alt": "The Formy MCP server. The endpoint, OAuth discovery, scopes, and the read and draft tools. Formy developer docs.",
+    "previous": [
+      {
+        "src": "/img/og/developers/mcp.71e0e5b946c1.jpg",
+        "bytes": 43349,
+        "until": "2027-05-11"
+      }
+    ]
+  },
+  "figures": []
+}

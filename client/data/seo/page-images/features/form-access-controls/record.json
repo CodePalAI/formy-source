@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/features/form-access-controls",
+  "inputs": {
+    "content": "bce3df368173",
+    "renderer": "6025e46db414"
+  },
+  "card": {
+    "src": "/img/og/features/form-access-controls.8a9a3545e95a.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 46802,
+    "sourceType": "composite",
+    "alt": "נועלים טופס בסיסמה וסוגרים אותו בתאריך. יכולת של Formy, עם צילום מסך של טופס נעול שמבקש סיסמה, עם ההודעה שהטופס מוגן בסיסמה."
+  },
+  "figures": []
+}
