@@ -1,0 +1,42 @@
+{
+    "key": "transactional.subscription-past-due-day-3",
+    "name": "גבייה נכשלה — יום 3",
+    "description": "אם כבר עדכנתם, אפשר להתעלם מההודעה.",
+    "category": "transactional",
+    "trigger_key": "subscription.past_due",
+    "body_format": "blocks",
+    "default_locale": "he",
+    "from_name": null,
+    "from_email": null,
+    "reply_to": null,
+    "is_system": true,
+    "content": {
+        "he": {
+            "subject": "תזכורת: התשלום ל{{ app.name }} עדיין ממתין",
+            "preheader": "עדכון אמצעי תשלום לוקח דקה",
+            "blocks": [
+                {
+                    "type": "heading",
+                    "text": "אמצעי התשלום עדיין לא עודכן"
+                },
+                {
+                    "type": "paragraph",
+                    "text": "שלום {{ user.first_name }}, החיוב עבור {{ subscription.plan }} עדיין לא עבר. כדי לשמור על החשבון פעיל, כדאי לעדכן את אמצעי התשלום."
+                },
+                {
+                    "type": "panel",
+                    "text": "תוכנית: {{ subscription.plan }}{% if subscription.amount %} · סכום: {{ subscription.amount }}{% endif %}"
+                },
+                {
+                    "type": "button",
+                    "text": "עדכון אמצעי תשלום",
+                    "url": "{{ subscription.update_url }}"
+                },
+                {
+                    "type": "paragraph",
+                    "text": "אם כבר עדכנתם, אפשר להתעלם מההודעה."
+                }
+            ]
+        }
+    }
+}

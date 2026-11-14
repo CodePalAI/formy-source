@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "path": "/solutions/digital-forms",
+  "inputs": {
+    "content": "492860766a69",
+    "renderer": "f1e1d5e72ee9",
+    "fan": "d5c8a019b68c",
+    "hero": "b3d1376bab38"
+  },
+  "card": {
+    "src": "/img/og/solutions/digital-forms.7b8ebd424cfa.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 85952,
+    "sourceType": "composite",
+    "alt": "טופס דיגיטלי עם חתימה דיגיטלית. פתרון של Formy, עם שלוש תבניות בטלפון: \"טופס אישור הורים לטיול\", \"חוזה שכירות\" ו\"טופס יומן עבודה\".",
+    "previous": [
+      {
+        "src": "/img/og/solutions/digital-forms.25fa888f34db.jpg",
+        "bytes": 86724,
+        "until": "2027-05-11"
+      },
+      {
+        "src": "/img/og/solutions/digital-forms.35c018bdc2af.jpg",
+        "bytes": 89599,
+        "until": "2027-05-11"
+      }
+    ]
+  },
+  "figures": [
+    {
+      "id": "hero",
+      "alt": "שלוש תבניות של Formy בטלפון: \"טופס אישור הורים לטיול\", \"חוזה שכירות\" ו\"טופס יומן עבודה\"",
+      "caption": "כך נראות בטלפון התבניות האלה, עוד לפני שתשנו בהן משהו.",
+      "width": 1200,
+      "height": 900,
+      "sourceType": "composite",
+      "files": [
+        {
+          "src": "/img/figures/solutions/digital-forms-hero-800.c3b3887a6311.avif",
+          "type": "image/avif",
+          "width": 800,
+          "height": 600,
+          "bytes": 24053
+        },
+        {
+          "src": "/img/figures/solutions/digital-forms-hero-800.b532c8492516.webp",
+          "type": "image/webp",
+          "width": 800,
+          "height": 600,
+          "bytes": 35936
+        },
+        {
+          "src": "/img/figures/solutions/digital-forms-hero-1200.f5b3439b54cb.avif",
+          "type": "image/avif",
+          "width": 1200,
+          "height": 900,
+          "bytes": 40986
+        },
+        {
+          "src": "/img/figures/solutions/digital-forms-hero-1200.3484c67934ee.webp",
+          "type": "image/webp",
+          "width": 1200,
+          "height": 900,
+          "bytes": 59630
+        }
+      ]
+    }
+  ]
+}

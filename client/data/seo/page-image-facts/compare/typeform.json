@@ -1,0 +1,26 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/compare/typeform",
+    "cover": false,
+    "entry": {
+      "kicker": "השוואה",
+      "headline": "Formy מול Typeform",
+      "sub": "טופס לידים: תגובות, מיתוג, צוות, אנליטיקה ומתי להישאר ב-Typeform"
+    },
+    "names": []
+  },
+  "drawn": {
+    "kicker": "השוואה",
+    "headline": "Formy מול Typeform",
+    "sub": "טופס לידים: תגובות, מיתוג, צוות, אנליטיקה ומתי להישאר ב-Typeform"
+  },
+  "lines": {
+    "headline": [
+      "Formy מול Typeform"
+    ],
+    "sub": [
+      "טופס לידים: תגובות, מיתוג, צוות, אנליטיקה ומתי להישאר ב-Typeform"
+    ]
+  }
+}

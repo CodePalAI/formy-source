@@ -1,0 +1,97 @@
+{
+  "schema": 1,
+  "slug": "catering-order-request-form-template",
+  "version": "c37c48fb",
+  "recordedAt": "2026-10-19T18:59:48.636Z",
+  "uploadDate": "2026-10-16",
+  "title": "טופס בקשת הזמנת קייטרינג: כמויות, אילוצי תזונה ואיסוף, מהנייד",
+  "description": "סרטון קצר על תבנית טופס בקשת הזמנת קייטרינג של Formy: מועד וסועדים, פריטים וכמויות, אילוצי תזונה וכשרות, איסוף או מסירה ושעת מוכנות. כל הבקשות מגיעות לטבלה אחת, וכל בקשה נפתחת עם כל הפרטים.",
+  "duration": 47.1,
+  "width": 1280,
+  "height": 720,
+  "media": {
+    "video": "catering-order-request-form-template.c37c48fb.mp4",
+    "poster": {
+      "jpg": "catering-order-request-form-template.c37c48fb.jpg",
+      "webp": "catering-order-request-form-template.c37c48fb.webp",
+      "avif": "catering-order-request-form-template.c37c48fb.avif"
+    },
+    "captions": "catering-order-request-form-template.c37c48fb.he.vtt",
+    "bytes": {
+      "video": 4272277,
+      "jpg": 76809,
+      "webp": 33402,
+      "avif": 23290,
+      "captions": 942
+    }
+  },
+  "portrait": null,
+  "chapters": [
+    {
+      "start": 0,
+      "title": "מה זה טופס בקשת קייטרינג"
+    },
+    {
+      "start": 12.47,
+      "title": "מזמינים מהנייד"
+    },
+    {
+      "start": 31.57,
+      "title": "מה המטבח מקבל"
+    }
+  ],
+  "cues": [
+    {
+      "start": 1.67,
+      "end": 6.03,
+      "text": "בטופס בקשת הזמנת קייטרינג, הפרטים מגיעים בבקשה אחת."
+    },
+    {
+      "start": 6.53,
+      "end": 11.37,
+      "text": "מועד וסועדים, פריטים וכמויות, תזונה וכשרות."
+    },
+    {
+      "start": 12.93,
+      "end": 17.83,
+      "text": "מהנייד, הלקוח רושם כמה סועדים, ומה בדיוק להכין."
+    },
+    {
+      "start": 18.33,
+      "end": 23.37,
+      "text": "מסמן אילוצי תזונה, טבעוני וללא גלוטן, ולכמה מנות."
+    },
+    {
+      "start": 23.87,
+      "end": 27.6,
+      "text": "בוחר איסוף או מסירה, ואת שעת המוכנות."
+    },
+    {
+      "start": 28.1,
+      "end": 31.23,
+      "text": "מאשר שזו בקשה בלבד, ושולח אותה."
+    },
+    {
+      "start": 32.03,
+      "end": 36.43,
+      "text": "ואצלכם, כל הבקשות בטבלה אחת: תאריך וסועדים."
+    },
+    {
+      "start": 36.93,
+      "end": 43.67,
+      "text": "פותחים בקשה, עוברים על הפרטים, ורואים בדיוק מה להכין, ובאילו כמויות."
+    }
+  ],
+  "placement": "after-preview",
+  "youtubeId": "SzUXYArF2f4",
+  "placements": [
+    {
+      "where": "/templates/catering-order-request-form-template (own page, TemplateVideo, placement after-preview)",
+      "status": "added",
+      "format": "16:9",
+      "owner": "worker (client/data/templates/videos/catering-order-request-form-template.json) + central TemplateVideo",
+      "reason": "Primary and only home (VOLUME MODE: no placements beyond the template page); after the preview, like the shipped template videos"
+    }
+  ],
+  "screenOnly": true
+}

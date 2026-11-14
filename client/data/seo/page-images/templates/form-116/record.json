@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "path": "/templates/form-116",
+  "inputs": {
+    "content": "5a80a720dcbb",
+    "page": "a4828e55a99a",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/templates/form-116.e5e735876538.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 67861,
+    "sourceType": "composite",
+    "alt": "טופס 116 ותיאום מס 2026. תבנית ב-Formy, עם צילום מסך שלה בטלפון."
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "איסוף מקורות הכנסה לתיאום מס, עם השדות מספר זהות, סיבת תיאום המס, פירוט מקורות ההכנסה ועוד",
+      "caption": "כך נראית בטלפון התבנית \"איסוף מקורות הכנסה לתיאום מס\" של Formy, עוד לפני שתשנו בה משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/form-116-phone-390.90097d1fe2d4.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 16317
+        },
+        {
+          "src": "/img/figures/templates/form-116-phone-390.fc1b08a7e19e.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 23566
+        },
+        {
+          "src": "/img/figures/templates/form-116-phone-780.9d1e3a9ae055.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 25945
+        },
+        {
+          "src": "/img/figures/templates/form-116-phone-780.4066805eae25.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 48986
+        }
+      ]
+    }
+  ]
+}

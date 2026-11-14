@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/features/quote-acceptance",
+  "inputs": {
+    "content": "437c6c79baca",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/features/quote-acceptance.a94d6ef80709.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 63636,
+    "sourceType": "composite",
+    "alt": "הלקוח מאשר את הצעת המחיר בקישור אישי. יכולת של Formy, עם צילום מסך של הצעת המחיר שהלקוח רואה: צביעת משרדים, מחיר, מע״מ 18% וסה״כ לתשלום."
+  },
+  "figures": []
+}

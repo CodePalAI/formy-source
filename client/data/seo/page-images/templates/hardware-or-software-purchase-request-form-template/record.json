@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "path": "/templates/hardware-or-software-purchase-request-form-template",
+  "inputs": {
+    "content": "bcb384542c04",
+    "page": "06a6b308a442",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/templates/hardware-or-software-purchase-request-form-template.b7136bd3c45c.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 62091,
+    "sourceType": "composite",
+    "alt": "טופס בקשת רכש חומרה או תוכנה. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון.",
+    "previous": [
+      {
+        "src": "/img/og/templates/hardware-or-software-purchase-request-form-template.f5205ce90cb8.jpg",
+        "bytes": 62224,
+        "until": "2027-05-08"
+      }
+    ]
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "טופס בקשת רכש חומרה או תוכנה, עם השדות שם המבקש, מחלקה, סוג הפריט, שם הפריט או המוצר ועוד",
+      "caption": "כך נראה \"טופס בקשת רכש חומרה או תוכנה\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/hardware-or-software-purchase-request-form-template-phone-390.781762b5b53a.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 16219
+        },
+        {
+          "src": "/img/figures/templates/hardware-or-software-purchase-request-form-template-phone-390.e98bf63f6fcd.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 25382
+        },
+        {
+          "src": "/img/figures/templates/hardware-or-software-purchase-request-form-template-phone-780.2c33df2fda3b.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 25842
+        },
+        {
+          "src": "/img/figures/templates/hardware-or-software-purchase-request-form-template-phone-780.d71a6a2ce527.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 50162
+        }
+      ]
+    }
+  ]
+}

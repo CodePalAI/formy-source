@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "path": "/blog/customer-satisfaction-survey-guide",
+  "inputs": {
+    "content": "e82c740e5f75",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/blog/customer-satisfaction-survey-guide.0ab3db09a9b8.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 58203,
+    "sourceType": "composite",
+    "alt": "איך מודדים שביעות רצון לקוחות. מדריך בבלוג של Formy, עם צילום מסך של התבנית \"טופס משוב לקוחות וסקר שביעות רצון\" בטלפון."
+  },
+  "figures": [
+    {
+      "id": "cover",
+      "alt": "איך מודדים שביעות רצון לקוחות. מדריך בבלוג של Formy, עם צילום מסך של התבנית \"טופס משוב לקוחות וסקר שביעות רצון\" בטלפון.",
+      "width": 1200,
+      "height": 630,
+      "sourceType": "composite",
+      "files": [
+        {
+          "src": "/img/figures/blog/customer-satisfaction-survey-guide-cover-480.71185faa702b.avif",
+          "type": "image/avif",
+          "width": 480,
+          "height": 252,
+          "bytes": 6990
+        },
+        {
+          "src": "/img/figures/blog/customer-satisfaction-survey-guide-cover-480.e5797d927030.webp",
+          "type": "image/webp",
+          "width": 480,
+          "height": 252,
+          "bytes": 10240
+        },
+        {
+          "src": "/img/figures/blog/customer-satisfaction-survey-guide-cover-800.a560bfa97167.avif",
+          "type": "image/avif",
+          "width": 800,
+          "height": 420,
+          "bytes": 11239
+        },
+        {
+          "src": "/img/figures/blog/customer-satisfaction-survey-guide-cover-800.d2849d31c1e7.webp",
+          "type": "image/webp",
+          "width": 800,
+          "height": 420,
+          "bytes": 17946
+        },
+        {
+          "src": "/img/figures/blog/customer-satisfaction-survey-guide-cover-1200.608a406502a8.avif",
+          "type": "image/avif",
+          "width": 1200,
+          "height": 630,
+          "bytes": 14433
+        },
+        {
+          "src": "/img/figures/blog/customer-satisfaction-survey-guide-cover-1200.5d3ec52c0c86.webp",
+          "type": "image/webp",
+          "width": 1200,
+          "height": 630,
+          "bytes": 28018
+        }
+      ]
+    }
+  ]
+}

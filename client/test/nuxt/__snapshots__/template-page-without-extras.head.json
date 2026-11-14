@@ -1,0 +1,95 @@
+{
+  "seo": [
+    {
+      "title": "Synthetic template בעברית",
+      "description": "Synthetic short description צרו טופס מקצועי אונליין בחינם, בלי התקנה.",
+      "canonical": "/templates/synthetic-template-without-extras",
+      "ogImage": null,
+      "pageCard": false,
+      "ogType": "article",
+      "robots": null,
+      "breadcrumbs": [
+        {
+          "name": "בית",
+          "url": "/"
+        },
+        {
+          "name": "templates_page.breadcrumb_templates",
+          "url": "/templates"
+        },
+        {
+          "name": "Synthetic template",
+          "url": "/templates/synthetic-template-without-extras"
+        }
+      ]
+    }
+  ],
+  "scripts": [
+    {
+      "key": "template-webpage-jsonld",
+      "json": {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "@id": "https://formy.example/templates/synthetic-template-without-extras#webpage",
+        "url": "https://formy.example/templates/synthetic-template-without-extras",
+        "name": "Synthetic template בעברית",
+        "headline": "Synthetic template",
+        "description": "Synthetic short description צרו טופס מקצועי אונליין בחינם, בלי התקנה.",
+        "inLanguage": "he-IL",
+        "isPartOf": {
+          "@id": "https://formy.example/#website"
+        },
+        "publisher": {
+          "@id": "https://formy.example/#organization"
+        },
+        "mainEntity": {
+          "@id": "https://formy.example/templates/synthetic-template-without-extras#template"
+        }
+      }
+    },
+    {
+      "key": "template-creative-work-jsonld",
+      "json": {
+        "@context": "https://schema.org",
+        "@type": "CreativeWork",
+        "@id": "https://formy.example/templates/synthetic-template-without-extras#template",
+        "name": "Synthetic template",
+        "description": "Synthetic short description צרו טופס מקצועי אונליין בחינם, בלי התקנה.",
+        "inLanguage": "he-IL",
+        "url": "https://formy.example/templates/synthetic-template-without-extras",
+        "mainEntityOfPage": {
+          "@id": "https://formy.example/templates/synthetic-template-without-extras#webpage"
+        },
+        "isPartOf": {
+          "@id": "https://formy.example/#website"
+        },
+        "publisher": {
+          "@id": "https://formy.example/#organization"
+        }
+      }
+    },
+    {
+      "key": "template-faq-jsonld",
+      "json": {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "@id": "https://formy.example/templates/synthetic-template-without-extras#faq",
+        "inLanguage": "he-IL",
+        "isPartOf": {
+          "@id": "https://formy.example/#website"
+        },
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Synthetic question?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Synthetic answer."
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "links": []
+}

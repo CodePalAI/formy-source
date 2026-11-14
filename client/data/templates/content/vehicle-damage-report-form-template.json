@@ -1,0 +1,631 @@
+{
+  "schema": 1,
+  "he": {
+    "name": "תבנית לטופס דיווח נזק ותאונה לרכב",
+    "short_description": "תבנית בעברית לטופס דיווח נזק ותאונה לרכב: פרטי הנהג והרכב, תיאור האירוע, מיקום, נסיבות, נזקים, צד שלישי וצירוף תמונות — לצי רכב, ליסינג, מוסכים ותביעות ביטוח.",
+    "seo_title": "טופס דיווח נזק לרכב — תבנית דוח תאונה ונזק רכב בעברית | Formy",
+    "seo_description": "צרו טופס דיווח נזק ותאונה לרכב בעברית: פרטי נהג ורכב, תיאור האירוע, מיקום, נסיבות, נזקים, פרטי צד שלישי וצירוף תמונות. מתאים לצי רכב, ליסינג, מוסכים וביטוח.",
+    "description": "<h1>טופס דיווח נזק ותאונה לרכב</h1><p>תבנית זו מיועדת לחברות צי רכב, לחברות ליסינג והשכרה, למוסכים, לסוכני ביטוח ולארגונים שמנהלים רכבים, לתיעוד מסודר של נזק או תאונה. הנהג ממלא בטופס אחד את פרטי האירוע — מה קרה, מתי, היכן, אילו נזקים נגרמו והאם מעורב צד שלישי — ומצרף תמונות, כך שהארגון מקבל דיווח מלא להמשך טיפול מול המוסך וחברת הביטוח.</p><h2 id=\"damage-when\">מתי משתמשים בטופס דיווח נזק</h2><p>הטופס שימושי מיד לאחר תאונת דרכים, שריטה או פגיעה בחניה, נזק שנגרם בעבודה, אירוע ונדליזם או פריצה, ונזק שמתגלה בקבלת רכב ליסינג או שכירות. דיווח מהיר ומלא בנקודת האירוע חוסך זמן יקר בהמשך הטיפול בתביעה ובתיקון.</p><h2 id=\"damage-fields\">מה כדאי לכלול בדוח נזק</h2><p>טופס דיווח נזק טוב כולל את פרטי הנהג ופרטי הרכב, תאריך, שעה ומיקום האירוע, תיאור חופשי של מה שקרה, סוג וחומרת הנזק, האם מעורב צד שלישי ופרטיו, האם הוזעקה משטרה ומספר דוח, פרטי עדים אם יש, וצירוף תמונות מזירת האירוע ומהנזק. ככל שהדיווח מפורט ומתועד יותר, כך הטיפול בתביעה מהיר וחלק יותר.</p><h2 id=\"damage-who\">למי התבנית מתאימה</h2><p>התבנית מתאימה למנהלי צי רכב, חברות ליסינג והשכרה, מוסכים, סוכני ומבטחי רכב, חברות הסעות וחברות שמעמידות רכב לעובדים. היא שימושית לכל ארגון שצריך תהליך אחיד ומהיר לדיווח אירועי נזק ברכבים שבאחריותו.</p><h2 id=\"damage-insurance\">דיווח נזק לתביעת ביטוח</h2><p>תביעת ביטוח רכב מתחילה בדיווח מסודר. ככל שהמידע שנאסף בנקודת האירוע מלא יותר — תיאור, מיקום, פרטי צד שלישי ותמונות — כך קל יותר לפתוח תביעה, להעריך נזק ולקצר את זמן הטיפול. טופס דיגיטלי מבטיח שהנהג לא ישכח פרטים חשובים ומעביר אותם מיד למי שמטפל.</p><h2 id=\"damage-formy\">למה לבנות את הטופס ב-Formy</h2><p>כל דיווח נשמר עם תמונות (העלאת קבצים בידי ממלאים זמינה ממסלול Lite ומעלה), אפשר לקבל התראה מיידית, ולחבר את התהליך ל<a href=\"/solutions/digital-forms\">טפסים דיגיטליים</a> ולטפסי דיווח אחרים.</p><h2 id=\"damage-related\">טפסי רכב נוספים לתיעוד ולבדיקה</h2><p>דיווח נזק משתלב עם תהליכי רכב נוספים: לפני קנייה או קבלת רכב מומלץ למלא <a href=\"/templates/vehicle-inspection-checklist-form-template\">טופס בדיקת רכב וצ'ק ליסט</a>, את מצב הרכב במסירה מתעדים ב<a href=\"/templates/vehicle-handover-form-template\">טופס מסירת רכב</a>, ואת תיקון הנזק מתאמים דרך <a href=\"/templates/vehicle-service-booking-form-template\">טופס תיאום טיפול למוסך</a>. עוד תבניות בנושא במרכז <a href=\"/templates/industries/automotive_forms\">טפסי הרכב</a>.</p>",
+    "questions": [
+      {
+        "question": "מה זה טופס דיווח נזק לרכב?",
+        "answer": "טופס דיווח נזק ותאונה לרכב הוא טופס מקוון שבו הנהג מתעד מיד את האירוע: מה קרה, מתי, היכן, אילו נזקים נגרמו, האם מעורב צד שלישי, ומצרף תמונות. הארגון מקבל דיווח מלא להמשך טיפול מול המוסך וחברת הביטוח."
+      },
+      {
+        "question": "אילו פרטים כדאי לכלול בדוח נזק?",
+        "answer": "מומלץ לכלול את פרטי הנהג והרכב, תאריך, שעה ומיקום, תיאור האירוע, סוג וחומרת הנזק, פרטי צד שלישי, האם הוזעקה משטרה ומספר דוח, פרטי עדים, וצירוף תמונות מזירת האירוע ומהנזק. דיווח מפורט מזרז את הטיפול בתביעה."
+      },
+      {
+        "question": "מתי ממלאים את הטופס?",
+        "answer": "כדאי למלא את הטופס מיד לאחר האירוע — תאונת דרכים, שריטה או פגיעה בחניה, נזק בעבודה, ונדליזם, או נזק שמתגלה בקבלת רכב שכור או ליסינג. דיווח מהיר ומתועד חוסך זמן בהמשך הטיפול בתביעה ובתיקון."
+      },
+      {
+        "question": "הטופס מתאים לתביעת ביטוח?",
+        "answer": "כן. תביעת ביטוח מתחילה בדיווח מסודר. ככל שהמידע שנאסף בנקודת האירוע מלא יותר — תיאור, מיקום, פרטי צד שלישי ותמונות — כך קל יותר לפתוח תביעה ולקצר את זמן הטיפול."
+      },
+      {
+        "question": "למי התבנית מתאימה?",
+        "answer": "התבנית מתאימה למנהלי צי רכב, חברות ליסינג והשכרה, מוסכים, סוכני ומבטחי רכב, חברות הסעות וארגונים שמעמידים רכב לעובדים — לכל מי שצריך תהליך אחיד ומהיר לדיווח אירועי נזק."
+      },
+      {
+        "question": "למה כדאי להשתמש ב-Formy?",
+        "answer": "כל דיווח נשמר עם תמונות (העלאת קבצים בידי ממלאים זמינה ממסלול Lite ומעלה), אפשר לקבל התראה מיידית ולחבר את התהליך להמשך טיפול ולאוטומציות."
+      }
+    ],
+    "structure": {
+      "color": "#2563eb",
+      "layout_rtl": true,
+      "title": "טופס דיווח נזק ותאונה לרכב",
+      "description": "<p>תארו את האירוע: מה קרה, מתי, היכן ואילו נזקים נגרמו. צרפו תמונות מזירת האירוע ומהנזק.</p>",
+      "properties": [
+        {
+          "id": "vehicle-damage-report-form-template-header",
+          "help": "",
+          "name": "כותרת הטופס",
+          "type": "nf-text",
+          "align": "right",
+          "width": "full",
+          "hidden": false,
+          "content": "<h1>טופס דיווח נזק ותאונה לרכב</h1><p>תארו את האירוע: מה קרה, מתי, היכן ואילו נזקים נגרמו. צרפו תמונות מזירת האירוע ומהנזק.</p>",
+          "required": false,
+          "placeholder": ""
+        },
+        {
+          "id": "vehicle-damage-report-form-template-customer-name",
+          "help": "",
+          "name": "שם מלא",
+          "type": "text",
+          "width": "1/2",
+          "hidden": false,
+          "required": true,
+          "multi_lines": false,
+          "placeholder": "שם פרטי ושם משפחה",
+          "generates_uuid": false,
+          "max_char_limit": 250,
+          "hide_field_name": false,
+          "show_char_limit": false
+        },
+        {
+          "id": "vehicle-damage-report-form-template-customer-phone",
+          "help": "",
+          "name": "טלפון",
+          "type": "phone_number",
+          "width": "1/2",
+          "hidden": false,
+          "required": true,
+          "placeholder": ""
+        },
+        {
+          "id": "vehicle-damage-report-form-template-customer-email",
+          "help": "",
+          "name": "אימייל",
+          "type": "email",
+          "width": "full",
+          "hidden": false,
+          "required": false,
+          "placeholder": ""
+        },
+        {
+          "id": "vehicle-damage-report-form-template-vehicle-make",
+          "help": "",
+          "name": "יצרן ודגם הרכב",
+          "type": "text",
+          "width": "1/2",
+          "hidden": false,
+          "required": true,
+          "multi_lines": false,
+          "placeholder": "למשל: טויוטה קורולה",
+          "generates_uuid": false,
+          "max_char_limit": 250,
+          "hide_field_name": false,
+          "show_char_limit": false
+        },
+        {
+          "id": "vehicle-damage-report-form-template-vehicle-plate",
+          "help": "",
+          "name": "מספר רישוי",
+          "type": "text",
+          "width": "1/2",
+          "hidden": false,
+          "required": true,
+          "multi_lines": false,
+          "placeholder": "למשל: 12-345-67",
+          "generates_uuid": false,
+          "max_char_limit": 250,
+          "hide_field_name": false,
+          "show_char_limit": false
+        },
+        {
+          "id": "vehicle-damage-report-form-template-vehicle-year",
+          "help": "",
+          "name": "שנת ייצור",
+          "type": "text",
+          "width": "1/2",
+          "hidden": false,
+          "required": false,
+          "multi_lines": false,
+          "placeholder": "למשל: 2019",
+          "generates_uuid": false,
+          "max_char_limit": 10,
+          "hide_field_name": false,
+          "show_char_limit": false
+        },
+        {
+          "id": "vehicle-damage-report-form-template-vehicle-odometer",
+          "help": "",
+          "name": "קילומטראז' (קריאת מד המרחק)",
+          "type": "text",
+          "width": "1/2",
+          "hidden": false,
+          "required": false,
+          "multi_lines": false,
+          "placeholder": "למשל: 86,000 ק\"מ",
+          "generates_uuid": false,
+          "max_char_limit": 20,
+          "hide_field_name": false,
+          "show_char_limit": false
+        },
+        {
+          "id": "vehicle-damage-report-form-template-event-date",
+          "help": "",
+          "name": "תאריך האירוע",
+          "type": "date",
+          "width": "1/2",
+          "hidden": false,
+          "required": true,
+          "placeholder": ""
+        },
+        {
+          "id": "vehicle-damage-report-form-template-event-time",
+          "help": "",
+          "name": "שעת האירוע",
+          "type": "text",
+          "width": "1/2",
+          "hidden": false,
+          "required": false,
+          "multi_lines": false,
+          "placeholder": "למשל: 14:30",
+          "generates_uuid": false,
+          "max_char_limit": 20,
+          "hide_field_name": false,
+          "show_char_limit": false
+        },
+        {
+          "id": "vehicle-damage-report-form-template-location",
+          "help": "",
+          "name": "מיקום האירוע",
+          "type": "text",
+          "width": "full",
+          "hidden": false,
+          "required": true,
+          "multi_lines": false,
+          "placeholder": "למשל: צומת הרצל ובן גוריון, חיפה",
+          "generates_uuid": false,
+          "max_char_limit": 250,
+          "hide_field_name": false,
+          "show_char_limit": false
+        },
+        {
+          "id": "vehicle-damage-report-form-template-description",
+          "help": "",
+          "name": "תיאור האירוע",
+          "type": "text",
+          "width": "full",
+          "hidden": false,
+          "required": true,
+          "multi_lines": true,
+          "placeholder": "תארו מה קרה, כיצד ובאילו נסיבות",
+          "generates_uuid": false,
+          "max_char_limit": 2000,
+          "hide_field_name": false,
+          "show_char_limit": true
+        },
+        {
+          "id": "vehicle-damage-report-form-template-severity",
+          "help": "",
+          "name": "חומרת הנזק",
+          "type": "select",
+          "width": "1/2",
+          "hidden": false,
+          "required": false,
+          "placeholder": "",
+          "select": {
+            "options": [
+              {
+                "name": "קל",
+                "id": "severity-light"
+              },
+              {
+                "name": "בינוני",
+                "id": "severity-moderate"
+              },
+              {
+                "name": "חמור",
+                "id": "severity-severe"
+              }
+            ]
+          }
+        },
+        {
+          "id": "vehicle-damage-report-form-template-third-party",
+          "help": "",
+          "name": "מעורב צד שלישי?",
+          "type": "select",
+          "width": "1/2",
+          "hidden": false,
+          "required": false,
+          "placeholder": "",
+          "select": {
+            "options": [
+              {
+                "name": "כן",
+                "id": "third-party-yes"
+              },
+              {
+                "name": "לא",
+                "id": "third-party-no"
+              }
+            ]
+          }
+        },
+        {
+          "id": "vehicle-damage-report-form-template-third-party-details",
+          "help": "",
+          "name": "פרטי צד שלישי (אם יש)",
+          "type": "text",
+          "width": "full",
+          "hidden": false,
+          "required": false,
+          "multi_lines": true,
+          "placeholder": "שם, טלפון, מספר רישוי ופרטי ביטוח של הצד השני",
+          "generates_uuid": false,
+          "max_char_limit": 1000,
+          "hide_field_name": false,
+          "show_char_limit": false
+        },
+        {
+          "id": "vehicle-damage-report-form-template-police",
+          "help": "",
+          "name": "מספר דוח משטרה (אם הוזעקה)",
+          "type": "text",
+          "width": "1/2",
+          "hidden": false,
+          "required": false,
+          "multi_lines": false,
+          "placeholder": "למשל: 123456",
+          "generates_uuid": false,
+          "max_char_limit": 50,
+          "hide_field_name": false,
+          "show_char_limit": false
+        },
+        {
+          "id": "vehicle-damage-report-form-template-photos",
+          "help": "צלמו את הנזק ואת זירת האירוע.",
+          "name": "צירוף תמונות מזירת האירוע ומהנזק",
+          "type": "files",
+          "width": "full",
+          "hidden": false,
+          "required": false,
+          "multiple": true,
+          "placeholder": null
+        }
+      ],
+      "re_fillable": false,
+      "use_captcha": false,
+      "redirect_url": null,
+      "submitted_text": "<p>תודה, דיווח הנזק התקבל. נטפל בו בהקדם ונחזור אליכם להמשך הטיפול.</p>",
+      "uppercase_labels": false,
+      "submit_button_text": "שליחת דיווח הנזק",
+      "re_fill_button_text": "דיווח נזק נוסף"
+    }
+  },
+  "fallback": {
+    "id": 1004,
+    "created_at": "2026-06-04T00:00:00.000000Z",
+    "updated_at": "2026-06-04T00:00:00.000000Z",
+    "slug": "vehicle-damage-report-form-template",
+    "name": "תבנית לטופס דיווח נזק ותאונה לרכב",
+    "short_description": "תבנית בעברית לטופס דיווח נזק ותאונה לרכב: פרטי הנהג והרכב, תיאור האירוע, מיקום, נסיבות, נזקים, צד שלישי וצירוף תמונות — לצי רכב, ליסינג, מוסכים ותביעות ביטוח.",
+    "seo_title": "טופס דיווח נזק לרכב — דוח תאונה ונזק בעברית | Formy",
+    "seo_description": "צרו טופס דיווח נזק ותאונה לרכב בעברית: פרטי נהג ורכב, תיאור האירוע, מיקום, נסיבות, נזקים, פרטי צד שלישי וצירוף תמונות. מתאים לצי רכב, ליסינג, מוסכים וביטוח.",
+    "description": "<h1>טופס דיווח נזק ותאונה לרכב</h1><p>תבנית זו מיועדת לחברות צי רכב, לחברות ליסינג והשכרה, למוסכים, לסוכני ביטוח ולארגונים שמנהלים רכבים, לתיעוד מסודר של נזק או תאונה. הנהג ממלא בטופס אחד את פרטי האירוע — מה קרה, מתי, היכן, אילו נזקים נגרמו והאם מעורב צד שלישי — ומצרף תמונות, כך שהארגון מקבל דיווח מלא להמשך טיפול מול המוסך וחברת הביטוח.</p><h2 id=\"damage-when\">מתי משתמשים בטופס דיווח נזק</h2><p>הטופס שימושי מיד לאחר תאונת דרכים, שריטה או פגיעה בחניה, נזק שנגרם בעבודה, אירוע ונדליזם או פריצה, ונזק שמתגלה בקבלת רכב ליסינג או שכירות. דיווח מהיר ומלא בנקודת האירוע חוסך זמן יקר בהמשך הטיפול בתביעה ובתיקון.</p><h2 id=\"damage-fields\">מה כדאי לכלול בדוח נזק</h2><p>טופס דיווח נזק טוב כולל את פרטי הנהג ופרטי הרכב, תאריך, שעה ומיקום האירוע, תיאור חופשי של מה שקרה, סוג וחומרת הנזק, האם מעורב צד שלישי ופרטיו, האם הוזעקה משטרה ומספר דוח, פרטי עדים אם יש, וצירוף תמונות מזירת האירוע ומהנזק. ככל שהדיווח מפורט ומתועד יותר, כך הטיפול בתביעה מהיר וחלק יותר.</p><h2 id=\"damage-who\">למי התבנית מתאימה</h2><p>התבנית מתאימה למנהלי צי רכב, חברות ליסינג והשכרה, מוסכים, סוכני ומבטחי רכב, חברות הסעות וחברות שמעמידות רכב לעובדים. היא שימושית לכל ארגון שצריך תהליך אחיד ומהיר לדיווח אירועי נזק ברכבים שבאחריותו.</p><h2 id=\"damage-insurance\">דיווח נזק לתביעת ביטוח</h2><p>תביעת ביטוח רכב מתחילה בדיווח מסודר. ככל שהמידע שנאסף בנקודת האירוע מלא יותר — תיאור, מיקום, פרטי צד שלישי ותמונות — כך קל יותר לפתוח תביעה, להעריך נזק ולקצר את זמן הטיפול. טופס דיגיטלי מבטיח שהנהג לא ישכח פרטים חשובים ומעביר אותם מיד למי שמטפל.</p><h2 id=\"damage-formy\">למה לבנות את הטופס ב-Formy</h2><p>עם Formy אפשר להעתיק את התבנית, להתאים את השדות לתהליך הדיווח שלכם, ולפרסם טופס דיווח נזק שנוח למלא מהנייד מיד לאחר האירוע. כל דיווח נשמר עם תמונות (העלאת קבצים בידי ממלאים זמינה ממסלול Lite ומעלה), אפשר לקבל התראה מיידית, ולחבר את התהליך ל<a href=\"/solutions/digital-forms\">טפסים דיגיטליים</a> ולטפסי דיווח אחרים.</p>",
+    "fill_cta_label": null,
+    "fill_cta_url": null,
+    "download_label": null,
+    "download_url": null,
+    "image_url": "/img/templates/photo-1597007030739-6d2e7172ee5b.jpg",
+    "cover_image_url": null,
+    "types": [
+      "report_forms",
+      "inspection_forms",
+      "request_forms"
+    ],
+    "industries": [
+      "automotive_forms"
+    ],
+    "related_templates": [
+      "vehicle-handover-form-template",
+      "vehicle-inspection-checklist-form-template",
+      "vehicle-service-booking-form-template",
+      "transaction-dispute-resolution-form-template"
+    ],
+    "questions": [
+      {
+        "question": "מה זה טופס דיווח נזק לרכב?",
+        "answer": "טופס דיווח נזק ותאונה לרכב הוא טופס מקוון שבו הנהג מתעד מיד את האירוע: מה קרה, מתי, היכן, אילו נזקים נגרמו, האם מעורב צד שלישי, ומצרף תמונות. הארגון מקבל דיווח מלא להמשך טיפול מול המוסך וחברת הביטוח."
+      },
+      {
+        "question": "אילו פרטים כדאי לכלול בדוח נזק?",
+        "answer": "מומלץ לכלול את פרטי הנהג והרכב, תאריך, שעה ומיקום, תיאור האירוע, סוג וחומרת הנזק, פרטי צד שלישי, האם הוזעקה משטרה ומספר דוח, פרטי עדים, וצירוף תמונות מזירת האירוע ומהנזק. דיווח מפורט מזרז את הטיפול בתביעה."
+      },
+      {
+        "question": "מתי ממלאים את הטופס?",
+        "answer": "כדאי למלא את הטופס מיד לאחר האירוע — תאונת דרכים, שריטה או פגיעה בחניה, נזק בעבודה, ונדליזם, או נזק שמתגלה בקבלת רכב שכור או ליסינג. דיווח מהיר ומתועד חוסך זמן בהמשך הטיפול בתביעה ובתיקון."
+      },
+      {
+        "question": "הטופס מתאים לתביעת ביטוח?",
+        "answer": "כן. תביעת ביטוח מתחילה בדיווח מסודר. ככל שהמידע שנאסף בנקודת האירוע מלא יותר — תיאור, מיקום, פרטי צד שלישי ותמונות — כך קל יותר לפתוח תביעה ולקצר את זמן הטיפול."
+      },
+      {
+        "question": "למי התבנית מתאימה?",
+        "answer": "התבנית מתאימה למנהלי צי רכב, חברות ליסינג והשכרה, מוסכים, סוכני ומבטחי רכב, חברות הסעות וארגונים שמעמידים רכב לעובדים — לכל מי שצריך תהליך אחיד ומהיר לדיווח אירועי נזק."
+      },
+      {
+        "question": "למה כדאי להשתמש ב-Formy?",
+        "answer": "Formy מאפשרת להעתיק תבנית מוכנה, להתאים את השדות לתהליך הדיווח, ולפרסם טופס דיווח נזק נוח למילוי מהנייד מיד לאחר האירוע. כל דיווח נשמר עם תמונות (העלאת קבצים בידי ממלאים זמינה ממסלול Lite ומעלה), אפשר לקבל התראה מיידית ולחבר את התהליך להמשך טיפול ולאוטומציות."
+      }
+    ],
+    "structure": {
+      "color": "#2563eb",
+      "layout_rtl": true,
+      "title": "טופס דיווח נזק ותאונה לרכב",
+      "description": "<p>תארו את האירוע: מה קרה, מתי, היכן ואילו נזקים נגרמו. צרפו תמונות מזירת האירוע ומהנזק.</p>",
+      "properties": [
+        {
+          "id": "vehicle-damage-report-form-template-header",
+          "help": "",
+          "name": "כותרת הטופס",
+          "type": "nf-text",
+          "align": "right",
+          "width": "full",
+          "hidden": false,
+          "content": "<h1>טופס דיווח נזק ותאונה לרכב</h1><p>תארו את האירוע: מה קרה, מתי, היכן ואילו נזקים נגרמו. צרפו תמונות מזירת האירוע ומהנזק.</p>",
+          "required": false,
+          "placeholder": ""
+        },
+        {
+          "id": "vehicle-damage-report-form-template-customer-name",
+          "help": "",
+          "name": "שם מלא",
+          "type": "text",
+          "width": "1/2",
+          "hidden": false,
+          "required": true,
+          "multi_lines": false,
+          "placeholder": "שם פרטי ושם משפחה",
+          "generates_uuid": false,
+          "max_char_limit": 250,
+          "hide_field_name": false,
+          "show_char_limit": false
+        },
+        {
+          "id": "vehicle-damage-report-form-template-customer-phone",
+          "help": "",
+          "name": "טלפון",
+          "type": "phone_number",
+          "width": "1/2",
+          "hidden": false,
+          "required": true,
+          "placeholder": ""
+        },
+        {
+          "id": "vehicle-damage-report-form-template-customer-email",
+          "help": "",
+          "name": "אימייל",
+          "type": "email",
+          "width": "full",
+          "hidden": false,
+          "required": false,
+          "placeholder": ""
+        },
+        {
+          "id": "vehicle-damage-report-form-template-vehicle-make",
+          "help": "",
+          "name": "יצרן ודגם הרכב",
+          "type": "text",
+          "width": "1/2",
+          "hidden": false,
+          "required": true,
+          "multi_lines": false,
+          "placeholder": "למשל: טויוטה קורולה",
+          "generates_uuid": false,
+          "max_char_limit": 250,
+          "hide_field_name": false,
+          "show_char_limit": false
+        },
+        {
+          "id": "vehicle-damage-report-form-template-vehicle-plate",
+          "help": "",
+          "name": "מספר רישוי",
+          "type": "text",
+          "width": "1/2",
+          "hidden": false,
+          "required": true,
+          "multi_lines": false,
+          "placeholder": "למשל: 12-345-67",
+          "generates_uuid": false,
+          "max_char_limit": 250,
+          "hide_field_name": false,
+          "show_char_limit": false
+        },
+        {
+          "id": "vehicle-damage-report-form-template-vehicle-year",
+          "help": "",
+          "name": "שנת ייצור",
+          "type": "text",
+          "width": "1/2",
+          "hidden": false,
+          "required": false,
+          "multi_lines": false,
+          "placeholder": "למשל: 2019",
+          "generates_uuid": false,
+          "max_char_limit": 10,
+          "hide_field_name": false,
+          "show_char_limit": false
+        },
+        {
+          "id": "vehicle-damage-report-form-template-vehicle-odometer",
+          "help": "",
+          "name": "קילומטראז' (קריאת מד המרחק)",
+          "type": "text",
+          "width": "1/2",
+          "hidden": false,
+          "required": false,
+          "multi_lines": false,
+          "placeholder": "למשל: 86,000 ק\"מ",
+          "generates_uuid": false,
+          "max_char_limit": 20,
+          "hide_field_name": false,
+          "show_char_limit": false
+        },
+        {
+          "id": "vehicle-damage-report-form-template-event-date",
+          "help": "",
+          "name": "תאריך האירוע",
+          "type": "date",
+          "width": "1/2",
+          "hidden": false,
+          "required": true,
+          "placeholder": ""
+        },
+        {
+          "id": "vehicle-damage-report-form-template-event-time",
+          "help": "",
+          "name": "שעת האירוע",
+          "type": "text",
+          "width": "1/2",
+          "hidden": false,
+          "required": false,
+          "multi_lines": false,
+          "placeholder": "למשל: 14:30",
+          "generates_uuid": false,
+          "max_char_limit": 20,
+          "hide_field_name": false,
+          "show_char_limit": false
+        },
+        {
+          "id": "vehicle-damage-report-form-template-location",
+          "help": "",
+          "name": "מיקום האירוע",
+          "type": "text",
+          "width": "full",
+          "hidden": false,
+          "required": true,
+          "multi_lines": false,
+          "placeholder": "למשל: צומת הרצל ובן גוריון, חיפה",
+          "generates_uuid": false,
+          "max_char_limit": 250,
+          "hide_field_name": false,
+          "show_char_limit": false
+        },
+        {
+          "id": "vehicle-damage-report-form-template-description",
+          "help": "",
+          "name": "תיאור האירוע",
+          "type": "text",
+          "width": "full",
+          "hidden": false,
+          "required": true,
+          "multi_lines": true,
+          "placeholder": "תארו מה קרה, כיצד ובאילו נסיבות",
+          "generates_uuid": false,
+          "max_char_limit": 2000,
+          "hide_field_name": false,
+          "show_char_limit": true
+        },
+        {
+          "id": "vehicle-damage-report-form-template-severity",
+          "help": "",
+          "name": "חומרת הנזק",
+          "type": "select",
+          "width": "1/2",
+          "hidden": false,
+          "required": false,
+          "placeholder": "",
+          "select": {
+            "options": [
+              {
+                "name": "קל",
+                "id": "severity-light"
+              },
+              {
+                "name": "בינוני",
+                "id": "severity-moderate"
+              },
+              {
+                "name": "חמור",
+                "id": "severity-severe"
+              }
+            ]
+          }
+        },
+        {
+          "id": "vehicle-damage-report-form-template-third-party",
+          "help": "",
+          "name": "מעורב צד שלישי?",
+          "type": "select",
+          "width": "1/2",
+          "hidden": false,
+          "required": false,
+          "placeholder": "",
+          "select": {
+            "options": [
+              {
+                "name": "כן",
+                "id": "third-party-yes"
+              },
+              {
+                "name": "לא",
+                "id": "third-party-no"
+              }
+            ]
+          }
+        },
+        {
+          "id": "vehicle-damage-report-form-template-third-party-details",
+          "help": "",
+          "name": "פרטי צד שלישי (אם יש)",
+          "type": "text",
+          "width": "full",
+          "hidden": false,
+          "required": false,
+          "multi_lines": true,
+          "placeholder": "שם, טלפון, מספר רישוי ופרטי ביטוח של הצד השני",
+          "generates_uuid": false,
+          "max_char_limit": 1000,
+          "hide_field_name": false,
+          "show_char_limit": false
+        },
+        {
+          "id": "vehicle-damage-report-form-template-police",
+          "help": "",
+          "name": "מספר דוח משטרה (אם הוזעקה)",
+          "type": "text",
+          "width": "1/2",
+          "hidden": false,
+          "required": false,
+          "multi_lines": false,
+          "placeholder": "למשל: 123456",
+          "generates_uuid": false,
+          "max_char_limit": 50,
+          "hide_field_name": false,
+          "show_char_limit": false
+        },
+        {
+          "id": "vehicle-damage-report-form-template-photos",
+          "help": "צלמו את הנזק ואת זירת האירוע.",
+          "name": "צירוף תמונות מזירת האירוע ומהנזק",
+          "type": "files",
+          "width": "full",
+          "hidden": false,
+          "required": false,
+          "multiple": true,
+          "placeholder": null
+        }
+      ],
+      "re_fillable": false,
+      "use_captcha": false,
+      "redirect_url": null,
+      "submitted_text": "<p>תודה, דיווח הנזק התקבל. נטפל בו בהקדם ונחזור אליכם להמשך הטיפול.</p>",
+      "uppercase_labels": false,
+      "submit_button_text": "שליחת דיווח הנזק",
+      "re_fill_button_text": "דיווח נזק נוסף"
+    },
+    "publicly_listed": true,
+    "creator_id": null,
+    "share_url": "https://formy.co.il/templates/vehicle-damage-report-form-template",
+    "is_new": true,
+    "from_prod": false
+  },
+  "local_order": 104
+}

@@ -1,0 +1,350 @@
+{
+  "schema": 1,
+  "path": "/blog/how-to-create-a-form",
+  "inputs": {
+    "content": "ed8ca9114247",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/blog/how-to-create-a-form.692162779520.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 57957,
+    "sourceType": "composite",
+    "alt": "איך יוצרים טופס דיגיטלי מאפס. מדריך בבלוג של Formy, עם צילום מסך של עורך הטפסים: רשימת השדות של טופס הצטרפות ללקוח חדש ותצוגה מקדימה שלו."
+  },
+  "figures": [
+    {
+      "id": "cover",
+      "alt": "איך יוצרים טופס דיגיטלי מאפס. מדריך בבלוג של Formy, עם צילום מסך של עורך הטפסים: רשימת השדות של טופס הצטרפות ללקוח חדש ותצוגה מקדימה שלו.",
+      "width": 1200,
+      "height": 630,
+      "sourceType": "composite",
+      "files": [
+        {
+          "src": "/img/figures/blog/how-to-create-a-form-cover-480.77dc1dd22661.avif",
+          "type": "image/avif",
+          "width": 480,
+          "height": 252,
+          "bytes": 6774
+        },
+        {
+          "src": "/img/figures/blog/how-to-create-a-form-cover-480.7cd2fd82ef85.webp",
+          "type": "image/webp",
+          "width": 480,
+          "height": 252,
+          "bytes": 9552
+        },
+        {
+          "src": "/img/figures/blog/how-to-create-a-form-cover-800.01c634a10fa1.avif",
+          "type": "image/avif",
+          "width": 800,
+          "height": 420,
+          "bytes": 11291
+        },
+        {
+          "src": "/img/figures/blog/how-to-create-a-form-cover-800.897b0159f571.webp",
+          "type": "image/webp",
+          "width": 800,
+          "height": 420,
+          "bytes": 17326
+        },
+        {
+          "src": "/img/figures/blog/how-to-create-a-form-cover-1200.3d614c24922a.avif",
+          "type": "image/avif",
+          "width": 1200,
+          "height": 630,
+          "bytes": 17082
+        },
+        {
+          "src": "/img/figures/blog/how-to-create-a-form-cover-1200.2959513adf94.webp",
+          "type": "image/webp",
+          "width": 1200,
+          "height": 630,
+          "bytes": 28584
+        }
+      ]
+    },
+    {
+      "id": "add-field-panel",
+      "kind": "capture",
+      "source": "create-add-field",
+      "section": "בחירת השדות הנכונים",
+      "alt": "חלונית הוספת שדה בעורך של Formy: תיבת חיפוש, ומתחת לכותרת \"שדות קלט\" סוגי השדות הזנת טקסט, טקסט עשיר, תאריך ושעה, כתובת אינטרנט, טלפון, אימייל, תיבת סימון, בחירה, כפתור בחירה, בחירה מרובה ומטריצה",
+      "caption": "צילום מסך של חלונית הוספת השדות בעורך של Formy, מ-12.11.2026, בטופס הרשמה לדוגמה. סוג השדה שבוחרים כאן קובע איזה מידע יגיע אליכם.",
+      "width": 618,
+      "height": 1232,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/blog/how-to-create-a-form-add-field-panel-309.80f6091416b4.avif",
+          "type": "image/avif",
+          "width": 309,
+          "height": 616,
+          "bytes": 6740
+        },
+        {
+          "src": "/img/figures/blog/how-to-create-a-form-add-field-panel-309.ac8da2d9e819.webp",
+          "type": "image/webp",
+          "width": 309,
+          "height": 616,
+          "bytes": 9760
+        },
+        {
+          "src": "/img/figures/blog/how-to-create-a-form-add-field-panel-618.d6d8e4e9dc3c.avif",
+          "type": "image/avif",
+          "width": 618,
+          "height": 1232,
+          "bytes": 11323
+        },
+        {
+          "src": "/img/figures/blog/how-to-create-a-form-add-field-panel-618.46be61c1a536.webp",
+          "type": "image/webp",
+          "width": 618,
+          "height": 1232,
+          "bytes": 20968
+        }
+      ],
+      "crop": {
+        "x": 2,
+        "y": 50,
+        "width": 309,
+        "height": 616
+      },
+      "capturedAt": "2026-11-12",
+      "stackCommit": "571eb753db562fc2df719b4bc2d9c3966695dd25",
+      "captureRun": "20261112-192329",
+      "inputs": {
+        "content": "48d0baaeeab6",
+        "image": "43be1fdba67a",
+        "scene": "655aca56204d",
+        "encoder": "60894305004d"
+      }
+    },
+    {
+      "id": "conditional-logic",
+      "kind": "capture",
+      "source": "create-logic",
+      "section": "לוגיקה מותנית: טופס שמתאים את עצמו לממלא",
+      "alt": "הגדרת לוגיקה מתקדמת לשדה בעורך של Formy: כשהתשובה לשאלה \"יש לכם רגישות למזון?\" שווה ל\"כן\", מסומנת הפעולה \"הצגת שדה\"",
+      "caption": "צילום מסך של הגדרת לוגיקה מותנית בעורך של Formy, מ-12.11.2026, בטופס הרשמה לדוגמה. השדה שבו מפרטים את הרגישות מוסתר, ויופיע רק למי שסימן \"כן\" בשאלה על רגישות למזון.",
+      "width": 618,
+      "height": 1028,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/blog/how-to-create-a-form-conditional-logic-309.fe63469a948a.avif",
+          "type": "image/avif",
+          "width": 309,
+          "height": 514,
+          "bytes": 7790
+        },
+        {
+          "src": "/img/figures/blog/how-to-create-a-form-conditional-logic-309.33d5e3eb2bf8.webp",
+          "type": "image/webp",
+          "width": 309,
+          "height": 514,
+          "bytes": 10958
+        },
+        {
+          "src": "/img/figures/blog/how-to-create-a-form-conditional-logic-618.6706417eb58e.avif",
+          "type": "image/avif",
+          "width": 618,
+          "height": 1028,
+          "bytes": 13620
+        },
+        {
+          "src": "/img/figures/blog/how-to-create-a-form-conditional-logic-618.df80a0a6aa74.webp",
+          "type": "image/webp",
+          "width": 618,
+          "height": 1028,
+          "bytes": 23344
+        }
+      ],
+      "crop": {
+        "x": 2,
+        "y": 209,
+        "width": 309,
+        "height": 514
+      },
+      "capturedAt": "2026-11-12",
+      "stackCommit": "571eb753db562fc2df719b4bc2d9c3966695dd25",
+      "captureRun": "20261112-192329",
+      "inputs": {
+        "content": "0904575ce3bc",
+        "image": "7b2fb4214e0b",
+        "scene": "655aca56204d",
+        "encoder": "60894305004d"
+      }
+    },
+    {
+      "id": "design-style",
+      "kind": "capture",
+      "source": "create-design",
+      "section": "עיצוב, מיתוג ותצוגה שיחתית",
+      "alt": "לשונית העיצוב בעורך של Formy, בקבוצה \"מראה בסיסי\": סגנון הטופס, קלאסי (מסומן) או ממוקד, ערכת נושא לטופס, צבע מודגש, המתג \"השתמש בצבע המודגש גם ב-PDF\" (כבוי) ומצב צבע: לפי המערכת, בהיר (מסומן) או כהה",
+      "caption": "צילום מסך של לשונית העיצוב בעורך של Formy, מ-14.11.2026, בטופס הרשמה לדוגמה. בסגנון \"קלאסי\" יש כמה שדות בכל עמוד, ו\"ממוקד\" הוא התצוגה השיחתית: שאלה אחת בכל שלב.",
+      "width": 678,
+      "height": 822,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/blog/how-to-create-a-form-design-style-339.aeba1874ed3f.avif",
+          "type": "image/avif",
+          "width": 339,
+          "height": 411,
+          "bytes": 6095
+        },
+        {
+          "src": "/img/figures/blog/how-to-create-a-form-design-style-339.3356c8b9e3a5.webp",
+          "type": "image/webp",
+          "width": 339,
+          "height": 411,
+          "bytes": 8884
+        },
+        {
+          "src": "/img/figures/blog/how-to-create-a-form-design-style-678.410ac87e1372.avif",
+          "type": "image/avif",
+          "width": 678,
+          "height": 822,
+          "bytes": 10096
+        },
+        {
+          "src": "/img/figures/blog/how-to-create-a-form-design-style-678.1f724d06ff5b.webp",
+          "type": "image/webp",
+          "width": 678,
+          "height": 822,
+          "bytes": 16726
+        }
+      ],
+      "crop": {
+        "x": 941,
+        "y": 118,
+        "width": 339,
+        "height": 411
+      },
+      "capturedAt": "2026-11-14",
+      "stackCommit": "2ae79e3324d647c8bc12311aa116f0ba0b31faf4",
+      "captureRun": "20261114-080459",
+      "inputs": {
+        "content": "98c9c430d45b",
+        "image": "d3a44c3f3f31",
+        "scene": "d64f349e1eba",
+        "encoder": "60894305004d"
+      }
+    },
+    {
+      "id": "share-on-phone",
+      "kind": "capture",
+      "source": "create-share-phone",
+      "section": "פרסום, שיתוף והטמעה",
+      "alt": "כרטיס \"שיתוף הטופס\" בעמוד של טופס ב-Formy, בטלפון: הקישור לטופס בכתובת formy.co.il, כפתור להעתקת הקישור, כפתור \"שיתוף בוואטסאפ\", כפתור שיתוף וכפתור קוד QR",
+      "caption": "צילום מסך של עמוד השיתוף ב-Formy, בטלפון, מ-14.11.2026, בטופס הרשמה לדוגמה. מכאן מעתיקים את הקישור, משתפים אותו מהטלפון או פותחים את קוד ה-QR שלו.",
+      "width": 664,
+      "height": 466,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/blog/how-to-create-a-form-share-on-phone-332.f1a7b39a520b.avif",
+          "type": "image/avif",
+          "width": 332,
+          "height": 233,
+          "bytes": 5611
+        },
+        {
+          "src": "/img/figures/blog/how-to-create-a-form-share-on-phone-332.75505a4519aa.webp",
+          "type": "image/webp",
+          "width": 332,
+          "height": 233,
+          "bytes": 7912
+        },
+        {
+          "src": "/img/figures/blog/how-to-create-a-form-share-on-phone-664.7e2e211e163e.avif",
+          "type": "image/avif",
+          "width": 664,
+          "height": 466,
+          "bytes": 10896
+        },
+        {
+          "src": "/img/figures/blog/how-to-create-a-form-share-on-phone-664.39f0724a6f5c.webp",
+          "type": "image/webp",
+          "width": 664,
+          "height": 466,
+          "bytes": 16134
+        }
+      ],
+      "crop": {
+        "x": 29,
+        "y": 305,
+        "width": 332,
+        "height": 233
+      },
+      "capturedAt": "2026-11-14",
+      "stackCommit": "2ae79e3324d647c8bc12311aa116f0ba0b31faf4",
+      "captureRun": "20261114-080459",
+      "inputs": {
+        "content": "ac6f62aac57f",
+        "image": "a1765a6ccf7f",
+        "scene": "d64f349e1eba",
+        "encoder": "60894305004d"
+      }
+    },
+    {
+      "id": "save-as-template-menu",
+      "kind": "capture",
+      "source": "create-template-menu",
+      "section": "שמירה כתבנית לשימוש חוזר",
+      "alt": "תפריט הפעולות של טופס ב-Formy, פתוח מתחת לכפתור שלוש הנקודות שליד \"עריכת טופס\": העתקת קישור לשיתוף, שכפול טופס, יצירת תבנית, החלפת סביבת עבודה ומחיקת טופס",
+      "caption": "צילום מסך של תפריט הפעולות בעמוד הטופס ב-Formy, מ-14.11.2026, בטופס הרשמה לדוגמה. ב\"יצירת תבנית\" שומרים את הטופס כתבנית, וב\"שכפול טופס\" מקבלים ממנו עותק חדש.",
+      "width": 412,
+      "height": 526,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/blog/how-to-create-a-form-save-as-template-menu-206.5bc15a406cbc.avif",
+          "type": "image/avif",
+          "width": 206,
+          "height": 263,
+          "bytes": 4370
+        },
+        {
+          "src": "/img/figures/blog/how-to-create-a-form-save-as-template-menu-206.6b42c9247b59.webp",
+          "type": "image/webp",
+          "width": 206,
+          "height": 263,
+          "bytes": 6262
+        },
+        {
+          "src": "/img/figures/blog/how-to-create-a-form-save-as-template-menu-412.bd93276175ed.avif",
+          "type": "image/avif",
+          "width": 412,
+          "height": 526,
+          "bytes": 6762
+        },
+        {
+          "src": "/img/figures/blog/how-to-create-a-form-save-as-template-menu-412.7af4231bda24.webp",
+          "type": "image/webp",
+          "width": 412,
+          "height": 526,
+          "bytes": 11832
+        }
+      ],
+      "crop": {
+        "x": 47,
+        "y": 65,
+        "width": 206,
+        "height": 263
+      },
+      "capturedAt": "2026-11-14",
+      "stackCommit": "2ae79e3324d647c8bc12311aa116f0ba0b31faf4",
+      "captureRun": "20261114-080459",
+      "inputs": {
+        "content": "a78625174fc0",
+        "image": "3a3391906c67",
+        "scene": "d64f349e1eba",
+        "encoder": "60894305004d"
+      }
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+﻿<!doctype html>
+<html lang="he" dir="rtl" xmlns:w="urn:schemas-microsoft-com:office:word">
+<head>
+<meta charset="utf-8">
+<title>כתב ערבות לחוזה שכירות</title>
+<style>
+  @page { size: A4; margin: 20mm; }
+  body { font-family: 'Rubik','Heebo','Assistant','Arial',sans-serif; color: #1f2937; line-height: 1.8; font-size: 12pt; }
+  h1 { font-size: 17pt; text-align: center; margin: 0 0 4px; color: #111827; }
+  .sub { text-align: center; font-size: 10pt; color: #6b7280; margin: 0 0 22px; }
+  ol.clauses { padding-inline-start: 20px; margin: 0; }
+  ol.clauses li { margin-bottom: 10px; }
+  p.closing { margin-top: 18px; font-weight: 700; }
+  table.signs { width: 50%; margin-top: 26px; border-collapse: collapse; }
+  .sign-cell { padding: 0 12px; vertical-align: top; font-size: 10pt; color: #6b7280; }
+  .sign-line { border-bottom: 1px solid #4b5563; height: 34px; }
+  .note { margin-top: 26px; border-top: 1px solid #e5e7eb; padding-top: 10px; font-size: 9pt; color: #9ca3af; text-align: center; }
+</style>
+</head>
+<body>
+
+<div class="doc">
+  <h1>כתב ערבות לחוזה שכירות</h1>
+  <p class="sub">ערבות אישית לחיובי השוכר בחוזה שכירות למגורים</p>
+  <ol class="clauses"><li>אני הח&quot;מ, ____________, ת.ז. ____________, מען: ____________, טלפון: ____________ (להלן: &quot;הערב&quot;), נותן/ת כתב ערבות זה לטובת ____________, ת.ז. / ח.פ. ____________ (להלן: &quot;המשכיר&quot;), להבטחת חיובי ____________, ת.ז. ____________ (להלן: &quot;השוכר&quot;), לפי חוזה השכירות שנחתם ביום ____________ בנוגע לדירה שבכתובת ____________ (להלן: &quot;חוזה השכירות&quot;).</li><li>קראתי את חוזה השכירות וקיבלתי העתק ממנו.</li><li>אני ערב/ה לחיובים האלה של השוכר לפי חוזה השכירות: (א) דמי השכירות; (ב) התשלומים השוטפים שהשוכר חב בהם לפי חוזה השכירות, כגון ארנונה, מים, חשמל, גז ותשלומים לוועד הבית; (ג) תיקון ליקויים ונזקים בדירה שהשוכר אחראי להם לפי חוזה השכירות, או עלות התיקון; (ד) הסכומים שהשוכר יחויב בהם לפי חוזה השכירות אם לא יפנה את הדירה וישיב אותה למשכיר בתום תקופת השכירות.</li><li>אחריותי לפי כתב ערבות זה מוגבלת לסכום כולל של ____________ ש&quot;ח, לכל החיובים שבסעיף 3 יחד, לרבות ריבית, הפרשי הצמדה והוצאות.</li><li>הערבות חלה על חיובי השוכר בתקופת השכירות, מיום ____________ עד יום ____________. הארכה של תקופת השכירות, ושינוי בחוזה השכירות שמגדיל את חיובי השוכר, יחייבו אותי רק אם אחתום עליהם.</li><li>המשכיר לא ידרוש ממני לקיים חיוב לפי כתב ערבות זה לפני שדרש את קיומו מהשוכר, אלא במקרים שבהם סעיף 8 לחוק הערבות, התשכ&quot;ז-1967, מתיר זאת. דרישה ממני תהיה בכתב ותפרט את החיוב שלא קוים ואת הסכום הנדרש.</li><li>דרישה לפי כתב ערבות זה תימסר לי עד יום ____________. דרישה שנמסרה עד אותו יום תמשיך לחייב אותי גם אחריו.</li></ol><p class="closing">ולראיה באתי על החתום ביום ____________:</p>
+  <table class="signs"><tr><td class="sign-cell"><div class="sign-line"></div><span>חתימת הערב</span></td></tr></table>
+  <p class="note">הנוסח כללי ואינו מהווה ייעוץ משפטי · נוצר בחינם ב-Formy</p>
+</div>
+</body>
+</html>

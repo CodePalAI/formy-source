@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/developers/signing-requests",
+  "inputs": {
+    "content": "8b7fd3273246",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/developers/signing-requests.f2308a8e1958.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 48557,
+    "sourceType": "digitalCreation",
+    "alt": "Send a filled-in document for signature. Formy developer docs, with the start of the 201 Created response: its ID, signing status, form slug and email."
+  },
+  "figures": []
+}

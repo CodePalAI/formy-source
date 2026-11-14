@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/tools/price-quote-generator",
+  "inputs": {
+    "content": "5308d418d987",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/tools/price-quote-generator.95719a4306d1.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 41414,
+    "sourceType": "digitalCreation",
+    "alt": "מחולל הצעת מחיר עם הורדה כ-PDF. ממלאים פרטי עסק, לקוח ופריטים, והמע״מ וההנחה מחושבים אוטומטית. כלי של Formy."
+  },
+  "figures": []
+}
