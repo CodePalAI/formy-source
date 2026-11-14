@@ -1,0 +1,32 @@
+{
+  "facts": {
+    "name": "תבנית לטופס עתירה משפטית",
+    "government": false,
+    "withShot": true,
+    "form": {
+      "title": "טופס עתירה משפטית",
+      "formTitle": "טופס עתירה משפטית",
+      "labels": [
+        "שם מלא",
+        "מספר טלפון",
+        "אימייל",
+        "נושא העתירה",
+        "פרטי העתירה",
+        "מסמכים תומכים"
+      ],
+      "titleBelowField": false,
+      "introShare": 0.08,
+      "fieldCount": 5,
+      "multiPage": false
+    }
+  },
+  "drawn": {
+    "kicker": "תבנית טופס",
+    "headline": "טופס עתירה משפטית"
+  },
+  "lines": {
+    "headline": [
+      "טופס עתירה משפטית"
+    ]
+  }
+}

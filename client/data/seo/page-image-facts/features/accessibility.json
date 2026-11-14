@@ -1,0 +1,32 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/features/accessibility",
+    "cover": false,
+    "entry": {
+      "kicker": "נגישות",
+      "headline": "נגישות בטפסים: מה מובנה ומה בודקים",
+      "visual": {
+        "shot": "/img/product/feature-accessibility-he.jpg",
+        "alt": "טופס בקשה לתור, עם הודעת שגיאה בטקסט מתחת לכל שדה חובה שנשאר ריק",
+        "crop": [
+          340,
+          0,
+          860,
+          737
+        ]
+      }
+    },
+    "names": []
+  },
+  "drawn": {
+    "kicker": "נגישות",
+    "headline": "נגישות בטפסים: מה מובנה ומה בודקים"
+  },
+  "lines": {
+    "headline": [
+      "נגישות בטפסים:",
+      "מה מובנה ומה בודקים"
+    ]
+  }
+}

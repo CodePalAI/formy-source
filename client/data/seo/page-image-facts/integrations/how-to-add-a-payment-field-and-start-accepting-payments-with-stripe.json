@@ -1,0 +1,27 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/integrations/how-to-add-a-payment-field-and-start-accepting-payments-with-stripe",
+    "cover": false,
+    "entry": {
+      "kicker": "אינטגרציות",
+      "headline": "חיבור Stripe: זמינות וזכאות לתשלום בטופס",
+      "sub": "תשלום חד-פעמי בטופס, כשהחיבור זמין לחשבון עסק זכאי"
+    },
+    "names": []
+  },
+  "drawn": {
+    "kicker": "אינטגרציות",
+    "headline": "חיבור Stripe: זמינות וזכאות לתשלום בטופס",
+    "sub": "תשלום חד-פעמי בטופס, כשהחיבור זמין לחשבון עסק זכאי"
+  },
+  "lines": {
+    "headline": [
+      "חיבור Stripe:",
+      "זמינות וזכאות לתשלום בטופס"
+    ],
+    "sub": [
+      "תשלום חד-פעמי בטופס, כשהחיבור זמין לחשבון עסק זכאי"
+    ]
+  }
+}

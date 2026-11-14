@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "path": "/templates/teacher-professional-development-workshop-registration-form-template",
+  "inputs": {
+    "content": "6e471a529543",
+    "page": "689b3b67a52a",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/templates/teacher-professional-development-workshop-registration-form-template.e03c207215e5.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 70047,
+    "sourceType": "composite",
+    "alt": "טופס הרשמה להשתלמות מקצועית למורים. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון.",
+    "previous": [
+      {
+        "src": "/img/og/templates/teacher-professional-development-workshop-registration-form-template.35638301658f.jpg",
+        "bytes": 72073,
+        "until": "2027-05-08"
+      }
+    ]
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "טופס הרשמה להשתלמות מקצועית למורים, עם השדות תחום ההוראה, רמת העניין בהשתלמות ועוד",
+      "caption": "כך נראה \"טופס הרשמה להשתלמות מקצועית למורים\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/teacher-professional-development-workshop-registration-form-template-phone-390.c85945aa5ad4.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 18305
+        },
+        {
+          "src": "/img/figures/templates/teacher-professional-development-workshop-registration-form-template-phone-390.78fa44f184ac.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 28922
+        },
+        {
+          "src": "/img/figures/templates/teacher-professional-development-workshop-registration-form-template-phone-780.80bf7ab6fe4f.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 27957
+        },
+        {
+          "src": "/img/figures/templates/teacher-professional-development-workshop-registration-form-template-phone-780.53f0e6c42a54.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 56822
+        }
+      ]
+    }
+  ]
+}

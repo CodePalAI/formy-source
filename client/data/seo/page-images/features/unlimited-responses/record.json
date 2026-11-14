@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/features/unlimited-responses",
+  "inputs": {
+    "content": "5293e79c638a",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/features/unlimited-responses.c248ed889e09.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 58990,
+    "sourceType": "composite",
+    "alt": "אין הגבלה על תגובות בלי חתימה, בכל מסלול. יכולת של Formy, עם צילום מסך של טבלת התגובות של טופס הרשמה לסדנת אפייה לילדים."
+  },
+  "figures": []
+}

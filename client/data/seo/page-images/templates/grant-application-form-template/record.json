@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "path": "/templates/grant-application-form-template",
+  "inputs": {
+    "content": "7bf2b207a716",
+    "page": "544679f89b03",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/templates/grant-application-form-template.8d7375c66596.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 61768,
+    "sourceType": "composite",
+    "alt": "טופס בקשת מענק. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון."
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "טופס בקשת מענק, עם השדות ארגון או גוף מגיש, סכום המענק המבוקש, תיאור הפרויקט ועוד",
+      "caption": "כך נראה \"טופס בקשת מענק\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/grant-application-form-template-phone-390.d68a4857b982.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 14844
+        },
+        {
+          "src": "/img/figures/templates/grant-application-form-template-phone-390.3f1aa40cbb54.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 22098
+        },
+        {
+          "src": "/img/figures/templates/grant-application-form-template-phone-780.319688b4510f.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 23886
+        },
+        {
+          "src": "/img/figures/templates/grant-application-form-template-phone-780.85426f9375a1.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 44776
+        }
+      ]
+    }
+  ]
+}

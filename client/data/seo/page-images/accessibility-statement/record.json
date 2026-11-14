@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/accessibility-statement",
+  "inputs": {
+    "content": "873432b15312",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/accessibility-statement/index.8a57169a2b5f.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 45053,
+    "sourceType": "digitalCreation",
+    "alt": "הצהרת הנגישות של Formy. ההצהרה חלה על האתר ועל אזורי הניהול והעריכה של מערכת בניית הטפסים."
+  },
+  "figures": []
+}

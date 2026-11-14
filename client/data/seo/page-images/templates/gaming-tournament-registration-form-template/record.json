@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "path": "/templates/gaming-tournament-registration-form-template",
+  "inputs": {
+    "content": "d143c04d3183",
+    "page": "beefa57744be",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/templates/gaming-tournament-registration-form-template.12de8529c731.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 63210,
+    "sourceType": "composite",
+    "alt": "טופס הרשמה לטורניר גיימינג ואי-ספורט. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון.",
+    "previous": [
+      {
+        "src": "/img/og/templates/gaming-tournament-registration-form-template.2c3e318c1c63.jpg",
+        "bytes": 63102,
+        "until": "2027-05-08"
+      }
+    ]
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "טופס הרשמה לטורניר גיימינג, עם השדות תאריך לידה, מגדר, מדינה, שם במשחק ועוד",
+      "caption": "כך נראה \"טופס הרשמה לטורניר גיימינג\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/gaming-tournament-registration-form-template-phone-390.9511f1b9550a.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 12145
+        },
+        {
+          "src": "/img/figures/templates/gaming-tournament-registration-form-template-phone-390.dd4f2f40f4d5.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 18470
+        },
+        {
+          "src": "/img/figures/templates/gaming-tournament-registration-form-template-phone-780.beb56dec20e9.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 19605
+        },
+        {
+          "src": "/img/figures/templates/gaming-tournament-registration-form-template-phone-780.67c6e53075d3.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 37314
+        }
+      ]
+    }
+  ]
+}

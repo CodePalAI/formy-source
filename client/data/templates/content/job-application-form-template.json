@@ -1,0 +1,229 @@
+{
+  "schema": 1,
+  "he": {
+    "name": "תבנית לטופס מועמדות לעבודה",
+    "short_description": "אספו מועמדויות, קורות חיים ופרטי ניסיון בטופס שמקל על סינון מועמדים, משפר את חוויית ההגשה ומניע תהליך גיוס מסודר יותר.",
+    "description": "<h1>טופס מועמדות לעבודה</h1><p>תבנית זו מיועדת לחברות, לארגונים, למגייסים ולצוותי משאבי אנוש שרוצים לאסוף מועמדויות לעבודה בצורה מסודרת, מקצועית ונוחה למילוי. במקום קורות חיים שמגיעים בערוצים שונים, הודעות חסרות ופרטים שנשכחים בדרך, אפשר לרכז במקום אחד שם מלא, אימייל, טלפון, תפקיד מבוקש, שנות ניסיון, רמת השכלה, קורות חיים ומכתב מקדים.</p><h2>מתי ולמה להשתמש בתבנית</h2><p>כדאי להשתמש בטופס הזה כשאתם פותחים משרה חדשה, מפרסמים דרושים באתר החברה, מריצים קמפיין גיוס או רוצים לאחד קליטת מועמדים מכמה מקורות. טופס מועמדות לעבודה בעברית עוזר לאסוף מידע אחיד מכל מועמד ומועמדת, לצמצם שאלות השלמה, ולשפר את היכולת לסנן, להשוות ולהעביר מועמדויות הלאה במהירות.</p><h2>למי התבנית מתאימה</h2><p>התבנית מתאימה לצוותי גיוס, משאבי אנוש, מנהלים מגייסים, חברות השמה, סטארטאפים ועסקים שרוצים לנהל קליטת מועמדים בצורה עקבית ונוחה יותר. היא שימושית במיוחד כאשר חשוב לאסוף מראש גם פרטי התקשרות, גם ניסיון רלוונטי וגם קורות חיים, בלי לייצר חיכוך מיותר בתהליך ההגשה.</p><h2>אילו פרטים חשוב לאסוף בטופס כזה</h2><p>טופס מועמדות טוב צריך לכלול פרטי קשר, התפקיד שאליו מגישים מועמדות, ניסיון רלוונטי, השכלה, קורות חיים ומקום קצר למכתב מקדים או מידע נוסף. כך המגייסים מקבלים תמונה ברורה יותר כבר בשלב הראשון ויכולים להחליט מהר יותר את מי לקדם לשיחה, מבחן או המשך מיון.</p>",
+    "questions": [
+      {
+        "question": "מתי נכון להשתמש בטופס מועמדות לעבודה?",
+        "answer": "כדאי להשתמש בו בכל פעם שאתם מגייסים לתפקיד חדש ורוצים לקבל מכל מועמד ומועמדת את אותם פרטים בצורה ברורה ואחידה. זה מתאים במיוחד לעמודי דרושים, עמודי קריירה, קמפיינים ממומנים ותהליכי גיוס שבהם חשוב להתחיל ממידע מסודר ולא מהודעות חופשיות."
+      },
+      {
+        "question": "למה חשוב לאסוף את אותם פרטים מכל מועמד ומועמדת?",
+        "answer": "כאשר כל המועמדויות מגיעות בפורמט עקבי, קל יותר להשוות בין מועמדים, לזהות חוסרים, להעביר פניות לגורמים הרלוונטיים ולקבל החלטות מהר יותר. זה חוסך זמן לצוות הגיוס ומשפר את איכות הסינון כבר מהשלב הראשון."
+      },
+      {
+        "question": "למי התבנית הזו מתאימה במיוחד?",
+        "answer": "התבנית מתאימה לצוותי משאבי אנוש, מגייסים, מנהלים מגייסים, חברות השמה, סטארטאפים ועסקים שרוצים לקלוט מועמדויות לעבודה בתהליך דיגיטלי ברור, מקצועי ונוח למילוי. היא טובה במיוחד כאשר צריך לאסוף גם פרטי ניסיון, גם רמת השכלה וגם קובץ קורות חיים באותה הגשה."
+      },
+      {
+        "question": "אילו שדות כדאי לכלול בטופס מועמדות לעבודה?",
+        "answer": "מומלץ לכלול שם מלא, אימייל, טלפון, התפקיד שאליו מגישים מועמדות, שנות ניסיון, רמת השכלה, קורות חיים ושדה קצר למכתב מקדים או הערות נוספות. בהתאם לתהליך הגיוס שלכם אפשר להוסיף גם זמינות להתחלה, קישור לתיק עבודות או שאלות סינון ייעודיות."
+      }
+    ],
+    "structure": {
+      "layout_rtl": true,
+      "title": "טופס מועמדות לעבודה",
+      "description": "<p>מלאו את הפרטים כדי להגיש מועמדות למשרה, לצרף קורות חיים ולשתף ניסיון והשכלה בצורה מסודרת ונוחה.</p>",
+      "submit_button_text": "שליחת המועמדות",
+      "re_fill_button_text": "הגשת מועמדות נוספת",
+      "submitted_text": "<p>תודה, המועמדות נשלחה בהצלחה. נעבור על הפרטים וניצור קשר אם תהיה התאמה להמשך התהליך.</p>",
+      "properties": [
+        {
+          "name": "פתיח",
+          "align": "right",
+          "content": "<h1>טופס מועמדות לעבודה</h1><p>מלאו את הטופס כדי להגיש מועמדות למשרה, לצרף קורות חיים ולשתף ניסיון, השכלה ופרטי קשר בצורה ברורה ומסודרת.</p>"
+        },
+        {
+          "name": "שם מלא",
+          "placeholder": "למשל: יעל כהן"
+        },
+        {
+          "name": "אימייל",
+          "placeholder": "name@example.com"
+        },
+        {
+          "name": "מספר טלפון",
+          "help": "נשתמש במספר הזה רק לצורך יצירת קשר לגבי התהליך והמשרה.",
+          "placeholder": "050-123-4567"
+        },
+        {
+          "name": "לאיזה תפקיד אתם מגישים מועמדות?",
+          "placeholder": "למשל: מפתחת פול סטאק"
+        },
+        {
+          "name": "שנות ניסיון רלוונטי",
+          "placeholder": "למשל: 5"
+        },
+        {
+          "name": "רמת השכלה",
+          "placeholder": "בחרו רמת השכלה",
+          "select": {
+            "options": [
+              {
+                "name": "תיכון"
+              },
+              {
+                "name": "תואר ראשון"
+              },
+              {
+                "name": "תואר שני"
+              },
+              {
+                "name": "דוקטורט"
+              }
+            ]
+          }
+        },
+        {
+          "name": "קורות חיים",
+          "help": "צרפו את קובץ קורות החיים כדי שנוכל לעבור על הניסיון וההתאמה שלכם לתפקיד."
+        },
+        {
+          "name": "מכתב מקדים",
+          "help": "אפשר להוסיף כמה משפטים על ההתאמה שלכם לתפקיד, ניסיון בולט או זמינות לתחילת עבודה.",
+          "placeholder": "ספרו בקצרה למה אתם מתאימים לתפקיד ומה חשוב שנדע עליכם."
+        }
+      ]
+    }
+  },
+  "fallback": {
+    "id": "fallback-job-application-form-template",
+    "slug": "job-application-form-template",
+    "name": "Job Application Form Template",
+    "short_description": "Effortlessly collect and manage job applications with our user-friendly Job Application Form template.",
+    "description": "<h1>Job Application Form</h1><p>This form template is designed to gather information from job applicants.</p><h2>Why Use a Job Application Form?</h2><p>A job application form streamlines the hiring process by providing a standardized format for collecting essential information from candidates. It helps employers gather consistent and relevant data, compare candidates easily, and make informed decisions.</p><h2>Target Audience and Benefits of Using This Form</h2><p>This form is ideal for companies of all sizes and industries looking to hire new talent. It allows recruiters and HR professionals to efficiently collect important details such as personal information, educational background, work experience, and references. Using this form ensures that all applicants provide the required information, saving time and improving the hiring process.</p><h2>Why Choose Formy?</h2><p>Formy is the best tool to build this job application form. With Formy, users can easily duplicate this template in just a few seconds. Additionally, Formy offers seamless integration with various other tools through our webhook or Zapier integration, allowing users to automate their workflows and enhance their hiring process even further.</p>",
+    "image_url": "/img/templates/photo-1507679799987-c73779587ccf.jpg",
+    "cover_image_url": null,
+    "types": [
+      "application_forms",
+      "employment_forms"
+    ],
+    "industries": [
+      "human_resources_forms"
+    ],
+    "related_templates": [
+      "business-credit-application-form-template",
+      "employee-equipment-handover-form-template",
+      "international-job-application-form-template"
+    ],
+    "questions": [],
+    "structure": {
+      "color": "#64748b",
+      "title": "Job Application Form",
+      "properties": [
+        {
+          "id": "306d2f6b-cf11-40cc-b526-d157083ab27c",
+          "name": "Title",
+          "type": "nf-text",
+          "align": "left",
+          "content": "<h1>Job Application Form</h1>"
+        },
+        {
+          "id": "20a903cb-4b89-492e-af9c-3ecf7ee55a19",
+          "help": null,
+          "name": "Full Name",
+          "type": "text",
+          "hidden": false,
+          "required": true,
+          "placeholder": "John Doe"
+        },
+        {
+          "id": "03d410b4-d19c-4ef3-92dc-041c45e98ec7",
+          "help": null,
+          "name": "Email",
+          "type": "email",
+          "hidden": false,
+          "required": true,
+          "placeholder": "john.doe@example.com"
+        },
+        {
+          "id": "ffe04b30-3d26-4fb8-9ddc-7024e73ba0c4",
+          "help": null,
+          "name": "Phone Number",
+          "type": "phone_number",
+          "hidden": false,
+          "required": true,
+          "placeholder": "123-456-7890"
+        },
+        {
+          "id": "2d580e1c-1844-4b5f-b1bb-184e98108a4f",
+          "help": null,
+          "name": "Position Applied For",
+          "type": "text",
+          "hidden": false,
+          "required": true,
+          "placeholder": "Software Engineer"
+        },
+        {
+          "id": "bebcdc6d-0be2-4b9a-b84b-33b202d2ddc1",
+          "help": null,
+          "name": "Years of Experience",
+          "type": "number",
+          "hidden": false,
+          "required": true,
+          "placeholder": "5"
+        },
+        {
+          "id": "2553057a-a456-4423-9cb2-65a90078d22f",
+          "help": null,
+          "name": "Education Level",
+          "type": "select",
+          "hidden": false,
+          "select": {
+            "options": [
+              {
+                "name": "High School",
+                "value": "high_school"
+              },
+              {
+                "name": "Bachelor's Degree",
+                "value": "bachelors"
+              },
+              {
+                "name": "Master's Degree",
+                "value": "masters"
+              },
+              {
+                "name": "Doctorate Degree",
+                "value": "doctorate"
+              }
+            ]
+          },
+          "required": true,
+          "placeholder": null,
+          "without_dropdown": true
+        },
+        {
+          "id": "a16c7775-447d-437f-911a-31b34f8e891d",
+          "help": null,
+          "name": "Resume",
+          "type": "files",
+          "hidden": false,
+          "required": true,
+          "placeholder": null
+        },
+        {
+          "id": "d7158659-f1ca-470d-bf2d-2d4c86ce8a64",
+          "help": null,
+          "name": "Cover Letter",
+          "type": "text",
+          "hidden": false,
+          "required": false,
+          "multi_lines": true,
+          "placeholder": null
+        }
+      ],
+      "description": "<p>Thank you for your interest in our company. Please fill out the form below to apply for a job.</p>",
+      "re_fillable": false,
+      "use_captcha": false,
+      "redirect_url": null,
+      "submitted_text": "<p>Thank you for submitting your application. We will review it and get back to you soon.</p>",
+      "uppercase_labels": false,
+      "submit_button_text": "Submit",
+      "re_fill_button_text": "Fill Again"
+    }
+  },
+  "local_order": 83
+}

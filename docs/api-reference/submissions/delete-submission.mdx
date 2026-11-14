@@ -1,0 +1,70 @@
+---
+title: "Delete submission"
+description: "Permanently delete an exact, reviewed native response selection."
+openapi: delete /open/forms/{id}/submissions/{submission_id}
+---
+
+Deletion is permanent. It does not move a response to trash, create a new live
+revision, or provide a restore/undo capability.
+
+## Authentication
+
+A signed-in native session and the form's delete permission are required.
+Personal Access Tokens cannot reach this endpoint, even with `forms-write`;
+they receive `404`. This is not a newly enabled MCP destructive tool.
+
+## Single-response request
+
+Review the scoped native response first, then send its original strong ETag
+and the reviewed form version:
+
+```http
+DELETE /open/forms/99/submissions/17 HTTP/1.1
+Host: formy.co.il
+Content-Type: application/json
+If-Match: "submission-99-17-v4"
+
+{"expected_form_revision": 8}
+```
+
+Instead of `If-Match`, you may send `expected_submission_revision: 4` in the
+body. If both are present, they must agree.
+
+## Exact multi-response selection
+
+The session-only `POST /open/forms/{id}/submissions/multi` operation
+accepts at most **500 distinct responses**. Freeze both the IDs and their
+versions when the user reviews the selection:
+
+```json
+{
+  "expected_form_revision": 8,
+  "submissionIds": [17, 18],
+  "expected_submission_revisions": {"17": 4, "18": 2}
+}
+```
+
+The version-map keys must exactly match the selected IDs. Empty selections,
+duplicates, missing versions and implicit “all results” are rejected. All
+selected rows are checked under sorted locks before any are deleted. A single
+stale or missing row rolls back the whole selection.
+
+## Response
+
+```json
+{
+  "type": "success",
+  "message": "Record successfully removed.",
+  "deleted_submission_ids": [17],
+  "form_revision": 8
+}
+```
+
+The database deletion and durable file-erasure intents commit atomically.
+Physical erasure is retried by the existing cleanup worker; the response does
+not claim every storage object is already gone.
+
+Missing preconditions return `428`; malformed preconditions/selections return
+`422`; a changed form or response returns `412`; an absent or foreign response
+returns `404`. Unauthorized native actors receive `403`. Review a conflict
+before making a new selection—never replace the expected versions silently.

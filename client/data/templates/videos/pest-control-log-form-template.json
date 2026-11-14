@@ -1,0 +1,99 @@
+{
+  "schema": 1,
+  "slug": "pest-control-log-form-template",
+  "version": "76fb068e",
+  "recordedAt": "2026-10-19T16:31:12.276Z",
+  "uploadDate": "2026-10-16",
+  "title": "יומן הדברה דיגיטלי: תיעוד ביקור, צילום וחתימת לקוח מהנייד",
+  "description": "סרטון קצר על תבנית יומן ההדברה הדיגיטלי של Formy: מה יש ביומן, איך המדביר ממלא אותו מהנייד בסוף הטיפול, מצרף תמונה ומקבל חתימת לקוח, ומה מקבלים: רשומה מסודרת ודוח PDF חתום.",
+  "duration": 48.1,
+  "width": 1280,
+  "height": 720,
+  "media": {
+    "video": "pest-control-log-form-template.76fb068e.mp4",
+    "poster": {
+      "jpg": "pest-control-log-form-template.76fb068e.jpg",
+      "webp": "pest-control-log-form-template.76fb068e.webp",
+      "avif": "pest-control-log-form-template.76fb068e.avif"
+    },
+    "captions": "pest-control-log-form-template.76fb068e.he.vtt",
+    "bytes": {
+      "video": 4141522,
+      "jpg": 67140,
+      "webp": 27958,
+      "avif": 19062,
+      "captions": 833
+    }
+  },
+  "portrait": null,
+  "chapters": [
+    {
+      "start": 0,
+      "title": "מה זה יומן הדברה"
+    },
+    {
+      "start": 17.73,
+      "title": "מילוי וחתימה בשטח"
+    },
+    {
+      "start": 32.47,
+      "title": "מה מקבלים"
+    }
+  ],
+  "cues": [
+    {
+      "start": 1.87,
+      "end": 6.4,
+      "text": "עם יומן הדברה דיגיטלי, מתעדים כל ביקור ישר מהשטח."
+    },
+    {
+      "start": 6.8,
+      "end": 11.4,
+      "text": "בפנים: הלקוח והאתר, סוג המזיק ושיטת ההדברה,"
+    },
+    {
+      "start": 11.8,
+      "end": 17.5,
+      "text": "התכשיר והמינון, מספר רישיון המדביר, והמלצות ללקוח."
+    },
+    {
+      "start": 18.2,
+      "end": 23.43,
+      "text": "בסוף הטיפול ממלאים את היומן מהנייד: מה טופל, ובמה,"
+    },
+    {
+      "start": 23.83,
+      "end": 26,
+      "text": "מצרפים תמונה מהשטח,"
+    },
+    {
+      "start": 27.9,
+      "end": 30.17,
+      "text": "והלקוח חותם ישר על המסך."
+    },
+    {
+      "start": 32.93,
+      "end": 36.43,
+      "text": "כל ביקור נשמר אצלכם כרשומה מסודרת,"
+    },
+    {
+      "start": 36.83,
+      "end": 40.57,
+      "text": "וממנה מפיקים דוח PDF חתום, למסירה ללקוח."
+    }
+  ],
+  "placement": "after-preview",
+  "youtubeId": "WNx3pMIw-tk",
+  "placements": [
+    {
+      "where": "/templates/pest-control-log-form-template (own page, TemplateVideo, placement after-preview)",
+      "status": "added",
+      "format": "16:9",
+      "owner": "worker (videos/<slug>.json) + central TemplateVideo",
+      "commit": "5ca3eb679",
+      "reason": "Primary home, and the only placement VOLUME MODE asks for. The page's searchers want a pest-control log to fill on site (GSC 2026-09-14..2026-10-11: 68 impressions, 2 clicks, average position 7.7). After the live preview has shown the fields, the video shows what the preview cannot: the technician fills the visit on his phone, attaches a photo, the client signs on the screen, and the saved record becomes a signed PDF for the client. The central TemplateVideo renders it from videos/<slug>.json (16:9 only, portrait null; Hebrew captions; 4 chapters). Not SSR-checked by the worker: the shared preview does not carry this branch yet, so the integrator's chain is the check.",
+      "checked": "2026-10-16"
+    }
+  ],
+  "screenOnly": true
+}
