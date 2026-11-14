@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/features/approval-workflow",
+  "inputs": {
+    "content": "a37bec2976c9",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/features/approval-workflow.000d6ee2e8ca.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 65917,
+    "sourceType": "composite",
+    "alt": "תהליך אישור מסמכים, מהבקשה להחלטה. יכולת של Formy, עם צילום מסך של ציר סבב החתימות: אישור מנהלת התפעול, חתימת נציגת העסק ועותק להנהלת החשבונות."
+  },
+  "figures": []
+}

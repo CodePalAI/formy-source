@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/privacy-policy",
+  "inputs": {
+    "content": "65b042083fb8",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/privacy-policy/index.e0f0cd5e2a37.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 43516,
+    "sourceType": "digitalCreation",
+    "alt": "מדיניות הפרטיות של Formy. המדיניות חלה על מבקרים באתר, לקוחות רשומים ומשיבים על טפסים."
+  },
+  "figures": []
+}

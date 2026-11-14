@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "path": "/templates/industries/childcare_forms",
+  "inputs": {
+    "content": "2b532c5e605e",
+    "renderer": "f1e1d5e72ee9",
+    "fan": "d5c8a019b68c"
+  },
+  "card": {
+    "src": "/img/og/templates/industries--childcare-forms.dbb55b13940a.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 86738,
+    "sourceType": "composite",
+    "alt": "טפסים לגן ולמעון יום. אוסף תבניות של Formy, עם שלוש תבניות בטלפון: \"בקשת רישום לגן, למעון או לצהרון\", \"טופס תיעוד אירוע ויידוע הורים במסגרת לגיל הרך\" ו\"טופס אישור הורים לטיול\".",
+    "previous": [
+      {
+        "src": "/img/og/templates/industries--childcare-forms.506867f9074e.jpg",
+        "bytes": 87168,
+        "until": "2027-05-11"
+      }
+    ]
+  },
+  "figures": []
+}

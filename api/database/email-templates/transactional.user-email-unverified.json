@@ -1,0 +1,38 @@
+{
+    "key": "transactional.user-email-unverified",
+    "name": "אימות כתובת דוא״ל",
+    "description": "שעה לאחר ההרשמה, כשהכתובת עדיין לא אומתה. מחליף activation_1h (reason=didnt_verify).",
+    "category": "transactional",
+    "trigger_key": "user.email_unverified",
+    "body_format": "blocks",
+    "default_locale": "he",
+    "from_name": null,
+    "from_email": null,
+    "reply_to": null,
+    "is_system": true,
+    "content": {
+        "he": {
+            "subject": "יש לאמת את כתובת הדוא״ל ב{{ app.name }}",
+            "preheader": "לחיצה אחת והחשבון פעיל",
+            "blocks": [
+                {
+                    "type": "heading",
+                    "text": "נותר רק לאמת את הכתובת"
+                },
+                {
+                    "type": "paragraph",
+                    "text": "שלום {{ user.first_name }}, כדי להפעיל את החשבון ב{{ app.name }} צריך לאמת את {{ user.email }}."
+                },
+                {
+                    "type": "button",
+                    "text": "אימות הכתובת",
+                    "url": "{{ verification_url }}"
+                },
+                {
+                    "type": "paragraph",
+                    "text": "אם לא נרשמת ל{{ app.name }}, אפשר להתעלם מההודעה."
+                }
+            ]
+        }
+    }
+}

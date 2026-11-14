@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "path": "/blog/digital-form-systems-comparison",
+  "inputs": {
+    "content": "af8d82c0ca73",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/blog/digital-form-systems-comparison.dc69c80bd9ec.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 41247,
+    "sourceType": "digitalCreation",
+    "alt": "איך בוחרים מערכת טפסים דיגיטליים. עשרה קריטריונים, טבלת ניקוד ומה שחשוב במיוחד בישראל. מדריך בבלוג של Formy."
+  },
+  "figures": [
+    {
+      "id": "cover",
+      "alt": "איך בוחרים מערכת טפסים דיגיטליים. עשרה קריטריונים, טבלת ניקוד ומה שחשוב במיוחד בישראל. מדריך בבלוג של Formy.",
+      "width": 1200,
+      "height": 630,
+      "sourceType": "digitalCreation",
+      "files": [
+        {
+          "src": "/img/figures/blog/digital-form-systems-comparison-cover-480.7ceb253a6069.avif",
+          "type": "image/avif",
+          "width": 480,
+          "height": 252,
+          "bytes": 5756
+        },
+        {
+          "src": "/img/figures/blog/digital-form-systems-comparison-cover-480.8c5dbd556e8c.webp",
+          "type": "image/webp",
+          "width": 480,
+          "height": 252,
+          "bytes": 9708
+        },
+        {
+          "src": "/img/figures/blog/digital-form-systems-comparison-cover-800.9a90b22176d7.avif",
+          "type": "image/avif",
+          "width": 800,
+          "height": 420,
+          "bytes": 9200
+        },
+        {
+          "src": "/img/figures/blog/digital-form-systems-comparison-cover-800.1e409ddda643.webp",
+          "type": "image/webp",
+          "width": 800,
+          "height": 420,
+          "bytes": 16234
+        },
+        {
+          "src": "/img/figures/blog/digital-form-systems-comparison-cover-1200.eed4cdd69a50.avif",
+          "type": "image/avif",
+          "width": 1200,
+          "height": 630,
+          "bytes": 10822
+        },
+        {
+          "src": "/img/figures/blog/digital-form-systems-comparison-cover-1200.286d4a0fe2a3.webp",
+          "type": "image/webp",
+          "width": 1200,
+          "height": 630,
+          "bytes": 25138
+        }
+      ]
+    }
+  ]
+}

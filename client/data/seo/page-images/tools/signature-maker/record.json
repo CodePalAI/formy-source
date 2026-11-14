@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/tools/signature-maker",
+  "inputs": {
+    "content": "e56b4b2832c7",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/tools/signature-maker.64f25bc6e76c.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 58627,
+    "sourceType": "composite",
+    "alt": "מחולל חתימה גרפית בציור או בהקלדה. כלי של Formy, עם צילום מסך של מחולל החתימה במצב ציור: חתימה על רקע משובץ, בחירת צבע ועובי והורדה כ-PNG שקוף."
+  },
+  "figures": []
+}

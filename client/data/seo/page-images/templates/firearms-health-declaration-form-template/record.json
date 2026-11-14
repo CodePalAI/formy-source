@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "path": "/templates/firearms-health-declaration-form-template",
+  "inputs": {
+    "content": "e1f4be9d2850",
+    "page": "9b153990eecd",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/templates/firearms-health-declaration-form-template.a30dd5d05cd0.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 78041,
+    "sourceType": "composite",
+    "alt": "הצהרת בריאות לרישיון נשק: מסמכים לפני הכשרה במטווח. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון.",
+    "previous": [
+      {
+        "src": "/img/og/templates/firearms-health-declaration-form-template.5676cd18a564.jpg",
+        "bytes": 78014,
+        "until": "2027-05-08"
+      }
+    ]
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "הצהרת בריאות ומסמכים לפני הכשרה במטווח, עם השדות שם מלא, מספר תעודת זהות, סוג ההכשרה ועוד. בכותרת יש מקום לשם המטווח",
+      "caption": "כך נראה הטופס \"הצהרת בריאות ומסמכים לפני הכשרה במטווח\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/firearms-health-declaration-form-template-phone-390.85bec7e95437.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 19450
+        },
+        {
+          "src": "/img/figures/templates/firearms-health-declaration-form-template-phone-390.bb925ca23f83.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 30676
+        },
+        {
+          "src": "/img/figures/templates/firearms-health-declaration-form-template-phone-780.a370ec7bc1d8.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 31397
+        },
+        {
+          "src": "/img/figures/templates/firearms-health-declaration-form-template-phone-780.b5e0fc73650c.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 62212
+        }
+      ]
+    }
+  ]
+}

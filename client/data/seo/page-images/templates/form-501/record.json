@@ -1,0 +1,230 @@
+{
+  "schema": 1,
+  "path": "/templates/form-501",
+  "inputs": {
+    "content": "ce0ac30d7909",
+    "page": "189092ba1566",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/templates/form-501.38688600df50.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 66195,
+    "sourceType": "composite",
+    "alt": "טופס 501 - תביעת מעסיק להחזרת תגמולי מילואים. תבנית ב-Formy, עם צילום מסך שלה בטלפון."
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "תביעת מעסיק להחזר תגמולי מילואים - טופס 501, עם השדות שם המעסיק או שם החברה, מספר תיק ניכויים, ח.פ. או מספר עוסק ועוד",
+      "caption": "כך נראית בטלפון התבנית \"תביעת מעסיק להחזר תגמולי מילואים - טופס 501\" של Formy, עוד לפני שתשנו בה משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/form-501-phone-390.81eb1c6b325b.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 14174
+        },
+        {
+          "src": "/img/figures/templates/form-501-phone-390.b033f05b341a.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 22100
+        },
+        {
+          "src": "/img/figures/templates/form-501-phone-780.531304f444cf.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 21436
+        },
+        {
+          "src": "/img/figures/templates/form-501-phone-780.b28b52aae591.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 43642
+        }
+      ]
+    },
+    {
+      "id": "employer-phone",
+      "kind": "capture",
+      "source": "form-501-phone",
+      "section": "מה התבנית ב-Formy עושה, ומה לא",
+      "after": "התבנית אוספת אותם בטופס אחד שהמעסיק ממלא גם מהנייד",
+      "alt": "הטופס מהתבנית בטלפון, ממולא בפרטים לדוגמה: סוג האישור הצבאי הוא \"טופס 3010\", בפירוט השכר נראות ארבע מתוך שש השורות, 10,000 ש\"ח בכל אחת, ובצירוף המסמכים הועלו שני קבצים לדוגמה, אישור שירות ותלוש שכר",
+      "caption": "צילום מסך מ-13.11.2026 של הטופס מהתבנית בטלפון, עם פרטים בדויים: סוג האישור הצבאי, השכר בחודשים שקדמו לשירות, ואישור שירות ותלוש שכר לדוגמה שהועלו מהנייד. העלאת קבצים דורשת מסלול לייט ומעלה.",
+      "width": 780,
+      "height": 1392,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/form-501-employer-phone-390.aa35a1bf0c34.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 696,
+          "bytes": 11180
+        },
+        {
+          "src": "/img/figures/templates/form-501-employer-phone-390.20377857886a.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 696,
+          "bytes": 18212
+        },
+        {
+          "src": "/img/figures/templates/form-501-employer-phone-780.21911b350a87.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1392,
+          "bytes": 21160
+        },
+        {
+          "src": "/img/figures/templates/form-501-employer-phone-780.c677e3af09c9.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1392,
+          "bytes": 35854
+        }
+      ],
+      "crop": {
+        "x": 0,
+        "y": 116,
+        "width": 390,
+        "height": 696
+      },
+      "capturedAt": "2026-11-13",
+      "stackCommit": "624d27aabc6a5432ac5a3e885a63c20d4bd32f69",
+      "captureRun": "20261113-143719",
+      "inputs": {
+        "content": "149d48d05173",
+        "image": "95886b7fae0b",
+        "scene": "61b267726a34",
+        "encoder": "60894305004d",
+        "form": "9ed082ac54e6"
+      }
+    },
+    {
+      "id": "claim-response",
+      "kind": "capture",
+      "source": "form-501-response",
+      "section": "מה התבנית ב-Formy עושה, ומה לא",
+      "alt": "חלון פרטי התגובה ב-Formy עם תביעה לדוגמה: תאריכי השירות, 21 ימי שירות, אישור צבאי מסוג \"טופס 3010\", פירוט השכר בשש שורות של 10,000 ש\"ח לחודש, ושני הקבצים שהמעסיק העלה",
+      "caption": "צילום מסך מ-13.11.2026 של קטע מאותה תביעה בדויה כפי שהיא מגיעה ב-Formy: תגובה נפרדת עם הפרטים שהמעסיק מילא, והקבצים שהעלה מצורפים אליה.",
+      "width": 780,
+      "height": 1126,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/form-501-claim-response-390.ef76e0957533.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 563,
+          "bytes": 7411
+        },
+        {
+          "src": "/img/figures/templates/form-501-claim-response-390.e12cc8738ac5.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 563,
+          "bytes": 12092
+        },
+        {
+          "src": "/img/figures/templates/form-501-claim-response-780.77cbea7eff7f.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1126,
+          "bytes": 10699
+        },
+        {
+          "src": "/img/figures/templates/form-501-claim-response-780.f3a950645c4b.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1126,
+          "bytes": 25802
+        }
+      ],
+      "crop": {
+        "x": 274,
+        "y": 118,
+        "width": 390,
+        "height": 563
+      },
+      "capturedAt": "2026-11-13",
+      "stackCommit": "624d27aabc6a5432ac5a3e885a63c20d4bd32f69",
+      "captureRun": "20261113-143719",
+      "inputs": {
+        "content": "811678afca8d",
+        "image": "43c857eeb23e",
+        "scene": "61b267726a34",
+        "encoder": "60894305004d",
+        "form": "9ed082ac54e6"
+      }
+    },
+    {
+      "id": "claim-pdf",
+      "kind": "capture",
+      "source": "form-501-pdf",
+      "section": "מה התבנית ב-Formy עושה, ומה לא",
+      "alt": "קטע מ-PDF של תביעה לדוגמה שהופק ב-Formy: תחת \"נתוני שכר (החודשים שקדמו לשירות)\" שש שורות של שכר חודשי, 10,000 ש\"ח בכל אחת, ותחת \"צירוף מסמכים\" שמות שני הקבצים שצורפו",
+      "caption": "קטע מ-PDF שהופק ב-Formy ב-13.11.2026 מאותה תביעה בדויה: פירוט השכר ושמות הקבצים שצורפו. PDF כזה אפשר להפיק מכל תגובה, בכל המסלולים.",
+      "width": 780,
+      "height": 704,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/form-501-claim-pdf-390.c1db67551c68.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 352,
+          "bytes": 7363
+        },
+        {
+          "src": "/img/figures/templates/form-501-claim-pdf-390.f4d45f543708.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 352,
+          "bytes": 12206
+        },
+        {
+          "src": "/img/figures/templates/form-501-claim-pdf-780.0c9ca43f2aad.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 704,
+          "bytes": 8322
+        },
+        {
+          "src": "/img/figures/templates/form-501-claim-pdf-780.bdfcb871efd2.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 704,
+          "bytes": 26846
+        }
+      ],
+      "crop": {
+        "x": 446,
+        "y": 614,
+        "width": 390,
+        "height": 352
+      },
+      "capturedAt": "2026-11-13",
+      "stackCommit": "624d27aabc6a5432ac5a3e885a63c20d4bd32f69",
+      "captureRun": "20261113-143719",
+      "inputs": {
+        "content": "246c5bc0d508",
+        "image": "a57281ebfd08",
+        "scene": "61b267726a34",
+        "encoder": "60894305004d",
+        "form": "9ed082ac54e6"
+      }
+    }
+  ]
+}

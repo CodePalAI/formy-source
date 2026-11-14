@@ -1,0 +1,110 @@
+{
+  "feature-embed-forms-he": {
+    "captureRun": "20261113-075012",
+    "capturedAt": "2026-11-13T07:50:46+02:00",
+    "crop": {
+      "height": 569,
+      "width": 910,
+      "x": 57,
+      "y": 158
+    },
+    "files": {
+      "jpg": {
+        "bytes": 61713,
+        "hash": "937a2efa6c03",
+        "quality": 82
+      },
+      "webp": {
+        "bytes": 31448,
+        "hash": "fe8800248657",
+        "quality": 80
+      }
+    },
+    "height": 750,
+    "scene": "4397ef4b15f4",
+    "stackCommit": "bc02a611475409c60597df56263e0ded86de937c",
+    "still": "embed-code",
+    "width": 1200
+  },
+  "feature-google-sheets-integration-he": {
+    "captureRun": "20261113-075012",
+    "capturedAt": "2026-11-13T07:51:41+02:00",
+    "crop": {
+      "height": 540,
+      "width": 672,
+      "x": 304,
+      "y": 32
+    },
+    "files": {
+      "jpg": {
+        "bytes": 70858,
+        "hash": "371edfe7633c",
+        "quality": 82
+      },
+      "webp": {
+        "bytes": 35772,
+        "hash": "f56afa754eb0",
+        "quality": 80
+      }
+    },
+    "height": 964,
+    "scene": "d3602999b2ed",
+    "stackCommit": "bc02a611475409c60597df56263e0ded86de937c",
+    "still": "sheets-new",
+    "width": 1200
+  },
+  "feature-morning-integration-he": {
+    "captureRun": "20261113-075012",
+    "capturedAt": "2026-11-13T07:52:01+02:00",
+    "crop": {
+      "height": 659,
+      "width": 672,
+      "x": 304,
+      "y": 32
+    },
+    "files": {
+      "jpg": {
+        "bytes": 102814,
+        "hash": "1284a347f6ed",
+        "quality": 82
+      },
+      "webp": {
+        "bytes": 44750,
+        "hash": "dfb448e8cd50",
+        "quality": 80
+      }
+    },
+    "height": 1177,
+    "scene": "94c8d67b5dc6",
+    "stackCommit": "bc02a611475409c60597df56263e0ded86de937c",
+    "still": "morning-settings",
+    "width": 1200
+  },
+  "feature-save-and-resume-settings-he": {
+    "captureRun": "20261113-075012",
+    "capturedAt": "2026-11-13T07:51:03+02:00",
+    "crop": {
+      "height": 562,
+      "width": 800,
+      "x": 128,
+      "y": 72
+    },
+    "files": {
+      "jpg": {
+        "bytes": 64108,
+        "hash": "02ec664066b3",
+        "quality": 82
+      },
+      "webp": {
+        "bytes": 31130,
+        "hash": "4f7a82832a34",
+        "quality": 80
+      }
+    },
+    "height": 843,
+    "scene": "f537cb75be08",
+    "stackCommit": "bc02a611475409c60597df56263e0ded86de937c",
+    "still": "save-resume-settings",
+    "width": 1200
+  }
+}

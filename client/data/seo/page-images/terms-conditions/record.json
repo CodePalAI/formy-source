@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/terms-conditions",
+  "inputs": {
+    "content": "f7e63fee6fe6",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/terms-conditions/index.77de53eb37a2.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 39162,
+    "sourceType": "digitalCreation",
+    "alt": "תנאים והגבלות. התנאים חלים על השימוש באתר, במערכת בניית הטפסים, ב-API ובתבניות. מסמך משפטי של Formy."
+  },
+  "figures": []
+}

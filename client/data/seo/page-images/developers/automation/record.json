@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/developers/automation",
+  "inputs": {
+    "content": "c84ee989d9f8",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/developers/automation.87bfb2435bf4.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 51869,
+    "sourceType": "digitalCreation",
+    "alt": "Automation endpoints for Make and n8n. Validate a token, list forms and field IDs, and subscribe a Make webhook. Formy developer docs."
+  },
+  "figures": []
+}

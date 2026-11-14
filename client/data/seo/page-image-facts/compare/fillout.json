@@ -1,0 +1,26 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/compare/fillout",
+    "cover": false,
+    "entry": {
+      "kicker": "השוואה",
+      "headline": "Formy מול Fillout",
+      "sub": "שדה חתימה, סבב חתימות, תשלומים, מחיר ומתי להישאר עם Fillout"
+    },
+    "names": []
+  },
+  "drawn": {
+    "kicker": "השוואה",
+    "headline": "Formy מול Fillout",
+    "sub": "שדה חתימה, סבב חתימות, תשלומים, מחיר ומתי להישאר עם Fillout"
+  },
+  "lines": {
+    "headline": [
+      "Formy מול Fillout"
+    ],
+    "sub": [
+      "שדה חתימה, סבב חתימות, תשלומים, מחיר ומתי להישאר עם Fillout"
+    ]
+  }
+}

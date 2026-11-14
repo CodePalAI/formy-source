@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/tools/signature-verification",
+  "inputs": {
+    "content": "58cc3b09adc0",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/tools/signature-verification.fad9483cd07e.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 42033,
+    "sourceType": "digitalCreation",
+    "alt": "בדיקת חתימה דיגיטלית: זיהוי ראשוני. מחפשת בקובץ סימנים אפשריים לחתימה, ישירות בדפדפן. בדיקה ראשונית בלבד. כלי של Formy."
+  },
+  "figures": []
+}

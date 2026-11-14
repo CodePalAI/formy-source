@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/features/ai-form-assistant",
+  "inputs": {
+    "content": "29aa7eefdedf",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/features/ai-form-assistant.f44f9b37eb59.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 41834,
+    "sourceType": "digitalCreation",
+    "alt": "משנים טופס קיים בצ׳אט עם עוזר AI. פרסום, סבב חתימות וחיבורים חלים רק אחרי שאתם מאשרים. יכולת של Formy."
+  },
+  "figures": []
+}
