@@ -1,0 +1,92 @@
+{
+  "schema": 1,
+  "slug": "test-drive-booking-form-template",
+  "version": "4b4ca727",
+  "recordedAt": "2026-10-19T18:34:24.682Z",
+  "uploadDate": "2026-10-16",
+  "title": "טופס תיאום נסיעת מבחן: בקשות מלקוחות גם כשהסוכנות סגורה",
+  "description": "סרטון קצר על תבנית טופס תיאום נסיעת מבחן של Formy: פרטי הלקוח, הרכב או הדגם המבוקש, רישיון וותק נהיגה, מועד מועדף, וכל הבקשות בטבלה אחת עם ייצוא לאקסל.",
+  "duration": 40.1,
+  "width": 1280,
+  "height": 720,
+  "media": {
+    "video": "test-drive-booking-form-template.4b4ca727.mp4",
+    "poster": {
+      "jpg": "test-drive-booking-form-template.4b4ca727.jpg",
+      "webp": "test-drive-booking-form-template.4b4ca727.webp",
+      "avif": "test-drive-booking-form-template.4b4ca727.avif"
+    },
+    "captions": "test-drive-booking-form-template.4b4ca727.he.vtt",
+    "bytes": {
+      "video": 3283024,
+      "jpg": 65736,
+      "webp": 25928,
+      "avif": 17910,
+      "captions": 826
+    }
+  },
+  "portrait": null,
+  "chapters": [
+    {
+      "start": 0,
+      "title": "מה זה טופס תיאום נסיעת מבחן"
+    },
+    {
+      "start": 12.6,
+      "title": "מבקשים נסיעת מבחן מהנייד"
+    },
+    {
+      "start": 26.6,
+      "title": "מה הסוכנות מקבלת"
+    }
+  ],
+  "cues": [
+    {
+      "start": 1.67,
+      "end": 6.07,
+      "text": "בטופס תיאום נסיעת מבחן, הלקוחות משאירים בקשה בכל שעה."
+    },
+    {
+      "start": 6.57,
+      "end": 12.27,
+      "text": "בפנים: פרטי הלקוח, הרכב המבוקש, ורישיון נהיגה בתוקף."
+    },
+    {
+      "start": 13.07,
+      "end": 16.63,
+      "text": "מהנייד, הלקוחה כותבת איזה דגם היא רוצה לנסות."
+    },
+    {
+      "start": 17.13,
+      "end": 21.47,
+      "text": "מאשרת רישיון בתוקף, וכמה שנים היא נוהגת."
+    },
+    {
+      "start": 21.97,
+      "end": 26.27,
+      "text": "בוחרת מועד שנוח לה, מאשרת את התנאים ושולחת."
+    },
+    {
+      "start": 27.07,
+      "end": 31.37,
+      "text": "כל הבקשות מחכות בטבלה: מי ביקש, ואיזה רכב."
+    },
+    {
+      "start": 31.87,
+      "end": 36.33,
+      "text": "ובבוקר, מייצאים את הבקשות לאקסל וחוזרים ללקוחות."
+    }
+  ],
+  "placement": "after-preview",
+  "youtubeId": "qCK-gsx76XI",
+  "placements": [
+    {
+      "where": "/templates/test-drive-booking-form-template (own page, TemplateVideo, placement after-preview)",
+      "status": "added",
+      "format": "16:9",
+      "owner": "worker (client/data/templates/videos/test-drive-booking-form-template.json) + central TemplateVideo",
+      "reason": "Primary and only home (VOLUME MODE: no placements beyond the template page)"
+    }
+  ],
+  "screenOnly": true
+}

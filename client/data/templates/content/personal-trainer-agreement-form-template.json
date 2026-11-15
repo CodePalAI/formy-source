@@ -1,0 +1,1352 @@
+{
+  "schema": 1,
+  "he": {
+    "name": "תבנית להסכם אימון אישי",
+    "short_description": "הסכם אימון אישי דיגיטלי בעברית: פרטי המאמן והמתאמן, חבילת האימונים, התשלום, מדיניות הביטול וחתימה דיגיטלית של שני הצדדים - הכל בטופס אחד שממלאים וחותמים מהנייד.",
+    "seo_title": "הסכם אימון אישי - תבנית טופס דיגיטלי לחתימה | Formy",
+    "seo_description": "תבנית להסכם אימון אישי בעברית למאמנים אישיים ולסטודיו: חבילת אימונים, תשלום, מדיניות ביטול וחתימה דיגיטלית. שולחים בוואטסאפ ומקבלים PDF חתום בחינם.",
+    "questions": [
+      {
+        "question": "מה צריך לכלול הסכם אימון אישי?",
+        "answer": "הסכם אימון אישי כולל את פרטי המאמן/ת והמתאמן/ת, את סוג האימון ומיקומו, את מספר האימונים בחבילה ומשך כל מפגש, את תקופת ההסכם, את הסכום הכולל ואמצעי התשלום, את מדיניות הביטול וההקפאה ואת חתימות שני הצדדים. התבנית כוללת שדה לכל אחד מהסעיפים האלה, כך שאפשר להתחיל ממנה ולהתאים אותה לתנאים שלכם."
+      },
+      {
+        "question": "האם חובה להחתים מתאמן על הסכם בכתב?",
+        "answer": "הסכם בכתב אינו רק פורמליות: הוא מה שמאפשר להוכיח מה סוכם על מספר האימונים, המחיר ומדיניות הביטול. כשמוכרים חבילה מראש או גובים תשלום לתקופה, הסכם חתום מגן על שני הצדדים. התבנית נועדה להפוך את ההחתמה לפשוטה, אך אינה תחליף לבדיקת הדרישות החלות על העסק שלכם מול איש מקצוע."
+      },
+      {
+        "question": "איך קובעים מדיניות ביטול אימון?",
+        "answer": "נהוג לקבוע חלון הודעה מראש - לרוב 12 או 24 שעות - ולהגדיר מה קורה כשמבטלים אחריו, למשל שהאימון נחשב כנוצל. כדאי להתייחס גם להקפאת חבילה במקרה של מחלה, פציעה או מילואים. בתבנית יש שדה ייעודי לזמן ההודעה מראש ושדה פתוח לתנאים נוספים, כך שההסכמות האלה מתועדות בהסכם החתום."
+      },
+      {
+        "question": "אפשר להחתים את המתאמן דיגיטלית מהנייד?",
+        "answer": "כן. הטופס נפתח בדפדפן של הנייד, והמתאמן/ת חותם/ת באצבע ישירות על המסך. אפשר להפעיל סבב חתימות כך שגם המאמן/ת חותם/ת אחרי הלקוח, ובסיום שני הצדדים מקבלים PDF חתום במייל. אין צורך להתקין אפליקציה, לא אצלכם ולא אצל הלקוח."
+      },
+      {
+        "question": "מה ההבדל בין הסכם אימון להצהרת בריאות?",
+        "answer": "הסכם האימון מסדיר את התנאים המסחריים - כמה אימונים, באיזה מחיר, ומה מדיניות הביטול. הצהרת הבריאות עוסקת במצב הרפואי של המתאמן/ת וכוללת שאלון PAR-Q ואיש קשר לחירום. אלה שני מסמכים שונים שנהוג להחתים יחד בקליטת לקוח חדש, ויש ל-Formy תבנית לכל אחד מהם."
+      },
+      {
+        "question": "איך מחדשים הסכם אחת לתקופה?",
+        "answer": "שומרים קישור אחד קבוע לטופס ושולחים אותו שוב בכל תחילת תקופה - בוואטסאפ, במייל או בהודעה. כל חתימה נשמרת כהגשה נפרדת עם תאריך משלה, כך שאפשר לראות בדיוק על איזו תקופה כל לקוח חתם ומה סוכם בה, בלי להדפיס מחדש ובלי לנהל קלסר."
+      },
+      {
+        "question": "אפשר לגבות תשלום דרך הטופס?",
+        "answer": "הטופס מתעד את הסכום שסוכם, את אמצעי התשלום ואת מועדי התשלום כחלק מההסכם. Formy גם מאפשרת להוסיף שדה תשלום לטופס כשרוצים לגבות בפועל. חשוב להבדיל בין השניים: תיעוד ההסכמה על התשלום הוא חלק מההסכם, והגבייה עצמה היא הגדרה נפרדת שמפעילים לפי הצורך."
+      },
+      {
+        "question": "האם החתימה הדיגיטלית קבילה?",
+        "answer": "החתימה בטופס היא חתימה אלקטרונית רגילה, ולצידה נשמר תיעוד ראיות: מי חתם, מתי ומאיזה מכשיר, יחד עם אימות זהות במייל. לרוב ההסכמים בין מאמן/ת ללקוח זה מתאים. חתימה אלקטרונית מאושרת היא רמה נפרדת שמונפקת רק על ידי גורם מאשר מורשה, ואם נדרשת כזו יש להשלים אותה בנפרד."
+      }
+    ],
+    "structure": {
+      "color": "#0f766e",
+      "layout_rtl": true,
+      "title": "הסכם אימון אישי",
+      "description": "<p>מלאו את פרטי המאמן/ת והמתאמן/ת, את חבילת האימונים ואת תנאי התשלום. בסיום אפשר לחתום דיגיטלית ולשמור עותק חתום לשני הצדדים.</p>",
+      "re_fillable": false,
+      "use_captcha": false,
+      "redirect_url": null,
+      "submitted_text": "<p>תודה, הסכם האימון האישי נשמר. אפשר להוריד עותק חתום שלו כקובץ PDF.</p>",
+      "uppercase_labels": false,
+      "submit_button_text": "שמירת ההסכם וחתימה",
+      "re_fill_button_text": "מילוי הסכם נוסף",
+      "pdf_settings": {
+        "enabled": true,
+        "show_on_thank_you": true
+      },
+      "properties": [
+        {
+          "id": "personal-trainer-agreement-header",
+          "help": "",
+          "name": "פתיח הטופס",
+          "type": "nf-text",
+          "align": "right",
+          "width": "full",
+          "hidden": false,
+          "content": "<h1>הסכם אימון אישי</h1><p>טופס זה מרכז את תנאי ההתקשרות בין המאמן/ת למתאמן/ת: פרטי הצדדים, חבילת האימונים, התשלום ומדיניות הביטול. בסיום שני הצדדים חותמים דיגיטלית, ואפשר להוריד עותק חתום כקובץ PDF.</p>",
+          "required": false,
+          "placeholder": ""
+        },
+        {
+          "id": "personal-trainer-agreement-trainer-section",
+          "help": "",
+          "name": "כותרת פרטי המאמן",
+          "type": "nf-text",
+          "align": "right",
+          "width": "full",
+          "hidden": false,
+          "content": "<h2>פרטי המאמן/ת</h2>",
+          "required": false,
+          "placeholder": ""
+        },
+        {
+          "id": "personal-trainer-agreement-trainer-name",
+          "help": "",
+          "name": "שם המאמן/ת",
+          "type": "text",
+          "width": "1/2",
+          "hidden": false,
+          "required": true,
+          "multi_lines": false,
+          "placeholder": "שם פרטי ומשפחה או שם העסק",
+          "generates_uuid": false,
+          "max_char_limit": 250,
+          "hide_field_name": false,
+          "show_char_limit": false
+        },
+        {
+          "id": "personal-trainer-agreement-trainer-id",
+          "help": "",
+          "name": "מספר זהות / עוסק מורשה",
+          "type": "text",
+          "width": "1/2",
+          "hidden": false,
+          "required": true,
+          "multi_lines": false,
+          "placeholder": "לדוגמה: 012345678",
+          "generates_uuid": false,
+          "max_char_limit": 250,
+          "hide_field_name": false,
+          "show_char_limit": false
+        },
+        {
+          "id": "personal-trainer-agreement-trainer-phone",
+          "help": "",
+          "name": "טלפון המאמן/ת",
+          "type": "phone_number",
+          "width": "1/2",
+          "hidden": false,
+          "required": false,
+          "placeholder": "050-123-4567"
+        },
+        {
+          "id": "personal-trainer-agreement-trainer-email",
+          "help": "",
+          "name": "אימייל המאמן/ת",
+          "type": "email",
+          "width": "1/2",
+          "hidden": false,
+          "required": false,
+          "placeholder": "coach@example.co.il"
+        },
+        {
+          "id": "personal-trainer-agreement-client-section",
+          "help": "",
+          "name": "כותרת פרטי המתאמן",
+          "type": "nf-text",
+          "align": "right",
+          "width": "full",
+          "hidden": false,
+          "content": "<h2>פרטי המתאמן/ת</h2>",
+          "required": false,
+          "placeholder": ""
+        },
+        {
+          "id": "personal-trainer-agreement-client-name",
+          "help": "",
+          "name": "שם המתאמן/ת",
+          "type": "text",
+          "width": "1/2",
+          "hidden": false,
+          "required": true,
+          "multi_lines": false,
+          "placeholder": "שם פרטי ומשפחה",
+          "generates_uuid": false,
+          "max_char_limit": 250,
+          "hide_field_name": false,
+          "show_char_limit": false
+        },
+        {
+          "id": "personal-trainer-agreement-client-id",
+          "help": "",
+          "name": "מספר תעודת זהות",
+          "type": "text",
+          "width": "1/2",
+          "hidden": false,
+          "required": true,
+          "multi_lines": false,
+          "placeholder": "לדוגמה: 012345678",
+          "generates_uuid": false,
+          "max_char_limit": 250,
+          "hide_field_name": false,
+          "show_char_limit": false
+        },
+        {
+          "id": "personal-trainer-agreement-client-phone",
+          "help": "",
+          "name": "טלפון המתאמן/ת",
+          "type": "phone_number",
+          "width": "1/2",
+          "hidden": false,
+          "required": true,
+          "placeholder": "050-765-4321"
+        },
+        {
+          "id": "personal-trainer-agreement-client-email",
+          "help": "כתובת ליצירת קשר בנוגע לאימונים ולהסכם.",
+          "name": "אימייל המתאמן/ת",
+          "type": "email",
+          "width": "1/2",
+          "hidden": false,
+          "required": true,
+          "placeholder": "yael@example.co.il"
+        },
+        {
+          "id": "personal-trainer-agreement-client-dob",
+          "help": "",
+          "name": "תאריך לידה",
+          "type": "date",
+          "width": "1/2",
+          "hidden": false,
+          "required": false,
+          "with_time": false,
+          "placeholder": ""
+        },
+        {
+          "id": "personal-trainer-agreement-client-address",
+          "help": "",
+          "name": "כתובת המתאמן/ת",
+          "type": "text",
+          "width": "1/2",
+          "hidden": false,
+          "required": false,
+          "multi_lines": false,
+          "placeholder": "רחוב, מספר ועיר",
+          "generates_uuid": false,
+          "max_char_limit": 250,
+          "hide_field_name": false,
+          "show_char_limit": false
+        },
+        {
+          "id": "personal-trainer-agreement-emergency-name",
+          "help": "",
+          "name": "שם איש קשר לחירום",
+          "type": "text",
+          "width": "1/2",
+          "hidden": false,
+          "required": false,
+          "multi_lines": false,
+          "placeholder": "שם מלא של בן משפחה או מכר",
+          "generates_uuid": false,
+          "max_char_limit": 250,
+          "hide_field_name": false,
+          "show_char_limit": false
+        },
+        {
+          "id": "personal-trainer-agreement-emergency-phone",
+          "help": "מספר שאפשר להתקשר אליו במקרה חירום במהלך אימון.",
+          "name": "טלפון איש קשר לחירום",
+          "type": "phone_number",
+          "width": "1/2",
+          "hidden": false,
+          "required": false,
+          "placeholder": "050-111-2222"
+        },
+        {
+          "id": "personal-trainer-agreement-program-section",
+          "help": "",
+          "name": "כותרת חבילת האימונים",
+          "type": "nf-text",
+          "align": "right",
+          "width": "full",
+          "hidden": false,
+          "content": "<h2>חבילת האימונים</h2>",
+          "required": false,
+          "placeholder": ""
+        },
+        {
+          "id": "personal-trainer-agreement-training-type",
+          "help": "",
+          "name": "סוג האימון",
+          "type": "select",
+          "width": "1/2",
+          "hidden": false,
+          "select": {
+            "options": [
+              {
+                "id": "personal",
+                "name": "אימון אישי"
+              },
+              {
+                "id": "duo",
+                "name": "אימון זוגי"
+              },
+              {
+                "id": "small-group",
+                "name": "אימון קבוצתי קטן"
+              },
+              {
+                "id": "online",
+                "name": "אימון אונליין"
+              },
+              {
+                "id": "functional",
+                "name": "אימון פונקציונלי"
+              },
+              {
+                "id": "rehab",
+                "name": "אימון שיקומי"
+              },
+              {
+                "id": "nutrition",
+                "name": "ליווי תזונתי ואימון"
+              }
+            ]
+          },
+          "required": true,
+          "placeholder": "",
+          "without_dropdown": false
+        },
+        {
+          "id": "personal-trainer-agreement-training-location",
+          "help": "",
+          "name": "מיקום האימונים",
+          "type": "text",
+          "width": "1/2",
+          "hidden": false,
+          "required": false,
+          "multi_lines": false,
+          "placeholder": "סטודיו, חדר כושר, בית הלקוח או פארק",
+          "generates_uuid": false,
+          "max_char_limit": 250,
+          "hide_field_name": false,
+          "show_char_limit": false
+        },
+        {
+          "id": "personal-trainer-agreement-sessions-count",
+          "help": "מספר המפגשים שנכללים בהסכם זה.",
+          "name": "מספר האימונים בחבילה",
+          "type": "number",
+          "width": "1/2",
+          "hidden": false,
+          "required": true,
+          "placeholder": "למשל: 12"
+        },
+        {
+          "id": "personal-trainer-agreement-session-duration",
+          "help": "",
+          "name": "משך האימון",
+          "type": "select",
+          "width": "1/2",
+          "hidden": false,
+          "select": {
+            "options": [
+              {
+                "id": "30",
+                "name": "30 דקות"
+              },
+              {
+                "id": "45",
+                "name": "45 דקות"
+              },
+              {
+                "id": "60",
+                "name": "60 דקות"
+              },
+              {
+                "id": "90",
+                "name": "90 דקות"
+              }
+            ]
+          },
+          "required": true,
+          "placeholder": "",
+          "without_dropdown": false
+        },
+        {
+          "id": "personal-trainer-agreement-sessions-per-week",
+          "help": "כמה אימונים בשבוע סוכמו.",
+          "name": "תדירות שבועית",
+          "type": "number",
+          "width": "1/2",
+          "hidden": false,
+          "required": false,
+          "placeholder": "למשל: 2"
+        },
+        {
+          "id": "personal-trainer-agreement-start-date",
+          "help": "",
+          "name": "תאריך תחילת התקופה",
+          "type": "date",
+          "width": "1/2",
+          "hidden": false,
+          "required": true,
+          "with_time": false,
+          "placeholder": ""
+        },
+        {
+          "id": "personal-trainer-agreement-end-date",
+          "help": "סוף התקופה שההסכם הזה מכסה. בסיומה מחתימים על הסכם חדש.",
+          "name": "תאריך סיום התקופה",
+          "type": "date",
+          "width": "1/2",
+          "hidden": false,
+          "required": false,
+          "with_time": false,
+          "placeholder": ""
+        },
+        {
+          "id": "personal-trainer-agreement-payment-section",
+          "help": "",
+          "name": "כותרת תשלום",
+          "type": "nf-text",
+          "align": "right",
+          "width": "full",
+          "hidden": false,
+          "content": "<h2>תשלום</h2>",
+          "required": false,
+          "placeholder": ""
+        },
+        {
+          "id": "personal-trainer-agreement-total-price",
+          "help": "",
+          "name": "סכום כולל לתקופה (₪)",
+          "type": "number",
+          "width": "1/2",
+          "hidden": false,
+          "required": true,
+          "placeholder": "למשל: 1800"
+        },
+        {
+          "id": "personal-trainer-agreement-price-per-session",
+          "help": "רלוונטי גם לחישוב אימון שנרכש מחוץ לחבילה.",
+          "name": "מחיר לאימון בודד (₪)",
+          "type": "number",
+          "width": "1/2",
+          "hidden": false,
+          "required": false,
+          "placeholder": "למשל: 150"
+        },
+        {
+          "id": "personal-trainer-agreement-payment-method",
+          "help": "",
+          "name": "אמצעי תשלום",
+          "type": "select",
+          "width": "1/2",
+          "hidden": false,
+          "select": {
+            "options": [
+              {
+                "id": "bank-transfer",
+                "name": "העברה בנקאית"
+              },
+              {
+                "id": "bit",
+                "name": "ביט / פייבוקס"
+              },
+              {
+                "id": "credit-card",
+                "name": "כרטיס אשראי"
+              },
+              {
+                "id": "standing-order",
+                "name": "הוראת קבע"
+              },
+              {
+                "id": "cash",
+                "name": "מזומן"
+              },
+              {
+                "id": "check",
+                "name": "המחאה"
+              }
+            ]
+          },
+          "required": true,
+          "placeholder": "",
+          "without_dropdown": false
+        },
+        {
+          "id": "personal-trainer-agreement-payment-schedule",
+          "help": "",
+          "name": "מועדי תשלום",
+          "type": "select",
+          "width": "1/2",
+          "hidden": false,
+          "select": {
+            "options": [
+              {
+                "id": "upfront",
+                "name": "תשלום מראש לכל התקופה"
+              },
+              {
+                "id": "monthly",
+                "name": "תשלום חודשי"
+              },
+              {
+                "id": "per-session",
+                "name": "תשלום לפי מפגש"
+              },
+              {
+                "id": "installments",
+                "name": "פריסה לתשלומים"
+              }
+            ]
+          },
+          "required": true,
+          "placeholder": "",
+          "without_dropdown": false
+        },
+        {
+          "id": "personal-trainer-agreement-terms-section",
+          "help": "",
+          "name": "כותרת תנאים ומדיניות ביטול",
+          "type": "nf-text",
+          "align": "right",
+          "width": "full",
+          "hidden": false,
+          "content": "<h2>תנאים ומדיניות ביטול</h2><p>סעיפי ההתקשרות שסוכמו בין הצדדים. מומלץ לעבור עליהם יחד לפני החתימה.</p>",
+          "required": false,
+          "placeholder": ""
+        },
+        {
+          "id": "personal-trainer-agreement-cancellation-notice",
+          "help": "אימון שבוטל באיחור עשוי להיחשב כאימון שנוצל, לפי המוסכם.",
+          "name": "זמן הודעה מראש לביטול אימון",
+          "type": "select",
+          "width": "1/2",
+          "hidden": false,
+          "select": {
+            "options": [
+              {
+                "id": "12h",
+                "name": "12 שעות מראש"
+              },
+              {
+                "id": "24h",
+                "name": "24 שעות מראש"
+              },
+              {
+                "id": "48h",
+                "name": "48 שעות מראש"
+              },
+              {
+                "id": "none",
+                "name": "ללא דרישת הודעה מראש"
+              }
+            ]
+          },
+          "required": false,
+          "placeholder": "",
+          "without_dropdown": false
+        },
+        {
+          "id": "personal-trainer-agreement-expiry-policy",
+          "help": "",
+          "name": "תוקף החבילה",
+          "type": "select",
+          "width": "1/2",
+          "hidden": false,
+          "select": {
+            "options": [
+              {
+                "id": "period",
+                "name": "עד תום התקופה שצוינה"
+              },
+              {
+                "id": "3m",
+                "name": "שלושה חודשים מיום הרכישה"
+              },
+              {
+                "id": "6m",
+                "name": "שישה חודשים מיום הרכישה"
+              },
+              {
+                "id": "12m",
+                "name": "שנה מיום הרכישה"
+              },
+              {
+                "id": "no-expiry",
+                "name": "ללא הגבלת זמן"
+              }
+            ]
+          },
+          "required": false,
+          "placeholder": "",
+          "without_dropdown": false
+        },
+        {
+          "id": "personal-trainer-agreement-additional-terms",
+          "help": "למשל: הקפאת חבילה בעת מילואים או מחלה, השלמת אימונים שבוטלו, שינוי מחיר בתקופה הבאה.",
+          "name": "תנאים נוספים שסוכמו",
+          "type": "text",
+          "width": "full",
+          "hidden": false,
+          "required": false,
+          "multi_lines": true,
+          "placeholder": "פרטו כל הסכמה נוספת בין הצדדים",
+          "generates_uuid": false,
+          "max_char_limit": 2000,
+          "hide_field_name": false,
+          "show_char_limit": false
+        },
+        {
+          "id": "personal-trainer-agreement-consent-terms",
+          "help": "",
+          "name": "קראתי את תנאי ההסכם ומדיניות הביטול ואני מסכים/ה להם",
+          "type": "checkbox",
+          "width": "full",
+          "hidden": false,
+          "required": true,
+          "placeholder": ""
+        },
+        {
+          "id": "personal-trainer-agreement-consent-health",
+          "help": "מומלץ להחתים בנוסף על טופס הצהרת בריאות ייעודי.",
+          "name": "אני מצהיר/ה שמילאתי הצהרת בריאות ושאין מניעה רפואית הידועה לי לביצוע אימון גופני",
+          "type": "checkbox",
+          "width": "full",
+          "hidden": false,
+          "required": true,
+          "placeholder": ""
+        },
+        {
+          "id": "personal-trainer-agreement-consent-media",
+          "help": "לא חובה. סמנו רק אם המתאמן/ת הסכים/ה במפורש.",
+          "name": "אני מאשר/ת שימוש בתמונות ובסרטונים מהאימונים לצרכי שיווק",
+          "type": "checkbox",
+          "width": "full",
+          "hidden": false,
+          "required": false,
+          "placeholder": ""
+        },
+        {
+          "id": "personal-trainer-agreement-attachments",
+          "help": "אפשר לצרף הצהרת בריאות, אישור רופא או נספח שסוכם.",
+          "name": "מסמכים מצורפים",
+          "type": "files",
+          "width": "full",
+          "hidden": false,
+          "required": false,
+          "placeholder": null
+        },
+        {
+          "id": "personal-trainer-agreement-signature-section",
+          "help": "",
+          "name": "כותרת חתימות",
+          "type": "nf-text",
+          "align": "right",
+          "width": "full",
+          "hidden": false,
+          "content": "<h2>חתימות הצדדים</h2><p>החתימה מאשרת את כל תנאי ההסכם שפורטו לעיל.</p>",
+          "required": false,
+          "placeholder": ""
+        },
+        {
+          "id": "personal-trainer-agreement-client-signature",
+          "help": "חתימה דיגיטלית של המתאמן/ת כאישור לתנאי ההסכם.",
+          "name": "חתימת המתאמן/ת",
+          "type": "signature",
+          "width": "1/2",
+          "hidden": false,
+          "required": true,
+          "placeholder": null
+        },
+        {
+          "id": "personal-trainer-agreement-trainer-signature",
+          "help": "חתימת המאמן/ת כצד להסכם.",
+          "name": "חתימת המאמן/ת",
+          "type": "signature",
+          "width": "1/2",
+          "hidden": false,
+          "required": false,
+          "placeholder": null
+        },
+        {
+          "id": "personal-trainer-agreement-signature-date",
+          "help": "",
+          "name": "תאריך החתימה",
+          "type": "date",
+          "width": "1/2",
+          "hidden": false,
+          "required": true,
+          "with_time": false,
+          "placeholder": ""
+        }
+      ]
+    }
+  },
+  "fallback": {
+    "id": "fallback-personal-trainer-agreement-form-template",
+    "slug": "personal-trainer-agreement-form-template",
+    "name": "תבנית להסכם אימון אישי",
+    "short_description": "הסכם אימון אישי דיגיטלי בעברית: פרטי המאמן והמתאמן, חבילת אימונים, תשלום, מדיניות ביטול וחתימה דיגיטלית של שני הצדדים - בטופס אחד שממלאים מהנייד.",
+    "description": "<h1>הסכם אימון אישי</h1><p>התבנית הזו הופכת את חוזה האימון האישי שמודפס ונחתם על הדלפק לטופס דיגיטלי אחד שהמתאמן/ת ממלא/ת וחותם/ת עליו מהנייד. במקום דף שנחתם בחיפזון לפני האימון הראשון, נדחס לקלסר ולא נמצא כשצריך לברר מה בדיוק סוכם, כל מתאמן/ת מקבל/ת קישור, ממלא/ת את הפרטים, מאשר/ת את מדיניות הביטול וחותם/ת דיגיטלית - והמאמן/ת מקבל/ת הסכם חתום, מתוארך ושמור לכל לקוח.</p><h2>מה כולל הסכם אימון אישי</h2><p>הסכם אימון אישי מסדיר את ההתקשרות בין המאמן/ת למתאמן/ת ומגדיר בדיוק מה נרכש. הוא כולל את פרטי שני הצדדים, את סוג האימון ומיקומו, את מספר האימונים בחבילה ואת משך כל מפגש, את תקופת ההסכם, את הסכום הכולל ואמצעי התשלום, ואת מדיניות הביטול וההקפאה. ככל שהסעיפים האלה ברורים וחתומים מראש, כך פוחת הסיכוי לוויכוח על אימון שבוטל, על חבילה שפגה או על מחיר שסוכם בעל פה.</p><h2>מדיניות ביטול - הסעיף שהכי כדאי לחדד</h2><p>רוב אי-ההסכמות בין מאמנים למתאמנים מתחילות באימון שבוטל ברגע האחרון. לכן כדאי לקבוע מראש כמה שעות מראש צריך להודיע על ביטול, מה קורה כשמבטלים באיחור, והאם אפשר להקפיא חבילה במקרה של מחלה, פציעה או מילואים. בתבנית יש שדות ייעודיים לכל אחת מההחלטות האלה, כך שהן מתועדות בהסכם החתום ולא נשארות בגדר הבנה כללית.</p><h2>למי התבנית מתאימה</h2><p>התבנית מתאימה למאמנים אישיים עצמאיים, לסטודיו לאימוני כושר, למאמני כושר בחדרי כושר, למאמני פילאטיס ויוגה, למאמני ריצה וטריאתלון, לפיזיותרפיסטים ומאמני שיקום ולמלווים תזונתיים שמוכרים חבילות ליווי. היא שימושית במיוחד כשמוכרים חבילה של כמה אימונים מראש, או כשמחדשים התקשרות אחת לתקופה מול אותם לקוחות.</p><h2>החתמה אחת לתקופה, בלי לרדוף אחרי טפסים</h2><p>מאמן/ת שמחדש/ת חבילות אחת לחודש או אחת לרבעון מחתים/ה שוב ושוב את אותם לקוחות. עם טופס דיגיטלי אפשר לשמור קישור אחד קבוע ולשלוח אותו בוואטסאפ בכל תחילת תקופה, במקום להדפיס מחדש. כל חתימה נשמרת בנפרד עם תאריך, כך שאפשר לראות בדיוק מי חתם על איזו תקופה ומה סוכם בה.</p><h2>הצהרת בריאות לצד ההסכם</h2><p>הסכם אימון עוסק בתנאים המסחריים, ולא מחליף בירור בריאותי. נהוג להחתים מתאמן/ת חדש/ה גם על <a href=\"/templates/gym-health-declaration-form-template\">הצהרת בריאות למתאמן</a> הכוללת שאלון PAR-Q ואיש קשר לחירום, ולהפנות לאישור רופא כשצריך. אפשר לשלוח את שני הטפסים באותו רגע ולשמור את שניהם תחת אותו לקוח.</p><h2>למה כדאי לבנות את ההסכם ב-Formy</h2><p>עם Formy אפשר להעתיק את התבנית בתוך דקות, להתאים את הסעיפים, המחירים והמיתוג שלכם, ולפרסם הסכם שנוח לחתימה מהנייד. אפשר להוסיף <a href=\"/features/digital-signature\">שדה חתימה דיגיטלית</a>, להפעיל <a href=\"/features/send-for-signature\">סבב חתימות</a> כך שגם המאמן/ת חותם/ת אחרי הלקוח, ולהפיק <a href=\"/features/pdf-export\">PDF חתום</a> שנשלח אוטומטית לשני הצדדים. לעומק הנושא ראו את <a href=\"/solutions/fitness-forms\">פתרון הטפסים לעולם הכושר</a> ואת <a href=\"/features/digital-signature\">פתרון החתימה הדיגיטלית</a>.</p><h2>חשוב לדעת</h2><p>Formy מספקת כלי ליצירת טפסים, וההסכם הזה הוא תבנית לדוגמה בלבד ואינו ייעוץ משפטי. לפני שימוש תפעולי יש לוודא שהסעיפים, מדיניות הביטול ותנאי התשלום תואמים את הדין החל ואת אופי ההתקשרות שלכם, ובמקרה הצורך להיוועץ בעורך/ת דין.</p>",
+    "image_url": "/img/templates/photo-1534438327276-14e5300c3a48.jpg",
+    "cover_image_url": null,
+    "types": [
+      "legal_forms",
+      "registration_forms",
+      "membership_forms"
+    ],
+    "industries": [
+      "sports_forms"
+    ],
+    "related_templates": [
+      "gym-health-declaration-form-template",
+      "client-inquiry-service-request-form-template",
+      "price-quote-form-template",
+      "customer-onboarding-form-template",
+      "session-booking-and-payment-form-template"
+    ],
+    "questions": [
+      {
+        "question": "מה צריך לכלול הסכם אימון אישי?",
+        "answer": "הסכם אימון אישי כולל את פרטי המאמן/ת והמתאמן/ת, את סוג האימון ומיקומו, את מספר האימונים בחבילה ומשך כל מפגש, את תקופת ההסכם, את הסכום הכולל ואמצעי התשלום, את מדיניות הביטול וההקפאה ואת חתימות שני הצדדים. התבנית כוללת שדה לכל אחד מהסעיפים האלה, כך שאפשר להתחיל ממנה ולהתאים אותה לתנאים שלכם."
+      },
+      {
+        "question": "האם חובה להחתים מתאמן על הסכם בכתב?",
+        "answer": "הסכם בכתב אינו רק פורמליות: הוא מה שמאפשר להוכיח מה סוכם על מספר האימונים, המחיר ומדיניות הביטול. כשמוכרים חבילה מראש או גובים תשלום לתקופה, הסכם חתום מגן על שני הצדדים. התבנית נועדה להפוך את ההחתמה לפשוטה, אך אינה תחליף לבדיקת הדרישות החלות על העסק שלכם מול איש מקצוע."
+      },
+      {
+        "question": "איך קובעים מדיניות ביטול אימון?",
+        "answer": "נהוג לקבוע חלון הודעה מראש - לרוב 12 או 24 שעות - ולהגדיר מה קורה כשמבטלים אחריו, למשל שהאימון נחשב כנוצל. כדאי להתייחס גם להקפאת חבילה במקרה של מחלה, פציעה או מילואים. בתבנית יש שדה ייעודי לזמן ההודעה מראש ושדה פתוח לתנאים נוספים, כך שההסכמות האלה מתועדות בהסכם החתום."
+      },
+      {
+        "question": "אפשר להחתים את המתאמן דיגיטלית מהנייד?",
+        "answer": "כן. הטופס נפתח בדפדפן של הנייד, והמתאמן/ת חותם/ת באצבע ישירות על המסך. אפשר להפעיל סבב חתימות כך שגם המאמן/ת חותם/ת אחרי הלקוח, ובסיום שני הצדדים מקבלים PDF חתום במייל. אין צורך להתקין אפליקציה, לא אצלכם ולא אצל הלקוח."
+      },
+      {
+        "question": "מה ההבדל בין הסכם אימון להצהרת בריאות?",
+        "answer": "הסכם האימון מסדיר את התנאים המסחריים - כמה אימונים, באיזה מחיר, ומה מדיניות הביטול. הצהרת הבריאות עוסקת במצב הרפואי של המתאמן/ת וכוללת שאלון PAR-Q ואיש קשר לחירום. אלה שני מסמכים שונים שנהוג להחתים יחד בקליטת לקוח חדש, ויש ל-Formy תבנית לכל אחד מהם."
+      },
+      {
+        "question": "איך מחדשים הסכם אחת לתקופה?",
+        "answer": "שומרים קישור אחד קבוע לטופס ושולחים אותו שוב בכל תחילת תקופה - בוואטסאפ, במייל או בהודעה. כל חתימה נשמרת כהגשה נפרדת עם תאריך משלה, כך שאפשר לראות בדיוק על איזו תקופה כל לקוח חתם ומה סוכם בה, בלי להדפיס מחדש ובלי לנהל קלסר."
+      },
+      {
+        "question": "אפשר לגבות תשלום דרך הטופס?",
+        "answer": "הטופס מתעד את הסכום שסוכם, את אמצעי התשלום ואת מועדי התשלום כחלק מההסכם. Formy גם מאפשרת להוסיף שדה תשלום לטופס כשרוצים לגבות בפועל. חשוב להבדיל בין השניים: תיעוד ההסכמה על התשלום הוא חלק מההסכם, והגבייה עצמה היא הגדרה נפרדת שמפעילים לפי הצורך."
+      },
+      {
+        "question": "האם החתימה הדיגיטלית קבילה?",
+        "answer": "החתימה בטופס היא חתימה אלקטרונית רגילה, ולצידה נשמר תיעוד ראיות: מי חתם, מתי ומאיזה מכשיר, יחד עם אימות זהות במייל. לרוב ההסכמים בין מאמן/ת ללקוח זה מתאים. חתימה אלקטרונית מאושרת היא רמה נפרדת שמונפקת רק על ידי גורם מאשר מורשה, ואם נדרשת כזו יש להשלים אותה בנפרד."
+      }
+    ],
+    "structure": {
+      "color": "#0f766e",
+      "layout_rtl": true,
+      "title": "הסכם אימון אישי",
+      "description": "<p>מלאו את פרטי המאמן/ת והמתאמן/ת, את חבילת האימונים ואת תנאי התשלום. בסיום אפשר לחתום דיגיטלית ולשמור עותק חתום לשני הצדדים.</p>",
+      "re_fillable": false,
+      "use_captcha": false,
+      "redirect_url": null,
+      "submitted_text": "<p>תודה. הסכם האימון האישי נשמר בהצלחה, ושני הצדדים מקבלים עותק חתום ומתועד.</p>",
+      "uppercase_labels": false,
+      "submit_button_text": "שמירת ההסכם וחתימה",
+      "re_fill_button_text": "מילוי הסכם נוסף",
+      "properties": [
+        {
+          "id": "personal-trainer-agreement-header",
+          "help": "",
+          "name": "פתיח הטופס",
+          "type": "nf-text",
+          "align": "right",
+          "width": "full",
+          "hidden": false,
+          "content": "<h1>הסכם אימון אישי</h1><p>טופס זה מרכז את תנאי ההתקשרות בין המאמן/ת למתאמן/ת: פרטי הצדדים, חבילת האימונים, התשלום ומדיניות הביטול. בסיום שני הצדדים חותמים דיגיטלית ומקבלים עותק שמור.</p>",
+          "required": false,
+          "placeholder": ""
+        },
+        {
+          "id": "personal-trainer-agreement-trainer-section",
+          "help": "",
+          "name": "כותרת פרטי המאמן",
+          "type": "nf-text",
+          "align": "right",
+          "width": "full",
+          "hidden": false,
+          "content": "<h2>פרטי המאמן/ת</h2>",
+          "required": false,
+          "placeholder": ""
+        },
+        {
+          "id": "personal-trainer-agreement-trainer-name",
+          "help": "",
+          "name": "שם המאמן/ת",
+          "type": "text",
+          "width": "1/2",
+          "hidden": false,
+          "required": true,
+          "multi_lines": false,
+          "placeholder": "שם פרטי ומשפחה או שם העסק",
+          "generates_uuid": false,
+          "max_char_limit": 250,
+          "hide_field_name": false,
+          "show_char_limit": false
+        },
+        {
+          "id": "personal-trainer-agreement-trainer-id",
+          "help": "",
+          "name": "מספר זהות / עוסק מורשה",
+          "type": "text",
+          "width": "1/2",
+          "hidden": false,
+          "required": true,
+          "multi_lines": false,
+          "placeholder": "לדוגמה: 012345678",
+          "generates_uuid": false,
+          "max_char_limit": 250,
+          "hide_field_name": false,
+          "show_char_limit": false
+        },
+        {
+          "id": "personal-trainer-agreement-trainer-phone",
+          "help": "",
+          "name": "טלפון המאמן/ת",
+          "type": "phone_number",
+          "width": "1/2",
+          "hidden": false,
+          "required": false,
+          "placeholder": "050-123-4567"
+        },
+        {
+          "id": "personal-trainer-agreement-trainer-email",
+          "help": "",
+          "name": "אימייל המאמן/ת",
+          "type": "email",
+          "width": "1/2",
+          "hidden": false,
+          "required": false,
+          "placeholder": "coach@example.co.il"
+        },
+        {
+          "id": "personal-trainer-agreement-client-section",
+          "help": "",
+          "name": "כותרת פרטי המתאמן",
+          "type": "nf-text",
+          "align": "right",
+          "width": "full",
+          "hidden": false,
+          "content": "<h2>פרטי המתאמן/ת</h2>",
+          "required": false,
+          "placeholder": ""
+        },
+        {
+          "id": "personal-trainer-agreement-client-name",
+          "help": "",
+          "name": "שם המתאמן/ת",
+          "type": "text",
+          "width": "1/2",
+          "hidden": false,
+          "required": true,
+          "multi_lines": false,
+          "placeholder": "שם פרטי ומשפחה",
+          "generates_uuid": false,
+          "max_char_limit": 250,
+          "hide_field_name": false,
+          "show_char_limit": false
+        },
+        {
+          "id": "personal-trainer-agreement-client-id",
+          "help": "",
+          "name": "מספר תעודת זהות",
+          "type": "text",
+          "width": "1/2",
+          "hidden": false,
+          "required": true,
+          "multi_lines": false,
+          "placeholder": "לדוגמה: 012345678",
+          "generates_uuid": false,
+          "max_char_limit": 250,
+          "hide_field_name": false,
+          "show_char_limit": false
+        },
+        {
+          "id": "personal-trainer-agreement-client-phone",
+          "help": "",
+          "name": "טלפון המתאמן/ת",
+          "type": "phone_number",
+          "width": "1/2",
+          "hidden": false,
+          "required": true,
+          "placeholder": "050-765-4321"
+        },
+        {
+          "id": "personal-trainer-agreement-client-email",
+          "help": "כתובת ליצירת קשר בנוגע לאימונים ולהסכם.",
+          "name": "אימייל המתאמן/ת",
+          "type": "email",
+          "width": "1/2",
+          "hidden": false,
+          "required": true,
+          "placeholder": "yael@example.co.il"
+        },
+        {
+          "id": "personal-trainer-agreement-client-dob",
+          "help": "",
+          "name": "תאריך לידה",
+          "type": "date",
+          "width": "1/2",
+          "hidden": false,
+          "required": false,
+          "with_time": false,
+          "placeholder": ""
+        },
+        {
+          "id": "personal-trainer-agreement-client-address",
+          "help": "",
+          "name": "כתובת המתאמן/ת",
+          "type": "text",
+          "width": "1/2",
+          "hidden": false,
+          "required": false,
+          "multi_lines": false,
+          "placeholder": "רחוב, מספר ועיר",
+          "generates_uuid": false,
+          "max_char_limit": 250,
+          "hide_field_name": false,
+          "show_char_limit": false
+        },
+        {
+          "id": "personal-trainer-agreement-emergency-name",
+          "help": "",
+          "name": "שם איש קשר לחירום",
+          "type": "text",
+          "width": "1/2",
+          "hidden": false,
+          "required": false,
+          "multi_lines": false,
+          "placeholder": "שם מלא של בן משפחה או מכר",
+          "generates_uuid": false,
+          "max_char_limit": 250,
+          "hide_field_name": false,
+          "show_char_limit": false
+        },
+        {
+          "id": "personal-trainer-agreement-emergency-phone",
+          "help": "מספר שאפשר להתקשר אליו במקרה חירום במהלך אימון.",
+          "name": "טלפון איש קשר לחירום",
+          "type": "phone_number",
+          "width": "1/2",
+          "hidden": false,
+          "required": false,
+          "placeholder": "050-111-2222"
+        },
+        {
+          "id": "personal-trainer-agreement-program-section",
+          "help": "",
+          "name": "כותרת חבילת האימונים",
+          "type": "nf-text",
+          "align": "right",
+          "width": "full",
+          "hidden": false,
+          "content": "<h2>חבילת האימונים</h2>",
+          "required": false,
+          "placeholder": ""
+        },
+        {
+          "id": "personal-trainer-agreement-training-type",
+          "help": "",
+          "name": "סוג האימון",
+          "type": "select",
+          "width": "1/2",
+          "hidden": false,
+          "select": {
+            "options": [
+              {
+                "id": "personal",
+                "name": "אימון אישי"
+              },
+              {
+                "id": "duo",
+                "name": "אימון זוגי"
+              },
+              {
+                "id": "small-group",
+                "name": "אימון קבוצתי קטן"
+              },
+              {
+                "id": "online",
+                "name": "אימון אונליין"
+              },
+              {
+                "id": "functional",
+                "name": "אימון פונקציונלי"
+              },
+              {
+                "id": "rehab",
+                "name": "אימון שיקומי"
+              },
+              {
+                "id": "nutrition",
+                "name": "ליווי תזונתי ואימון"
+              }
+            ]
+          },
+          "required": true,
+          "placeholder": "",
+          "without_dropdown": false
+        },
+        {
+          "id": "personal-trainer-agreement-training-location",
+          "help": "",
+          "name": "מיקום האימונים",
+          "type": "text",
+          "width": "1/2",
+          "hidden": false,
+          "required": false,
+          "multi_lines": false,
+          "placeholder": "סטודיו, חדר כושר, בית הלקוח או פארק",
+          "generates_uuid": false,
+          "max_char_limit": 250,
+          "hide_field_name": false,
+          "show_char_limit": false
+        },
+        {
+          "id": "personal-trainer-agreement-sessions-count",
+          "help": "מספר המפגשים שנכללים בהסכם זה.",
+          "name": "מספר האימונים בחבילה",
+          "type": "number",
+          "width": "1/2",
+          "hidden": false,
+          "required": true,
+          "placeholder": "למשל: 12"
+        },
+        {
+          "id": "personal-trainer-agreement-session-duration",
+          "help": "",
+          "name": "משך האימון",
+          "type": "select",
+          "width": "1/2",
+          "hidden": false,
+          "select": {
+            "options": [
+              {
+                "id": "30",
+                "name": "30 דקות"
+              },
+              {
+                "id": "45",
+                "name": "45 דקות"
+              },
+              {
+                "id": "60",
+                "name": "60 דקות"
+              },
+              {
+                "id": "90",
+                "name": "90 דקות"
+              }
+            ]
+          },
+          "required": true,
+          "placeholder": "",
+          "without_dropdown": false
+        },
+        {
+          "id": "personal-trainer-agreement-sessions-per-week",
+          "help": "כמה אימונים בשבוע סוכמו.",
+          "name": "תדירות שבועית",
+          "type": "number",
+          "width": "1/2",
+          "hidden": false,
+          "required": false,
+          "placeholder": "למשל: 2"
+        },
+        {
+          "id": "personal-trainer-agreement-start-date",
+          "help": "",
+          "name": "תאריך תחילת התקופה",
+          "type": "date",
+          "width": "1/2",
+          "hidden": false,
+          "required": true,
+          "with_time": false,
+          "placeholder": ""
+        },
+        {
+          "id": "personal-trainer-agreement-end-date",
+          "help": "סוף התקופה שההסכם הזה מכסה. בסיומה מחתימים על הסכם חדש.",
+          "name": "תאריך סיום התקופה",
+          "type": "date",
+          "width": "1/2",
+          "hidden": false,
+          "required": false,
+          "with_time": false,
+          "placeholder": ""
+        },
+        {
+          "id": "personal-trainer-agreement-payment-section",
+          "help": "",
+          "name": "כותרת תשלום",
+          "type": "nf-text",
+          "align": "right",
+          "width": "full",
+          "hidden": false,
+          "content": "<h2>תשלום</h2>",
+          "required": false,
+          "placeholder": ""
+        },
+        {
+          "id": "personal-trainer-agreement-total-price",
+          "help": "",
+          "name": "סכום כולל לתקופה (₪)",
+          "type": "number",
+          "width": "1/2",
+          "hidden": false,
+          "required": true,
+          "placeholder": "למשל: 1800"
+        },
+        {
+          "id": "personal-trainer-agreement-price-per-session",
+          "help": "רלוונטי גם לחישוב אימון שנרכש מחוץ לחבילה.",
+          "name": "מחיר לאימון בודד (₪)",
+          "type": "number",
+          "width": "1/2",
+          "hidden": false,
+          "required": false,
+          "placeholder": "למשל: 150"
+        },
+        {
+          "id": "personal-trainer-agreement-payment-method",
+          "help": "",
+          "name": "אמצעי תשלום",
+          "type": "select",
+          "width": "1/2",
+          "hidden": false,
+          "select": {
+            "options": [
+              {
+                "id": "bank-transfer",
+                "name": "העברה בנקאית"
+              },
+              {
+                "id": "bit",
+                "name": "ביט / פייבוקס"
+              },
+              {
+                "id": "credit-card",
+                "name": "כרטיס אשראי"
+              },
+              {
+                "id": "standing-order",
+                "name": "הוראת קבע"
+              },
+              {
+                "id": "cash",
+                "name": "מזומן"
+              },
+              {
+                "id": "check",
+                "name": "המחאה"
+              }
+            ]
+          },
+          "required": true,
+          "placeholder": "",
+          "without_dropdown": false
+        },
+        {
+          "id": "personal-trainer-agreement-payment-schedule",
+          "help": "",
+          "name": "מועדי תשלום",
+          "type": "select",
+          "width": "1/2",
+          "hidden": false,
+          "select": {
+            "options": [
+              {
+                "id": "upfront",
+                "name": "תשלום מראש לכל התקופה"
+              },
+              {
+                "id": "monthly",
+                "name": "תשלום חודשי"
+              },
+              {
+                "id": "per-session",
+                "name": "תשלום לפי מפגש"
+              },
+              {
+                "id": "installments",
+                "name": "פריסה לתשלומים"
+              }
+            ]
+          },
+          "required": true,
+          "placeholder": "",
+          "without_dropdown": false
+        },
+        {
+          "id": "personal-trainer-agreement-terms-section",
+          "help": "",
+          "name": "כותרת תנאים ומדיניות ביטול",
+          "type": "nf-text",
+          "align": "right",
+          "width": "full",
+          "hidden": false,
+          "content": "<h2>תנאים ומדיניות ביטול</h2><p>סעיפי ההתקשרות שסוכמו בין הצדדים. מומלץ לעבור עליהם יחד לפני החתימה.</p>",
+          "required": false,
+          "placeholder": ""
+        },
+        {
+          "id": "personal-trainer-agreement-cancellation-notice",
+          "help": "אימון שבוטל באיחור עשוי להיחשב כאימון שנוצל, לפי המוסכם.",
+          "name": "זמן הודעה מראש לביטול אימון",
+          "type": "select",
+          "width": "1/2",
+          "hidden": false,
+          "select": {
+            "options": [
+              {
+                "id": "12h",
+                "name": "12 שעות מראש"
+              },
+              {
+                "id": "24h",
+                "name": "24 שעות מראש"
+              },
+              {
+                "id": "48h",
+                "name": "48 שעות מראש"
+              },
+              {
+                "id": "none",
+                "name": "ללא דרישת הודעה מראש"
+              }
+            ]
+          },
+          "required": false,
+          "placeholder": "",
+          "without_dropdown": false
+        },
+        {
+          "id": "personal-trainer-agreement-expiry-policy",
+          "help": "",
+          "name": "תוקף החבילה",
+          "type": "select",
+          "width": "1/2",
+          "hidden": false,
+          "select": {
+            "options": [
+              {
+                "id": "period",
+                "name": "עד תום התקופה שצוינה"
+              },
+              {
+                "id": "3m",
+                "name": "שלושה חודשים מיום הרכישה"
+              },
+              {
+                "id": "6m",
+                "name": "שישה חודשים מיום הרכישה"
+              },
+              {
+                "id": "12m",
+                "name": "שנה מיום הרכישה"
+              },
+              {
+                "id": "no-expiry",
+                "name": "ללא הגבלת זמן"
+              }
+            ]
+          },
+          "required": false,
+          "placeholder": "",
+          "without_dropdown": false
+        },
+        {
+          "id": "personal-trainer-agreement-additional-terms",
+          "help": "למשל: הקפאת חבילה בעת מילואים או מחלה, השלמת אימונים שבוטלו, שינוי מחיר בתקופה הבאה.",
+          "name": "תנאים נוספים שסוכמו",
+          "type": "text",
+          "width": "full",
+          "hidden": false,
+          "required": false,
+          "multi_lines": true,
+          "placeholder": "פרטו כל הסכמה נוספת בין הצדדים",
+          "generates_uuid": false,
+          "max_char_limit": 2000,
+          "hide_field_name": false,
+          "show_char_limit": false
+        },
+        {
+          "id": "personal-trainer-agreement-consent-terms",
+          "help": "",
+          "name": "קראתי את תנאי ההסכם ומדיניות הביטול ואני מסכים/ה להם",
+          "type": "checkbox",
+          "width": "full",
+          "hidden": false,
+          "required": true,
+          "placeholder": ""
+        },
+        {
+          "id": "personal-trainer-agreement-consent-health",
+          "help": "מומלץ להחתים בנוסף על טופס הצהרת בריאות ייעודי.",
+          "name": "אני מצהיר/ה שמילאתי הצהרת בריאות ושאין מניעה רפואית הידועה לי לביצוע אימון גופני",
+          "type": "checkbox",
+          "width": "full",
+          "hidden": false,
+          "required": true,
+          "placeholder": ""
+        },
+        {
+          "id": "personal-trainer-agreement-consent-media",
+          "help": "לא חובה. סמנו רק אם המתאמן/ת הסכים/ה במפורש.",
+          "name": "אני מאשר/ת שימוש בתמונות ובסרטונים מהאימונים לצרכי שיווק",
+          "type": "checkbox",
+          "width": "full",
+          "hidden": false,
+          "required": false,
+          "placeholder": ""
+        },
+        {
+          "id": "personal-trainer-agreement-attachments",
+          "help": "אפשר לצרף הצהרת בריאות, אישור רופא או נספח שסוכם.",
+          "name": "מסמכים מצורפים",
+          "type": "files",
+          "width": "full",
+          "hidden": false,
+          "required": false,
+          "placeholder": null
+        },
+        {
+          "id": "personal-trainer-agreement-signature-section",
+          "help": "",
+          "name": "כותרת חתימות",
+          "type": "nf-text",
+          "align": "right",
+          "width": "full",
+          "hidden": false,
+          "content": "<h2>חתימות הצדדים</h2><p>החתימה מאשרת את כל תנאי ההסכם שפורטו לעיל.</p>",
+          "required": false,
+          "placeholder": ""
+        },
+        {
+          "id": "personal-trainer-agreement-client-signature",
+          "help": "חתימה דיגיטלית של המתאמן/ת כאישור לתנאי ההסכם.",
+          "name": "חתימת המתאמן/ת",
+          "type": "signature",
+          "width": "1/2",
+          "hidden": false,
+          "required": true,
+          "placeholder": null
+        },
+        {
+          "id": "personal-trainer-agreement-trainer-signature",
+          "help": "חתימת המאמן/ת כצד להסכם.",
+          "name": "חתימת המאמן/ת",
+          "type": "signature",
+          "width": "1/2",
+          "hidden": false,
+          "required": false,
+          "placeholder": null
+        },
+        {
+          "id": "personal-trainer-agreement-signature-date",
+          "help": "",
+          "name": "תאריך החתימה",
+          "type": "date",
+          "width": "1/2",
+          "hidden": false,
+          "required": true,
+          "with_time": false,
+          "placeholder": ""
+        }
+      ]
+    }
+  },
+  "local_order": 87
+}

@@ -1,0 +1,92 @@
+{
+  "schema": 1,
+  "slug": "custom-print-order-brief-form-template",
+  "version": "1966aa89",
+  "recordedAt": "2026-10-19T19:01:22.132Z",
+  "uploadDate": "2026-10-16",
+  "title": "בריף הזמנת הדפסה: כמות, מידות, מיקום ההדפסה וקובץ גרפי, מהנייד",
+  "description": "סרטון קצר על תבנית בריף הזמנת הדפסה של Formy: הפריט, כמות ופילוח מידות וצבעים, מיקום וגודל ההדפסה, הקובץ הגרפי וגרסתו והצהרת זכויות. כל הבריפים מגיעים לטבלה אחת, וכל בריף נפתח עם הקובץ.",
+  "duration": 44.7,
+  "width": 1280,
+  "height": 720,
+  "media": {
+    "video": "custom-print-order-brief-form-template.1966aa89.mp4",
+    "poster": {
+      "jpg": "custom-print-order-brief-form-template.1966aa89.jpg",
+      "webp": "custom-print-order-brief-form-template.1966aa89.webp",
+      "avif": "custom-print-order-brief-form-template.1966aa89.avif"
+    },
+    "captions": "custom-print-order-brief-form-template.1966aa89.he.vtt",
+    "bytes": {
+      "video": 4236893,
+      "jpg": 72399,
+      "webp": 31760,
+      "avif": 22279,
+      "captions": 818
+    }
+  },
+  "portrait": null,
+  "chapters": [
+    {
+      "start": 0,
+      "title": "מה זה בריף הזמנת הדפסה"
+    },
+    {
+      "start": 12.87,
+      "title": "ממלאים מהנייד"
+    },
+    {
+      "start": 27.7,
+      "title": "מה בית הדפוס מקבל"
+    }
+  ],
+  "cues": [
+    {
+      "start": 1.67,
+      "end": 6.6,
+      "text": "בבריף הזמנת הדפסה, כל עבודה מגיעה לבית הדפוס בבקשה אחת."
+    },
+    {
+      "start": 7.1,
+      "end": 11.57,
+      "text": "בפנים: הפריט, כמות ומידות, ומיקום ההדפסה."
+    },
+    {
+      "start": 13.33,
+      "end": 17.67,
+      "text": "מהנייד, הלקוח רושם כמות, מידות, ואיפה להדפיס."
+    },
+    {
+      "start": 18.23,
+      "end": 22.93,
+      "text": "מעלה את הקובץ הגרפי, ורושם את גרסת הקובץ לייצור."
+    },
+    {
+      "start": 23.67,
+      "end": 27.37,
+      "text": "מצהיר על הזכויות בעיצוב, ושולח."
+    },
+    {
+      "start": 28.17,
+      "end": 33.27,
+      "text": "ואצלכם, כל הבריפים בטבלה אחת, עם הגרסה ותאריך היעד."
+    },
+    {
+      "start": 34.97,
+      "end": 39.03,
+      "text": "פותחים בריף, ורואים בדיוק מה להדפיס, ומאיזה קובץ."
+    }
+  ],
+  "placement": "after-preview",
+  "youtubeId": "2L5tk5fA3ho",
+  "placements": [
+    {
+      "where": "/templates/custom-print-order-brief-form-template (own page, TemplateVideo, placement after-preview)",
+      "status": "added",
+      "format": "16:9",
+      "owner": "worker (client/data/templates/videos/custom-print-order-brief-form-template.json) + central TemplateVideo",
+      "reason": "Primary and only home (VOLUME MODE: no placements beyond the template page); after the preview, like the shipped template videos"
+    }
+  ],
+  "screenOnly": true
+}

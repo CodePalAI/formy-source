@@ -1,0 +1,126 @@
+{
+  "schema": 1,
+  "path": "/blog/form-1500-explained",
+  "inputs": {
+    "content": "a2b7494110d7",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/blog/form-1500-explained.7b94c7504bd4.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 49163,
+    "sourceType": "digitalCreation",
+    "alt": "טופס 1500: איך מגישים תביעה לדמי אבטלה. בטופס המקוון, בטופס המשולב עם הרישום לשירות התעסוקה או בטופס ידני. מדריך בבלוג של Formy."
+  },
+  "figures": [
+    {
+      "id": "cover",
+      "alt": "טופס 1500: איך מגישים תביעה לדמי אבטלה. בטופס המקוון, בטופס המשולב עם הרישום לשירות התעסוקה או בטופס ידני. מדריך בבלוג של Formy.",
+      "width": 1200,
+      "height": 630,
+      "sourceType": "digitalCreation",
+      "files": [
+        {
+          "src": "/img/figures/blog/form-1500-explained-cover-480.3bcd6a7bceb4.avif",
+          "type": "image/avif",
+          "width": 480,
+          "height": 252,
+          "bytes": 6824
+        },
+        {
+          "src": "/img/figures/blog/form-1500-explained-cover-480.232571e1f027.webp",
+          "type": "image/webp",
+          "width": 480,
+          "height": 252,
+          "bytes": 11518
+        },
+        {
+          "src": "/img/figures/blog/form-1500-explained-cover-800.4c25beb21dde.avif",
+          "type": "image/avif",
+          "width": 800,
+          "height": 420,
+          "bytes": 10512
+        },
+        {
+          "src": "/img/figures/blog/form-1500-explained-cover-800.d0ea0cb01271.webp",
+          "type": "image/webp",
+          "width": 800,
+          "height": 420,
+          "bytes": 19684
+        },
+        {
+          "src": "/img/figures/blog/form-1500-explained-cover-1200.9987ed32ac9f.avif",
+          "type": "image/avif",
+          "width": 1200,
+          "height": 630,
+          "bytes": 12872
+        },
+        {
+          "src": "/img/figures/blog/form-1500-explained-cover-1200.4e9c5b96622b.webp",
+          "type": "image/webp",
+          "width": 1200,
+          "height": 630,
+          "bytes": 30086
+        }
+      ]
+    },
+    {
+      "id": "document-requests-table",
+      "kind": "capture",
+      "source": "request-table-data",
+      "section": "איפה Formy נכנס לתמונה",
+      "alt": "רשימת התגובות של טופס בקשת מסמכים לדוגמה ב-Formy, בתצוגת טבלה: ארבעה עובדים בדויים והמסמכים שכל אחד מהם ביקש, כמו אישור על תקופת ההעסקה והשכר, מכתב על הפסקת העבודה ותלושי שכר",
+      "caption": "צילום מסך מ-13.11.2026 של רשימת התגובות של טופס לדוגמה שנבנה ב-Formy, ואינו תבנית: עובדים בדויים שעזבו מבקשים בו מסמכים מהמעסיק. כל בקשה נשמרת בשורה משלה, עם שם העובד והמסמכים שביקש.",
+      "width": 1028,
+      "height": 684,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/blog/form-1500-explained-document-requests-table-514.6317831a1ef3.avif",
+          "type": "image/avif",
+          "width": 514,
+          "height": 342,
+          "bytes": 5269
+        },
+        {
+          "src": "/img/figures/blog/form-1500-explained-document-requests-table-514.bc6c5793f814.webp",
+          "type": "image/webp",
+          "width": 514,
+          "height": 342,
+          "bytes": 9404
+        },
+        {
+          "src": "/img/figures/blog/form-1500-explained-document-requests-table-1028.b9ee772776eb.avif",
+          "type": "image/avif",
+          "width": 1028,
+          "height": 684,
+          "bytes": 7575
+        },
+        {
+          "src": "/img/figures/blog/form-1500-explained-document-requests-table-1028.3e6d89c845c6.webp",
+          "type": "image/webp",
+          "width": 1028,
+          "height": 684,
+          "bytes": 19208
+        }
+      ],
+      "crop": {
+        "x": 458,
+        "y": 314,
+        "width": 514,
+        "height": 342
+      },
+      "capturedAt": "2026-11-13",
+      "stackCommit": "acf352bb8919582eee1935ce6da7872e8e415104",
+      "captureRun": "20261113-090054",
+      "inputs": {
+        "content": "d00e27a3e2d8",
+        "image": "83b29088da6a",
+        "scene": "614ff3ff8514",
+        "encoder": "60894305004d"
+      }
+    }
+  ]
+}

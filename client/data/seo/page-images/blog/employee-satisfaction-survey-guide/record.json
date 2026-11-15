@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "path": "/blog/employee-satisfaction-survey-guide",
+  "inputs": {
+    "content": "92b81ba78d6f",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/blog/employee-satisfaction-survey-guide.1181739d5402.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 43509,
+    "sourceType": "digitalCreation",
+    "alt": "סקר שביעות רצון עובדים: eNPS ומעורבות. איך מחשבים eNPS, שאלות לדוגמה ואיך שומרים על אנונימיות. מדריך בבלוג של Formy."
+  },
+  "figures": [
+    {
+      "id": "cover",
+      "alt": "סקר שביעות רצון עובדים: eNPS ומעורבות. איך מחשבים eNPS, שאלות לדוגמה ואיך שומרים על אנונימיות. מדריך בבלוג של Formy.",
+      "width": 1200,
+      "height": 630,
+      "sourceType": "digitalCreation",
+      "files": [
+        {
+          "src": "/img/figures/blog/employee-satisfaction-survey-guide-cover-480.4e5fe4ac65f9.avif",
+          "type": "image/avif",
+          "width": 480,
+          "height": 252,
+          "bytes": 6017
+        },
+        {
+          "src": "/img/figures/blog/employee-satisfaction-survey-guide-cover-480.44f58c8a0613.webp",
+          "type": "image/webp",
+          "width": 480,
+          "height": 252,
+          "bytes": 10080
+        },
+        {
+          "src": "/img/figures/blog/employee-satisfaction-survey-guide-cover-800.5f322ee93fc2.avif",
+          "type": "image/avif",
+          "width": 800,
+          "height": 420,
+          "bytes": 9590
+        },
+        {
+          "src": "/img/figures/blog/employee-satisfaction-survey-guide-cover-800.863872a5f2c2.webp",
+          "type": "image/webp",
+          "width": 800,
+          "height": 420,
+          "bytes": 17096
+        },
+        {
+          "src": "/img/figures/blog/employee-satisfaction-survey-guide-cover-1200.23084443062b.avif",
+          "type": "image/avif",
+          "width": 1200,
+          "height": 630,
+          "bytes": 11372
+        },
+        {
+          "src": "/img/figures/blog/employee-satisfaction-survey-guide-cover-1200.88e88059859b.webp",
+          "type": "image/webp",
+          "width": 1200,
+          "height": 630,
+          "bytes": 26430
+        }
+      ]
+    }
+  ]
+}

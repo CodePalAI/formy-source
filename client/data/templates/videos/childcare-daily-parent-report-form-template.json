@@ -1,0 +1,97 @@
+{
+  "schema": 1,
+  "slug": "childcare-daily-parent-report-form-template",
+  "version": "9b64dfaa",
+  "recordedAt": "2026-10-19T18:47:49.647Z",
+  "uploadDate": "2026-10-16",
+  "title": "דוח יומי לילד במסגרת: טופס שהצוות ממלא מהנייד בסוף כל יום",
+  "description": "תבנית לדוח יומי על ילד בגן, במעון או בצהרון: הצוות מתעד מהנייד נוכחות, ארוחות, מנוחה, רגע טוב וציוד למחר, הרשומה נשמרת אצל המסגרת, וכל הדוחות בטבלה אחת.",
+  "duration": 45.7,
+  "width": 1280,
+  "height": 720,
+  "media": {
+    "video": "childcare-daily-parent-report-form-template.9b64dfaa.mp4",
+    "poster": {
+      "jpg": "childcare-daily-parent-report-form-template.9b64dfaa.jpg",
+      "webp": "childcare-daily-parent-report-form-template.9b64dfaa.webp",
+      "avif": "childcare-daily-parent-report-form-template.9b64dfaa.avif"
+    },
+    "captions": "childcare-daily-parent-report-form-template.9b64dfaa.he.vtt",
+    "bytes": {
+      "video": 3766563,
+      "jpg": 64534,
+      "webp": 24748,
+      "avif": 17145,
+      "captions": 855
+    }
+  },
+  "portrait": null,
+  "chapters": [
+    {
+      "start": 0,
+      "title": "דוח יומי לילד במסגרת"
+    },
+    {
+      "start": 17.73,
+      "title": "ממלאים מהנייד"
+    },
+    {
+      "start": 33.53,
+      "title": "מה מקבלת המסגרת"
+    }
+  ],
+  "cues": [
+    {
+      "start": 1.67,
+      "end": 7.43,
+      "text": "דוח יומי לילד הוא דוח קצר שהצוות ממלא: ילד אחד, יום אחד."
+    },
+    {
+      "start": 7.93,
+      "end": 11.8,
+      "text": "ולכל דוח נמען מיועד: ההורה שהדוח נועד לו."
+    },
+    {
+      "start": 12.3,
+      "end": 17.4,
+      "text": "נוכחות, ארוחות ומנוחה: מה שהיה, בלי אבחנה."
+    },
+    {
+      "start": 18.2,
+      "end": 21.6,
+      "text": "בסוף היום ממלאים מהנייד, בכמה הקשות."
+    },
+    {
+      "start": 23.1,
+      "end": 26.97,
+      "text": "משפט על רגע טוב מהיום, ומה להביא מחר."
+    },
+    {
+      "start": 27.47,
+      "end": 31.2,
+      "text": "מאשרים ושומרים, והדוח נשמר אצל המסגרת."
+    },
+    {
+      "start": 33.7,
+      "end": 36.9,
+      "text": "ובהקשה אחת, דוח חדש לילד הבא."
+    },
+    {
+      "start": 37.7,
+      "end": 42.3,
+      "text": "ואצלכם, כל הדוחות בטבלה אחת, ילד אחד בכל שורה."
+    }
+  ],
+  "placement": "after-preview",
+  "youtubeId": "-pKGkTCD6mM",
+  "placements": [
+    {
+      "where": "/templates/childcare-daily-parent-report-form-template (own page, TemplateVideo, placement after-preview)",
+      "status": "added",
+      "format": "16:9",
+      "owner": "worker (client/data/templates/videos/childcare-daily-parent-report-form-template.json) + central TemplateVideo",
+      "reason": "Primary and only home (VOLUME MODE: no placements beyond the template page). After the live preview: the visitor has seen the fields and the video then shows the daily report being filled on a phone and landing in the facility table."
+    }
+  ],
+  "screenOnly": true
+}

@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "path": "/solutions/customer-feedback-survey",
+  "inputs": {
+    "content": "165296b22ef1",
+    "renderer": "f1e1d5e72ee9",
+    "fan": "d5c8a019b68c",
+    "hero": "b3d1376bab38"
+  },
+  "card": {
+    "src": "/img/og/solutions/customer-feedback-survey.8e05326f615d.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 81758,
+    "sourceType": "composite",
+    "alt": "סקר שביעות רצון עם CSAT ו-NPS. פתרון של Formy, עם שתי תבניות בטלפון: \"טופס משוב לקוחות וסקר שביעות רצון\" ו\"סקר משוב על מוצר והערכת פיצ'רים\".",
+    "previous": [
+      {
+        "src": "/img/og/solutions/customer-feedback-survey.9fbe05b83275.jpg",
+        "bytes": 80810,
+        "until": "2027-05-11"
+      }
+    ]
+  },
+  "figures": [
+    {
+      "id": "hero",
+      "alt": "שתי תבניות של Formy בטלפון: \"טופס משוב לקוחות וסקר שביעות רצון\" ו\"סקר משוב על מוצר והערכת פיצ'רים\"",
+      "caption": "כך נראות בטלפון התבניות האלה, עוד לפני שתשנו בהן משהו.",
+      "width": 1200,
+      "height": 900,
+      "sourceType": "composite",
+      "files": [
+        {
+          "src": "/img/figures/solutions/customer-feedback-survey-hero-800.1b936769b0ee.avif",
+          "type": "image/avif",
+          "width": 800,
+          "height": 600,
+          "bytes": 18928
+        },
+        {
+          "src": "/img/figures/solutions/customer-feedback-survey-hero-800.d6de25b76adf.webp",
+          "type": "image/webp",
+          "width": 800,
+          "height": 600,
+          "bytes": 26162
+        },
+        {
+          "src": "/img/figures/solutions/customer-feedback-survey-hero-1200.3561630af2c0.avif",
+          "type": "image/avif",
+          "width": 1200,
+          "height": 900,
+          "bytes": 29155
+        },
+        {
+          "src": "/img/figures/solutions/customer-feedback-survey-hero-1200.093a1829529d.webp",
+          "type": "image/webp",
+          "width": 1200,
+          "height": 900,
+          "bytes": 42290
+        }
+      ]
+    }
+  ]
+}

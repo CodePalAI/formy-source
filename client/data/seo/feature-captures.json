@@ -1,0 +1,191 @@
+{
+  "feature-embed-forms-code-he": {
+    "captureRun": "20261114-080459",
+    "capturedAt": "2026-11-14T08:05:31+02:00",
+    "crop": {
+      "height": 569,
+      "width": 910,
+      "x": 57,
+      "y": 158
+    },
+    "files": {
+      "jpg": {
+        "bytes": 61686,
+        "hash": "d96332f617ee",
+        "quality": 82
+      },
+      "webp": {
+        "bytes": 31570,
+        "hash": "77125123116c",
+        "quality": 80
+      }
+    },
+    "height": 750,
+    "scene": "9286470d71d1",
+    "stackCommit": "2ae79e3324d647c8bc12311aa116f0ba0b31faf4",
+    "still": "embed-code",
+    "width": 1200
+  },
+  "feature-google-sheets-integration-he": {
+    "captureRun": "20261113-075012",
+    "capturedAt": "2026-11-13T07:51:41+02:00",
+    "crop": {
+      "height": 540,
+      "width": 672,
+      "x": 304,
+      "y": 32
+    },
+    "files": {
+      "jpg": {
+        "bytes": 70858,
+        "hash": "371edfe7633c",
+        "quality": 82
+      },
+      "webp": {
+        "bytes": 35772,
+        "hash": "f56afa754eb0",
+        "quality": 80
+      }
+    },
+    "height": 964,
+    "scene": "d3602999b2ed",
+    "stackCommit": "bc02a611475409c60597df56263e0ded86de937c",
+    "still": "sheets-new",
+    "width": 1200
+  },
+  "feature-morning-integration-he": {
+    "captureRun": "20261113-075012",
+    "capturedAt": "2026-11-13T07:52:01+02:00",
+    "crop": {
+      "height": 659,
+      "width": 672,
+      "x": 304,
+      "y": 32
+    },
+    "files": {
+      "jpg": {
+        "bytes": 102814,
+        "hash": "1284a347f6ed",
+        "quality": 82
+      },
+      "webp": {
+        "bytes": 44750,
+        "hash": "dfb448e8cd50",
+        "quality": 80
+      }
+    },
+    "height": 1177,
+    "scene": "94c8d67b5dc6",
+    "stackCommit": "bc02a611475409c60597df56263e0ded86de937c",
+    "still": "morning-settings",
+    "width": 1200
+  },
+  "feature-save-and-resume-settings-he": {
+    "captureRun": "20261113-075012",
+    "capturedAt": "2026-11-13T07:51:03+02:00",
+    "crop": {
+      "height": 562,
+      "width": 800,
+      "x": 128,
+      "y": 72
+    },
+    "files": {
+      "jpg": {
+        "bytes": 64108,
+        "hash": "02ec664066b3",
+        "quality": 82
+      },
+      "webp": {
+        "bytes": 31130,
+        "hash": "4f7a82832a34",
+        "quality": 80
+      }
+    },
+    "height": 843,
+    "scene": "f537cb75be08",
+    "stackCommit": "bc02a611475409c60597df56263e0ded86de937c",
+    "still": "save-resume-settings",
+    "width": 1200
+  },
+  "signature-maker-desktop-mouse-he": {
+    "captureRun": "20261114-090823",
+    "capturedAt": "2026-11-14T09:08:49+02:00",
+    "crop": {
+      "height": 624,
+      "width": 928,
+      "x": 176,
+      "y": 72
+    },
+    "files": {
+      "jpg": {
+        "bytes": 83098,
+        "hash": "5d6104695924",
+        "quality": 82
+      },
+      "webp": {
+        "bytes": 41174,
+        "hash": "a8784a81b876",
+        "quality": 80
+      }
+    },
+    "height": 807,
+    "scene": "85547cd23085",
+    "stackCommit": "66747df5ee748d92762e8dc70ea7d6fbe6088d56",
+    "still": "signature-maker-desktop",
+    "width": 1200
+  },
+  "signature-maker-phone-touch-he": {
+    "captureRun": "20261114-090823",
+    "capturedAt": "2026-11-14T09:08:57+02:00",
+    "crop": {
+      "height": 731,
+      "width": 390,
+      "x": 0,
+      "y": 113
+    },
+    "files": {
+      "jpg": {
+        "bytes": 92984,
+        "hash": "07653d19f279",
+        "quality": 82
+      },
+      "webp": {
+        "bytes": 43212,
+        "hash": "be4caa13293c",
+        "quality": 80
+      }
+    },
+    "height": 1462,
+    "scene": "85547cd23085",
+    "stackCommit": "66747df5ee748d92762e8dc70ea7d6fbe6088d56",
+    "still": "signature-maker-phone",
+    "width": 780
+  },
+  "signature-record-check-pdf-match-he": {
+    "captureRun": "20261114-080459",
+    "capturedAt": "2026-11-14T08:06:18+02:00",
+    "crop": {
+      "height": 875,
+      "width": 672,
+      "x": 304,
+      "y": 103
+    },
+    "files": {
+      "jpg": {
+        "bytes": 88858,
+        "hash": "97163b26e4fc",
+        "quality": 82
+      },
+      "webp": {
+        "bytes": 47956,
+        "hash": "4c8392a401e2",
+        "quality": 80
+      }
+    },
+    "height": 1146,
+    "scene": "95a4b89e144d",
+    "stackCommit": "2ae79e3324d647c8bc12311aa116f0ba0b31faf4",
+    "still": "verify-desktop",
+    "width": 880
+  }
+}

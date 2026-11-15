@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "path": "/solutions/agency-forms",
+  "inputs": {
+    "content": "ad36a852cf8d",
+    "renderer": "f1e1d5e72ee9",
+    "fan": "d5c8a019b68c",
+    "hero": "b3d1376bab38"
+  },
+  "card": {
+    "src": "/img/og/solutions/agency-forms.b0a5a18282e9.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 91779,
+    "sourceType": "composite",
+    "alt": "קליטת לקוח, הצעת מחיר והסכם סודיות. פתרון של Formy, עם שלוש תבניות בטלפון: \"טופס קליטת לקוח חדש\", \"הצעת מחיר חדשה\" ו\"טופס בקשת הסכם סודיות (NDA)\".",
+    "previous": [
+      {
+        "src": "/img/og/solutions/agency-forms.423ec6c5c820.jpg",
+        "bytes": 92377,
+        "until": "2027-05-11"
+      },
+      {
+        "src": "/img/og/solutions/agency-forms.a2fb32ecec1b.jpg",
+        "bytes": 90702,
+        "until": "2027-05-11"
+      }
+    ]
+  },
+  "figures": [
+    {
+      "id": "hero",
+      "alt": "שלוש תבניות של Formy בטלפון: \"טופס קליטת לקוח חדש\", \"הצעת מחיר חדשה\" ו\"טופס בקשת הסכם סודיות (NDA)\"",
+      "caption": "כך נראות בטלפון התבניות האלה, עוד לפני שתשנו בהן משהו.",
+      "width": 1200,
+      "height": 900,
+      "sourceType": "composite",
+      "files": [
+        {
+          "src": "/img/figures/solutions/agency-forms-hero-800.a3c3e87b4b9f.avif",
+          "type": "image/avif",
+          "width": 800,
+          "height": 600,
+          "bytes": 29046
+        },
+        {
+          "src": "/img/figures/solutions/agency-forms-hero-800.02029dff7c46.webp",
+          "type": "image/webp",
+          "width": 800,
+          "height": 600,
+          "bytes": 41114
+        },
+        {
+          "src": "/img/figures/solutions/agency-forms-hero-1200.a492607582f5.avif",
+          "type": "image/avif",
+          "width": 1200,
+          "height": 900,
+          "bytes": 47061
+        },
+        {
+          "src": "/img/figures/solutions/agency-forms-hero-1200.921813813ae9.webp",
+          "type": "image/webp",
+          "width": 1200,
+          "height": 900,
+          "bytes": 68728
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,241 @@
+---
+title: "Closed MCP operation-record contracts"
+description: "Pure SDK descriptors and exact projection of ledger-authorized status and native result records."
+---
+
+## Component boundary
+
+`McpOperationRecordContract` and `OperationRecordTool` define closed descriptors
+and output validation for `operations.status` and `operations.result`. They do
+not register tools, dispatch requests, query the ledger or database, decrypt
+payloads, check authority, install workers, or enable a domain operation.
+The separate [application runtime](/development/mcp-read-runtime) now installs
+these contracts only for explicitly selected native modules, with empty/off
+defaults. Its dispatcher supplies real ledger-authorized DTOs.
+
+You must obtain each DTO from the real ledger under its current credential,
+originating-operation, retained-result, and disclosure checks. A UUID is not a
+credential. A `ProjectedOperationOutcome`, stored model, preview, or decrypted
+row is not a replacement for a freshly authorized ledger result.
+
+This component is independent of the
+[browser approval UI](/development/mcp-approval-ui) and
+[durable execution core](/development/mcp-durable-operations). Its fixture
+qualification is not evidence of admission, fresh authentication, execution,
+provider effects, or an end-to-end browser journey.
+
+## Constructor and method seam
+
+The pure contract constructor takes `OperationContract $operation`,
+`OperationSchema $schema`, `McpOperationToolRegistry $origins`, and an optional
+`SchemaValidator $validator` that defaults to a new validator. It accepts
+code-authored metadata and the existing typed registry, not raw JSON Schema.
+
+Pass matching metadata/schema for exactly `operations.status` or
+`operations.result`. Both inputs contain only a required canonical
+`operation_id` UUID. An operation selector, workspace ID, approval flag,
+credential, or any other property is invalid.
+
+| Method | Contract |
+| --- | --- |
+| `input(mixed $arguments): stdClass` | Validates and detaches the exact UUID-only input. |
+| `inputJsonSchema(): array` | Exports that closed code-authored input. |
+| `outputJsonSchema(): array` | Exports the complete registered-origin union and the existing closed error envelope. |
+| `make(stdClass $arguments, mixed $authorizedRecord): stdClass` | Revalidates arguments and the relevant registration; validates and detaches the caller-supplied ledger DTO. |
+
+`OperationRecordTool(McpOperationRecordContract $contract, McpRuntimeLimits
+$limits)` provides the SDK `toArray()` descriptor. Pass the actual configured
+runtime limits; there is no default budget in this constructor. The canonical
+names are `formy_get_operation` and `formy_get_operation_result`. Both have
+read-only, nondestructive, idempotent, closed-world annotations. There is no
+`handle()` method or execution callback.
+
+## Status and result are different records
+
+For `operations.status`, supply exactly the receipt returned by
+`OperationLedger::status()`. The canonical read wrapper has
+`kind: result`, `operation: operations.status`, the read-contract version,
+`state: read`, and `data: <receipt>`. The receipt retains its actual `JobState`,
+registered originating operation/version, effect counters, and bounded item
+outcomes. The outer `read` state never replaces the receipt's job state.
+
+For `operations.result`, supply exactly `{receipt, result}` from
+`OperationLedger::result()`. The output is the originating operation's common
+envelope:
+
+```json
+{
+  "kind": "result",
+  "operation": "<registered originating operation>",
+  "version": 1,
+  "state": "<actual receipt JobState>",
+  "data": {
+    "receipt": "<unchanged validated receipt>",
+    "approval": null,
+    "result": "<unchanged exact native projection>"
+  }
+}
+```
+
+This notation illustrates placement, not a literal payload. The actual receipt
+and result are closed objects defined by the registered code-authored
+`ValueSchema`. The outer operation is never relabeled `operations.result`.
+`McpOperationOutputContract` supplies the original envelope and consistency
+rules. The record descriptor narrows approval to null and requires the
+original non-null native result.
+
+Missing native results, extra properties, mismatched request UUIDs, unknown
+origins, incorrect versions, and native schema mismatches fail as invalid
+output. Uncommitted ledger reads raise the genuine `InvalidState`; this
+component does not catch that exception, manufacture a pending result, or
+fall back to a status receipt.
+
+Keep domain observations unchanged:
+
+- A synchronous form mutation can succeed with receipt `total: 0` and
+  `completed: 0`. Domain target counts are not persisted outbox-effect counts.
+- An export projection can contain artifact metadata while the generic
+  receipt has `artifact_ids: []`. Do not discard that projection, count rows
+  as effects, or invent a download URL or later-availability guarantee.
+- An unpublish result's `observation: recorded` is historical. Do not fetch
+  current form state, rebase revisions, add present visibility, or claim
+  that prior deliveries were recalled.
+- A blank creation result records the initial native Form ID, revision, ETag and
+  draft visibility. `recovered` with `effect: not_reexecuted` means a new
+  current-consent receipt recovered the original creation facts, not another
+  Form or a transfer of the old receipt's ownership.
+- A cancellation command has its own zero-effect receipt and a separate
+  `target_receipt_at_commit`. Preserve both identities and the recorded target
+  state; neither means in-flight work was recalled or domain changes rolled back.
+
+Return `make()` through the existing `McpToolResponse` layer. It provides exact
+structured/text parity and the established unavailable, invalid-state, and
+invalid-output handling. Do not serialize a second projection independently.
+
+## Registration and descriptor budgets
+
+The contract snapshots exact `McpOperationBinding` values from
+`McpOperationToolRegistry::registered()`, not `ready()` or `discoverable()`.
+Adapter/policy identity, description, version, and result-schema fingerprints
+are rechecked before descriptor/output use. A later new-effect dependency
+outage does not erase a registered historical format.
+
+An empty registered snapshot raises `operation_unavailable`. Loss or drift of
+a previously captured registration also raises `operation_unavailable`, never
+an error-only descriptor or an untyped success. Newly registered formats
+require a newly constructed contract and the parent's fresh catalog snapshot.
+No caller-supplied JSON Schema, class name, or model can add a format.
+
+The union has no additional operation-count ceiling and does not use the
+64-case `ValueSchema::variant` limit for its originating-operation set. Every
+captured origin contributes its complete reviewed shape. Individual native
+contracts retain their own existing finite limits.
+
+For the eight registered authoring, trash, unpublish, cancellation, and export
+fixture formats:
+
+| Descriptor | Input-schema bytes | Output-schema bytes | Complete `toArray()` bytes |
+| --- | ---: | ---: | ---: |
+| `operations.status` | 330 | 23,233 | 23,954 |
+| `operations.result` | 330 | 49,023 | 49,756 |
+
+Sizes use the SDK's `JSON_UNESCAPED_UNICODE` encoding and include every
+registered branch plus the closed error branch. They measure the component
+descriptor, not an enriched catalog page or JSON-RPC envelope.
+These are historical eight-origin fixture measurements, not measurements of
+the expanded creation registry. Selecting the updated `form_lifecycle` module
+also registers the exact `forms.create` result format. With all four native
+modules installed, status/result include nine origins plus their closed error
+branch, even when the caller cannot execute every origin. The synthetic
+eight-origin fixture remains explicitly eight-origin; fresh complete
+descriptors and enriched wire pages must qualify the expanded installation.
+Creation does not expand the cancellation target-origin list.
+
+The earlier seven-origin measurements remain 21,405/43,953 complete bytes and
+20,684/43,220 output-schema bytes for status/result respectively.
+
+`OperationRecordTool` throws explicitly when its complete descriptor exceeds
+the caller's `maxResponseBytes`; it never truncates the union. Boundary tests
+accept an exactly fitting descriptor and reject a budget one byte smaller.
+The runtime's `McpCatalogResponse` applies SDK enrichment, byte-aware catalog
+pagination, snapshot-bound offsets, and the full RPC envelope; the transport
+retains its independent final ceiling. A descriptor that fits alone may not fit
+that envelope. A future
+union exceeding the available singleton envelope budget is an explicit scale
+gate, not permission to omit historical formats or raise a shared ceiling.
+
+## Qualification
+
+`OperationRecordContractTest` covers exact inputs/descriptors, registered
+identity drift, current-readiness independence, all job states, native
+detachment, changed/no-op authoring, historical lifecycle outcomes, export
+metadata with empty generic artifact IDs, fixed errors, and response parity.
+Cancellation cases use the actual frozen `CancellationSchemas::result()`,
+the command's zero-effect receipt, and a distinct supported-origin
+`target_receipt_at_commit`. They cover closed six-key native/thirteen-key
+target shapes, in-flight and stopped snapshots, detached nested outcomes,
+recursive targets, rollback claims, and command UUID/version consistency.
+Strict adapter/policy test doubles provide no execution or authorization
+implementation.
+
+You can regenerate the synthetic schemas and parity cases without booting a
+kernel or connecting to a database:
+
+```bash
+cd api
+php tests/Mcp/Fixtures/operation-record-contracts.php > /tmp/mcp-record-contracts.json
+```
+
+The fixture uses actual registered code-authored schemas and validates each
+case through the PHP component. It emits exact serialized descriptors and
+input/output schemas with their byte sizes, and distinguishes
+schema-shape expectations from stronger request-UUID and receipt-consistency
+checks. These cases are not production records.
+
+The initial independent local shape check used the installed Ajv 6 validator
+only for validation keywords shared with the declared JSON Schema 2020-12
+dialect. That historical receipt does not establish 2020-12 metaschema,
+maintained SDK, transport, or live-browser qualification.
+
+The post-integration check on `9b1a8d159` separately compiles all four unmodified
+input/output schemas with the installed
+`@modelcontextprotocol/client@2.0.0` public `AjvJsonSchemaValidator` and its
+bundled Ajv 8 implementation for the declared 2020-12 dialect. All 210 generated
+vectors match their schema expectations, including the 16 cases with stronger
+PHP-only UUID or receipt-consistency checks. This closes the component's
+SDK-validator/dialect check, not live transport, browser, or external-client
+qualification.
+
+The eight-origin recertification uses the same public maintained SDK validator
+with its bundled Ajv 8.18.0 `Ajv2020` engine and format validation enabled.
+All four unmodified declared 2020-12 schemas compile and pass an explicit
+metaschema check. All 299 generated vectors match: 58 shared acceptances,
+215 shared rejections, and 26 schema-valid cases rejected by stronger PHP
+request-UUID or own-receipt consistency checks. All original 210 vectors,
+seven origin branches, and the error branch remain unchanged.
+
+Ten of those shared acceptances are deliberately inconsistent source/target
+counterexamples, explicitly marked `outside_pure_contract` in the fixture.
+Neither the frozen shape nor the pure reader binds the native target UUID to
+the nested receipt or to a preview, requires a different command UUID, checks
+nested receipt arithmetic/outcome consistency, or enforces source-bound
+transition counts and cancellation flags. The PHP `JobReceiptRules` check
+applies to the command's own receipt, not its nested target. These are not
+malformed-schema rejections or evidence of valid cancellation. Actual
+`CancellationPlan`, admission, and commit binding remain separate requirements;
+this fixture creates no preview, source authority, approval, or execution.
+
+The separate owned PostgreSQL `--suite=operation-runtime` selector now exercises
+all eight origins, including explicitly installed cancellation, through the real
+SDK catalog and dispatcher. Both unions retain all eight branches plus the closed
+error branch. A 64 KiB fixture response budget forces full-envelope byte paging
+without reducing the requested item-count limit or dropping a format; exact
+whole-descriptor and one-byte-short checks also cover the actual eight-origin
+installation. The pure eight-origin sizes and parity receipt above do not
+replace that runtime evidence. Genuine
+export receipts cover awaiting approval, committed pending output, available
+artifacts, replay, paused admission, narrowed token scopes, and revoked authority.
+Approved cancellation adds actual zero-effect command status/results and frozen
+target receipts in each protocol era.
+This does not make the six native form producers available: their qualified
+capability remains a separate prerequisite.

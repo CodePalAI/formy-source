@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "path": "/templates/work-log-form-template",
+  "inputs": {
+    "content": "89a912f99ad8",
+    "page": "8e25d302c7ba",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/templates/work-log-form-template.9fed9a8f3797.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 61952,
+    "sourceType": "composite",
+    "alt": "טופס יומן עבודה דיגיטלי. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון.",
+    "previous": [
+      {
+        "src": "/img/og/templates/work-log-form-template.bb1ab5586215.jpg",
+        "bytes": 63117,
+        "until": "2027-05-08"
+      }
+    ]
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "טופס יומן עבודה, עם השדות תאריך, שם העובד או הצוות ועוד",
+      "caption": "כך נראה \"טופס יומן עבודה\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/work-log-form-template-phone-390.dc06bcd703cf.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 14741
+        },
+        {
+          "src": "/img/figures/templates/work-log-form-template-phone-390.2d72f58dac4a.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 22868
+        },
+        {
+          "src": "/img/figures/templates/work-log-form-template-phone-780.8d66556cf235.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 24662
+        },
+        {
+          "src": "/img/figures/templates/work-log-form-template-phone-780.d33285bfb5cc.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 46256
+        }
+      ]
+    }
+  ]
+}

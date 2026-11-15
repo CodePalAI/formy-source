@@ -1,0 +1,33 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/features/unlimited-responses",
+    "cover": false,
+    "entry": {
+      "kicker": "כמות התגובות",
+      "headline": "אין הגבלה על תגובות בלי חתימה, בכל מסלול",
+      "visual": {
+        "shot": "/img/product/feature-unlimited-responses-he.jpg",
+        "alt": "טבלת התגובות של טופס הרשמה לסדנת אפייה לילדים",
+        "crop": [
+          440,
+          50,
+          760,
+          533
+        ]
+      }
+    },
+    "names": []
+  },
+  "drawn": {
+    "kicker": "כמות התגובות",
+    "headline": "אין הגבלה על תגובות בלי חתימה, בכל מסלול"
+  },
+  "lines": {
+    "headline": [
+      "אין הגבלה על תגובות",
+      "בלי חתימה,",
+      "בכל מסלול"
+    ]
+  }
+}

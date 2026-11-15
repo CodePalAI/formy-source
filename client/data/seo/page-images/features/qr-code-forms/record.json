@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/features/qr-code-forms",
+  "inputs": {
+    "content": "c3c5a0d0e2e2",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/features/qr-code-forms.76b27d6f6a5a.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 64758,
+    "sourceType": "composite",
+    "alt": "הלקוח סורק QR בטלפון וממלא את הטופס. יכולת של Formy, עם צילום מסך של חלון קוד ה-QR של הטופס, עם הקוד לסריקה וכפתור להעתקת התמונה."
+  },
+  "figures": []
+}
