@@ -1,0 +1,814 @@
+{
+  "schema": 1,
+  "he": {
+    "name": "הסכם התקשרות למתן שירותים",
+    "h1": "הסכם התקשרות עם עצמאי - שירותים, לוחות זמנים ותשלום",
+    "seo_title": "הסכם פרילנסר | תבנית הסכם התקשרות למתן שירותים - Formy",
+    "seo_description": "תבנית בעברית להסכם בין פרילנסר ללקוח: שירותים ותוצרים, מה אינו כלול, לוחות זמנים, שכר ותנאי תשלום, שינויים, זכויות וסודיות ואישור הלקוח. אינה ייעוץ משפטי.",
+    "questions": [
+      {
+        "question": "במה ההסכם הזה שונה מהסכם עבודה אישי?",
+        "answer": "הסכם עבודה אישי מסדיר יחסי מעסיק ועובד: שכר, היקף משרה, תנאים סוציאליים והודעה מוקדמת. התבנית הזו מסדירה התקשרות עסקית מול נותן שירות עצמאי סביב פרויקט מוגדר, תוצרים ותנאי תשלום. הוצאת חשבונית אינה קובעת סיווג; הסיווג נגזר מנסיבות העבודה בפועל ומהדין."
+      },
+      {
+        "question": "האם מילוי הטופס יוצר חוזה מחייב או חתימה קבילה?",
+        "answer": "לא באופן אוטומטי. זהו מסמך פתיחה לעריכה, והתוקף תלוי בניסוח, בהסכמות הצדדים ובדין החל. שדה ההחלטה ותיבת האישור אינם חתימה דיגיטלית, ושדה החתימה הוא אופציונלי. לפני הסתמכות על הנוסח כדאי בדיקה של עורך דין."
+      },
+      {
+        "question": "מי בעל הזכויות בתוצרים ומה קורה עם התשלום?",
+        "answer": "התבנית אינה קובעת ברירת מחדל לזכויות: בוחרים הסדר מפורש בשדה הייעודי, ורצוי לאמת אותו מול גורם מקצועי. לגבי כסף, Formy אינה מפיקה חשבונית, אינה גובה תשלום ואינה מבצעת גבייה. בתבנית הזו השדות הכספיים מתעדים את מה שסוכם בלבד, בלי חישוב מע\"מ או ניכוי במקור. אם רוצים שהטופס יציג גם את הסכום כולל מע\"מ, אפשר להוסיף שדה מחושב."
+      }
+    ],
+    "structure": {
+      "title": "הסכם התקשרות למתן שירותים",
+      "description": "<p>ממלאים לכל לקוח ולכל פרויקט בנפרד, לפני תחילת העבודה. פרטו גם את מה שאינו כלול. זהו מסמך פתיחה לעריכה ואינו ייעוץ משפטי או אישור אכיפות.</p>",
+      "language": "he",
+      "layout_rtl": true,
+      "color": "#1d4ed8",
+      "presentation_style": "classic",
+      "submit_button_text": "שמירת ההסכם ושליחת ההחלטה",
+      "submitted_text": "<p>ההתקשרות נשמרה עם ההחלטה שנבחרה. שמירה אינה חתימה, אינה תשלום ואינה אישור משפטי שההסכם תקף. המשך התיאום, בדיקת הנוסח והחיוב מתבצעים בנפרד.</p>",
+      "re_fill_button_text": "הסכם להתקשרות נוספת",
+      "re_fillable": true,
+      "use_captcha": false,
+      "auto_save": false,
+      "enable_partial_submissions": false,
+      "properties": [
+        {
+          "id": "freelance-agreement-reference",
+          "name": "שם הפרויקט או מספר ההסכם",
+          "type": "text",
+          "required": true,
+          "max_char_limit": 150,
+          "placeholder": "למשל: DEMO-14 ליווי תוכן",
+          "help": "מזהה קצר שמבדיל בין התקשרויות. פרויקט נוסף ממולא בהגשה נפרדת."
+        },
+        {
+          "id": "freelance-agreement-date",
+          "name": "תאריך עריכת ההסכם",
+          "type": "date",
+          "required": true,
+          "with_time": false,
+          "prefill_today": false
+        },
+        {
+          "id": "freelance-provider-name",
+          "name": "שם נותן השירות",
+          "type": "text",
+          "required": true,
+          "max_char_limit": 150,
+          "help": "שם העצמאי או שם העסק שנותן את השירות."
+        },
+        {
+          "id": "freelance-provider-business-id",
+          "name": "מספר עוסק או ח.פ. של נותן השירות",
+          "type": "text",
+          "required": false,
+          "max_char_limit": 30,
+          "help": "אם קיים. רישום המספר אינו קובע את סיווג ההתקשרות."
+        },
+        {
+          "id": "freelance-provider-email",
+          "name": "אימייל נותן השירות",
+          "type": "email",
+          "required": true
+        },
+        {
+          "id": "freelance-provider-phone",
+          "name": "טלפון נותן השירות",
+          "type": "phone_number",
+          "required": false
+        },
+        {
+          "id": "freelance-client-name",
+          "name": "שם הלקוח או החברה",
+          "type": "text",
+          "required": true,
+          "max_char_limit": 150
+        },
+        {
+          "id": "freelance-client-contact-name",
+          "name": "איש הקשר מטעם הלקוח",
+          "type": "text",
+          "required": true,
+          "max_char_limit": 150,
+          "help": "מי מטעם הלקוח מוסמך לאשר את ההתקשרות."
+        },
+        {
+          "id": "freelance-client-email",
+          "name": "אימייל איש הקשר אצל הלקוח",
+          "type": "email",
+          "required": true
+        },
+        {
+          "id": "freelance-services-scope",
+          "name": "השירותים שיינתנו",
+          "type": "text",
+          "required": true,
+          "multi_lines": true,
+          "max_char_limit": 2000,
+          "show_char_limit": true,
+          "help": "תארו את העבודה בפועל: מה נעשה, באיזו תדירות ובאיזה היקף."
+        },
+        {
+          "id": "freelance-deliverables",
+          "name": "התוצרים המוסכמים",
+          "type": "text",
+          "required": true,
+          "multi_lines": true,
+          "max_char_limit": 1500,
+          "show_char_limit": true,
+          "help": "רשמו כל תוצר בשורה נפרדת, כולל פורמט ומספר סבבי תיקון אם סוכמו."
+        },
+        {
+          "id": "freelance-exclusions",
+          "name": "מה אינו כלול בהתקשרות",
+          "type": "text",
+          "required": true,
+          "multi_lines": true,
+          "max_char_limit": 1500,
+          "show_char_limit": true,
+          "help": "פרטו במפורש עבודות שאינן כלולות. אם לדעתכם הכול כלול, כתבו זאת ואל תשאירו ריק."
+        },
+        {
+          "id": "freelance-client-dependencies",
+          "name": "מה הלקוח מספק כדי לאפשר את העבודה",
+          "type": "text",
+          "required": false,
+          "multi_lines": true,
+          "max_char_limit": 1000,
+          "help": "חומרים, גישות, אישורים או איש קשר זמין. עיכוב באלה משפיע על לוח הזמנים."
+        },
+        {
+          "id": "freelance-start-date",
+          "name": "תאריך תחילת העבודה",
+          "type": "date",
+          "required": true,
+          "with_time": false,
+          "prefill_today": false
+        },
+        {
+          "id": "freelance-target-completion-date",
+          "name": "יעד לסיום",
+          "type": "date",
+          "required": false,
+          "with_time": false,
+          "prefill_today": false,
+          "help": "יעד מתואם ולא התחייבות אוטומטית. התאריך אינו יוצר תזכורת או מעקב."
+        },
+        {
+          "id": "freelance-milestones",
+          "name": "אבני דרך",
+          "type": "text",
+          "required": false,
+          "multi_lines": true,
+          "max_char_limit": 1000,
+          "help": "שלב, תוצר ומועד משוער בכל שורה, אם סוכמו אבני דרך."
+        },
+        {
+          "id": "freelance-fee-model",
+          "name": "מודל השכר",
+          "type": "select",
+          "required": true,
+          "without_dropdown": true,
+          "select": {
+            "options": [
+              {
+                "id": "fixed-project",
+                "name": "סכום קבוע לפרויקט"
+              },
+              {
+                "id": "hourly",
+                "name": "תעריף לשעה"
+              },
+              {
+                "id": "monthly-retainer",
+                "name": "ריטיינר חודשי"
+              },
+              {
+                "id": "per-deliverable",
+                "name": "תשלום לפי תוצר"
+              },
+              {
+                "id": "other-model",
+                "name": "אחר - פירוט בהוצאות ובתנאי התשלום"
+              }
+            ]
+          }
+        },
+        {
+          "id": "freelance-fee-amount",
+          "name": "הסכום המוסכם בשקלים",
+          "type": "number",
+          "required": true,
+          "min_value": 0,
+          "help": "הסכום לפי המודל שנבחר, כפי שסוכם. אין כאן חישוב אוטומטי, מע\"מ או המרת מטבע."
+        },
+        {
+          "id": "freelance-fee-basis",
+          "name": "בסיס הסכום",
+          "type": "select",
+          "required": true,
+          "without_dropdown": true,
+          "select": {
+            "options": [
+              {
+                "id": "before-vat",
+                "name": "לפני מע\"מ"
+              },
+              {
+                "id": "including-vat",
+                "name": "כולל מע\"מ"
+              },
+              {
+                "id": "vat-exempt",
+                "name": "עוסק פטור - ללא מע\"מ"
+              }
+            ]
+          }
+        },
+        {
+          "id": "freelance-expenses",
+          "name": "הוצאות והחזרים",
+          "type": "text",
+          "required": false,
+          "multi_lines": true,
+          "max_char_limit": 1000,
+          "help": "נסיעות, רישיונות או רכש בשם הלקוח. ציינו מי נושא בהן ומה טעון אישור מראש."
+        },
+        {
+          "id": "freelance-payment-terms",
+          "name": "תנאי התשלום",
+          "type": "select",
+          "required": true,
+          "without_dropdown": true,
+          "select": {
+            "options": [
+              {
+                "id": "immediate",
+                "name": "תשלום מיידי עם החשבונית"
+              },
+              {
+                "id": "net-30",
+                "name": "שוטף + 30"
+              },
+              {
+                "id": "net-60",
+                "name": "שוטף + 60"
+              },
+              {
+                "id": "advance-and-balance",
+                "name": "מקדמה ויתרה בסיום"
+              },
+              {
+                "id": "by-milestone",
+                "name": "תשלום לפי אבני דרך"
+              }
+            ]
+          }
+        },
+        {
+          "id": "freelance-change-process",
+          "name": "איך מטפלים בשינוי בהיקף העבודה",
+          "type": "text",
+          "required": true,
+          "multi_lines": true,
+          "max_char_limit": 1000,
+          "help": "מי מבקש, מי מאשר וכיצד משתנים המחיר והמועד. בקשת שינוי אינה מאושרת מעצם רישומה."
+        },
+        {
+          "id": "freelance-ip-arrangement",
+          "name": "ההסדר לגבי זכויות בתוצרים",
+          "type": "select",
+          "required": true,
+          "without_dropdown": true,
+          "select": {
+            "options": [
+              {
+                "id": "transfer-on-payment",
+                "name": "הזכויות עוברות ללקוח לאחר תשלום מלא"
+              },
+              {
+                "id": "client-license",
+                "name": "רישיון שימוש ללקוח, הזכויות נשארות אצל נותן השירות"
+              },
+              {
+                "id": "provider-retains",
+                "name": "הזכויות נשארות אצל נותן השירות"
+              },
+              {
+                "id": "to-be-reviewed",
+                "name": "טרם סוכם - יועבר לבדיקה משפטית"
+              }
+            ]
+          }
+        },
+        {
+          "id": "freelance-confidentiality",
+          "name": "הסדר הסודיות",
+          "type": "select",
+          "required": true,
+          "without_dropdown": true,
+          "select": {
+            "options": [
+              {
+                "id": "mutual",
+                "name": "סודיות הדדית"
+              },
+              {
+                "id": "client-only",
+                "name": "סודיות כלפי הלקוח בלבד"
+              },
+              {
+                "id": "separate-nda",
+                "name": "קיים הסכם סודיות נפרד"
+              },
+              {
+                "id": "none-agreed",
+                "name": "לא סוכמה סודיות"
+              }
+            ]
+          }
+        },
+        {
+          "id": "freelance-termination-notice",
+          "name": "הודעה מוקדמת לסיום ההתקשרות",
+          "type": "text",
+          "required": false,
+          "max_char_limit": 250,
+          "placeholder": "למשל: 14 יום בכתב",
+          "help": "ציינו גם מה קורה לעבודה שבוצעה עד למועד הסיום."
+        },
+        {
+          "id": "freelance-client-decision",
+          "name": "החלטת הלקוח לגבי ההסכם",
+          "type": "select",
+          "required": true,
+          "without_dropdown": true,
+          "select": {
+            "options": [
+              {
+                "id": "approved",
+                "name": "מאשר את ההסכם כפי שנוסח"
+              },
+              {
+                "id": "changes-requested",
+                "name": "מבקש שינויים לפני אישור"
+              },
+              {
+                "id": "not-approved",
+                "name": "לא מאשר בשלב זה"
+              }
+            ]
+          }
+        },
+        {
+          "id": "freelance-client-comments",
+          "name": "הערות הלקוח",
+          "type": "text",
+          "required": false,
+          "multi_lines": true,
+          "max_char_limit": 1500,
+          "help": "סעיפים שדורשים שינוי או הבהרה. חובה למלא כשמבקשים שינויים."
+        },
+        {
+          "id": "freelance-client-review-ack",
+          "name": "קראתי את תנאי ההתקשרות והם משקפים את מה שסוכם",
+          "type": "checkbox",
+          "required": true,
+          "help": "הצהרת קריאה בלבד. אינה חתימה דיגיטלית ואינה אישור שההסכם נבדק משפטית."
+        },
+        {
+          "id": "freelance-client-signature",
+          "name": "חתימת הלקוח",
+          "type": "signature",
+          "required": false,
+          "help": "אופציונלי. הגשה חתומה נספרת במכסת ההגשות החתומות של המסלול."
+        },
+        {
+          "id": "freelance-signature-date",
+          "name": "תאריך החתימה או האישור",
+          "type": "date",
+          "required": false,
+          "with_time": false,
+          "prefill_today": false
+        }
+      ]
+    }
+  },
+  "fallback": {
+    "id": "fallback-freelance-service-agreement-form-template",
+    "slug": "freelance-service-agreement-form-template",
+    "name": "הסכם התקשרות למתן שירותים",
+    "h1": "הסכם התקשרות עם עצמאי - שירותים, לוחות זמנים ותשלום",
+    "seo_title": "הסכם פרילנסר | תבנית הסכם התקשרות למתן שירותים - Formy",
+    "seo_description": "תבנית בעברית להסכם בין פרילנסר ללקוח: שירותים ותוצרים, מה אינו כלול, לוחות זמנים, שכר ותנאי תשלום, שינויים, זכויות וסודיות ואישור הלקוח. אינה ייעוץ משפטי.",
+    "short_description": "סכמו מול הלקוח מה ייעשה, מה לא נכלל, מתי ובכמה - לפני תחילת העבודה. הלקוח מאשר, מבקש שינויים או דוחה, וכל התקשרות נשמרת כרשומה נפרדת. זו נקודת פתיחה לעריכה, לא חוזה שנבדק משפטית.",
+    "description": "<h2>הסכם עם עצמאי, לא חוזה העסקה</h2><p>התבנית מיועדת לפרילנסרים, יועצים ובעלי עסקי שירות שמסכמים פרויקט מול לקוח לפני תחילת העבודה. היא מתארת התקשרות עסקית בין שני צדדים עצמאיים: מה ייעשה, מה לא נכלל, מתי ובאילו תנאי תשלום. זהו מסמך אחר מ<a href=\"/templates/employment-agreement-form-template\">הסכם עבודה אישי</a>, שמסדיר יחסי מעסיק ועובד, שכר ותנאים סוציאליים. הוצאת חשבונית או שימוש בתבנית הזו אינה קובעת שמישהו עצמאי; סיווג ההתקשרות נקבע לפי נסיבות העבודה בפועל ולפי הדין, ולא לפי כותרת המסמך.</p><h2>מה להכין לפני המילוי</h2><p>הכינו את שמות שני הצדדים ואת פרטי הקשר שלהם, מספר עוסק או ח.פ. אם יש, ותיאור מדויק של השירותים והתוצרים. חשוב במיוחד לנסח מראש את מה שאינו כלול ואת מה שהלקוח אמור לספק, כי שם נוצרים רוב חילוקי הדעות. הכינו גם תאריך התחלה, יעד סיום ואבני דרך אם נקבעו, את מודל השכר והסכום, את תנאי התשלום ואת ההסדר שבחרתם לגבי זכויות בתוצרים וסודיות.</p><h2>איך מתאימים את ההסכם להתקשרות שלכם</h2><p>העתיקו את התבנית לחשבון, ערכו את הניסוח כך שיתאים לשירות שאתם נותנים ולנוהג בענף שלכם, ומחקו או הוסיפו שדות לפי הצורך. לאחר פרסום שלחו את הקישור ללקוח כדי שיקרא, יגיב ויבחר החלטה מפורשת. כל לקוח וכל פרויקט ממולאים בהגשה נפרדת; אין לערוך הגשה קיימת כדי לתעד התקשרות אחרת. את הנוסח המשפטי המהותי כדאי להעביר לבדיקה של עורך דין המכיר את הענף ואת הדין החל עליכם.</p><h2>דוגמה בדיונית: אותו נותן שירות, שני לקוחות</h2><p>בהתקשרות DEMO-14 סוכם ליווי תוכן לשלושה חודשים בסכום קבוע, תשלום שוטף+30, והלקוח בחר לאשר. בהתקשרות DEMO-27 של אותו נותן שירות סוכמה עבודה לפי שעה עם תקרת שעות חודשית, והלקוח ביקש שינויים בסעיף הזכויות לפני שאישר. שתי הרשומות נשמרות בנפרד ואינן מעידות זו על זו: אישור בפרויקט אחד אינו מחיל את אותם תנאים על השני.</p><h2>מה ההסכם הזה אינו עושה</h2><p>זהו מסמך פתיחה לעריכה ולא ייעוץ משפטי, ואין בו הבטחה לתקפות, לאכיפות או להתאמה לדין במדינה או בענף שלכם. התבנית אינה מחליטה עבורכם מי בעל הזכויות בתוצרים - זו בחירה מפורשת שאתם עושים ורצוי לבדוק אותה מול גורם מקצועי. Formy אינה מפיקה חשבוניות, אינה גובה תשלום, אינה מבצעת גבייה ואינה מדווחת לרשויות. בתבנית הזו השדות הכספיים הם רישום של מה שסוכם, ללא חישוב מע\"מ, ניכוי במקור או המרת מטבע. תאריך יעד הוא כוונה מתואמת ואינו התחייבות אוטומטית או תזכורת.</p><h2>חתימה, אישור ומסלולים</h2><p>ההחלטה של הלקוח בטופס היא שדה בחירה מפורש, ותיבת האישור היא הצהרת קריאה - שתיהן אינן חתימה דיגיטלית. שדה החתימה בתבנית הוא אופציונלי כדי שאפשר יהיה להשתמש בה גם בלי חתימה. שימו לב שהגשות חתומות נמדדות במסלול: נכון לגרסה זו מסלול Free כולל 5 הגשות חתומות בחודש קלנדרי ומסלול Lite 25 בתקופת חיוב, והעלאת קבצים בידי ממלאים אינה זמינה ב-Free. בדקו את <a href=\"/pricing\">המסלולים העדכניים</a> לפני שאתם מסתמכים על חתימה. אספו רק פרטים עסקיים הדרושים להתקשרות והגדירו הרשאות גישה ושמירה בהתאם.</p><h2>טפסים לשלבים אחרים בהתקשרות</h2><p>לשלב שלפני ההסכם, כשעדיין מציעים מחיר, ראו <a href=\"/templates/price-quote-form-template\">טופס הצעת מחיר</a>. לפנייה פנימית לגורם המשפטי בארגון לפני חתימה ראו <a href=\"/templates/contract-proposal-submission-form-template\">בקשה לאישור חוזה או הצעה</a>. להעסקת עובד שכיר, שהיא התקשרות מסוג אחר לגמרי, ראו <a href=\"/templates/employment-agreement-form-template\">הסכם עבודה אישי</a>. להתקשרות של עסק עם קבלן משנה חיצוני שעובד אצל הלקוחות של העסק, שבה הקבלן ממלא את פרטיו וחותם, ראו <a href=\"/templates/subcontractor-agreement-form-template\">הסכם קבלן משנה</a>.</p>",
+    "image_url": "/img/templates/photo-1450101499163-c8848c66ca85.jpg",
+    "cover_image_url": null,
+    "types": [
+      "legal_forms"
+    ],
+    "industries": [
+      "services_forms"
+    ],
+    "related_templates": [
+      "price-quote-form-template",
+      "contract-proposal-submission-form-template",
+      "employment-agreement-form-template",
+      "subcontractor-agreement-form-template"
+    ],
+    "questions": [
+      {
+        "question": "במה ההסכם הזה שונה מהסכם עבודה אישי?",
+        "answer": "הסכם עבודה אישי מסדיר יחסי מעסיק ועובד: שכר, היקף משרה, תנאים סוציאליים והודעה מוקדמת. התבנית הזו מסדירה התקשרות עסקית מול נותן שירות עצמאי סביב פרויקט מוגדר, תוצרים ותנאי תשלום. הוצאת חשבונית אינה קובעת סיווג; הסיווג נגזר מנסיבות העבודה בפועל ומהדין."
+      },
+      {
+        "question": "האם מילוי הטופס יוצר חוזה מחייב או חתימה קבילה?",
+        "answer": "לא באופן אוטומטי. זהו מסמך פתיחה לעריכה, והתוקף תלוי בניסוח, בהסכמות הצדדים ובדין החל. שדה ההחלטה ותיבת האישור אינם חתימה דיגיטלית, ושדה החתימה הוא אופציונלי. לפני הסתמכות על הנוסח כדאי בדיקה של עורך דין."
+      },
+      {
+        "question": "מי בעל הזכויות בתוצרים ומה קורה עם התשלום?",
+        "answer": "התבנית אינה קובעת ברירת מחדל לזכויות: בוחרים הסדר מפורש בשדה הייעודי, ורצוי לאמת אותו מול גורם מקצועי. לגבי כסף, Formy אינה מפיקה חשבונית, אינה גובה תשלום ואינה מבצעת גבייה. בתבנית הזו השדות הכספיים מתעדים את מה שסוכם בלבד, בלי חישוב מע\"מ או ניכוי במקור. אם רוצים שהטופס יציג גם את הסכום כולל מע\"מ, אפשר להוסיף שדה מחושב."
+      }
+    ],
+    "structure": {
+      "title": "הסכם התקשרות למתן שירותים",
+      "description": "<p>ממלאים לכל לקוח ולכל פרויקט בנפרד, לפני תחילת העבודה. פרטו גם את מה שאינו כלול. זהו מסמך פתיחה לעריכה ואינו ייעוץ משפטי או אישור אכיפות.</p>",
+      "language": "he",
+      "layout_rtl": true,
+      "color": "#1d4ed8",
+      "presentation_style": "classic",
+      "submit_button_text": "שמירת ההסכם ושליחת ההחלטה",
+      "submitted_text": "<p>ההתקשרות נשמרה עם ההחלטה שנבחרה. שמירה אינה חתימה, אינה תשלום ואינה אישור משפטי שההסכם תקף. המשך התיאום, בדיקת הנוסח והחיוב מתבצעים בנפרד.</p>",
+      "re_fill_button_text": "הסכם להתקשרות נוספת",
+      "re_fillable": true,
+      "use_captcha": false,
+      "auto_save": false,
+      "enable_partial_submissions": false,
+      "properties": [
+        {
+          "id": "freelance-agreement-reference",
+          "name": "שם הפרויקט או מספר ההסכם",
+          "type": "text",
+          "required": true,
+          "max_char_limit": 150,
+          "placeholder": "למשל: DEMO-14 ליווי תוכן",
+          "help": "מזהה קצר שמבדיל בין התקשרויות. פרויקט נוסף ממולא בהגשה נפרדת."
+        },
+        {
+          "id": "freelance-agreement-date",
+          "name": "תאריך עריכת ההסכם",
+          "type": "date",
+          "required": true,
+          "with_time": false,
+          "prefill_today": false
+        },
+        {
+          "id": "freelance-provider-name",
+          "name": "שם נותן השירות",
+          "type": "text",
+          "required": true,
+          "max_char_limit": 150,
+          "help": "שם העצמאי או שם העסק שנותן את השירות."
+        },
+        {
+          "id": "freelance-provider-business-id",
+          "name": "מספר עוסק או ח.פ. של נותן השירות",
+          "type": "text",
+          "required": false,
+          "max_char_limit": 30,
+          "help": "אם קיים. רישום המספר אינו קובע את סיווג ההתקשרות."
+        },
+        {
+          "id": "freelance-provider-email",
+          "name": "אימייל נותן השירות",
+          "type": "email",
+          "required": true
+        },
+        {
+          "id": "freelance-provider-phone",
+          "name": "טלפון נותן השירות",
+          "type": "phone_number",
+          "required": false
+        },
+        {
+          "id": "freelance-client-name",
+          "name": "שם הלקוח או החברה",
+          "type": "text",
+          "required": true,
+          "max_char_limit": 150
+        },
+        {
+          "id": "freelance-client-contact-name",
+          "name": "איש הקשר מטעם הלקוח",
+          "type": "text",
+          "required": true,
+          "max_char_limit": 150,
+          "help": "מי מטעם הלקוח מוסמך לאשר את ההתקשרות."
+        },
+        {
+          "id": "freelance-client-email",
+          "name": "אימייל איש הקשר אצל הלקוח",
+          "type": "email",
+          "required": true
+        },
+        {
+          "id": "freelance-services-scope",
+          "name": "השירותים שיינתנו",
+          "type": "text",
+          "required": true,
+          "multi_lines": true,
+          "max_char_limit": 2000,
+          "show_char_limit": true,
+          "help": "תארו את העבודה בפועל: מה נעשה, באיזו תדירות ובאיזה היקף."
+        },
+        {
+          "id": "freelance-deliverables",
+          "name": "התוצרים המוסכמים",
+          "type": "text",
+          "required": true,
+          "multi_lines": true,
+          "max_char_limit": 1500,
+          "show_char_limit": true,
+          "help": "רשמו כל תוצר בשורה נפרדת, כולל פורמט ומספר סבבי תיקון אם סוכמו."
+        },
+        {
+          "id": "freelance-exclusions",
+          "name": "מה אינו כלול בהתקשרות",
+          "type": "text",
+          "required": true,
+          "multi_lines": true,
+          "max_char_limit": 1500,
+          "show_char_limit": true,
+          "help": "פרטו במפורש עבודות שאינן כלולות. אם לדעתכם הכול כלול, כתבו זאת ואל תשאירו ריק."
+        },
+        {
+          "id": "freelance-client-dependencies",
+          "name": "מה הלקוח מספק כדי לאפשר את העבודה",
+          "type": "text",
+          "required": false,
+          "multi_lines": true,
+          "max_char_limit": 1000,
+          "help": "חומרים, גישות, אישורים או איש קשר זמין. עיכוב באלה משפיע על לוח הזמנים."
+        },
+        {
+          "id": "freelance-start-date",
+          "name": "תאריך תחילת העבודה",
+          "type": "date",
+          "required": true,
+          "with_time": false,
+          "prefill_today": false
+        },
+        {
+          "id": "freelance-target-completion-date",
+          "name": "יעד לסיום",
+          "type": "date",
+          "required": false,
+          "with_time": false,
+          "prefill_today": false,
+          "help": "יעד מתואם ולא התחייבות אוטומטית. התאריך אינו יוצר תזכורת או מעקב."
+        },
+        {
+          "id": "freelance-milestones",
+          "name": "אבני דרך",
+          "type": "text",
+          "required": false,
+          "multi_lines": true,
+          "max_char_limit": 1000,
+          "help": "שלב, תוצר ומועד משוער בכל שורה, אם סוכמו אבני דרך."
+        },
+        {
+          "id": "freelance-fee-model",
+          "name": "מודל השכר",
+          "type": "select",
+          "required": true,
+          "without_dropdown": true,
+          "select": {
+            "options": [
+              {
+                "id": "fixed-project",
+                "name": "סכום קבוע לפרויקט"
+              },
+              {
+                "id": "hourly",
+                "name": "תעריף לשעה"
+              },
+              {
+                "id": "monthly-retainer",
+                "name": "ריטיינר חודשי"
+              },
+              {
+                "id": "per-deliverable",
+                "name": "תשלום לפי תוצר"
+              },
+              {
+                "id": "other-model",
+                "name": "אחר - פירוט בהוצאות ובתנאי התשלום"
+              }
+            ]
+          }
+        },
+        {
+          "id": "freelance-fee-amount",
+          "name": "הסכום המוסכם בשקלים",
+          "type": "number",
+          "required": true,
+          "min_value": 0,
+          "help": "הסכום לפי המודל שנבחר, כפי שסוכם. אין כאן חישוב אוטומטי, מע\"מ או המרת מטבע."
+        },
+        {
+          "id": "freelance-fee-basis",
+          "name": "בסיס הסכום",
+          "type": "select",
+          "required": true,
+          "without_dropdown": true,
+          "select": {
+            "options": [
+              {
+                "id": "before-vat",
+                "name": "לפני מע\"מ"
+              },
+              {
+                "id": "including-vat",
+                "name": "כולל מע\"מ"
+              },
+              {
+                "id": "vat-exempt",
+                "name": "עוסק פטור - ללא מע\"מ"
+              }
+            ]
+          }
+        },
+        {
+          "id": "freelance-expenses",
+          "name": "הוצאות והחזרים",
+          "type": "text",
+          "required": false,
+          "multi_lines": true,
+          "max_char_limit": 1000,
+          "help": "נסיעות, רישיונות או רכש בשם הלקוח. ציינו מי נושא בהן ומה טעון אישור מראש."
+        },
+        {
+          "id": "freelance-payment-terms",
+          "name": "תנאי התשלום",
+          "type": "select",
+          "required": true,
+          "without_dropdown": true,
+          "select": {
+            "options": [
+              {
+                "id": "immediate",
+                "name": "תשלום מיידי עם החשבונית"
+              },
+              {
+                "id": "net-30",
+                "name": "שוטף + 30"
+              },
+              {
+                "id": "net-60",
+                "name": "שוטף + 60"
+              },
+              {
+                "id": "advance-and-balance",
+                "name": "מקדמה ויתרה בסיום"
+              },
+              {
+                "id": "by-milestone",
+                "name": "תשלום לפי אבני דרך"
+              }
+            ]
+          }
+        },
+        {
+          "id": "freelance-change-process",
+          "name": "איך מטפלים בשינוי בהיקף העבודה",
+          "type": "text",
+          "required": true,
+          "multi_lines": true,
+          "max_char_limit": 1000,
+          "help": "מי מבקש, מי מאשר וכיצד משתנים המחיר והמועד. בקשת שינוי אינה מאושרת מעצם רישומה."
+        },
+        {
+          "id": "freelance-ip-arrangement",
+          "name": "ההסדר לגבי זכויות בתוצרים",
+          "type": "select",
+          "required": true,
+          "without_dropdown": true,
+          "select": {
+            "options": [
+              {
+                "id": "transfer-on-payment",
+                "name": "הזכויות עוברות ללקוח לאחר תשלום מלא"
+              },
+              {
+                "id": "client-license",
+                "name": "רישיון שימוש ללקוח, הזכויות נשארות אצל נותן השירות"
+              },
+              {
+                "id": "provider-retains",
+                "name": "הזכויות נשארות אצל נותן השירות"
+              },
+              {
+                "id": "to-be-reviewed",
+                "name": "טרם סוכם - יועבר לבדיקה משפטית"
+              }
+            ]
+          }
+        },
+        {
+          "id": "freelance-confidentiality",
+          "name": "הסדר הסודיות",
+          "type": "select",
+          "required": true,
+          "without_dropdown": true,
+          "select": {
+            "options": [
+              {
+                "id": "mutual",
+                "name": "סודיות הדדית"
+              },
+              {
+                "id": "client-only",
+                "name": "סודיות כלפי הלקוח בלבד"
+              },
+              {
+                "id": "separate-nda",
+                "name": "קיים הסכם סודיות נפרד"
+              },
+              {
+                "id": "none-agreed",
+                "name": "לא סוכמה סודיות"
+              }
+            ]
+          }
+        },
+        {
+          "id": "freelance-termination-notice",
+          "name": "הודעה מוקדמת לסיום ההתקשרות",
+          "type": "text",
+          "required": false,
+          "max_char_limit": 250,
+          "placeholder": "למשל: 14 יום בכתב",
+          "help": "ציינו גם מה קורה לעבודה שבוצעה עד למועד הסיום."
+        },
+        {
+          "id": "freelance-client-decision",
+          "name": "החלטת הלקוח לגבי ההסכם",
+          "type": "select",
+          "required": true,
+          "without_dropdown": true,
+          "select": {
+            "options": [
+              {
+                "id": "approved",
+                "name": "מאשר את ההסכם כפי שנוסח"
+              },
+              {
+                "id": "changes-requested",
+                "name": "מבקש שינויים לפני אישור"
+              },
+              {
+                "id": "not-approved",
+                "name": "לא מאשר בשלב זה"
+              }
+            ]
+          }
+        },
+        {
+          "id": "freelance-client-comments",
+          "name": "הערות הלקוח",
+          "type": "text",
+          "required": false,
+          "multi_lines": true,
+          "max_char_limit": 1500,
+          "help": "סעיפים שדורשים שינוי או הבהרה. חובה למלא כשמבקשים שינויים."
+        },
+        {
+          "id": "freelance-client-review-ack",
+          "name": "קראתי את תנאי ההתקשרות והם משקפים את מה שסוכם",
+          "type": "checkbox",
+          "required": true,
+          "help": "הצהרת קריאה בלבד. אינה חתימה דיגיטלית ואינה אישור שההסכם נבדק משפטית."
+        },
+        {
+          "id": "freelance-client-signature",
+          "name": "חתימת הלקוח",
+          "type": "signature",
+          "required": false,
+          "help": "אופציונלי. הגשה חתומה נספרת במכסת ההגשות החתומות של המסלול."
+        },
+        {
+          "id": "freelance-signature-date",
+          "name": "תאריך החתימה או האישור",
+          "type": "date",
+          "required": false,
+          "with_time": false,
+          "prefill_today": false
+        }
+      ]
+    }
+  },
+  "local_order": 52
+}

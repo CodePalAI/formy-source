@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "path": "/templates/cybersecurity-incident-report-form-template",
+  "inputs": {
+    "content": "03aea9b7985b",
+    "page": "af86b9d0e9fd",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/templates/cybersecurity-incident-report-form-template.57149e4d4e21.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 66352,
+    "sourceType": "composite",
+    "alt": "טופס דיווח על אירוע סייבר. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון.",
+    "previous": [
+      {
+        "src": "/img/og/templates/cybersecurity-incident-report-form-template.e52a7eb87a55.jpg",
+        "bytes": 67262,
+        "until": "2027-05-08"
+      }
+    ]
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "טופס דיווח על אירוע סייבר, עם השדות תאריך גילוי האירוע, שעת גילוי האירוע ועוד",
+      "caption": "כך נראה \"טופס דיווח על אירוע סייבר\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/cybersecurity-incident-report-form-template-phone-390.06cbd93eceab.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 17432
+        },
+        {
+          "src": "/img/figures/templates/cybersecurity-incident-report-form-template-phone-390.e6810c86de34.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 26836
+        },
+        {
+          "src": "/img/figures/templates/cybersecurity-incident-report-form-template-phone-780.a4473eaa6332.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 28465
+        },
+        {
+          "src": "/img/figures/templates/cybersecurity-incident-report-form-template-phone-780.2eac35644e7e.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 54130
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/compare/isign",
+  "inputs": {
+    "content": "04a2f29b4765",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/compare/isign.1ce2d91f7b2d.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 38283,
+    "sourceType": "digitalCreation",
+    "alt": "Formy מול iSign. מחזורי חיוב, מכסות מסמכים, מושבי צוות, בניית טופס ותיעוד החתימה. השוואה של Formy."
+  },
+  "figures": []
+}

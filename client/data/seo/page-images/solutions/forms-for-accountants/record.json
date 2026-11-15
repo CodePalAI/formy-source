@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "path": "/solutions/forms-for-accountants",
+  "inputs": {
+    "content": "d45a1b144220",
+    "renderer": "f1e1d5e72ee9",
+    "fan": "d5c8a019b68c",
+    "hero": "b3d1376bab38"
+  },
+  "card": {
+    "src": "/img/og/solutions/forms-for-accountants.7287b92a8d62.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 90780,
+    "sourceType": "composite",
+    "alt": "קליטת לקוח ואיסוף מסמכים למשרד. פתרון של Formy, עם שלוש תבניות בטלפון: \"טופס החזר הוצאות\", \"טופס קליטת לקוח חדש\" ו\"שאלון הכנה פרטי לקראת טופס 135\".",
+    "previous": [
+      {
+        "src": "/img/og/solutions/forms-for-accountants.3a9614dffdbb.jpg",
+        "bytes": 91479,
+        "until": "2027-05-11"
+      },
+      {
+        "src": "/img/og/solutions/forms-for-accountants.626714cdf2ad.jpg",
+        "bytes": 78935,
+        "until": "2027-05-11"
+      }
+    ]
+  },
+  "figures": [
+    {
+      "id": "hero",
+      "alt": "שלוש תבניות של Formy בטלפון: \"טופס החזר הוצאות\", \"טופס קליטת לקוח חדש\" ו\"שאלון הכנה פרטי לקראת טופס 135\"",
+      "caption": "כך נראות בטלפון התבניות האלה, עוד לפני שתשנו בהן משהו.",
+      "width": 1200,
+      "height": 900,
+      "sourceType": "composite",
+      "files": [
+        {
+          "src": "/img/figures/solutions/forms-for-accountants-hero-800.a07c5318203c.avif",
+          "type": "image/avif",
+          "width": 800,
+          "height": 600,
+          "bytes": 30633
+        },
+        {
+          "src": "/img/figures/solutions/forms-for-accountants-hero-800.25b4c30cf2b3.webp",
+          "type": "image/webp",
+          "width": 800,
+          "height": 600,
+          "bytes": 44326
+        },
+        {
+          "src": "/img/figures/solutions/forms-for-accountants-hero-1200.d1b6e9b081ec.avif",
+          "type": "image/avif",
+          "width": 1200,
+          "height": 900,
+          "bytes": 50171
+        },
+        {
+          "src": "/img/figures/solutions/forms-for-accountants-hero-1200.cce90e412be1.webp",
+          "type": "image/webp",
+          "width": 1200,
+          "height": 900,
+          "bytes": 75314
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/integrations/how-to-connect-your-form-with-zapier",
+  "inputs": {
+    "content": "357b5a4b6842",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/integrations/how-to-connect-your-form-with-zapier.c40b50ae81dd.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 48341,
+    "sourceType": "digitalCreation",
+    "alt": "חיבור טופס Formy ל-Zapier דרך Webhook. ל-Formy אין אפליקציה ב-Zapier: מחברים ל-Catch Hook ובודקים ביעד. מדריך חיבור של Formy."
+  },
+  "figures": []
+}

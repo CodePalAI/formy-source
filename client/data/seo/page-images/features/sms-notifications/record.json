@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/features/sms-notifications",
+  "inputs": {
+    "content": "b7e71c00766c",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/features/sms-notifications.cec1e6e050d8.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 54622,
+    "sourceType": "composite",
+    "alt": "הודעה לנייד על כל תגובה חדשה. יכולת של Formy, עם צילום מסך של הגדרת התראת SMS פעילה, לעד 10 מספרי נייד קבועים של בעל הטופס או הצוות."
+  },
+  "figures": []
+}

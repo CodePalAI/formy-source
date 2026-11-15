@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "path": "/templates/employment-agreement-form-template",
+  "inputs": {
+    "content": "abc9eb8f4ff6",
+    "page": "2e7a0e8de0f4",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/templates/employment-agreement-form-template.b9f16d3a691d.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 68797,
+    "sourceType": "composite",
+    "alt": "הסכם עבודה אישי. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון."
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "הסכם עבודה אישי, עם השדות שם המעסיק או החברה, מספר ח.פ. או עוסק מורשה, כתובת המעסיק ועוד",
+      "caption": "כך נראה בטלפון העמוד הראשון של הטופס \"הסכם עבודה אישי\", עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/employment-agreement-form-template-phone-390.1c9625c91473.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 15043
+        },
+        {
+          "src": "/img/figures/templates/employment-agreement-form-template-phone-390.4cff6f492a80.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 23888
+        },
+        {
+          "src": "/img/figures/templates/employment-agreement-form-template-phone-780.09e46bb6a325.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 23017
+        },
+        {
+          "src": "/img/figures/templates/employment-agreement-form-template-phone-780.084791b211b9.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 47062
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "schema": 1,
+  "slug": "work-completion-confirmation-form-template",
+  "version": "031a6298",
+  "recordedAt": "2026-10-19T14:34:25.395Z",
+  "uploadDate": "2026-10-16",
+  "title": "טופס אישור על ביצוע עבודה: הלקוח מסמן שביעות רצון וחותם מהנייד",
+  "description": "תבנית לטופס אישור על ביצוע עבודה: פרטי העסק והלקוח, תאריך וכתובת, תיאור העבודה, שביעות רצון הלקוח וחתימה באצבע מהנייד. כל אישור נשמר אצלכם ואפשר להוריד אותו כקובץ PDF חתום.",
+  "duration": 43.4,
+  "width": 1280,
+  "height": 720,
+  "media": {
+    "video": "work-completion-confirmation-form-template.031a6298.mp4",
+    "poster": {
+      "jpg": "work-completion-confirmation-form-template.031a6298.jpg",
+      "webp": "work-completion-confirmation-form-template.031a6298.webp",
+      "avif": "work-completion-confirmation-form-template.031a6298.avif"
+    },
+    "captions": "work-completion-confirmation-form-template.031a6298.he.vtt",
+    "bytes": {
+      "video": 3748463,
+      "jpg": 67819,
+      "webp": 28490,
+      "avif": 18908,
+      "captions": 839
+    }
+  },
+  "portrait": null,
+  "chapters": [
+    {
+      "start": 0,
+      "title": "מה זה אישור על ביצוע עבודה"
+    },
+    {
+      "start": 14.6,
+      "title": "אישור הלקוח מהנייד"
+    },
+    {
+      "start": 28.33,
+      "title": "מה מקבלים"
+    }
+  ],
+  "cues": [
+    {
+      "start": 1.67,
+      "end": 7.87,
+      "text": "בטופס אישור על ביצוע עבודה, הלקוח מאשר בחתימה שהעבודה בוצעה ונמסרה."
+    },
+    {
+      "start": 8.37,
+      "end": 14.27,
+      "text": "בפנים: העסק והלקוח, התאריך והכתובת, ותיאור העבודה."
+    },
+    {
+      "start": 15.07,
+      "end": 19.07,
+      "text": "בסוף העבודה, ממלאים את הפרטים ומעבירים ללקוח."
+    },
+    {
+      "start": 19.57,
+      "end": 22.43,
+      "text": "הוא מסמן אם העבודה בוצעה לשביעות רצונו,"
+    },
+    {
+      "start": 22.93,
+      "end": 27.83,
+      "text": "וחותם באצבע ישר על המסך, ושולח את האישור."
+    },
+    {
+      "start": 28.8,
+      "end": 31.63,
+      "text": "אצלכם נשמרים כל אישורי ביצוע העבודה,"
+    },
+    {
+      "start": 32.13,
+      "end": 36.9,
+      "text": "וכל אישור אפשר להוריד כקובץ PDF, עם החתימה של הלקוח."
+    }
+  ],
+  "placement": "after-preview",
+  "youtubeId": "tE9wut845xw",
+  "placements": [],
+  "screenOnly": true
+}

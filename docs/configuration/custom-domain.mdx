@@ -1,0 +1,65 @@
+---
+title: Using your own domain 
+description: Setting up a custom domain for Formy
+---
+
+This page explains how to configure the installation hostname for a Formy instance that you host yourself. It is not a procedure for activating a customer's form domain on the hosted service.
+## Custom Domain Setup
+
+To use a custom domain (or subdomain)with Formy:
+
+1. Purchase a domain (if needed) 
+2. Configure DNS records to point to your Formy instance
+3. Update Formy configuration:
+   - Set `APP_URL` in `.env`
+   - Set `NUXT_PUBLIC_APP_URL` and `NUXT_PUBLIC_API_BASE` in `client/.env`
+4. Secure with SSL certificate
+
+import CloudVersion from "/snippets/cloud-version.mdx";
+
+<CloudVersion/>
+
+## Hosted customer domains: availability is separate from entitlement
+
+As of September 5, 2026, customer-domain connections are not enabled on Formy's
+hosted service. Do not buy a plan on the assumption that its domain allowance
+activates this service. You can use the normal public form link without a
+customer domain. Forms and unsigned submissions remain unlimited on Free.
+
+The plan catalog lists no customer domains for Free or Lite, one per workspace
+for Basic and Pro, and unlimited domains for Unlimited. An allowance or a saved
+hostname does not prove domain ownership, working routing or a valid HTTPS
+certificate. Before any future connection, obtain current availability and
+deployment-specific instructions. This page supplies no hosted CNAME target,
+certificate provider, renewal schedule or connection-time guarantee.
+
+## Keep branding, mail and access separate
+
+- Lite's marketing-credit removal does not remove the public form's privacy
+  and report links. It is not a promise to remove every Formy reference.
+- Submission-notification styling starts with Lite. Pro's custom SMTP requires
+  complete, working configuration; signing invitations and outcome messages do
+  not use those same notification settings. Neither a domain nor SMTP settings
+  prove delivery or inbox placement.
+- Inspect the actual PDF separately from the form and notification email.
+  Removing form attribution is not a PDF-branding switch, and a generated file
+  alone does not prove customer acceptance.
+- Workspace membership grants access across that workspace's forms and
+  submissions. Read-only membership is not access to just one client's record.
+  A separate form name, record or domain does not create client isolation.
+- Basic includes one workspace and three seats; Pro lists unlimited workspaces
+  and ten included seats, not ten new seats per client workspace. Review
+  memberships and any seat charges across workspaces before inviting clients.
+
+For an agency-internal intake process, clients can submit the public form without
+becoming workspace members. If a client needs management access, evaluate a
+separately permissioned workspace or a client-owned account; do not assume an
+automatic ownership transfer or a private client portal. Before using sensitive
+data, test two distinct client contexts, their permitted records and any
+downloaded documents. Start each new client workflow with a fresh submission and
+check that prior details, signatures and branding do not carry over.
+
+See [agency intake guidance](https://formy.co.il/solutions/agency-forms),
+[branding boundaries](https://formy.co.il/features/form-branding) and
+[current plans](https://formy.co.il/pricing). These are configuration choices,
+not a ready four-document bundle or a legal, privacy or delivery guarantee.

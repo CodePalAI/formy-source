@@ -1,0 +1,130 @@
+{
+  "schema": 1,
+  "path": "/blog/make-vs-zapier-vs-n8n",
+  "inputs": {
+    "content": "3a198bbd4239",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/blog/make-vs-zapier-vs-n8n.d4cca494ab02.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 46493,
+    "sourceType": "digitalCreation",
+    "alt": "Make מול Zapier מול n8n: מה לחבר לטופס. אותם נתוני שדות מ-Formy, והבדלים בבנייה, בתמחור ובתחזוקה. מדריך בבלוג של Formy."
+  },
+  "figures": [
+    {
+      "id": "cover",
+      "alt": "Make מול Zapier מול n8n: מה לחבר לטופס. אותם נתוני שדות מ-Formy, והבדלים בבנייה, בתמחור ובתחזוקה. מדריך בבלוג של Formy.",
+      "width": 1200,
+      "height": 630,
+      "sourceType": "digitalCreation",
+      "files": [
+        {
+          "src": "/img/figures/blog/make-vs-zapier-vs-n8n-cover-480.bad43cf91de8.avif",
+          "type": "image/avif",
+          "width": 480,
+          "height": 252,
+          "bytes": 6421
+        },
+        {
+          "src": "/img/figures/blog/make-vs-zapier-vs-n8n-cover-480.0b246eb6a1ae.webp",
+          "type": "image/webp",
+          "width": 480,
+          "height": 252,
+          "bytes": 10676
+        },
+        {
+          "src": "/img/figures/blog/make-vs-zapier-vs-n8n-cover-800.790bef2c1fb2.avif",
+          "type": "image/avif",
+          "width": 800,
+          "height": 420,
+          "bytes": 10174
+        },
+        {
+          "src": "/img/figures/blog/make-vs-zapier-vs-n8n-cover-800.46e8881a3526.webp",
+          "type": "image/webp",
+          "width": 800,
+          "height": 420,
+          "bytes": 18112
+        },
+        {
+          "src": "/img/figures/blog/make-vs-zapier-vs-n8n-cover-1200.1c726099e7bd.avif",
+          "type": "image/avif",
+          "width": 1200,
+          "height": 630,
+          "bytes": 12184
+        },
+        {
+          "src": "/img/figures/blog/make-vs-zapier-vs-n8n-cover-1200.8986b72adead.webp",
+          "type": "image/webp",
+          "width": 1200,
+          "height": 630,
+          "bytes": 28258
+        }
+      ]
+    },
+    {
+      "id": "webhook-flow",
+      "kind": "diagram",
+      "source": "webhook-flow",
+      "section": "שלוש הפלטפורמות מקבלות את אותם נתוני שדות",
+      "alt": "תרשים זרימה: כשמתקבלת תגובה חדשה לטופס, Formy שולחת בקשת HTTP אחת עם נתוני השדות לכתובת Webhook שנוצרת ב-Make, ב-Zapier או ב-n8n, ומשם התשובה עוברת ליעד: CRM, גיליון, הודעה בצוות או מערכת חשבונות",
+      "caption": "תרשים של הזרימה שהפרק הזה מתאר. שלוש הפלטפורמות מקבלות מ-Formy את אותם נתוני שדות, וההבדל ביניהן הוא במה שאפשר לעשות עם הנתונים אחרי שהם מגיעים.",
+      "width": 1200,
+      "height": 1536,
+      "sourceType": "digitalCreation",
+      "files": [
+        {
+          "src": "/img/figures/blog/make-vs-zapier-vs-n8n-webhook-flow-480.797369b91aa4.avif",
+          "type": "image/avif",
+          "width": 480,
+          "height": 614,
+          "bytes": 11995
+        },
+        {
+          "src": "/img/figures/blog/make-vs-zapier-vs-n8n-webhook-flow-480.7c416c519457.webp",
+          "type": "image/webp",
+          "width": 480,
+          "height": 614,
+          "bytes": 16602
+        },
+        {
+          "src": "/img/figures/blog/make-vs-zapier-vs-n8n-webhook-flow-800.30de0d8d366a.avif",
+          "type": "image/avif",
+          "width": 800,
+          "height": 1024,
+          "bytes": 18314
+        },
+        {
+          "src": "/img/figures/blog/make-vs-zapier-vs-n8n-webhook-flow-800.f71202ef3462.webp",
+          "type": "image/webp",
+          "width": 800,
+          "height": 1024,
+          "bytes": 27626
+        },
+        {
+          "src": "/img/figures/blog/make-vs-zapier-vs-n8n-webhook-flow-1200.72e94551e46a.avif",
+          "type": "image/avif",
+          "width": 1200,
+          "height": 1536,
+          "bytes": 22109
+        },
+        {
+          "src": "/img/figures/blog/make-vs-zapier-vs-n8n-webhook-flow-1200.f6c1d2982164.webp",
+          "type": "image/webp",
+          "width": 1200,
+          "height": 1536,
+          "bytes": 40674
+        }
+      ],
+      "inputs": {
+        "content": "980c18939af3",
+        "image": "a74c86bf8e12",
+        "renderer": "c52ce4bd0433"
+      }
+    }
+  ]
+}
