@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "path": "/templates/legal-matter-client-enquiry-form-template",
+  "inputs": {
+    "content": "9ae50cf38d05",
+    "page": "78a8d329fb76",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/templates/legal-matter-client-enquiry-form-template.72306c9ca502.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 79820,
+    "sourceType": "composite",
+    "alt": "פנייה ראשונית למשרד עורכי דין. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון."
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "פנייה ראשונית למשרד עורכי דין, עם טקסט פתיחה ואחריו השדות שם מלא, כתובת דוא\"ל, אופן מענה מועדף ועוד",
+      "caption": "כך נראה הטופס \"פנייה ראשונית למשרד עורכי דין\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/legal-matter-client-enquiry-form-template-phone-390.d77c61ff7fff.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 21283
+        },
+        {
+          "src": "/img/figures/templates/legal-matter-client-enquiry-form-template-phone-390.20085ecde861.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 35708
+        },
+        {
+          "src": "/img/figures/templates/legal-matter-client-enquiry-form-template-phone-780.b50c595405a4.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 32751
+        },
+        {
+          "src": "/img/figures/templates/legal-matter-client-enquiry-form-template-phone-780.132696aea707.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 75590
+        }
+      ]
+    }
+  ]
+}

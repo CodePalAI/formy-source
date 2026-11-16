@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/compare/docusign",
+  "inputs": {
+    "content": "dae13b143bad",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/compare/docusign.2357f4605f45.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 42544,
+    "sourceType": "digitalCreation",
+    "alt": "Formy מול DocuSign. איך כל אחת מתמחרת: משתמשים, מעטפות, מטבע, ומתי DocuSign מתאימה יותר. השוואה של Formy."
+  },
+  "figures": []
+}

@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/compare/fillout",
+  "inputs": {
+    "content": "a69682860078",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/compare/fillout.68d31d474b30.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 37687,
+    "sourceType": "digitalCreation",
+    "alt": "Formy מול Fillout. שדה חתימה, סבב חתימות, תשלומים, מחיר ומתי להישאר עם Fillout. השוואה של Formy."
+  },
+  "figures": []
+}

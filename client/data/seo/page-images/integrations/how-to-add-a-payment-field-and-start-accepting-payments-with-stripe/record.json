@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "path": "/integrations/how-to-add-a-payment-field-and-start-accepting-payments-with-stripe",
+  "inputs": {
+    "content": "85f85132477c",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/integrations/how-to-add-a-payment-field-and-start-accepting-payments-with-stripe.f8a822f6ef5e.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 48922,
+    "sourceType": "digitalCreation",
+    "alt": "חיבור Stripe: זמינות וזכאות לתשלום בטופס. גבייה בתוך הטופס אינה זמינה כעת; המדריך מתאר את החיבור ואת תנאי הזכאות. מדריך חיבור של Formy.",
+    "previous": [
+      {
+        "src": "/img/og/integrations/how-to-add-a-payment-field-and-start-accepting-payments-with-stripe.1356566c69e5.jpg",
+        "bytes": 45933,
+        "until": "2027-05-14"
+      }
+    ]
+  },
+  "figures": []
+}

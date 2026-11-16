@@ -1,0 +1,33 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/templates/survey-templates",
+    "cover": false,
+    "entry": {
+      "kicker": "תבניות",
+      "headline": "דוגמאות לסקרים, מסודרות לפי מטרה",
+      "visual": {
+        "phones": [
+          "/templates/customer-feedback-and-survey-form-template",
+          "/templates/employee-feedback-and-satisfaction-survey-template",
+          "/templates/course-evaluation-survey-template"
+        ]
+      }
+    },
+    "names": [
+      "טופס משוב לקוחות וסקר שביעות רצון",
+      "סקר שביעות רצון ומשוב עובדים",
+      "סקר הערכת קורס"
+    ]
+  },
+  "drawn": {
+    "kicker": "תבניות",
+    "headline": "דוגמאות לסקרים, מסודרות לפי מטרה"
+  },
+  "lines": {
+    "headline": [
+      "דוגמאות לסקרים,",
+      "מסודרות לפי מטרה"
+    ]
+  }
+}

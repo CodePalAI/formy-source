@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/guides/quote-to-invoice",
+  "inputs": {
+    "content": "9ea3a97c59d9",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/guides/quote-to-invoice.89b303c27c3f.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 67382,
+    "sourceType": "composite",
+    "alt": "מהצעת מחיר לחשבונית. מדריך של Formy, עם צילום מסך של התבנית \"הצעת מחיר חדשה\" בטלפון."
+  },
+  "figures": []
+}

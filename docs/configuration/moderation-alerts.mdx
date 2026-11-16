@@ -1,0 +1,93 @@
+---
+title: Moderation Alerts
+description: How automated abuse detection reports suspected abuse, and why it no longer blocks accounts
+---
+
+Formy runs two automated abuse detectors: one reads form content
+(`FormSpamService`) and one reads self-addressed email integrations
+(`EmailIntegrationSpamService`), which is the shape a credential-harvesting form
+takes. Both are gated on `SPAM_DETECTION_ENABLED` and an OpenAI key.
+
+<Warning>
+    **Automatic blocking is disabled.** A positive verdict used to suspend the
+    account outright, move every form the user owned to draft, and email them a
+    suspension notice — with no human in the loop. A false positive therefore
+    read to the customer as an overnight account failure, and the only trace was
+    a Slack line. Detectors now file an alert; suspending an account is a
+    deliberate admin action.
+</Warning>
+
+## What happens when a detector fires
+
+1. A row is written to `admin_alerts` with the detector's verdict, its **reason
+   verbatim**, and a snapshot of the account's name and email.
+2. An email goes to the moderation mailbox (see below).
+3. A line is logged to the `slack_alerts` channel, as before.
+
+Nothing is done to the account, its forms, or its integrations.
+
+Severity maps to what the detector concluded:
+
+| Severity   | Meaning                                                                    |
+| ---------- | -------------------------------------------------------------------------- |
+| `critical` | The detector is confident this is abuse — what would previously have been an automatic block. |
+| `warning`  | Flagged for a human to look at. No action was ever going to be taken.       |
+
+## The queue
+
+Alerts live at **`/admin/alerts`** in the admin console (admin-only, `G` then
+`R`). The tab carries a badge with the number of unacknowledged alerts, polled
+console-wide so it is visible from any tab.
+
+An operator can:
+
+- **Acknowledge** an alert, which clears it from the open queue. Reversible —
+  reopening puts it back.
+- **Acknowledge all**, scoped to exactly the filters on screen (including the
+  search box), so clearing the visible queue never clears rows it was hiding.
+- **Block the account**, from the row. The block reason is pre-filled with the
+  detector's wording and stays editable; blocking goes through the same
+  moderation endpoint (and the same audit entry) as blocking from the lookup
+  tab, and acknowledges the alert on success.
+
+<Note>
+    The detector's wording is internal — English, and written for an operator
+    weighing a possible false positive. It is what gets **recorded**; the
+    customer receives the standard Hebrew suspension notice
+    (`messages.spam.automated_block_reason`) instead. Blocking from the queue
+    sends `notice=automated` to `/moderator/block-user` to select it. A block an
+    operator types themselves still emails their own wording, unchanged.
+</Note>
+
+Alerts are never edited or deleted through the UI, so the table doubles as the
+record of what each detector believed and who decided otherwise.
+
+### Repeats
+
+A detector that re-runs on every save would otherwise open one alert — and send
+one email — per edit. An identical, still-open alert for the same subject within
+24 hours is folded into the existing row instead: the reason is refreshed, the
+severity can escalate but never soften, and `meta.repeat_count` is incremented.
+
+A repeat at the same severity sends no second email. An **escalation** does — a
+row that was `warning` and becomes `critical` is new information, and leaving it
+silent would mean the operators' only notification described a verdict the
+detector has since revised upwards.
+
+Once an alert is acknowledged it is a closed case, not a silenced one. The same
+problem happening again raises a fresh alert and sends a fresh email.
+
+## Configuration
+
+| Variable                 | Description                                                                                       |
+| ------------------------ | ------------------------------------------------------------------------------------------------- |
+| `FORMY_MODERATION_EMAIL` | Where moderation alerts are sent. Comma-separated. Shared with the public "report content" form.  |
+| `ADMIN_EMAILS`           | Fallback recipients when `FORMY_MODERATION_EMAIL` is unset, so alerts are never silently dropped. |
+| `SPAM_DETECTION_ENABLED` | Master switch for both detectors. Defaults to `true`.                                             |
+| `OPEN_AI_API_KEY`        | Required — without it both detectors skip and log a warning.                                      |
+
+<Warning>
+    With neither `FORMY_MODERATION_EMAIL` nor `ADMIN_EMAILS` set, alerts are
+    still written to the queue but nobody is notified. A warning is logged when
+    this happens.
+</Warning>

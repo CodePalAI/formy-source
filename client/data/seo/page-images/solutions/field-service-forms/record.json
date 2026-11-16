@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "path": "/solutions/field-service-forms",
+  "inputs": {
+    "content": "2863174e2eac",
+    "renderer": "f1e1d5e72ee9",
+    "fan": "d5c8a019b68c",
+    "hero": "b3d1376bab38"
+  },
+  "card": {
+    "src": "/img/og/solutions/field-service-forms.3367f3a264b7.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 83940,
+    "sourceType": "composite",
+    "alt": "דיווח שטח ואישור לקוח מהנייד. פתרון של Formy, עם שתי תבניות בטלפון: \"טופס אישור על ביצוע עבודה\" ו\"טופס יומן עבודה\".",
+    "previous": [
+      {
+        "src": "/img/og/solutions/field-service-forms.93425ccb8f07.jpg",
+        "bytes": 82492,
+        "until": "2027-05-11"
+      }
+    ]
+  },
+  "figures": [
+    {
+      "id": "hero",
+      "alt": "שתי תבניות של Formy בטלפון: \"טופס אישור על ביצוע עבודה\" ו\"טופס יומן עבודה\"",
+      "caption": "כך נראות בטלפון התבניות האלה, עוד לפני שתשנו בהן משהו.",
+      "width": 1200,
+      "height": 900,
+      "sourceType": "composite",
+      "files": [
+        {
+          "src": "/img/figures/solutions/field-service-forms-hero-800.cc317633cf32.avif",
+          "type": "image/avif",
+          "width": 800,
+          "height": 600,
+          "bytes": 20233
+        },
+        {
+          "src": "/img/figures/solutions/field-service-forms-hero-800.c29e119bea85.webp",
+          "type": "image/webp",
+          "width": 800,
+          "height": 600,
+          "bytes": 28428
+        },
+        {
+          "src": "/img/figures/solutions/field-service-forms-hero-1200.78a6fc8f132c.avif",
+          "type": "image/avif",
+          "width": 1200,
+          "height": 900,
+          "bytes": 32424
+        },
+        {
+          "src": "/img/figures/solutions/field-service-forms-hero-1200.6e41bd57a91c.webp",
+          "type": "image/webp",
+          "width": 1200,
+          "height": 900,
+          "bytes": 46366
+        }
+      ]
+    }
+  ]
+}

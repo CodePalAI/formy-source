@@ -1,0 +1,33 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/blog/digital-signature-for-lawyers",
+    "cover": true,
+    "entry": {
+      "kicker": "חתימה דיגיטלית",
+      "headline": "עורכי דין: בדיקת התאמה לפני החתמת לקוחות",
+      "visual": {
+        "shot": "/img/product/signature-certificate-setting-he.jpg",
+        "alt": "הגדרות השליחה והתגובות, עם המתג הפעיל לצירוף תעודת השלמת חתימה אלקטרונית",
+        "crop": [
+          420,
+          12,
+          510,
+          300
+        ]
+      }
+    },
+    "names": []
+  },
+  "drawn": {
+    "kicker": "חתימה דיגיטלית",
+    "headline": "עורכי דין: בדיקת התאמה לפני החתמת לקוחות"
+  },
+  "lines": {
+    "headline": [
+      "עורכי דין:",
+      "בדיקת התאמה",
+      "לפני החתמת לקוחות"
+    ]
+  }
+}

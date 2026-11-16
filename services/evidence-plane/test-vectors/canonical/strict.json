@@ -1,0 +1,12 @@
+[
+  {
+    "name": "canonical-object",
+    "input_b64": "eyJhIjoxLCJiIjoyfQ==",
+    "accept": true
+  },
+  {
+    "name": "whitespace-valid-json",
+    "input_b64": "eyAiYSIgOiAxIH0=",
+    "accept": false
+  }
+]

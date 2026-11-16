@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "path": "/templates/building-committee-receipt-template",
+  "inputs": {
+    "content": "e1776efe794d",
+    "page": "3a29033b4b92",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/templates/building-committee-receipt-template.1cb5bb7d2fc6.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 66610,
+    "sourceType": "composite",
+    "alt": "קבלה על תשלום ועד בית. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון.",
+    "previous": [
+      {
+        "src": "/img/og/templates/building-committee-receipt-template.0694763902ac.jpg",
+        "bytes": 66369,
+        "until": "2027-05-08"
+      }
+    ]
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "קבלה על תשלום לוועד הבית, עם השדות מספר קבלה, תאריך קבלת התשלום ועוד",
+      "caption": "כך נראה הטופס \"קבלה על תשלום לוועד הבית\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/building-committee-receipt-template-phone-390.ee3723bbfe2f.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 15159
+        },
+        {
+          "src": "/img/figures/templates/building-committee-receipt-template-phone-390.22c140815b6d.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 22916
+        },
+        {
+          "src": "/img/figures/templates/building-committee-receipt-template-phone-780.3d50b284c059.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 23515
+        },
+        {
+          "src": "/img/figures/templates/building-committee-receipt-template-phone-780.018ea68012b7.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 46662
+        }
+      ]
+    }
+  ]
+}

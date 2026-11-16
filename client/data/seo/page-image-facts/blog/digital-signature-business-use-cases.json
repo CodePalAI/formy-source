@@ -1,0 +1,32 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/blog/digital-signature-business-use-cases",
+    "cover": true,
+    "entry": {
+      "kicker": "חתימה דיגיטלית בעסק",
+      "headline": "אילו מסמכים להעביר בכל מחלקה וענף",
+      "visual": {
+        "shot": "/img/product/signing-round-settings-he.jpg",
+        "alt": "הגדרות סבב החתימות: אישור מנהלת התפעול, חתימת נציגת העסק ועותק להנהלת החשבונות",
+        "crop": [
+          180,
+          30,
+          1000,
+          601
+        ]
+      }
+    },
+    "names": []
+  },
+  "drawn": {
+    "kicker": "חתימה דיגיטלית בעסק",
+    "headline": "אילו מסמכים להעביר בכל מחלקה וענף"
+  },
+  "lines": {
+    "headline": [
+      "אילו מסמכים להעביר",
+      "בכל מחלקה וענף"
+    ]
+  }
+}

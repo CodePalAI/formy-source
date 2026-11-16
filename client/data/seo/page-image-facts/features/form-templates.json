@@ -1,0 +1,32 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/features/form-templates",
+    "cover": false,
+    "entry": {
+      "kicker": "תבניות טפסים",
+      "headline": "מתחילים מטופס מוכן, בלי לבנות מאפס",
+      "visual": {
+        "shot": "/img/product/feature-form-templates-he.jpg",
+        "alt": "טופס קליטה לעבודה מתבנית, פתוח בעורך כטיוטה, בעמוד 1 מתוך 3",
+        "crop": [
+          28,
+          0,
+          806,
+          680
+        ]
+      }
+    },
+    "names": []
+  },
+  "drawn": {
+    "kicker": "תבניות טפסים",
+    "headline": "מתחילים מטופס מוכן, בלי לבנות מאפס"
+  },
+  "lines": {
+    "headline": [
+      "מתחילים מטופס מוכן,",
+      "בלי לבנות מאפס"
+    ]
+  }
+}

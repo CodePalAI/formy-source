@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/compare/2sign",
+  "inputs": {
+    "content": "a28068cfb98a",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/compare/2sign.5d07d0f1183c.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 40024,
+    "sourceType": "digitalCreation",
+    "alt": "Formy מול 2SIGN. תבניות, אנשי קשר, מה כל מערכת סופרת במכסה ומתי להישאר עם 2SIGN. השוואה של Formy."
+  },
+  "figures": []
+}

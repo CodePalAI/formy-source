@@ -1,0 +1,84 @@
+{
+    "app": {
+        "name": "نوت فورمز"
+    },
+    "forms": {
+        "maintenance": {
+            "title": "يجري تحديث Formy",
+            "description": "يستغرق ذلك بضع دقائق. أبقِ هذه الصفحة مفتوحة، وسيتم تحميل النموذج تلقائيًا فور انتهائنا.",
+            "retry": "حاول مرة أخرى",
+            "retrying": "جارٍ المحاولة مرة أخرى…",
+            "submit_paused": "يجري تحديث Formy لبضع دقائق. كل ما أدخلته لا يزال هنا، ويمكنك إرسال النموذج مرة أخرى بعد قليل."
+        },
+        "buttons": {
+            "submit": "إرسال",
+            "next": "التالي",
+            "previous": "السابق",
+            "re_fill": "إرسال رد آخر"
+        },
+        "powered_by": "مشغل بواسطة",
+        "password_protected": "هذا النموذج محمي بكلمة مرور.",
+        "invalid_password": "كلمة مرور غير صالحة.",
+        "password_required": "كلمة مرور مطلوبة.",
+        "create_form_free": "أنشأ نموذجك مجانًا باستخدام نوت فورمز",
+        "submit": "إرسال",
+        "wrong_form_structure": "هناك خطأ في بنية هذا النموذج. إذا كنت مالك النموذج، يرجى الاتصال بنا.",
+        "cannot_access_here": "لا يمكنك الوصول إلى هذا المحتوى هنا. اضغط على الرابط أدناه للوصول إليه.",
+        "open_form": "فتح النموذج",
+        "restricted_to_workspace": "محدود لأعضاء المساحة العملية لـ Notion. قم بتسجيل الدخول للوصول إلى هذا المحتوى.",
+        "select": {
+            "search": "بحث",
+            "searchOrTypeToCreateNew": "بحث أو اكتب لإضافة خيار جديد",
+            "typeSomethingToAddAnOption": "اكتب شيءً لإضافة خيار جديد",
+            "noOptionAvailable": "لا يوجد خيارات متاحة",
+            "create": "إضافة"
+        },
+        "fileInput": {
+            "chooseFiles": "انقر لاختيار الملفات أو قم بإسقاطها هنا | انقر لاختيار ملف أو قم بإسقاطه هنا",
+            "sizeLimit": "الحد الأقصى للحجم: {count} ميجابايت لكل ملف",
+            "uploadingFile": "جاري تحميل الملف الخاص بك..."
+        },
+        "cameraUpload": {
+            "allowCameraPermission": "السماح بالوصول إلى الكاميرا",
+            "allowCameraPermissionDescription": "يجب السماح بالوصول إلى الكاميرا قبل التقاط الصور. انتقل إلى إعدادات المتصفح لتمكين الوصول إلى الكاميرا على هذه الصفحة.",
+            "gotIt": "فهمت!",
+            "cameraDeviceError": "خطأ في الكاميرا",
+            "cameraDeviceErrorDescription": "حدث خطأ غير معروف أثناء محاولة تشغيل كاميرا الويب.",
+            "goBack": "رجوع"
+        },
+        "signatureInput": {
+            "uploadFileInstead": "تحميل ملف بدلاً من ذلك",
+            "clear": "مسح"
+        },
+        "barcodeInput": {
+            "clickToOpenCamera": "انقر لفتح كاميرا"
+        },
+        "payment": {
+            "amount_to_pay": "المبلغ للدفع",
+            "success": "تم الدفع بنجاح",
+            "name_on_card": "الاسم على البطاقة",
+            "billing_email": "عنوان البريد الإلكتروني للفوترة",
+            "payment_disclaimer": "سيتم خصم المبلغ من بطاقتك الائتمانية عند النقر على هذا الزر. تتم معالجة المدفوعات بشكل آمن من خلال Stripe.",
+            "errors": {
+                "missingFormOrProvider": "معرف النموذج أو معرف مقدم الخدمة مفقود.",
+                "failedAccountDetails": "فشل في الحصول على تفاصيل حساب Stripe.",
+                "setupError": "حدث خطأ أثناء إعداد Stripe.",
+                "systemNotReady": "نظام الدفع غير جاهز. يرجى الانتظار لحظة والمحاولة مرة أخرى.",
+                "misconfigured": "نظام الدفع مهيأ بشكل خاطئ. يرجى التحديث والمحاولة مرة أخرى.",
+                "notFullyReady": "نظام الدفع غير جاهز بالكامل. يرجى التحديث والمحاولة مرة أخرى.",
+                "paymentRequired": "أكمل الدفع قبل المتابعة.",
+                "nameRequired": "اسم صاحب البطاقة مطلوب.",
+                "emailRequired": "عنوان البريد الإلكتروني للفوترة مطلوب.",
+                "invalidEmail": "عنوان البريد الإلكتروني للفوترة غير صالح.",
+                "failedIntent": "فشل في إنشاء نية الدفع.",
+                "processingFailed": "فشلت معالجة الدفع."
+            }
+        },
+        "validation_error": "خطأ في التحقق",
+        "validation_error_with_count": "خطأ في التحقق ({count} حقول)",
+        "toggle": {
+            "yes": "نعم",
+            "no": "لا"
+        }
+    }
+} 

@@ -1,0 +1,33 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/features/responses-and-exports",
+    "cover": false,
+    "entry": {
+      "kicker": "תגובות וייצוא",
+      "headline": "כל התגובות בטבלה, עם ייצוא לאקסל ול-PDF",
+      "visual": {
+        "shot": "/img/product/responses-and-exports-table-he.jpg",
+        "alt": "טבלת התגובות של טופס הרשמה לכנס, עם 12 תגובות לדוגמה: שם, מועד שליחה ואימייל בכל שורה",
+        "crop": [
+          490,
+          50,
+          690,
+          610
+        ]
+      }
+    },
+    "names": []
+  },
+  "drawn": {
+    "kicker": "תגובות וייצוא",
+    "headline": "כל התגובות בטבלה, עם ייצוא לאקסל ול-PDF"
+  },
+  "lines": {
+    "headline": [
+      "כל התגובות",
+      "בטבלה, עם ייצוא",
+      "לאקסל ול-PDF"
+    ]
+  }
+}

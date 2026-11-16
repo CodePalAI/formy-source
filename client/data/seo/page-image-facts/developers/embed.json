@@ -1,0 +1,27 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/developers/embed",
+    "cover": false,
+    "entry": {
+      "kicker": "Developers",
+      "headline": "Embed a form with the JavaScript SDK",
+      "visual": {
+        "code": "await form.nextPage()\nawait form.submit()",
+        "alt": "two SDK calls that move the embedded form to its next page and submit it"
+      },
+      "lang": "en"
+    },
+    "names": []
+  },
+  "drawn": {
+    "kicker": "Developers",
+    "headline": "Embed a form with the JavaScript SDK"
+  },
+  "lines": {
+    "headline": [
+      "Embed a form with",
+      "the JavaScript SDK"
+    ]
+  }
+}
