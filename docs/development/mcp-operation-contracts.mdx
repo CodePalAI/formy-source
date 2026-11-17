@@ -1,0 +1,307 @@
+---
+title: 'MCP operation contracts'
+description: 'Canonical customer-operation coverage, safety classifications and implementation obligations for the planned Formy MCP.'
+---
+
+This is the **coverage and contract foundation**, not an operational MCP server.
+You can inspect validated planning metadata for customer workflows and explicit
+non-customer exclusions. This layer does not register tools, authorize requests,
+execute domain handlers, provide OAuth, schedule jobs or qualify MCP clients.
+
+The registry lives in `api/app/Service/Mcp/Contracts`. Readable domain manifests
+live in `api/resources/mcp/operations`; `registry.php`, `rules.php`, `catalogs.php`
+and `schemas.php` hold shared inventory and obligations.
+
+## Registry interface
+
+```php
+use App\Service\Mcp\Contracts\OperationRegistry;
+
+$registry = OperationRegistry::application();
+$contract = $registry->get('forms.fields.draft');
+$byRoute = $registry->forRoute('PUT', 'open/forms/{form}');
+$all = $registry->all();        // array<string, OperationContract>
+$data = $registry->manifest();  // expanded, serializable planning metadata
+```
+
+Outside a booted Laravel application, use `fromDirectory($directory)`.
+`fromArray($expandedManifest)` validates the same contract shape. Unknown IDs
+and invalid data fail explicitly. One active version is permitted per stable
+operation ID; duplicate IDs cannot shadow earlier definitions.
+
+`OperationContract` is immutable. It records intent/domain, exact source routes,
+UI/service paths, subactions/provider variants, planned tool or browser step,
+classification and justification, authorization/disclosure requirements,
+revision/idempotency/approval/job semantics, source availability, and named
+implementation/test/documentation ownership.
+
+`PlannedSchema` describes **schema obligations**, not executable JSON Schema.
+Input/output obligations and customer adapters in this coverage registry are
+marked `planned`. A separate [executable safe-contract registry](/development/mcp-safe-contracts)
+implements validated subsets of 18 operations; it does not change adapter
+readiness or claim complete domain coverage.
+The `requiredTests` names describe future handler obligations; passing the
+registry tests does not mean those authorization or provider tests exist.
+
+Several operations can cite the same route: a form update includes draft, live,
+privacy and secret-entry intents. Several operations can share a future tool
+name. This is not a route-to-tool generator. The future adapter must resolve
+actual intent and server-loaded state; callers cannot select a weaker
+classification by labelling a live form a draft.
+Composite import/bulk/undo/history operations must intersect the grants and
+classification of every effective subaction; their broad grant cannot bypass
+privacy, publication, deletion or browser-owned secret requirements.
+
+## Classifications
+
+| Classification | Contract |
+| --- | --- |
+| `direct` | Explicitly granted, bounded reads or reversible draft-only edits without external effects. |
+| `approval_gated` | Consequential changes, external delivery, exports, administration and deletion require fresh authenticated human confirmation inside Formy. |
+| `browser_completed` | Actual authentication, secret entry, signing, verification, provider consent and payment authorization stay with the human in trusted UI. |
+| `excluded` | Staff, infrastructure, telemetry, protocol and raw transport surfaces never become customer tools. |
+
+Risk, mutation state, required idempotency and approval mode are derived and
+validated, not independent switches. Every administrative or destructive
+capability requires an explicit opt-in grant. No grant is selected by default.
+The registry rejects generic execute/proxy/SQL/shell tool names, secret result
+categories, inappropriate browser escape hatches and incompatible classifications.
+Independent source-boundary checks prevent staff and exclusively secret-bearing
+routes from being relabelled harmless.
+
+Browser completion is not a way to avoid implementing ordinary customer
+workflows. A continuation returns only an opaque first-party purpose/status
+reference, never passwords, tokens, cookies, recovery codes, human proof or
+provider bearer links.
+
+## Authority and disclosure
+
+`Grant` is the canonical application-grant vocabulary, **not** OAuth scopes or
+Sanctum abilities. `AuthorizationRequirements.grants` are ANDed.
+`disclosureGrants` are additional mandatory requirements.
+`conditionalGrants` include sensitive-data authority when relevant to returned
+fields **or filters, ordering, counts, groups and aggregates**.
+
+The future authorization intersection includes canonical actor, active
+connection/client, granted workspace/form bounds, current membership/object
+policy, domain grants, disclosure policy, plan/usage/deployment restrictions,
+and current revision/approval authority. A resource ID, previous approval,
+idempotency key or completed job never replaces this intersection.
+
+MCP admission is intended on **every plan**. Existing product feature and usage
+limits remain in force. PAT eligibility and the existing Sanctum route map remain
+unchanged and must not become an MCP transport paywall. The foundation does not
+change licensing, policies, entitlements or production access.
+
+### Bounded read collections
+
+`forms.list` uses `target: form_collection` with rule `form.collection.read`;
+`workspaces.read` uses `target: workspace_navigation` with rule
+`workspace.navigation.read`. Both are direct metadata reads with `selection:
+frozen`, not whole-workspace authority. Only these exact operation/target/rule
+pairs are accepted. Their canonical metadata grants and disclosures cannot be
+substituted, and neither target can authorize mutation, revision, job or provider
+effects.
+
+Authorization and runtime adapters must freeze the exact server-resolved result
+**and pagination-peek IDs**, apply live membership and object policies, and
+restrict the eligible query before filtering, counting, ordering or pagination.
+Form-limited consent allows listing only those forms within a genuinely selected
+workspace with `forms.metadata.read` and its token scope. `forms: null` remains
+explicit workspace-wide consent; there is no implicit widening.
+
+An authorized page may resolve to `[]`, represented by the existing empty-page
+result, without an invented form anchor. It must not turn an ungranted workspace
+or missing grant into successful empty output. Empty workspace navigation still
+requires at least one explicitly selected workspace carrying `workspaces.read`
+and the corresponding token scope, even when pagination yields no IDs. Stored
+consent `forms: []` remains invalid; an empty **resolved page** is different.
+Navigation may show permitted workspace metadata under form-limited consent,
+but confers no all-form, administration, creation, import, move or destination
+authority. General `allowsWorkspace(..., formId: null)` semantics are unchanged.
+
+These are checked declaration invariants and required adapter obligations, not
+an authorization implementation. The auth layer owns the collection-target
+factories and live grant checks; runtime owns scoped queries, object Gates,
+freezing and projection. Existing payload schemas and operation versions are
+unchanged.
+
+## Forms
+
+Coverage includes form discovery, every canonical UI field type, settings,
+presentation, logic, calculations, repeaters, validation, publication,
+organization, trash/restore/purge, history, structured/document/legacy imports,
+bulk replace/notice/undo, sharing, templates and metered authoring assistance.
+
+Reuse the existing field, settings, formula, repeater, import and entitlement
+catalogs. The registry lists identifiers, not copied schemas. Settings use
+fully qualified variants such as `set_experience.use_captcha`: group labels
+are navigation, not permission to change every setting in that group. Access,
+privacy, retention, document disclosure and credentials have separate contracts.
+
+**Release remains blocked on a shared revision/ETag migration for every
+form-definition writer**, including browser/REST updates, AI persistence,
+imports, bulk/undo/history, signing-step helpers and related configuration.
+Metadata stating `revision: required` does not implement that migration.
+Pure preview must not call respondent view/answer routes or AI callbacks that
+persist integrations.
+
+Direct duplication must first extract guaranteed inert-draft behavior: the
+existing controller can copy public state and integrations. The legacy remote
+import modal sends `source/import_data`, while the registered structured import
+expects `workspace_id/provider/payload`; its separate `legacy_unwired` contract
+keeps that mismatch visible without repairing unrelated UI.
+
+## Data and artifacts
+
+Real submissions, filtered/partial/history-aware queries, aggregates, field-value
+drilldown, suggestions, retention, uploads, private files/PDFs, templates,
+exports and evidence have distinct contracts. Make/Zapier sample/latest polling
+is not a substitute for actual response browsing.
+
+Batch fill has its own contracts: reading the list and runs, a dry run that
+saves nothing, saving or deleting the list (a roster of respondent personal
+data), and a run. A run is approval-gated like a send, because every row becomes
+a real response with its messages, integrations and any Morning documents.
+
+Exports freeze selection, fields, data boundary and disclosure consequences.
+Artifacts use protected references with current authorization on redemption,
+not unbounded inline binaries or raw signed URLs. Provider errors, integration
+events and historical definitions need redaction too.
+
+## Contacts and signing
+
+Address books, groups, import strategies, audience preparation, fill/sign sends,
+schedules, reminders, signing-step configuration, chain management and archives
+are inventoried separately. Inert preparation does not authorize dispatch.
+Sending freezes recipients, routing, schedule, quotas, cost and revisions.
+
+Owner authority never becomes participant authority. Respondent completion,
+signatures, consent, OTP/MFA and payment authorization stay in the real browser
+workflow. Cancelling a job cannot undo an already sent invitation or signature.
+
+## Integrations and accounting
+
+Coverage distinguishes webhook/Make/Zapier, external automation guidance,
+Sheets/Drive destinations, credential handoffs, notifications and Morning.
+The newer native configurable Make integration remains represented; external
+catalog links do not imply native installed connectors.
+
+Sheets preflight, remove, recover, cancel and recheck are separate subactions.
+Recovery may finish deletion and cancel can resume delivery. Morning separates
+stored-state reads, setup assistance, secrets, configuration, preview, issuance,
+history, reconciliation/linking, safe retry and reprocessing. An uncertain
+provider outcome is not permission for blind replay.
+
+## Workspace and account
+
+Workspace settings, folders, membership/invites, domains, SMTP, SSO and customer
+audit are distinct from account profile/security/credentials and billable-owner
+operations. A workspace admin is not a platform administrator or necessarily
+the subscription owner.
+
+The executable `account.profile.read` v1 / `formy_get_account` is a single
+explicitly granted self-read, not completion of this family. Empty input selects
+only the validated canonical actor; one closed composite DTO covers profile,
+verification and native security status. It includes no workspace, plan,
+provider, credential or recovery inventory. See the
+[self-account runtime contract](/development/mcp-read-runtime#current-self-account-metadata).
+
+Workspace creation is **account-scoped** with explicit administrative opt-in.
+The created workspace is not automatically added to the connection's tenant
+grants. Form creation/import requires explicit workspace-level creation
+authority; a grant limited to existing forms cannot widen itself. Moving forms
+requires independently granted source-form and destination-workspace authority.
+
+SSO/OIDC remains `disabled_in_checkout`, including account SSO authentication.
+No enterprise implementation is supplied. Token listing means metadata only;
+the current plaintext token-creation response is browser-only. Billing covers
+real subscription changes and invoice visibility, but human payment authority
+and provider portal credentials never enter the model.
+
+## Exclusions
+
+Every owned HTTP route is classified by exact `METHOD URI`, including unnamed
+routes, self-hosted healthcheck and retained MVP disabled payment definitions.
+HEAD companions are not separate operations. Staff/moderator/backoffice,
+impersonation, internal audit ingestion/replay, provider callbacks/webhooks,
+session refresh/logout, certificate infrastructure, site/SDK bootstrap and raw
+binary download transport have explicit exclusions. Customer template CRUD is
+not incorrectly grouped with staff template curation.
+
+Protected signing evidence has three exclusions. The staff signing-service
+console is step-up gated and never delegated. Signer copy links and the public
+trust bundle, daily roots and service status are bearer or public verification
+transport. Owner admission, evidence status, export, cancellation and copy-link
+issuance stay browser operations while protected signing is a restricted pilot.
+
+The signature-form trial offer is excluded too. The trial starts only when the
+account owner chooses it in Formy, after reading what it includes and how it
+ends, so no agent may start it for them; setting the offer or the ended notice
+aside is UI state.
+
+The registry also inventories every `client/api` module, including its base
+client/barrel. Native owner submission detail is now a scoped, session-only
+GET with reviewed form/response versions; see the
+[native response boundary](/development/submission-revisions). It does not
+expand PAT access or register an MCP mutation.
+Single-workspace lookup and legacy subscription/plans wrappers remain
+explicit unregistered gaps, not shipping claims.
+Global OIDC CRUD remains unavailable in this checkout.
+
+## Maintenance and checks
+
+When adding or changing a customer workflow, update its domain contract and
+version, exact routes, source paths, granular variants, risk/grants, scope,
+disclosure, semantics and test/docs owner together. Domain defaults merge
+`sources` by union and `semantics` by key; all other fields replace defaults.
+Unknown keys and duplicate values fail validation.
+
+Run the focused suite with PHP 8.3:
+
+```bash
+./scripts/test-api.sh tests/Unit/Service/Mcp
+```
+
+For an isolated checkout with locally restored dependencies and no running API
+container, you can run `php -d memory_limit=-1 vendor/bin/pest tests/Unit/Service/Mcp`
+from `api/`. These tests use an isolated routing/configuration container, not
+`Tests\TestCase`/`RefreshDatabase`; they do not boot app providers, dispatch
+controllers, access a database or contact a provider.
+
+`CoverageInspector` checks route equality, source/docs existence, API route-file
+and client-module inventory, client call coverage and canonical catalog
+variants. `ClientApiInventory` recognizes the repository's explicit API call
+style without executing JavaScript. Unsupported/indirect HTTP syntax fails for
+review; finite dynamic paths require explicit mappings. Stale gap/mapping
+exceptions fail rather than swallowing changes. Console and broadcast-channel
+definition files are outside the HTTP route inventory.
+
+The isolated first-party `client/api/mcp.js` transport has a reviewed parser,
+not a blanket HTTP-primitive exemption. Every explicit control call is
+inventoried, including its default GET or literal method; nested body/query
+properties do not change the method. New aliases, dynamic paths or methods,
+duplicate options and additional transports fail for review. These browser
+authority-control calls remain excluded from delegated domain tools.
+
+## Jobs and release state
+
+Durable status/list/results/cancel/reconcile adapters are planned. Safe executable
+status/result receipt schemas are described in the
+[safe-contract layer](/development/mcp-safe-contracts); they do not implement
+durable storage or execution. Existing
+cache-poll jobs are source adapters, not proof of durable MCP execution.
+Status/results require originating domain and disclosure authority again.
+Cancellation stops only work that is actually cancellable.
+
+`availability` describes the source independently of MCP readiness:
+`existing_surface`, `new_shared_operation`, `disabled_in_checkout` or
+`legacy_unwired`. Customer implementations and `PlannedSchema` obligations in
+this coverage layer remain planned independently of executable schema subsets.
+
+Remaining release work includes shared application adapters, remaining executable
+schemas/variants, delegated authorization, OAuth/transport, real Formy approval, the
+all-writer revision migration, durable jobs/provider reconciliation, protected
+artifacts and operational hardening. Qualification is still required for Claude
+web/Desktop/Code, ChatGPT developer mode/Responses API, VS Code/Copilot Chat and
+Cursor. This foundation does not claim any of those clients are connected.

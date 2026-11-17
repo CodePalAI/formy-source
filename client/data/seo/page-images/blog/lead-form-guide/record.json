@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "path": "/blog/lead-form-guide",
+  "inputs": {
+    "content": "6a20798daef7",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/blog/lead-form-guide.4813ed359ffb.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 63579,
+    "sourceType": "composite",
+    "alt": "טופס לידים: איך בונים טופס שממיר. מדריך בבלוג של Formy, עם צילום מסך של התבנית \"טופס לידים למכירות\" בטלפון."
+  },
+  "figures": [
+    {
+      "id": "cover",
+      "alt": "טופס לידים: איך בונים טופס שממיר. מדריך בבלוג של Formy, עם צילום מסך של התבנית \"טופס לידים למכירות\" בטלפון.",
+      "width": 1200,
+      "height": 630,
+      "sourceType": "composite",
+      "files": [
+        {
+          "src": "/img/figures/blog/lead-form-guide-cover-480.aa54c054465a.avif",
+          "type": "image/avif",
+          "width": 480,
+          "height": 252,
+          "bytes": 7525
+        },
+        {
+          "src": "/img/figures/blog/lead-form-guide-cover-480.028088fc8b00.webp",
+          "type": "image/webp",
+          "width": 480,
+          "height": 252,
+          "bytes": 10850
+        },
+        {
+          "src": "/img/figures/blog/lead-form-guide-cover-800.f8fb73c23358.avif",
+          "type": "image/avif",
+          "width": 800,
+          "height": 420,
+          "bytes": 12730
+        },
+        {
+          "src": "/img/figures/blog/lead-form-guide-cover-800.5ee7d7599aff.webp",
+          "type": "image/webp",
+          "width": 800,
+          "height": 420,
+          "bytes": 20336
+        },
+        {
+          "src": "/img/figures/blog/lead-form-guide-cover-1200.7bd27f5cb6ce.avif",
+          "type": "image/avif",
+          "width": 1200,
+          "height": 630,
+          "bytes": 17468
+        },
+        {
+          "src": "/img/figures/blog/lead-form-guide-cover-1200.f2b9ae6b9dd5.webp",
+          "type": "image/webp",
+          "width": 1200,
+          "height": 630,
+          "bytes": 32788
+        }
+      ]
+    }
+  ]
+}

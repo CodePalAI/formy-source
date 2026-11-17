@@ -1,0 +1,327 @@
+---
+title: "Native entitlement authority generation 1: activation runbook"
+description: "How production switches native entitlement authority generation 1 on, by hand and drained, what it changes, how to verify it, and how to roll it back."
+---
+
+Native entitlement authority generation 1 is what lets the MCP connector write:
+draft authoring (`formy_create_draft`, `formy_apply_form_changes`), the form
+lifecycle (`formy_trash_forms`, and `formy_change_form_visibility` to publish or
+unpublish), cancellation, and the history, analytics, folders and field-copy
+reads. Without it, every one of those tools stays hidden from clients and
+`/settings/mcp` shows authoring as unavailable, whatever the consent screen
+offers.
+
+<Warning>
+Activation takes the API down for about six minutes (503 maintenance) and
+changes how every billing, plan, membership, registration, invitation and
+deletion path writes entitlements. Nobody runs it, or any production step on
+this page, without Tomer's explicit GO for a specific time.
+</Warning>
+
+## What generation 1 changes
+
+`FORMY_NATIVE_ENTITLEMENT_AUTHORITY_GENERATION` (config
+`native-entitlements.authority_generation`) is `0` or `1`. Terraform sets it on
+`formy-api`, `formy-queue`, `formy-scheduler` and `formy-queue-documents` from
+`native_entitlement_authority_generation` in `infra/terraform/variables.tf`.
+At `1`:
+
+- **Every process verifies the native capability at boot.**
+  `NativeEntitlementCapabilities::verifyAtBoot()` checks PostgreSQL, the history
+  schema and the sealed state (shape and private fingerprint) and, when they
+  hold, supports the `FormDefinition`, `WorkspaceRead` and `AccountWorkspaces`
+  profiles. That is four small queries per boot, which under PHP-FPM is every
+  request. A schema or seal mismatch logs `native_entitlements.unavailable` and
+  hides the tools; it does not stop the process.
+- **The MCP tools above appear** for a consent that grants them. The other
+  readiness conditions already hold in production: the operation modules
+  (`draft_authoring`, `form_lifecycle`, `submission_exports`, `cancellation`),
+  admission, the `redis` queue with `retry_after` 3660 seconds (above the
+  300-second form safety job), the `ses` mailer and the moderation recipient for
+  operator alerts, and the native save hooks.
+- **An entitlement write inside an outer transaction the gateway cannot prove
+  fails** with `EntitlementException` (`Incompatible native entitlement lock
+  prefix`), a 500 to the caller. This is the only generation-dependent branch in
+  the writers (`NativeEntitlementChanges`, around line 213).
+
+### The writer audit
+
+Every production path into `NativeEntitlementChanges` was traced for an outer
+transaction: registration and sign-in (email, OAuth, invitations, AppSumo),
+default workspace creation, membership changes, email changes, user and
+workspace deletion and succession, Paddle webhooks and aggregate and item
+replacement, trials, manual grants and the admin, backoffice and enterprise
+contract tools, the feature flag commands, and the CashCow and Fireberry
+workspace links. Each reaches the gateway at transaction level 0, or nested in
+one of the gateway's own frames with a subset of its roots, with one exception:
+connecting Fireberry with an emailed code for an address with no Formy account
+created the account inside a plain `DB::transaction`. `FireberryConnectService`
+now opens the gateway frame itself (`NativeEntitlementChanges::run`), retrying
+twice when the roots move, and answers 503 when they keep moving.
+
+Billing events dispatch after commit and the queued writers
+(`HandleSubscriptionCreated`, `StartPlanTrial`, `RemoveWorkspaceGuests`) run on
+the redis workers, outside the request's transaction.
+
+### Testing at generation 1
+
+- `tests/Postgres` suites built on `NativeEntitlementPostgresTestCase` run the
+  writers, the Paddle subscription webhook and the MCP authoring and lifecycle
+  installations at generation 1 on real PostgreSQL. `formy-ci.yml` runs them in
+  its `Postgres tests (<group>)` jobs.
+- `api/tests/Feature/Plans/GenerationOneWriterPathsTest.php` drives the HTTP
+  entry points at generation 1 with committed data: Fireberry connect (new,
+  existing and unverified addresses), registration, invited registration, the
+  workspace membership lifecycle, email change and user deletion. It runs in the
+  ordinary suite.
+- To run any other Feature tests at generation 1, set
+  `FORMY_TEST_AUTHORITY_GENERATION=1`. `Tests\TestCase` then migrates a fresh
+  in-memory SQLite database for each test instead of wrapping it in a
+  transaction, which generation 1 would refuse on the first write. It is slow,
+  so name the directories:
+
+```bash
+cd api
+FORMY_TEST_AUTHORITY_GENERATION=1 php -d memory_limit=-1 vendor/bin/pest \
+  tests/Feature/Billing tests/Feature/Subscriptions tests/Feature/RegisterTest.php \
+  tests/Feature/UserManagementTest.php tests/Feature/Workspaces tests/Feature/User \
+  tests/Feature/Fireberry tests/Feature/CashCow tests/Feature/Enterprise tests/Feature/Plans
+```
+
+On an orchestrated machine, run it through the heavy-job slot.
+
+## Why a deploy can never change it
+
+Processes of both generations must never write entitlements side by side, so
+the generation changes only during the full writer drain. `check` in
+`scripts/native-entitlement-seal.sh`, which **Deploy to Production** and
+**Re-seal native entitlements** run before they freeze or apply anything, compares the
+generation the release sets (`0` when unset) with the one each of the four
+services runs. When they differ it exits 5 and the run stops with nothing
+frozen or applied, the same way as for a writer generation change.
+
+So the order is fixed:
+
+1. The Terraform default stays `0` until the activation.
+2. The activation switches the running services by hand
+   (`set-generation 1`, below).
+3. Right after it, the commit that sets the default to `1` ships through the
+   ordinary release. Until it is live, every deploy stops at that check, which
+   is safe but blocks releases: the release orchestrator holds them for the
+   window.
+
+The authority generation is not an input of the seal fingerprint
+(`NativeEntitlementManifest`), so switching it never stales the seal and never
+needs a re-seal.
+
+`set-generation` registers a copy of the task definition each service runs
+with only that variable changed, rather than a Terraform apply by hand. A
+deploy sets about a hundred Terraform variables from its workflow; one applied
+by hand risks every other value, while the copy changes exactly one. Terraform
+needs no special handling afterwards: its next apply registers its own task
+definitions (with the committed generation) and points the services back at
+them.
+
+## Before the window
+
+- **Tomer's GO** names the date and time, inside 01:00 to 05:00 Israel time.
+- **The plumbing release is live.** Every service already carries the
+  variable at `0`:
+
+```bash
+for s in formy-api formy-queue formy-scheduler formy-queue-documents; do
+  td=$(aws ecs describe-services --cluster formy-prod --services "$s" \
+    --query 'services[0].taskDefinition' --output text)
+  printf '%s %s ' "$s" "${td##*/}"
+  aws ecs describe-task-definition --task-definition "$td" \
+    --query "taskDefinition.containerDefinitions[0].environment[?name=='FORMY_NATIVE_ENTITLEMENT_AUTHORITY_GENERATION'].value | [0]" \
+    --output text
+done
+```
+
+  Expected: four lines ending in `0`. `None` means the release with the
+  variable has not reached that service: stop.
+
+- **The commit that sets the default to `1`** is reviewed and ready on a
+  branch, with the copy that stops calling the connector read-only.
+- **The release orchestrator holds every release** from 30 minutes before the
+  window until that commit is live, and nothing is queued or running:
+
+```bash
+env -u GH_TOKEN gh run list --repo CodePalAI/formy --workflow deploy-prod.yml --limit 5
+env -u GH_TOKEN gh run list --repo CodePalAI/formy --workflow native-entitlement-reseal.yml --limit 3
+```
+
+- **A test account** with a verified email and a plan with a free active-form
+  slot, connected to Claude (or ChatGPT) with the drafts and publish
+  permissions, for the end-to-end check.
+- **Credentials.** The AWS CLI as `tomer-mac-cli` (us-east-1), `jq`, and bash
+  from the repository root.
+
+## The activation
+
+Run each step from the repository root and read its output before the next.
+Set the cluster once:
+
+```bash
+export CLUSTER=formy-prod
+```
+
+The one-off task in step 4 uses `formy-queue`'s own subnets and security group
+when `SUBNETS` and `SECURITY_GROUP` are unset.
+
+<Steps>
+  <Step title="Confirm nothing has touched the writers">
+    ```bash
+    bash scripts/native-entitlement-seal.sh untouched 2 2 1
+    ```
+    Expected, exit 0: `formy-api=2 formy-queue=2 formy-scheduler=1 and no
+    re-seal task: no drain reached the writers.` Anything else: stop and find
+    out why before you drain.
+  </Step>
+  <Step title="Drain the writers">
+    ```bash
+    bash scripts/native-entitlement-seal.sh drain
+    ```
+    Expected: `Maintenance rule up on formy-alb: formy.co.il/api/* answers 503
+    maintenance (...)`, a few `Waiting for tasks to stop:` lines, then `Writers
+    drained: no formy-api, formy-queue or formy-scheduler task is left.` The
+    outage starts here. From now on, step 5 runs whatever happens.
+  </Step>
+  <Step title="Switch every service to generation 1">
+    ```bash
+    Q=$(bash scripts/native-entitlement-seal.sh set-generation 1); echo "$Q"
+    ```
+    Expected, for each of `formy-api`, `formy-queue`, `formy-scheduler` and
+    `formy-queue-documents`: `<service> now runs <new task definition>: <old
+    task definition> with FORMY_NATIVE_ENTITLEMENT_AUTHORITY_GENERATION=1.`,
+    then `Every service runs native entitlement authority generation 1. Next:
+    advance <arn>, then restore.` `$Q` is that new `formy-queue` task
+    definition. It changes nothing unless the maintenance rule is up and the
+    three writers ask for and run no task.
+
+    When it stops at a service, the services before it already run
+    generation 1: run it again, which skips them and finishes the rest. When it
+    still fails, abort: run `set-generation 0`, then steps 4 and 5 with the
+    `formy-queue` task definition it prints.
+  </Step>
+  <Step title="Re-seal while drained">
+    ```bash
+    bash scripts/native-entitlement-seal.sh advance "$Q"
+    ```
+    The one-off task migrates (nothing is pending), then runs `down`,
+    `native-entitlements:advance --acknowledge-writer-drain`, `up`,
+    `native-entitlements:check` and `native-entitlements:retry-failed`.
+    Expected in its log: `Native entitlement operator epoch advanced to <n>.`
+    and `Native entitlement state matches the deployed configuration.`, then
+    `Native entitlement state re-sealed by <task>.` A retry-failed warning
+    after a good seal is not a failure. When it fails, abort as in step 3.
+  </Step>
+  <Step title="Restore the writers">
+    ```bash
+    bash scripts/native-entitlement-seal.sh restore 2 2 1
+    ```
+    Expected: `The maintenance rule is down on formy-alb.` and `Restored
+    formy-api=2 formy-queue=2 formy-scheduler=1.` It waits up to five minutes
+    for a healthy `formy-api` target and always takes the maintenance rule
+    down. The outage ends here.
+  </Step>
+</Steps>
+
+On 2026-10-05 the same drain, advance and restore took about five and a half
+minutes; `set-generation` adds well under a minute.
+
+Then hand the commit that sets the default to `1` to the release orchestrator.
+Until it is live, every deploy stops at the seal check with exit 5.
+
+## Verify
+
+1. **Every service runs generation 1.** The loop under "Before the window"
+   prints four lines ending in `1`.
+2. **The capability verified at boot.** No process logged
+   `native_entitlements.unavailable` since the restore. In CloudWatch Logs
+   Insights, over `/ecs/formy/api`, `/ecs/formy/queue`, `/ecs/formy/scheduler`
+   and `/ecs/formy/queue-documents`:
+
+```text
+fields @timestamp, @log, @message
+| filter @message like /native_entitlements.unavailable|NativeEntitlementConfigStale|Native entitlement generation is unavailable|Incompatible native entitlement lock prefix/
+| sort @timestamp desc
+| limit 50
+```
+
+   Expected: no rows. The week before activation had none.
+3. **The seal is current.** The scheduler runs `native-entitlements:check` at
+   boot and every 15 minutes; the `formy-native-entitlement-unavailable` alarm
+   stays OK.
+4. **`/settings/mcp` shows authoring as available.** The page reads
+   `capabilities.draft_authoring` from `GET /mcp/connections`. Signed in as the
+   test account, its intro now says the assistant can create forms and edit
+   drafts (`mcp.connections_intro`), not only answer questions
+   (`mcp.connections_intro_read`).
+5. **The tools are listed.** In the test account's Claude connector, the tool
+   list includes `formy_create_draft`, `formy_apply_form_changes`,
+   `formy_change_form_visibility`, `formy_trash_forms` and
+   `formy_cancel_operation`.
+6. **A real run end to end.** In that conversation, ask Claude to create a
+   draft form, then to change it (add a field, rename it), then to publish it.
+   Approve the publish on Formy's approval page, which lists the consequences,
+   among them that the form becomes public, its links start working, its
+   integrations and notifications start firing, it counts against the plan's
+   active-form limit and it needs a verified email. Check that the operation result says published,
+   that the form's public link opens, and that the form appears in the
+   dashboard. Then unpublish or trash it the same way.
+
+## Watch for 24 hours
+
+Billing and membership errors surface as 5xx on their routes and as
+`EntitlementException` in the logs. Check at least at +1 hour, the next morning
+and +24 hours.
+
+```text
+parse @message "\"* * HTTP/*\" * " as method, path, proto, status
+| filter ispresent(status) and status >= 500 and status != 503
+| stats count(*) as n by method, path
+| sort n desc
+```
+
+over `/ecs/formy/api`. The week before activation had none on any billing,
+registration or membership route (only `GET /api/healthcheck` during deploys).
+Look in particular at `POST /api/paddle/webhook`, `/api/register`, the OAuth
+callbacks, workspace invitations and members, and the Fireberry connect routes.
+Run the query from step 2 of "Verify" over the same 24 hours, and check Sentry
+for new `EntitlementException` issues.
+
+A failing path is a writer that opens its own transaction around an
+entitlement write: roll back (below) when it blocks money or sign-ups, then fix
+the path to open the gateway frame instead (`NativeEntitlementChanges::run`),
+as `FireberryConnectService::complete()` does.
+
+## Roll back
+
+**Drained, the default.** The same drain with generation 0. Inside the window
+when it can wait, at once when billing is failing:
+
+```bash
+export CLUSTER=formy-prod
+bash scripts/native-entitlement-seal.sh drain
+Q=$(bash scripts/native-entitlement-seal.sh set-generation 0); echo "$Q"
+bash scripts/native-entitlement-seal.sh advance "$Q"
+bash scripts/native-entitlement-seal.sh restore 2 2 1
+```
+
+**Without an outage, in an emergency.** `set-generation 0 --rolling` points
+every service at a generation 0 copy with the writers serving, then waits for
+`formy-api`, `formy-queue` and `formy-scheduler` to run only those copies. For
+the minute or two of the roll, processes of both generations run side by side,
+which generation 0 already tolerated before the activation. It refuses while
+the maintenance rule is up (use the drained form then).
+
+```bash
+CLUSTER=formy-prod bash scripts/native-entitlement-seal.sh set-generation 0 --rolling
+```
+
+After either, commit `native_entitlement_authority_generation = 0` and revert
+the copy that says the connector writes: until the default matches production,
+every deploy stops at the seal check. The authoring, lifecycle and cancellation
+tools disappear from clients again.

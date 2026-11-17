@@ -1,0 +1,1412 @@
+{
+  "/img/product/ai-assistants-chatgpt-guide-he.jpg": {
+    "hash": "6a13e688dddb",
+    "width": 1000,
+    "height": 1053,
+    "copies": {
+      "avif": {
+        "800": "9d79f20aaed6",
+        "1000": "3b671b5c5b06"
+      },
+      "webp": {
+        "800": "16c194a048d6",
+        "1000": ""
+      }
+    }
+  },
+  "/img/product/ai-assistants-connect-guide-he.jpg": {
+    "hash": "8f4f92ab213c",
+    "width": 1200,
+    "height": 1565,
+    "copies": {
+      "avif": {
+        "800": "a58b5cf114a9",
+        "1200": "15f83ef0ef31"
+      },
+      "webp": {
+        "800": "02152e726d40",
+        "1200": ""
+      }
+    }
+  },
+  "/img/product/ai-assistants-connection-he.jpg": {
+    "hash": "f86796072a4d",
+    "width": 1200,
+    "height": 792,
+    "copies": {
+      "avif": {
+        "800": "aa970e4dca41",
+        "1200": "38234897930f"
+      },
+      "webp": {
+        "800": "e51d4145837e",
+        "1200": ""
+      }
+    }
+  },
+  "/img/product/ai-assistants-consent-choice-he.jpg": {
+    "hash": "d3c1e17d71c0",
+    "width": 900,
+    "height": 1470,
+    "copies": {
+      "avif": {
+        "900": "85ce2f6e245c"
+      },
+      "webp": {
+        "900": ""
+      }
+    }
+  },
+  "/img/product/ai-assistants-consent-scope-he.jpg": {
+    "hash": "0f56fbaf0255",
+    "width": 900,
+    "height": 1461,
+    "copies": {
+      "avif": {
+        "900": "8977f6e31a42"
+      },
+      "webp": {
+        "900": ""
+      }
+    }
+  },
+  "/img/product/barcode-scanner-field-denied-he.jpg": {
+    "hash": "0f973968c703",
+    "width": 640,
+    "height": 656,
+    "copies": {
+      "avif": {
+        "640": "51a321762759"
+      },
+      "webp": {
+        "640": ""
+      }
+    }
+  },
+  "/img/product/barcode-scanner-field-editor-he.jpg": {
+    "hash": "e3ab113f1928",
+    "width": 1200,
+    "height": 944,
+    "copies": {
+      "avif": {
+        "800": "0a527d1033dd",
+        "1200": "3f65162ce638"
+      },
+      "webp": {
+        "800": "3148c45886de",
+        "1200": ""
+      }
+    }
+  },
+  "/img/product/barcode-scanner-field-idle-he.jpg": {
+    "hash": "0e0da3083d30",
+    "width": 640,
+    "height": 656,
+    "copies": {
+      "avif": {
+        "640": "ea138f3b0339"
+      },
+      "webp": {
+        "640": ""
+      }
+    }
+  },
+  "/img/product/barcode-scanner-field-responses-he.jpg": {
+    "hash": "e2d4f6f115e1",
+    "width": 1200,
+    "height": 611,
+    "copies": {
+      "webp": {
+        "800": "11432c9a5cf4",
+        "1200": ""
+      }
+    }
+  },
+  "/img/product/barcode-scanner-field-scanned-he.jpg": {
+    "hash": "9d0b0470c22d",
+    "width": 640,
+    "height": 656,
+    "copies": {
+      "avif": {
+        "640": "b3757163e59f"
+      },
+      "webp": {
+        "640": ""
+      }
+    }
+  },
+  "/img/product/barcode-scanner-field-scanning-he.jpg": {
+    "hash": "f0511df5916c",
+    "width": 640,
+    "height": 656,
+    "copies": {
+      "avif": {
+        "640": "75b1db31f4ed"
+      },
+      "webp": {
+        "640": ""
+      }
+    }
+  },
+  "/img/product/calculated-fields-editor-he.jpg": {
+    "hash": "3a92583fed41",
+    "width": 1440,
+    "height": 900,
+    "copies": {
+      "avif": {
+        "800": "d2cec6bd2b35",
+        "1440": "dd39db74f805"
+      },
+      "webp": {
+        "800": "4b551894e050",
+        "1440": ""
+      }
+    }
+  },
+  "/img/product/calculated-fields-respondent-he.jpg": {
+    "hash": "b4f3149c11bb",
+    "width": 780,
+    "height": 1200,
+    "copies": {
+      "avif": {
+        "780": "b6771f92b07d"
+      },
+      "webp": {
+        "780": ""
+      }
+    }
+  },
+  "/img/product/childcare-allergy-followups-he.webp": {
+    "hash": "193fb7191cb4",
+    "width": 1456,
+    "height": 935,
+    "copies": {
+      "avif": {
+        "800": "d76b340c4916",
+        "1456": "443be50c7be9"
+      },
+      "webp": {
+        "800": "9b3729eb6aac",
+        "1456": ""
+      }
+    }
+  },
+  "/img/product/feature-accessibility-he.jpg": {
+    "hash": "220f46e557f5",
+    "width": 1200,
+    "height": 737,
+    "copies": {
+      "avif": {
+        "800": "73da6ad8d446",
+        "1200": "2422eb118beb"
+      },
+      "webp": {
+        "800": "41a0174a7ad4",
+        "1200": ""
+      }
+    }
+  },
+  "/img/product/feature-anti-spam-captcha-he.jpg": {
+    "hash": "b66a2a189ecb",
+    "width": 1200,
+    "height": 961,
+    "copies": {
+      "webp": {
+        "800": "43d4e8c5576d",
+        "1200": ""
+      }
+    }
+  },
+  "/img/product/feature-appointment-booking-he.jpg": {
+    "hash": "3e26a67e69a1",
+    "width": 1200,
+    "height": 889,
+    "copies": {
+      "avif": {
+        "800": "9e15224251f9",
+        "1200": "109efb6553a4"
+      },
+      "webp": {
+        "800": "3522dc6d62e0",
+        "1200": ""
+      }
+    }
+  },
+  "/img/product/feature-email-notifications-he.jpg": {
+    "hash": "ae2028c55ecb",
+    "width": 1200,
+    "height": 843,
+    "copies": {
+      "avif": {
+        "800": "23db1da7a6fb",
+        "1200": "b10c5e65420e"
+      },
+      "webp": {
+        "800": "aa5fb1201d2c",
+        "1200": ""
+      }
+    }
+  },
+  "/img/product/feature-embed-forms-code-he.jpg": {
+    "hash": "d96332f617ee",
+    "width": 1200,
+    "height": 750,
+    "copies": {
+      "webp": {
+        "800": "9df8278b8094",
+        "1200": ""
+      }
+    }
+  },
+  "/img/product/feature-file-upload-he.jpg": {
+    "hash": "fb777792e9f7",
+    "width": 1200,
+    "height": 946,
+    "copies": {
+      "avif": {
+        "800": "906b770a6782",
+        "1200": "e743146e4bce"
+      },
+      "webp": {
+        "800": "c5be25e1b889",
+        "1200": ""
+      }
+    }
+  },
+  "/img/product/feature-form-analytics-he.jpg": {
+    "hash": "60e01c510029",
+    "width": 1200,
+    "height": 873,
+    "copies": {
+      "avif": {
+        "800": "b17f224763bc",
+        "1200": "bc9d10864b73"
+      },
+      "webp": {
+        "800": "399504feeed8",
+        "1200": ""
+      }
+    }
+  },
+  "/img/product/feature-form-branding-he.jpg": {
+    "hash": "d9155cd51c88",
+    "width": 1200,
+    "height": 930,
+    "copies": {
+      "avif": {
+        "800": "21c3943a66ea",
+        "1200": "2b590d30b469"
+      },
+      "webp": {
+        "800": "b9c2b13b22d9",
+        "1200": ""
+      }
+    }
+  },
+  "/img/product/feature-form-templates-he.jpg": {
+    "hash": "0bb223060309",
+    "width": 1200,
+    "height": 1016,
+    "copies": {
+      "avif": {
+        "800": "d1ee6e208e61",
+        "1200": "96ade9d53a93"
+      },
+      "webp": {
+        "800": "4d59d2d85616",
+        "1200": ""
+      }
+    }
+  },
+  "/img/product/feature-google-sheets-integration-he.jpg": {
+    "hash": "371edfe7633c",
+    "width": 1200,
+    "height": 964,
+    "copies": {
+      "webp": {
+        "800": "2cc1e5b7b79a",
+        "1200": ""
+      }
+    }
+  },
+  "/img/product/feature-make-integration-he.jpg": {
+    "hash": "ce5698beb454",
+    "width": 1200,
+    "height": 978,
+    "copies": {
+      "avif": {
+        "800": "0d89588ec9d1",
+        "1200": "4dcaf4d159e2"
+      },
+      "webp": {
+        "800": "654c46ae2634",
+        "1200": ""
+      }
+    }
+  },
+  "/img/product/feature-morning-integration-he.jpg": {
+    "hash": "1284a347f6ed",
+    "width": 1200,
+    "height": 1177,
+    "copies": {
+      "avif": {
+        "800": "871544878f35",
+        "1200": "fbc208e50321"
+      },
+      "webp": {
+        "800": "da3ffde67ddc",
+        "1200": ""
+      }
+    }
+  },
+  "/img/product/feature-multi-step-forms-he.jpg": {
+    "hash": "fe7e3c6c048f",
+    "width": 1200,
+    "height": 767,
+    "copies": {
+      "webp": {
+        "800": "747e0c73b17e",
+        "1200": ""
+      }
+    }
+  },
+  "/img/product/feature-payment-forms-he.jpg": {
+    "hash": "d88697628969",
+    "width": 1200,
+    "height": 690,
+    "copies": {
+      "webp": {
+        "800": "1b010222e865",
+        "1200": ""
+      }
+    }
+  },
+  "/img/product/feature-pdf-export-he.jpg": {
+    "hash": "0d36e86e262d",
+    "width": 1200,
+    "height": 785,
+    "copies": {
+      "avif": {
+        "800": "d7c1511746aa",
+        "1200": "eaefb08009ce"
+      },
+      "webp": {
+        "800": "8368819b5f10",
+        "1200": ""
+      }
+    }
+  },
+  "/img/product/feature-privacy-compliance-he.jpg": {
+    "hash": "381ea68a298d",
+    "width": 1200,
+    "height": 816,
+    "copies": {
+      "webp": {
+        "800": "0a1342a2c5b3",
+        "1200": ""
+      }
+    }
+  },
+  "/img/product/feature-qr-code-forms-he.jpg": {
+    "hash": "3bd0db7cbf70",
+    "width": 1200,
+    "height": 609,
+    "copies": {
+      "avif": {
+        "800": "ed4e2b01ecbd",
+        "1200": "64a6355ea6f6"
+      },
+      "webp": {
+        "800": "b408aca52fc5",
+        "1200": ""
+      }
+    }
+  },
+  "/img/product/feature-quiz-builder-he.jpg": {
+    "hash": "cdc20bcbfb45",
+    "width": 1200,
+    "height": 900,
+    "copies": {
+      "avif": {
+        "800": "33ef2c2ffe10",
+        "1200": "eeb7200eaa5a"
+      },
+      "webp": {
+        "800": "4f06e149ff4d",
+        "1200": ""
+      }
+    }
+  },
+  "/img/product/feature-save-and-resume-settings-he.jpg": {
+    "hash": "02ec664066b3",
+    "width": 1200,
+    "height": 843,
+    "copies": {
+      "avif": {
+        "800": "576f6cfa4d32",
+        "1200": "656b7d798725"
+      },
+      "webp": {
+        "800": "ae37d8db1fd3",
+        "1200": ""
+      }
+    }
+  },
+  "/img/product/feature-slack-integration-he.jpg": {
+    "hash": "8c460bc99fa9",
+    "width": 1200,
+    "height": 964,
+    "copies": {
+      "avif": {
+        "800": "cf40645f3ef6",
+        "1200": "349743541bfd"
+      },
+      "webp": {
+        "800": "aeeaf5de1742",
+        "1200": ""
+      }
+    }
+  },
+  "/img/product/feature-team-collaboration-he.jpg": {
+    "hash": "5659efc15124",
+    "width": 1200,
+    "height": 628,
+    "copies": {
+      "webp": {
+        "800": "e2d4cf09a68e",
+        "1200": ""
+      }
+    }
+  },
+  "/img/product/feature-unlimited-responses-he.jpg": {
+    "hash": "262a69e34842",
+    "width": 1200,
+    "height": 776,
+    "copies": {
+      "avif": {
+        "800": "fbbc8c1cd39e",
+        "1200": "d4016fffe868"
+      },
+      "webp": {
+        "800": "22c78c63f51c",
+        "1200": ""
+      }
+    }
+  },
+  "/img/product/feature-webhooks-he.jpg": {
+    "hash": "c51abc908c5b",
+    "width": 1200,
+    "height": 894,
+    "copies": {
+      "webp": {
+        "800": "b0cd4ef5835b",
+        "1200": ""
+      }
+    }
+  },
+  "/img/product/feature-white-label-he.jpg": {
+    "hash": "a2e6e7958073",
+    "width": 1200,
+    "height": 962,
+    "copies": {
+      "webp": {
+        "800": "60f4483d35c1",
+        "1200": ""
+      }
+    }
+  },
+  "/img/product/firearms-documents-by-training-type-he.webp": {
+    "hash": "5335634c0235",
+    "width": 1792,
+    "height": 1015,
+    "copies": {
+      "avif": {
+        "800": "4b68cc37ab8f",
+        "1792": "bd731a8d40be"
+      },
+      "webp": {
+        "800": "186a627c5171",
+        "1792": ""
+      }
+    }
+  },
+  "/img/product/firearms-range-overview-he.webp": {
+    "hash": "9f8910bce69a",
+    "width": 1868,
+    "height": 666,
+    "copies": {
+      "avif": {
+        "800": "3bf7c425909a",
+        "1868": "0ba209d8cdb2"
+      },
+      "webp": {
+        "800": "2488e1bdbc28",
+        "1868": ""
+      }
+    }
+  },
+  "/img/product/fitness-health-declaration-flow-he.jpg": {
+    "hash": "05cb9fc0f43a",
+    "width": 1200,
+    "height": 900,
+    "copies": {
+      "avif": {
+        "800": "560fcd9c6c0c",
+        "1200": "c108be17761c"
+      },
+      "webp": {
+        "800": "6a95ea69c510",
+        "1200": "7599863fdf15"
+      }
+    }
+  },
+  "/img/product/form-access-controls-closed-he.jpg": {
+    "hash": "ea24b521d81f",
+    "width": 640,
+    "height": 427,
+    "copies": {
+      "avif": {
+        "640": "a6ba78fa6481"
+      },
+      "webp": {
+        "640": ""
+      }
+    }
+  },
+  "/img/product/form-access-controls-password-he.jpg": {
+    "hash": "9b3e402fe413",
+    "width": 640,
+    "height": 525,
+    "copies": {
+      "webp": {
+        "640": ""
+      }
+    }
+  },
+  "/img/product/form-access-controls-settings-he.jpg": {
+    "hash": "c1f0ec0111e2",
+    "width": 1200,
+    "height": 1260,
+    "copies": {
+      "avif": {
+        "800": "4ff58871c971",
+        "1200": "f137a4dcdef0"
+      },
+      "webp": {
+        "800": "5fda7f308221",
+        "1200": ""
+      }
+    }
+  },
+  "/img/product/form-editor-he.jpg": {
+    "hash": "3cab4ba4b88a",
+    "width": 1554,
+    "height": 978,
+    "copies": {
+      "webp": {
+        "800": "57542ffbdd32",
+        "1554": "7eadafb97912"
+      }
+    }
+  },
+  "/img/product/google-drive-folder-settings-he.jpg": {
+    "hash": "89624ef40696",
+    "width": 1200,
+    "height": 1329,
+    "copies": {
+      "avif": {
+        "800": "5a5c43c566e9",
+        "1200": "066410c90abd"
+      },
+      "webp": {
+        "800": "a71d67a08685",
+        "1200": ""
+      }
+    }
+  },
+  "/img/product/google-drive-form-phone-he.jpg": {
+    "hash": "92d724c994bb",
+    "width": 640,
+    "height": 1067,
+    "copies": {
+      "avif": {
+        "640": "60233f6321d9"
+      },
+      "webp": {
+        "640": ""
+      }
+    }
+  },
+  "/img/product/google-drive-sheets-links-he.jpg": {
+    "hash": "3cb2a0c676ac",
+    "width": 1000,
+    "height": 743,
+    "copies": {
+      "avif": {
+        "800": "1b745b6abc6c",
+        "1000": "f4a40eb1546b"
+      },
+      "webp": {
+        "800": "0ef308a4fe3a",
+        "1000": ""
+      }
+    }
+  },
+  "/img/product/help-analytics-settings-he.jpg": {
+    "hash": "6f6217f84688",
+    "width": 1200,
+    "height": 553,
+    "copies": {
+      "webp": {
+        "800": "0a768b2550a7",
+        "1200": ""
+      }
+    }
+  },
+  "/img/product/help-batch-fill-intro-he.jpg": {
+    "hash": "fdc9ce2cb638",
+    "width": 432,
+    "height": 540,
+    "copies": {
+      "avif": {
+        "432": "788f13f5a315"
+      },
+      "webp": {
+        "432": ""
+      }
+    }
+  },
+  "/img/product/help-bulk-send-grouping-he.jpg": {
+    "hash": "89428dec3f47",
+    "width": 1344,
+    "height": 479,
+    "copies": {
+      "avif": {
+        "800": "32440328e6f4",
+        "1344": "1e3845519ee7"
+      },
+      "webp": {
+        "800": "43ac4841d1c4",
+        "1344": ""
+      }
+    }
+  },
+  "/img/product/help-bulk-send-row-check-he.jpg": {
+    "hash": "b347ee5556d5",
+    "width": 1344,
+    "height": 1089,
+    "copies": {
+      "avif": {
+        "800": "11e89c92d89d",
+        "1344": "8c803e051641"
+      },
+      "webp": {
+        "800": "357bb30fe42b",
+        "1344": ""
+      }
+    }
+  },
+  "/img/product/help-embed-popup-options-he.jpg": {
+    "hash": "5febe4f5cd36",
+    "width": 724,
+    "height": 700,
+    "copies": {
+      "avif": {
+        "724": "43217ed70e87"
+      },
+      "webp": {
+        "724": ""
+      }
+    }
+  },
+  "/img/product/help-embed-section-he.jpg": {
+    "hash": "79b1121bbe67",
+    "width": 1200,
+    "height": 265,
+    "copies": {
+      "webp": {
+        "800": "b89c1553ae0d",
+        "1200": ""
+      }
+    }
+  },
+  "/img/product/help-letterhead-he.jpg": {
+    "hash": "dae8058a4c39",
+    "width": 1344,
+    "height": 756,
+    "copies": {
+      "avif": {
+        "800": "43ae95a216b7",
+        "1344": "968ef5f16e8f"
+      },
+      "webp": {
+        "800": "a2d7c82a7389",
+        "1344": ""
+      }
+    }
+  },
+  "/img/product/help-logic-editor-he.jpg": {
+    "hash": "acf75ef2476e",
+    "width": 1440,
+    "height": 900,
+    "copies": {
+      "avif": {
+        "800": "39bf9aad26da",
+        "1440": "89f5a938656a"
+      },
+      "webp": {
+        "800": "7369ed2a6c34",
+        "1440": ""
+      }
+    }
+  },
+  "/img/product/help-logic-overview-he.jpg": {
+    "hash": "9886ad635a1f",
+    "width": 1152,
+    "height": 848,
+    "copies": {
+      "avif": {
+        "800": "78e8e8c16828",
+        "1152": "64e74916084f"
+      },
+      "webp": {
+        "800": "9af1fdad5050",
+        "1152": ""
+      }
+    }
+  },
+  "/img/product/help-running-number-panel-he.jpg": {
+    "hash": "4d38cf20515e",
+    "width": 1440,
+    "height": 900,
+    "copies": {
+      "avif": {
+        "800": "55a993a68ea2",
+        "1440": "3ef3da642426"
+      },
+      "webp": {
+        "800": "e152fefbc87c",
+        "1440": ""
+      }
+    }
+  },
+  "/img/product/help-signature-stamp-sheet-he.jpg": {
+    "hash": "17764de5e1f4",
+    "width": 585,
+    "height": 1266,
+    "copies": {
+      "avif": {
+        "585": "ee407cb81e65"
+      },
+      "webp": {
+        "585": ""
+      }
+    }
+  },
+  "/img/product/help-summary-breakdown-he.jpg": {
+    "hash": "723c2fc16213",
+    "width": 1440,
+    "height": 1100,
+    "copies": {
+      "avif": {
+        "800": "fc3e1cd596f3",
+        "1440": "634a32fc112e"
+      },
+      "webp": {
+        "800": "a6f47ef1ad0e",
+        "1440": ""
+      }
+    }
+  },
+  "/img/product/help-tracking-consent-phone-he.jpg": {
+    "hash": "a6fd953a9cd2",
+    "width": 585,
+    "height": 1266,
+    "copies": {
+      "avif": {
+        "585": "5b1a066ca951"
+      },
+      "webp": {
+        "585": ""
+      }
+    }
+  },
+  "/img/product/help-workspace-brand-he.jpg": {
+    "hash": "9d3c0ddacb4f",
+    "width": 1344,
+    "height": 1076,
+    "copies": {
+      "webp": {
+        "800": "9c892e63939a",
+        "1344": ""
+      }
+    }
+  },
+  "/img/product/integration-events-he.jpg": {
+    "hash": "19de3f50c3ce",
+    "width": 1000,
+    "height": 701,
+    "copies": {
+      "webp": {
+        "800": "a732cbb17f31",
+        "1000": ""
+      }
+    }
+  },
+  "/img/product/integrations-catalog-he.jpg": {
+    "hash": "b1d82d04e822",
+    "width": 1000,
+    "height": 1193,
+    "copies": {
+      "webp": {
+        "800": "aaa5e0d1f0af",
+        "1000": ""
+      }
+    }
+  },
+  "/img/product/integrations-tab-he.jpg": {
+    "hash": "df1dd4f40e7f",
+    "width": 1600,
+    "height": 837,
+    "copies": {
+      "avif": {
+        "800": "0ae6dab51b69",
+        "1600": "4c9cd96d20be"
+      },
+      "webp": {
+        "800": "6249565c32bb",
+        "1600": ""
+      }
+    }
+  },
+  "/img/product/original-pdf-attach-section-he.jpg": {
+    "hash": "156e36ca6eb6",
+    "width": 1200,
+    "height": 305,
+    "copies": {
+      "webp": {
+        "800": "28e5e4cf1783",
+        "1200": ""
+      }
+    }
+  },
+  "/img/product/original-pdf-editor-he.jpg": {
+    "hash": "60f21115f8e3",
+    "width": 960,
+    "height": 1505,
+    "copies": {
+      "avif": {
+        "960": "e736792f5e45"
+      },
+      "webp": {
+        "960": ""
+      }
+    }
+  },
+  "/img/product/original-pdf-respondent-phone-he.jpg": {
+    "hash": "caa1409551ff",
+    "width": 780,
+    "height": 1688,
+    "copies": {
+      "avif": {
+        "780": "86c0cdd8635b"
+      },
+      "webp": {
+        "780": ""
+      }
+    }
+  },
+  "/img/product/patient-registration-received-he.webp": {
+    "hash": "80255c427600",
+    "width": 1344,
+    "height": 1866,
+    "copies": {
+      "avif": {
+        "800": "8c8a17b8b78f",
+        "1344": "2d87aa3a3595"
+      },
+      "webp": {
+        "800": "5e2da987bcfd",
+        "1344": ""
+      }
+    }
+  },
+  "/img/product/photo-consent-record-channels-he.webp": {
+    "hash": "5a35e6afdca9",
+    "width": 1344,
+    "height": 1866,
+    "copies": {
+      "avif": {
+        "800": "bbbd15bdd1fb",
+        "1344": "7b1ae6445064"
+      },
+      "webp": {
+        "800": "82007fdf295b",
+        "1344": ""
+      }
+    }
+  },
+  "/img/product/prefilled-links-editor-he.jpg": {
+    "hash": "097861c30687",
+    "width": 1600,
+    "height": 777,
+    "copies": {
+      "avif": {
+        "800": "a608e4b29f26",
+        "1600": "2e2f84f571b8"
+      },
+      "webp": {
+        "800": "bf68c27d9025",
+        "1600": ""
+      }
+    }
+  },
+  "/img/product/prefilled-links-phone-he.jpg": {
+    "hash": "6f1c2ecc382d",
+    "width": 640,
+    "height": 999,
+    "copies": {
+      "avif": {
+        "640": "8da93cc1cf93"
+      },
+      "webp": {
+        "640": ""
+      }
+    }
+  },
+  "/img/product/prefilled-links-share-he.jpg": {
+    "hash": "2c9936e57b2d",
+    "width": 840,
+    "height": 1045,
+    "copies": {
+      "avif": {
+        "840": "62e4eb4bcb7d"
+      },
+      "webp": {
+        "840": ""
+      }
+    }
+  },
+  "/img/product/quote-acceptance-customer-phone-he.jpg": {
+    "hash": "da61f691e0c2",
+    "width": 780,
+    "height": 1668,
+    "copies": {
+      "avif": {
+        "780": "19e53b060348"
+      },
+      "webp": {
+        "780": ""
+      }
+    }
+  },
+  "/img/product/quote-acceptance-round-he.jpg": {
+    "hash": "fc65a48caf83",
+    "width": 1484,
+    "height": 846,
+    "copies": {
+      "avif": {
+        "800": "af67b6e4948f",
+        "1484": "0e77e8270004"
+      },
+      "webp": {
+        "800": "e2967c99bc54",
+        "1484": ""
+      }
+    }
+  },
+  "/img/product/quote-acceptance-timeline-he.jpg": {
+    "hash": "0bb26480765e",
+    "width": 1248,
+    "height": 336,
+    "copies": {
+      "webp": {
+        "800": "cf8b36dcb38a",
+        "1248": ""
+      }
+    }
+  },
+  "/img/product/repeatable-items-editor-he.jpg": {
+    "hash": "623680fd7b81",
+    "width": 1600,
+    "height": 944,
+    "copies": {
+      "avif": {
+        "800": "07b86ff15f00",
+        "1600": "aa590ae792c9"
+      },
+      "webp": {
+        "800": "2d0ebc1564f2",
+        "1600": ""
+      }
+    }
+  },
+  "/img/product/repeatable-items-export-rows-he.jpg": {
+    "hash": "8cd9f8b2749b",
+    "width": 960,
+    "height": 1393,
+    "copies": {
+      "avif": {
+        "960": "64dec075afe0"
+      },
+      "webp": {
+        "960": ""
+      }
+    }
+  },
+  "/img/product/repeatable-items-respondent-he.jpg": {
+    "hash": "898b04f8f456",
+    "width": 640,
+    "height": 1231,
+    "copies": {
+      "webp": {
+        "640": ""
+      }
+    }
+  },
+  "/img/product/responses-and-exports-phone-he.jpg": {
+    "hash": "ee7e21711d3d",
+    "width": 640,
+    "height": 834,
+    "copies": {
+      "webp": {
+        "640": ""
+      }
+    }
+  },
+  "/img/product/responses-and-exports-summary-he.jpg": {
+    "hash": "f78e8c2ff912",
+    "width": 1200,
+    "height": 452,
+    "copies": {
+      "webp": {
+        "800": "6d1d9507af7d",
+        "1200": ""
+      }
+    }
+  },
+  "/img/product/responses-and-exports-table-he.jpg": {
+    "hash": "4e1053bf169d",
+    "width": 1200,
+    "height": 1395,
+    "copies": {
+      "avif": {
+        "800": "36b77defec54",
+        "1200": "ce37536c7c18"
+      },
+      "webp": {
+        "800": "1d78f330eed4",
+        "1200": ""
+      }
+    }
+  },
+  "/img/product/signature-certificate-setting-he.jpg": {
+    "hash": "599dc2418322",
+    "width": 1200,
+    "height": 328,
+    "copies": {
+      "avif": {
+        "800": "153c174d5ab4",
+        "1200": "d9da3f3abd07"
+      },
+      "webp": {
+        "800": "df88e663c053",
+        "1200": ""
+      }
+    }
+  },
+  "/img/product/signature-completion-certificate-he.jpg": {
+    "hash": "c6512d052eef",
+    "width": 1000,
+    "height": 1412,
+    "copies": {
+      "avif": {
+        "800": "3195a15aa542",
+        "1000": "7ffbc0d8d59e"
+      },
+      "webp": {
+        "800": "e683246b5892",
+        "1000": ""
+      }
+    }
+  },
+  "/img/product/signature-form-signed-he.jpg": {
+    "hash": "b915a29ab079",
+    "width": 1200,
+    "height": 900,
+    "copies": {
+      "avif": {
+        "800": "1dc796e73ec7",
+        "1200": "8e1c36a7e3b8"
+      },
+      "webp": {
+        "800": "0763bee462e3",
+        "1200": ""
+      }
+    }
+  },
+  "/img/product/signature-record-check-pdf-match-he.jpg": {
+    "hash": "97163b26e4fc",
+    "width": 880,
+    "height": 1146,
+    "copies": {
+      "avif": {
+        "880": "32ad9fc3c623"
+      },
+      "webp": {
+        "880": ""
+      }
+    }
+  },
+  "/img/product/signing-bulk-send-recipients-he.jpg": {
+    "hash": "2c7d925b7ecc",
+    "width": 1200,
+    "height": 946,
+    "copies": {
+      "webp": {
+        "800": "45234be4cf95",
+        "1200": ""
+      }
+    }
+  },
+  "/img/product/signing-invitation-employment-he.webp": {
+    "hash": "41b6c6ec4797",
+    "width": 960,
+    "height": 870,
+    "copies": {
+      "avif": {
+        "960": "7b643368a663"
+      },
+      "webp": {
+        "960": ""
+      }
+    }
+  },
+  "/img/product/signing-re-fillable-setting-he.jpg": {
+    "hash": "4deec84ac6eb",
+    "width": 1200,
+    "height": 562,
+    "copies": {
+      "webp": {
+        "800": "62fe206daaf7",
+        "1200": ""
+      }
+    }
+  },
+  "/img/product/signing-round-settings-he.jpg": {
+    "hash": "3d89974f752f",
+    "width": 1200,
+    "height": 631,
+    "copies": {
+      "webp": {
+        "800": "f5a70e035fb9",
+        "1200": ""
+      }
+    }
+  },
+  "/img/product/signing-round-timeline-he.jpg": {
+    "hash": "04c2c8a17514",
+    "width": 1248,
+    "height": 674,
+    "copies": {
+      "avif": {
+        "800": "b630bc92c6ca",
+        "1248": "8671ce8ad10c"
+      },
+      "webp": {
+        "800": "8cd8b01e717c",
+        "1248": ""
+      }
+    }
+  },
+  "/img/product/signing-signer-phone-he.jpg": {
+    "hash": "4b2f2ef3f36d",
+    "width": 780,
+    "height": 1688,
+    "copies": {
+      "avif": {
+        "780": "0c337f665a4d"
+      },
+      "webp": {
+        "780": ""
+      }
+    }
+  },
+  "/img/product/sms-catalog-card-he-900.jpg": {
+    "hash": "1874ffc37aa2",
+    "width": 900,
+    "height": 476,
+    "copies": {
+      "webp": {
+        "900": ""
+      }
+    }
+  },
+  "/img/product/sms-consent-public-mobile-he-585.jpg": {
+    "hash": "6b72e98465e7",
+    "width": 585,
+    "height": 685,
+    "copies": {
+      "webp": {
+        "585": ""
+      }
+    }
+  },
+  "/img/product/sms-events-not-sent-he-900.jpg": {
+    "hash": "4a3a5fb41ebd",
+    "width": 900,
+    "height": 325,
+    "copies": {
+      "webp": {
+        "900": ""
+      }
+    }
+  },
+  "/img/product/sms-settings-fixed-he-900.jpg": {
+    "hash": "c72e5600e6b8",
+    "width": 900,
+    "height": 1120,
+    "copies": {
+      "webp": {
+        "900": ""
+      }
+    }
+  },
+  "/img/product/sms-settings-respondent-he-900.jpg": {
+    "hash": "ecc7b36706f7",
+    "width": 900,
+    "height": 1120,
+    "copies": {
+      "webp": {
+        "900": ""
+      }
+    }
+  },
+  "/img/product/template-built-with-he.jpg": {
+    "hash": "be10c9b3b288",
+    "width": 1600,
+    "height": 361,
+    "copies": {
+      "avif": {
+        "800": "dcbde2e81cc6",
+        "1600": "a4f11a762355"
+      },
+      "webp": {
+        "800": "7927cbde9ad0",
+        "1600": ""
+      }
+    }
+  },
+  "/img/product/template-built-with-phone-he.jpg": {
+    "hash": "3f1cd37942d9",
+    "width": 780,
+    "height": 666,
+    "copies": {
+      "avif": {
+        "780": "0e1c85a768e1"
+      },
+      "webp": {
+        "780": ""
+      }
+    }
+  },
+  "/img/tools/signature-maker-desktop-mouse-he.jpg": {
+    "hash": "5d6104695924",
+    "width": 1200,
+    "height": 807,
+    "copies": {
+      "webp": {
+        "800": "0bf9b95f5920",
+        "1200": ""
+      }
+    }
+  },
+  "/img/tools/signature-maker-phone-touch-he.jpg": {
+    "hash": "07653d19f279",
+    "width": 780,
+    "height": 1462,
+    "copies": {
+      "avif": {
+        "780": "2a87c5366559"
+      },
+      "webp": {
+        "780": ""
+      }
+    }
+  },
+  "/img/tools/signature-png-on-pdf-he.jpg": {
+    "hash": "72fdd05fd339",
+    "width": 1200,
+    "height": 933,
+    "copies": {
+      "avif": {
+        "800": "261e35267b75",
+        "1200": "ae3104f53fa0"
+      },
+      "webp": {
+        "800": "4ad6c9cb1a15",
+        "1200": ""
+      }
+    }
+  },
+  "/img/tools/signature-verification-markers-only-he.jpg": {
+    "hash": "fb09eaf32609",
+    "width": 1200,
+    "height": 1160,
+    "copies": {
+      "avif": {
+        "800": "dd6c42d1e2bd",
+        "1200": "933347131251"
+      },
+      "webp": {
+        "800": "4e1d308eb49f",
+        "1200": ""
+      }
+    }
+  },
+  "/img/tools/signature-verification-p7s-he.jpg": {
+    "hash": "ca8e2718be58",
+    "width": 1200,
+    "height": 1092,
+    "copies": {
+      "avif": {
+        "800": "19d9702e91fb",
+        "1200": "764dfb95153c"
+      },
+      "webp": {
+        "800": "cacf971a7d68",
+        "1200": ""
+      }
+    }
+  },
+  "/img/tools/signature-verification-signed-pdf-he.jpg": {
+    "hash": "b45e78d8a7bf",
+    "width": 1200,
+    "height": 1319,
+    "copies": {
+      "avif": {
+        "800": "c4a652054c0e",
+        "1200": "e9b08cb3de11"
+      },
+      "webp": {
+        "800": "78227fb81be2",
+        "1200": ""
+      }
+    }
+  },
+  "/img/tools/signature-verification-unsigned-pdf-he.jpg": {
+    "hash": "1a9f8fec8664",
+    "width": 1200,
+    "height": 814,
+    "copies": {
+      "avif": {
+        "800": "6ac64507eae1",
+        "1200": "e4157fb45059"
+      },
+      "webp": {
+        "800": "3b824fdfe1ae",
+        "1200": ""
+      }
+    }
+  }
+}

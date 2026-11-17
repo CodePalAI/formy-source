@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "path": "/templates/it-helpdesk-ticket-submission-form-template",
+  "inputs": {
+    "content": "49e20e99a14c",
+    "page": "bbb49967b89d",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/templates/it-helpdesk-ticket-submission-form-template.76dcbc47934d.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 65853,
+    "sourceType": "composite",
+    "alt": "טופס פתיחת קריאה למוקד תמיכה ב-IT. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון."
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "טופס פתיחת קריאה למוקד תמיכה ב-IT, עם השדות מחלקה, סוג התקלה, תיאור התקלה ועוד",
+      "caption": "כך נראה \"טופס פתיחת קריאה למוקד תמיכה ב-IT\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/it-helpdesk-ticket-submission-form-template-phone-390.f072ae5b5de9.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 13902
+        },
+        {
+          "src": "/img/figures/templates/it-helpdesk-ticket-submission-form-template-phone-390.f4687f9d09a1.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 21176
+        },
+        {
+          "src": "/img/figures/templates/it-helpdesk-ticket-submission-form-template-phone-780.7ff6861781c5.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 22402
+        },
+        {
+          "src": "/img/figures/templates/it-helpdesk-ticket-submission-form-template-phone-780.58e08be1fb09.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 41896
+        }
+      ]
+    }
+  ]
+}
