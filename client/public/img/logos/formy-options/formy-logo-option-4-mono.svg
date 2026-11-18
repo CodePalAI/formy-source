@@ -1,0 +1,10 @@
+<svg width="920" height="240" viewBox="0 0 920 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="920" height="240" fill="white"/>
+  <g transform="translate(24 24)">
+    <rect x="0" y="0" width="144" height="144" rx="38" fill="#111827"/>
+    <path d="M90 36H63C50.85 36 41 45.85 41 58V132H61V94H87V75H61V60C61 57.79 62.79 56 65 56H90V36Z" fill="white"/>
+    <path d="M86 118L100 102L114 118" stroke="white" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="194" y="108" fill="#111827" font-family="'Manrope', 'Avenir Next', 'Segoe UI', sans-serif" font-size="88" font-weight="700" letter-spacing="-2">formy</text>
+  <text x="198" y="148" fill="#6B7280" font-family="'Manrope', 'Avenir Next', 'Segoe UI', sans-serif" font-size="24" font-weight="500" letter-spacing="0.3">Minimal by design</text>
+</svg>

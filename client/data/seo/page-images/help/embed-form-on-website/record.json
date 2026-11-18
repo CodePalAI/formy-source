@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/help/embed-form-on-website",
+  "inputs": {
+    "content": "fcae6f4396d0",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/help/embed-form-on-website.14b8209ad1bf.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 51529,
+    "sourceType": "composite",
+    "alt": "איך מטמיעים טופס באתר. מאמר במרכז העזרה של Formy, עם צילום מסך של התאמת הטופס המוטמע כפופאפ: צבע המעגל, אימוג׳י, מיקום בפינת המסך ורוחב מרבי."
+  },
+  "figures": []
+}

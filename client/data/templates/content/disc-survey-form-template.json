@@ -1,0 +1,857 @@
+{
+  "schema": 1,
+  "origin": "formy",
+  "replaced": "upstream_proxy",
+  "revamped_at": "2026-10-14",
+  "template": {
+    "id": "fallback-disc-survey-form-template",
+    "slug": "disc-survey-form-template",
+    "name": "תבנית לשאלון DISC לסדנת צוות",
+    "h1": "שאלון DISC לסדנאות צוות, לימי גיבוש ולשיחות על סגנונות עבודה",
+    "seo_title": "שאלון DISC בעברית לסדנת צוות, עם ניקוד אוטומטי | Formy",
+    "seo_description": "שאלון DISC בעברית לסדנת צוות: 18 צמדי משפטים, ניקוד אוטומטי בארבעה סגנונות ותוצאה שכל משתתף רואה לפני השליחה. כלי לשיחה בצוות, לא לגיוס.",
+    "short_description": "שאלון DISC בעברית לסדנת צוות: 18 צמדי משפטים על עבודה בצוות, ניקוד אוטומטי בארבעת הסגנונות ותוצאה שהמשתתפים רואים לפני השליחה, עם בחירה אם לשתף אותה בקבוצה.",
+    "description": "<p>התבנית מיועדת למי שמנחה יום צוות: ראש צוות, אנשי משאבי אנוש ופיתוח ארגוני, מנחי סדנאות או רכזי השתלמויות בבית ספר. לפני הסדנה או בתחילתה, המשתתפים ממלאים בטלפון שאלון קצר ורואים מיד את הסגנון הבולט שלהם. אתם מקבלים טבלה אחת עם הניקוד של כולם בארבעת הסגנונות, ולפיה מתכננים את השיחה בחדר.</p><h2 id=\"dq-model\">מה זה מודל DISC</h2><p>מודל DISC (או \"מודל דיסק\") מתאר ארבעה סגנונות התנהגות. ויליאם מולטון מרסטון הציג אותו בספר Emotions of Normal People משנת 1928, ובנה אותו משתי שאלות: האם אדם תופס את הסביבה כתומכת או כעוינת, והאם הוא מרגיש חזק ממנה או חלש ממנה. מרסטון לא כתב שאלון. את השאלונים שנבנו על המודל פיתחו אחרים בעשורים שאחריו, והם נפוצים היום בסדנאות צוות, לפעמים בשם \"שאלון סגנונות תקשורת\".</p><p>בתבנית הזו ארבעת הסגנונות מתוארים כך:</p><ul><li>D, דומיננטיות: מכוונים לתוצאות ומחליטים מהר.</li><li>I, השפעה: מתחברים לאנשים ומלהיבים אותם.</li><li>S, יציבות: מקשיבים ושומרים על קצב קבוע.</li><li>C, דייקנות: בודקים לעומק ומקפידים על איכות.</li></ul><p>כולנו משתמשים בכל הארבעה, והשאלון מראה איזה מהם בלט בתשובות. יש גם שאלונים מסחריים שנבנו על המודל. התבנית הזו לא מבוססת על אף אחד מהם, וכל 36 המשפטים בה נכתבו במיוחד בשבילה.</p><h2 id=\"dq-scoring\">איך השאלון בנוי ואיך מחושב הניקוד</h2><p>בשאלון 18 צמדי משפטים על מצבים בעבודה: ישיבות, שינויים, משוב, מחלוקות ויום עמוס. בכל צמד שני המשפטים שייכים לשני סגנונות שונים, והמשתתפים בוחרים את המשפט שמתאר אותם טוב יותר. כל סגנון מופיע ב-9 צמדים ופוגש כל סגנון אחר 3 פעמים. לכל הסגנונות יש אותו טווח: מ-0 עד 9.</p><p>כל בחירה נותנת נקודה אחת לסגנון של המשפט שנבחר, ולכן סכום ארבעת הסגנונות הוא תמיד 18. ארבעה שדות מחושבים, \"D, דומיננטיות\", \"I, השפעה\", \"S, יציבות\" ו-\"C, דייקנות\", סוכמים את הנקודות בזמן המילוי, והשרת מחשב אותם שוב כשהטופס נשלח.</p><p>בעמוד האחרון מופיעה פסקה על הסגנון שקיבל את הניקוד הגבוה ביותר. <a href=\"/features/conditional-logic\">לוגיקה מותנית</a> מציגה כל פסקה כשהניקוד של הסגנון שלה גבוה מהניקוד של כל אחד משלושת האחרים או שווה לו. בתיקו מופיעות כמה פסקאות. הנקודות של כל צמד מוגדרות בעורך, תחת \"ניקוד לכל אפשרות\". עוד על <a href=\"/features/quiz-builder\">טפסים עם ניקוד ותוצאות</a>.</p><h2 id=\"dq-flow\">מה המשתתפים רואים</h2><p>השאלון בנוי מ-4 מסכים, עם פס התקדמות בראש הטופס:</p><ol><li>פתיחה: הסבר קצר, הודעת פרטיות, שם (חובה) וצוות (רשות).</li><li>חלק 1: 9 צמדים.</li><li>חלק 2: עוד 9 צמדים.</li><li>התוצאה: הניקוד בכל סגנון, פסקה על הסגנון הבולט, הסבר איך לקרוא את התוצאה, ושאלה אם אפשר לשתף את התוצאה עם הקבוצה.</li></ol><p>המשתתפים רואים את התוצאה לפני השליחה, ולכן הם מחליטים על השיתוף כשהם כבר יודעים מה ישותף. אחרי השליחה מופיעה הודעת תודה כללית בלי הניקוד, ובעמוד האחרון יש הצעה לצלם מסך. כל צמד מוצג כשתי אפשרויות גלויות על המסך, ונוח לענות עליו בטלפון. עוד על <a href=\"/features/multi-step-forms\">טפסים מרובי שלבים</a>.</p><p>בתבנית כבר מוגדרים:</p><ul><li>שמירת טיוטה אוטומטית כבויה, כדי שתשובות שלא נשלחו לא יישארו בדפדפן של טאבלט משותף.</li><li>הודעת התודה לא מציעה לשלוח שוב, אבל מי שפותח את הקישור מחדש יכול לשלוח עוד תגובה. אם מישהו שלח פעמיים, מחקו את השורה הכפולה בטבלת התגובות. אם כל הקבוצה ממלאת באותו טאבלט, הפעילו את \"טופס לשליחה חוזרת\" בלשונית \"שליחה ותגובות\", ובהודעת התודה יופיע כפתור למילוי לאדם הבא.</li><li>אין מגבלה על מספר התשובות ואין CAPTCHA.</li></ul><h2 id=\"dq-workshop\">איך משתמשים בתוצאות בסדנה</h2><p>שלחו את הקישור כמה ימים לפני הסדנה, או הציגו <a href=\"/features/qr-code-forms\">קוד QR</a> על המסך בתחילתה. את הקישור משתפים בעצמכם, למשל במייל או בקבוצה של הצוות. כשכולם סיימו, פתחו את טבלת התגובות: יש בה עמודה לכל סגנון, ואפשר לייצא אותה לאקסל או ל-CSV ולמיין שם לפי כל סגנון.</p><p>כמה דרכים להשתמש בתוצאות בחדר:</p><ul><li>לספור כמה אנשים בצוות בולטים בכל סגנון, ולשאול מה הצוות מרוויח מזה ומה חסר לו.</li><li>לחלק לזוגות של סגנונות שונים, ולבקש מכל זוג לספר איך נוח לכל אחד לקבל משוב.</li><li>לשאול כל סגנון מה עוזר לו כשמשהו משתנה בעבודה.</li></ul><p>הציגו לקבוצה רק תוצאות של מי שבחר \"אפשר לשתף את התוצאה שלי עם הקבוצה\". מי שבחר שהתוצאה תישאר אצל מנחה הסדנה מופיע בטבלה כמו כולם, והבחירה קובעת רק מה מציגים לקבוצה. השאלון מתאים גם להשתלמות של צוות חינוכי, ועוד על כך ב<a href=\"/solutions/forms-for-schools\">טפסים לבתי ספר</a>.</p><h2 id=\"dq-setup\">מה משלימים לפני הפרסום</h2><p>משלימים את המקומות שבסוגריים המרובעים:</p><ul><li>בלוק הפתיחה: [שם הסדנה].</li><li>הודעת הפרטיות: [שם הארגון], [מנחה הסדנה], המועד שבו תמחקו את התשובות, ו[מייל או טלפון] לפניות. אם יש עוד אנשים עם גישה לטופס בחשבון שלכם, כתבו אותם בהודעת הפרטיות, כי גם הם יראו את התשובות.</li><li>הודעת התודה: [שם הסדנה] ו[מייל או טלפון]. עורכים אותה בהגדרות הטופס, בלשונית \"שליחה ותגובות\".</li></ul><p>לפני שהקישור יוצא, מלאו את השאלון פעם אחת בעצמכם. בדקו שהניקוד והפסקה מופיעים בעמוד האחרון ושהשורה מגיעה לטבלת התגובות, ואז מחקו את שורת הבדיקה.</p><p>אפשר לשכתב כל משפט, כל עוד הוא נשאר באותו סגנון. מי שמוחק צמד צריך למחוק אותו גם מהנוסחאות של שני הסגנונות שלו (כל שדה מחושב מפרט בנוסחה את הצמדים שלו) ולעדכן את ההסבר בעמוד האחרון, כי הסכום כבר לא יהיה 18 והטווחים לא יהיו שווים. לכן עדיף לשכתב משפט מאשר למחוק צמד. בתבנית 25 שדות, כולל ארבעת השדות המחושבים, והמסלול החינמי מאפשר 30: נשארים 5 להוספה.</p><h2 id=\"dq-limits\">מה השאלון לא עושה</h2><p>השאלון לא עבר תיקוף. מודל DISC נפוץ בהדרכות בארגונים, אבל המחקר לא הראה שהוא מנבא הצלחה בעבודה. השאלון נותן לצוות שפה משותפת לשיחה.</p><p>הוא גם לא אבחון. לפי חוק הפסיכולוגים, אבחון והערכה מקצועיים בתחום הנפשי וההתנהגותי הם עיסוק בפסיכולוגיה, והשאלון הוא דיווח עצמי.</p><p>אל תשתמשו בתשובות לגיוס, לקידום או להערכת עובדים: הודעת הפרטיות בטופס מבטיחה למשתתפים שזה לא יקרה. השאלון גם לא מתאים להשוואה בין אנשים. הסכום תמיד 18, ולכן הניקוד משווה בין הסגנונות של אותו אדם: 7 ב-D אצל אחד ו-5 אצל אחר לא אומרים שהראשון דומיננטי יותר.</p><p>המשתתפים לא מקבלים עותק במייל: בתבנית אין שדה מייל, ובמסלול החינמי אין שליחת עותק למשיבים. הניקוד מופיע רק על המסך לפני השליחה, ולא בהודעת התודה. במסלול החינמי מופיע בטופס מיתוג של Formy.</p><h2 id=\"dq-privacy\">פרטיות: תשובות לשאלון כזה הן מידע רגיש</h2><p>חוק הגנת הפרטיות מונה בין סוגי \"מידע בעל רגישות מיוחדת\" גם הערכת אישיות \"שנערכה באמצעי שמיועד לביצוע הערכה של מאפייני אישיות מהותיים, ובכלל זה קווי אופי\" (סעיף 3). כדאי להתייחס לתשובות לשאלון הזה כמידע רגיש, ולכן התבנית:</p><ul><li>אוספת רק שם וצוות, בלי מייל, טלפון, תעודת זהות ושדות טקסט חופשי על האדם.</li><li>נפתחת בהודעה לפי סעיף 11: מי מקבל את התשובות ולמה, שהמילוי מרצון ומה קורה למי שלא ממלא, ואיך מעיינים במידע ומבקשים לתקן אותו (סעיפים 13 ו-14).</li><li>נותנת לכל משתתף לבחור אם התוצאה שלו תוצג לקבוצה.</li><li>לא שומרת טיוטה בדפדפן.</li></ul><p>מחקו את התשובות כשהסדנה מאחוריכם. בהגדרות הטופס, בלשונית \"שליחה ותגובות\", תחת \"שמירת תגובות\", אפשר להפעיל \"מחיקה אוטומטית של תגובות ישנות\" ולבחור פרק זמן, למשל חודש. התבנית לא מפעילה את זה בשבילכם, כי רק אתם יודעים מתי הסדנה. במסלול בייסיק ומעלה אפשר לבחור בלשונית \"פרטיות\" את \"שאלון מוגן\": הטופס לא שומר כתובות IP ומילוי חלקי, וההתראות נשלחות בלי תוכן התשובות. עוד על <a href=\"/features/privacy-compliance\">פרטיות בטפסים</a>.</p><p>המידע כאן כללי ואינו ייעוץ משפטי.</p><h2 id=\"dq-related\">תבניות לשלבים אחרים של יום הצוות</h2><ul><li>לפני הסדנה: <a href=\"/templates/training-and-development-needs-assessment-form-template\">טופס מיפוי צרכי הדרכה ופיתוח</a> לבחירת הנושא, ו<a href=\"/templates/business-event-registration-form-template\">טופס הרשמה לאירוע עסקי</a> ליום עצמו. לצוות חינוכי: <a href=\"/templates/teacher-professional-development-workshop-registration-form-template\">הרשמה להשתלמות מקצועית למורים</a>.</li><li>בחדר: <a href=\"/templates/interactive-feedback-qr-scan-form-template\">משוב אינטראקטיבי עם סריקת QR</a>.</li><li>אחרי הסדנה: <a href=\"/templates/course-evaluation-survey-template\">סקר הערכת קורס</a>.</li><li>לאורך השנה: <a href=\"/templates/employee-feedback-and-satisfaction-survey-template\">סקר שביעות רצון ומשוב עובדים</a> ו<a href=\"/templates/employee-onboarding-form-template\">טופס קליטת עובדים חדשים</a>.</li></ul><p>עוד תבניות ב<a href=\"/templates/types/survey_templates\">טפסי סקר</a>, <a href=\"/templates/types/questionnaire_templates\">טפסי שאלון</a>, <a href=\"/templates/types/feedback_forms\">טפסי משוב</a>, <a href=\"/templates/industries/human_resources_forms\">טפסי משאבי אנוש</a> ו<a href=\"/templates/industries/education_forms\">טפסי חינוך</a>. מדריכים: <a href=\"/blog/how-to-build-a-survey\">איך בונים סקר</a> ו<a href=\"/blog/employee-satisfaction-survey-guide\">סקר שביעות רצון עובדים</a>. סרטוני הדרכה ב<a href=\"/videos\">עמוד הסרטונים</a>, ועוד על <a href=\"/solutions/online-survey-builder\">בניית סקרים אונליין</a> ועל <a href=\"/solutions/hr-forms-and-recruitment\">טפסים למשאבי אנוש</a>.</p>",
+    "questions": [
+      {
+        "question": "מה זה שאלון DISC?",
+        "answer": "שאלון DISC הוא שאלון לדיווח עצמי שמסכם את התשובות לארבעה סגנונות התנהגות: D דומיננטיות, I השפעה, S יציבות ו-C דייקנות. המודל מבוסס על ספר של ויליאם מולטון מרסטון משנת 1928. בתבנית הזו המשתתפים בוחרים ב-18 צמדי משפטים ומקבלים ניקוד בין 0 ל-9 בכל סגנון."
+      },
+      {
+        "question": "זה מבחן DISC מאומת?",
+        "answer": "לא. זה שאלון לשיחה ולהיכרות בצוות. המחקר על מודל DISC לא הראה שהוא מנבא הצלחה בעבודה, והתבנית הזו לא עברה תיקוף. כל המשפטים בה נכתבו במיוחד בשבילה, והתוצאה מתארת איך המשתתפים ענו באותו יום."
+      },
+      {
+        "question": "אפשר להשתמש בשאלון בגיוס עובדים או בהערכת עובדים?",
+        "answer": "לא. התבנית נועדה לסדנאות ולשיחות בצוות, והודעת הפרטיות בטופס אומרת למשתתפים שהתשובות לא ישמשו להערכה, לקידום או לגיוס. השאלון לא מאומת ולא משווה בין אנשים, ותשובות לשאלון כזה עשויות להיחשב מידע בעל רגישות מיוחדת לפי חוק הגנת הפרטיות."
+      },
+      {
+        "question": "איך מחושב הניקוד?",
+        "answer": "כל בחירה בצמד נותנת נקודה לסגנון של המשפט שנבחר. ארבעה שדות מחושבים סוכמים את הנקודות בזמן המילוי: כל סגנון מקבל בין 0 ל-9, והסכום של ארבעתם הוא תמיד 18. בעמוד האחרון מופיעה פסקה על הסגנון עם הניקוד הגבוה ביותר, ובתיקו מופיעות כמה פסקאות."
+      },
+      {
+        "question": "המשתתפים מקבלים את התוצאה במייל?",
+        "answer": "לא. בתבנית אין שדה מייל, ובמסלול החינמי אין גם שליחת עותק למשיבים. המשתתפים רואים את הניקוד ואת הפסקה על המסך האחרון לפני השליחה, וההסבר שם מציע לצלם מסך. הודעת התודה אחרי השליחה לא מציגה את הניקוד."
+      },
+      {
+        "question": "מי רואה את התשובות?",
+        "answer": "מי שיש לו גישה לטופס בחשבון ה-Formy שלכם רואה את כל התשובות בטבלת התגובות. בסוף השאלון כל משתתף בוחר אם אפשר להציג את התוצאה שלו לקבוצה. גם מי שבחר שהתוצאה תישאר אצל מנחה הסדנה מופיע בטבלה, והבחירה קובעת רק מה מציגים לקבוצה."
+      },
+      {
+        "question": "כמה זמן לוקח למלא את השאלון?",
+        "answer": "בערך 5 דקות. יש 18 צמדים בשני מסכים של 9, ובכל צמד בוחרים אחת משתי אפשרויות. השאלון נוח למילוי בטלפון, מקישור ששלחתם או מקוד QR בחדר."
+      },
+      {
+        "question": "אפשר לשנות את המשפטים בשאלון?",
+        "answer": "כן. אפשר לשכתב כל משפט, כל עוד הוא נשאר באותו סגנון. מי שמוחק צמד צריך למחוק אותו גם מהנוסחאות של שני הסגנונות שלו ולעדכן את ההסבר בעמוד האחרון, כי הסכום כבר לא יהיה 18. בתבנית 25 שדות, והמסלול החינמי מאפשר עד 30."
+      },
+      {
+        "question": "מה ההבדל בין השאלון הזה לשאלון MBTI®‎ הרשמי?",
+        "answer": "שאלון MBTI®‎ הרשמי מתאר 16 טיפוסי אישיות, ולפי Myers & Briggs Foundation, הדרך היחידה לקבל הערכת טיפוס ותוצאות MBTI®‎ היא למלא את השאלון הרשמי. התבנית הזו לא קשורה אליו ולא נותנת טיפוס MBTI®‎. היא שאלון DISC שמסכם תשובות לארבעה סגנונות עבודה. Myers-Briggs Type Indicator, Myers-Briggs ו-MBTI הם סימני מסחר או סימני מסחר רשומים של Myers & Briggs Foundation בארצות הברית ובמדינות אחרות."
+      },
+      {
+        "question": "התבנית עובדת במסלול החינמי?",
+        "answer": "כן. שדות מחושבים ולוגיקה מותנית זמינים במסלול החינמי, ובתבנית 25 מתוך 30 השדות שהוא מאפשר. במסלול החינמי מופיע מיתוג של Formy בטופס ואין שליחת עותק למשיבים במייל. בתבנית אין מגבלה על מספר התשובות. אם תגדירו מגבלה, גם שליחות בדיקה ייספרו בה."
+      }
+    ],
+    "types": [
+      "survey_templates",
+      "questionnaire_templates",
+      "feedback_forms"
+    ],
+    "industries": [
+      "human_resources_forms"
+    ],
+    "related_templates": [
+      "training-and-development-needs-assessment-form-template",
+      "business-event-registration-form-template",
+      "teacher-professional-development-workshop-registration-form-template",
+      "interactive-feedback-qr-scan-form-template",
+      "course-evaluation-survey-template",
+      "employee-feedback-and-satisfaction-survey-template",
+      "employee-onboarding-form-template"
+    ],
+    "structure": {
+      "title": "שאלון DISC לסדנת צוות",
+      "language": "he",
+      "layout_rtl": true,
+      "presentation_style": "classic",
+      "auto_save": false,
+      "enable_partial_submissions": false,
+      "editable_submissions": false,
+      "show_progress_bar": true,
+      "color": "#2563eb",
+      "properties": [
+        {
+          "id": "dsc-intro",
+          "name": "פתיחה",
+          "type": "nf-text",
+          "content": "<h2>שאלון DISC: מה הסגנון שלכם בעבודה?</h2><p>לפני [שם הסדנה] נשמח שתמלאו שאלון קצר. יש בו 18 צמדי משפטים על עבודה בצוות, ובכל צמד בוחרים את המשפט שמתאר אתכם טוב יותר. אין תשובות נכונות או שגויות, וזה לוקח בערך 5 דקות.</p><p>בסוף תראו את הניקוד שלכם בארבעת הסגנונות של מודל DISC: D דומיננטיות, I השפעה, S יציבות ו-C דייקנות. זה כלי לשיחה ולהיכרות בצוות, לא מבחן ולא אבחון.</p>"
+        },
+        {
+          "id": "dsc-privacy-notice",
+          "name": "הודעת פרטיות",
+          "type": "nf-text",
+          "content": "<p><strong>על התשובות שלכם</strong></p><ul><li>מי מקבל אותן: [שם הארגון], ובתוכו רק [מנחה הסדנה].</li><li>למה: כדי להכין את הסדנה ולשוחח עליהן בה. לא נשתמש בהן להערכת עובדים, לקידום או לגיוס.</li><li>מרצון: אין חובה חוקית למלא את השאלון. מי שלא ממלא משתתף בסדנה כרגיל, בלי תוצאה אישית.</li><li>שיתוף: בסוף תראו את התוצאה ותחליטו אם אפשר לשתף אותה עם הקבוצה.</li><li>שמירה: נמחק את התשובות עד [מועד, למשל חודש אחרי הסדנה].</li><li>הזכויות שלכם: לעיין במידע ולבקש לתקן אותו. פנו אל [מייל או טלפון].</li></ul>"
+        },
+        {
+          "id": "dsc-name",
+          "name": "שם",
+          "type": "text",
+          "required": true,
+          "width": "full",
+          "max_char_limit": 80,
+          "placeholder": "שם פרטי ושם משפחה"
+        },
+        {
+          "id": "dsc-team",
+          "name": "צוות או קבוצה",
+          "type": "text",
+          "required": false,
+          "width": "full",
+          "max_char_limit": 80,
+          "help": "אם הסדנה מתקיימת בכמה קבוצות."
+        },
+        {
+          "id": "dsc-page-2",
+          "name": "עמוד 2",
+          "type": "nf-page-break"
+        },
+        {
+          "id": "dsc-part-1",
+          "name": "חלק 1",
+          "type": "nf-text",
+          "content": "<p><strong>חלק 1 מתוך 2.</strong> בכל צמד בחרו את המשפט שמתאר אתכם טוב יותר בעבודה, גם אם שניהם נכונים במידה מסוימת.</p>"
+        },
+        {
+          "id": "dsc-pair-01",
+          "name": "צמד 1 מתוך 18",
+          "type": "select",
+          "required": true,
+          "width": "full",
+          "without_dropdown": true,
+          "option_scores_enabled": true,
+          "select": {
+            "options": [
+              {
+                "id": "dsc-pair-01-d",
+                "name": "בישיבה חשוב לי שנצא עם החלטה ונתקדם.",
+                "score": 1
+              },
+              {
+                "id": "dsc-pair-01-i",
+                "name": "בישיבה חשוב לי שכולם ייצאו עם אנרגיה טובה.",
+                "score": 0
+              }
+            ]
+          }
+        },
+        {
+          "id": "dsc-pair-02",
+          "name": "צמד 2 מתוך 18",
+          "type": "select",
+          "required": true,
+          "width": "full",
+          "without_dropdown": true,
+          "option_scores_enabled": true,
+          "select": {
+            "options": [
+              {
+                "id": "dsc-pair-02-c",
+                "name": "בעבודה חשובים לי סדר, נהלים ברורים ואיכות.",
+                "score": 0
+              },
+              {
+                "id": "dsc-pair-02-s",
+                "name": "בעבודה חשובים לי אווירה רגועה ויחסים טובים.",
+                "score": 1
+              }
+            ]
+          }
+        },
+        {
+          "id": "dsc-pair-03",
+          "name": "צמד 3 מתוך 18",
+          "type": "select",
+          "required": true,
+          "width": "full",
+          "without_dropdown": true,
+          "option_scores_enabled": true,
+          "select": {
+            "options": [
+              {
+                "id": "dsc-pair-03-s",
+                "name": "כשיש שינוי, חשוב לי להבין אותו ולהתרגל בהדרגה.",
+                "score": 0
+              },
+              {
+                "id": "dsc-pair-03-d",
+                "name": "כשיש שינוי, קל לי לזוז מהר ולהחליט תוך כדי תנועה.",
+                "score": 1
+              }
+            ]
+          }
+        },
+        {
+          "id": "dsc-pair-04",
+          "name": "צמד 4 מתוך 18",
+          "type": "select",
+          "required": true,
+          "width": "full",
+          "without_dropdown": true,
+          "option_scores_enabled": true,
+          "select": {
+            "options": [
+              {
+                "id": "dsc-pair-04-i",
+                "name": "כדי לשכנע, אני נוטה לספר סיפור שמדבר לאנשים.",
+                "score": 1
+              },
+              {
+                "id": "dsc-pair-04-c",
+                "name": "כדי לשכנע, אני נוטה להביא נתונים ועובדות.",
+                "score": 0
+              }
+            ]
+          }
+        },
+        {
+          "id": "dsc-pair-05",
+          "name": "צמד 5 מתוך 18",
+          "type": "select",
+          "required": true,
+          "width": "full",
+          "without_dropdown": true,
+          "option_scores_enabled": true,
+          "select": {
+            "options": [
+              {
+                "id": "dsc-pair-05-d",
+                "name": "חשוב לי להחליט מהר, גם כשאין את כל המידע.",
+                "score": 1
+              },
+              {
+                "id": "dsc-pair-05-c",
+                "name": "חשוב לי לבדוק את המידע לעומק לפני שמחליטים.",
+                "score": 0
+              }
+            ]
+          }
+        },
+        {
+          "id": "dsc-pair-06",
+          "name": "צמד 6 מתוך 18",
+          "type": "select",
+          "required": true,
+          "width": "full",
+          "without_dropdown": true,
+          "option_scores_enabled": true,
+          "select": {
+            "options": [
+              {
+                "id": "dsc-pair-06-i",
+                "name": "קל לי לפתוח שיחה עם אנשים חדשים.",
+                "score": 1
+              },
+              {
+                "id": "dsc-pair-06-s",
+                "name": "קל לי להקשיב באמת, גם בשיחה ארוכה.",
+                "score": 0
+              }
+            ]
+          }
+        },
+        {
+          "id": "dsc-pair-07",
+          "name": "צמד 7 מתוך 18",
+          "type": "select",
+          "required": true,
+          "width": "full",
+          "without_dropdown": true,
+          "option_scores_enabled": true,
+          "select": {
+            "options": [
+              {
+                "id": "dsc-pair-07-i",
+                "name": "בפרויקט חדש, אני נוטה קודם לגייס אנשים ולהלהיב אותם.",
+                "score": 0
+              },
+              {
+                "id": "dsc-pair-07-d",
+                "name": "בפרויקט חדש, אני נוטה קודם לקבוע יעד ולחלק משימות.",
+                "score": 1
+              }
+            ]
+          }
+        },
+        {
+          "id": "dsc-pair-08",
+          "name": "צמד 8 מתוך 18",
+          "type": "select",
+          "required": true,
+          "width": "full",
+          "without_dropdown": true,
+          "option_scores_enabled": true,
+          "select": {
+            "options": [
+              {
+                "id": "dsc-pair-08-s",
+                "name": "כשמשהו משתבש, אני רוצה קודם לוודא שכולם בסדר.",
+                "score": 1
+              },
+              {
+                "id": "dsc-pair-08-c",
+                "name": "כשמשהו משתבש, אני רוצה קודם להבין לעומק מה קרה.",
+                "score": 0
+              }
+            ]
+          }
+        },
+        {
+          "id": "dsc-pair-09",
+          "name": "צמד 9 מתוך 18",
+          "type": "select",
+          "required": true,
+          "width": "full",
+          "without_dropdown": true,
+          "option_scores_enabled": true,
+          "select": {
+            "options": [
+              {
+                "id": "dsc-pair-09-d",
+                "name": "חשוב לי שנעמוד ביעד, גם כשזה דורש מאמץ גדול.",
+                "score": 1
+              },
+              {
+                "id": "dsc-pair-09-s",
+                "name": "חשוב לי שכולם בצוות ירגישו שיש להם גב.",
+                "score": 0
+              }
+            ]
+          }
+        },
+        {
+          "id": "dsc-page-3",
+          "name": "עמוד 3",
+          "type": "nf-page-break"
+        },
+        {
+          "id": "dsc-part-2",
+          "name": "חלק 2",
+          "type": "nf-text",
+          "content": "<p><strong>חלק 2 מתוך 2.</strong> עוד 9 צמדים. ענו לפי התחושה הראשונה.</p>"
+        },
+        {
+          "id": "dsc-pair-10",
+          "name": "צמד 10 מתוך 18",
+          "type": "select",
+          "required": true,
+          "width": "full",
+          "without_dropdown": true,
+          "option_scores_enabled": true,
+          "select": {
+            "options": [
+              {
+                "id": "dsc-pair-10-c",
+                "name": "חשוב לי שהעבודה תהיה מדויקת עד הפרט האחרון.",
+                "score": 0
+              },
+              {
+                "id": "dsc-pair-10-i",
+                "name": "חשוב לי שהעבודה תהיה מעניינת ומלאת השראה.",
+                "score": 1
+              }
+            ]
+          }
+        },
+        {
+          "id": "dsc-pair-11",
+          "name": "צמד 11 מתוך 18",
+          "type": "select",
+          "required": true,
+          "width": "full",
+          "without_dropdown": true,
+          "option_scores_enabled": true,
+          "select": {
+            "options": [
+              {
+                "id": "dsc-pair-11-c",
+                "name": "לפני משימה גדולה, אני רוצה קודם תוכנית מסודרת וברורה.",
+                "score": 0
+              },
+              {
+                "id": "dsc-pair-11-d",
+                "name": "לפני משימה גדולה, אני רוצה קודם לראות תוצאה ראשונה בשטח.",
+                "score": 1
+              }
+            ]
+          }
+        },
+        {
+          "id": "dsc-pair-12",
+          "name": "צמד 12 מתוך 18",
+          "type": "select",
+          "required": true,
+          "width": "full",
+          "without_dropdown": true,
+          "option_scores_enabled": true,
+          "select": {
+            "options": [
+              {
+                "id": "dsc-pair-12-s",
+                "name": "התרומה שלי לצוות היא יציבות ועקביות לאורך זמן.",
+                "score": 0
+              },
+              {
+                "id": "dsc-pair-12-i",
+                "name": "התרומה שלי לצוות היא רעיונות ואווירה טובה.",
+                "score": 1
+              }
+            ]
+          }
+        },
+        {
+          "id": "dsc-pair-13",
+          "name": "צמד 13 מתוך 18",
+          "type": "select",
+          "required": true,
+          "width": "full",
+          "without_dropdown": true,
+          "option_scores_enabled": true,
+          "select": {
+            "options": [
+              {
+                "id": "dsc-pair-13-d",
+                "name": "מה שמניע אותי הוא אתגר קשה ויעד ברור.",
+                "score": 1
+              },
+              {
+                "id": "dsc-pair-13-i",
+                "name": "מה שמניע אותי הוא מפגש עם אנשים והתלהבות משותפת.",
+                "score": 0
+              }
+            ]
+          }
+        },
+        {
+          "id": "dsc-pair-14",
+          "name": "צמד 14 מתוך 18",
+          "type": "select",
+          "required": true,
+          "width": "full",
+          "without_dropdown": true,
+          "option_scores_enabled": true,
+          "select": {
+            "options": [
+              {
+                "id": "dsc-pair-14-c",
+                "name": "קל לי לזהות טעויות שאחרים לא שמו לב אליהן.",
+                "score": 0
+              },
+              {
+                "id": "dsc-pair-14-s",
+                "name": "קל לי להמשיך בקצב קבוע, גם במשימות שחוזרות על עצמן.",
+                "score": 1
+              }
+            ]
+          }
+        },
+        {
+          "id": "dsc-pair-15",
+          "name": "צמד 15 מתוך 18",
+          "type": "select",
+          "required": true,
+          "width": "full",
+          "without_dropdown": true,
+          "option_scores_enabled": true,
+          "select": {
+            "options": [
+              {
+                "id": "dsc-pair-15-s",
+                "name": "במחלוקת אני נוטה לחפש פתרון שכולם יוכלו לחיות איתו.",
+                "score": 0
+              },
+              {
+                "id": "dsc-pair-15-d",
+                "name": "במחלוקת אני נוטה לומר את דעתי ישר ובקצרה.",
+                "score": 1
+              }
+            ]
+          }
+        },
+        {
+          "id": "dsc-pair-16",
+          "name": "צמד 16 מתוך 18",
+          "type": "select",
+          "required": true,
+          "width": "full",
+          "without_dropdown": true,
+          "option_scores_enabled": true,
+          "select": {
+            "options": [
+              {
+                "id": "dsc-pair-16-i",
+                "name": "ביום עמוס, נוח לי לעבור בין הרבה שיחות ואנשים.",
+                "score": 1
+              },
+              {
+                "id": "dsc-pair-16-c",
+                "name": "ביום עמוס, נוח לי להתרכז ולסיים משימה אחת כמו שצריך.",
+                "score": 0
+              }
+            ]
+          }
+        },
+        {
+          "id": "dsc-pair-17",
+          "name": "צמד 17 מתוך 18",
+          "type": "select",
+          "required": true,
+          "width": "full",
+          "without_dropdown": true,
+          "option_scores_enabled": true,
+          "select": {
+            "options": [
+              {
+                "id": "dsc-pair-17-d",
+                "name": "משוב טוב בעיניי הוא קצר, ישיר ולעניין.",
+                "score": 1
+              },
+              {
+                "id": "dsc-pair-17-c",
+                "name": "משוב טוב בעיניי הוא מדויק ומגובה בדוגמאות.",
+                "score": 0
+              }
+            ]
+          }
+        },
+        {
+          "id": "dsc-pair-18",
+          "name": "צמד 18 מתוך 18",
+          "type": "select",
+          "required": true,
+          "width": "full",
+          "without_dropdown": true,
+          "option_scores_enabled": true,
+          "select": {
+            "options": [
+              {
+                "id": "dsc-pair-18-i",
+                "name": "הצלחה בעיניי היא כשאנשים מתלהבים ממה שעשינו.",
+                "score": 1
+              },
+              {
+                "id": "dsc-pair-18-s",
+                "name": "הצלחה בעיניי היא כשעבדנו יחד בהרמוניה ובלי לחץ מיותר.",
+                "score": 0
+              }
+            ]
+          }
+        },
+        {
+          "id": "dsc-page-4",
+          "name": "עמוד 4",
+          "type": "nf-page-break"
+        },
+        {
+          "id": "dsc-scores-intro",
+          "name": "התוצאה",
+          "type": "nf-text",
+          "content": "<h2>התוצאה שלכם</h2><p>זה הניקוד שלכם בארבעת הסגנונות. כל סגנון יכול לקבל בין 0 ל-9.</p>"
+        },
+        {
+          "id": "dsc-total-d",
+          "name": "D, דומיננטיות",
+          "type": "computed",
+          "mode": "number",
+          "formula": "{dsc-pair-01} + {dsc-pair-03} + {dsc-pair-05} + {dsc-pair-07} + {dsc-pair-09} + {dsc-pair-11} + {dsc-pair-13} + {dsc-pair-15} + {dsc-pair-17}",
+          "display_style": "text",
+          "help": "מתוך 9",
+          "width": "full"
+        },
+        {
+          "id": "dsc-total-i",
+          "name": "I, השפעה",
+          "type": "computed",
+          "mode": "number",
+          "formula": "(1 - {dsc-pair-01}) + {dsc-pair-04} + {dsc-pair-06} + (1 - {dsc-pair-07}) + {dsc-pair-10} + {dsc-pair-12} + (1 - {dsc-pair-13}) + {dsc-pair-16} + {dsc-pair-18}",
+          "display_style": "text",
+          "help": "מתוך 9",
+          "width": "full"
+        },
+        {
+          "id": "dsc-total-s",
+          "name": "S, יציבות",
+          "type": "computed",
+          "mode": "number",
+          "formula": "{dsc-pair-02} + (1 - {dsc-pair-03}) + (1 - {dsc-pair-06}) + {dsc-pair-08} + (1 - {dsc-pair-09}) + (1 - {dsc-pair-12}) + {dsc-pair-14} + (1 - {dsc-pair-15}) + (1 - {dsc-pair-18})",
+          "display_style": "text",
+          "help": "מתוך 9",
+          "width": "full"
+        },
+        {
+          "id": "dsc-total-c",
+          "name": "C, דייקנות",
+          "type": "computed",
+          "mode": "number",
+          "formula": "(1 - {dsc-pair-02}) + (1 - {dsc-pair-04}) + (1 - {dsc-pair-05}) + (1 - {dsc-pair-08}) + (1 - {dsc-pair-10}) + (1 - {dsc-pair-11}) + (1 - {dsc-pair-14}) + (1 - {dsc-pair-16}) + (1 - {dsc-pair-17})",
+          "display_style": "text",
+          "help": "מתוך 9",
+          "width": "full"
+        },
+        {
+          "id": "dsc-result-d",
+          "name": "פסקת תוצאה D",
+          "type": "nf-text",
+          "hidden": true,
+          "content": "<p><strong>הסגנון הבולט אצלכם: D, דומיננטיות.</strong> בחרתם בעיקר משפטים על תוצאות, קצב והחלטות. הסגנון הזה עוזר לצוות להתקדם כשהעבודה נתקעת, ולדבר ישר על מה שלא עובד. בעבודה עם אחרים כדאי לתת מקום גם למי שצריך יותר זמן או יותר פרטים לפני שמחליטים.</p>",
+          "logic": {
+            "conditions": {
+              "operatorIdentifier": "and",
+              "children": [
+                {
+                  "identifier": "dsc-total-d",
+                  "value": {
+                    "operator": "greater_than_or_equal_to",
+                    "property_meta": {
+                      "id": "dsc-total-d",
+                      "type": "computed",
+                      "result_type": "number"
+                    },
+                    "value": "<span mention=\"true\" mention-field-id=\"dsc-total-i\" mention-field-name=\"I, השפעה\" mention-fallback=\"\" contenteditable=\"false\" class=\"mention-item\">I, השפעה</span>"
+                  }
+                },
+                {
+                  "identifier": "dsc-total-d",
+                  "value": {
+                    "operator": "greater_than_or_equal_to",
+                    "property_meta": {
+                      "id": "dsc-total-d",
+                      "type": "computed",
+                      "result_type": "number"
+                    },
+                    "value": "<span mention=\"true\" mention-field-id=\"dsc-total-s\" mention-field-name=\"S, יציבות\" mention-fallback=\"\" contenteditable=\"false\" class=\"mention-item\">S, יציבות</span>"
+                  }
+                },
+                {
+                  "identifier": "dsc-total-d",
+                  "value": {
+                    "operator": "greater_than_or_equal_to",
+                    "property_meta": {
+                      "id": "dsc-total-d",
+                      "type": "computed",
+                      "result_type": "number"
+                    },
+                    "value": "<span mention=\"true\" mention-field-id=\"dsc-total-c\" mention-field-name=\"C, דייקנות\" mention-fallback=\"\" contenteditable=\"false\" class=\"mention-item\">C, דייקנות</span>"
+                  }
+                }
+              ]
+            },
+            "actions": [
+              "show-block"
+            ]
+          }
+        },
+        {
+          "id": "dsc-result-i",
+          "name": "פסקת תוצאה I",
+          "type": "nf-text",
+          "hidden": true,
+          "content": "<p><strong>הסגנון הבולט אצלכם: I, השפעה.</strong> בחרתם בעיקר משפטים על אנשים, רעיונות ואנרגיה. הסגנון הזה מחבר בין אנשים, מעורר התלהבות ועוזר לשכנע. בעבודה עם אחרים כדאי לזכור שחלק מהצוות צריך גם תוכנית כתובה ומעקב אחרי הפרטים.</p>",
+          "logic": {
+            "conditions": {
+              "operatorIdentifier": "and",
+              "children": [
+                {
+                  "identifier": "dsc-total-i",
+                  "value": {
+                    "operator": "greater_than_or_equal_to",
+                    "property_meta": {
+                      "id": "dsc-total-i",
+                      "type": "computed",
+                      "result_type": "number"
+                    },
+                    "value": "<span mention=\"true\" mention-field-id=\"dsc-total-d\" mention-field-name=\"D, דומיננטיות\" mention-fallback=\"\" contenteditable=\"false\" class=\"mention-item\">D, דומיננטיות</span>"
+                  }
+                },
+                {
+                  "identifier": "dsc-total-i",
+                  "value": {
+                    "operator": "greater_than_or_equal_to",
+                    "property_meta": {
+                      "id": "dsc-total-i",
+                      "type": "computed",
+                      "result_type": "number"
+                    },
+                    "value": "<span mention=\"true\" mention-field-id=\"dsc-total-s\" mention-field-name=\"S, יציבות\" mention-fallback=\"\" contenteditable=\"false\" class=\"mention-item\">S, יציבות</span>"
+                  }
+                },
+                {
+                  "identifier": "dsc-total-i",
+                  "value": {
+                    "operator": "greater_than_or_equal_to",
+                    "property_meta": {
+                      "id": "dsc-total-i",
+                      "type": "computed",
+                      "result_type": "number"
+                    },
+                    "value": "<span mention=\"true\" mention-field-id=\"dsc-total-c\" mention-field-name=\"C, דייקנות\" mention-fallback=\"\" contenteditable=\"false\" class=\"mention-item\">C, דייקנות</span>"
+                  }
+                }
+              ]
+            },
+            "actions": [
+              "show-block"
+            ]
+          }
+        },
+        {
+          "id": "dsc-result-s",
+          "name": "פסקת תוצאה S",
+          "type": "nf-text",
+          "hidden": true,
+          "content": "<p><strong>הסגנון הבולט אצלכם: S, יציבות.</strong> בחרתם בעיקר משפטים על הקשבה, עקביות ושיתוף פעולה. הסגנון הזה שומר על צוות רגוע ואמין לאורך זמן, ועל כך שאף אחד לא נשאר מאחור. בעבודה עם אחרים כדאי לומר בקול גם הסתייגות, ולבקש זמן הסתגלות כשמשהו משתנה.</p>",
+          "logic": {
+            "conditions": {
+              "operatorIdentifier": "and",
+              "children": [
+                {
+                  "identifier": "dsc-total-s",
+                  "value": {
+                    "operator": "greater_than_or_equal_to",
+                    "property_meta": {
+                      "id": "dsc-total-s",
+                      "type": "computed",
+                      "result_type": "number"
+                    },
+                    "value": "<span mention=\"true\" mention-field-id=\"dsc-total-d\" mention-field-name=\"D, דומיננטיות\" mention-fallback=\"\" contenteditable=\"false\" class=\"mention-item\">D, דומיננטיות</span>"
+                  }
+                },
+                {
+                  "identifier": "dsc-total-s",
+                  "value": {
+                    "operator": "greater_than_or_equal_to",
+                    "property_meta": {
+                      "id": "dsc-total-s",
+                      "type": "computed",
+                      "result_type": "number"
+                    },
+                    "value": "<span mention=\"true\" mention-field-id=\"dsc-total-i\" mention-field-name=\"I, השפעה\" mention-fallback=\"\" contenteditable=\"false\" class=\"mention-item\">I, השפעה</span>"
+                  }
+                },
+                {
+                  "identifier": "dsc-total-s",
+                  "value": {
+                    "operator": "greater_than_or_equal_to",
+                    "property_meta": {
+                      "id": "dsc-total-s",
+                      "type": "computed",
+                      "result_type": "number"
+                    },
+                    "value": "<span mention=\"true\" mention-field-id=\"dsc-total-c\" mention-field-name=\"C, דייקנות\" mention-fallback=\"\" contenteditable=\"false\" class=\"mention-item\">C, דייקנות</span>"
+                  }
+                }
+              ]
+            },
+            "actions": [
+              "show-block"
+            ]
+          }
+        },
+        {
+          "id": "dsc-result-c",
+          "name": "פסקת תוצאה C",
+          "type": "nf-text",
+          "hidden": true,
+          "content": "<p><strong>הסגנון הבולט אצלכם: C, דייקנות.</strong> בחרתם בעיקר משפטים על דיוק, איכות ובדיקה. הסגנון הזה מזהה בעיות מוקדם ומקפיד שהעבודה תעמוד בסטנדרט. בעבודה עם אחרים כדאי לשתף גם תוצאות ביניים, ולהסכים מראש מתי משהו טוב מספיק כדי לצאת לדרך.</p>",
+          "logic": {
+            "conditions": {
+              "operatorIdentifier": "and",
+              "children": [
+                {
+                  "identifier": "dsc-total-c",
+                  "value": {
+                    "operator": "greater_than_or_equal_to",
+                    "property_meta": {
+                      "id": "dsc-total-c",
+                      "type": "computed",
+                      "result_type": "number"
+                    },
+                    "value": "<span mention=\"true\" mention-field-id=\"dsc-total-d\" mention-field-name=\"D, דומיננטיות\" mention-fallback=\"\" contenteditable=\"false\" class=\"mention-item\">D, דומיננטיות</span>"
+                  }
+                },
+                {
+                  "identifier": "dsc-total-c",
+                  "value": {
+                    "operator": "greater_than_or_equal_to",
+                    "property_meta": {
+                      "id": "dsc-total-c",
+                      "type": "computed",
+                      "result_type": "number"
+                    },
+                    "value": "<span mention=\"true\" mention-field-id=\"dsc-total-i\" mention-field-name=\"I, השפעה\" mention-fallback=\"\" contenteditable=\"false\" class=\"mention-item\">I, השפעה</span>"
+                  }
+                },
+                {
+                  "identifier": "dsc-total-c",
+                  "value": {
+                    "operator": "greater_than_or_equal_to",
+                    "property_meta": {
+                      "id": "dsc-total-c",
+                      "type": "computed",
+                      "result_type": "number"
+                    },
+                    "value": "<span mention=\"true\" mention-field-id=\"dsc-total-s\" mention-field-name=\"S, יציבות\" mention-fallback=\"\" contenteditable=\"false\" class=\"mention-item\">S, יציבות</span>"
+                  }
+                }
+              ]
+            },
+            "actions": [
+              "show-block"
+            ]
+          }
+        },
+        {
+          "id": "dsc-reading-note",
+          "name": "איך לקרוא את התוצאה",
+          "type": "nf-text",
+          "content": "<p><strong>איך לקרוא את התוצאה:</strong> בכל צמד נתתם נקודה לסגנון אחד, ולכן סכום ארבעת הסגנונות הוא תמיד 18. הסגנון עם הניקוד הגבוה הוא הבולט אצלכם בשאלון הזה, ואם מופיעות כמה פסקאות, יש לכם כמה סגנונות בולטים באותה מידה. אין סגנון טוב או רע: כולנו משתמשים בכל הארבעה, והתוצאה מתארת איך עניתם היום ולא מי אתם.</p><p>רוצים לזכור את התוצאה? צלמו מסך או רשמו אותה עכשיו, כי אחרי השליחה היא לא תוצג שוב.</p>"
+        },
+        {
+          "id": "dsc-share",
+          "name": "שיתוף התוצאה בסדנה",
+          "type": "select",
+          "required": true,
+          "width": "full",
+          "without_dropdown": true,
+          "help": "בכל מקרה, מנחה הסדנה רואה את התשובות.",
+          "select": {
+            "options": [
+              {
+                "id": "dsc-share-group",
+                "name": "אפשר לשתף את התוצאה שלי עם הקבוצה"
+              },
+              {
+                "id": "dsc-share-facilitator",
+                "name": "התוצאה שלי תישאר רק אצל מנחה הסדנה"
+              }
+            ]
+          }
+        }
+      ],
+      "re_fillable": false,
+      "re_fill_button_text": "מילוי לאדם הבא",
+      "submit_button_text": "שליחת התשובות",
+      "submitted_text": "<p><strong>תודה, התשובות לשאלון DISC נשלחו.</strong></p><p>נדבר על הסגנונות ב[שם הסדנה]. אם בחרתם שהתוצאה תישאר רק אצל מנחה הסדנה, היא לא תוצג לקבוצה.</p><p>רוצים לעיין בתשובות, לתקן אותן או לבקש למחוק אותן? פנו אל [מייל או טלפון].</p>",
+      "max_submissions_count": null,
+      "max_submissions_reached_text": "<p>השאלון הגיע למספר התשובות שנקבע לו, ולכן הוא סגור.</p>",
+      "closed_text": "<p>השאלון סגור ואינו מקבל עוד תשובות. אם יש לכם שאלה, פנו למנחה הסדנה.</p>",
+      "use_captcha": false,
+      "redirect_url": null,
+      "uppercase_labels": false
+    },
+    "publicly_listed": true,
+    "creator_id": null,
+    "from_prod": false
+  }
+}

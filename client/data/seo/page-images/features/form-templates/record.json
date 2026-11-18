@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/features/form-templates",
+  "inputs": {
+    "content": "ebffc7b99ac6",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/features/form-templates.256bb469021b.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 68015,
+    "sourceType": "composite",
+    "alt": "מתחילים מטופס מוכן, בלי לבנות מאפס. יכולת של Formy, עם צילום מסך של טופס קליטה לעבודה מתבנית, פתוח בעורך כטיוטה, בעמוד 1 מתוך 3."
+  },
+  "figures": []
+}

@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "path": "/templates/termination-letter-template",
+  "inputs": {
+    "content": "38d69e0e5379",
+    "page": "f4bc0216a6ad",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/templates/termination-letter-template.93f9fb8e21b8.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 65716,
+    "sourceType": "composite",
+    "alt": "מכתב סיום העסקה. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון."
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "מכתב סיום העסקה, עם השדות שם המעסיק או החברה, מספר ח.פ. או עוסק מורשה, כתובת המעסיק ועוד",
+      "caption": "כך נראה הטופס \"מכתב סיום העסקה\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/termination-letter-template-phone-390.5ec460489ff1.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 15018
+        },
+        {
+          "src": "/img/figures/templates/termination-letter-template-phone-390.190f0b00394c.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 22612
+        },
+        {
+          "src": "/img/figures/templates/termination-letter-template-phone-780.a291ae126676.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 23520
+        },
+        {
+          "src": "/img/figures/templates/termination-letter-template-phone-780.d1b52c1cbfab.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 46000
+        }
+      ]
+    }
+  ]
+}

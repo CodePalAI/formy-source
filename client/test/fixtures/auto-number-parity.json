@@ -1,0 +1,31 @@
+{
+  "description": "Running-number formatting, shared by api/app/Service/Forms/AutoNumber/AutoNumberFormat.php and client/lib/forms/auto-number.js. Both test suites read this file, so the two implementations cannot drift apart.",
+  "format": [
+    { "prefix": null, "min_digits": null, "number": 1, "expected": "1" },
+    { "prefix": null, "min_digits": null, "number": 1044, "expected": "1044" },
+    { "prefix": "2027-", "min_digits": 4, "number": 44, "expected": "2027-0044" },
+    { "prefix": "2027-", "min_digits": 4, "number": 12345, "expected": "2027-12345" },
+    { "prefix": "R", "min_digits": 3, "number": 7, "expected": "R007" },
+    { "prefix": "קבלה-", "min_digits": 2, "number": 7, "expected": "קבלה-07" },
+    { "prefix": "ק׳", "min_digits": null, "number": 12, "expected": "ק׳12" },
+    { "prefix": "INV/2027/", "min_digits": 5, "number": 1, "expected": "INV/2027/00001" },
+    { "prefix": null, "min_digits": 6, "number": 1044, "expected": "001044" },
+    { "prefix": "", "min_digits": 1, "number": 9, "expected": "9" },
+    { "prefix": "  A-  ", "min_digits": 2, "number": 3, "expected": "A-03" },
+    { "prefix": null, "min_digits": null, "number": 999999999999, "expected": "999999999999" }
+  ],
+  "range": [
+    { "prefix": null, "min_digits": null, "from": 1044, "to": 1052, "locale": "he", "expected": "1044–1052" },
+    { "prefix": null, "min_digits": 4, "from": 44, "to": 52, "locale": "he", "expected": "0044–0052" },
+    { "prefix": "2027-", "min_digits": 4, "from": 44, "to": 52, "locale": "he", "expected": "2027-0044 עד 2027-0052" },
+    { "prefix": "2027-", "min_digits": 4, "from": 44, "to": 52, "locale": "en", "expected": "2027-0044 to 2027-0052" },
+    { "prefix": "2027-", "min_digits": 4, "from": 52, "to": 44, "locale": "he", "expected": "2027-0044 עד 2027-0052" },
+    { "prefix": "2027-", "min_digits": 4, "from": 44, "to": 44, "locale": "he", "expected": "2027-0044" }
+  ],
+  "prefix_valid": ["2027-", "R", "קבלה-", "ק׳", "INV/2027/", "No.", "#", "A B", "a_b", "ABCDEFGHIJKLMNOPQRST"],
+  "prefix_invalid": [" R", "R ", "A  B", "a\u200fb", "a\u202eb", "<b>", "ABCDEFGHIJKLMNOPQRSTU", "R\nX", "50%", "a,b", "x'y"],
+  "min_digits_valid": [null, 1, 4, 10],
+  "min_digits_invalid": [0, -1, 11, 2.5, "4", true],
+  "number_valid": [1, 44, 999999999999],
+  "number_invalid": [0, -5, 1000000000000, 1.5, "44", null]
+}

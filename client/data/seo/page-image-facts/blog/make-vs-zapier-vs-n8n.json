@@ -1,0 +1,27 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/blog/make-vs-zapier-vs-n8n",
+    "cover": true,
+    "entry": {
+      "kicker": "אוטומציות",
+      "headline": "Make מול Zapier מול n8n: מה לחבר לטופס",
+      "sub": "אותם נתוני שדות מ-Formy, והבדלים בבנייה, בתמחור ובתחזוקה"
+    },
+    "names": []
+  },
+  "drawn": {
+    "kicker": "אוטומציות",
+    "headline": "Make מול Zapier מול n8n: מה לחבר לטופס",
+    "sub": "אותם נתוני שדות מ-Formy, והבדלים בבנייה, בתמחור ובתחזוקה"
+  },
+  "lines": {
+    "headline": [
+      "Make מול Zapier מול n8n:",
+      "מה לחבר לטופס"
+    ],
+    "sub": [
+      "אותם נתוני שדות מ-Formy, והבדלים בבנייה, בתמחור ובתחזוקה"
+    ]
+  }
+}

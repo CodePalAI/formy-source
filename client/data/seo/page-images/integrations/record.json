@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/integrations",
+  "inputs": {
+    "content": "dda16cfcacc0",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/integrations/index.655ea0684335.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 53362,
+    "sourceType": "composite",
+    "alt": "מה מתחבר לטופס, איך ובאיזה מסלול. החיבורים של Formy, עם צילום מסך של לשונית האינטגרציות של טופס, עם ארבע אינטגרציות פעילות והתראת אימייל בראש הרשימה."
+  },
+  "figures": []
+}

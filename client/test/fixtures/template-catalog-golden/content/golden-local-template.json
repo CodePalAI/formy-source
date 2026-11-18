@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "fallback": {
+    "slug": "golden-local-template",
+    "name": "תבנית מקומית לדוגמה",
+    "seo_title": "כותרת שאינה עמודה בשורה",
+    "description": "<p>תיאור מלא של התבנית המקומית.</p>",
+    "short_description": "תבנית מקומית לדוגמה.",
+    "image_url": "/img/templates/golden-local-template.jpg",
+    "structure": {
+      "title": "תבנית מקומית לדוגמה",
+      "language": "he",
+      "layout_rtl": true,
+      "properties": [
+        {
+          "id": "golden-full-name",
+          "type": "text",
+          "name": "שם מלא",
+          "required": true
+        }
+      ]
+    },
+    "questions": [
+      {
+        "question": "מה התבנית אוספת?",
+        "answer": "שם מלא בלבד."
+      }
+    ],
+    "industries": [
+      "construction"
+    ],
+    "types": [
+      "registration_forms"
+    ],
+    "publicly_listed": true
+  },
+  "local_order": 1
+}

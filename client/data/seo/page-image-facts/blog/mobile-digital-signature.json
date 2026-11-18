@@ -1,0 +1,26 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/blog/mobile-digital-signature",
+    "cover": true,
+    "entry": {
+      "kicker": "חתימה דיגיטלית",
+      "headline": "איך חותמים על מסמך מהטלפון",
+      "visual": {
+        "shot": "/img/product/signing-signer-phone-he.jpg",
+        "alt": "עמוד חתימה בטלפון, עם חתימה שצוירה במסגרת והסבר על מה שנשמר בעת החתימה"
+      }
+    },
+    "names": []
+  },
+  "drawn": {
+    "kicker": "חתימה דיגיטלית",
+    "headline": "איך חותמים על מסמך מהטלפון"
+  },
+  "lines": {
+    "headline": [
+      "איך חותמים",
+      "על מסמך מהטלפון"
+    ]
+  }
+}

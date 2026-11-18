@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/help/bulk-send-several-signers-per-document",
+  "inputs": {
+    "content": "5558b85f0795",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/help/bulk-send-several-signers-per-document.d7d58eb9fa96.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 60375,
+    "sourceType": "composite",
+    "alt": "שליחה מרוכזת עם כמה חותמים בכל מסמך. מאמר במרכז העזרה של Formy, עם צילום מסך של קיבוץ השורות לפי העמודה דירה: 4 מסמכים ו-8 חותמים, וסדר החתימה בכל מסמך."
+  },
+  "figures": []
+}
