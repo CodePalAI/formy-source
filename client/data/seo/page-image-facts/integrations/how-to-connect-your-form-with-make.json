@@ -1,0 +1,27 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/integrations/how-to-connect-your-form-with-make",
+    "cover": false,
+    "entry": {
+      "kicker": "אינטגרציות",
+      "headline": "חיבור טפסי Formy ל-Make",
+      "sub": "מדביקים ב-Formy כתובת Webhook מ-Make, וכל תגובה חדשה נשלחת לתרחיש"
+    },
+    "names": []
+  },
+  "drawn": {
+    "kicker": "אינטגרציות",
+    "headline": "חיבור טפסי Formy ל-Make",
+    "sub": "מדביקים ב-Formy כתובת Webhook מ-Make, וכל תגובה חדשה נשלחת לתרחיש"
+  },
+  "lines": {
+    "headline": [
+      "חיבור טפסי Formy ל-Make"
+    ],
+    "sub": [
+      "מדביקים ב-Formy כתובת Webhook",
+      "מ-Make, וכל תגובה חדשה נשלחת לתרחיש"
+    ]
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "facts": {
+    "name": "תבנית לשאלון DISC לסדנת צוות",
+    "government": false,
+    "withShot": true,
+    "form": {
+      "title": "שאלון DISC: מה הסגנון שלכם בעבודה?",
+      "formTitle": "שאלון DISC לסדנת צוות",
+      "labels": [
+        "שם",
+        "צוות או קבוצה"
+      ],
+      "titleBelowField": false,
+      "introShare": 0.63,
+      "fieldCount": 2,
+      "multiPage": true
+    }
+  },
+  "drawn": {
+    "kicker": "תבנית טופס",
+    "headline": "שאלון DISC לסדנת צוות"
+  },
+  "lines": {
+    "headline": [
+      "שאלון DISC",
+      "לסדנת צוות"
+    ]
+  }
+}

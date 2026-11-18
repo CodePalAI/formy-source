@@ -1,0 +1,215 @@
+# Build stage - using PHP CLI image with extensions.
+# Runs on the build host's platform even when the image targets another
+# (multi-arch builds): its only output is /app — PHP source, vendor/ and
+# Composer's autoloader — which is architecture-neutral (vendor/ ships no
+# native binaries), so an arm64 image does not have to run Composer under QEMU.
+FROM --platform=$BUILDPLATFORM php:8.3-cli AS builder
+
+# Install composer and extensions needed for dependency installation
+RUN apt-get update && apt-get install -y \
+    libzip-dev \
+    libpng-dev \
+    unzip \
+    git \
+    && docker-php-ext-install -j$(nproc) \
+    bcmath \
+    gd \
+    zip \
+    && curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local/bin --filename=composer
+
+WORKDIR /app
+
+# Copy the entire source code for proper installation
+COPY api/ .
+
+# Formy: the template files the site renders from. The API serves them too
+# (App\Service\Templates\TemplateContentFiles): an owned template from its file,
+# the local catalog it seeds, and the gate on what it proxies from upstream.
+COPY client/data/templates/ ./resources/data/templates/
+
+# Formy: storage/framework/* and bootstrap/cache content are stripped by
+# .dockerignore (they're runtime artefacts), but Laravel's
+# `package:discover` post-install script writes a compiled view cache
+# under storage/framework/views and fails with "Please provide a valid
+# cache path" if the directory is absent. Recreate the expected layout
+# so `composer install` can finish cleanly.
+RUN mkdir -p storage/framework/cache/data \
+        storage/framework/sessions \
+        storage/framework/views \
+        storage/logs \
+        storage/app/public \
+        bootstrap/cache
+
+# Install dependencies including dev dependencies
+RUN composer install --optimize-autoloader --no-interaction \
+    --ignore-platform-req=php \
+    --ignore-platform-req=ext-bcmath \
+    --ignore-platform-req=ext-gd
+
+# Final stage - smaller runtime image
+FROM php:8.3-fpm-alpine
+
+# Install runtime dependencies
+# Formy: `git` + `composer` are kept in the runtime image so the dev
+# compose stack (which bind-mounts ./api over /usr/share/nginx/html and
+# masks the baked-in vendor/) can run `composer install` from the
+# entrypoint when composer.lock changes. Production images have no
+# bind mount, so the entrypoint's vendor-freshness check is a no-op
+# there and the image's prebuilt vendor/ is used as-is.
+RUN apk add --no-cache \
+    libzip \
+    libpng \
+    # Formy AI import (app/Service/AI/Documents): GD has to decode the photos
+    # and screenshots an author uploads - JPEG and WebP, not just PNG - to cut
+    # a full-length screenshot into pages; without that it is read whole,
+    # shrunk until its lower questions are illegible. qpdf cuts a long PDF into
+    # the pages each reading pass is given; without it every pass is sent the
+    # whole file, which works but costs several times as much.
+    libjpeg-turbo \
+    libwebp \
+    qpdf \
+    postgresql-client \
+    libpq \
+    procps \
+    unzip \
+    bash \
+    git \
+    icu-libs \
+    # Formy PDF feature: Chromium runtime for spatie/browsershot. The Chrome
+    # path is wired through `FORMY_PDF_CHROME_PATH` (see config/pdf.php).
+    # font-noto + font-noto-hebrew give Chromium proper Hebrew glyph
+    # coverage for the locked dir="rtl" product mode. ttf-freefont covers
+    # the Latin fallback. ca-certificates is required for Chromium TLS.
+    chromium \
+    nss \
+    freetype \
+    freetype-dev \
+    harfbuzz \
+    ca-certificates \
+    ttf-freefont \
+    font-noto \
+    font-noto-hebrew \
+    nodejs \
+    npm \
+    && rm -rf /var/cache/apk/*
+
+# Formy PDF feature: surface the alpine Chromium binary to the
+# BrowsershotPdfDriver via config('pdf.browsershot.chrome_path').
+ENV FORMY_PDF_CHROME_PATH=/usr/bin/chromium-browser
+
+# Formy PDF feature: spatie/browsershot's bundled `browser.cjs` requires
+# the `puppeteer` package to drive Chromium. We install it globally and
+# skip puppeteer's own Chromium download (we use the alpine one).
+ENV PUPPETEER_SKIP_DOWNLOAD=true
+RUN npm install -g puppeteer && npm cache clean --force
+
+# Formy: PECL extensions are pinned and installed from a checksummed tarball
+# rather than via `pecl install <name>`.
+#
+# Bare `pecl install` resolves the version through pecl.php.net's REST metadata
+# API on every build. That put a third-party registry on the critical path of
+# every production deploy: on 2026-08-03 it answered `Package "excimer" Version
+# "1.2.6" does not have REST dependency information available` and the deploy
+# died there — for an extension that only feeds optional profiling. It also
+# means two builds of the same commit can silently ship different extension
+# versions.
+#
+# Handing `pecl install` a local tarball skips channel discovery completely
+# (verified: both extensions compile and load with `docker run --network none`),
+# so the only remaining network call is a retried fetch of a static file. The
+# checksums below were verified against the upstream sources — the redis tarball
+# matches phpredis/phpredis at tag 6.3.0 (plus the bundled nemequ/liblzf), and
+# the excimer tarball matches wikimedia/mediawiki-php-excimer at tag 1.2.6.
+#
+# To upgrade: bump the version, then
+#   curl -fsSLO https://pecl.php.net/get/<pkg>-<version>.tgz && sha256sum <file>
+ARG PECL_REDIS_VERSION=6.3.0
+ARG PECL_REDIS_SHA256=0d5141f634bd1db6c1ddcda053d25ecf2c4fc1c395430d534fd3f8d51dd7f0b5
+# Formy: Excimer powers Sentry PHP profiling (sentry/sentry-laravel reads it
+# when SENTRY_PROFILES_SAMPLE_RATE > 0). Linux-only; safe to bake
+# unconditionally because our runtime is alpine.
+# https://docs.sentry.io/platforms/php/profiling/#installation
+ARG PECL_EXCIMER_VERSION=1.2.6
+ARG PECL_EXCIMER_SHA256=7b5fe1f68f2b1a62bd0394d4bf165eafe6b7ceb3fc20ab885e733d356db0d034
+
+# Install build dependencies and PHP extensions
+RUN apk add --no-cache --virtual .build-deps \
+    $PHPIZE_DEPS \
+    libzip-dev \
+    libpng-dev \
+    libjpeg-turbo-dev \
+    libwebp-dev \
+    postgresql-dev \
+    oniguruma-dev \
+    icu-dev \
+    && docker-php-ext-configure pgsql \
+    && docker-php-ext-configure gd --with-jpeg --with-webp \
+    && docker-php-ext-install -j$(nproc) \
+    pdo \
+    zip \
+    gd \
+    pgsql \
+    pdo_pgsql \
+    bcmath \
+    opcache \
+    && curl -fsSL --retry 5 --retry-delay 2 --retry-connrefused \
+    -o /tmp/redis.tgz "https://pecl.php.net/get/redis-${PECL_REDIS_VERSION}.tgz" \
+    && echo "${PECL_REDIS_SHA256}  /tmp/redis.tgz" | sha256sum -c - \
+    && curl -fsSL --retry 5 --retry-delay 2 --retry-connrefused \
+    -o /tmp/excimer.tgz "https://pecl.php.net/get/excimer-${PECL_EXCIMER_VERSION}.tgz" \
+    && echo "${PECL_EXCIMER_SHA256}  /tmp/excimer.tgz" | sha256sum -c - \
+    && pecl install /tmp/redis.tgz \
+    && docker-php-ext-enable redis \
+    && pecl install /tmp/excimer.tgz \
+    && docker-php-ext-enable excimer \
+    && rm -f /tmp/redis.tgz /tmp/excimer.tgz \
+    && apk del .build-deps
+
+# Keep worker signal support independent of the heavier image/PECL build.
+RUN apk add --no-cache --virtual .pcntl-build-deps $PHPIZE_DEPS \
+    && docker-php-ext-install -j$(nproc) pcntl \
+    && apk del .pcntl-build-deps
+
+# Formy: fail the build loudly if either pinned extension did not end up
+# loadable. Without this a future edit could drop one and the image would ship
+# with Redis-backed cache/queue silently falling back at runtime.
+# PCNTL is required for Laravel to enforce per-job timeouts in queue workers.
+RUN php -m | grep -qx redis && php -m | grep -qx excimer \
+    && php -r 'exit(function_exists("pcntl_alarm") && function_exists("pcntl_async_signals") ? 0 : 1);'
+
+# Formy AI import: the same for the document tools. GD built without a format
+# still loads, and a missing qpdf is only a log line, so neither would be
+# noticed until an import came back short or cost more than it should.
+RUN php -r 'exit(((imagetypes() & IMG_JPG) && (imagetypes() & IMG_WEBP) && (imagetypes() & IMG_PNG)) ? 0 : 1);' \
+    && qpdf --version >/dev/null
+
+# Formy: install Composer in the runtime image. See note above the apk
+# block — required so `ensure_dependencies` in the entrypoint can fix
+# stale vendor/ when composer.lock changes under a dev bind mount.
+COPY --from=composer:2 /usr/bin/composer /usr/local/bin/composer
+
+WORKDIR /usr/share/nginx/html/
+
+# Create storage directories
+RUN mkdir -p storage/framework/sessions \
+    storage/framework/views \
+    storage/framework/cache \
+    storage/logs \
+    storage/app/public \
+    bootstrap/cache \
+    && chown -R www-data:www-data storage bootstrap/cache \
+    && chmod -R 775 storage bootstrap/cache
+
+# Copy the entire application from the builder stage
+COPY --from=builder /app/ ./
+
+# Setup entrypoint
+COPY docker/php-fpm-entrypoint /usr/local/bin/opnform-entrypoint
+RUN chmod a+x /usr/local/bin/*
+
+# Keep release metadata after all RUN layers to preserve dependency caches.
+ARG APP_VERSION=unknown
+ENV APP_VERSION_DOCKER=$APP_VERSION
+
+ENTRYPOINT ["/usr/local/bin/opnform-entrypoint"]
+CMD ["php-fpm"]

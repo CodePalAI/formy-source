@@ -1,0 +1,70 @@
+{
+ "engine_version": "0.5.3.2",
+ "format": "docx",
+ "changed": true,
+ "skipped": [],
+ "qa": {
+  "grade": "yellow",
+  "checks": [
+   {
+    "id": "package",
+    "ok": true,
+    "detail": "every part parses",
+    "detail_he": "הקובץ תקין"
+   },
+   {
+    "id": "text",
+    "ok": true,
+    "detail": "every paragraph matches the plan",
+    "detail_he": "הטקסט תואם בדיוק את התוכנית",
+    "data": {
+     "problems": []
+    }
+   },
+   {
+    "id": "residual",
+    "ok": true,
+    "detail": "0 occurrences and 0 old logos left",
+    "detail_he": "לא נותרו מופעים של השם הישן או הלוגו הישן",
+    "data": {
+     "left": []
+    }
+   },
+   {
+    "id": "render",
+    "ok": true,
+    "detail": "1 -> 1 pages",
+    "detail_he": "מספר העמודים לא השתנה"
+   }
+  ],
+  "reasons_he": [
+   "השורה החדשה נוספה בתוך תיבת טקסט או תא בטבלה – כדאי לבדוק את המיקום"
+  ],
+  "reason_codes": [
+   "insert_in_frame"
+  ],
+  "notes_he": [],
+  "note_codes": []
+ },
+ "ops": [
+  {
+   "occurrence_id": "w-insert",
+   "rule_id": "w",
+   "type": "insert_line",
+   "page": null,
+   "part": "word/footer1.xml",
+   "parts": [
+    "word/footer1.xml"
+   ],
+   "placement": "footer_every_page",
+   "caution": "insert_in_frame",
+   "frames": [
+    "table_cell"
+   ],
+   "before": "",
+   "after": "ניתן לפנות אלינו גם בוואטסאפ: 050-0000000",
+   "method": "clone_paragraph",
+   "op_id": "44a6e1bd4d9f349f"
+  }
+ ]
+}

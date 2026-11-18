@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "path": "/blog/digital-signature-software-israel",
+  "inputs": {
+    "content": "2be3ffc15899",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/blog/digital-signature-software-israel.82561409b79c.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 41104,
+    "sourceType": "digitalCreation",
+    "alt": "השוואת מערכות חתימה בישראל. שבעה קריטריונים שנקבעו מראש, ומתי ספק אחר מתאים לכם יותר. מדריך בבלוג של Formy."
+  },
+  "figures": [
+    {
+      "id": "cover",
+      "alt": "השוואת מערכות חתימה בישראל. שבעה קריטריונים שנקבעו מראש, ומתי ספק אחר מתאים לכם יותר. מדריך בבלוג של Formy.",
+      "width": 1200,
+      "height": 630,
+      "sourceType": "digitalCreation",
+      "files": [
+        {
+          "src": "/img/figures/blog/digital-signature-software-israel-cover-480.597ec377ebc2.avif",
+          "type": "image/avif",
+          "width": 480,
+          "height": 252,
+          "bytes": 6078
+        },
+        {
+          "src": "/img/figures/blog/digital-signature-software-israel-cover-480.9af779ce20e7.webp",
+          "type": "image/webp",
+          "width": 480,
+          "height": 252,
+          "bytes": 9236
+        },
+        {
+          "src": "/img/figures/blog/digital-signature-software-israel-cover-800.6c7f55654792.avif",
+          "type": "image/avif",
+          "width": 800,
+          "height": 420,
+          "bytes": 9542
+        },
+        {
+          "src": "/img/figures/blog/digital-signature-software-israel-cover-800.7acc82860c00.webp",
+          "type": "image/webp",
+          "width": 800,
+          "height": 420,
+          "bytes": 16846
+        },
+        {
+          "src": "/img/figures/blog/digital-signature-software-israel-cover-1200.5e7637abb71c.avif",
+          "type": "image/avif",
+          "width": 1200,
+          "height": 630,
+          "bytes": 11354
+        },
+        {
+          "src": "/img/figures/blog/digital-signature-software-israel-cover-1200.0f7adb765617.webp",
+          "type": "image/webp",
+          "width": 1200,
+          "height": 630,
+          "bytes": 24722
+        }
+      ]
+    }
+  ]
+}

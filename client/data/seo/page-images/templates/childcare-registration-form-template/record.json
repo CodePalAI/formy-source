@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "path": "/templates/childcare-registration-form-template",
+  "inputs": {
+    "content": "d941072758c6",
+    "page": "f13dc470aac7",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/templates/childcare-registration-form-template.231188f6da49.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 69373,
+    "sourceType": "composite",
+    "alt": "טופס רישום לגן, למעון או לצהרון. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון."
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "בקשת רישום לגן, למעון או לצהרון, עם השדות שם הילד או הילדה, תאריך לידה, מועד התחלה מבוקש ועוד",
+      "caption": "כך נראה הטופס \"בקשת רישום לגן, למעון או לצהרון\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/childcare-registration-form-template-phone-390.7c26644b229a.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 16386
+        },
+        {
+          "src": "/img/figures/templates/childcare-registration-form-template-phone-390.eca3e8f7f12d.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 24152
+        },
+        {
+          "src": "/img/figures/templates/childcare-registration-form-template-phone-780.3a7ed4e08f77.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 24690
+        },
+        {
+          "src": "/img/figures/templates/childcare-registration-form-template-phone-780.b8a4dc5a9957.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 50534
+        }
+      ]
+    }
+  ]
+}

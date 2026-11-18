@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/changelog/2026-09",
+  "inputs": {
+    "content": "bebe1ce868c1",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/changelog/2026-09.c8c71be5c931.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 50514,
+    "sourceType": "composite",
+    "alt": "העדכונים בספטמבר 2026. חודש ביומן השינויים של Formy, עם צילום מסך של הסכם מתן שירותים לדוגמה שמוצג בתוך טופס, וקישור להורדת ה-PDF המקורי."
+  },
+  "figures": []
+}

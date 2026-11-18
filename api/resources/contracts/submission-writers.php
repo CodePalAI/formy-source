@@ -1,0 +1,345 @@
+<?php
+
+return [
+    'revision_persistence' => [
+        'kind' => 'persistence',
+        'boundary' => 'Loaded-model CAS, terminal generated identities, lossless JSON patches, and explicit related semantic changes. This is not authorization or a database SQL sandbox.',
+        'sources' => [
+            'api/app/Models/Forms/FormSubmission.php',
+            'api/app/Models/Forms/FormSubmissionBuilder.php',
+            'api/app/Service/Forms/Submissions/SubmissionRevision.php',
+            'api/app/Service/Forms/Submissions/SubmissionSemanticState.php',
+            'api/app/Service/Forms/Submissions/SubmissionJsonPreserver.php',
+            'api/database/migrations/2026_09_22_020000_add_submission_revision.php',
+        ],
+        'tests' => [
+            'api/tests/Feature/Forms/FormSubmissionRevisionTest.php',
+            'api/tests/Postgres/NativeSubmissionRevisionTest.php',
+        ],
+    ],
+    'native_answers' => [
+        'kind' => 'semantic',
+        'boundary' => 'Explicit canonical owner or verified public intent; original form/row bases; synchronous mutable targets and server-owned matching. Shared native validation; no numeric public target or queued rebase. A repeated public send names the response its earlier try stored only through its browser send key (public_send_keys), under the form lock and that response\'s own locks.',
+        'sources' => [
+            'api/app/Http/Controllers/Forms/PublicFormController.php',
+            'api/app/Http/Controllers/Forms/FormSubmissionController.php',
+            'api/app/Http/Requests/AnswerFormRequest.php',
+            'api/app/Jobs/Form/StoreFormSubmissionJob.php',
+            'api/app/Service/Forms/FormSubmissionProcessor.php',
+            'api/app/Service/Forms/Submissions/FormSubmissionOperations.php',
+            'api/app/Service/Forms/Submissions/SubmissionAnswerValidator.php',
+            'api/app/Service/Forms/Submissions/SubmissionTargetLock.php',
+        ],
+        'tests' => [
+            'api/tests/Feature/Forms/FormSubmissionBoundaryTest.php',
+            'api/tests/Feature/Forms/FormSubmissionProcessorTest.php',
+            'api/tests/Feature/Forms/RepeaterFieldMoveBoundaryTest.php',
+        ],
+    ],
+    'native_creators' => [
+        'kind' => 'semantic',
+        'boundary' => 'Native authorized external/signing and batch creation use an immutable reviewed form revision. Fill invitations are not response creation. Old versionless batches fail closed.',
+        'sources' => [
+            'api/app/Http/Controllers/BulkSendController.php',
+            'api/app/Http/Controllers/Integrations/External/CreateSigningRequestController.php',
+            'api/app/Services/BulkSend/BulkSendService.php',
+            'api/app/Models/BulkSend.php',
+            'api/app/Console/Commands/ReleaseScheduledBulkSends.php',
+            'api/database/migrations/2026_09_22_020200_add_bulk_send_form_revision.php',
+        ],
+        'tests' => [
+            'api/tests/Feature/BulkSend/BulkSendRevisionTest.php',
+            'api/tests/Feature/External/SigningRequestApiTest.php',
+        ],
+    ],
+    'signing_meaning' => [
+        'kind' => 'semantic',
+        'boundary' => 'Existing human/token authority, owner reviewed management, or named server maintenance; response before participants. Decisions, identity reassignment, expiry and evidence/routing changes advance the response revision, not replace signing-pass identity.',
+        'sources' => [
+            'api/app/Http/Controllers/Forms/ParticipantSigningController.php',
+            'api/app/Http/Controllers/Forms/SigningFlowManagementController.php',
+            'api/app/Services/Signing/SigningFlowService.php',
+            'api/app/Services/Signing/SigningChainEvidence.php',
+            'api/app/Services/Signing/SigningMaintenance.php',
+            'api/app/Service/Forms/Submissions/SigningFlowOperations.php',
+            'api/app/Service/Forms/Submissions/SubmissionSignatureMaintenance.php',
+            'api/app/Console/Commands/BackfillSignedSubmissions.php',
+            'api/app/Console/Commands/ProcessSigningReminders.php',
+        ],
+        'tests' => [
+            'api/tests/Feature/Signing/SigningParticipantConcurrencyTest.php',
+            'api/tests/Feature/Signing/SigningRevisionCycleTest.php',
+            'api/tests/Feature/Signing/SigningChainEvidenceTest.php',
+            'api/tests/Feature/Signing/SigningReminderTest.php',
+        ],
+    ],
+    'terminal_lifecycle' => [
+        'kind' => 'lifecycle',
+        'boundary' => 'Reviewed atomic native deletion or named retention/permanent-form cascade. Parent Workspace/User removal delegates through forms. Form trash/restore does not recreate response identities; other User/Workspace writes are not response writes.',
+        'sources' => [
+            'api/app/Service/Forms/DeleteFormSubmission.php',
+            'api/app/Service/Forms/SubmissionRetentionService.php',
+            'api/app/Models/Forms/Form.php',
+            'api/app/Models/Workspace.php',
+            'api/app/Models/User.php',
+        ],
+        'tests' => [
+            'api/tests/Feature/Forms/FormSubmissionBoundaryTest.php',
+            'api/tests/Feature/Submissions/SubmissionRetentionTest.php',
+            'api/tests/Feature/Forms/PermanentFormFileCleanupTest.php',
+            'api/tests/Feature/Workspaces/WorkspaceFileCleanupTest.php',
+        ],
+    ],
+    'derived_artifacts' => [
+        'kind' => 'operational',
+        'boundary' => 'Fresh locked native PDF/path, signed-artifact and seal persistence cannot save dirty rendered answers. Rendering is transient. Lazy public UUID assignment is null-to-generated only. No semantic exemption for unknown metadata.',
+        'sources' => [
+            'api/app/Jobs/Form/GenerateSubmissionPdfJob.php',
+            'api/app/Service/Forms/SubmissionArchiveWriter.php',
+            'api/app/Service/Forms/SubmissionExportWriter.php',
+            'api/app/Service/Forms/SubmissionUrlService.php',
+            'api/app/Services/Pdf/SubmissionPdfCache.php',
+            'api/app/Services/Pdf/SubmissionPdfRenderer.php',
+            'api/app/Services/Pdf/SignedPdfArtifact.php',
+            'api/app/Services/Signature/Seal/SignatureSealService.php',
+            'api/app/Services/Signing/SigningArchiveBuilder.php',
+        ],
+        'tests' => [
+            'api/tests/Feature/Pdf/SignedPdfArtifactTest.php',
+            'api/tests/Feature/Pdf/SignedPdfProjectionTest.php',
+            'api/tests/Feature/Signing/SigningArchiveTest.php',
+        ],
+    ],
+    'annual_report_signing' => [
+        'kind' => 'semantic',
+        'boundary' => 'Annual-report remote signing creates the single response of its own dedicated form through StoreFormSubmissionJob, only for a verified session with a recorded read confirmation; the server-recorded signing path is sealed into the evidence and never taken from input. The copies job only ensures and reads the authenticated signed-PDF artifact.',
+        'sources' => [
+            'api/app/Services/AnnualReport/AnnualReportSigning.php',
+            'api/app/Jobs/AnnualReport/DeliverAnnualReportCopiesJob.php',
+        ],
+        'tests' => [
+            'api/tests/Feature/AnnualReport/AnnualReportSigningTest.php',
+        ],
+    ],
+    'delivery_observations' => [
+        'kind' => 'operational',
+        'boundary' => 'Invitation/view/reminder/delivery observations do not rewrite answers, original decisions or recipient identity. Reviving eligibility belongs to the reviewed signing operation, not this exemption.',
+        'sources' => [
+            'api/app/Services/Signing/SigningNotifier.php',
+            'api/app/Services/Signing/ParticipantAccessResolver.php',
+            'api/app/Services/Messaging/DeliveryLedger.php',
+        ],
+        'tests' => [
+            'api/tests/Feature/Signing/SigningFlowManagementTest.php',
+            'api/tests/Feature/Signing/SigningReminderTest.php',
+        ],
+    ],
+    'native_manual_reminder_publication' => [
+        'kind' => 'operational',
+        'boundary' => 'Native manual reminders use complete SubmissionQuota admission and actual post-return one-shot publication. Historical factual settlement updates only matching recipient delivery metadata and the original attempt charge. This entry does not qualify other signing writers, provider networks, deployed recovery or MCP SubmissionQuota support.',
+        'sources' => [
+            'api/app/Services/Signing/SigningReminderAttempt.php',
+            'api/app/Services/Signing/SigningReminderPublisher.php',
+        ],
+        'tests' => [
+            'api/tests/Postgres/NativeSigningReminderPreparationTest.php',
+            'api/tests/Postgres/NativeSigningReminderPublicationTest.php',
+        ],
+    ],
+    'file_erasure' => [
+        'kind' => 'lifecycle',
+        'boundary' => 'Existing file registry and deletion intents retain exact server-owned paths; bounded evidence-prefix cleanup checks response absence. Inventory-backed erasure binds generation and exact facts before local storage, and does not credit legacy accounting.',
+        'sources' => [
+            'api/app/Jobs/Form/DeletePendingSubmissionFile.php',
+            'api/app/Service/Forms/StageFormSubmissionFileDeletions.php',
+            'api/app/Service/Forms/SubmissionFileRegistryService.php',
+            'api/app/Models/Forms/FormSubmissionFileDeletion.php',
+            'api/app/Service/Forms/SubmissionFileDeletionKind.php',
+            'api/app/Listeners/Forms/DeleteFormSubmissionFiles.php',
+            'api/app/Listeners/Forms/TrackFormSubmissionFiles.php',
+            'api/app/Listeners/Forms/TrackOriginalFormSubmissionFiles.php',
+        ],
+        'tests' => [
+            'api/tests/Feature/Submissions/SubmissionEvidenceErasureTest.php',
+            'api/tests/Feature/Forms/PermanentFormFileCleanupTest.php',
+        ],
+    ],
+    'upload_preparation_not_qualified' => [
+        'kind' => 'storage-gated',
+        'boundary' => 'Existing upload/native consumers remain on their legacy paths. The disabled standalone local component is separately qualified; caller/source/reference/publication migration, complete root consumption and remote cleanup fencing remain release gates.',
+        'sources' => [
+            'api/app/Http/Controllers/Content/FileUploadController.php',
+            'api/app/Http/Requests/FormUploadRequest.php',
+            'api/app/Service/Storage/TemporaryUploadService.php',
+            'api/app/Service/Storage/WorkspaceStorageService.php',
+            'api/app/Rules/StorageFile.php',
+        ],
+        'tests' => ['api/tests/Feature/Forms/ScopedFileUploadTest.php'],
+    ],
+    'local_file_component_without_consumer_cutover' => [
+        'kind' => 'storage-gated',
+        'boundary' => 'Disabled standalone local staging/adoption/accounting. Genuine SubmissionQuota roots and original CAS; sorted POSIX stripes precede roots and the durable global/budget/inventory/response suffix. No native caller, public/signing ceremony, MCP producer or publication cutover is inferred.',
+        'sources' => [
+            'api/app/Service/Forms/Submissions/Files/SubmissionFileStaging.php',
+            'api/app/Service/Forms/Submissions/Files/SubmissionFileAdoption.php',
+            'api/app/Service/Forms/Submissions/Files/SubmissionFileAuthorizer.php',
+            'api/app/Service/Forms/Submissions/Files/SubmissionFileErasure.php',
+            'api/app/Service/Forms/Submissions/Files/SubmissionFileAccounting.php',
+            'api/app/Service/Forms/Submissions/Files/SubmissionFileBudgetSession.php',
+            'api/app/Service/Forms/Submissions/Files/PublicSubmissionFileAuthority.php',
+            'api/app/Models/Forms/SubmissionFileObject.php',
+            'api/database/migrations/2026_09_22_030000_create_submission_file_inventory.php',
+        ],
+        'tests' => [
+            'api/tests/Feature/Forms/Submissions/SubmissionFileStagingTest.php',
+            'api/tests/Feature/Forms/Submissions/SubmissionFileSourcesTest.php',
+            'api/tests/Postgres/NativeSubmissionFilesTest.php',
+        ],
+    ],
+    'linked_records_not_answers' => [
+        'kind' => 'linked-record',
+        'boundary' => 'These sources read responses but persist contacts, provider/delivery/fiscal ledgers, subscriptions, artifacts, integration configuration or CRM write-back plans (the Fireberry return). Their writes are not response revisions and their effects are not automatically safe MCP answer mutations.',
+        'sources' => [
+            'api/app/Http/Controllers/CashCow/CashCowAppActivityController.php',
+            'api/app/Http/Controllers/ContactController.php',
+            'api/app/Integrations/External/AutomationWebhookSubscription.php',
+            'api/app/Integrations/Google/Sheets/SpreadsheetManager.php',
+            'api/app/Integrations/Handlers/SmsIntegration.php',
+            'api/app/Jobs/Integrations/DeliverWebhookJob.php',
+            'api/app/Listeners/Forms/IssueMorningDocuments.php',
+            'api/app/Models/Integration/DriveSubmissionDelivery.php',
+            'api/app/Models/Integration/SheetsSubmissionDelivery.php',
+            'api/app/Models/Morning/MorningDocumentIssuance.php',
+            'api/app/Service/CashCow/CashCowDispatcher.php',
+            'api/app/Service/Email/Recovery/ManualRecoverySender.php',
+            'api/app/Service/Fireberry/Returns/ReturnBuilder.php',
+            'api/app/Service/Integrations/Drive/DriveDeliveryRegistrar.php',
+            'api/app/Service/Integrations/Sheets/SheetsDeliveryResumer.php',
+            'api/app/Service/Mcp/Artifacts/ArtifactMaintenance.php',
+        ],
+        'tests' => ['api/tests/Unit/Service/Mcp/OperationCoverageTest.php', 'api/tests/Feature/Fireberry/FireberrySendFlowTest.php'],
+    ],
+    'payment_records' => [
+        'kind' => 'linked-record',
+        'boundary' => 'Payments in forms read the stored response and persist only its payment, payment attempts and the delivery intents held back until it is paid. The obligation is written inside the native store transaction; completion claims the payment row once and replays the held FormSubmitted tail from the stored response. Neither rewrites answers, status or the response revision.',
+        'sources' => [
+            'api/app/Service/Payments/PaymentObligations.php',
+            'api/app/Service/Payments/SubmissionCompletion.php',
+        ],
+        'tests' => [
+            'api/tests/Feature/Payments/PaymentSubmitFlowTest.php',
+            'api/tests/Feature/Payments/SubmissionCompletionParityTest.php',
+            'api/tests/Feature/Payments/PaymentVerifierTest.php',
+        ],
+    ],
+    'protected_evidence_records' => [
+        'kind' => 'linked-record',
+        'boundary' => 'Protected signing evidence reads the response and persists only evidence requests, staged objects, outbox messages, copy deliveries and legacy inventory snapshots. It never rewrites answers or the response revision. Capture runs inside the native store transaction, and a response with protected evidence is locked against owner, public-edit and matching-record writes.',
+        'sources' => [
+            'api/app/Http/Controllers/Evidence/SubmissionEvidenceController.php',
+            'api/app/Models/Evidence/EvidenceRequest.php',
+            'api/app/Services/Evidence/Capture/ProtectedCapture.php',
+            'api/app/Services/Evidence/Legacy/LegacyInventoryBuilder.php',
+        ],
+        'tests' => [
+            'api/tests/Feature/Evidence/Capture/ProtectedEvidenceHttpTest.php',
+            'api/tests/Feature/Evidence/Capture/ProtectedResponseLockTest.php',
+            'api/tests/Feature/Evidence/Admission/ProtectedEvidenceShowAndUpdateTest.php',
+            'api/tests/Feature/Evidence/Legacy/LegacyInventoryTest.php',
+        ],
+    ],
+    'public_send_keys' => [
+        'kind' => 'linked-record',
+        'boundary' => 'A public send key records which response a browser-named send stored, the highest try seen, and the response revisions the send was made on and left behind; it is written inside the native store transaction under the form lock and pruned after seven days. It never writes an answer, a status or a response revision: a repeated try either replaces answers through StoreFormSubmissionJob\'s public path, where its respondent could still change them, or is answered with the stored response unchanged.',
+        'sources' => [
+            'api/app/Models/Forms/FormSubmissionSendKey.php',
+            'api/app/Service/Forms/Submissions/PublicSendKey.php',
+            'api/app/Console/Commands/PruneSubmissionSendKeys.php',
+            'api/database/migrations/2026_10_30_120000_create_form_submission_send_keys_table.php',
+        ],
+        'tests' => [
+            'api/tests/Feature/Forms/PublicSendKeyTest.php',
+        ],
+    ],
+    'resume_links' => [
+        'kind' => 'linked-record',
+        'boundary' => 'A "continue later" link records which partial response it reopens, the page the respondent was on, its expiry, when it was opened and why it was revoked; only a hash of its key is stored. It never writes an answer, a status or a response revision: the draft\'s answers are stored only through StoreFormSubmissionJob\'s public partial path, a draft that was sent closes its links, and abandoned drafts are deleted only through DeleteFormSubmission.',
+        'sources' => [
+            'api/app/Http/Controllers/Forms/ResumeLinkController.php',
+            'api/app/Service/Forms/SaveForLater/ResumeLinks.php',
+            'api/app/Models/Forms/FormResumeLink.php',
+            'api/app/Console/Commands/PurgeResumeLinks.php',
+            'api/database/migrations/2026_11_10_130100_create_form_resume_links_table.php',
+        ],
+        'tests' => [
+            'api/tests/Feature/Forms/SaveForLaterTest.php',
+        ],
+    ],
+    'batch_fill_list' => [
+        'kind' => 'linked-record',
+        'boundary' => 'The batch fill list reads each row\'s last response through its run items (a join on form_submissions) and persists only the saved list and its rows. A run creates responses through StoreFormSubmissionJob\'s owner path, never through this source, which never writes an answer or a response revision.',
+        'sources' => [
+            'api/app/Services/BatchFill/BatchFillListService.php',
+        ],
+        'tests' => [
+            'api/tests/Feature/BatchFill/BatchFillListTest.php',
+            'api/tests/Feature/BatchFill/BatchFillRunTest.php',
+        ],
+    ],
+    'readers_and_other_model_writes' => [
+        'kind' => 'projection',
+        'boundary' => 'Response reads/aggregates coexist with form settings, traffic counters, summary cache and plan/account operations. No response answer persistence or MCP mutation authority is inferred from the conservative source match.',
+        'sources' => [
+            'api/app/Http/Controllers/Forms/FormController.php',
+            'api/app/Http/Controllers/Forms/FormStatsController.php',
+            'api/app/Http/Controllers/Forms/MvpDashboardFormController.php',
+            'api/app/Service/Forms/FormSummaryService.php',
+            'api/app/Service/Plans/PlanPolicy.php',
+        ],
+        'tests' => ['api/tests/Feature/Forms/FormStatTest.php'],
+    ],
+    'enterprise_fair_use_counts' => [
+        'kind' => 'projection',
+        'boundary' => 'An enterprise contract\'s responses are counted per calendar month, for the fair-use alert to Formy staff and for the quarterly report; nothing is blocked. The writes in these sources are to enterprise alerts, reports, their files and mail, never to a response or participant row. No response persistence or MCP mutation authority.',
+        'sources' => [
+            'api/app/Service/Enterprise/EnterpriseAlerts.php',
+            'api/app/Service/Enterprise/EnterpriseQuarterlyReports.php',
+        ],
+        'tests' => [
+            'api/tests/Feature/Enterprise/EnterpriseAlertsTest.php',
+            'api/tests/Feature/Enterprise/EnterpriseQuarterlyReportsTest.php',
+        ],
+    ],
+    'staff_only' => [
+        'kind' => 'excluded',
+        'boundary' => 'Backoffice sources combine response analytics/audit reads with staff-owned operations. They are explicitly excluded from customer MCP tools; customer deletion still uses the named native cascade.',
+        'sources' => [
+            'api/app/Http/Controllers/Admin/Backoffice/AuditLogController.php',
+            'api/app/Http/Controllers/Admin/Backoffice/FormController.php',
+            'api/app/Http/Controllers/Admin/Backoffice/UserController.php',
+        ],
+        'tests' => ['api/tests/Unit/Service/Mcp/OperationCoverageTest.php'],
+    ],
+    'controlled_fixtures_and_history' => [
+        'kind' => 'fixture',
+        'boundary' => 'Explicit isolated fixture/reset or immutable historical migration sources, not runtime authority. E2E reset deletes through permanent form cascades; historical UUID backfill is not a new revision history.',
+        'sources' => [
+            'api/database/seeders/E2ETestSeeder.php',
+            'api/database/migrations/2026_06_20_000000_backfill_public_id_on_form_submissions_table.php',
+            'scripts/email-workbench-fixtures.php',
+        ],
+        'tests' => ['api/tests/Feature/Forms/FormSubmissionRevisionTest.php'],
+    ],
+    'non_response_metadata' => [
+        'kind' => 'excluded',
+        'boundary' => 'Matched by the writer scan on decoded-payload mutation, but neither source persists a response row. The completion envelope validates an immutable decoded snapshot (a stdClass, not a model); the document template owns original-PDF source metadata and storage. Neither touches FormSubmission or FormSubmissionParticipant.',
+        'sources' => [
+            'api/app/Service/Forms/Submissions/Completion/CompletionEnvelope.php',
+            'api/app/Services/Pdf/FormDocumentTemplate.php',
+        ],
+        'tests' => [
+            'api/tests/Feature/Forms/Submissions/CompletionReleaseFailureTest.php',
+            'api/tests/Feature/Pdf/DocumentSigningTest.php',
+        ],
+    ],
+];

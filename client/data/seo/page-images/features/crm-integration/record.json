@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/features/crm-integration",
+  "inputs": {
+    "content": "683eb4913713",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/features/crm-integration.17f947629a09.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 58882,
+    "sourceType": "composite",
+    "alt": "מעבירים פניות ל-CRM דרך Make או Webhook. יכולת של Formy, עם צילום מסך של הגדרת Webhook שמעביר כל תגובה לכתובת ב-CRM, עם ניסיונות חוזרים במשך 24 שעות."
+  },
+  "figures": []
+}

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>הסדנה של נועה · חנות לדוגמה</title>
+  <style>
+    /* A stand-in CashCow storefront for trying the Formy loader locally. The
+       theme variables are the ones real CashCow themes set. */
+    :root { --brand-primary: #b4532a; --brand-primary-contrast: #fff; --font-family-base: "Assistant", system-ui, sans-serif; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: var(--font-family-base); color: #2b2b2b; background: #fbf8f4; }
+    header { display: flex; align-items: center; gap: 24px; padding: 16px 24px; background: #fff; border-bottom: 1px solid #eadfd3; }
+    header strong { font-size: 20px; color: var(--brand-primary); }
+    nav { display: flex; gap: 16px; font-size: 15px; }
+    nav a { color: inherit; }
+    nav a[aria-current="page"] { font-weight: 700; }
+    main, #content { max-width: 960px; margin: 0 auto; padding: 32px 24px 96px; }
+    .product { display: grid; gap: 32px; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .photo { aspect-ratio: 1; border-radius: 12px; background: linear-gradient(135deg, #e9d6c3, #c98f6b); }
+    .product-description { line-height: 1.7; }
+    .price { font-size: 24px; font-weight: 700; }
+    .buy { display: inline-block; padding: 12px 28px; border-radius: 8px; background: var(--brand-primary); color: var(--brand-primary-contrast); border: 0; font: inherit; font-size: 16px; }
+    .order-completed { background: #fff; border-radius: 12px; padding: 32px; }
+    @media (max-width: 640px) { .product { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <strong>הסדנה של נועה</strong>
+    <nav aria-label="עמודי החנות">
+      <a href="?page=home" data-page="home">דף הבית</a>
+      <a href="?page=product" data-page="product">עמוד מוצר</a>
+      <a href="?page=thanks" data-page="thanks">עמוד תודה</a>
+    </nav>
+  </header>
+  <main id="content"></main>
+  <script>
+    (function () {
+      var params = new URLSearchParams(location.search)
+      var page = params.get('page') || 'home'
+      var content = document.getElementById('content')
+
+      document.querySelectorAll('[data-page]').forEach(function (link) {
+        var url = new URL(link.href)
+        params.forEach(function (value, key) { if (key !== 'page') url.searchParams.set(key, value) })
+        link.href = url.toString()
+        if (link.getAttribute('data-page') === page) link.setAttribute('aria-current', 'page')
+      })
+
+      // The globals CashCow's storefront exposes and the loader reads.
+      window.store_id = Number(params.get('store') || 424242)
+      window.cc_page_info = { is_homepage: page === 'home' }
+
+      if (page === 'product') {
+        window.cc_type = 'product'
+        window.cc_oid = Number(params.get('product') || 5101)
+        content.innerHTML = '<div class="product"><div class="photo" role="img" aria-label="תמונת המוצר"></div><div>'
+          + '<h1>סדנת קרמיקה למתחילים</h1><p class="price">₪189</p>'
+          + '<div class="product-description"><p>שלושה מפגשים של עבודה על האובניים, חומרים ושריפה כלולים.</p></div>'
+          + '<button class="buy" type="button">הוספה לסל</button></div></div>'
+      } else if (page === 'thanks') {
+        content.innerHTML = '<div class="order-completed"><h1>תודה, ההזמנה התקבלה!</h1><p>מספר ההזמנה: <bdi dir="ltr">90231</bdi></p></div>'
+          + '<script type="application/json" id="order_data">' + JSON.stringify({
+            id: 90231, total: 189, email: 'dana@example.test', first_name: 'דנה', last_name: 'כהן', phone: '0522345678',
+            products: [{ id: 5101, name: 'סדנת קרמיקה למתחילים', qty: 1 }],
+          }) + '<\/script>'
+      } else {
+        content.innerHTML = '<h1>ברוכים הבאים לסדנה</h1><p>סדנאות קרמיקה בתל אביב, לקבוצות קטנות.</p>'
+      }
+
+      // The store_loaded snippet, pointed at the local stack.
+      var app = (params.get('app') || '').replace(/\/$/, '')
+      if (!app) {
+        content.insertAdjacentHTML('afterbegin', '<p>חסר <code>?app=</code>. הריצו <code>scripts/cashcow-dev.sh</code>.</p>')
+        return
+      }
+      var loader = document.createElement('script')
+      loader.async = true
+      loader.src = app + '/widgets/cashcow.js'
+      if (params.get('api')) loader.setAttribute('data-api', params.get('api'))
+      document.body.appendChild(loader)
+    })()
+  </script>
+</body>
+</html>

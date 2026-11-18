@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "path": "/solutions/real-estate-forms",
+  "inputs": {
+    "content": "5b350b80f624",
+    "renderer": "f1e1d5e72ee9",
+    "fan": "d5c8a019b68c",
+    "hero": "b3d1376bab38"
+  },
+  "card": {
+    "src": "/img/og/solutions/real-estate-forms.61692d3ac7ff.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 90183,
+    "sourceType": "composite",
+    "alt": "מהפנייה לנכס ועד פרוטוקול המסירה. פתרון של Formy, עם שלוש תבניות בטלפון: \"חוזה שכירות\", \"פנייה לשכירת דירה\" ו\"בדיקת מצב נכס\".",
+    "previous": [
+      {
+        "src": "/img/og/solutions/real-estate-forms.adc02f4e81c3.jpg",
+        "bytes": 91145,
+        "until": "2027-05-11"
+      },
+      {
+        "src": "/img/og/solutions/real-estate-forms.8683bbf5ef4f.jpg",
+        "bytes": 92396,
+        "until": "2027-05-11"
+      }
+    ]
+  },
+  "figures": [
+    {
+      "id": "hero",
+      "alt": "שלוש תבניות של Formy בטלפון: \"חוזה שכירות\", \"פנייה לשכירת דירה\" ו\"בדיקת מצב נכס\"",
+      "caption": "כך נראות בטלפון התבניות האלה, עוד לפני שתשנו בהן משהו.",
+      "width": 1200,
+      "height": 900,
+      "sourceType": "composite",
+      "files": [
+        {
+          "src": "/img/figures/solutions/real-estate-forms-hero-800.4d7a82e863ba.avif",
+          "type": "image/avif",
+          "width": 800,
+          "height": 600,
+          "bytes": 28029
+        },
+        {
+          "src": "/img/figures/solutions/real-estate-forms-hero-800.4a87c961be13.webp",
+          "type": "image/webp",
+          "width": 800,
+          "height": 600,
+          "bytes": 40894
+        },
+        {
+          "src": "/img/figures/solutions/real-estate-forms-hero-1200.6f16d3bd0b4b.avif",
+          "type": "image/avif",
+          "width": 1200,
+          "height": 900,
+          "bytes": 47159
+        },
+        {
+          "src": "/img/figures/solutions/real-estate-forms-hero-1200.3c1e7f787eab.webp",
+          "type": "image/webp",
+          "width": 1200,
+          "height": 900,
+          "bytes": 69742
+        }
+      ]
+    }
+  ]
+}

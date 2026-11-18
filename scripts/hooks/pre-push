@@ -1,0 +1,352 @@
+#!/usr/bin/env bash
+#
+# Formy pre-push hook. Two checks, in this order.
+#
+# A. Main gate. deploy-prod.yml runs the whole formy-ci.yml suite on GitHub
+#    Actions for a push to main unless its tip commit carries a
+#    `Formy-Preflight: <tree>` trailer naming the tip's own tree, which
+#    `scripts/preflight.sh --push` adds after running that suite on this
+#    machine. A push to main is refused unless each main update is:
+#      - attested: the trailer names the tip's tree and this machine holds
+#        preflight's pass stamp for it (`scripts/preflight.sh --check`);
+#      - documentation only (docs/**, *.prompt.md), which deploy-prod neither
+#        tests nor deploys; or
+#      - sent to cloud CI on purpose: FORMY_CLOUD_CI=1 while preflight has
+#        recorded that this machine cannot run the suite
+#        (`scripts/preflight.sh --env-blocked`), FORMY_CLOUD_CI=user when
+#        the user explicitly asked for cloud CI, or FORMY_CLOUD_CI=release
+#        from the release driver of a machine whose releases are
+#        orchestrated, for a release a local preflight would hold up
+#        (AGENTS.md, "Pushing to main"). deploy-prod reads only trailers, so
+#        none of them is accepted while a trailer this machine never
+#        verified would still make it skip cloud CI: one naming its own
+#        commit's tree, on the tip or behind it past documentation-only
+#        commits.
+#    On a machine whose releases are orchestrated (scripts/preflight.sh
+#    --policy), any update to main, however made, also needs the release
+#    orchestrator's live GO for its exact tree (scripts/preflight.sh
+#    --approved), and main is never deleted.
+#
+# B. PATCHES.md guard, for any push that is not entirely attested main
+#    updates (preflight ran check-patches.sh on an attested tree, and its
+#    --push adds any allowlist commit before verifying):
+#   1. Runs `scripts/check-patches.sh`.
+#   2. If clean, allows the push through.
+#   3. If unallowlisted upstream edits exist:
+#        a. `scripts/auto-allowlist-patches.sh` appends a heuristic
+#           "Seam: <title>" section to PATCHES.md (rationale optionally
+#           drafted by `gh copilot` when FORMY_HOOK_USE_COPILOT=1) and
+#           commits it on HEAD as `chore(patches): auto-allowlist <title>`,
+#        b. Re-sends *the refspecs git was about to push* (read from stdin,
+#           with the HEAD-tipped one advanced to include the chore commit)
+#           via `git push --no-verify` to the same remote,
+#        c. Exits 1 to abort the outer `git push`. Its refspec is now
+#           stale (HEAD moved). The inner push has already delivered
+#           the work to the remote, so the non-zero exit is benign and
+#           clearly explained in the printed message.
+#
+# Net flow of B from the user's perspective: a single `git push` succeeds in
+# delivering both their changes and the PATCHES.md update, with one
+# extra commit on the branch recorded as
+# `chore(patches): auto-allowlist <title>`.
+#
+# Cloud CI:  scripts/preflight.sh --push        (falls back to cloud CI itself when it cannot run here)
+#            FORMY_CLOUD_CI=1 git push          (only while preflight records that it cannot run here)
+#            FORMY_CLOUD_CI=user git push       (only when the user asked for cloud CI)
+#            FORMY_CLOUD_CI=release git push    (only the release driver, where releases are orchestrated)
+# Bypass B:  FORMY_SKIP_PATCH_HOOK=1 git push   (A still applies)
+# Copilot:   FORMY_HOOK_USE_COPILOT=1 git push  (requires `gh copilot`)
+#
+# Git pre-push protocol: argv = <remote-name> <remote-url>; stdin = lines
+# of "<local-ref> <local-sha> <remote-ref> <remote-sha>". stdin is the only
+# place the destination is knowable — `git push origin HEAD:main` from a
+# feature branch must land on main, not on the feature branch — so the inner
+# push mirrors those refspecs instead of guessing from HEAD.
+#
+set -euo pipefail
+
+# Drain stdin before anything else runs: check-patches.sh and friends would
+# otherwise consume the refspec lines and leave nothing to mirror.
+pushed_refs="$(cat || true)"
+
+remote_name="${1:-origin}"
+
+ROOT_DIR="$(git rev-parse --show-toplevel)"
+cd "$ROOT_DIR"
+
+# --- A. Main gate ------------------------------------------------------------
+
+say() { printf '[formy/pre-push] %s\n' "$*"; }
+
+# deploy-prod.yml's `changes` rule: a push that changes only documentation
+# does not deploy, so it runs no CI either.
+docs_only_update() {
+  local before="$1" after="$2" changed path
+  case "$before" in *[!0]*) ;; *) return 1 ;; esac
+  git cat-file -e "$before^{commit}" 2>/dev/null || return 1
+  changed="$(git diff --no-renames --name-only "$before" "$after")" || return 1
+  [ -n "$changed" ] || return 1
+  while IFS= read -r path; do
+    case "$path" in
+      docs/* | *.prompt.md) ;;
+      *) return 1 ;;
+    esac
+  done <<EOF
+$changed
+EOF
+}
+
+# Prints why <sha> is not attested; prints nothing when it is.
+attestation_problem() {
+  local sha="$1" tree trailer
+  tree="$(git rev-parse "$sha^{tree}")"
+  trailer="$(git log -1 --format='%(trailers:key=Formy-Preflight,valueonly)' "$sha" | awk 'NF { v = $1 } END { print v }')"
+  if [ -z "$trailer" ]; then
+    echo "the commit has no Formy-Preflight trailer"
+  elif [ "$trailer" != "$tree" ]; then
+    echo "its Formy-Preflight trailer names tree ${trailer:0:12}, not its own tree ${tree:0:12}: the commit changed after preflight"
+  elif [ ! -f scripts/preflight.sh ] || ! bash scripts/preflight.sh --check "$sha" >/dev/null 2>&1 </dev/null; then
+    echo "this machine holds no preflight pass stamp for its tree ${tree:0:12}"
+  fi
+}
+
+# deploy-prod.yml's cloud_ci rule, which reads trailers and nothing else, so
+# FORMY_CLOUD_CI cannot overrule it. From <sha> back through
+# documentation-only commits, up to 50, it skips cloud CI at the first commit
+# whose Formy-Preflight trailer names its own tree. Prints that commit.
+ci_skipping_commit() {
+  local commit="$1" parent trailer hops=0 path
+  while [ "$hops" -lt 50 ]; do
+    trailer="$(git log -1 --format='%(trailers:key=Formy-Preflight,valueonly)' "$commit" | awk 'NF { v = $1 } END { print v }')"
+    if [ -n "$trailer" ] && [ "$trailer" = "$(git rev-parse "$commit^{tree}")" ]; then
+      printf '%s\n' "$commit"
+      return 0
+    fi
+    parent="$(git rev-parse --verify --quiet "$commit^1")" || return 1
+    while IFS= read -r path; do
+      case "$path" in
+        '' | docs/* | *.prompt.md) ;;
+        *) return 1 ;;
+      esac
+    done <<EOF
+$(git diff --no-renames --name-only "$parent" "$commit")
+EOF
+    commit="$parent"
+    hops=$((hops + 1))
+  done
+  return 1
+}
+
+all_attested=1
+while read -r _local_ref local_sha remote_ref remote_sha; do
+  [ -n "${remote_ref:-}" ] || continue
+  # On a machine whose releases are orchestrated (scripts/preflight.sh
+  # --policy), main moves only for the tree the release orchestrator approved,
+  # however the push is made.
+  if [ "$remote_ref" = refs/heads/main ] && [ -f scripts/preflight.sh ] \
+    && ! approval="$(bash scripts/preflight.sh --approved "$local_sha" 2>&1 </dev/null)"; then
+    say "BLOCKED: not pushing $(git rev-parse --short "$local_sha" 2>/dev/null || echo "$local_sha") to main."
+    printf '%s\n' "$approval" | sed 's/^\[preflight\] /[formy\/pre-push] /'
+    exit 1
+  fi
+  case "$remote_ref:$local_sha" in
+    refs/heads/main:*[!0]*) ;;
+    *)
+      # Another branch, or deleting main: not this gate's business.
+      all_attested=0
+      continue
+      ;;
+  esac
+  if docs_only_update "$remote_sha" "$local_sha"; then
+    all_attested=0
+    continue
+  fi
+  case "${FORMY_CLOUD_CI:-}" in
+    user | 1 | release)
+      # The release orchestrator's own choice of cloud CI. Where releases are
+      # orchestrated, the GO above already holds this push to the tree it
+      # approved; anywhere else there is no orchestrator to choose it.
+      if [ "$FORMY_CLOUD_CI" = release ] && ! bash scripts/preflight.sh --policy >/dev/null 2>&1 </dev/null; then
+        say "BLOCKED: not pushing $(git rev-parse --short "$local_sha") to main with FORMY_CLOUD_CI=release: that is for the"
+        say "release driver of a machine whose releases are orchestrated, and this machine's are not."
+        echo
+        say "Instead of git push, run:"
+        say "    scripts/preflight.sh --push"
+        say "Only if the user explicitly asked for cloud CI on this push:"
+        say "    FORMY_CLOUD_CI=user git push ${remote_name} HEAD:main"
+        exit 1
+      fi
+      if [ "$FORMY_CLOUD_CI" = 1 ] && ! blocked="$(bash scripts/preflight.sh --env-blocked 2>/dev/null </dev/null)"; then
+        say "BLOCKED: not pushing $(git rev-parse --short "$local_sha") to main with FORMY_CLOUD_CI=1: that is for a"
+        say "machine that cannot run the suite, and preflight has not recorded that this one cannot."
+        echo
+        say "Instead of git push, run:"
+        say "    scripts/preflight.sh --push"
+        say "It verifies the commit here, or records why this machine cannot and pushes for cloud"
+        say "CI itself. Only if the user explicitly asked for cloud CI on this push:"
+        say "    FORMY_CLOUD_CI=user git push ${remote_name} HEAD:main"
+        exit 1
+      fi
+      if skipping="$(ci_skipping_commit "$local_sha")"; then
+        problem="$(attestation_problem "$skipping")"
+        if [ -n "$problem" ]; then
+          if [ "$skipping" = "$local_sha" ]; then
+            say "BLOCKED: not pushing $(git rev-parse --short "$local_sha") to main: its Formy-Preflight trailer names its own tree,"
+          else
+            say "BLOCKED: not pushing $(git rev-parse --short "$local_sha") to main: $(git rev-parse --short "$skipping") behind it, past only documentation"
+            say "commits, has a Formy-Preflight trailer naming its own tree,"
+          fi
+          say "so deploy-prod.yml would skip cloud CI for this push, but $problem."
+          echo
+          say "Only scripts/preflight.sh writes that trailer. Run scripts/preflight.sh --push, which"
+          say "verifies the commit here or, if this machine cannot, drops the trailer and pushes for"
+          say "cloud CI; or recommit $(git rev-parse --short "$skipping") without the trailer and push again."
+          exit 1
+        fi
+        all_attested=0
+        say "FORMY_CLOUD_CI=$FORMY_CLOUD_CI: $(git rev-parse --short "$skipping") already passed preflight on this machine, so deploy-prod.yml"
+        say "skips cloud CI for this push."
+        if [ "$FORMY_CLOUD_CI" = user ]; then
+          say "To run the suite on GitHub Actions anyway, after the push:"
+          say "    env -u GH_TOKEN gh workflow run formy-ci.yml --repo CodePalAI/formy --ref main"
+        fi
+        continue
+      fi
+      all_attested=0
+      case "$FORMY_CLOUD_CI" in
+        1) say "FORMY_CLOUD_CI=1: ${blocked#\[preflight\] }." ;;
+        release) say "FORMY_CLOUD_CI=release: the release orchestrator sent this release to cloud CI, as a local preflight would hold it up." ;;
+        *) say "FORMY_CLOUD_CI=user: at the user's request, cloud CI for this push." ;;
+      esac
+      say "deploy-prod.yml will run the whole CI suite on GitHub Actions for $(git rev-parse --short "$local_sha")."
+      continue
+      ;;
+  esac
+  problem="$(attestation_problem "$local_sha")"
+  [ -n "$problem" ] || continue
+  say "BLOCKED: not pushing $(git rev-parse --short "$local_sha") to main: $problem."
+  echo
+  say "Ship to main with scripts/preflight.sh, which runs formy-ci.yml's suite on this"
+  say "machine and marks the commit so deploy-prod.yml does not run it again on GitHub"
+  say "Actions, the largest line of the Actions bill. Instead of git push, run:"
+  say "    scripts/preflight.sh --push"
+  say "If this machine cannot run the suite, that command records why and pushes for"
+  say "cloud CI itself. FORMY_CLOUD_CI=1 git push is accepted only after such a record."
+  exit 1
+done <<REFS
+$pushed_refs
+REFS
+
+# --- B. PATCHES.md guard -----------------------------------------------------
+
+if [ "${FORMY_SKIP_PATCH_HOOK:-0}" = "1" ]; then
+  exit 0
+fi
+
+if [ "$all_attested" = "1" ] && [ -n "$pushed_refs" ]; then
+  exit 0
+fi
+
+if [ ! -x scripts/check-patches.sh ] || [ ! -x scripts/allowlist-patch.sh ] || [ ! -f scripts/auto-allowlist-patches.sh ]; then
+  # Repo not in a state where the guard can run; let the push proceed and
+  # rely on CI rather than blocking.
+  exit 0
+fi
+
+# Discover violations (run guard, capture output, do not fail on rc!=0).
+guard_output="$(bash scripts/check-patches.sh 2>&1 || true)"
+violations="$(printf '%s\n' "$guard_output" | sed -n 's/^  - //p')"
+
+if [ -z "$violations" ]; then
+  # Either clean, or guard couldn't enumerate violations — propagate guard rc.
+  bash scripts/check-patches.sh >/dev/null
+  exit 0
+fi
+
+# On a machine whose releases are orchestrated, the chore commit below would
+# change the tree the release orchestrator approved, and the inner push skips
+# this hook: a push to main is allowlisted by hand, before its verify and GO.
+if printf '%s\n' "$pushed_refs" | awk '$3 == "refs/heads/main" {found=1} END {exit !found}' \
+  && [ -f scripts/preflight.sh ] && bash scripts/preflight.sh --policy >/dev/null 2>&1 </dev/null; then
+  printf '%s\n' "$guard_output"
+  echo
+  echo "[formy/pre-push] BLOCKED: not auto-allowlisting a push to main: releases from this machine are"
+  echo "[formy/pre-push] orchestrated, and the PATCHES.md commit would change the tree the release"
+  echo "[formy/pre-push] orchestrator approved. Allowlist by hand (scripts/allowlist-patch.sh, or"
+  echo "[formy/pre-push] bash scripts/auto-allowlist-patches.sh), commit, and hand the new SHA to the"
+  echo "[formy/pre-push] release orchestrator for a new verify and GO."
+  exit 1
+fi
+
+head_sha="$(git rev-parse HEAD)"
+
+# The allowlist commit is made on HEAD, so it only reaches the remote if HEAD
+# is one of the things being pushed. `git push origin other-branch:main` would
+# otherwise ship unallowlisted edits while the PATCHES.md entry sat unpushed on
+# a branch nobody asked for.
+if [ -n "$pushed_refs" ] && ! printf '%s\n' "$pushed_refs" | awk -v sha="$head_sha" '$2 == sha {found=1} END {exit !found}'; then
+  printf '%s\n' "$guard_output"
+  echo
+  echo "[formy/pre-push] refusing to auto-allowlist: this push does not include HEAD,"
+  echo "[formy/pre-push] so the PATCHES.md commit could not have travelled with it."
+  echo "[formy/pre-push] Allowlist manually via scripts/allowlist-patch.sh, or push HEAD."
+  exit 1
+fi
+
+bash scripts/auto-allowlist-patches.sh
+if [ "$(git rev-parse HEAD)" = "$head_sha" ]; then
+  # Nothing needed committing after all; the outer push can go ahead.
+  exit 0
+fi
+
+# Mirror the refspecs git was about to send. The one pointing at the old HEAD
+# is advanced to the new HEAD so it carries the chore commit; every other
+# refspec is replayed verbatim by sha, and deletions keep their empty source.
+refspecs=()
+while read -r _local_ref local_sha remote_ref _remote_sha; do
+  [ -n "${remote_ref:-}" ] || continue
+  case "$local_sha" in
+    *[!0]*)
+      if [ "$local_sha" = "$head_sha" ]; then
+        refspecs+=("HEAD:${remote_ref}")
+      else
+        refspecs+=("${local_sha}:${remote_ref}")
+      fi
+      ;;
+    *) refspecs+=(":${remote_ref}") ;;
+  esac
+done <<REFS
+$pushed_refs
+REFS
+
+if [ "${#refspecs[@]}" -eq 0 ]; then
+  # No usable stdin (a push with no matching refs). Fall back to the branch we
+  # are on, which is what the outer push would have defaulted to.
+  refspecs=("HEAD:$(git rev-parse --abbrev-ref HEAD)")
+fi
+
+echo "[formy/pre-push] created chore commit; pushing ${refspecs[*]} to ${remote_name}..."
+
+# Inner push delivers the user's commits + the new chore commit.
+# --no-verify prevents re-entering this hook.
+set +e
+git push --no-verify "$remote_name" "${refspecs[@]}"
+inner_rc=$?
+set -e
+
+if [ "$inner_rc" -eq 0 ]; then
+  echo
+  echo "[formy/pre-push] SUCCESS — your changes and the PATCHES.md update are now on"
+  echo "[formy/pre-push] ${remote_name} (${refspecs[*]})."
+  echo "[formy/pre-push] The outer 'git push' will exit non-zero because its refspec is stale;"
+  echo "[formy/pre-push] this is expected — nothing further to do."
+  # Abort the outer push — it would try to send a stale refspec and either
+  # fail (non-fast-forward) or no-op. Either way, work is already pushed.
+  exit 1
+fi
+
+echo
+echo "[formy/pre-push] ERROR — inner push failed (rc=${inner_rc})."
+echo "[formy/pre-push] PATCHES.md was updated locally; run 'git push' again to retry,"
+echo "[formy/pre-push] or revert with 'git reset --hard HEAD~1' to drop the chore commit."
+exit "$inner_rc"

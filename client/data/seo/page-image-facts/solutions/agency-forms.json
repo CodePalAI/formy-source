@@ -1,0 +1,46 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/solutions/agency-forms",
+    "cover": false,
+    "entry": {
+      "kicker": "סוכנויות ופרילנסרים",
+      "headline": "קליטת לקוח, הצעת מחיר והסכם סודיות",
+      "visual": {
+        "phones": [
+          "/templates/customer-onboarding-form-template",
+          "/templates/price-quote-form-template",
+          "/templates/non-disclosure-agreement-nda-request-template"
+        ]
+      },
+      "hero": {
+        "phones": [
+          "/templates/customer-onboarding-form-template",
+          "/templates/price-quote-form-template",
+          "/templates/non-disclosure-agreement-nda-request-template"
+        ]
+      }
+    },
+    "names": [
+      "טופס קליטת לקוח חדש",
+      "הצעת מחיר חדשה",
+      "טופס בקשת הסכם סודיות (NDA)"
+    ],
+    "heroNames": [
+      "טופס קליטת לקוח חדש",
+      "הצעת מחיר חדשה",
+      "טופס בקשת הסכם סודיות (NDA)"
+    ]
+  },
+  "drawn": {
+    "kicker": "סוכנויות ופרילנסרים",
+    "headline": "קליטת לקוח, הצעת מחיר והסכם סודיות"
+  },
+  "lines": {
+    "headline": [
+      "קליטת לקוח,",
+      "הצעת מחיר",
+      "והסכם סודיות"
+    ]
+  }
+}

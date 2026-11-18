@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/compare/easydo",
+  "inputs": {
+    "content": "f41f8574d64d",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/compare/easydo.1edb1b2e0c29.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 39907,
+    "sourceType": "digitalCreation",
+    "alt": "Formy מול EasyDo. שליחות מול מסמכים חתומים, תבניות, טפסים ומתי להישאר עם EasyDo. השוואה של Formy."
+  },
+  "figures": []
+}

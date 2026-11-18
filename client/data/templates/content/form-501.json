@@ -1,0 +1,819 @@
+{
+  "schema": 1,
+  "he": {
+    "name": "טופס 501 - תביעת מעסיק להחזרת תגמולי מילואים",
+    "questions": [
+      {
+        "question": "מי מגיש את טופס 501?",
+        "answer": "את הטופס מגיש המעסיק עבור עובד שכיר שיצא לשירות מילואים, כדי לקבל מהביטוח הלאומי החזר של תגמול המילואים בעבור הימים ששילם בהם שכר. עצמאי תובע את התגמול ישירות ולא דרך טופס 501. המידע חינוכי בלבד."
+      },
+      {
+        "question": "אילו מסמכים צריך לצרף לטופס 501?",
+        "answer": "אישור על תקופת השירות - טופס 3010 או טופס 3021 מצה\"ל, תלושי השכר של העובד לחודשים שקדמו לשירות, ופרטי חשבון הבנק של המעסיק שאליו יועבר ההחזר. כדאי לאמת את הדרישות העדכניות מול הביטוח הלאומי."
+      },
+      {
+        "question": "איך מחושב סכום ההחזר למעסיק?",
+        "answer": "תגמול המילואים מחושב על בסיס ההכנסה החייבת בדמי ביטוח של העובד בחודשים שקדמו ליציאה לשירות, ולכן תלושי השכר של אותם חודשים הם הבסיס לחישוב. הסכום שחושב מוחזר למעסיק ששילם לעובד שכר בתקופת השירות."
+      },
+      {
+        "question": "לאן מגישים את טופס 501?",
+        "answer": "מגישים לסניף הביטוח הלאומי שבו מתנהל תיק הניכויים של המעסיק. ניתן להגיש באופן מקוון באתר הביטוח הלאומי, או להדפיס את ה-PDF, למלא, לחתום ולהגיש בסניף."
+      },
+      {
+        "question": "האם עצמאי במילואים משתמש בטופס 501?",
+        "answer": "לא. טופס 501 מיועד למעסיק שתובע החזר עבור עובד שכיר. עצמאי שיצא למילואים תובע את תגמול המילואים ישירות מהביטוח הלאומי בערוץ נפרד."
+      },
+      {
+        "question": "האם אפשר למלא טופס 501 מקוון?",
+        "answer": "כן. ניתן להגיש את הטופס מקוון דרך אתר הביטוח הלאומי. את איסוף הנתונים בצד המעסיק אפשר לרכז בתבנית דיגיטלית בעברית, לצרף את אישור 3010/3021 ואת תלושי השכר, ולהפיק PDF מסודר."
+      }
+    ],
+    "structure": {
+      "color": "#2563eb",
+      "layout_rtl": true,
+      "title": "תביעת מעסיק להחזר תגמולי מילואים - טופס 501",
+      "description": "<p>מלאו את פרטי המעסיק, העובד, תקופות שירות המילואים והשכר כדי לרכז דיגיטלית את עיקר המידע הנדרש לתביעת ההחזר, לצד הטופס הרשמי שמוגש לביטוח הלאומי.</p>",
+      "properties": [
+        {
+          "id": "form-501-header",
+          "help": "",
+          "name": "כותרת הטופס",
+          "type": "nf-text",
+          "align": "right",
+          "width": "full",
+          "hidden": false,
+          "content": "<h1>תביעת מעסיק להחזר תגמולי מילואים - טופס 501</h1>",
+          "required": false,
+          "placeholder": ""
+        },
+        {
+          "id": "form-501-employer-section",
+          "help": "",
+          "name": "פרטי המעסיק",
+          "type": "nf-text",
+          "align": "right",
+          "width": "full",
+          "hidden": false,
+          "content": "<h2>פרטי המעסיק</h2>",
+          "required": false,
+          "placeholder": ""
+        },
+        {
+          "id": "form-501-employer-name",
+          "help": "",
+          "name": "שם המעסיק / שם החברה",
+          "type": "text",
+          "width": "1/2",
+          "hidden": false,
+          "required": true,
+          "multi_lines": false,
+          "placeholder": "שם המעסיק או שם החברה",
+          "generates_uuid": false,
+          "max_char_limit": 250,
+          "hide_field_name": false,
+          "show_char_limit": false
+        },
+        {
+          "id": "form-501-deductions-file",
+          "help": "מספר תיק הניכויים שבו מתנהל המעסיק בביטוח הלאומי",
+          "name": "מספר תיק ניכויים",
+          "type": "text",
+          "width": "1/2",
+          "hidden": false,
+          "required": true,
+          "multi_lines": false,
+          "placeholder": "000000000",
+          "generates_uuid": false,
+          "max_char_limit": 50,
+          "hide_field_name": false,
+          "show_char_limit": false
+        },
+        {
+          "id": "form-501-employer-id",
+          "help": "",
+          "name": "ח.פ. / מספר עוסק",
+          "type": "text",
+          "width": "1/2",
+          "hidden": false,
+          "required": false,
+          "multi_lines": false,
+          "placeholder": "000000000",
+          "generates_uuid": false,
+          "max_char_limit": 50,
+          "hide_field_name": false,
+          "show_char_limit": false
+        },
+        {
+          "id": "form-501-employer-phone",
+          "help": "",
+          "name": "טלפון ליצירת קשר",
+          "type": "text",
+          "width": "1/2",
+          "hidden": false,
+          "required": false,
+          "multi_lines": false,
+          "placeholder": "050-0000000",
+          "generates_uuid": false,
+          "max_char_limit": 50,
+          "hide_field_name": false,
+          "show_char_limit": false
+        },
+        {
+          "id": "form-501-employee-section",
+          "help": "",
+          "name": "פרטי העובד",
+          "type": "nf-text",
+          "align": "right",
+          "width": "full",
+          "hidden": false,
+          "content": "<h2>פרטי העובד</h2>",
+          "required": false,
+          "placeholder": ""
+        },
+        {
+          "id": "form-501-employee-name",
+          "help": "",
+          "name": "שם העובד",
+          "type": "text",
+          "width": "1/2",
+          "hidden": false,
+          "required": true,
+          "multi_lines": false,
+          "placeholder": "שם פרטי ושם משפחה",
+          "generates_uuid": false,
+          "max_char_limit": 250,
+          "hide_field_name": false,
+          "show_char_limit": false
+        },
+        {
+          "id": "form-501-employee-id",
+          "help": "",
+          "name": "מספר זהות",
+          "type": "text",
+          "width": "1/2",
+          "hidden": false,
+          "required": true,
+          "multi_lines": false,
+          "placeholder": "000000000",
+          "generates_uuid": false,
+          "max_char_limit": 50,
+          "hide_field_name": false,
+          "show_char_limit": false
+        },
+        {
+          "id": "form-501-employee-role",
+          "help": "",
+          "name": "תפקיד / מחלקה",
+          "type": "text",
+          "width": "full",
+          "hidden": false,
+          "required": false,
+          "multi_lines": false,
+          "placeholder": "תפקיד העובד או המחלקה",
+          "generates_uuid": false,
+          "max_char_limit": 250,
+          "hide_field_name": false,
+          "show_char_limit": false
+        },
+        {
+          "id": "form-501-service-section",
+          "help": "",
+          "name": "תקופת שירות המילואים",
+          "type": "nf-text",
+          "align": "right",
+          "width": "full",
+          "hidden": false,
+          "content": "<h2>תקופת שירות המילואים</h2>",
+          "required": false,
+          "placeholder": ""
+        },
+        {
+          "id": "form-501-service-start",
+          "help": "",
+          "name": "תאריך תחילת השירות",
+          "type": "date",
+          "width": "1/2",
+          "hidden": false,
+          "required": true,
+          "with_time": false,
+          "hide_field_name": false
+        },
+        {
+          "id": "form-501-service-end",
+          "help": "",
+          "name": "תאריך סיום השירות",
+          "type": "date",
+          "width": "1/2",
+          "hidden": false,
+          "required": true,
+          "with_time": false,
+          "hide_field_name": false
+        },
+        {
+          "id": "form-501-service-days",
+          "help": "",
+          "name": "מספר ימי שירות",
+          "type": "text",
+          "width": "1/2",
+          "hidden": false,
+          "required": false,
+          "multi_lines": false,
+          "placeholder": "למשל: 21",
+          "generates_uuid": false,
+          "max_char_limit": 10,
+          "hide_field_name": false,
+          "show_char_limit": false
+        },
+        {
+          "id": "form-501-army-confirmation",
+          "help": "אישור צה\"ל על תקופת השירות",
+          "name": "סוג אישור צבאי",
+          "type": "select",
+          "width": "1/2",
+          "hidden": false,
+          "required": false,
+          "select": {
+            "options": [
+              {
+                "id": "a1",
+                "name": "טופס 3010"
+              },
+              {
+                "id": "a2",
+                "name": "טופס 3021"
+              },
+              {
+                "id": "a3",
+                "name": "אחר"
+              }
+            ]
+          },
+          "hide_field_name": false
+        },
+        {
+          "id": "form-501-salary-section",
+          "help": "",
+          "name": "נתוני שכר",
+          "type": "nf-text",
+          "align": "right",
+          "width": "full",
+          "hidden": false,
+          "content": "<h2>נתוני שכר (החודשים שקדמו לשירות)</h2>",
+          "required": false,
+          "placeholder": ""
+        },
+        {
+          "id": "form-501-salary-details",
+          "help": "השכר החייב בדמי ביטוח בחודשים שקדמו לשירות - הבסיס לחישוב ההחזר",
+          "name": "פירוט שכר חודשי",
+          "type": "text",
+          "width": "full",
+          "hidden": false,
+          "required": false,
+          "multi_lines": true,
+          "placeholder": "פירוט השכר ברוטו לכל אחד מהחודשים שקדמו ליציאה לשירות",
+          "generates_uuid": false,
+          "max_char_limit": 2000,
+          "hide_field_name": false,
+          "show_char_limit": false
+        },
+        {
+          "id": "form-501-attachments",
+          "help": "אישור 3010 או 3021 ותלושי השכר של החודשים שקדמו לשירות",
+          "name": "צירוף מסמכים",
+          "type": "files",
+          "width": "full",
+          "hidden": false,
+          "required": false,
+          "multiple": true,
+          "hide_field_name": false
+        },
+        {
+          "id": "form-501-bank-section",
+          "help": "",
+          "name": "פרטי חשבון בנק להחזר",
+          "type": "nf-text",
+          "align": "right",
+          "width": "full",
+          "hidden": false,
+          "content": "<h2>פרטי חשבון בנק להחזר</h2>",
+          "required": false,
+          "placeholder": ""
+        },
+        {
+          "id": "form-501-bank-name",
+          "help": "",
+          "name": "שם הבנק",
+          "type": "text",
+          "width": "1/3",
+          "hidden": false,
+          "required": false,
+          "multi_lines": false,
+          "placeholder": "שם הבנק",
+          "generates_uuid": false,
+          "max_char_limit": 100,
+          "hide_field_name": false,
+          "show_char_limit": false
+        },
+        {
+          "id": "form-501-bank-branch",
+          "help": "",
+          "name": "מספר סניף",
+          "type": "text",
+          "width": "1/3",
+          "hidden": false,
+          "required": false,
+          "multi_lines": false,
+          "placeholder": "000",
+          "generates_uuid": false,
+          "max_char_limit": 20,
+          "hide_field_name": false,
+          "show_char_limit": false
+        },
+        {
+          "id": "form-501-bank-account",
+          "help": "",
+          "name": "מספר חשבון",
+          "type": "text",
+          "width": "1/3",
+          "hidden": false,
+          "required": false,
+          "multi_lines": false,
+          "placeholder": "000000",
+          "generates_uuid": false,
+          "max_char_limit": 30,
+          "hide_field_name": false,
+          "show_char_limit": false
+        },
+        {
+          "id": "form-501-declaration",
+          "help": "",
+          "name": "הצהרת מעסיק",
+          "type": "nf-text",
+          "align": "right",
+          "width": "full",
+          "hidden": false,
+          "content": "<h2>הצהרת מעסיק</h2><p>אני מצהיר/ה כי הפרטים שמסרתי נכונים ומלאים, וכי שולם לעובד שכר בתקופת שירות המילואים המפורטת.</p>",
+          "required": false,
+          "placeholder": ""
+        },
+        {
+          "id": "form-501-fill-date",
+          "help": "",
+          "name": "תאריך מילוי הטופס",
+          "type": "date",
+          "width": "1/2",
+          "hidden": false,
+          "required": false,
+          "with_time": false,
+          "hide_field_name": false
+        },
+        {
+          "id": "form-501-signature",
+          "help": "הקלדת השם מאשרת את הפרטים שמסרתם. זו אינה חתימה, והיא אינה מחליפה את החתימה על הטופס הרשמי.",
+          "name": "אישור בשם מלא",
+          "type": "text",
+          "width": "1/2",
+          "hidden": false,
+          "required": true,
+          "multi_lines": false,
+          "placeholder": "שם מלא",
+          "generates_uuid": false,
+          "max_char_limit": 250,
+          "hide_field_name": false,
+          "show_char_limit": false
+        }
+      ]
+    }
+  },
+  "fallback": {
+    "id": "fallback-form-501",
+    "created_at": "2026-06-16T00:00:00.000000Z",
+    "updated_at": "2026-06-16T00:00:00.000000Z",
+    "slug": "form-501",
+    "name": "טופס 501 - תביעת מעסיק להחזרת תגמולי מילואים",
+    "short_description": "טופס 501 לתביעת מעסיק להחזרת תגמולי מילואים מהביטוח הלאומי: קישור לטופס הרשמי, ותבנית דיגיטלית שאוספת את פרטי המעסיק והעובד, תקופת השירות, השכר, אישור השירות ותלושי השכר.",
+    "seo_title": "טופס 501 ביטוח לאומי: החזר תגמולי מילואים למעסיק",
+    "seo_description": "טופס 501 של ביטוח לאומי: תביעת מעסיק להחזר תגמולי מילואים. מי מגיש, מה מצרפים ואיך מגישים, ותבנית שאוספת את פרטי התביעה והמסמכים מהמעסיק.",
+    "description": "<h2 id=\"form-501-overview\">מה זה טופס 501</h2><p>טופס 501 (בל/501) הוא \"תביעת מעסיק להחזרת תגמולי מילואים\" של הביטוח הלאומי (בשמו הרשמי: המוסד לביטוח לאומי). עובד שכיר שמשרת במילואים מקבל מהמעסיק תגמול בגובה השכר הרגיל. לפי <a href=\"https://www.btl.gov.il/%D7%98%D7%A4%D7%A1%D7%99%D7%9D%20%D7%95%D7%90%D7%99%D7%A9%D7%95%D7%A8%D7%99%D7%9D/forms/Reserve_Service_forms/Pages/501%20-%20%D7%AA%D7%91%D7%99%D7%A2%D7%AA%20%D7%9E%D7%A2%D7%A1%D7%99%D7%A7%20%D7%9C%D7%94%D7%97%D7%96%D7%A8%D7%AA%20%D7%AA%D7%92%D7%9E%D7%95%D7%9C%D7%99%20%D7%9E%D7%99%D7%9C%D7%95%D7%90%D7%99%D7%9D.aspx\" target=\"_blank\" rel=\"noopener\">עמוד הטופס</a>, המעסיק תובע את התגמולים מהביטוח הלאומי \"לאחר ששילם אותם לעובד\".</p><p>איך מגישים: לפי <a href=\"https://www.btl.gov.il/HaravotBarzel1/KizbeotHB/MiloeimHB/Pages/MasikimMiloeim.aspx\" target=\"_blank\" rel=\"noopener\">עמוד המעסיקים בתקופת המלחמה</a>, מעסיק שיש לו עד 10 עובדים המשרתים במילואים, שעבדו בספטמבר 2023 ודווחו כעובדים, יכול להגיש בקשה ב<a href=\"https://forms.btl.gov.il/Form/NkStart/TMiluimHB\" target=\"_blank\" rel=\"noopener\">מערכת המקוונת של הביטוח הלאומי</a>. גם מעסיק שמשדר תביעות דרך לשכת שירות (WCF) יכול להגיש בה, וגם מייצג שרשום בביטוח הלאומי כמיופה הכוח של המעסיק. ההחזר במערכת הזו מתקבל רק אם דיווח השכר החודשי (<a href=\"/blog/form-100-explained\">טופס 100</a>) לחודש השירות של העובד שודר לפחות יומיים לפני הבקשה. מעסיק שמערכת השכר שלו משדרת תביעות מילואים משדר את התביעה כרגיל, וכל מעסיק אחר מגיש את טופס 501 בסניף הביטוח הלאומי שבו מתנהל חשבון דמי הביטוח שלו.</p><h2 id=\"form-501-who\">מי מגיש את טופס 501</h2><p>את התביעה מגיש המעסיק, לא העובד, ורק אחרי שהמעסיק שילם לעובד. בעמוד המעסיקים בתקופת המלחמה כתוב: \"על פי החוק, חלה עליכם חובה לשלם בזמן למשרתי המילואים תגמול בגובה השכר הרגיל, כאילו לא יצאו לשירות מילואים.\"</p><p>לפי <a href=\"https://www.btl.gov.il/benefits/Reserve_Service/Pages/%D7%9E%D7%A7%D7%95%D7%9D%20%D7%95%D7%90%D7%95%D7%A4%D7%9F%20%D7%94%D7%94%D7%92%D7%A9%D7%94.aspx\" target=\"_blank\" rel=\"noopener\">עמוד אופן הגשת התביעה</a> של הביטוח הלאומי, כפי שקראנו אותו ב-12.11.2026, המעסיק מגיש עבור עובד בשכר חודשי, גם אם העובד עבד אצלו רק יום אחד לפני השירות. עבור עובד בשכר יומי או שעתי המעסיק מגיש אם העובד עבד אצלו לפחות 75 ימים ב-3 החודשים שקדמו לשירות. עובד יומי או שעתי שעבד פחות מזה מגיש בעצמו תביעה אישית על טופס 502. על חברי קיבוץ ומושב שיתופי כתוב באותו עמוד: \"חבר קיבוץ וחבר מושב שיתופי שלא עובדים כשכירים מחוץ למשק - הקיבוץ מגיש עבורם תביעה.\"</p><p>העמוד מונה עוד מקרים שבהם עובד שכיר מגיש בעצמו תביעה אישית, אף שיש לו מעסיק. אחד מהם: ביום שיצא לשירות, העובד היה כבר יותר מ-60 ימים בחופשה ללא תשלום. מקרה אחר: לעובד יש כמה מעסיקים, והוא קיבל את התגמול מהמעסיק העיקרי, זה ששילם לו שכר בזמן המילואים. במקרה הזה העובד מגיש תביעה אישית להשלמת התגמול, ומצרף תלושי שכר של 6 החודשים שקדמו לשירות מכל המעסיקים, גם מהמעסיק העיקרי. מקרה נוסף, בלשון העמוד: \"עובד שכיר שיש לו תלושים ממעסיק קודם ב-6 החודשים שקדמו לשירות המילואים - יכול להגיש תביעה אישית לקבלת הפרשים.\"</p><p>ב<a href=\"https://www.btl.gov.il/About/faq/HarvotBarzelOuestions/MiloeimQ/MasikimMilQ/Pages/default.aspx\" target=\"_blank\" rel=\"noopener\">עמוד השאלות והתשובות למעסיקים</a>, כפי שקראנו אותו ב-12.11.2026, כתוב על עובד שכיר בשכר יומי או שעתי: \"הוא צריך להגיש תביעה אישית באופן מקוון באתר ולצרף 6 תלושי שכר אחרונים.\" אם לא ברור מי מגיש עבור עובד מסוים, אפשר לברר במוקד המעסיקים בטלפון 02-5393722.</p><h2 id=\"form-501-documents\">מה צריך להכין לתביעה</h2><ul><li><strong>פרטי המעסיק והעובד ותקופת השירות</strong>: את תאריכי ההתחלה והסיום מדווחים כפי שהם מופיעים בטופס הצבאי, ו<a href=\"https://www.btl.gov.il/benefits/Reserve_Service/Pages/%D7%9E%D7%99%D7%93%D7%A2%20%D7%9C%D7%9E%D7%A2%D7%A1%D7%99%D7%A7.aspx\" target=\"_blank\" rel=\"noopener\">עמוד המידע למעסיקים</a> מבקש לעשות זאת \"ללא פיצול תקופת השירות\". עמוד המעסיקים בתקופת המלחמה מוסיף: \"התשלום בפועל יהיה לפי התקופה שצה\"ל דיווח לנו.\"</li><li><strong>אישור צבאי</strong>: ב<a href=\"https://www.btl.gov.il/%D7%98%D7%A4%D7%A1%D7%99%D7%9D%20%D7%95%D7%90%D7%99%D7%A9%D7%95%D7%A8%D7%99%D7%9D/Documents/t501.pdf\" target=\"_blank\" rel=\"noopener\">טופס עצמו</a> (מהדורה 04.2023) כתוב: \"חובה לצרף טופס 3010 - אישור צה\"ל או לחילופין טופס 3021 (העובד יכול לקבלו אצל קצין העיר).\" עמודי המלחמה של הביטוח הלאומי כותבים אחרת. בעמוד המעסיקים בתקופת המלחמה כתוב: \"כל המעסיקים פטורים מלצרף לתביעה אישור צבאי (3010), גם אם צה\"ל העביר להם אישורים צבאיים (3010) במהלך השירות של העובד\". בעמוד <a href=\"https://www.btl.gov.il/About/faq/HarvotBarzelOuestions/MiloeimQ/MasikimMilQ/Pages/default.aspx\" target=\"_blank\" rel=\"noopener\">השאלות והתשובות למעסיקים</a> הפטור הוא \"לתקופות השירות של עובדיהם בזמן המלחמה\". כך היה כתוב בטופס ובשני העמודים ב-12.11.2026, ועמוד טופס 501 עצמו לא מזכיר את הפטור.</li><li><strong>שמ\"פ חד-יומי מרוכז</strong>: כשמצרפים אותו, טופס 501 מורה לרשום את ימי השירות כאילו בוצעו בחודש האחרון של הרבעון.</li><li><strong>סוג השירות</strong>: לפי עמוד המעסיקים בתקופת המלחמה, מציינים בתביעה שירות \"רגיל ולא מל\"ח (משק לשעת חירום).\"</li><li><strong>פירוט השכר</strong>: בטופס יש טבלת \"פירוט שכר ל-6 החודשים שקדמו לחודש השירות\", והטופס מוסיף: \"חובה לפרט את השכר ב-6 החודשים האחרונים.\" מסמנים בו גם את סוג התביעה (רגילה, הפרש לטובת המעסיק או הפרש לחובתו) ואם העובד מקבל שכר חודשי או שכר יומי או שעתי.</li><li><strong>עובד שהוא בעל שליטה בחברה</strong>: לפי הטופס, \"חובה להמציא הוכחת תשלום ל-12 חודשים אחרונים\".</li><li><strong>חשבון הבנק של המעסיק</strong>: ההחזר מועבר אליו. מי שמוסר פרטי חשבון חדשים ממלא את נספח 1 שבטופס.</li></ul><h2 id=\"form-501-refund\">איך מחושב ההחזר ואיך הוא משולם</h2><p>בעמוד המידע למעסיקים כתוב: \"הביטוח הלאומי מחזיר למעסיקים את תגמולי המילואים ששילמו לעובדיהם כחוק.\" לפי עמוד המעסיקים בתקופת המלחמה, כשהתביעה עבור עובד מוגשת במערכת המקוונת, התגמול משולם אוטומטית.</p><p>לפי <a href=\"https://www.btl.gov.il/benefits/Reserve_Service/Pages/%D7%A9%D7%99%D7%A2%D7%95%D7%A8%D7%99%20%D7%94%D7%A7%D7%A6%D7%91%D7%94.aspx\" target=\"_blank\" rel=\"noopener\">עמוד סכום התגמול</a> ו<a href=\"https://www.btl.gov.il/benefits/Reserve_Service/Pages/Calculator.aspx\" target=\"_blank\" rel=\"noopener\">מחשבון תגמולי המילואים</a> של הביטוח הלאומי, כפי שקראנו אותם ב-7.11.2026 (לא קראנו אותם שוב): השכר היומי של עובד שכיר הוא השכר ברוטו ב-3 החודשים שקדמו לשירות, מחולק ב-90. מ-1.1.2026 התגמול ליום הוא לפחות 328.76 ש\"ח ולכל היותר 1,730.33 ש\"ח. לתגמול יש תוספת של 40%, שתלויה במספר ימי השירות בפועל. המחשבון נותן הערכה, והחישוב המחייב הוא של הביטוח הלאומי.</p><p>על התוספת של 40% כתוב בעמוד המעסיקים בתקופת המלחמה שהביטוח הלאומי משלם אותה למעסיק חודשיים אחרי סיום השירות, ועבור מי שעדיין משרת, בסיום המלחמה. לפי החוק התוספת היא חלק מהשכר של העובד, והיא מגיעה לו גם אם כבר עזב את העבודה.</p><p>אם הביטוח הלאומי שילם למעסיק יותר ממה שהמעסיק שילם לעובד, \"חובה על המעסיק לשלם לעובד את ההפרש\" (עמוד המידע למעסיקים). בטופס המעסיק מצהיר: \"אני מתחייב לשלם לעובד את סכום ההפרש מיד עם קבלת התשלום מהמוסד\".</p><h3 id=\"form-501-difference\">כשהשכר של העובד עלה ביותר מ-20%</h3><p>בעמוד המידע למעסיקים כתוב: \"משרת מילואים ששכר העבודה שלו עלה ביותר מ- 20%, על המעסיק להגיש תביעה עבור ההפרש\". גם עמוד הביטוח הלאומי <a href=\"https://www.btl.gov.il/benefits/Reserve_Service/Pages/HisovTAGMOLSatHIROM.aspx\" target=\"_blank\" rel=\"noopener\">\"שינוי בחישוב תגמולי המילואים לשכירים שנקראו לשירות נוסף מ-1.5.25\"</a> עוסק בהפרשים: כשהעלייה בשכר נובעת מעבודה בלבד, בלי תגמולי מילואים, המעסיק יכול להגיש באתר בקשה להפרשים. עוד כתוב שם: \"בימים אלו מחושבים ההפרשים למי ששכרו עלה ביותר מ- 20%.\" את הבקשה מגישים בטופס המקוון <a href=\"https://forms.btl.gov.il/Form/NkStart/TviaLehefresh\" target=\"_blank\" rel=\"noopener\">\"תביעת הפרש למעסיק בתקופת חירום\"</a>. משרת שכיר שמקבל את התגמול בתביעה אישית מגיש את הבקשה להפרש בעצמו.</p><h2 id=\"form-501-how-to-submit\">איך מגישים, ומתי</h2><ul><li><strong>בסניף</strong>: לפי עמוד המידע למעסיקים, \"על המעסיק להגיש תביעה על גבי טופס תביעת מעסיק להחזרת תגמולי מילואים בסניף הביטוח הלאומי שבו מתנהל חשבון דמי הביטוח שלו.\" בעמוד טופס 501 יש קובץ להורדה וחלופה נגישה, ואין בו טופס מקוון.</li><li><strong>בשידור ממערכת השכר</strong>: לפי השאלות והתשובות למעסיקים, מעסיקים שמערכת השכר שלהם משדרת תביעות, גם דרך לשכות שירות (WCF), \"ישדרו את התביעה כרגיל ויהיו פטורים מלשלוח את טופס 3010 ואת התביעה בדואר.\" בעמוד המעסיקים בתקופת המלחמה כתוב שמי שמגיש תביעות באופן ממוכן פטור מלשלוח לסניפים את התביעות המודפסות.</li><li><strong>במערכת המקוונת</strong>: בתנאים שבראש העמוד. לפי עמוד המעסיקים בתקופת המלחמה, \"אין צורך לצרף לבקשה החודשית אישור צבאי (3010)\".</li></ul><p>עמוד המידע למעסיקים מבקש לשלוח את התביעה \"מוקדם ככול האפשר\". בעמוד טופס 501 ובטופס עצמו לא מצוין מועד אחרון. כשהשירות ארוך אפשר לתבוע החזר מדי חודש: לפי עמוד המעסיקים בתקופת המלחמה, מדווחים על ימי השירות של החודש הנוכחי ומגישים שוב בתחילת החודש הבא.</p><p>לשאלות יש לביטוח הלאומי מוקד טלפוני למעסיקים: 02-5393722, בימים ראשון עד חמישי בין 8:00 ל-16:00 (לפי עמוד המעסיקים בתקופת המלחמה).</p><h2 id=\"form-501-compensation\">פיצוי למעסיק על הפרשות סוציאליות ודמי ביטוח</h2><p><a href=\"https://www.btl.gov.il/benefits/Reserve_Service/Pages/PizoyLmasik.aspx\" target=\"_blank\" rel=\"noopener\">עמוד הפיצוי למעסיק</a> של הביטוח הלאומי עוסק ב\"פיצוי למעסיק עבור הפרשות סוציאליות ודמי ביטוח\". לפי העמוד, הפיצוי מגיע ל\"כל המעסיקים למעט מעסיקים ציבוריים (משרדי ממשלה, תאגידים ציבוריים, חברות ממשלתיות וכדומה).\" עוד כתוב בו: \"סכום הפיצוי היומי שווה ל- 20% מהסכום המחושב לפי שכרו של העובד ב-3 החודשים שקדמו לשירות המילואים, לחלק ל-90.\" ועל התשלום: \"נכון להיום הפיצוי משולם רק עבור תביעות לתגמולי מילואים שהוגשו מחודש אפריל, והוא יהיה חלק מתשלום התגמול השוטף.\" העמוד לא מציין באיזו שנה.</p><p>על התקופה שבה הפיצוי חל, שני עמודים של הביטוח הלאומי כותבים דברים שונים. בעמוד הפיצוי למעסיק, תחת \"תקופת הפיצוי\", כתוב: \"החל מה-7.10.2026 ואילך\". עמוד המעסיקים בתקופת המלחמה כותב באותן מילים על הזכאות, על הסכום ועל התשלום, אבל תחת \"תקופת הזכאות לפיצוי\" כתוב בו: \"מ-7.10.2023 ועד 31.03.2026.\" כך היה כתוב בשני העמודים ב-12.11.2026, ואף אחד מהם לא אומר איזה מהנוסחים הוא העדכני. את הזכאות לתקופה מסוימת כדאי לברר במוקד המעסיקים, בטלפון 02-5393722.</p><h2 id=\"form-501-formy\">מה התבנית ב-Formy עושה, ומה לא</h2><p>משרדי רואי חשבון, יועצי שכר ומנהלות חשבונות שמגישים תביעות מילואים בשביל כמה מעסיקים צריכים מכל מעסיק את אותם פרטים ואותם מסמכים. התבנית אוספת אותם בטופס אחד שהמעסיק ממלא גם מהנייד: פרטי המעסיק ותיק הניכויים, פרטי העובד, תאריכי השירות וסוג האישור הצבאי, פירוט השכר בחודשים שקדמו לשירות, אישור השירות ותלושי השכר, חשבון הבנק להחזר, והצהרת המעסיק עם אישור בשם מלא.</p><p>כל תביעה מגיעה כתגובה נפרדת עם הקבצים שהמעסיק העלה, ובכל המסלולים אפשר להפיק ממנה PDF עם כל הפרטים. <a href=\"/features/file-upload\">העלאת קבצים</a> זמינה ממסלול לייט. התבנית לא מגישה את התביעה, לא מחשבת את ההחזר ולא קובעת זכאות: את טופס 501 מגישים לביטוח הלאומי באחת הדרכים שלמעלה. האישור בשם מלא אינו חתימה, ואינו מחליף את החתימה והחותמת של המעסיק בטופס הרשמי. איך משרד אוסף טפסים מכמה לקוחות: <a href=\"/solutions/forms-for-accountants\">טפסים לרואי חשבון</a>. טפסים נוספים למעסיקים: <a href=\"/templates/form-101\">טופס 101</a>, <a href=\"/templates/form-250\">טופס 250</a> ו<a href=\"/templates/israeli-government-forms\">הטפסים הממשלתיים</a>.</p><h2 id=\"form-501-official\">מקור רשמי</h2><p>טופס 501 הוא טופס של הביטוח הלאומי. Formy אינה שירות ממשלתי, אינה קשורה לביטוח הלאומי ואינה מאושרת על ידו, והתבנית אינה תחליף להנחיות הרשמיות. את הטופס הרשמי תמצאו ב<a href=\"https://www.btl.gov.il/%D7%98%D7%A4%D7%A1%D7%99%D7%9D%20%D7%95%D7%90%D7%99%D7%A9%D7%95%D7%A8%D7%99%D7%9D/forms/Reserve_Service_forms/Pages/501%20-%20%D7%AA%D7%91%D7%99%D7%A2%D7%AA%20%D7%9E%D7%A2%D7%A1%D7%99%D7%A7%20%D7%9C%D7%94%D7%97%D7%96%D7%A8%D7%AA%20%D7%AA%D7%92%D7%9E%D7%95%D7%9C%D7%99%20%D7%9E%D7%99%D7%9C%D7%95%D7%90%D7%99%D7%9D.aspx\" target=\"_blank\" rel=\"noopener\">עמוד טופס 501 באתר הביטוח הלאומי</a>, ואת ההנחיות למעסיקים בזמן המלחמה, עם הקישור למערכת המקוונת, ב<a href=\"https://www.btl.gov.il/HaravotBarzel1/KizbeotHB/MiloeimHB/Pages/MasikimMiloeim.aspx\" target=\"_blank\" rel=\"noopener\">עמוד \"מעסיקים שהעובדים שלהם יצאו למילואים\"</a>. את עמודי הביטוח הלאומי ואת טופס 501 קראנו ב-12.11.2026, חוץ מעמוד סכום התגמול ומחשבון התגמולים, שקראנו ב-7.11.2026 ולא קראנו שוב. תאריך הקריאה של כל מקור מופיע ברשימת המקורות.</p><h2 id=\"form-501-disclaimer\">מה העמוד הזה אינו</h2><p>המידע בעמוד זה חינוכי בלבד ואינו ייעוץ משפטי, ייעוץ מס או ייעוץ בענייני ביטוח לאומי. ההחלטה על זכאות ועל סכום ההחזר היא של הביטוח הלאומי. הנוסח המחייב הוא זה שבאתר הביטוח הלאומי. במקרה של ספק יש לפנות לביטוח הלאומי או לגורם מקצועי מוסמך.</p>",
+    "fill_cta_label": "יצירת טופס איסוף לתביעת 501 ב-Formy",
+    "fill_cta_url": null,
+    "download_label": "הורדת טופס 501 מאתר הביטוח הלאומי",
+    "download_url": "https://www.btl.gov.il/%D7%98%D7%A4%D7%A1%D7%99%D7%9D%20%D7%95%D7%90%D7%99%D7%A9%D7%95%D7%A8%D7%99%D7%9D/forms/Reserve_Service_forms/Pages/501%20-%20%D7%AA%D7%91%D7%99%D7%A2%D7%AA%20%D7%9E%D7%A2%D7%A1%D7%99%D7%A7%20%D7%9C%D7%94%D7%97%D7%96%D7%A8%D7%AA%20%D7%AA%D7%92%D7%9E%D7%95%D7%9C%D7%99%20%D7%9E%D7%99%D7%9C%D7%95%D7%90%D7%99%D7%9D.aspx",
+    "image_url": "/img/templates/photo-1517048676732-d65bc937f952.jpg",
+    "cover_image_url": null,
+    "types": [
+      "report_forms",
+      "registration_forms"
+    ],
+    "industries": [
+      "human_resources_forms",
+      "financial_forms"
+    ],
+    "related_templates": [
+      "form-101",
+      "form-250",
+      "form-1345",
+      "employee-onboarding-form-template",
+      "employment-agreement-form-template",
+      "customer-information-update-form-template"
+    ],
+    "questions": [
+      {
+        "question": "מה זה טופס 501?",
+        "answer": "טופס 501 (בל/501) הוא תביעת מעסיק להחזרת תגמולי מילואים של הביטוח הלאומי. מעסיק ששילם לעובד שכיר תגמול בגובה השכר הרגיל על ימי המילואים מגיש את הטופס כדי לקבל את התגמולים בחזרה מהביטוח הלאומי. את הטופס מורידים מ<a href=\"https://www.btl.gov.il/%D7%98%D7%A4%D7%A1%D7%99%D7%9D%20%D7%95%D7%90%D7%99%D7%A9%D7%95%D7%A8%D7%99%D7%9D/forms/Reserve_Service_forms/Pages/501%20-%20%D7%AA%D7%91%D7%99%D7%A2%D7%AA%20%D7%9E%D7%A2%D7%A1%D7%99%D7%A7%20%D7%9C%D7%94%D7%97%D7%96%D7%A8%D7%AA%20%D7%AA%D7%92%D7%9E%D7%95%D7%9C%D7%99%20%D7%9E%D7%99%D7%9C%D7%95%D7%90%D7%99%D7%9D.aspx\" target=\"_blank\" rel=\"noopener\">עמוד הטופס באתר הביטוח הלאומי</a>."
+      },
+      {
+        "question": "מי מגיש את טופס 501, המעסיק או העובד?",
+        "answer": "המעסיק, אחרי ששילם לעובד את התגמול. לפי <a href=\"https://www.btl.gov.il/HaravotBarzel1/KizbeotHB/MiloeimHB/Pages/MasikimMiloeim.aspx\" target=\"_blank\" rel=\"noopener\">עמוד המעסיקים בתקופת המלחמה</a>, \"על פי החוק\" המעסיק חייב לשלם בזמן תגמול בגובה השכר הרגיל. לפי עמוד אופן הגשת התביעה של הביטוח הלאומי, כפי שקראנו אותו ב-12.11.2026, עובד בשכר יומי או שעתי שעבד אצל המעסיק פחות מ-75 ימים ב-3 החודשים שקדמו לשירות מגיש בעצמו תביעה אישית על טופס 502."
+      },
+      {
+        "question": "אילו מסמכים מצרפים לטופס 501?",
+        "answer": "הטופס (מהדורה 04.2023) מחייב לצרף אישור צבאי: טופס 3010 או טופס 3021. עמודי המלחמה של הביטוח הלאומי פוטרים מעסיקים מלצרף אישור 3010 לתקופות השירות בזמן המלחמה. כך היה כתוב בטופס ובעמודים ב-12.11.2026. מעבר לזה ממלאים פירוט שכר ל-6 החודשים שקדמו לחודש השירות. לעובד שהוא בעל שליטה בחברה מצרפים הוכחת תשלום ל-12 החודשים האחרונים, ופרטי חשבון בנק חדשים מוסרים בנספח 1 של <a href=\"https://www.btl.gov.il/%D7%98%D7%A4%D7%A1%D7%99%D7%9D%20%D7%95%D7%90%D7%99%D7%A9%D7%95%D7%A8%D7%99%D7%9D/Documents/t501.pdf\" target=\"_blank\" rel=\"noopener\">הטופס (PDF)</a>."
+      },
+      {
+        "question": "האם אפשר להגיש את טופס 501 באופן מקוון?",
+        "answer": "בעמוד טופס 501 אין טופס מקוון: יש בו קובץ להורדה וחלופה נגישה. לפי <a href=\"https://www.btl.gov.il/HaravotBarzel1/KizbeotHB/MiloeimHB/Pages/MasikimMiloeim.aspx\" target=\"_blank\" rel=\"noopener\">עמוד המעסיקים בתקופת המלחמה</a>, מעסיק שיש לו עד 10 עובדים המשרתים במילואים, שעבדו בספטמבר 2023 ודווחו כעובדים, יכול לבקש החזר במערכת מקוונת, גם אם הוא משדר תביעות דרך לשכת שירות. גם מייצג שרשום כמיופה הכוח של המעסיק יכול לבקש בה. התנאי הוא שטופס 100 לחודש השירות שודר לפחות יומיים לפני הבקשה. מעסיק שמערכת השכר שלו משדרת תביעות משדר אותן כרגיל, וכל מעסיק אחר מגיש בסניף שבו מתנהל חשבון דמי הביטוח שלו."
+      },
+      {
+        "question": "מתי מגישים את טופס 501, ויש מועד אחרון?",
+        "answer": "<a href=\"https://www.btl.gov.il/benefits/Reserve_Service/Pages/%D7%9E%D7%99%D7%93%D7%A2%20%D7%9C%D7%9E%D7%A2%D7%A1%D7%99%D7%A7.aspx\" target=\"_blank\" rel=\"noopener\">עמוד המידע למעסיקים</a> מבקש להגיש את התביעה \"מוקדם ככול האפשר\". בעמוד טופס 501 ובטופס עצמו לא מצוין מועד אחרון (כך היה ב-12.11.2026). בשירות ארוך אפשר להגיש תביעה מדי חודש על ימי השירות של אותו חודש."
+      },
+      {
+        "question": "איך מחושב ההחזר למעסיק?",
+        "answer": "לפי <a href=\"https://www.btl.gov.il/benefits/Reserve_Service/Pages/%D7%A9%D7%99%D7%A2%D7%95%D7%A8%D7%99%20%D7%94%D7%A7%D7%A6%D7%91%D7%94.aspx\" target=\"_blank\" rel=\"noopener\">עמוד סכום התגמול</a> של הביטוח הלאומי, כפי שקראנו אותו ב-7.11.2026 (לא קראנו אותו שוב), השכר היומי של עובד שכיר הוא השכר ברוטו ב-3 החודשים שקדמו לשירות, מחולק ב-90. מ-1.1.2026 התגמול ליום הוא בין 328.76 ש\"ח ל-1,730.33 ש\"ח, ולתגמול יש תוספת של 40% לפי מספר ימי השירות. החישוב המחייב הוא של הביטוח הלאומי. אם ההחזר גבוה ממה שהמעסיק שילם, המעסיק חייב להעביר לעובד את ההפרש."
+      },
+      {
+        "answer": "לפי <a href=\"https://www.btl.gov.il/benefits/Reserve_Service/Pages/%D7%9E%D7%99%D7%93%D7%A2%20%D7%9C%D7%9E%D7%A2%D7%A1%D7%99%D7%A7.aspx\" target=\"_blank\" rel=\"noopener\">עמוד המידע למעסיקים</a>, כששכר העבודה של משרת המילואים עלה ביותר מ-20%, המעסיק מגיש תביעה עבור ההפרש. לפי עמוד השינוי בחישוב תגמולי המילואים, כשהעלייה נובעת מעבודה בלבד, המעסיק יכול להגיש בקשה להפרשים בטופס המקוון <a href=\"https://forms.btl.gov.il/Form/NkStart/TviaLehefresh\" target=\"_blank\" rel=\"noopener\">\"תביעת הפרש למעסיק בתקופת חירום\"</a>.",
+        "question": "מה עושים כשהשכר של העובד עלה ביותר מ-20%?"
+      },
+      {
+        "answer": "לא. Formy אוספת מהמעסיק את עיקר פרטי התביעה והמסמכים בטופס אחד, וכל תביעה מגיעה כתגובה נפרדת שאפשר להפיק ממנה PDF בכל המסלולים. <a href=\"/features/file-upload\">העלאת קבצים</a> זמינה ממסלול לייט. את התביעה עצמה מגישים לביטוח הלאומי, בסניף, בשידור ממערכת השכר או במערכת המקוונת.",
+        "question": "האם אפשר להגיש את טופס 501 דרך Formy?"
+      },
+      {
+        "answer": "לפי <a href=\"https://www.btl.gov.il/HaravotBarzel1/KizbeotHB/MiloeimHB/Pages/MasikimMiloeim.aspx\" target=\"_blank\" rel=\"noopener\">עמוד המעסיקים בתקופת המלחמה</a>, לביטוח הלאומי יש מוקד טלפוני למעסיקים: 02-5393722, בימים ראשון עד חמישי בין 8:00 ל-16:00 (כך היה כתוב ב-12.11.2026).",
+        "question": "למי פונים בשאלות על תביעת מילואים של מעסיק?"
+      }
+    ],
+    "structure": {
+      "color": "#2563eb",
+      "layout_rtl": true,
+      "title": "תביעת מעסיק להחזר תגמולי מילואים - טופס 501",
+      "description": "<p>מלאו את פרטי המעסיק, העובד, תקופות שירות המילואים והשכר כדי לרכז דיגיטלית את עיקר המידע הנדרש לתביעת ההחזר, לצד הטופס הרשמי שמוגש לביטוח הלאומי.</p>",
+      "properties": [
+        {
+          "id": "form-501-header",
+          "help": "",
+          "name": "כותרת הטופס",
+          "type": "nf-text",
+          "align": "right",
+          "width": "full",
+          "hidden": false,
+          "content": "<h1>תביעת מעסיק להחזר תגמולי מילואים - טופס 501</h1>",
+          "required": false,
+          "placeholder": ""
+        },
+        {
+          "id": "form-501-employer-section",
+          "help": "",
+          "name": "פרטי המעסיק",
+          "type": "nf-text",
+          "align": "right",
+          "width": "full",
+          "hidden": false,
+          "content": "<h2>פרטי המעסיק</h2>",
+          "required": false,
+          "placeholder": ""
+        },
+        {
+          "id": "form-501-employer-name",
+          "help": "",
+          "name": "שם המעסיק / שם החברה",
+          "type": "text",
+          "width": "1/2",
+          "hidden": false,
+          "required": true,
+          "multi_lines": false,
+          "placeholder": "שם המעסיק או שם החברה",
+          "generates_uuid": false,
+          "max_char_limit": 250,
+          "hide_field_name": false,
+          "show_char_limit": false
+        },
+        {
+          "id": "form-501-deductions-file",
+          "help": "מספר תיק הניכויים שבו מתנהל המעסיק בביטוח הלאומי",
+          "name": "מספר תיק ניכויים",
+          "type": "text",
+          "width": "1/2",
+          "hidden": false,
+          "required": true,
+          "multi_lines": false,
+          "placeholder": "000000000",
+          "generates_uuid": false,
+          "max_char_limit": 50,
+          "hide_field_name": false,
+          "show_char_limit": false
+        },
+        {
+          "id": "form-501-employer-id",
+          "help": "",
+          "name": "ח.פ. / מספר עוסק",
+          "type": "text",
+          "width": "1/2",
+          "hidden": false,
+          "required": false,
+          "multi_lines": false,
+          "placeholder": "000000000",
+          "generates_uuid": false,
+          "max_char_limit": 50,
+          "hide_field_name": false,
+          "show_char_limit": false
+        },
+        {
+          "id": "form-501-employer-phone",
+          "help": "",
+          "name": "טלפון ליצירת קשר",
+          "type": "text",
+          "width": "1/2",
+          "hidden": false,
+          "required": false,
+          "multi_lines": false,
+          "placeholder": "050-0000000",
+          "generates_uuid": false,
+          "max_char_limit": 50,
+          "hide_field_name": false,
+          "show_char_limit": false
+        },
+        {
+          "id": "form-501-employee-section",
+          "help": "",
+          "name": "פרטי העובד",
+          "type": "nf-text",
+          "align": "right",
+          "width": "full",
+          "hidden": false,
+          "content": "<h2>פרטי העובד</h2>",
+          "required": false,
+          "placeholder": ""
+        },
+        {
+          "id": "form-501-employee-name",
+          "help": "",
+          "name": "שם העובד",
+          "type": "text",
+          "width": "1/2",
+          "hidden": false,
+          "required": true,
+          "multi_lines": false,
+          "placeholder": "שם פרטי ושם משפחה",
+          "generates_uuid": false,
+          "max_char_limit": 250,
+          "hide_field_name": false,
+          "show_char_limit": false
+        },
+        {
+          "id": "form-501-employee-id",
+          "help": "",
+          "name": "מספר זהות",
+          "type": "text",
+          "width": "1/2",
+          "hidden": false,
+          "required": true,
+          "multi_lines": false,
+          "placeholder": "000000000",
+          "generates_uuid": false,
+          "max_char_limit": 50,
+          "hide_field_name": false,
+          "show_char_limit": false
+        },
+        {
+          "id": "form-501-employee-role",
+          "help": "",
+          "name": "תפקיד / מחלקה",
+          "type": "text",
+          "width": "full",
+          "hidden": false,
+          "required": false,
+          "multi_lines": false,
+          "placeholder": "תפקיד העובד או המחלקה",
+          "generates_uuid": false,
+          "max_char_limit": 250,
+          "hide_field_name": false,
+          "show_char_limit": false
+        },
+        {
+          "id": "form-501-service-section",
+          "help": "",
+          "name": "תקופת שירות המילואים",
+          "type": "nf-text",
+          "align": "right",
+          "width": "full",
+          "hidden": false,
+          "content": "<h2>תקופת שירות המילואים</h2>",
+          "required": false,
+          "placeholder": ""
+        },
+        {
+          "id": "form-501-service-start",
+          "help": "",
+          "name": "תאריך תחילת השירות",
+          "type": "date",
+          "width": "1/2",
+          "hidden": false,
+          "required": true,
+          "with_time": false,
+          "hide_field_name": false
+        },
+        {
+          "id": "form-501-service-end",
+          "help": "",
+          "name": "תאריך סיום השירות",
+          "type": "date",
+          "width": "1/2",
+          "hidden": false,
+          "required": true,
+          "with_time": false,
+          "hide_field_name": false
+        },
+        {
+          "id": "form-501-service-days",
+          "help": "",
+          "name": "מספר ימי שירות",
+          "type": "text",
+          "width": "1/2",
+          "hidden": false,
+          "required": false,
+          "multi_lines": false,
+          "placeholder": "למשל: 21",
+          "generates_uuid": false,
+          "max_char_limit": 10,
+          "hide_field_name": false,
+          "show_char_limit": false
+        },
+        {
+          "id": "form-501-army-confirmation",
+          "help": "אישור צה\"ל על תקופת השירות",
+          "name": "סוג אישור צבאי",
+          "type": "select",
+          "width": "1/2",
+          "hidden": false,
+          "required": false,
+          "select": {
+            "options": [
+              {
+                "id": "a1",
+                "name": "טופס 3010"
+              },
+              {
+                "id": "a2",
+                "name": "טופס 3021"
+              },
+              {
+                "id": "a3",
+                "name": "אחר"
+              }
+            ]
+          },
+          "hide_field_name": false
+        },
+        {
+          "id": "form-501-salary-section",
+          "help": "",
+          "name": "נתוני שכר",
+          "type": "nf-text",
+          "align": "right",
+          "width": "full",
+          "hidden": false,
+          "content": "<h2>נתוני שכר (החודשים שקדמו לשירות)</h2>",
+          "required": false,
+          "placeholder": ""
+        },
+        {
+          "id": "form-501-salary-details",
+          "help": "השכר החייב בדמי ביטוח בחודשים שקדמו לשירות - הבסיס לחישוב ההחזר",
+          "name": "פירוט שכר חודשי",
+          "type": "text",
+          "width": "full",
+          "hidden": false,
+          "required": false,
+          "multi_lines": true,
+          "placeholder": "פירוט השכר ברוטו לכל אחד מהחודשים שקדמו ליציאה לשירות",
+          "generates_uuid": false,
+          "max_char_limit": 2000,
+          "hide_field_name": false,
+          "show_char_limit": false
+        },
+        {
+          "id": "form-501-attachments",
+          "help": "אישור 3010 או 3021 ותלושי השכר של החודשים שקדמו לשירות",
+          "name": "צירוף מסמכים",
+          "type": "files",
+          "width": "full",
+          "hidden": false,
+          "required": false,
+          "multiple": true,
+          "hide_field_name": false
+        },
+        {
+          "id": "form-501-bank-section",
+          "help": "",
+          "name": "פרטי חשבון בנק להחזר",
+          "type": "nf-text",
+          "align": "right",
+          "width": "full",
+          "hidden": false,
+          "content": "<h2>פרטי חשבון בנק להחזר</h2>",
+          "required": false,
+          "placeholder": ""
+        },
+        {
+          "id": "form-501-bank-name",
+          "help": "",
+          "name": "שם הבנק",
+          "type": "text",
+          "width": "1/3",
+          "hidden": false,
+          "required": false,
+          "multi_lines": false,
+          "placeholder": "שם הבנק",
+          "generates_uuid": false,
+          "max_char_limit": 100,
+          "hide_field_name": false,
+          "show_char_limit": false
+        },
+        {
+          "id": "form-501-bank-branch",
+          "help": "",
+          "name": "מספר סניף",
+          "type": "text",
+          "width": "1/3",
+          "hidden": false,
+          "required": false,
+          "multi_lines": false,
+          "placeholder": "000",
+          "generates_uuid": false,
+          "max_char_limit": 20,
+          "hide_field_name": false,
+          "show_char_limit": false
+        },
+        {
+          "id": "form-501-bank-account",
+          "help": "",
+          "name": "מספר חשבון",
+          "type": "text",
+          "width": "1/3",
+          "hidden": false,
+          "required": false,
+          "multi_lines": false,
+          "placeholder": "000000",
+          "generates_uuid": false,
+          "max_char_limit": 30,
+          "hide_field_name": false,
+          "show_char_limit": false
+        },
+        {
+          "id": "form-501-declaration",
+          "help": "",
+          "name": "הצהרת מעסיק",
+          "type": "nf-text",
+          "align": "right",
+          "width": "full",
+          "hidden": false,
+          "content": "<h2>הצהרת מעסיק</h2><p>אני מצהיר/ה כי הפרטים שמסרתי נכונים ומלאים, וכי שולם לעובד שכר בתקופת שירות המילואים המפורטת.</p>",
+          "required": false,
+          "placeholder": ""
+        },
+        {
+          "id": "form-501-fill-date",
+          "help": "",
+          "name": "תאריך מילוי הטופס",
+          "type": "date",
+          "width": "1/2",
+          "hidden": false,
+          "required": false,
+          "with_time": false,
+          "hide_field_name": false
+        },
+        {
+          "id": "form-501-signature",
+          "help": "הקלדת השם מאשרת את הפרטים שמסרתם. זו אינה חתימה, והיא אינה מחליפה את החתימה על הטופס הרשמי.",
+          "name": "אישור בשם מלא",
+          "type": "text",
+          "width": "1/2",
+          "hidden": false,
+          "required": true,
+          "multi_lines": false,
+          "placeholder": "שם מלא",
+          "generates_uuid": false,
+          "max_char_limit": 250,
+          "hide_field_name": false,
+          "show_char_limit": false
+        }
+      ]
+    },
+    "share_url": "https://formy.co.il/templates/form-501"
+  },
+  "local_order": 68
+}

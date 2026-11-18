@@ -1,0 +1,27 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/compare/easy2sign",
+    "cover": false,
+    "entry": {
+      "kicker": "השוואה",
+      "headline": "Formy מול easy2sign",
+      "sub": "מה נספר במכסה, טופס קליטה מול מסמך מוכן ומתי להישאר עם easy2sign"
+    },
+    "names": []
+  },
+  "drawn": {
+    "kicker": "השוואה",
+    "headline": "Formy מול easy2sign",
+    "sub": "מה נספר במכסה, טופס קליטה מול מסמך מוכן ומתי להישאר עם easy2sign"
+  },
+  "lines": {
+    "headline": [
+      "Formy מול easy2sign"
+    ],
+    "sub": [
+      "מה נספר במכסה, טופס קליטה",
+      "מול מסמך מוכן ומתי להישאר עם easy2sign"
+    ]
+  }
+}
