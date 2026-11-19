@@ -1,0 +1,26 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/features/embed-forms",
+    "cover": false,
+    "entry": {
+      "kicker": "הטמעה באתר",
+      "headline": "מטמיעים טופס באתר בהדבקת קוד",
+      "visual": {
+        "shot": "/img/product/help-embed-popup-options-he.jpg",
+        "alt": "אפשרויות ההטמעה כחלון קופץ: צבע המעגל, אימוג׳י, מיקום בפינה ורוחב הטופס"
+      }
+    },
+    "names": []
+  },
+  "drawn": {
+    "kicker": "הטמעה באתר",
+    "headline": "מטמיעים טופס באתר בהדבקת קוד"
+  },
+  "lines": {
+    "headline": [
+      "מטמיעים טופס",
+      "באתר בהדבקת קוד"
+    ]
+  }
+}

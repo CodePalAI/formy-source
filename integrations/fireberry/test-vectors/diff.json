@@ -1,0 +1,20 @@
+{
+  "description": "What happens to one Fireberry card field when an answer comes back. Shared by api/app/Service/Fireberry/Returns/DiffEngine.php and integrations/fireberry/src/core/diff.ts; both must give these answers.",
+  "cases": [
+    { "name": "empty card field is filled", "type": "text", "old": null, "new": "הרצל 12", "expect": "filled" },
+    { "name": "blank card field is filled", "type": "text", "old": "   ", "new": "הרצל 12", "expect": "filled" },
+    { "name": "same text is same", "type": "text", "old": "הרצל 12", "new": "הרצל 12", "expect": "same" },
+    { "name": "whitespace does not make a conflict", "type": "text", "old": "הרצל  12 ", "new": "הרצל 12", "expect": "same" },
+    { "name": "different text is a conflict", "type": "text", "old": "הרצל 12", "new": "ביאליק 3", "expect": "conflict" },
+    { "name": "phone in national and international form is the same", "type": "telephone", "old": "050-1234567", "new": "0501234567", "expect": "same" },
+    { "name": "phone with country code is the same", "type": "telephone", "old": "+972 50-123-4567", "new": "0501234567", "expect": "same" },
+    { "name": "another phone is a conflict", "type": "telephone", "old": "0501234567", "new": "0527654321", "expect": "conflict" },
+    { "name": "email ignores case", "type": "emailAddress", "old": "Shimrit@Example.com", "new": "shimrit@example.com", "expect": "same" },
+    { "name": "number formatting is the same", "type": "number", "old": "1,410", "new": 1410, "expect": "same" },
+    { "name": "number zero is a value, not empty", "type": "number", "old": "0", "new": 5, "expect": "conflict" },
+    { "name": "date compares the day only", "type": "date", "old": "1990-05-04T00:00:00", "new": "1990-05-04", "expect": "same" },
+    { "name": "another date is a conflict", "type": "date", "old": "1990-05-04", "new": "1991-05-04", "expect": "conflict" },
+    { "name": "picklist value compares as text", "type": "picklist", "old": 1, "new": 1, "expect": "same" },
+    { "name": "empty picklist is filled", "type": "picklist", "old": null, "new": 1, "expect": "filled" }
+  ]
+}

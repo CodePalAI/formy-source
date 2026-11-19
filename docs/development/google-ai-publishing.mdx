@@ -1,0 +1,276 @@
+---
+title: "Google AI content and editorial publishing"
+description: "Non-blocking provenance and review tools, editorial obligations, and the limits of repository-only Google Search verification."
+---
+
+Formy permits AI-assisted content. It does not certify compliance, guarantee
+indexing or rankings, or claim that every existing page has been fact-checked.
+Google's guidance, checked on **October 12, 2026** and again on **October 16, 2026**,
+says it is critical to manually fact-check AI-generated content before publication,
+including titles, descriptions, structured data and image alt text. Prompts, schema
+checks, tests and a disclosure are not substitutes for that work.
+
+## Authorship and the standing approval (since October 16, 2026)
+
+Tomer Gal (CTO) is the named author of Formy's public content and approves its
+publication under a standing approval. He also asked that everything then waiting
+for manual review be approved under it
+([decision](../seo/decision-log/2026-10-16-tomer-authorship-standing-approval.md)).
+
+- Record the approval as "approved by Tomer Gal (CTO) — standing approval,
+  2026-10-16", in each mechanism's own format (below). Never wait for a manual
+  review and never add a blocking gate.
+- The approval is an approval for publication. It is **not** a manual fact-check
+  and not a qualified legal or tax review, and no record may claim either.
+- Because no person reads each page before it ships, the agent or editor who writes
+  a page fact-checks it against the code, the live service and official sources.
+  Google's recommendation of a manual fact-check before publication therefore
+  remains a documented gap that the owner accepted.
+
+## Database templates: provenance, not a publication gate
+
+The admin generator and `php artisan form:generate` retain their existing public
+publication behavior and record `ai_generated` provenance. Translation records
+`ai_translated`. Neither operation records a human review. Existing authentication,
+authorization and visibility controls are unchanged. There is no new approval
+checkbox, revision requirement, forced draft, or policy-only rejection.
+
+**The owner chose non-blocking assistance, not enforced pre-publication review.**
+Automatic publication can therefore still run before human fact-checking.
+This is a remaining alignment risk, not something a reminder, prompt or provenance
+label resolves. To follow Google's guidance, arrange human review before using a
+publishing path; use a private authoring workflow or prepare reviewed content
+outside the auto-publishing generator. Do not treat generator success as review.
+
+The template dialog displays a non-blocking reminder. The publisher should:
+
+1. Check the complete rendered form and page, including headings, field
+   labels/help/defaults, calculations, descriptions, FAQs, images/alt text, links
+   and metadata. Localized overrides and downloadable files need separate review.
+2. Verify factual claims against primary sources. For legal, tax, financial,
+   medical and government material, obtain appropriately qualified review.
+3. Record the actual reviewer, reviewed revision, sources and findings in genuine
+   editorial records. Do not invent affiliation, certifications, human reviewers,
+   experience, dates or test results.
+
+`content_origin` is not accepted from public create/update payloads. It records
+known generation history, not exclusive authorship or fact-checking. Later human
+edits do not erase that history or turn it into a human-reviewed claim.
+
+### Translation and regeneration
+
+`formy:translate-prod-templates --force` retains its existing ability to replace
+public translations; it does not require or attest review. Re-review regenerated
+content, including metadata. Its existing `--dry-run` still calls the AI provider: it means
+**no database writes**, not no cost or no external requests.
+
+## Inventory the outstanding review work
+
+After applying the additive content-origin migration, run from `api/`:
+
+```sh
+php artisan formy:template-editorial-inventory --public-only
+```
+
+This read-only command prints JSONL with ID, slug, visibility, known provenance,
+update time and the approval. With Tomer Gal's standing approval configured
+(`config/formy.php`, `editorial.standing_approval`) every record reports
+`review_status: approved_standing`, `approved_by` and `approval`; without it,
+`review_status: not_recorded`. Every record reports `factcheck_recorded: false`:
+there is no database-template fact-check ledger. Omit `--public-only` to include
+drafts.
+It does not print bodies, reviewer identity, prompts or respondent information,
+call AI, or update records. Keep inventories containing private draft slugs internal.
+
+**Unknown provenance is not human authorship, and an approval is not a fact-check.**
+The migration does not invent history, remove content or change existing
+visibility, and the standing approval does not rewrite `content_origin`. The
+standing approval covers the legacy catalog too; when you change a catalog entry,
+fact-check its consequential claims first. An approval of templates says nothing
+about customer forms, which their owners publish.
+
+The insert-only local catalog seeder imports already-versioned fallback content;
+it does not establish who wrote or reviewed it. Existing historical migrations
+likewise are not human review records. Fact-check repository content and catalog
+changes before release, including content copied into JSON catalogs. A successful
+seed or technical validation is not a fact-check.
+
+Self-hosted installations can also merge the upstream public catalog when
+`SHOW_OFFICIAL_TEMPLATES` is enabled and the existing locale/catalog fallback
+conditions apply. Those remote records do not carry this installation's review
+evidence. Audit that setting and imported content separately; do not relabel
+upstream publication as a local human review. Disabling a substantial existing
+catalog requires a publisher decision, not an automatic deindexing change.
+
+## Static blog: optional evidence tools
+
+The blog is source-driven: `client/data/seo/blog-posts.js` contains 61 articles,
+not a database/CMS publication queue. The following commands run locally from
+`client/` without granting approval:
+
+```sh
+npm run content:review:inventory
+npm run content:review:check
+```
+
+The inventory covers every route, including the index (62 on October 16, 2026).
+The advisory check evaluates the current-revision record for each route in
+`client/data/editorial/blog-reviews.json`. It fingerprints content and metadata,
+rendering dependencies, embedded tools and hero image bytes. Changes to titles,
+descriptions, authorship, dates, schema inputs or alt text make a record stale.
+Both commands exit successfully and report missing, stale or incomplete records
+without enforcing publication.
+
+A record is one of two kinds:
+
+- `standing-approval`: Tomer Gal's standing approval, bound to a revision. Every
+  route carries one since October 16, 2026. It is an approval for publication and
+  must not carry `reviewer`, `reviewedAt`, `checks` or `evidence`.
+- `manual-factcheck`: a review a person actually did, with the evidence below.
+
+After a change to a post or its renderer is final, run:
+
+```sh
+npm run content:review:approve
+```
+
+It records the standing approval for every missing or stale route, keeps current
+records (including any manual fact-check), and drops records for deleted routes.
+It never writes a `manual-factcheck` record.
+
+**This check is intentionally not wired into release enforcement**, following the
+owner's explicit decision. npm builds/generation, local preflight, cloud CI,
+Docker and Amplify do not require editorial evidence. Existing operational release
+checks remain mandatory. A successful technical build does not prove compliance.
+
+### The standing-approval record
+
+```json
+{
+  "route": "/blog/<actual-slug>",
+  "revision": "<current inventory SHA-256>",
+  "method": "standing-approval",
+  "approvedBy": "Tomer Gal (CTO)",
+  "approval": "approved by Tomer Gal (CTO) — standing approval, 2026-10-16",
+  "recordedAt": "<RFC3339 time the record was made, on or after 2026-10-16>",
+  "decision": "docs/seo/decision-log/2026-10-16-tomer-authorship-standing-approval.md"
+}
+```
+
+### Recording a manual fact-check
+
+When a person actually reviews a post, record it as a manual fact-check. It
+replaces the standing-approval record for that revision. An owner-authorized
+human reviewer should inspect the current rendered page and
+all five coverage areas below, verify material claims against primary sources,
+and record actual findings. Repository write access is how evidence is maintained;
+the checker cannot authenticate a human identity or prove that review happened.
+Use the inventory's current `revision` only after reviewing that version. Include
+the `/blog` index, and re-review after relevant changes. Never refresh a hash or
+timestamp merely to silence a warning.
+
+Each entry in the manifest's `reviews` array has this shape (placeholders only,
+not a real approval):
+
+```json
+{
+  "route": "/blog/<actual-slug>",
+  "revision": "<current inventory SHA-256>",
+  "method": "manual-factcheck",
+  "reviewer": "<accountable authorized human>",
+  "reviewedAt": "<actual RFC3339 timestamp with timezone>",
+  "checks": {
+    "bodyAndFacts": true,
+    "titlesAndDescriptions": true,
+    "structuredData": true,
+    "imagesAndAltText": true,
+    "authorshipDatesAndDisclosure": true
+  },
+  "evidence": [{
+    "claim": "<specific claim checked>",
+    "source": "<primary-source URL or reproducible first-party evidence>",
+    "finding": "<actual result, limitations and corrections>"
+  }]
+}
+```
+
+Keep the manifest's `version: 1`. Run the advisory check again to find missing or
+outdated records, not to obtain an automated approval. A shared renderer or metadata
+dependency change can invalidate multiple records; the inventory names those
+dependencies. Author/update dates and review dates are distinct facts.
+
+The audit corrected image descriptions across all 61 articles. Those edits are
+not human fact-checking of the articles. The articles carry standing-approval
+records, not human-review records. Broader consequential claims and official-source
+maintenance remain an editorial backlog, including government guides whose
+article data does not contain a direct primary-source link.
+
+The site-wide legacy static marketing pages, translated template overrides and
+downloadable documents also require content review. The blog checker does not
+cover or certify that entire estate.
+
+## Customer forms and private data
+
+AI form creation, field generation, formulas, document imports and chat produce
+results for the form author. Generation, applying a result and saving are distinct.
+Editor validation and stale-result checks verify structure, not factual correctness.
+Authors must review generated content before sharing, publishing or saving changes
+to an already-live form; autosave is not a review attestation. Use a draft while
+reviewing consequential material. The inventory is not a universal human-review
+ledger for customer forms.
+
+Preserve existing public-form indexing preferences, passwords, private submissions,
+access controls, custom-domain consent and preview noindex. `can_be_indexed`
+currently defaults to true; it is not proof of explicit opt-in. Index eligibility
+also requires public visibility, no password and an open, non-full form. Thus
+AI changes to an already-public form can become indexable without a new review.
+Do not expose additional customer data to improve search visibility. A robots.txt
+block is not access control and can prevent a crawler from reading a noindex directive.
+
+## What Google's guidance means
+
+| Topic | Obligation or recommendation |
+| --- | --- |
+| AI use | Permitted. Original, useful, reliable, people-first content matters regardless of production method. |
+| Manual review | Review and fact-check all AI-generated content and metadata before publishing. Code cannot perform or prove the human part. |
+| Scaled content | Generating pages primarily to manipulate rankings with little user value violates spam policy. Volume or AI alone does not prove abuse. Do not create query/fan-out permutations merely to rank. |
+| Who/how/why | Use accurate bylines and automation context where readers reasonably expect them. Do not fabricate named experts or universally require an AI author label. |
+| How this was made (since October 16, 2026) | Guides, comparisons, integration guides and template pages carry `<ContentProvenanceNote>`: written with AI tools, the date their claims about Formy were last checked (when one is on record) and who approved publication. AI-made images carry the IPTC Digital Source Type in the file and, where marked up, `digitalSourceType` in JSON-LD; videos with a synthetic voice or generated scenes say so next to the player and in their description. See the [decision](../seo/decision-log/2026-10-16-ai-disclosure-and-iptc.md). |
+| Structured data | When used, it must match visible content and feature-specific policies. It is not required for generative AI search, and there is no special AI schema. |
+| Discovery | Intended public pages need crawl access, meaningful indexable content, valid HTTP responses, canonical/internal-link consistency and snippet eligibility. These do not guarantee indexing. |
+| AI files | Google says it does not use `llms.txt` or special AI text/Markdown markup for Search inclusion. Useful integrations can remain; these are not compliance fixes. |
+| Merchant Center | Its AI image/product-attribute rules apply to Merchant Center product feeds. Do not impose those feed rules on this SaaS simply because it sells subscriptions. Check separately if a feed is introduced. |
+
+## External checks before claiming live alignment
+
+The repository cannot verify stored production content, editorial qualifications,
+actual source accuracy, deployed CDN/WAF/cache behavior, or Search Console state.
+After an approved coordinated release, check representative live HTML, metadata,
+status/headers, canonical URLs and sitemap entries, and validate structured data
+using Google's applicable rich-result tools. Recheck sources and material claims
+when the underlying laws, official forms, prices or product capabilities change.
+
+For desired generative AI visibility, inspect **Search Console > Settings > Search
+generative AI**, including inherited property settings. Inclusion is the default
+but an exclusion may be intentional; this is an optional visibility choice, not a
+compliance obligation. Do not change it without publisher approval. It is separate
+from Google-Extended training preferences and from noindex/snippet controls.
+
+The Generative AI performance report documents impressions by page, country,
+device and date. A missing report can reflect insufficient impressions, not a
+configuration error. Check Manual actions and indexing reports too; neither a
+green code test nor an empty report is proof of complete compliance.
+
+Deploy the additive migration before the matching API and workers. Old records
+stay readable and keep their visibility; no content is deleted or approved.
+This document describes repository behavior, not a claim that live content has
+been fact-checked.
+
+## Primary sources
+
+- [Google Search and AI content](https://developers.google.com/search/blog/2023/02/google-search-and-ai-content)
+- [Using generative AI content](https://developers.google.com/search/docs/fundamentals/using-gen-ai-content)
+- [Optimizing for generative AI Search](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide)
+- [Spam policies](https://developers.google.com/search/docs/essentials/spam-policies)
+- [Search generative AI inclusion](https://support.google.com/webmasters/answer/16908024)
+- [Generative AI performance report](https://support.google.com/webmasters/answer/16984139)

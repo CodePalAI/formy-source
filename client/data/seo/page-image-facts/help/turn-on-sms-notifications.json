@@ -1,0 +1,33 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/help/turn-on-sms-notifications",
+    "cover": false,
+    "entry": {
+      "kicker": "מרכז העזרה",
+      "headline": "איך מפעילים התראת SMS על תגובה חדשה",
+      "visual": {
+        "shot": "/img/product/sms-settings-fixed-he-900.jpg",
+        "alt": "חלון ההגדרות של התראת SMS: המתג מופעל, הנמענים הם מספרים קבועים, ובשדה מופיע מספר לדוגמה",
+        "crop": [
+          40,
+          0,
+          820,
+          525
+        ]
+      }
+    },
+    "names": []
+  },
+  "drawn": {
+    "kicker": "מרכז העזרה",
+    "headline": "איך מפעילים התראת SMS על תגובה חדשה"
+  },
+  "lines": {
+    "headline": [
+      "איך מפעילים",
+      "התראת SMS",
+      "על תגובה חדשה"
+    ]
+  }
+}

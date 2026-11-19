@@ -1,0 +1,721 @@
+---
+title: "MCP authorized read runtime"
+description: "The nine base read adapters, their authorization boundaries, and remaining release gates."
+---
+
+# MCP authorized read runtime
+
+This layer implements nine application-backed base reads on the qualified Laravel
+MCP package. It is **not the complete production MCP**, a client-certification
+claim, or permission to enable the resource route. The canonical operation
+manifest remains the complete planned inventory; runtime readiness is separate.
+An executable schema alone does not publish a tool.
+
+Compiled native writer generation **1** qualifies the first three dependency
+profiles, but runtime authority still defaults to **0**. Folder navigation,
+history, response summary and partial-query invocations require a genuinely
+verified native boot;
+they remain unavailable in the default installation. Completed submission
+queries, previously collected detail (including
+partial detail), and plan-independent metadata reads retain their existing
+authority and disclosure rules. The original plan-independent reads do not gain
+a native billing prerequisite.
+The new folder read uses the existing `WorkspaceRead` authority roots without
+adding a plan or paid-feature restriction.
+
+## Guarded installation
+
+`McpServiceProvider` conditionally registers `api/routes/mcp-resource.php` as
+the exact named `mcp.resource` route. Both installation flags default to off:
+
+| Setting | Contract |
+| --- | --- |
+| `FORMY_MCP_ENABLED` | Registers the protected resource when `true`. It is not production release approval. |
+| `FORMY_MCP_OAUTH_ENABLED` | Separately installs the dedicated issuer and first-party consent/connection controls. Required for resource authentication. |
+| `FORMY_MCP_CURSOR_KEY` | A dedicated random 32-byte key in canonical `base64:` plus standard base64 form. No `APP_KEY` fallback, test key, or plaintext-key alternative. |
+| `FORMY_MCP_ALLOWED_ORIGINS` | JSON list of exact canonical origins, at most 64. Default `[]` denies every present Origin; no Origin is allowed for server clients. No wildcard, URL path, duplicate, or request-host inference. |
+
+The issuer, externally reachable resource URL, first-party consent URL, signing
+keys and encryption key follow the separate
+[OAuth installation contract](/development/mcp-oauth-foundation). The configured
+resource URL must reach this `/mcp` route through the deployed ingress; it is not
+inferred from the incoming Host or an `/api` rewrite.
+
+The early boundary validates bounded original bytes and exact Origin/media
+rules before ordinary global normalization. Routed requests then pass a finite
+IP limiter, real `AuthenticateMcp`, actor and connection limiters, and
+`BootMcpResource`. Only authenticated requests resolve the cursor key and
+register real domain adapters. Invalid installation configuration fails with
+private, value-free errors, not a partial catalog or a stock SDK fallback.
+Subsequent requests reuse immutable metadata/stateless adapters, never a
+credential. Missing handler/codec bindings fail rather than silently repairing
+a partially modified registration.
+
+The provider binds the canonical operation metadata, schemas, adapter registry,
+effect-executor registry, policies, and preview contracts as shared application
+services in both HTTP and console workers, independently of exposure flags.
+Constructing these registries performs no database work and installs no domain
+adapter or public tool. Authenticated resource bootstrap reuses those exact
+metadata/schema instances rather than replacing a worker's registry. Missing
+canonical application bindings fail closed before resource composition.
+
+The configured installation composes the eight base reads with the three
+[scoped submission adapters](/development/mcp-submission-reads) in a single
+registration. Submission execution requires PostgreSQL 16 or later; other
+backends do not advertise or approximate it. Each tool remains gated by its
+actual dependencies and current delegated authority.
+
+### Application and worker operation modules
+
+`McpServiceProvider` calls the same `McpOperationBootstrap` in HTTP and console
+applications. Console processes (queue workers, the scheduler, and the
+`artisan optimize` run that caches routes) install modules once per process.
+Web requests install them only on the MCP surface, meaning `/mcp` and `/mcp/*`
+paths. Other web requests, such as the site, public forms, and the ordinary API,
+skip assembly, because it costs hundreds of milliseconds of CPU per request.
+Selected modules are still validated at every boot, and the artifact
+consistency check still applies. You select native modules independently of
+resource exposure and new admission:
+
+| Setting | Contract |
+| --- | --- |
+| `FORMY_MCP_OPERATION_MODULES` | JSON list, default `[]`, at most 256 encoded bytes. Accepts each of `draft_authoring`, `form_lifecycle`, `submission_exports`, and `cancellation` at most once. Cancellation requires at least one originating module. Unknown names, duplicates, malformed JSON, and non-list values fail startup. |
+| `FORMY_MCP_OPERATION_ADMISSION_ENABLED` | Boolean, default `false`. Requires a nonempty module list when true. Controls new-operation tool discovery and dispatch, not historical formats or worker authority. |
+| `FORMY_MCP_ARTIFACTS_DISK` | Required explicit private disk for `submission_exports`; never inherits the default disk. See the [private storage contract](/development/mcp-submission-exports). |
+| `FORMY_MCP_ARTIFACTS_ENABLED` | Separate default-false artifact HTTP route installation; requires the real export module and store. |
+
+The provider uses `DraftAuthoringModule`, `FormLifecycleModule`, `ExportModule`,
+and the explicitly selected `CancellationModule`, not test assemblers or
+substitute policies. It preserves the canonical registries,
+installs the genuine record policy, and captures every selected native result
+format. The export module also adds its real `artifacts.redeem` read adapter.
+Module installation performs no customer-data queries, admissions, or queue
+dispatch. Selecting exports resolves and validates its physical private storage
+before domain registration; installation inside a database transaction is refused.
+
+Cancellation installs after every selected origin, regardless of configuration
+order, and before the shared tool registry and historical record contracts.
+Selecting all four modules captures eight originating result formats; cancellation
+keeps its own source-bound policy rather than a generic record policy. It adds no
+executor, route, implicit origin module or native capability. Its SDK input is
+`{operation: "operations.cancel", operation_id, idempotency_key}`; only the
+last two properties reach the native adapter. See
+[approved cancellation](/development/mcp-cancellation).
+
+The lifecycle module exposes only the existing trash and visibility (publish and
+draft) profiles when their exact readiness predicates pass. Both require the
+genuine boot-bound `FormDefinition` capability and unchanged canonical bindings.
+Only visibility requires the native save-safety queue, privacy hooks and
+operator-notification configuration; trash has no form-save safety dispatch or
+export-storage dependency. Installing lifecycle does not require authoring,
+enable `SubmissionQuota`, or support restoration or purge. See the
+[bounded lifecycle qualification](/development/mcp-form-lifecycle).
+
+Selected modules require the configured HTTPS `app.front_url` and OAuth consent
+origin to agree. The original first-party approval continuation is never derived
+from a request Host or caller URL. When OAuth is enabled and modules are installed,
+the provider loads the authenticated, rate-limited approval routes.
+
+Each module preflights its own candidates before modifying shared registries.
+There is no whole-application registration rollback: a later assembly failure
+must abort startup, not be caught to serve a partially installed process.
+Missing/replaced canonical objects or changed module, frontend, response-budget,
+export-limit, or disk configuration also fail closed. Restart HTTP and queue
+processes with consistent configuration instead of repairing live registries.
+
+To pause new admission, retain the module list and set only admission to false.
+Authorized status/results, already-approved worker effects, and maintenance retain
+their installed native implementations. Removing modules is not an admission
+pause and is not a supported drain of retained work. Resource and artifact HTTP
+flags remain independent. A configuration change is not an atomic cancellation
+of an invocation already entering admission; use coordinated process draining
+and the real authority/cancellation controls for that boundary.
+None of these switches supplies a missing native
+capability, delegated grant, fresh approval, or deployment qualification.
+
+The explicit `mcp.formy.transport.limits` settings use the qualified transport
+defaults: 256 KiB body, depth 32, page size 15, maximum page size 50, and catalog
+ceiling 1000. Construction rejects invalid types, inconsistent limits, and
+values above the qualified hard ceilings; it never clamps configuration.
+`mcp.formy.runtime` supplies response/source ceilings of 256 KiB, a 300-second
+cursor TTL, and routed request limits of 1000 per IP, 120 per actor, and 60 per
+connection per minute. The per-IP limit is only a pre-authentication flood
+guard: hosted connectors such as Claude.ai and ChatGPT call from their vendor's
+shared egress, so one IP bucket is shared by every customer of that vendor, and
+the per-actor and per-connection limits are the real per-customer limits. The
+OAuth token endpoint allows 120 requests per IP per minute for the same reason
+(hosted connectors refresh 300-second access tokens from that egress).
+Rate-limit errors preserve numeric `Retry-After` and
+private/no-store headers. These application rates use Laravel's configured
+rate-limiter cache; they are not edge-level invalid-framing limits, global
+concurrency admission, or proof of multi-replica capacity.
+
+Rebuild Laravel configuration and route caches, and restart application/queue
+workers when changing the installation or immutable key/limit settings.
+Changing the cursor key invalidates outstanding cursors; clients restart
+pagination instead of obtaining an application-key fallback. Credential-key
+rotation and deployment qualification remain separate gates. Never enable a
+partially integrated production rollout merely to exercise this route.
+
+The installed submission source has independent immutable
+`mcp.formy.submissions` budgets: at most 10,000 candidate rows, 16 MiB selected
+source bytes, 2,000 ms per statement, and 1,000 groups by default. Their hard
+ceilings are 10,000, 16 MiB, 5,000 ms, and 1,000 respectively. Budgets include
+authorized lookahead rows. Over-budget aggregates fail explicitly rather than
+returning a sampled total; content-free record counts retain their separately
+qualified data-free SQL path.
+
+## Explicit registration
+
+The integration provider may call:
+
+```php
+McpRuntimeRegistration::register($app);
+```
+
+The optional second argument is an explicit list of complete stateless
+`McpReadAdapter` instances supplied by qualified additional read modules.
+Only canonical direct, nonmutating, local, non-job reads are accepted; duplicate
+IDs and mismatched schema IDs/versions/variants are rejected. Reserved enum
+cases for `submissions.query`, `submissions.detail`, and `submissions.analytics`
+do not provide handlers or advertise those operations. The one-argument call
+still supplies only the eight adapters below. A paginated extra adapter also
+requires the dedicated cursor codec, independently of its `ready()` method.
+
+Register the real dedicated OAuth services and `McpOperationPolicies` first.
+Bind `App\Service\Mcp\Schemas\CursorCodec` with its dedicated random 32-byte key
+and clock before runtime registration. There is no application-key fallback:
+without that binding, the five paginated base tools are undiscoverable and direct
+calls are denied. Registration rejects an existing handler or duplicate policy
+instead of replacing it.
+
+The optional immutable `McpRuntimeLimits` constructor accepts
+`maxResponseBytes = 262144` (1024-262144), `cursorTtlSeconds = 300` (1-900), and
+`maxSourceBytes = 262144` (1024-262144).
+The response ceiling applies to the complete serialized SDK message, including
+both compatibility text and structured content and protocol metadata, not just
+the projected data.
+
+Stored form definitions and settings are not first hydrated as full Eloquent
+JSON attributes. Locked form models contain only ID, workspace ID and persisted
+revision. Database-side projections select approved metadata keys and explicit
+field/child scopes, exclude secrets and apply finite counts and byte budgets
+before PHP receives or decodes the JSON. Reviewed settings containers select only
+their allowed subkeys; summary/name pages preflight their selected scalar bytes.
+Omitted flags remain omitted and explicit null is not rewritten as false.
+Ambiguous duplicate SQLite metadata keys fail closed rather than silently
+selecting a different definition; PostgreSQL uses canonical `jsonb` values.
+Over-budget eligible sources return `limit_exceeded`, never truncated data or
+defaults. Large excluded fields, defaults, integration configuration, and
+unreviewed settings are not materialized or included in those budgets. Native
+PostgreSQL and the isolated SQLite fixture engine are supported; this is not a
+claim of constant-time database scans or a database-engine memory limit.
+
+The provider/route owner separately controls the resource registration:
+`App\Mcp\FormyMcpResource` is an invokable resource callable, not a route
+registration side effect. It requires all of:
+
+- `mcp.formy.enabled === true` and the exact route name `mcp.resource`;
+- the early HTTP boundary's typed, original-body-hash-bound context;
+- `AuthenticateMcp` and a live dedicated `McpCredentialContext`;
+- the explicitly bound canonical `McpToolCallHandler`.
+
+JWT, PAT, cookie, local actor, and anonymous requests are not MCP authority.
+The guard user remains the dedicated OAuth principal. The canonical `User`
+exists only inside the authorized application-operation context.
+
+The separate first-party browser control client sends JSON Content-Type for
+every unsafe method, including bodyless revocation. Exhaustive API inventory
+recognizes only that fixed header branch; dynamic target/method rewrites,
+additional spreads and untracked HTTP clients still require explicit review.
+
+`McpToolResponse` keeps expected application failures in the closed tool error
+envelope (`isError: true`) without echoing native exception messages, model IDs
+or plan context. Ledger failures distinguish expired content, stale proposals,
+uncertain provider outcomes and retained dispatch intent; none automatically
+authorizes a retry. OAuth failures still reach the real HTTP challenge boundary,
+protocol failures retain their JSON-RPC channel, and invalid output or internal
+execution defects never become success-shaped tool results. This shared
+response layer does not install or authorize mutation handlers.
+
+### Ledger-backed operation tools
+
+`McpOperationTool` is a stateless exposure interface for ledger-backed mutations,
+not a read adapter or an independently installed handler. It identifies the exact
+native `OperationAdapter`, its policy, code-authored description and closed
+`projectResult` schema, plus dependency readiness and live discovery eligibility.
+Implementations must not retain requests, users, credentials, models or results.
+Neither `ready()` nor `discoverable()` authorizes admission or execution.
+`ApprovalPreviewContracts::has(id, version)` and `forOperation(id, version)`
+allow composition to verify the exact registered preview instance without
+reflection or a synthetic preview. Unknown versions remain unconfigured;
+looking up a contract does not register or authorize it.
+
+`McpRuntimeCatalog` combines eligible reads, admitted native operation families,
+and closed status/result tools. It is resolved transiently against the current
+registry and policy objects, not cached authority. `McpRuntimeDispatcher` obtains
+the validated tool name and original `stdClass` arguments from
+`McpRequestContext`/`McpRequestValidator`. Reads retain their existing dispatcher.
+Native operations enter `OperationLedger::startDurableProjected`; the common
+output contract validates that exact receipt, continuation, and authorized native
+result. There is no legacy admission fallback or separately unlocked result fetch.
+
+An interface implementation alone registers and advertises nothing. Existing
+read registration continues to reject mutations and provider/job effects;
+operation tools must use the real ledger, idempotency, current grants and
+genuine approval rather than a write hidden inside `McpReadAdapter`.
+
+`McpOperationToolRegistry` validates explicit candidates without registering
+their adapters or policies. Publication requires the exact registered adapter,
+policy and versioned preview, a reviewed `DurableOperationAdapter` and
+`McpExecutionPolicy`, an unchanged closed result descriptor, and the module's
+actual readiness. A missing version-1 capability never falls back to legacy
+admission. Registered historical-result contracts are tracked separately from
+readiness to admit new effects; neither path bypasses live ledger authorization.
+
+Canonical mutation contracts must explicitly require `operations.read` as well
+as action and disclosure grants on the same actual targets. It is not added to
+consent or token scopes. The four draft contracts, `forms.trash`,
+`forms.visibility` and `submissions.export` declare this prerequisite so a write
+cannot commit and only then discover it cannot disclose its receipt or result.
+
+Canonical names can intentionally group operations: the draft field, setting,
+calculation and logic contracts share `formy_apply_form_changes`.
+`LedgerOperationTool` describes a finite, closed `operation` selector alongside
+the selected native input fields. Only eligible registered cases enter that
+schema. Selection strips only that validated tag from a detached argument
+object; the native adapter and ledger still validate and authorize the actual
+operation. Each call selects one operation, not a generic executor or an
+unimplemented cross-operation atomic batch. Tool descriptions and both input
+and output schemas are stable regardless of registration order.
+
+`McpOperationOutputContract` provides the separate bounded admission envelope:
+the actual ledger state and a closed `{receipt, approval, result}` object.
+The nested result retains the adapter's exact validated domain shape, including
+saved/unchanged authoring envelopes or artifact metadata. Empty
+`receipt.artifact_ids` does not erase a domain result. The shared job receipt
+rules still enforce operation version, counts and outcomes.
+
+An awaiting-approval result requires the real core-generated continuation and
+no domain result. `McpApprovalContinuation` pins its HTTPS frontend origin to
+the authenticated browser origin, exact configured path and approval ID,
+64-character hexadecimal handoff, and unexpired timestamp. It creates no
+challenge and grants no authority. Other ledger states never carry an approval
+link. A succeeded response requires the authorized domain result; other states
+may retain a historical committed result, so a null result or cancellation
+must not be presented as proof of rollback.
+
+These output contracts do not replace native proposal/result schemas or bypass
+`OperationLedger` result authorization. The dispatcher obtains status and result
+through the actual ledger, then validates the exact closed
+[operation-record contract](/development/mcp-operation-records). Record discovery
+requires live `operations.read`; each invocation also enforces the original action,
+disclosure, target, and current authority requirements. Paused new admission does
+not remove these descriptors or call the original producer's `ready()` method.
+Complete HTTP response limits include compatibility text duplication.
+Advertised output schemas declare an object root for the legacy wire contract;
+their closed success and error alternatives remain unchanged. Consumers must
+validate the server's descriptor rather than repair a missing root type.
+When variant cases differ only in their required discriminator, the emitted
+schema shares one unchanged closed object with a finite discriminator enum.
+Cases with different fields, constraints or required keys retain their exact
+union. This avoids repeating identical saved/unchanged receipts without raising
+the descriptor budget or changing native validation.
+
+## Executable reads
+
+| Operation | Actual output and limits |
+| --- | --- |
+| `context.current` | Safe actor/connection identifiers and explicit consent bounds, with grant strings intersected with current token scopes. No credentials, email, principal token IDs, or membership/security stamps. |
+| `account.profile.read` | Current canonical self-account ID, name, email and three native verification/security booleans. Empty closed input, explicit account-level `account.read`, no workspace/plan or credential inventory. |
+| `workspaces.read` | Selected workspace IDs, names, and current roles, including explicitly granted navigation under form-limited consent. This does not confer workspace administration or access to other forms. |
+| `workspaces.folders.read` | `formy_list_folders`: IDs, names, native colors and positions in one explicitly whole-workspace grant. No contained forms, counts, tags, mutations or implicit tenant selection. |
+| `forms.list` | Safe summaries from one selected workspace and its exact allowed form collection. No search, sort, folder, tag, aggregate, submission count, or cross-workspace variant. |
+| `forms.read` | `safe_definition_v1`: persisted definition revision, selected field metadata, and the shared catalog's 19 reviewed scalar settings. Not the raw form resource or a round-trip editable definition. |
+| `forms.fields.inspect` | Explicitly permitted current field metadata and permitted repeater children. Archived child metadata is labeled from its stored archive location. |
+| `forms.history.read` | Version ID, form ID, UTC creation time, and nullable creator ID only. Requires whole-form field authority and the existing analytics/history entitlement. No snapshots, diffs, or hidden-field version counts. |
+| `integrations.read` | Integration ID/type and active/inactive status only. Preserves the existing `manageIntegrations` role policy. No hook destinations, credentials, configuration, logic, events, or provider relations. |
+
+### Whole-workspace folder navigation
+
+`workspaces.folders.read` v1 implements only the existing `list` variant. Its
+closed input is `{workspace_id, limit, cursor}`; `limit` is 1–50 and the initial
+cursor must be explicit `null`. Search, filters, arbitrary sort clauses, counts
+and form selectors are rejected. Each detached item has exactly `folder_id`,
+`workspace_id`, `name`, `color` and `position`. Names are 1–80 Unicode codepoints;
+colors are the native `brand`, `accent`, `amber`, `emerald`, `rose`, `violet` and
+`slate` values; positions are nonnegative safe integers. None of these stored
+fields is nullable. Native create/update handling of a nullable color input does
+not make a persisted null a valid output. Missing, malformed or noncanonical
+stored metadata, including the lookahead row, fails `InvalidOutput`; it is not
+cast, normalized or silently replaced with defaults.
+
+Discovery and direct invocation require an explicit consent workspace entry with
+`forms: null`, current `workspaces.read` in the real credential intersections,
+present recognized membership, and the native `ownsWorkspace` gate. That gate
+permits current admin, user and readonly members; it is not replaced by `view`
+or an owner-only shortcut. Form- and field-limited consent can still support
+the original workspace-navigation read, but never exposes all workspace folders.
+Such folder calls are concealed or denied, not successful empty pages. A genuinely
+empty authorized workspace returns `items: []` and `next_cursor: null`.
+
+The adapter uses the existing whole-workspace authorization target and genuine
+`WorkspaceRead` read-set/snapshot path. It requires a verified native boot even
+though all plan tiers may read folders. No native profile, root, grant format,
+module or feature-default change is introduced. The bounded ID page and its
+metadata remain inside the common rooted frame through projection and fresh
+membership, gate and credential checks.
+
+Ordering is ascending folder ID, deliberately not the editable `position`.
+The reader locks at most `limit + 1` IDs, preflights only their allowlisted scalar
+bytes with bounded per-row sizing (not SQL aggregation), and fetches exactly
+those columns. It never loads `Folder` resource relations or contained
+forms/answers, computes business aggregates or dispatches a job/provider
+operation. The unchanged native roots may issue their two always-false empty
+form-mapping/locking queries; no form rows are selected. The existing encrypted
+cursor binds the operation,
+credential/policy snapshot, workspace, limit and fixed ID-ordering rule. Every
+page uses current authority and stored metadata: keyset ordering is not a database
+snapshot across requests. A same-policy issuer pause does not invent a new
+pagination epoch; calls fail while the issuer is quiesced and still revalidate
+after activation.
+
+### Current self-account metadata
+
+`formy_get_account` implements `account.profile.read` **v1**. Its only argument
+object is `{}`: user/workspace identifiers, roles, filters, field lists and
+variant selectors are rejected, not ignored. One composite DTO covers the
+inventoried `profile`, `verification_status` and `security_status` variants:
+
+| Field | Source and contract |
+| --- | --- |
+| `user_id` | Positive canonical Formy user ID, bound to the validated current actor; never the OAuth principal ID. |
+| `name`, `email` | Current stored self-profile strings, at most 255 characters each; email must be nonempty. |
+| `email_verified` | Native `hasVerifiedEmail()` status: verification timestamp is non-null, without disclosing that timestamp. |
+| `two_factor_enabled` | Native `hasTwoFactorEnabled()` status: this user's single actual polymorphic MFA row has a non-null `enabled_at`. Absent or pending enrollment is false. Multiple owned rows are ambiguous and fail closed; `EXISTS` is not a substitute for native status. No secret, recovery, device or enrollment data is returned. |
+| `can_change_email` | Native `canChangeEmail()` status, using `filled(password)` semantics, not a password-presence payload or permission to mutate the account. Null/empty/native-ASCII-whitespace-only values are false; `"0"` is filled. |
+
+Both the validated credential's original scope ceiling and its current account
+grant must contain `account.read`. Context, workspace and form grants do not
+substitute for it. The existing account target, canonical actor/lifecycle locks
+and final credential revalidation apply; blocking, identity/security changes,
+consent reduction, client revocation and refresh retirement remain authoritative.
+This read adds no plan/PAT-eligibility check or native entitlement profile.
+
+`AccountReadAdapter` obtains a separate bounded scalar snapshot through
+`McpStoredReadSource::account()`, not `UserController::current`, `UserResource`
+or User serialization. It never loads workspace/provider/plan relations into
+the authenticated actor. Database expressions compute the three flags without
+selecting password hashes or MFA/recovery values. PostgreSQL's native trim
+handles its representable whitespace; the SQLite qualification path also
+preserves PHP's NUL behavior without rewriting stored data. The projector
+checks the exact expected canonical user ID and the closed six-field output.
+The native MFA morph-one relation has no database uniqueness constraint. Its
+private aggregate examines at most two matching native-relation rows. Detection
+and status share one statement/snapshot; multiple owned rows fail without
+returning a count or choosing an arbitrary status. Foreign morph types do not
+participate.
+Oversized or invalid stored output fails through the existing safe error channel,
+never a partial profile or a fabricated default.
+
+The account projection adds no domain writes, callbacks, jobs, external requests,
+storage access or diagnostic output. This does **not** remove or conceal existing
+authentication behavior: security-stamp validation privately reads canonical
+User/MFA material, and `AuthenticateMcp` updates connection activity before the
+read. These are not projection secret selections or account mutations.
+
+Workspace/role/member/license/plan/billing/referral/tour/admin data, provider and
+avatar URLs, credentials, recovery values and raw timestamps/counters are absent.
+This is not account mutation, security management, browser completion, or full
+account-family support. No exposure, admission, generation or limit default changes.
+
+The focused tests include native predicate parity on SQLite and owned
+PostgreSQL, genuine managed first-provider OAuth/registered SDK calls, original
+and current grants, lifecycle denials, isolation and synthetic secret canaries.
+`api/tests/Mcp/account-read-parity.mjs` consumes the untouched three-era wire
+artifacts emitted by `McpOperationRuntimeTest` when `MCP_ACCOUNT_WIRE_ARTIFACT`
+is explicitly set. It uses the existing locked Node 22 SDK2 consumer dependencies
+and independent Ajv2020/metaschema checks, with negative controls and a 65,536-byte
+full-message qualification ceiling. It does not establish external HTTP/TLS
+client certification or production readiness.
+
+### Native read scopes and conditional entry
+
+`McpEntitledReadAdapter` and `McpEntitledReadPolicy` declare actual native
+predicates. Folder navigation, history and response summary require `WorkspaceRead`;
+a submission query requires it only for its explicit, required `partial` selector. Canonical
+input validation rejects absent, null, unknown, or caller-added selectors before
+root discovery. Detail has no status selector and deliberately keeps its plain
+policy: native source rules permit reading previously collected partial detail
+after a downgrade.
+
+The common `McpAuthorityPhases` entry acquires genuine actor/owner/policy,
+connection/client, workspace/form and native-fact roots around authorization,
+source reads, projection and final revalidation. The server resolves the exact
+form/workspace mapping with a bounded query; nonexistent, deleted and mismapped
+targets fail closed. `McpLiveEntitlements::refresh()` now requires the actual
+active `WorkspaceRead` scope and returns its fresh native workspace. It does not
+clear caches as a substitute for authority or infer an owner from input.
+
+The additive `McpConditionalEntitlementPolicy` exemption is valid only for a
+canonical direct, read-only, nonmutating, local, non-job, non-approval invocation.
+It is rejected in admission, approval, execution, status and result phases,
+and cannot exempt a mutation or provider operation. No empty native profile,
+proposal witness retrofit, or cached allowance is introduced.
+
+`McpReadDispatcher` checks `readyFor(stdClass)` after canonical `inputShape`
+validation and before common execution. Fixed native readers are also filtered
+from registry readiness by the immutable capability. Compiled writer generation
+1 qualifies `FormDefinition`, `WorkspaceRead` and `AccountWorkspaces`, but a
+configured generation or an existing schema alone is insufficient: the first
+ordinary provider boot must verify the PostgreSQL histories and current private
+configuration. Native authority still defaults to 0; `SubmissionQuota` stays
+false even in a qualified installation.
+
+### Catalogue integration before lifecycle locks
+
+`ListFormyMcpTools` calls `McpReadDiscovery::visibility` at transaction level
+zero, before its legacy credential-lock frame. It supplies all read bindings
+whose canonical policy identity is still registered, including unready bindings,
+through `McpRuntimeCatalog::discoveryBindings()`. A replaced or missing policy
+does not become eligible through discovery; the existing read-only hide/deny
+behavior is preserved. Installed operation-module identity drift separately fails
+resource bootstrap. The service
+performs bounded consent/membership/form candidate prechecks without native
+facts or Eloquent callbacks, then uses real `WorkspaceRead` roots and the genuine
+lifecycle bridge for each candidate predicate. Candidate bounds fail explicitly;
+no list is silently truncated. No candidates produces `false`, not an empty
+profile or an empty successful authority scope.
+
+For every input binding whose typed adapter has
+`requiresNativeDiscovery() === true`, the result contains a boolean keyed by
+canonical operation ID, including `false` for unavailable capabilities.
+Ordinary and mixed completed-query discovery intentionally have no entry.
+The catalogue requires a present boolean for every registered native predicate,
+even at capability zero, and rejects unexpected native-hint keys. Missing or
+malformed data is unavailable, **never** a fallback to `discoverable()` under
+already-held legacy locks. Authentication, root or state failures propagate.
+The caller still revalidates the credential and its final catalogue snapshot.
+
+These request-local booleans are code-only visibility hints, not later
+authorization, native witnesses or execution leases. Actual calls reacquire
+their own required roots. Completed queries and already-collected response detail
+retain their plan-independent path; a catalogue lookup does not grant native
+invocation readiness or enable production.
+
+Every paginated input requires `limit` (1-50) and `cursor` (explicit `null` for
+the first page). Ordering is ascending database ID, with no timestamp-only
+ordering or caller-selected sort. Pages return only `items` and `next_cursor`;
+there is no total-count query. A frozen empty allowed collection produces an
+empty page, never a fallback to a broader workspace query.
+
+Reads retain the existing domain entitlement rules rather than adding a
+transport paywall. The history gate refreshes the existing plan and feature-flag
+cache inputs before calling `PlanPolicy`; a cached paid entitlement is not a
+lease granted by MCP consent.
+
+Additional read modules can call `McpLiveEntitlements::refresh(Workspace): void`
+before their existing canonical feature checks. This also discards an eagerly
+loaded membership collection; it does not grant a feature or replace domain
+authorization. `canReadHistory()` uses this same refresh path.
+
+## Authorization and data path
+
+The canonical dispatcher obtains arguments exclusively through
+`McpRequestValidator::toolArguments(Request): stdClass`. It never uses the SDK's
+associative `params['arguments']` or Laravel's normalized input bag. Shape
+validation precedes concealed target resolution. Full input validation uses
+the live, server-derived `FieldSelection`, followed by:
+
+1. `McpGrantAuthorizer::executeDirect` fencing under User -> Connection locks;
+2. scoped model queries, Workspace -> Form locks, existing `Gate::forUser` rules,
+   and explicit action/disclosure/token-scope intersections;
+3. a frozen target collection or explicit form/field target;
+4. detached allowlisted snapshots and the shared `MetadataProjector`;
+5. `ResultEnvelope::make(..., arguments: $validatedArguments)` and output
+   validation, followed by credential revalidation before returning;
+6. bounded SDK serialization.
+
+The policy wrapper accepts the shared `McpPolicyContext` view for type
+compatibility, but these direct no-job read adapters explicitly reject anything
+other than a live `McpCredentialContext` before invoking an adapter. HTTP,
+dispatch and adapter entries remain live-only. Shared model/grant helpers use
+the view's `scopeCeiling()` accessor; a policy view is not authentication or
+approval, and no worker context is converted into a live credential.
+
+Collection policies use only `formCollection(Workspace, exactIds)` and
+`workspaceNavigation(exactIds)`. These metadata-only target kinds include
+returned rows and the authorized lookahead row. They do not relax
+`allowsWorkspace(..., formId: null)` or grant workspace-wide mutation rights.
+The callback fetches only the frozen IDs, discards lookahead, and never reruns
+a widening query. Grant bounds restrict the base query before pagination.
+
+Secret/password fields are excluded even if explicitly consented. Repeater
+children require their own grant and their parent descriptor. Missing or
+unsupported **selected** definitions fail closed; denied field names, defaults,
+raw logic, or values are not projected. History is unavailable under partial
+field consent because version existence and timestamps could reveal denied
+field edits.
+
+Definition revisions come from the persisted `definition_revision` column.
+There is no timestamp or default fallback. PostgreSQL/SQLite database boolean
+representations are converted only for reviewed stored scalar settings; MCP
+input types are never coerced.
+
+The current contract bounds each metadata result to 200 root fields and 70
+children per repeater, with at most 500 explicitly selected descriptors overall.
+`context.current` currently permits 100 workspaces, 100 selected forms per
+workspace, and 500 field IDs per form. These result limits are not promises of
+unbounded consent serialization: oversized results fail closed, never truncate
+silently. Aligning larger OAuth selection ceilings or adding scoped paging is a
+separate contract change.
+
+## Discovery and cursors
+
+The runtime registry retains immutable metadata and stateless adapters, never
+a request, user, model, credential, selection, or result. Handler resolution is
+transient. A tool is discoverable only when its adapter and schema exist, its
+exact policy instance is registered, dependencies are available, and current
+credential/domain authority permits at least one selected scope.
+
+`tools/list` is rebuilt under live credential fencing on every request, with
+deterministic tool-name ordering. HTTP responses are private/no-store; modern
+protocol discovery additionally has private, zero-TTL hints. There are no
+list-change subscriptions or durable sessions in this slice.
+
+Runtime catalog continuations require a bounded canonical
+`{offset,snapshot}` cursor. The lowercase SHA-256 snapshot binds current
+credential identity/consent/policy/token scopes/membership state, the actual
+descriptor catalog, requested page size, and configured response-byte budget.
+Missing, changed, foreign, or out-of-range
+continuations return a protocol error requiring discovery to restart. The
+digest is not authority: every page revalidates again. Legacy fixture-only
+offset cursors remain supported by the transport test fixtures but are not
+accepted as runtime continuations.
+
+Pages contain at most the requested number of tools. Serialization measures the
+complete maintained SDK response, including era-specific metadata, escaped
+values, and continuation bytes. If that response exceeds the configured budget,
+the page retains the largest fitting prefix of complete descriptors and advances
+its cursor by the number actually returned. No descriptor or historical result
+variant is truncated or skipped. A single descriptor that cannot fit with its
+envelope fails explicitly; the transport keeps its independent final byte ceiling.
+
+Domain page cursors use the shared encrypted `CursorCodec`, not that catalog
+offset format. They bind operation/version, freshly revalidated authority,
+the complete normalized query excluding only its cursor, and the fixed
+ordering policy. Form-scoped history/inventory cursors also bind the current
+persisted definition revision. Changing limit, scope, identity, query, or bound
+revision invalidates a cursor; expired cursors cannot be renewed by replay.
+
+## Errors and release gates
+
+The official 2025-11-25 and 2026-07-28 tools specifications distinguish protocol
+failures from tool execution failures. Unknown/unimplemented tools, malformed
+protocol requests, and server/output failures use JSON-RPC errors. Valid tool
+calls with invalid operation arguments, concealed missing targets, domain
+policy denials, entitlement failures, or cursor errors use `isError: true` with
+a bounded value-free `ErrorEnvelope`. The advertised output schema includes
+that error alternative; errors never have a saved/read success envelope.
+
+Dedicated OAuth challenges, revalidation failures, and transport denials keep
+their reviewed HTTP status and headers through a narrow maintained SDK
+`HttpTransport` extension. Unexpected failures are reported through the real
+MCP exception boundary without exception values, request bodies, SQL bindings,
+or provider payloads. No vendor source is patched.
+
+The default-off provider/route installation has separate real-framework coverage
+in `McpResourceInstallationTest`, including genuine OAuth, all three protocol
+eras, private failures, explicit origins, actual throttling and credential-free
+registration reuse. Secret provisioning/rotation, integrated browser and real
+client/Inspector interoperability, live socket/proxy behavior, and the remaining
+operation domains are still release gates. The package/protocol and ingress
+qualification documents still apply, including the pre-Kernel JSON-allocation
+limit: ingress before PHP, not middleware, bounds that initial allocation.
+Revision-dependent rollout must also follow the coordinated API/browser/worker
+and legacy-data migration gates in
+[form-definition revisions](/development/form-definition-revisions).
+The backend-only intermediate is not an independently deployable release.
+
+The targeted runtime suites are `McpReadRuntimeContextTest`,
+`McpReadRuntimeFormsTest`, and `RuntimeLimitsTest`. PostgreSQL keyset/type behavior
+is additionally qualified using the existing disposable identity-checked
+runner's `--suite=runtime` selector and `McpReadRuntimeTest`; it must never target
+a shared database.
+The fixed `--suite=runtime-source` selector runs `McpStoredReadSourceTest` against
+actual oversized PostgreSQL JSON, selected/secret/archived fields, settings
+containers, and query-count bounds without requiring the OAuth/HTTP fixture.
+
+`--suite=resource` exercises the real provider-loaded route, lazy eleven-adapter
+composition, genuine OAuth token, SDK dispatcher, exact submission values,
+configured source budgets and subsequent connection revocation on an owned
+PostgreSQL database. CI runs the runtime, stored-source, submission and installed
+resource selectors separately, alongside the auth/approval concurrency suites.
+Fixed native analytics/history remain undiscoverable when native authority was
+off at application boot. Changing fixture configuration after that boot does not
+upgrade the bound capability.
+The resource suite preserves its exact decimal and aggregate-budget assertions
+through the genuine common rooted read entry, separately from those explicit HTTP
+readiness denials. The dedicated `--suite=native-reads` gate covers native owner
+and global-policy writer overlap and the independence of completed/detail reads.
+
+`NativeEntitlementInstallationTest` supplies the complementary positive proof:
+an ordinary first provider boot with explicitly configured native authority and
+the real migrated/advanced state, followed by HTTP OAuth issuance and actual
+Kernel/SDK workspace-native reads in all three protocol eras. It preserves
+paid-feature denial after native plan loss and completed-read independence,
+without authorizing submission quota or installing an account tool.
+`NativeEntitlementBootTest` covers the positive and fail-closed bootstrap matrix;
+`NativeEntitlementEpochTest` preserves old-content rejection and fresh status
+semantics across a real maintenance epoch advance. These isolated fixtures
+leave production defaults and the separate deployment drain gate unchanged.
+
+The same installed selector's `--filter=folder` cases use genuine first-party
+OAuth issuance and the real Kernel/SDK pipeline, not inserted test credentials.
+They cover whole-workspace versus form/field-limited authority, the three native
+roles across free/lite/basic/pro/enterprise, the actual `ownsWorkspace` gate,
+revocation/attenuation/role drift, bounded cursors, selected-byte preflight and
+malformed stored output. The full catalog retains the original reads and the
+complete authoring descriptor under a 65,536-byte test ceiling in all three
+protocol eras; neither runtime defaults nor descriptor branches are changed.
+This is owned PostgreSQL/PHP qualification, not a browser, ingress or end-client
+certification.
+
+`--suite=operation-runtime` exercises all eight selected originating formats through
+the actual provider. It uses HTTP login, reviewed dynamic client registration,
+S256 authorization, first-party consent and the real token endpoint, not inserted
+credentials. All three protocol eras run JSON and CSV export admission, exact
+idempotent replay/conflict, browser approval with fresh password verification,
+and a separate database queue worker using the same production module bootstrap.
+That worker has new admission and resource/artifact routes disabled. The suite
+checks actual retained results and encrypted-file downloads, narrow-refresh
+denials, revocation erasure, complete catalog pagination and stale cursors, and
+private failures after configuration or canonical-registry drift. Pending and
+queued export cancellation run through the actual SDK and fresh browser approval
+in each protocol era. Their command receipts have zero effects and remain distinct
+from the immutable target receipt. A fresh database worker cannot publish the
+cancelled queued file; its already-reserved artifact metadata is not a downloadable
+file and is left to the existing maintenance lifecycle.
+
+The fixture uses a 64 KiB response budget. The complete eight-origin status and
+result schemas force byte-aware paging even when the requested item count would
+fit on one page; every returned RPC body remains within that budget. Production
+defaults are unchanged. It is a
+Kernel/SDK/worker proof, not raw-wire ingress or an external client certification.
+
+Recorded qualification used PHP 8.3.30, isolated SQLite memory databases, and
+new identity-checked PostgreSQL 16.15 containers with UTC server sessions:
+
+| Scope | Tests | Assertions |
+| --- | ---: | ---: |
+| Owned runtime, source, registry, and limits | 97 | 843 |
+| Combined MCP and existing JWT/PAT/provider/route regressions, without runtime exclusions | 1,240 | 11,663 |
+| Native PostgreSQL protected read runtime | 3 | 49 |
+| Native PostgreSQL stored-source boundaries | 7 | 100 |
+| Native PostgreSQL OAuth races and cutoffs | 10 | 106 |
+
+The owned suite includes 28 real form/read HTTP cases with 401 assertions;
+source deletion uses the shared authorized definition writer and checks its
+persisted revision increment. These are overlapping suites, not additive test
+totals. Native test containers were removed after each run. This record does not
+claim real-client, live socket/disconnect, or production deployment qualification.
