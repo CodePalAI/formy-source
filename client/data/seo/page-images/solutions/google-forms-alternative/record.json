@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/solutions/google-forms-alternative",
+  "inputs": {
+    "content": "92e0d43bf267",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/solutions/google-forms-alternative.a0a181f63b91.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 47648,
+    "sourceType": "digitalCreation",
+    "alt": "מעבר מגוגל פורמס: מה להעביר ומה לבדוק. בודקים קודם טופס אחד: שאלות, מקטעים, לוגיקה, קבצים והמשך הטיפול. פתרון של Formy."
+  },
+  "figures": []
+}

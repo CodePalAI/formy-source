@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/integrations/how-to-integrate-google-sheets-with-your-form",
+  "inputs": {
+    "content": "99ef694a5942",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/integrations/how-to-integrate-google-sheets-with-your-form.967e06c5557f.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 45671,
+    "sourceType": "digitalCreation",
+    "alt": "חיבור Google Sheets לטפסי Formy. שולחים תגובות לגיליון חדש או לגיליון שבחרתם, ובודקים שהן מגיעות. מדריך חיבור של Formy."
+  },
+  "figures": []
+}

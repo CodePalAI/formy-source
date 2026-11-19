@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/features/payment-forms",
+  "inputs": {
+    "content": "ba7c052acc4c",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/features/payment-forms.240c4988d0ff.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 52242,
+    "sourceType": "composite",
+    "alt": "טופס תשלום: זמינות, זכאות ומגבלות. יכולת של Formy, עם צילום מסך של עמוד תודה אחרי הרשמה, עם קישור לתשלום מקדמה בעמוד התשלום של העסק."
+  },
+  "figures": []
+}

@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/compare/gravity-forms",
+  "inputs": {
+    "content": "82f005806cd8",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/compare/gravity-forms.0b1343465754.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 41963,
+    "sourceType": "digitalCreation",
+    "alt": "Formy מול Gravity Forms. תוסף ל-WordPress מול שירות מתארח, ומתי Gravity Forms מתאים יותר. השוואה של Formy."
+  },
+  "figures": []
+}

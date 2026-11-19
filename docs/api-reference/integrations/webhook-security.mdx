@@ -1,0 +1,261 @@
+---
+title: "Webhook delivery and signatures"
+description: "Verify that a webhook came from Formy, and handle retries, duplicates and edits safely"
+---
+
+# Webhook delivery and signatures
+
+Formy sends an HTTPS `POST` with a JSON body to your webhook URL for every completed response, and again when a completed response is edited. This page covers the headers on each request, how to verify the signature, and what Formy does when your server does not answer.
+
+## Request headers
+
+| Header | Sent | Value |
+| --- | --- | --- |
+| `X-Formy-Event` | Always | `form.submission.created` for a new response. `form.submission.updated` when a completed response is edited through its edit link, matched by a unique field, or changed by the form owner. |
+| `X-Formy-Delivery` | Always | A UUID for this delivery. It stays the same on every retry. |
+| `X-Formy-Signature` | When you set a secret | `t=<unix seconds>,v1=<hex HMAC-SHA256 of "t.body">` |
+| `X-Webhook-Signature` | When you set a secret | `sha256=<hex HMAC-SHA256 of the body>`, the original scheme. |
+| `User-Agent` | Always | `Formy-Webhooks/1.0` |
+| `Content-Type` | Always | `application/json` |
+
+Formy also sends the custom headers you configure, up to 10. A custom header cannot replace the `X-Formy-*` headers, the signatures or `Content-Type`.
+
+## Verify the signature
+
+When you set a webhook secret (at least 12 characters, under **Advanced settings**), Formy signs every request. Verify `X-Formy-Signature`: it proves the request came from Formy, that the body was not changed, and when it was sent, so a captured request cannot be replayed later.
+
+1. Split the header on `,` into `t` (a Unix timestamp in seconds) and `v1` (the signature).
+2. Reject the request if `t` is more than 5 minutes away from your clock.
+3. Compute HMAC-SHA256 with your secret over the string `t`, a period (`.`), and the raw request body.
+4. Compare the result with `v1` using a constant-time comparison. Reject the request if they differ.
+
+Each attempt is signed when it is sent, so a retry carries a fresh timestamp and passes the 5-minute check.
+
+<Warning>
+Use the **raw request body**, exactly as received, before any JSON parsing. Parsing and re-serializing the JSON can change the bytes and break the signature.
+</Warning>
+
+<CodeGroup>
+```javascript Node.js / Express
+const express = require('express');
+const crypto = require('crypto');
+
+const app = express();
+const SECRET = process.env.FORMY_WEBHOOK_SECRET;
+const TOLERANCE_SECONDS = 300;
+
+// express.raw keeps the exact bytes Formy signed.
+app.post('/webhook', express.raw({ type: 'application/json' }), (req, res) => {
+  const header = req.get('X-Formy-Signature') || '';
+  const parts = Object.fromEntries(header.split(',').map((part) => part.split('=', 2)));
+  const timestamp = Number(parts.t);
+
+  if (!SECRET || !parts.v1 || !Number.isInteger(timestamp)) {
+    return res.status(401).send('Missing signature');
+  }
+  if (Math.abs(Date.now() / 1000 - timestamp) > TOLERANCE_SECONDS) {
+    return res.status(401).send('Signature expired');
+  }
+
+  const expected = crypto
+    .createHmac('sha256', SECRET)
+    .update(`${timestamp}.`)
+    .update(req.body)
+    .digest('hex');
+
+  // timingSafeEqual needs two buffers of the same length.
+  const received = Buffer.from(parts.v1);
+  const wanted = Buffer.from(expected);
+  if (received.length !== wanted.length || !crypto.timingSafeEqual(received, wanted)) {
+    return res.status(401).send('Invalid signature');
+  }
+
+  const deliveryId = req.get('X-Formy-Delivery');
+  const event = req.get('X-Formy-Event');
+  const payload = JSON.parse(req.body.toString('utf8'));
+  // Skip deliveryId if you have already processed it, then handle the event.
+  console.log(event, deliveryId, payload.submission_id);
+
+  res.sendStatus(200);
+});
+
+app.listen(3000);
+```
+
+```python Python / Flask
+import hashlib
+import hmac
+import os
+import time
+
+from flask import Flask, abort, request
+
+app = Flask(__name__)
+SECRET = os.environ['FORMY_WEBHOOK_SECRET'].encode()
+TOLERANCE_SECONDS = 300
+
+
+@app.post('/webhook')
+def webhook():
+    header = request.headers.get('X-Formy-Signature', '')
+    parts = dict(part.split('=', 1) for part in header.split(',') if '=' in part)
+    try:
+        timestamp = int(parts['t'])
+        received = parts['v1']
+    except (KeyError, ValueError):
+        abort(401)
+
+    if abs(time.time() - timestamp) > TOLERANCE_SECONDS:
+        abort(401)
+
+    raw_body = request.get_data()  # the exact bytes Formy signed
+    expected = hmac.new(SECRET, f'{timestamp}.'.encode() + raw_body, hashlib.sha256).hexdigest()
+    if not hmac.compare_digest(received, expected):
+        abort(401)
+
+    delivery_id = request.headers.get('X-Formy-Delivery')
+    payload = request.get_json()
+    # Skip delivery_id if you have already processed it, then handle the event.
+    print(request.headers.get('X-Formy-Event'), delivery_id, payload['submission_id'])
+
+    return '', 200
+```
+
+```php PHP / Laravel
+<?php
+
+use Illuminate\Http\Request;
+
+// routes/api.php
+Route::post('/webhook', function (Request $request) {
+    $secret = env('FORMY_WEBHOOK_SECRET');
+    parse_str(str_replace(',', '&', (string) $request->header('X-Formy-Signature')), $parts);
+    $timestamp = (int) ($parts['t'] ?? 0);
+    $received = (string) ($parts['v1'] ?? '');
+
+    if (! $secret || $received === '' || abs(time() - $timestamp) > 300) {
+        abort(401);
+    }
+
+    // getContent() is the raw body, exactly as Formy signed it.
+    $expected = hash_hmac('sha256', $timestamp.'.'.$request->getContent(), $secret);
+    if (! hash_equals($expected, $received)) {
+        abort(401);
+    }
+
+    $deliveryId = $request->header('X-Formy-Delivery');
+    $payload = $request->json()->all();
+    // Skip $deliveryId if you have already processed it, then handle the event.
+
+    return response()->noContent();
+});
+```
+
+```bash cURL testing
+SECRET="test-webhook-secret"
+BODY='{"form_title":"My Form","submission_id":456,"submission":{"email":"test@example.com"}}'
+T=$(date +%s)
+V1=$(printf '%s' "$T.$BODY" | openssl dgst -sha256 -hmac "$SECRET" -hex | awk '{print $NF}')
+
+curl -X POST http://localhost:3000/webhook \
+  -H "Content-Type: application/json" \
+  -H "X-Formy-Event: form.submission.created" \
+  -H "X-Formy-Delivery: $(uuidgen)" \
+  -H "X-Formy-Signature: t=$T,v1=$V1" \
+  -d "$BODY"
+```
+</CodeGroup>
+
+### The original signature
+
+Formy still sends `X-Webhook-Signature` for receivers built on it. It is an HMAC-SHA256 of the raw body alone, prefixed with `sha256=`. It does not include a timestamp, so it cannot stop a captured request from being replayed. Use `X-Formy-Signature` for new receivers.
+
+## Retries
+
+Answer with any `2xx` status within 10 seconds. Formy does not follow redirects and treats a `3xx` answer as delivered, which is how Google Apps Script web apps reply.
+
+| Your server | What Formy does |
+| --- | --- |
+| Answers `2xx` or `3xx` | Records the delivery as successful. |
+| Cannot be reached, its host does not resolve, or it takes longer than 10 seconds | Tries again later. |
+| Answers `408`, `425`, `429` or any `5xx` | Tries again later. |
+| Answers any other `4xx` | Stops at once, records the failure and emails the form owner. A wrong URL or a rejected request does not fix itself. |
+
+Formy makes up to 8 attempts in about 24 hours. Counted from the first attempt, the retries happen after 30 seconds, 2 minutes, 10 minutes, 1 hour, 4 hours, 12 hours and 24 hours. Each wait can run up to 10% longer, so the retries piled up while your server was down do not all arrive in the same second.
+
+If the last attempt fails, the form owner gets an email that says how many attempts were made. To keep a broken endpoint from flooding their inbox, Formy sends at most one such email per webhook a day for each cause, such as a `404` or an unreachable host. A different cause emails straight away. The response itself is always saved in Formy, on the form's responses page. You can see every delivery's outcome under the webhook's **Past events**, including the failures that were not emailed.
+
+Formy builds every attempt when it sends it:
+
+- A change to the webhook URL, secret or custom headers applies to the retries still waiting.
+- File links in the payload are signed afresh for each attempt.
+- A response deleted in the meantime is not sent.
+- Pausing or deleting the webhook cancels the retries still waiting. A paused webhook records them as **Not sent**.
+
+## Handle duplicates and order
+
+A delivery can reach you more than once. For example, your server may process a request but answer after the 10-second limit, and Formy then retries it. Store each `X-Formy-Delivery` value you process and skip any you have seen.
+
+Retries also mean deliveries can arrive out of order: an edit can reach you before a retried `form.submission.created` for the same response. Use the `submission_id` in the body to create or update the record you keep for the response, instead of always adding a new one.
+
+<Note>
+Google Apps Script cannot read request headers in `doPost(e)`. Deduplicate there by the `submission_id` in the body.
+</Note>
+
+## Custom headers
+
+Formy sends the custom headers you configure with every request. You can add up to 10. Formy refuses headers it sets itself or that could mislead your server: `Authorization`, `Content-Type`, `Content-Length`, `Host`, `Cookie`, `X-Forwarded-For`, `X-Forwarded-Proto`, `X-Real-IP`, `X-Requested-With`, `X-CSRF-Token`, `Accept-Encoding`, `Transfer-Encoding`, the `X-Formy-*` headers and `X-Webhook-Signature` (`WebhookIntegration::BLOCKED_HEADERS`, compared case-insensitively). Names and values are limited to 255 characters each. To pass a token, use a header of your own, such as `X-Api-Key`, or rely on the signature.
+
+```bash
+POST /webhook HTTP/1.1
+Host: example.com
+Content-Type: application/json
+User-Agent: Formy-Webhooks/1.0
+X-Formy-Event: form.submission.created
+X-Formy-Delivery: 3f1c2a8e-5b7d-4c1e-9a0f-2d6b8e4c7a19
+X-Formy-Signature: t=1760000000,v1=5d2b8f...
+X-Webhook-Signature: sha256=abc123def456...
+X-Custom-Header: custom-value
+
+{
+  "form_id": 123,
+  "form_title": "Contact Form",
+  "submission_id": 456,
+  "submission": { ... },
+  "data": { ... }
+}
+```
+
+## Security best practices
+
+<Tip>
+1. **Use HTTPS**: Formy only sends webhooks to `https://` URLs with a valid certificate.
+2. **Use a strong secret**: Generate a random secret of at least 32 characters. Formy requires at least 12.
+3. **Verify before you parse**: Check the signature and the timestamp before you parse or act on the body.
+4. **Compare in constant time**: Use `crypto.timingSafeEqual`, `hmac.compare_digest` or `hash_equals`.
+5. **Keep secrets out of code**: Store the secret in an environment variable or a secret manager.
+6. **Rotate the secret when it may have leaked**: Update it in Formy and on your server together. Retries still waiting are signed with the new secret.
+7. **Log verification failures**: A burst of failed signatures can mean someone is probing your endpoint.
+</Tip>
+
+## Troubleshooting
+
+### Signature mismatch
+
+1. **Use the raw body**: Calculate the signature over the request body before JSON parsing.
+2. **Check the secret**: Use exactly the secret saved in the webhook's advanced settings.
+3. **Include the timestamp**: `v1` signs `t`, a period and the body, not the body alone.
+4. **Check middleware order**: Capture the raw body before any middleware parses it.
+5. **Test with cURL**: Use the cURL example above to check your verification code.
+
+### Missing signature headers
+
+1. Check that the webhook has a secret under **Advanced settings**. Without a secret, Formy sends no signature headers.
+2. Check that the webhook is active.
+3. Check the webhook's **Past events** for failed or skipped deliveries.
+
+## Test your webhook
+
+Use a request inspector such as [webhook.site](https://webhook.site) or [RequestBin](https://requestbin.com) to see the headers and body Formy sends.
+
+To test a server on your own machine, expose it with a tunnel such as [ngrok](https://ngrok.com) and use the HTTPS URL it gives you.

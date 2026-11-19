@@ -1,0 +1,21 @@
+{
+  "admin": {
+    "backoffice": {
+      "users": {
+        "detail_email": "דיוור",
+        "detail_email": "אימייל",
+        "equal_value": "Email",
+        "equal_value": "Email"
+      }
+    }
+  },
+  "rows": [
+    {
+      "name": "First",
+      "name": "Second"
+    },
+    {
+      "name": "Allowed in another object"
+    }
+  ]
+}

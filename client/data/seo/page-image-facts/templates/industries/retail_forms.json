@@ -1,0 +1,33 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/templates/industries/retail_forms",
+    "cover": false,
+    "entry": {
+      "kicker": "תבניות",
+      "headline": "טפסים לחנות: תיקונים והחזרות",
+      "visual": {
+        "phones": [
+          "/templates/product-return-and-exchange-form-template",
+          "/templates/customer-repair-intake-form-template",
+          "/templates/delivery-receipt-form-template"
+        ]
+      }
+    },
+    "names": [
+      "טופס החזרת או החלפת מוצר",
+      "טופס קבלת מוצר לתיקון",
+      "טופס אישור מסירה ותיעוד חוסרים ונזקים"
+    ]
+  },
+  "drawn": {
+    "kicker": "תבניות",
+    "headline": "טפסים לחנות: תיקונים והחזרות"
+  },
+  "lines": {
+    "headline": [
+      "טפסים לחנות:",
+      "תיקונים והחזרות"
+    ]
+  }
+}
