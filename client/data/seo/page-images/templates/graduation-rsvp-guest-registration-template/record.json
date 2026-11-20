@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "path": "/templates/graduation-rsvp-guest-registration-template",
+  "inputs": {
+    "content": "e6e73fe4d821",
+    "page": "58921f557923",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/templates/graduation-rsvp-guest-registration-template.7b72cbf1aa4e.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 69496,
+    "sourceType": "composite",
+    "alt": "טופס אישור הגעה ורישום אורחים לטקס סיום לימודים. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון.",
+    "previous": [
+      {
+        "src": "/img/og/templates/graduation-rsvp-guest-registration-template.27a0303c9c6f.jpg",
+        "bytes": 69058,
+        "until": "2027-05-08"
+      }
+    ]
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "טופס אישור הגעה ורישום אורחים לטקס סיום, עם השדות מספר מלווים, העדפת ארוחה, בקשות מיוחדות ועוד",
+      "caption": "כך נראה בטלפון העמוד הראשון של \"טופס אישור הגעה ורישום אורחים לטקס סיום\", עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/graduation-rsvp-guest-registration-template-phone-390.9c32213e7b5f.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 15849
+        },
+        {
+          "src": "/img/figures/templates/graduation-rsvp-guest-registration-template-phone-390.21e04b47f151.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 23308
+        },
+        {
+          "src": "/img/figures/templates/graduation-rsvp-guest-registration-template-phone-780.772ed9dd6941.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 25672
+        },
+        {
+          "src": "/img/figures/templates/graduation-rsvp-guest-registration-template-phone-780.10d0841b545d.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 47092
+        }
+      ]
+    }
+  ]
+}

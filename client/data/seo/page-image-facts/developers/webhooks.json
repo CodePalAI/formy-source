@@ -1,0 +1,27 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/developers/webhooks",
+    "cover": false,
+    "entry": {
+      "kicker": "Developers",
+      "headline": "Formy webhooks: payload and signature",
+      "visual": {
+        "code": "X-Formy-Signature: t=<unix>,v1=<hmac>\n\n{\n  \"form_id\": 1,\n  \"form_title\": \"Service agreement\",\n  \"form_slug\": \"service-agreement\",\n  …\n}",
+        "alt": "the X-Formy-Signature header over the start of a webhook body: the form ID, title and slug"
+      },
+      "lang": "en"
+    },
+    "names": []
+  },
+  "drawn": {
+    "kicker": "Developers",
+    "headline": "Formy webhooks: payload and signature"
+  },
+  "lines": {
+    "headline": [
+      "Formy webhooks:",
+      "payload and signature"
+    ]
+  }
+}

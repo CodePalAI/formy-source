@@ -1,0 +1,8 @@
+[
+    {
+        "name": "workspaceId",
+        "label": "Workspace",
+        "type": "text",
+        "required": true
+    }
+]

@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "path": "/templates/form-5329",
+  "inputs": {
+    "content": "294cc487033a",
+    "page": "0b0a855afe03",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/templates/form-5329.038394d9c41b.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 61173,
+    "sourceType": "composite",
+    "alt": "שאלון הכנה לטופס 5329. תבנית ב-Formy, עם צילום מסך שלה בטלפון."
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "שאלון הכנה לטופס 5329, עם טקסט פתיחה ואחריו השאלה \"למה ממלאים את הטופס\"",
+      "caption": "כך נראה בטלפון העמוד הראשון בתבנית \"שאלון הכנה לטופס 5329\" של Formy, עוד לפני שתשנו בה משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/form-5329-phone-390.d7ebf5bc08e1.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 9636
+        },
+        {
+          "src": "/img/figures/templates/form-5329-phone-390.65389e138793.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 14336
+        },
+        {
+          "src": "/img/figures/templates/form-5329-phone-780.c3cb0c4f4818.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 14675
+        },
+        {
+          "src": "/img/figures/templates/form-5329-phone-780.13152595739a.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 28804
+        }
+      ]
+    }
+  ]
+}

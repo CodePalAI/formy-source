@@ -1,0 +1,1780 @@
+{
+ "_comment": "Real GET /admin/analytics/signup-refs payloads from SignupRefFunnelReportTest fixtures (definitions/limitations prose omitted). Regenerate when the API contract changes.",
+ "range": {
+  "contract": "signup-ref-funnel-v1",
+  "mode": "range",
+  "ref_prefix": null,
+  "small_sample_threshold": 30,
+  "activation_contract": "completed-response-activation-v1",
+  "exclusion_policy": "completed-response-creators-v1",
+  "base_exclusion_policy": "seo-eligible-users-v1",
+  "window": {
+   "signup_from": "2026-08-01T00:00:00+00:00",
+   "signup_to_exclusive": "2026-09-09T12:00:00+00:00",
+   "observed_at": "2026-09-09T12:00:00+00:00",
+   "excluded_accounts": {
+    "base_policy": 0,
+    "retained_staff_role": 0
+   },
+   "cohort_accounts": 11,
+   "unknown_ref_accounts": 1,
+   "matched_accounts": 11,
+   "totals": {
+    "signups": 11,
+    "as_of": {
+     "eligible_accounts": 11,
+     "immature_accounts": 0,
+     "small_sample": true,
+     "activated": {
+      "status": "observed_lower_bound",
+      "reason": null,
+      "count": 4,
+      "rate": 0.3636,
+      "interval": {
+       "low": 0.1517,
+       "high": 0.6462
+      }
+     },
+     "signed_document": {
+      "status": "observed_lower_bound",
+      "reason": null,
+      "count": 2,
+      "rate": 0.1818,
+      "interval": {
+       "low": 0.0514,
+       "high": 0.477
+      }
+     },
+     "paid": {
+      "status": "observed_lower_bound",
+      "reason": null,
+      "count": 1,
+      "rate": 0.0909,
+      "interval": {
+       "low": 0.0162,
+       "high": 0.3774
+      }
+     }
+    },
+    "d7": {
+     "eligible_accounts": 10,
+     "immature_accounts": 1,
+     "small_sample": true,
+     "activated": {
+      "status": "observed_lower_bound",
+      "reason": null,
+      "count": 3,
+      "rate": 0.3,
+      "interval": {
+       "low": 0.1078,
+       "high": 0.6032
+      }
+     },
+     "signed_document": {
+      "status": "observed_lower_bound",
+      "reason": null,
+      "count": 1,
+      "rate": 0.1,
+      "interval": {
+       "low": 0.0179,
+       "high": 0.4042
+      }
+     },
+     "paid": {
+      "status": "unavailable",
+      "reason": "capture_time_not_recorded",
+      "count": null,
+      "rate": null,
+      "interval": null
+     }
+    },
+    "d30": {
+     "eligible_accounts": 6,
+     "immature_accounts": 5,
+     "small_sample": true,
+     "activated": {
+      "status": "observed_lower_bound",
+      "reason": null,
+      "count": 1,
+      "rate": 0.1667,
+      "interval": {
+       "low": 0.0301,
+       "high": 0.5635
+      }
+     },
+     "signed_document": {
+      "status": "observed_lower_bound",
+      "reason": null,
+      "count": 2,
+      "rate": 0.3333,
+      "interval": {
+       "low": 0.0968,
+       "high": 0.7
+      }
+     },
+     "paid": {
+      "status": "unavailable",
+      "reason": "capture_time_not_recorded",
+      "count": null,
+      "rate": null,
+      "interval": null
+     }
+    }
+   },
+   "rows": [
+    {
+     "signup_ref": "home_hero",
+     "signups": 5,
+     "as_of": {
+      "eligible_accounts": 5,
+      "immature_accounts": 0,
+      "small_sample": true,
+      "activated": {
+       "status": "observed_lower_bound",
+       "reason": null,
+       "count": 3,
+       "rate": 0.6,
+       "interval": {
+        "low": 0.2307,
+        "high": 0.8824
+       }
+      },
+      "signed_document": {
+       "status": "observed_lower_bound",
+       "reason": null,
+       "count": 1,
+       "rate": 0.2,
+       "interval": {
+        "low": 0.0362,
+        "high": 0.6245
+       }
+      },
+      "paid": {
+       "status": "observed_lower_bound",
+       "reason": null,
+       "count": 1,
+       "rate": 0.2,
+       "interval": {
+        "low": 0.0362,
+        "high": 0.6245
+       }
+      }
+     },
+     "d7": {
+      "eligible_accounts": 5,
+      "immature_accounts": 0,
+      "small_sample": true,
+      "activated": {
+       "status": "observed_lower_bound",
+       "reason": null,
+       "count": 3,
+       "rate": 0.6,
+       "interval": {
+        "low": 0.2307,
+        "high": 0.8824
+       }
+      },
+      "signed_document": {
+       "status": "observed_lower_bound",
+       "reason": null,
+       "count": 1,
+       "rate": 0.2,
+       "interval": {
+        "low": 0.0362,
+        "high": 0.6245
+       }
+      },
+      "paid": {
+       "status": "unavailable",
+       "reason": "capture_time_not_recorded",
+       "count": null,
+       "rate": null,
+       "interval": null
+      }
+     },
+     "d30": {
+      "eligible_accounts": 2,
+      "immature_accounts": 3,
+      "small_sample": true,
+      "activated": {
+       "status": "observed_lower_bound",
+       "reason": null,
+       "count": 1,
+       "rate": 0.5,
+       "interval": {
+        "low": 0.0945,
+        "high": 0.9055
+       }
+      },
+      "signed_document": {
+       "status": "observed_lower_bound",
+       "reason": null,
+       "count": 1,
+       "rate": 0.5,
+       "interval": {
+        "low": 0.0945,
+        "high": 0.9055
+       }
+      },
+      "paid": {
+       "status": "unavailable",
+       "reason": "capture_time_not_recorded",
+       "count": null,
+       "rate": null,
+       "interval": null
+      }
+     }
+    },
+    {
+     "signup_ref": "pricing_hero",
+     "signups": 2,
+     "as_of": {
+      "eligible_accounts": 2,
+      "immature_accounts": 0,
+      "small_sample": true,
+      "activated": {
+       "status": "observed_lower_bound",
+       "reason": null,
+       "count": 0,
+       "rate": 0,
+       "interval": {
+        "low": 0,
+        "high": 0.6576
+       }
+      },
+      "signed_document": {
+       "status": "observed_lower_bound",
+       "reason": null,
+       "count": 1,
+       "rate": 0.5,
+       "interval": {
+        "low": 0.0945,
+        "high": 0.9055
+       }
+      },
+      "paid": {
+       "status": "observed_lower_bound",
+       "reason": null,
+       "count": 0,
+       "rate": 0,
+       "interval": {
+        "low": 0,
+        "high": 0.6576
+       }
+      }
+     },
+     "d7": {
+      "eligible_accounts": 2,
+      "immature_accounts": 0,
+      "small_sample": true,
+      "activated": {
+       "status": "observed_lower_bound",
+       "reason": null,
+       "count": 0,
+       "rate": 0,
+       "interval": {
+        "low": 0,
+        "high": 0.6576
+       }
+      },
+      "signed_document": {
+       "status": "observed_lower_bound",
+       "reason": null,
+       "count": 0,
+       "rate": 0,
+       "interval": {
+        "low": 0,
+        "high": 0.6576
+       }
+      },
+      "paid": {
+       "status": "unavailable",
+       "reason": "capture_time_not_recorded",
+       "count": null,
+       "rate": null,
+       "interval": null
+      }
+     },
+     "d30": {
+      "eligible_accounts": 1,
+      "immature_accounts": 1,
+      "small_sample": true,
+      "activated": {
+       "status": "observed_lower_bound",
+       "reason": null,
+       "count": 0,
+       "rate": 0,
+       "interval": {
+        "low": 0,
+        "high": 0.7935
+       }
+      },
+      "signed_document": {
+       "status": "observed_lower_bound",
+       "reason": null,
+       "count": 1,
+       "rate": 1,
+       "interval": {
+        "low": 0.2065,
+        "high": 1
+       }
+      },
+      "paid": {
+       "status": "unavailable",
+       "reason": "capture_time_not_recorded",
+       "count": null,
+       "rate": null,
+       "interval": null
+      }
+     }
+    },
+    {
+     "signup_ref": "home_start_price_quote",
+     "signups": 1,
+     "as_of": {
+      "eligible_accounts": 1,
+      "immature_accounts": 0,
+      "small_sample": true,
+      "activated": {
+       "status": "observed_lower_bound",
+       "reason": null,
+       "count": 1,
+       "rate": 1,
+       "interval": {
+        "low": 0.2065,
+        "high": 1
+       }
+      },
+      "signed_document": {
+       "status": "observed_lower_bound",
+       "reason": null,
+       "count": 0,
+       "rate": 0,
+       "interval": {
+        "low": 0,
+        "high": 0.7935
+       }
+      },
+      "paid": {
+       "status": "observed_lower_bound",
+       "reason": null,
+       "count": 0,
+       "rate": 0,
+       "interval": {
+        "low": 0,
+        "high": 0.7935
+       }
+      }
+     },
+     "d7": {
+      "eligible_accounts": 0,
+      "immature_accounts": 1,
+      "small_sample": true,
+      "activated": {
+       "status": "no_eligible_accounts",
+       "reason": null,
+       "count": 0,
+       "rate": null,
+       "interval": null
+      },
+      "signed_document": {
+       "status": "no_eligible_accounts",
+       "reason": null,
+       "count": 0,
+       "rate": null,
+       "interval": null
+      },
+      "paid": {
+       "status": "unavailable",
+       "reason": "capture_time_not_recorded",
+       "count": null,
+       "rate": null,
+       "interval": null
+      }
+     },
+     "d30": {
+      "eligible_accounts": 0,
+      "immature_accounts": 1,
+      "small_sample": true,
+      "activated": {
+       "status": "no_eligible_accounts",
+       "reason": null,
+       "count": 0,
+       "rate": null,
+       "interval": null
+      },
+      "signed_document": {
+       "status": "no_eligible_accounts",
+       "reason": null,
+       "count": 0,
+       "rate": null,
+       "interval": null
+      },
+      "paid": {
+       "status": "unavailable",
+       "reason": "capture_time_not_recorded",
+       "count": null,
+       "rate": null,
+       "interval": null
+      }
+     }
+    },
+    {
+     "signup_ref": "none",
+     "signups": 1,
+     "as_of": {
+      "eligible_accounts": 1,
+      "immature_accounts": 0,
+      "small_sample": true,
+      "activated": {
+       "status": "observed_lower_bound",
+       "reason": null,
+       "count": 0,
+       "rate": 0,
+       "interval": {
+        "low": 0,
+        "high": 0.7935
+       }
+      },
+      "signed_document": {
+       "status": "observed_lower_bound",
+       "reason": null,
+       "count": 0,
+       "rate": 0,
+       "interval": {
+        "low": 0,
+        "high": 0.7935
+       }
+      },
+      "paid": {
+       "status": "observed_lower_bound",
+       "reason": null,
+       "count": 0,
+       "rate": 0,
+       "interval": {
+        "low": 0,
+        "high": 0.7935
+       }
+      }
+     },
+     "d7": {
+      "eligible_accounts": 1,
+      "immature_accounts": 0,
+      "small_sample": true,
+      "activated": {
+       "status": "observed_lower_bound",
+       "reason": null,
+       "count": 0,
+       "rate": 0,
+       "interval": {
+        "low": 0,
+        "high": 0.7935
+       }
+      },
+      "signed_document": {
+       "status": "observed_lower_bound",
+       "reason": null,
+       "count": 0,
+       "rate": 0,
+       "interval": {
+        "low": 0,
+        "high": 0.7935
+       }
+      },
+      "paid": {
+       "status": "unavailable",
+       "reason": "capture_time_not_recorded",
+       "count": null,
+       "rate": null,
+       "interval": null
+      }
+     },
+     "d30": {
+      "eligible_accounts": 1,
+      "immature_accounts": 0,
+      "small_sample": true,
+      "activated": {
+       "status": "observed_lower_bound",
+       "reason": null,
+       "count": 0,
+       "rate": 0,
+       "interval": {
+        "low": 0,
+        "high": 0.7935
+       }
+      },
+      "signed_document": {
+       "status": "observed_lower_bound",
+       "reason": null,
+       "count": 0,
+       "rate": 0,
+       "interval": {
+        "low": 0,
+        "high": 0.7935
+       }
+      },
+      "paid": {
+       "status": "unavailable",
+       "reason": "capture_time_not_recorded",
+       "count": null,
+       "rate": null,
+       "interval": null
+      }
+     }
+    },
+    {
+     "signup_ref": "other_recorded",
+     "signups": 1,
+     "as_of": {
+      "eligible_accounts": 1,
+      "immature_accounts": 0,
+      "small_sample": true,
+      "activated": {
+       "status": "observed_lower_bound",
+       "reason": null,
+       "count": 0,
+       "rate": 0,
+       "interval": {
+        "low": 0,
+        "high": 0.7935
+       }
+      },
+      "signed_document": {
+       "status": "observed_lower_bound",
+       "reason": null,
+       "count": 0,
+       "rate": 0,
+       "interval": {
+        "low": 0,
+        "high": 0.7935
+       }
+      },
+      "paid": {
+       "status": "observed_lower_bound",
+       "reason": null,
+       "count": 0,
+       "rate": 0,
+       "interval": {
+        "low": 0,
+        "high": 0.7935
+       }
+      }
+     },
+     "d7": {
+      "eligible_accounts": 1,
+      "immature_accounts": 0,
+      "small_sample": true,
+      "activated": {
+       "status": "observed_lower_bound",
+       "reason": null,
+       "count": 0,
+       "rate": 0,
+       "interval": {
+        "low": 0,
+        "high": 0.7935
+       }
+      },
+      "signed_document": {
+       "status": "observed_lower_bound",
+       "reason": null,
+       "count": 0,
+       "rate": 0,
+       "interval": {
+        "low": 0,
+        "high": 0.7935
+       }
+      },
+      "paid": {
+       "status": "unavailable",
+       "reason": "capture_time_not_recorded",
+       "count": null,
+       "rate": null,
+       "interval": null
+      }
+     },
+     "d30": {
+      "eligible_accounts": 1,
+      "immature_accounts": 0,
+      "small_sample": true,
+      "activated": {
+       "status": "observed_lower_bound",
+       "reason": null,
+       "count": 0,
+       "rate": 0,
+       "interval": {
+        "low": 0,
+        "high": 0.7935
+       }
+      },
+      "signed_document": {
+       "status": "observed_lower_bound",
+       "reason": null,
+       "count": 0,
+       "rate": 0,
+       "interval": {
+        "low": 0,
+        "high": 0.7935
+       }
+      },
+      "paid": {
+       "status": "unavailable",
+       "reason": "capture_time_not_recorded",
+       "count": null,
+       "rate": null,
+       "interval": null
+      }
+     }
+    },
+    {
+     "signup_ref": "unknown",
+     "signups": 1,
+     "as_of": {
+      "eligible_accounts": 1,
+      "immature_accounts": 0,
+      "small_sample": true,
+      "activated": {
+       "status": "observed_lower_bound",
+       "reason": null,
+       "count": 0,
+       "rate": 0,
+       "interval": {
+        "low": 0,
+        "high": 0.7935
+       }
+      },
+      "signed_document": {
+       "status": "observed_lower_bound",
+       "reason": null,
+       "count": 0,
+       "rate": 0,
+       "interval": {
+        "low": 0,
+        "high": 0.7935
+       }
+      },
+      "paid": {
+       "status": "observed_lower_bound",
+       "reason": null,
+       "count": 0,
+       "rate": 0,
+       "interval": {
+        "low": 0,
+        "high": 0.7935
+       }
+      }
+     },
+     "d7": {
+      "eligible_accounts": 1,
+      "immature_accounts": 0,
+      "small_sample": true,
+      "activated": {
+       "status": "observed_lower_bound",
+       "reason": null,
+       "count": 0,
+       "rate": 0,
+       "interval": {
+        "low": 0,
+        "high": 0.7935
+       }
+      },
+      "signed_document": {
+       "status": "observed_lower_bound",
+       "reason": null,
+       "count": 0,
+       "rate": 0,
+       "interval": {
+        "low": 0,
+        "high": 0.7935
+       }
+      },
+      "paid": {
+       "status": "unavailable",
+       "reason": "capture_time_not_recorded",
+       "count": null,
+       "rate": null,
+       "interval": null
+      }
+     },
+     "d30": {
+      "eligible_accounts": 1,
+      "immature_accounts": 0,
+      "small_sample": true,
+      "activated": {
+       "status": "observed_lower_bound",
+       "reason": null,
+       "count": 0,
+       "rate": 0,
+       "interval": {
+        "low": 0,
+        "high": 0.7935
+       }
+      },
+      "signed_document": {
+       "status": "observed_lower_bound",
+       "reason": null,
+       "count": 0,
+       "rate": 0,
+       "interval": {
+        "low": 0,
+        "high": 0.7935
+       }
+      },
+      "paid": {
+       "status": "unavailable",
+       "reason": "capture_time_not_recorded",
+       "count": null,
+       "rate": null,
+       "interval": null
+      }
+     }
+    }
+   ]
+  }
+ },
+ "compare": {
+  "contract": "signup-ref-funnel-v1",
+  "mode": "compare",
+  "ref_prefix": null,
+  "small_sample_threshold": 30,
+  "activation_contract": "completed-response-activation-v1",
+  "exclusion_policy": "completed-response-creators-v1",
+  "base_exclusion_policy": "seo-eligible-users-v1",
+  "split_at": "2026-08-20T00:00:00+00:00",
+  "window_days": 7,
+  "window_seconds": 604800,
+  "window_clipped": false,
+  "follow_up_seconds": 1166400,
+  "before": {
+   "signup_from": "2026-08-13T00:00:00+00:00",
+   "signup_to_exclusive": "2026-08-20T00:00:00+00:00",
+   "observed_at": "2026-09-02T12:00:00+00:00",
+   "excluded_accounts": {
+    "base_policy": 0,
+    "retained_staff_role": 0
+   },
+   "cohort_accounts": 1,
+   "unknown_ref_accounts": 0,
+   "matched_accounts": 1,
+   "totals": {
+    "signups": 1,
+    "as_of": {
+     "eligible_accounts": 1,
+     "immature_accounts": 0,
+     "small_sample": true,
+     "activated": {
+      "status": "observed_lower_bound",
+      "reason": null,
+      "count": 1,
+      "rate": 1,
+      "interval": {
+       "low": 0.2065,
+       "high": 1
+      }
+     },
+     "signed_document": {
+      "status": "observed_lower_bound",
+      "reason": null,
+      "count": 0,
+      "rate": 0,
+      "interval": {
+       "low": 0,
+       "high": 0.7935
+      }
+     },
+     "paid": {
+      "status": "observed_lower_bound",
+      "reason": null,
+      "count": 0,
+      "rate": 0,
+      "interval": {
+       "low": 0,
+       "high": 0.7935
+      }
+     }
+    },
+    "d7": {
+     "eligible_accounts": 1,
+     "immature_accounts": 0,
+     "small_sample": true,
+     "activated": {
+      "status": "observed_lower_bound",
+      "reason": null,
+      "count": 1,
+      "rate": 1,
+      "interval": {
+       "low": 0.2065,
+       "high": 1
+      }
+     },
+     "signed_document": {
+      "status": "observed_lower_bound",
+      "reason": null,
+      "count": 0,
+      "rate": 0,
+      "interval": {
+       "low": 0,
+       "high": 0.7935
+      }
+     },
+     "paid": {
+      "status": "unavailable",
+      "reason": "capture_time_not_recorded",
+      "count": null,
+      "rate": null,
+      "interval": null
+     }
+    },
+    "d30": {
+     "eligible_accounts": 0,
+     "immature_accounts": 1,
+     "small_sample": true,
+     "activated": {
+      "status": "no_eligible_accounts",
+      "reason": null,
+      "count": 0,
+      "rate": null,
+      "interval": null
+     },
+     "signed_document": {
+      "status": "no_eligible_accounts",
+      "reason": null,
+      "count": 0,
+      "rate": null,
+      "interval": null
+     },
+     "paid": {
+      "status": "unavailable",
+      "reason": "capture_time_not_recorded",
+      "count": null,
+      "rate": null,
+      "interval": null
+     }
+    }
+   },
+   "rows": [
+    {
+     "signup_ref": "home_hero",
+     "signups": 1,
+     "as_of": {
+      "eligible_accounts": 1,
+      "immature_accounts": 0,
+      "small_sample": true,
+      "activated": {
+       "status": "observed_lower_bound",
+       "reason": null,
+       "count": 1,
+       "rate": 1,
+       "interval": {
+        "low": 0.2065,
+        "high": 1
+       }
+      },
+      "signed_document": {
+       "status": "observed_lower_bound",
+       "reason": null,
+       "count": 0,
+       "rate": 0,
+       "interval": {
+        "low": 0,
+        "high": 0.7935
+       }
+      },
+      "paid": {
+       "status": "observed_lower_bound",
+       "reason": null,
+       "count": 0,
+       "rate": 0,
+       "interval": {
+        "low": 0,
+        "high": 0.7935
+       }
+      }
+     },
+     "d7": {
+      "eligible_accounts": 1,
+      "immature_accounts": 0,
+      "small_sample": true,
+      "activated": {
+       "status": "observed_lower_bound",
+       "reason": null,
+       "count": 1,
+       "rate": 1,
+       "interval": {
+        "low": 0.2065,
+        "high": 1
+       }
+      },
+      "signed_document": {
+       "status": "observed_lower_bound",
+       "reason": null,
+       "count": 0,
+       "rate": 0,
+       "interval": {
+        "low": 0,
+        "high": 0.7935
+       }
+      },
+      "paid": {
+       "status": "unavailable",
+       "reason": "capture_time_not_recorded",
+       "count": null,
+       "rate": null,
+       "interval": null
+      }
+     },
+     "d30": {
+      "eligible_accounts": 0,
+      "immature_accounts": 1,
+      "small_sample": true,
+      "activated": {
+       "status": "no_eligible_accounts",
+       "reason": null,
+       "count": 0,
+       "rate": null,
+       "interval": null
+      },
+      "signed_document": {
+       "status": "no_eligible_accounts",
+       "reason": null,
+       "count": 0,
+       "rate": null,
+       "interval": null
+      },
+      "paid": {
+       "status": "unavailable",
+       "reason": "capture_time_not_recorded",
+       "count": null,
+       "rate": null,
+       "interval": null
+      }
+     }
+    }
+   ]
+  },
+  "after": {
+   "signup_from": "2026-08-20T00:00:00+00:00",
+   "signup_to_exclusive": "2026-08-27T00:00:00+00:00",
+   "observed_at": "2026-09-09T12:00:00+00:00",
+   "excluded_accounts": {
+    "base_policy": 0,
+    "retained_staff_role": 0
+   },
+   "cohort_accounts": 3,
+   "unknown_ref_accounts": 0,
+   "matched_accounts": 3,
+   "totals": {
+    "signups": 3,
+    "as_of": {
+     "eligible_accounts": 3,
+     "immature_accounts": 0,
+     "small_sample": true,
+     "activated": {
+      "status": "observed_lower_bound",
+      "reason": null,
+      "count": 1,
+      "rate": 0.3333,
+      "interval": {
+       "low": 0.0615,
+       "high": 0.7923
+      }
+     },
+     "signed_document": {
+      "status": "observed_lower_bound",
+      "reason": null,
+      "count": 0,
+      "rate": 0,
+      "interval": {
+       "low": 0,
+       "high": 0.5615
+      }
+     },
+     "paid": {
+      "status": "observed_lower_bound",
+      "reason": null,
+      "count": 0,
+      "rate": 0,
+      "interval": {
+       "low": 0,
+       "high": 0.5615
+      }
+     }
+    },
+    "d7": {
+     "eligible_accounts": 3,
+     "immature_accounts": 0,
+     "small_sample": true,
+     "activated": {
+      "status": "observed_lower_bound",
+      "reason": null,
+      "count": 1,
+      "rate": 0.3333,
+      "interval": {
+       "low": 0.0615,
+       "high": 0.7923
+      }
+     },
+     "signed_document": {
+      "status": "observed_lower_bound",
+      "reason": null,
+      "count": 0,
+      "rate": 0,
+      "interval": {
+       "low": 0,
+       "high": 0.5615
+      }
+     },
+     "paid": {
+      "status": "unavailable",
+      "reason": "capture_time_not_recorded",
+      "count": null,
+      "rate": null,
+      "interval": null
+     }
+    },
+    "d30": {
+     "eligible_accounts": 0,
+     "immature_accounts": 3,
+     "small_sample": true,
+     "activated": {
+      "status": "no_eligible_accounts",
+      "reason": null,
+      "count": 0,
+      "rate": null,
+      "interval": null
+     },
+     "signed_document": {
+      "status": "no_eligible_accounts",
+      "reason": null,
+      "count": 0,
+      "rate": null,
+      "interval": null
+     },
+     "paid": {
+      "status": "unavailable",
+      "reason": "capture_time_not_recorded",
+      "count": null,
+      "rate": null,
+      "interval": null
+     }
+    }
+   },
+   "rows": [
+    {
+     "signup_ref": "home_hero",
+     "signups": 2,
+     "as_of": {
+      "eligible_accounts": 2,
+      "immature_accounts": 0,
+      "small_sample": true,
+      "activated": {
+       "status": "observed_lower_bound",
+       "reason": null,
+       "count": 1,
+       "rate": 0.5,
+       "interval": {
+        "low": 0.0945,
+        "high": 0.9055
+       }
+      },
+      "signed_document": {
+       "status": "observed_lower_bound",
+       "reason": null,
+       "count": 0,
+       "rate": 0,
+       "interval": {
+        "low": 0,
+        "high": 0.6576
+       }
+      },
+      "paid": {
+       "status": "observed_lower_bound",
+       "reason": null,
+       "count": 0,
+       "rate": 0,
+       "interval": {
+        "low": 0,
+        "high": 0.6576
+       }
+      }
+     },
+     "d7": {
+      "eligible_accounts": 2,
+      "immature_accounts": 0,
+      "small_sample": true,
+      "activated": {
+       "status": "observed_lower_bound",
+       "reason": null,
+       "count": 1,
+       "rate": 0.5,
+       "interval": {
+        "low": 0.0945,
+        "high": 0.9055
+       }
+      },
+      "signed_document": {
+       "status": "observed_lower_bound",
+       "reason": null,
+       "count": 0,
+       "rate": 0,
+       "interval": {
+        "low": 0,
+        "high": 0.6576
+       }
+      },
+      "paid": {
+       "status": "unavailable",
+       "reason": "capture_time_not_recorded",
+       "count": null,
+       "rate": null,
+       "interval": null
+      }
+     },
+     "d30": {
+      "eligible_accounts": 0,
+      "immature_accounts": 2,
+      "small_sample": true,
+      "activated": {
+       "status": "no_eligible_accounts",
+       "reason": null,
+       "count": 0,
+       "rate": null,
+       "interval": null
+      },
+      "signed_document": {
+       "status": "no_eligible_accounts",
+       "reason": null,
+       "count": 0,
+       "rate": null,
+       "interval": null
+      },
+      "paid": {
+       "status": "unavailable",
+       "reason": "capture_time_not_recorded",
+       "count": null,
+       "rate": null,
+       "interval": null
+      }
+     }
+    },
+    {
+     "signup_ref": "pricing_hero",
+     "signups": 1,
+     "as_of": {
+      "eligible_accounts": 1,
+      "immature_accounts": 0,
+      "small_sample": true,
+      "activated": {
+       "status": "observed_lower_bound",
+       "reason": null,
+       "count": 0,
+       "rate": 0,
+       "interval": {
+        "low": 0,
+        "high": 0.7935
+       }
+      },
+      "signed_document": {
+       "status": "observed_lower_bound",
+       "reason": null,
+       "count": 0,
+       "rate": 0,
+       "interval": {
+        "low": 0,
+        "high": 0.7935
+       }
+      },
+      "paid": {
+       "status": "observed_lower_bound",
+       "reason": null,
+       "count": 0,
+       "rate": 0,
+       "interval": {
+        "low": 0,
+        "high": 0.7935
+       }
+      }
+     },
+     "d7": {
+      "eligible_accounts": 1,
+      "immature_accounts": 0,
+      "small_sample": true,
+      "activated": {
+       "status": "observed_lower_bound",
+       "reason": null,
+       "count": 0,
+       "rate": 0,
+       "interval": {
+        "low": 0,
+        "high": 0.7935
+       }
+      },
+      "signed_document": {
+       "status": "observed_lower_bound",
+       "reason": null,
+       "count": 0,
+       "rate": 0,
+       "interval": {
+        "low": 0,
+        "high": 0.7935
+       }
+      },
+      "paid": {
+       "status": "unavailable",
+       "reason": "capture_time_not_recorded",
+       "count": null,
+       "rate": null,
+       "interval": null
+      }
+     },
+     "d30": {
+      "eligible_accounts": 0,
+      "immature_accounts": 1,
+      "small_sample": true,
+      "activated": {
+       "status": "no_eligible_accounts",
+       "reason": null,
+       "count": 0,
+       "rate": null,
+       "interval": null
+      },
+      "signed_document": {
+       "status": "no_eligible_accounts",
+       "reason": null,
+       "count": 0,
+       "rate": null,
+       "interval": null
+      },
+      "paid": {
+       "status": "unavailable",
+       "reason": "capture_time_not_recorded",
+       "count": null,
+       "rate": null,
+       "interval": null
+      }
+     }
+    }
+   ]
+  },
+  "comparison": {
+   "totals": {
+    "signups": 2,
+    "signups_change": 2,
+    "as_of": {
+     "activated": {
+      "rate_delta": -0.6667,
+      "comparable": false
+     },
+     "signed_document": {
+      "rate_delta": 0,
+      "comparable": false
+     },
+     "paid": {
+      "rate_delta": 0,
+      "comparable": false
+     }
+    },
+    "d7": {
+     "activated": {
+      "rate_delta": -0.6667,
+      "comparable": false
+     },
+     "signed_document": {
+      "rate_delta": 0,
+      "comparable": false
+     },
+     "paid": {
+      "rate_delta": null,
+      "comparable": false
+     }
+    },
+    "d30": {
+     "activated": {
+      "rate_delta": null,
+      "comparable": false
+     },
+     "signed_document": {
+      "rate_delta": null,
+      "comparable": false
+     },
+     "paid": {
+      "rate_delta": null,
+      "comparable": false
+     }
+    }
+   },
+   "rows": [
+    {
+     "signup_ref": "home_hero",
+     "before": {
+      "signup_ref": "home_hero",
+      "signups": 1,
+      "as_of": {
+       "eligible_accounts": 1,
+       "immature_accounts": 0,
+       "small_sample": true,
+       "activated": {
+        "status": "observed_lower_bound",
+        "reason": null,
+        "count": 1,
+        "rate": 1,
+        "interval": {
+         "low": 0.2065,
+         "high": 1
+        }
+       },
+       "signed_document": {
+        "status": "observed_lower_bound",
+        "reason": null,
+        "count": 0,
+        "rate": 0,
+        "interval": {
+         "low": 0,
+         "high": 0.7935
+        }
+       },
+       "paid": {
+        "status": "observed_lower_bound",
+        "reason": null,
+        "count": 0,
+        "rate": 0,
+        "interval": {
+         "low": 0,
+         "high": 0.7935
+        }
+       }
+      },
+      "d7": {
+       "eligible_accounts": 1,
+       "immature_accounts": 0,
+       "small_sample": true,
+       "activated": {
+        "status": "observed_lower_bound",
+        "reason": null,
+        "count": 1,
+        "rate": 1,
+        "interval": {
+         "low": 0.2065,
+         "high": 1
+        }
+       },
+       "signed_document": {
+        "status": "observed_lower_bound",
+        "reason": null,
+        "count": 0,
+        "rate": 0,
+        "interval": {
+         "low": 0,
+         "high": 0.7935
+        }
+       },
+       "paid": {
+        "status": "unavailable",
+        "reason": "capture_time_not_recorded",
+        "count": null,
+        "rate": null,
+        "interval": null
+       }
+      },
+      "d30": {
+       "eligible_accounts": 0,
+       "immature_accounts": 1,
+       "small_sample": true,
+       "activated": {
+        "status": "no_eligible_accounts",
+        "reason": null,
+        "count": 0,
+        "rate": null,
+        "interval": null
+       },
+       "signed_document": {
+        "status": "no_eligible_accounts",
+        "reason": null,
+        "count": 0,
+        "rate": null,
+        "interval": null
+       },
+       "paid": {
+        "status": "unavailable",
+        "reason": "capture_time_not_recorded",
+        "count": null,
+        "rate": null,
+        "interval": null
+       }
+      }
+     },
+     "after": {
+      "signup_ref": "home_hero",
+      "signups": 2,
+      "as_of": {
+       "eligible_accounts": 2,
+       "immature_accounts": 0,
+       "small_sample": true,
+       "activated": {
+        "status": "observed_lower_bound",
+        "reason": null,
+        "count": 1,
+        "rate": 0.5,
+        "interval": {
+         "low": 0.0945,
+         "high": 0.9055
+        }
+       },
+       "signed_document": {
+        "status": "observed_lower_bound",
+        "reason": null,
+        "count": 0,
+        "rate": 0,
+        "interval": {
+         "low": 0,
+         "high": 0.6576
+        }
+       },
+       "paid": {
+        "status": "observed_lower_bound",
+        "reason": null,
+        "count": 0,
+        "rate": 0,
+        "interval": {
+         "low": 0,
+         "high": 0.6576
+        }
+       }
+      },
+      "d7": {
+       "eligible_accounts": 2,
+       "immature_accounts": 0,
+       "small_sample": true,
+       "activated": {
+        "status": "observed_lower_bound",
+        "reason": null,
+        "count": 1,
+        "rate": 0.5,
+        "interval": {
+         "low": 0.0945,
+         "high": 0.9055
+        }
+       },
+       "signed_document": {
+        "status": "observed_lower_bound",
+        "reason": null,
+        "count": 0,
+        "rate": 0,
+        "interval": {
+         "low": 0,
+         "high": 0.6576
+        }
+       },
+       "paid": {
+        "status": "unavailable",
+        "reason": "capture_time_not_recorded",
+        "count": null,
+        "rate": null,
+        "interval": null
+       }
+      },
+      "d30": {
+       "eligible_accounts": 0,
+       "immature_accounts": 2,
+       "small_sample": true,
+       "activated": {
+        "status": "no_eligible_accounts",
+        "reason": null,
+        "count": 0,
+        "rate": null,
+        "interval": null
+       },
+       "signed_document": {
+        "status": "no_eligible_accounts",
+        "reason": null,
+        "count": 0,
+        "rate": null,
+        "interval": null
+       },
+       "paid": {
+        "status": "unavailable",
+        "reason": "capture_time_not_recorded",
+        "count": null,
+        "rate": null,
+        "interval": null
+       }
+      }
+     },
+     "delta": {
+      "signups": 1,
+      "signups_change": 1,
+      "as_of": {
+       "activated": {
+        "rate_delta": -0.5,
+        "comparable": false
+       },
+       "signed_document": {
+        "rate_delta": 0,
+        "comparable": false
+       },
+       "paid": {
+        "rate_delta": 0,
+        "comparable": false
+       }
+      },
+      "d7": {
+       "activated": {
+        "rate_delta": -0.5,
+        "comparable": false
+       },
+       "signed_document": {
+        "rate_delta": 0,
+        "comparable": false
+       },
+       "paid": {
+        "rate_delta": null,
+        "comparable": false
+       }
+      },
+      "d30": {
+       "activated": {
+        "rate_delta": null,
+        "comparable": false
+       },
+       "signed_document": {
+        "rate_delta": null,
+        "comparable": false
+       },
+       "paid": {
+        "rate_delta": null,
+        "comparable": false
+       }
+      }
+     }
+    },
+    {
+     "signup_ref": "pricing_hero",
+     "before": {
+      "signup_ref": "pricing_hero",
+      "signups": 0,
+      "as_of": {
+       "eligible_accounts": 0,
+       "immature_accounts": 0,
+       "small_sample": true,
+       "activated": {
+        "status": "no_eligible_accounts",
+        "reason": null,
+        "count": 0,
+        "rate": null,
+        "interval": null
+       },
+       "signed_document": {
+        "status": "no_eligible_accounts",
+        "reason": null,
+        "count": 0,
+        "rate": null,
+        "interval": null
+       },
+       "paid": {
+        "status": "no_eligible_accounts",
+        "reason": null,
+        "count": 0,
+        "rate": null,
+        "interval": null
+       }
+      },
+      "d7": {
+       "eligible_accounts": 0,
+       "immature_accounts": 0,
+       "small_sample": true,
+       "activated": {
+        "status": "no_eligible_accounts",
+        "reason": null,
+        "count": 0,
+        "rate": null,
+        "interval": null
+       },
+       "signed_document": {
+        "status": "no_eligible_accounts",
+        "reason": null,
+        "count": 0,
+        "rate": null,
+        "interval": null
+       },
+       "paid": {
+        "status": "unavailable",
+        "reason": "capture_time_not_recorded",
+        "count": null,
+        "rate": null,
+        "interval": null
+       }
+      },
+      "d30": {
+       "eligible_accounts": 0,
+       "immature_accounts": 0,
+       "small_sample": true,
+       "activated": {
+        "status": "no_eligible_accounts",
+        "reason": null,
+        "count": 0,
+        "rate": null,
+        "interval": null
+       },
+       "signed_document": {
+        "status": "no_eligible_accounts",
+        "reason": null,
+        "count": 0,
+        "rate": null,
+        "interval": null
+       },
+       "paid": {
+        "status": "unavailable",
+        "reason": "capture_time_not_recorded",
+        "count": null,
+        "rate": null,
+        "interval": null
+       }
+      }
+     },
+     "after": {
+      "signup_ref": "pricing_hero",
+      "signups": 1,
+      "as_of": {
+       "eligible_accounts": 1,
+       "immature_accounts": 0,
+       "small_sample": true,
+       "activated": {
+        "status": "observed_lower_bound",
+        "reason": null,
+        "count": 0,
+        "rate": 0,
+        "interval": {
+         "low": 0,
+         "high": 0.7935
+        }
+       },
+       "signed_document": {
+        "status": "observed_lower_bound",
+        "reason": null,
+        "count": 0,
+        "rate": 0,
+        "interval": {
+         "low": 0,
+         "high": 0.7935
+        }
+       },
+       "paid": {
+        "status": "observed_lower_bound",
+        "reason": null,
+        "count": 0,
+        "rate": 0,
+        "interval": {
+         "low": 0,
+         "high": 0.7935
+        }
+       }
+      },
+      "d7": {
+       "eligible_accounts": 1,
+       "immature_accounts": 0,
+       "small_sample": true,
+       "activated": {
+        "status": "observed_lower_bound",
+        "reason": null,
+        "count": 0,
+        "rate": 0,
+        "interval": {
+         "low": 0,
+         "high": 0.7935
+        }
+       },
+       "signed_document": {
+        "status": "observed_lower_bound",
+        "reason": null,
+        "count": 0,
+        "rate": 0,
+        "interval": {
+         "low": 0,
+         "high": 0.7935
+        }
+       },
+       "paid": {
+        "status": "unavailable",
+        "reason": "capture_time_not_recorded",
+        "count": null,
+        "rate": null,
+        "interval": null
+       }
+      },
+      "d30": {
+       "eligible_accounts": 0,
+       "immature_accounts": 1,
+       "small_sample": true,
+       "activated": {
+        "status": "no_eligible_accounts",
+        "reason": null,
+        "count": 0,
+        "rate": null,
+        "interval": null
+       },
+       "signed_document": {
+        "status": "no_eligible_accounts",
+        "reason": null,
+        "count": 0,
+        "rate": null,
+        "interval": null
+       },
+       "paid": {
+        "status": "unavailable",
+        "reason": "capture_time_not_recorded",
+        "count": null,
+        "rate": null,
+        "interval": null
+       }
+      }
+     },
+     "delta": {
+      "signups": 1,
+      "signups_change": null,
+      "as_of": {
+       "activated": {
+        "rate_delta": null,
+        "comparable": false
+       },
+       "signed_document": {
+        "rate_delta": null,
+        "comparable": false
+       },
+       "paid": {
+        "rate_delta": null,
+        "comparable": false
+       }
+      },
+      "d7": {
+       "activated": {
+        "rate_delta": null,
+        "comparable": false
+       },
+       "signed_document": {
+        "rate_delta": null,
+        "comparable": false
+       },
+       "paid": {
+        "rate_delta": null,
+        "comparable": false
+       }
+      },
+      "d30": {
+       "activated": {
+        "rate_delta": null,
+        "comparable": false
+       },
+       "signed_document": {
+        "rate_delta": null,
+        "comparable": false
+       },
+       "paid": {
+        "rate_delta": null,
+        "comparable": false
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}

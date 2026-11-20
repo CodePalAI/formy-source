@@ -1,0 +1,45 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/solutions/forms-for-accountants",
+    "cover": false,
+    "entry": {
+      "kicker": "רואי חשבון",
+      "headline": "קליטת לקוח ואיסוף מסמכים למשרד",
+      "visual": {
+        "phones": [
+          "/templates/expense-reimbursement-form-template",
+          "/templates/customer-onboarding-form-template",
+          "/templates/form-135"
+        ]
+      },
+      "hero": {
+        "phones": [
+          "/templates/expense-reimbursement-form-template",
+          "/templates/customer-onboarding-form-template",
+          "/templates/form-135"
+        ]
+      }
+    },
+    "names": [
+      "טופס החזר הוצאות",
+      "טופס קליטת לקוח חדש",
+      "שאלון הכנה פרטי לקראת טופס 135"
+    ],
+    "heroNames": [
+      "טופס החזר הוצאות",
+      "טופס קליטת לקוח חדש",
+      "שאלון הכנה פרטי לקראת טופס 135"
+    ]
+  },
+  "drawn": {
+    "kicker": "רואי חשבון",
+    "headline": "קליטת לקוח ואיסוף מסמכים למשרד"
+  },
+  "lines": {
+    "headline": [
+      "קליטת לקוח",
+      "ואיסוף מסמכים למשרד"
+    ]
+  }
+}

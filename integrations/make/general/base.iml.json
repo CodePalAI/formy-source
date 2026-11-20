@@ -1,0 +1,62 @@
+{
+    // The `/external` routes (built for automation platforms) and the `/open`
+    // REST API sit side by side under `/api`, so every path in this app
+    // names its prefix and "Make an API call" can reach both.
+    "baseUrl": "https://formy.co.il/api",
+
+    "headers": {
+        "authorization": "Bearer {{connection.apiKey}}",
+        "accept": "application/json"
+    },
+
+    "response": {
+        "error": {
+            "message": "[{{statusCode}}] {{ifempty(body.message, 'Formy rejected the request.')}}",
+            "type": "RuntimeError",
+
+            "401": {
+                "message": "The Formy token is invalid or has been revoked. Create a new one under Settings › Access tokens and reconnect.",
+                "type": "InvalidAccessTokenError"
+            },
+
+            // Formy's tokens are scoped. A token that authenticates but lacks
+            // the ability a module needs fails here, not at connect time, so
+            // the message has to name the ability rather than say "forbidden".
+            "403": {
+                "message": "This Formy token is missing an ability this module needs. A token used with this app needs workspaces-read, forms-read, forms-write and manage-integrations.",
+                "type": "InvalidConfigurationError"
+            },
+
+            // Formy answers 404 rather than 403 for anything the token's owner
+            // cannot see, so that a token cannot be used to probe which ids
+            // exist in other workspaces. Its own message only says "not found"
+            // (in Hebrew), so the likelier cause is named here. Modules that
+            // address a form say so in their own 404.
+            "404": {
+                "message": "[404] Formy could not find what this request points to. Check the ID or path, and that the token's owner can see it: Formy answers 404 for items in workspaces the token does not belong to.",
+                "type": "DataError"
+            },
+
+            "422": {
+                "message": "[422] {{ifempty(body.message, 'Formy rejected the values sent.')}}",
+                "type": "DataError"
+            },
+
+            "429": {
+                "message": "Formy is rate limiting this connection. The scenario will need to run less often.",
+                "type": "RateLimitError"
+            },
+
+            "500": {
+                "message": "Formy is temporarily unavailable.",
+                "type": "ConnectionError"
+            }
+        }
+    },
+
+    "log": {
+        "sanitize": [
+            "request.headers.authorization"
+        ]
+    }
+}

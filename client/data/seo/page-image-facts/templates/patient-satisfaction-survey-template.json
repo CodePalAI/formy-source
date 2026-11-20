@@ -1,0 +1,29 @@
+{
+  "facts": {
+    "name": "תבנית לסקר שביעות רצון מטופלים",
+    "government": false,
+    "withShot": true,
+    "form": {
+      "title": "איך היה הביקור?",
+      "formTitle": "סקר שביעות רצון מטופלים",
+      "labels": [
+        "באופן כללי, איך היה הביקור?",
+        "עד כמה סביר שתמליצו עלינו לחבר או לבן משפחה?",
+        "כמה זמן חיכיתם מעבר לשעת התור?"
+      ],
+      "titleBelowField": false,
+      "introShare": 0.36,
+      "fieldCount": 3,
+      "multiPage": false
+    }
+  },
+  "drawn": {
+    "kicker": "תבנית טופס",
+    "headline": "סקר שביעות רצון מטופלים"
+  },
+  "lines": {
+    "headline": [
+      "סקר שביעות רצון מטופלים"
+    ]
+  }
+}

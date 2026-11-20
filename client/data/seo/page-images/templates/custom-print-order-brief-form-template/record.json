@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "path": "/templates/custom-print-order-brief-form-template",
+  "inputs": {
+    "content": "eb72adbfe464",
+    "page": "ae20cc7c0000",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/templates/custom-print-order-brief-form-template.1e9af2ad861e.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 66460,
+    "sourceType": "composite",
+    "alt": "בריף הזמנת הדפסה. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון."
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "בריף הזמנת הדפסה, עם השדות שם איש הקשר להזמנה, שם העסק או הארגון, דוא\"ל ועוד",
+      "caption": "כך נראה הטופס \"בריף הזמנת הדפסה\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/custom-print-order-brief-form-template-phone-390.6087cfa161b4.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 16682
+        },
+        {
+          "src": "/img/figures/templates/custom-print-order-brief-form-template-phone-390.1f6ba01d947b.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 25984
+        },
+        {
+          "src": "/img/figures/templates/custom-print-order-brief-form-template-phone-780.04cb11e920b2.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 24446
+        },
+        {
+          "src": "/img/figures/templates/custom-print-order-brief-form-template-phone-780.abce3e6603f9.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 53094
+        }
+      ]
+    }
+  ]
+}

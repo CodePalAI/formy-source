@@ -1,0 +1,33 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/help/add-meta-pixel-or-ga4",
+    "cover": false,
+    "entry": {
+      "kicker": "מרכז העזרה",
+      "headline": "איך מוסיפים פיקסל של מטא או GA4 לטופס",
+      "visual": {
+        "shot": "/img/product/help-analytics-settings-he.jpg",
+        "alt": "בחירת מערכת האנליטיקה של הטופס: Google Analytics מסומן, ומתחתיו מזהה המדידה",
+        "crop": [
+          392,
+          168,
+          520,
+          372
+        ]
+      }
+    },
+    "names": []
+  },
+  "drawn": {
+    "kicker": "מרכז העזרה",
+    "headline": "איך מוסיפים פיקסל של מטא או GA4 לטופס"
+  },
+  "lines": {
+    "headline": [
+      "איך מוסיפים",
+      "פיקסל של מטא",
+      "או GA4 לטופס"
+    ]
+  }
+}
