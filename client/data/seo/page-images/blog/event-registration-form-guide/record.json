@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "path": "/blog/event-registration-form-guide",
+  "inputs": {
+    "content": "7b8e28b3d2e1",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/blog/event-registration-form-guide.b6f8f3746779.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 70926,
+    "sourceType": "composite",
+    "alt": "טופס הרשמה לאירוע ואישור הגעה. מדריך בבלוג של Formy, עם צילום מסך של התבנית \"הרשמה לאירוע\" בטלפון."
+  },
+  "figures": [
+    {
+      "id": "cover",
+      "alt": "טופס הרשמה לאירוע ואישור הגעה. מדריך בבלוג של Formy, עם צילום מסך של התבנית \"הרשמה לאירוע\" בטלפון.",
+      "width": 1200,
+      "height": 630,
+      "sourceType": "composite",
+      "files": [
+        {
+          "src": "/img/figures/blog/event-registration-form-guide-cover-480.fb96d152836e.avif",
+          "type": "image/avif",
+          "width": 480,
+          "height": 252,
+          "bytes": 8361
+        },
+        {
+          "src": "/img/figures/blog/event-registration-form-guide-cover-480.799ab39b36e3.webp",
+          "type": "image/webp",
+          "width": 480,
+          "height": 252,
+          "bytes": 12646
+        },
+        {
+          "src": "/img/figures/blog/event-registration-form-guide-cover-800.5525b5ef91c7.avif",
+          "type": "image/avif",
+          "width": 800,
+          "height": 420,
+          "bytes": 14851
+        },
+        {
+          "src": "/img/figures/blog/event-registration-form-guide-cover-800.9ce3f6968df8.webp",
+          "type": "image/webp",
+          "width": 800,
+          "height": 420,
+          "bytes": 23360
+        },
+        {
+          "src": "/img/figures/blog/event-registration-form-guide-cover-1200.165cfd2f8f07.avif",
+          "type": "image/avif",
+          "width": 1200,
+          "height": 630,
+          "bytes": 19647
+        },
+        {
+          "src": "/img/figures/blog/event-registration-form-guide-cover-1200.f4c208a6795d.webp",
+          "type": "image/webp",
+          "width": 1200,
+          "height": 630,
+          "bytes": 37536
+        }
+      ]
+    }
+  ]
+}

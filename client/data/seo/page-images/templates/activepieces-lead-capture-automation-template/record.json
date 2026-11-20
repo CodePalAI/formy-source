@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "path": "/templates/activepieces-lead-capture-automation-template",
+  "inputs": {
+    "content": "6efd513d2639",
+    "page": "3e2b459b1542",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/templates/activepieces-lead-capture-automation-template.cbb95e509d21.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 77067,
+    "sourceType": "composite",
+    "alt": "טופס לכידת לידים ואוטומציה עם ActivePieces. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון."
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "טופס לכידת לידים ואוטומציה עם ActivePieces. בתחילת הטופס יש רק טקסט, והשדות מופיעים בהמשך",
+      "caption": "כך נראה בטלפון העמוד הראשון של \"טופס לכידת לידים ואוטומציה עם ActivePieces\", עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/activepieces-lead-capture-automation-template-phone-390.12618924348a.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 23205
+        },
+        {
+          "src": "/img/figures/templates/activepieces-lead-capture-automation-template-phone-390.e6382cf9a4a1.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 35988
+        },
+        {
+          "src": "/img/figures/templates/activepieces-lead-capture-automation-template-phone-780.808c1c9bc5d6.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 36319
+        },
+        {
+          "src": "/img/figures/templates/activepieces-lead-capture-automation-template-phone-780.f1ddbe1ad0f6.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 73290
+        }
+      ]
+    }
+  ]
+}

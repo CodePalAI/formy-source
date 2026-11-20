@@ -1,0 +1,22 @@
+{
+  "key": "onboarding.first-form",
+  "name": "הטופס הראשון עלה לאוויר",
+  "description": "יום לאחר ההרשמה, למי שיצר טופס. מחליף activation_1d.",
+  "trigger_event": "user.activated",
+  "trigger_filters": null,
+  "exit_events": null,
+  "goal_event": "form.first_submission",
+  "goal_window_hours": 336,
+  "reentry_policy": "once",
+  "status": "shadow",
+  "steps": [
+    {
+      "position": 1,
+      "type": "send",
+      "template_key": "lifecycle.user-activated",
+      "conditions": [
+        "user.still_active"
+      ]
+    }
+  ]
+}

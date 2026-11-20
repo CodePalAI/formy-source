@@ -1,0 +1,32 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/features/sms-notifications",
+    "cover": false,
+    "entry": {
+      "kicker": "התראות SMS",
+      "headline": "הודעה לנייד על כל תגובה חדשה",
+      "visual": {
+        "shot": "/img/product/sms-settings-fixed-he-900.jpg",
+        "alt": "הגדרת התראת SMS פעילה, לעד 10 מספרי נייד קבועים של בעל הטופס או הצוות",
+        "crop": [
+          30,
+          15,
+          840,
+          541
+        ]
+      }
+    },
+    "names": []
+  },
+  "drawn": {
+    "kicker": "התראות SMS",
+    "headline": "הודעה לנייד על כל תגובה חדשה"
+  },
+  "lines": {
+    "headline": [
+      "הודעה לנייד",
+      "על כל תגובה חדשה"
+    ]
+  }
+}

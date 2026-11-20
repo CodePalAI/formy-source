@@ -1,0 +1,117 @@
+---
+title: "Save and continue later"
+description: "Let respondents save a long form partway through and finish it from an emailed link, on any device."
+---
+
+With **שמירה והמשך אחר כך** (save and continue later), a respondent who can't
+finish a long form in one sitting saves what they filled in and gets an email
+with a link back to it. The link reopens the form on any device, with their
+answers and on the step where they stopped.
+
+It is part of the Basic plan and up, and on by default there. Every plan also
+keeps **שמירה אוטומטית של תגובת הטופס** (auto save), which brings a draft back
+only in the same browser on the same device.
+
+## What the respondent sees
+
+The action sits under the form's buttons, as a quiet link that never competes
+with **הבא** or the send button. It is there from the first step:
+
+- on every multi-step form;
+- on a single-page form with 10 or more questions;
+- on a one-question-per-screen form (the focused style) with 5 or more
+  questions.
+
+It opens in place and asks for an email address, already filled in when the
+form has an email question the respondent answered. After saving, it says
+where the link went and until when it works, and offers to send a new link
+(the earlier one then stops working) or to cancel it and enter another
+address ("שינוי כתובת"). Saving again to the same address updates the draft
+without sending another email; a new address gets a new link, and the old one
+stops working.
+
+Once a link is out, it keeps up with the respondent. If they go on filling in
+after saving, the draft behind the link follows them: on every new step, when
+they leave the page, and after a short pause in typing. Keeping up never sends
+another email. The line under the action shows when the draft was last saved,
+and says so when the latest changes could not be saved yet; the next save
+that goes through catches up.
+
+The email comes from Formy in the form's language, with a button that opens
+the draft, the date the link stops working, and a copy of the link for mail
+apps that hide buttons.
+
+Opening the link restores the answers and the step. If the form changed since
+the draft was saved, the answers come back and the respondent starts from the
+first page. If the device they open it on holds newer answers of its own (from
+auto save), those stay, and a notice offers to switch to the saved draft
+instead, so neither set is dropped without the respondent seeing it.
+
+A link that no longer works says why: it expired, a newer link replaced it,
+it was cancelled, the form was already sent, or the form no longer offers
+drafts. The respondent can always start the form again from there.
+
+## What a draft keeps
+
+- **Answers**, as they stood when the respondent saved.
+- **Uploaded files**, stored with the draft. They come back with the answers.
+- **Not signatures.** A drawn signature, and a stamp placed with it, is never
+  stored in a draft. The respondent is told so before saving and when the
+  draft reopens, and signs again before sending.
+
+The link works for 30 days from the last save, or until the form is sent.
+Each save moves that date forward. A sent draft becomes an ordinary response,
+and the address the link went to is deleted.
+
+## What you see as the owner
+
+Turn it on or off per form in the form's settings, on the **שליחה ותגובות**
+tab under **כפתורים וטיוטות**. A saved draft is a response in progress: it shows in the responses table,
+the summary and the export with the status **בתהליך**, even when the form does
+not collect partial responses otherwise, and it becomes a completed response
+when the respondent sends it.
+
+A draft that exists only because of its link is deleted once that link has
+stopped working (it expired or was cancelled) and the draft has sat untouched
+for a day. On a form that collects partial responses
+(**איסוף תגובות חלקיות**) the draft stays, like any other partial response.
+
+## When it is not offered
+
+- **שאלון מוגן** (the protected questionnaire privacy preset) turns drafts off,
+  together with auto save and partial responses.
+- A form that updates a matching response (**עדכון רשומה קיימת**) does not
+  offer it.
+- A signing form with protected signing evidence does not offer it.
+- An edit link, a prefilled personal link and a bulk-send invitation already
+  lead to their own response, so they don't show the action.
+
+If the form's plan no longer includes it, or you turn it off, the action
+disappears, and links already sent open a notice saying the form no longer
+keeps drafts, so the respondent can fill it in again.
+
+## Limits
+
+To keep a public form from being used to send mail, Formy sends at most 5
+links an hour to one address, 60 an hour from one network address and 300 an
+hour for one form. Opening links is limited too. Saving again to the address
+a link already went to, and the link keeping up as the respondent goes on,
+send nothing and are not counted.
+
+Self-hosted instances can change these numbers and the link's lifetime with
+the `FORMY_SAVE_FOR_LATER_*` environment variables in `api/config/formy.php`.
+Drafts are purged daily by `php artisan forms:purge-resume-links`.
+
+## For developers
+
+A save is a partial submission (`POST /forms/{slug}/answer` with
+`is_partial: true`) carrying `save_for_later: { email, page, history, locale,
+resend }`. Keeping a link current sends `quiet: true` instead of `resend`: it
+never mails, and when the link it would move is no longer the live one it
+stores nothing and answers `422` with the code `save_for_later_link_gone`.
+The link puts its token in the URL fragment
+(`#resume=<token>`), which browsers never send to a server; the page reads it,
+removes it from the address bar and exchanges it with
+`POST /forms/{slug}/resume`, whose reply carries the draft, the step, the
+link's expiry and the address it went to. Only a hash of the token is
+stored.
