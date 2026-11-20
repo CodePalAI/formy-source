@@ -1,0 +1,130 @@
+{
+  "schema": 1,
+  "path": "/blog/form-100-explained",
+  "inputs": {
+    "content": "eb536833b2c7",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/blog/form-100-explained.81d2b18e7a70.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 45015,
+    "sourceType": "digitalCreation",
+    "alt": "טופס 100: דיווח השכר החודשי לביטוח הלאומי. מה הוא כולל, הקשר לדמי לידה, ובמה הוא שונה מטופסי 1514 ו-106. מדריך בבלוג של Formy."
+  },
+  "figures": [
+    {
+      "id": "cover",
+      "alt": "טופס 100: דיווח השכר החודשי לביטוח הלאומי. מה הוא כולל, הקשר לדמי לידה, ובמה הוא שונה מטופסי 1514 ו-106. מדריך בבלוג של Formy.",
+      "width": 1200,
+      "height": 630,
+      "sourceType": "digitalCreation",
+      "files": [
+        {
+          "src": "/img/figures/blog/form-100-explained-cover-480.ce605b2cfcf7.avif",
+          "type": "image/avif",
+          "width": 480,
+          "height": 252,
+          "bytes": 6512
+        },
+        {
+          "src": "/img/figures/blog/form-100-explained-cover-480.c382c5383606.webp",
+          "type": "image/webp",
+          "width": 480,
+          "height": 252,
+          "bytes": 10252
+        },
+        {
+          "src": "/img/figures/blog/form-100-explained-cover-800.d6a4cf0b69ed.avif",
+          "type": "image/avif",
+          "width": 800,
+          "height": 420,
+          "bytes": 10088
+        },
+        {
+          "src": "/img/figures/blog/form-100-explained-cover-800.e0fc2261d4c1.webp",
+          "type": "image/webp",
+          "width": 800,
+          "height": 420,
+          "bytes": 18150
+        },
+        {
+          "src": "/img/figures/blog/form-100-explained-cover-1200.a13003036ada.avif",
+          "type": "image/avif",
+          "width": 1200,
+          "height": 630,
+          "bytes": 12307
+        },
+        {
+          "src": "/img/figures/blog/form-100-explained-cover-1200.877fe112c23c.webp",
+          "type": "image/webp",
+          "width": 1200,
+          "height": 630,
+          "bytes": 28034
+        }
+      ]
+    },
+    {
+      "id": "maternity-pay-flow",
+      "kind": "diagram",
+      "source": "maternity-pay-form-100",
+      "section": "טופס 100 ודמי לידה: תשלום בלי להגיש תביעה",
+      "alt": "תרשים זרימה: אחרי הלידה מגיע מסרון מהביטוח הלאומי, העובדת מאשרת את הפנייה למעסיק, המעסיק שולח את הדיווח בטופס 100, ודמי הלידה משתלמים בלי תביעה; מי שמגישה בעצמה ממלאת טופס 355",
+      "caption": "תרשים של הדרך שהפרק הזה מתאר: מאשרים את המסרון שמגיע אחרי הלידה, המעסיק שולח את דיווח השכר, ואין צורך להגיש תביעה. מי שמגישה תביעה בעצמה ממלאת את טופס 355, ורצוי להגיש אותה בתוך 12 חודשים מהפסקת העבודה.",
+      "width": 1200,
+      "height": 2259,
+      "sourceType": "digitalCreation",
+      "files": [
+        {
+          "src": "/img/figures/blog/form-100-explained-maternity-pay-flow-480.752390970822.avif",
+          "type": "image/avif",
+          "width": 480,
+          "height": 904,
+          "bytes": 19343
+        },
+        {
+          "src": "/img/figures/blog/form-100-explained-maternity-pay-flow-480.6dda2fe9b899.webp",
+          "type": "image/webp",
+          "width": 480,
+          "height": 904,
+          "bytes": 24282
+        },
+        {
+          "src": "/img/figures/blog/form-100-explained-maternity-pay-flow-800.722a91393336.avif",
+          "type": "image/avif",
+          "width": 800,
+          "height": 1506,
+          "bytes": 31723
+        },
+        {
+          "src": "/img/figures/blog/form-100-explained-maternity-pay-flow-800.e3224686ed75.webp",
+          "type": "image/webp",
+          "width": 800,
+          "height": 1506,
+          "bytes": 39988
+        },
+        {
+          "src": "/img/figures/blog/form-100-explained-maternity-pay-flow-1200.fbc626cb80fe.avif",
+          "type": "image/avif",
+          "width": 1200,
+          "height": 2259,
+          "bytes": 41219
+        },
+        {
+          "src": "/img/figures/blog/form-100-explained-maternity-pay-flow-1200.ed9fa3fb3279.webp",
+          "type": "image/webp",
+          "width": 1200,
+          "height": 2259,
+          "bytes": 67122
+        }
+      ],
+      "inputs": {
+        "content": "706020c998cf",
+        "image": "b18e1d973acc",
+        "renderer": "c52ce4bd0433"
+      }
+    }
+  ]
+}

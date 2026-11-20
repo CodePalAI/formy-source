@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "path": "/templates/workplace-incident-report-form-template",
+  "inputs": {
+    "content": "85fa774a3649",
+    "page": "f87abcbdc742",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/templates/workplace-incident-report-form-template.cad7ddb294db.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 66843,
+    "sourceType": "composite",
+    "alt": "טופס דיווח על אירוע במקום העבודה. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון.",
+    "previous": [
+      {
+        "src": "/img/og/templates/workplace-incident-report-form-template.d8402a7a8300.jpg",
+        "bytes": 66764,
+        "until": "2027-05-08"
+      }
+    ]
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "טופס דיווח על אירוע במקום העבודה, עם השדות תאריך האירוע, שם העובד המדווח, מספר עובד, תיאור האירוע ועוד",
+      "caption": "כך נראה \"טופס דיווח על אירוע במקום העבודה\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/workplace-incident-report-form-template-phone-390.c8a2a1a15993.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 15964
+        },
+        {
+          "src": "/img/figures/templates/workplace-incident-report-form-template-phone-390.4dc7a1028f25.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 23466
+        },
+        {
+          "src": "/img/figures/templates/workplace-incident-report-form-template-phone-780.4e32b499cd99.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 25345
+        },
+        {
+          "src": "/img/figures/templates/workplace-incident-report-form-template-phone-780.1e8169201419.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 46682
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "path": "/templates/clothing-and-goods-donation-form-template",
+  "inputs": {
+    "content": "89f4429e6b02",
+    "page": "252ae56a7e88",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/templates/clothing-and-goods-donation-form-template.261ccd1a72a9.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 61151,
+    "sourceType": "composite",
+    "alt": "טופס תרומת בגדים וציוד. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון."
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "טופס תרומת בגדים וציוד, עם השדות שם מלא, כתובת אימייל, כתובת לאיסוף או למסירה ועוד",
+      "caption": "כך נראה \"טופס תרומת בגדים וציוד\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/clothing-and-goods-donation-form-template-phone-390.a0e97f37a4ff.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 15012
+        },
+        {
+          "src": "/img/figures/templates/clothing-and-goods-donation-form-template-phone-390.3da2dd73db03.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 22264
+        },
+        {
+          "src": "/img/figures/templates/clothing-and-goods-donation-form-template-phone-780.fd0673e941c1.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 24298
+        },
+        {
+          "src": "/img/figures/templates/clothing-and-goods-donation-form-template-phone-780.309b811d673f.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 44972
+        }
+      ]
+    }
+  ]
+}

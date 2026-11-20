@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/features/slack-integration",
+  "inputs": {
+    "content": "279a12004762",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/features/slack-integration.e1059a77f388.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 56195,
+    "sourceType": "composite",
+    "alt": "הודעה בערוץ Slack על כל הגשת טופס. יכולת של Formy, עם צילום מסך של הגדרת התראת Slack פעילה: כתובת Webhook של Slack והודעת התראה על שליחה חדשה לטופס."
+  },
+  "figures": []
+}

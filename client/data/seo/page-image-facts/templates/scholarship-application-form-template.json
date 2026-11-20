@@ -1,0 +1,33 @@
+{
+  "facts": {
+    "name": "תבנית לטופס בקשת מלגה",
+    "government": false,
+    "withShot": true,
+    "form": {
+      "title": "טופס בקשת מלגה",
+      "formTitle": "טופס בקשת מלגה",
+      "labels": [
+        "לאיזו מלגה אתם מגישים מועמדות?",
+        "שם מלא",
+        "תאריך לידה",
+        "אימייל",
+        "מספר טלפון",
+        "מוסד לימודים נוכחי / אוניברסיטה",
+        "שנת לימודים"
+      ],
+      "titleBelowField": false,
+      "introShare": 0.11,
+      "fieldCount": 5,
+      "multiPage": true
+    }
+  },
+  "drawn": {
+    "kicker": "תבנית טופס",
+    "headline": "טופס בקשת מלגה"
+  },
+  "lines": {
+    "headline": [
+      "טופס בקשת מלגה"
+    ]
+  }
+}

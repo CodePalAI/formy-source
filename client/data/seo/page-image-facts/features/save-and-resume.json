@@ -1,0 +1,33 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/features/save-and-resume",
+    "cover": false,
+    "entry": {
+      "kicker": "שמירת טיוטה",
+      "headline": "סוגרים את הדף, חוזרים, והתשובות עדיין שם",
+      "visual": {
+        "shot": "/img/product/feature-save-and-resume-settings-he.jpg",
+        "alt": "הגדרות הטופס, שבהן המתגים \"שמירה אוטומטית של תגובת הטופס\" ו\"שמירה והמשך אחר כך\" פועלים",
+        "crop": [
+          100,
+          94,
+          1048,
+          569
+        ]
+      }
+    },
+    "names": []
+  },
+  "drawn": {
+    "kicker": "שמירת טיוטה",
+    "headline": "סוגרים את הדף, חוזרים, והתשובות עדיין שם"
+  },
+  "lines": {
+    "headline": [
+      "סוגרים את הדף,",
+      "חוזרים, והתשובות",
+      "עדיין שם"
+    ]
+  }
+}

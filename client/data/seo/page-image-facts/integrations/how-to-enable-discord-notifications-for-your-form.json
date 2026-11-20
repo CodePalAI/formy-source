@@ -1,0 +1,27 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/integrations/how-to-enable-discord-notifications-for-your-form",
+    "cover": false,
+    "entry": {
+      "kicker": "אינטגרציות",
+      "headline": "התראות Discord לטפסי Formy",
+      "sub": "הודעה בערוץ Discord בכל פעם שמתקבלת תגובה חדשה לטופס"
+    },
+    "names": []
+  },
+  "drawn": {
+    "kicker": "אינטגרציות",
+    "headline": "התראות Discord לטפסי Formy",
+    "sub": "הודעה בערוץ Discord בכל פעם שמתקבלת תגובה חדשה לטופס"
+  },
+  "lines": {
+    "headline": [
+      "התראות Discord",
+      "לטפסי Formy"
+    ],
+    "sub": [
+      "הודעה בערוץ Discord בכל פעם שמתקבלת תגובה חדשה לטופס"
+    ]
+  }
+}

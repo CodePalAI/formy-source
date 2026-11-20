@@ -1,0 +1,28 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/features/monday-integration",
+    "cover": false,
+    "entry": {
+      "kicker": "חיבור ל-monday.com",
+      "headline": "חיבור טופס ל-monday.com דרך מערכת מתווכת",
+      "sub": "אין מחבר monday מובנה: Webhook או Make, ומיפוי שדות לעמודות בלוח"
+    },
+    "names": []
+  },
+  "drawn": {
+    "kicker": "חיבור ל-monday.com",
+    "headline": "חיבור טופס ל-monday.com דרך מערכת מתווכת",
+    "sub": "אין מחבר monday מובנה: Webhook או Make, ומיפוי שדות לעמודות בלוח"
+  },
+  "lines": {
+    "headline": [
+      "חיבור טופס ל-monday.com",
+      "דרך מערכת מתווכת"
+    ],
+    "sub": [
+      "אין מחבר monday מובנה: Webhook",
+      "או Make, ומיפוי שדות לעמודות בלוח"
+    ]
+  }
+}

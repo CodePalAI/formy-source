@@ -1,0 +1,31 @@
+{
+  "facts": {
+    "name": "תצפית בשיעור ומשוב",
+    "government": false,
+    "withShot": true,
+    "form": {
+      "title": null,
+      "formTitle": "תצפית בשיעור ומשוב",
+      "labels": [
+        "סימוכין השיעור או שם המורה",
+        "שם הצופה",
+        "תפקיד הצופה",
+        "תאריך התצפית",
+        "מקצוע השיעור"
+      ],
+      "titleBelowField": false,
+      "introShare": 0.16,
+      "fieldCount": 3,
+      "multiPage": false
+    }
+  },
+  "drawn": {
+    "kicker": "תבנית טופס",
+    "headline": "תצפית בשיעור ומשוב"
+  },
+  "lines": {
+    "headline": [
+      "תצפית בשיעור ומשוב"
+    ]
+  }
+}
