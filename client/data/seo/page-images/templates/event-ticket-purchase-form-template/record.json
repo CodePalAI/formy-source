@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "path": "/templates/event-ticket-purchase-form-template",
+  "inputs": {
+    "content": "1e299a6ffa46",
+    "page": "d217cfe007fb",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/templates/event-ticket-purchase-form-template.7eed94166c20.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 59832,
+    "sourceType": "composite",
+    "alt": "טופס רכישת כרטיסים לאירוע. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון.",
+    "previous": [
+      {
+        "src": "/img/og/templates/event-ticket-purchase-form-template.ed3bf4ff3319.jpg",
+        "bytes": 63422,
+        "until": "2027-05-08"
+      }
+    ]
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "טופס רכישת כרטיסים לאירוע, עם השדות מספר כרטיסים, תאריך האירוע, שעת האירוע, מיקום האירוע ועוד",
+      "caption": "כך נראה \"טופס רכישת כרטיסים לאירוע\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/event-ticket-purchase-form-template-phone-390.df2567baf495.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 14371
+        },
+        {
+          "src": "/img/figures/templates/event-ticket-purchase-form-template-phone-390.41d3a4980d49.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 21170
+        },
+        {
+          "src": "/img/figures/templates/event-ticket-purchase-form-template-phone-780.7830975e2cb2.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 23858
+        },
+        {
+          "src": "/img/figures/templates/event-ticket-purchase-form-template-phone-780.d57d104471ce.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 43554
+        }
+      ]
+    }
+  ]
+}

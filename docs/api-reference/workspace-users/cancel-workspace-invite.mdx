@@ -1,0 +1,49 @@
+---
+openapi: delete /open/workspaces/{workspaceId}/invites/{inviteId}/cancel
+---
+
+# Cancel Workspace Invite
+
+Delete an outstanding workspace invitation.
+
+## Authentication & Scope
+
+Requires a signed-in session with **admin** privileges in the workspace. **Personal Access Tokens cannot call this endpoint**: membership changes are left to a signed-in session, so a token gets `404`, whatever its abilities.
+
+<Note>
+  Corrected on 2026-10-17 (SEO #32) against `api/config/sanctum-routes.php`, which opens no member or invite change to tokens; this page used to name the `workspace-users-write` ability, which no route checks. The public reference is [formy.co.il/developers/api](https://formy.co.il/developers/api#not-available).
+</Note>
+
+## Request
+
+```http
+DELETE /open/workspaces/{workspaceId}/invites/{inviteId}/cancel HTTP/1.1
+Host: formy.co.il
+Authorization: Bearer <token>
+```
+
+### Path Parameters
+
+| Parameter   | Type   | Description                               |
+|-------------|--------|-------------------------------------------|
+| workspaceId | number | ID of the workspace.                      |
+| inviteId    | number | ID of the invite to cancel.               |
+
+## Response
+
+`200 OK` – Confirmation message.
+
+```json
+{
+  "message": "Invite deleted successfully."
+}
+```
+
+Possible errors:
+
+* `Invite not found for this workspace.`
+* `Invite already accepted.`
+
+Both are returned with status **400**.
+
+`403 Forbidden` – Token lacks `workspace-users-write` or insufficient privileges.

@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "path": "/templates/product-return-and-exchange-form-template",
+  "inputs": {
+    "content": "bce97b992f02",
+    "page": "50659418120c",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/templates/product-return-and-exchange-form-template.533f940a07d0.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 63659,
+    "sourceType": "composite",
+    "alt": "טופס החזרת או החלפת מוצר. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון.",
+    "previous": [
+      {
+        "src": "/img/og/templates/product-return-and-exchange-form-template.0861cda2c9ea.jpg",
+        "bytes": 63688,
+        "until": "2027-05-08"
+      }
+    ]
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "טופס החזרת או החלפת מוצר, עם השדות מספר הזמנה, שם מלא, סיבת ההחזרה או ההחלפה ועוד",
+      "caption": "כך נראה \"טופס החזרת או החלפת מוצר\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/product-return-and-exchange-form-template-phone-390.e20d2bed257d.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 14316
+        },
+        {
+          "src": "/img/figures/templates/product-return-and-exchange-form-template-phone-390.a4e5f4f07fd3.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 21814
+        },
+        {
+          "src": "/img/figures/templates/product-return-and-exchange-form-template-phone-780.cb29ec9efde7.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 23735
+        },
+        {
+          "src": "/img/figures/templates/product-return-and-exchange-form-template-phone-780.eea49c26d4c0.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 43996
+        }
+      ]
+    }
+  ]
+}

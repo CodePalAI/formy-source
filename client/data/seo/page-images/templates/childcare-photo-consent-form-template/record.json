@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "path": "/templates/childcare-photo-consent-form-template",
+  "inputs": {
+    "content": "aa52ca83a2e6",
+    "page": "c924bb5cd7d1",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/templates/childcare-photo-consent-form-template.9bf0a17b3aec.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 83484,
+    "sourceType": "composite",
+    "alt": "אישור הורים לצילום ופרסום תמונות בגן ובמעון. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון.",
+    "previous": [
+      {
+        "src": "/img/og/templates/childcare-photo-consent-form-template.6975f6514192.jpg",
+        "bytes": 83519,
+        "until": "2027-05-08"
+      }
+    ]
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "אישור צילום ופרסום תמונות, עם טקסט פתיחה ואחריו השדות שם הילד או הילדה ועוד",
+      "caption": "כך נראה הטופס \"אישור צילום ופרסום תמונות\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/childcare-photo-consent-form-template-phone-390.ceafa95d6111.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 18759
+        },
+        {
+          "src": "/img/figures/templates/childcare-photo-consent-form-template-phone-390.5be99a853c0f.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 35220
+        },
+        {
+          "src": "/img/figures/templates/childcare-photo-consent-form-template-phone-780.7b337ceb2830.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 26833
+        },
+        {
+          "src": "/img/figures/templates/childcare-photo-consent-form-template-phone-780.f78b0d299e59.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 73460
+        }
+      ]
+    }
+  ]
+}

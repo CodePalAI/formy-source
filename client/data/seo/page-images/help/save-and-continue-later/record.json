@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "path": "/help/save-and-continue-later",
+  "inputs": {
+    "content": "09a9f3fbc67f",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/help/save-and-continue-later.5f0084ad49fa.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 57870,
+    "sourceType": "composite",
+    "alt": "איך מאפשרים למשיבים לשמור ולהמשיך אחר כך. מאמר במרכז העזרה של Formy, עם צילום מסך של הלשונית \"שליחה ותגובות\" בהגדרות הטופס, ובה המתג \"שמירה והמשך אחר כך\" פועל.",
+    "previous": [
+      {
+        "src": "/img/og/help/save-and-continue-later.441f1d2bbdd9.jpg",
+        "bytes": 48673,
+        "until": "2027-05-12"
+      }
+    ]
+  },
+  "figures": []
+}
