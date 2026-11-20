@@ -1,0 +1,6 @@
+Contact: mailto:security@formy.co.il
+Contact: mailto:support@formy.co.il
+Expires: 2027-09-23T10:23:04+03:00
+Preferred-Languages: he, en
+Policy: https://formy.co.il/security-policy
+Canonical: https://formy.co.il/.well-known/security.txt

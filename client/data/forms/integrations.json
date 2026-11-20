@@ -1,0 +1,122 @@
+{
+  "email": {
+    "name": "התראת אימייל",
+    "icon": "heroicons:envelope-20-solid",
+    "section_name": "התראות",
+    "file_name": "EmailIntegration",
+    "required_tier": "free"
+  },
+  "sms": {
+    "name": "התראת SMS",
+    "name_key": "integrations.sms.name",
+    "icon": "i-heroicons-chat-bubble-left-ellipsis",
+    "section_name": "התראות",
+    "file_name": "SmsIntegration",
+    "required_tier": "lite",
+    "required_feature": "phone_delivery",
+    "duplication": "inactive"
+  },
+  "slack": {
+    "name": "התראת Slack",
+    "icon": "tabler:brand-slack",
+    "section_name": "התראות",
+    "file_name": "SlackIntegration",
+    "required_tier": "basic",
+    "required_feature": "pro_integrations"
+  },
+  "discord": {
+    "name": "התראת Discord",
+    "icon": "ic:baseline-discord",
+    "section_name": "התראות",
+    "file_name": "DiscordIntegration",
+    "required_tier": "basic",
+    "required_feature": "pro_integrations"
+  },
+  "telegram": {
+    "name": "התראת Telegram",
+    "icon": "tabler:brand-telegram",
+    "section_name": "התראות",
+    "file_name": "TelegramIntegration",
+    "required_tier": "basic",
+    "required_feature": "pro_integrations"
+  },
+  "webhook": {
+    "name": "התראת Webhook",
+    "icon": "material-symbols:webhook",
+    "section_name": "אוטומציה",
+    "file_name": "WebhookIntegration",
+    "required_tier": "free"
+  },
+  "zapier": {
+    "name": "Zapier",
+    "icon": "tabler:brand-zapier",
+    "section_name": "אוטומציה",
+    "file_name": "ZapierIntegration",
+    "required_tier": "free",
+    "deployment_flag": "services.zapier.enabled",
+    "is_external": true,
+    "is_editable": false,
+    "duplication": "skip",
+    "url": "/integrations/how-to-connect-your-form-with-zapier"
+  },
+  "make": {
+    "name": "Make",
+    "icon": "material-symbols:automation",
+    "section_name": "אוטומציה",
+    "file_name": "MakeIntegration",
+    "required_tier": "free"
+  },
+  "n8n": {
+    "name": "n8n",
+    "icon": "devicon:n8n-wordmark",
+    "section_name": "אוטומציה",
+    "file_name": "N8nIntegration",
+    "required_tier": "free",
+    "is_external": true,
+    "is_editable": false,
+    "duplication": "skip",
+    "catalog": false
+  },
+  "activepieces": {
+    "name": "Activepieces",
+    "icon": "opnform:activepieces",
+    "section_name": "אוטומציה",
+    "file_name": "ActivepiecesIntegration",
+    "required_tier": "free",
+    "is_external": true,
+    "is_editable": false,
+    "duplication": "skip",
+    "catalog": false
+  },
+  "google_sheets": {
+    "name": "Google Sheets",
+    "icon": "material-symbols:sheets",
+    "section_name": "מסדי נתונים",
+    "file_name": "GoogleSheetsIntegration",
+    "actions_file_name": "GoogleSheetsIntegrationActions",
+    "required_tier": "free",
+    "duplication": "skip"
+  },
+  "google_drive": {
+    "name": "Google Drive",
+    "icon": "tabler:brand-google-drive",
+    "section_name": "מסדי נתונים",
+    "file_name": "GoogleDriveIntegration",
+    "required_tier": "lite",
+    "required_feature": "file_upload",
+    "deployment_flag": "google_drive.enabled",
+    "duplication": "skip"
+  },
+  "morning": {
+    "name": "מורנינג (חשבונית ירוקה)",
+    "icon": "tabler:receipt",
+    "section_name": "הנהלת חשבונות",
+    "file_name": "MorningIntegration",
+    "required_tier": "basic",
+    "required_feature": "morning_integration",
+    "deployment_flag": "morning.enabled",
+    "dedicated_runner": true,
+    "duplication": "inactive",
+    "record_component": "MorningIssuanceHistory"
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "path": "/templates/loyalty-program-enrollment-form-template",
+  "inputs": {
+    "content": "7c10ff0deeab",
+    "page": "94a944e69326",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/templates/loyalty-program-enrollment-form-template.4fe9b254130f.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 65850,
+    "sourceType": "composite",
+    "alt": "טופס הצטרפות למועדון לקוחות. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון.",
+    "previous": [
+      {
+        "src": "/img/og/templates/loyalty-program-enrollment-form-template.7b267a46b248.jpg",
+        "bytes": 66320,
+        "until": "2027-05-08"
+      }
+    ]
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "טופס הצטרפות למועדון לקוחות, עם השדות תאריך לידה, כתובת, עיר, אזור או מחוז ועוד",
+      "caption": "כך נראה \"טופס הצטרפות למועדון לקוחות\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/loyalty-program-enrollment-form-template-phone-390.94ba599eb97f.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 14951
+        },
+        {
+          "src": "/img/figures/templates/loyalty-program-enrollment-form-template-phone-390.182d780be47f.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 22912
+        },
+        {
+          "src": "/img/figures/templates/loyalty-program-enrollment-form-template-phone-780.95edd09704e4.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 24016
+        },
+        {
+          "src": "/img/figures/templates/loyalty-program-enrollment-form-template-phone-780.4757d3f9da89.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 46722
+        }
+      ]
+    }
+  ]
+}

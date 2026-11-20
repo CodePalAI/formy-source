@@ -1,0 +1,45 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/solutions/event-registration",
+    "cover": false,
+    "entry": {
+      "kicker": "מארגני אירועים",
+      "headline": "רישום לאירועים ואישור הגעה",
+      "visual": {
+        "phones": [
+          "/templates/business-event-registration-form-template",
+          "/templates/graduation-rsvp-guest-registration-template",
+          "/templates/alumni-reunion-rsvp-and-information-form-template"
+        ]
+      },
+      "hero": {
+        "phones": [
+          "/templates/business-event-registration-form-template",
+          "/templates/graduation-rsvp-guest-registration-template",
+          "/templates/alumni-reunion-rsvp-and-information-form-template"
+        ]
+      }
+    },
+    "names": [
+      "הרשמה לאירוע",
+      "טופס אישור הגעה ורישום אורחים לטקס סיום",
+      "טופס אישור הגעה ועדכון פרטים למפגש בוגרים"
+    ],
+    "heroNames": [
+      "הרשמה לאירוע",
+      "טופס אישור הגעה ורישום אורחים לטקס סיום",
+      "טופס אישור הגעה ועדכון פרטים למפגש בוגרים"
+    ]
+  },
+  "drawn": {
+    "kicker": "מארגני אירועים",
+    "headline": "רישום לאירועים ואישור הגעה"
+  },
+  "lines": {
+    "headline": [
+      "רישום לאירועים",
+      "ואישור הגעה"
+    ]
+  }
+}

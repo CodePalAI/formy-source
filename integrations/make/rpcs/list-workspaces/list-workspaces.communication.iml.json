@@ -1,0 +1,14 @@
+{
+    "url": "/external/workspaces",
+    "method": "GET",
+    "response": {
+        "limit": 500,
+        // Formy calls `JsonResource::withoutWrapping()`, so collections are a
+        // bare array rather than `{ "data": [...] }`.
+        "iterate": "{{body}}",
+        "output": {
+            "label": "{{item.label}}",
+            "value": "{{item.value}}"
+        }
+    }
+}

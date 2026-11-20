@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "path": "/features/morning-integration",
+  "inputs": {
+    "content": "50f513dae160",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/features/morning-integration.361f42b69bb4.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 58347,
+    "sourceType": "composite",
+    "alt": "מסמך במורנינג מכל תגובה שעומדת בתנאים. יכולת של Formy, עם צילום מסך של חלון ההגדרות של מורנינג ב-Formy, שבו בוחרים את סוג המסמך ואת הגדרת המע״מ.",
+    "previous": [
+      {
+        "src": "/img/og/features/morning-integration.39f9728d2059.jpg",
+        "bytes": 48080,
+        "until": "2027-05-12"
+      }
+    ]
+  },
+  "figures": []
+}

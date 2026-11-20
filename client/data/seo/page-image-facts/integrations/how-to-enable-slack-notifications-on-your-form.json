@@ -1,0 +1,27 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/integrations/how-to-enable-slack-notifications-on-your-form",
+    "cover": false,
+    "entry": {
+      "kicker": "אינטגרציות",
+      "headline": "התראות Slack לטפסי Formy",
+      "sub": "בוחרים סביבת עבודה וערוץ, ומקבלים הודעה על כל תגובה חדשה"
+    },
+    "names": []
+  },
+  "drawn": {
+    "kicker": "אינטגרציות",
+    "headline": "התראות Slack לטפסי Formy",
+    "sub": "בוחרים סביבת עבודה וערוץ, ומקבלים הודעה על כל תגובה חדשה"
+  },
+  "lines": {
+    "headline": [
+      "התראות Slack",
+      "לטפסי Formy"
+    ],
+    "sub": [
+      "בוחרים סביבת עבודה וערוץ, ומקבלים הודעה על כל תגובה חדשה"
+    ]
+  }
+}

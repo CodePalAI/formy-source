@@ -1,0 +1,30 @@
+{
+  "facts": {
+    "name": "טופס בקשת הרשמה למחנה ספורט",
+    "government": false,
+    "withShot": true,
+    "form": {
+      "title": "בקשת הרשמה למחנה ספורט",
+      "formTitle": "טופס בקשת הרשמה למחנה ספורט",
+      "labels": [
+        "התוכנית או ענף הספורט המבוקש",
+        "המחזורים המבוקשים",
+        "מה לעשות אם המחזור המבוקש מלא"
+      ],
+      "titleBelowField": false,
+      "introShare": 0.24,
+      "fieldCount": 0,
+      "multiPage": false
+    }
+  },
+  "drawn": {
+    "kicker": "תבנית טופס",
+    "headline": "טופס בקשת הרשמה למחנה ספורט"
+  },
+  "lines": {
+    "headline": [
+      "טופס בקשת הרשמה",
+      "למחנה ספורט"
+    ]
+  }
+}

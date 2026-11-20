@@ -1,0 +1,1230 @@
+---
+title: "MCP durable operations and approvals"
+description: "Internal ledger, immutable browser approvals, fenced outbox execution, and recovery guarantees."
+---
+
+## Release boundary
+
+This is a backend execution core, not a production MCP launch. The operation and
+provider adapter registries start empty. Installing these classes does not
+advertise a tool, register a domain implementation, deploy a worker, or permit a
+provider request. The separate [application and worker module bootstrap](/development/mcp-read-runtime)
+now installs reviewed adapters only from an explicit default-empty module list.
+New admission remains a separate default-off setting.
+
+Domain adapters, shared revision-safe writers, browser UI, runtime registration,
+required-client qualification, production workers, restore fencing, and
+provider-specific reconciliation remain independent release gates. Never
+replace an absent adapter with an always-allow policy or a success-shaped result.
+
+Two explicit authority versions coexist. `start()` retains version 0 and
+requires the original access token to remain live. `startDurable()` admits
+version 1 only with a reviewed worker-capable adapter and policy. Its separate
+server-issued execution grant survives natural access expiry and ordinary
+same-scope refresh rotation, not revocation or changed authority. Existing
+operations are never upgraded implicitly. Missing grants, mixed versions and
+downgraded bindings fail closed rather than falling back to live references.
+There is no `skipExpiry`, client approval boolean, synthetic OAuth token or
+reconstructed live principal. The installed dispatcher uses
+`startDurableProjected()` rather than the legacy entry or a second unlocked
+result lookup.
+
+Passwordless/SSO fresh reauthentication is another required production follow-up.
+The current approval gate fails closed without a current password; it does not
+use JWT issuance time as proof of a new login.
+
+## Persistence and privacy
+
+`mcp_operations` binds an operation/version and canonical request hash to the
+actual actor, client, connection, immutable consent/version, and policy version.
+A database unique constraint on the scoped idempotency hash prevents concurrent
+duplicates. A repeated key returns its original receipt only after current
+credential, read, and originating-operation disclosure authorization. Changed arguments produce
+`idempotency_conflict`; pruning does not allow the key to be reused.
+
+Canonical JSON uses the shared strict `Schemas\JsonValue` implementation.
+Objects remain `stdClass`, lists remain lists, object keys are sorted, and list
+order, scalar types, null, and missing properties remain significant. `{}` is
+not `[]`, and `1` is not `1.0`. Do not pass the SDK's lossy associative argument
+copy to this core.
+
+Credentials are stored as encrypted non-secret database references, never raw
+OAuth access or refresh tokens. Request, proposal, result, effect payload, and
+provider receipt content is encrypted using Laravel's application encryption.
+Models expose only safe identity/state metadata through default serialization.
+Do not log model instances or decrypted content.
+
+The immutable proposal includes exact target IDs/revisions, field selections,
+frozen row and recipient IDs, destination identity, integer minor-unit cost and
+currency, quota impact, domain changes, exact effect intents, and schedules.
+Binding adds the credential identity, authority fingerprint, schema/operation
+versions, policy version, and expiry. A model-generated summary is not an
+approval artifact.
+
+The content-retention deadline is at most seven days and also bounds execution.
+Maintenance removes encrypted
+payloads, references, results, browser handoff/decision material, and effect
+receipts. Small idempotency/effect-key tombstones and value-free state remain;
+old keys never silently become new executions. Pruned content cannot be
+retrieved or reconstructed through an operation ID; reads conceal a pruned
+record because its live target scope can no longer be established. The next
+bounded maintenance pass erases expired content even if a worker is still
+running, fencing its send as uncertain rather than extending retention.
+Deploy and monitor this cleanup cadence; a stopped maintenance process cannot
+physically erase stored bytes. Application-key rotation
+must retain the prior decryption keys through the retention horizon.
+
+Deleting an actor or losing a target never transfers authority. Maintenance
+erases payloads for deleted actors whose ledger owner was nulled by the database
+foreign key. The trusted `OperationMaintenance::erase()` hook also permits
+explicit domain privacy/deletion cleanup: fence unfinished items, mark any
+in-flight send uncertain, and erase content without waiting for normal retention.
+Late worker completion cannot restore erased payloads. Result access fails
+closed if the current target/tenant cannot be verified. Domain deletion
+workflows must invoke this hook for their content; deleting ordinary Formy
+forms/integrations is not inferred from connection revocation.
+
+After the first committed prune, `McpOperationPayloadPruned(operationId)` emits
+an identifier-only `ShouldDispatchAfterCommit` hint. Rollback suppresses it;
+repeated erasure does not emit a new hint. Artifact listeners must verify the
+persisted prune state, use private execution and perform bounded owned cleanup.
+This hint grants no authority and is not a durable cleanup outbox: a sweep must
+cover an after-commit process crash or listener failure.
+
+## Operation-bound execution authority
+
+Version 1 fixes the family revision, normalized authorization-target digest and
+execution deadline before browser approval. The existing ledger binds these
+alongside actor/client/connection/principal/consent/policy identity, immutable
+operation and schema versions, exact request/proposal hashes and source-token
+provenance. One `mcp_execution_grants` row uniquely extends the actual operation;
+there is no second ledger or approval store.
+
+`McpExecutionGrants::issueForCommit()` runs only in the actual commit transaction.
+A genuine consumed browser approval, grant insertion, domain writes and outbox
+intents commit together or all roll back. Direct authorization can mint only
+for an allowed no-effect database operation; it creates no generic worker power.
+Pending approval still requires the original access token and genuine fresh
+password/MFA proof.
+
+The fixed deadline is the minimum of the configured execution limit (24 hours
+by default, at most seven days), current consent expiry, family absolute expiry,
+captured family inactivity horizon and operation retention. Worker activity and
+later refresh never extend it. Comparisons deny at the exact cutoff; timestamps
+use UTC. A live stored credential reference never receives an expiry exception.
+Native entitled operations additionally clamp this unchanged horizon to the
+genuine witness deadline before binding or persisting the proposal.
+
+`McpExecutionContext` implements only the five-method `McpPolicyContext` policy
+view. It adds readonly grant/operation UUIDs but cannot authenticate HTTP,
+approve consent or create another operation. `originAuthorityFingerprint()`
+identifies admission authority; its worker `authorityFingerprint()` also binds
+the grant, operation and immutable binding.
+
+Use `McpExecutionGrants::withLocked(operation, callback)` for a trusted worker
+phase. The callback receives the fresh execution context, current operation,
+frozen proposal and reviewed durable adapter. Enclose the actual database
+domain commit in that callback, not merely a preview before it.
+`McpGrantAuthorizer::authorizeExecution(context)` derives the operation and
+arguments from storage and uses the same current grants/targets/Gates evaluator
+as live authorization. The caller cannot select an unrelated operation.
+
+| Change | Effect on already-authorized version-1 work |
+| --- | --- |
+| Natural access expiry or ordinary same-scope refresh rotation | Work may continue within its unchanged deadline. |
+| Trusted `McpRevocationService::accessToken(id)` | Fences only grants sourced from that access token; other refreshed tokens/family remain usable. |
+| Public RFC 7009 revocation, family/connection revocation, refresh replay or scope attenuation | Fences the affected family/connection and subsequent worker phases. |
+| Consent/policy/security/membership/client change, current entitlement denial or changed payload/targets | Reauthorization fails closed. |
+| Expired fixed deadline, cancelled operation or pruned payload | No new authorized phase can start. |
+
+Expired or rotated signed/encrypted credentials can be revocation-only proof of
+issuance, never authentication. Persisted grant provenance permits explicit
+source revocation after source-access metadata is removed; it does not qualify
+generic Passport purging or removal of family/replay history.
+
+Current native security and membership histories use policy version 2. See
+[native authorization history](/development/mcp-oauth-foundation#native-history-and-deletion-order)
+for the migration, genuine writer inventory and deployment limits.
+
+## Internal service contracts
+
+Use `OperationLedger::start(context, operationId, stdClass arguments,
+idempotencyKey)` only from a specifically registered, validated domain tool.
+It returns `{receipt, approval}`. `approval` is null for a committed direct
+database operation, or contains `approval_id`, `expires_at`, and the first-party
+handoff URL. It never reports an awaiting proposal as executed.
+
+`startDurable()` has the same inputs and `{receipt, approval}` output, but
+explicitly opts into version 1. It does not change the `{receipt, result}`
+read contract or make worker authority valid for artifact downloads.
+
+`status(context, operationId)` returns the common safe job receipt.
+`result(context, operationId)` returns `{receipt, result}` after renewed
+originating-operation authorization and the domain's live disclosure projection.
+The domain projector must enforce current field and artifact permissions; an
+encrypted stored result is not an authorized output projection.
+
+### Origin-bound cancellation
+
+`cancel(context, sourceOperationId, idempotencyKey)` now admits the reviewed
+version-1 `operations.cancel` command; it does not immediately stop work.
+The actual cancellation module requires original/current source authority and
+fresh browser confirmation, binds an immutable source link, and uses the
+existing ledger and effect fences with zero new effects. Its historical target
+receipt is separate from its own command receipt. See
+[origin-bound cancellation](/development/mcp-cancellation) for eligible source
+formats, proof modes, ordered locks, no-op semantics and source-linked erasure.
+The standalone registrar does not add a module to runtime configuration or
+activate public admission.
+
+### Native entitlement and retained-read contracts
+
+`SemanticProposal` accepts a final optional `EntitlementWitness`. When absent,
+the original ten-key wire value and binding remain unchanged; a present null or
+malformed witness is rejected, not interpreted as a legacy proposal. The witness
+is a closed, deeply immutable private history value with an actual native time
+boundary. It is not a grant, tier permission, authentication context or output.
+
+`McpEntitlementPolicy` declares a bounded native read set for a named authority
+phase, optionally including the actual committed result. It does not itself
+authorize or make a policy ready. `McpRetainedReadPolicy` separates original
+verified frozen requirements from current domain read authorization; an ordinary
+mutation policy cannot safely derive those requirements after its own write.
+`RetainedResultAdapter` declares explicit committed-result-aware lock and
+revalidation hooks. These additive contracts do not enable an adapter before
+their complete native root, history, writer and retained-read integration.
+
+`ProjectedOperationOutcome` is a detached projection DTO with readonly public
+`receipt`, `approval` and `result` properties. Its constructor does not infer
+whether work committed from a job state. The `startDurableProjected`
+entry is now implemented as `OperationLedger::startDurableProjected()` with the
+same four inputs as `startDurable()`. It establishes commitment under ledger
+locks and projects both new and replayed committed work through the actual
+retained-result path in the same authority transaction. Only a locked
+`committed_at === null` may produce a null result. Projection, pruning, expiry
+and authorization failures propagate; they never become a success-shaped null.
+
+### Native profiles and deployment gates
+
+`NativeEntitlementRoots::run(readSet, canonicalPrefixUserIds, callback, lifecycle)`
+now acquires the complete native prefix before invoking the callback. The
+canonical actor, when there really is one, and server-discovered owner Users are
+locked in numeric order using PostgreSQL `FOR NO KEY UPDATE`; the global policy
+row is then locked shared. An optional `EntitlementLifecycleLocks` supplies
+`binding(): string` (an opaque fixed 64-character lowercase hexadecimal identity)
+and `acquire(): void` for Connection/Client locks only. It must not consume
+approval, renew activity or run domain effects. Sorted Workspace/Form roots,
+membership and native billing/license/flag facts follow. Only a stable complete
+prefix reaches the domain callback. Three whole-prefix discovery attempts are
+allowed; a callback that has started is never replayed.
+
+`active(expectedReadSet)` and scope `assertUser(id)` check the actual held
+transaction/PDO/profile/targets, not a caller flag. `witness()`,
+`assertWitness(expected)`, `assertUnchanged()` and `fresh(callback)` retain the
+same live native facts. A scope cannot be serialized, reused on another
+connection, appended to an unproven outer transaction, widened to an undeclared
+User, or upgraded late to a strong User lock. User deletion and unique email
+changes acquire their required strong lock in the initial writer prefix.
+
+| Profile | Native dependencies |
+| --- | --- |
+| `FormDefinition` | Named workspaces/forms and all admin owners of those workspaces. |
+| `WorkspaceRead` | The same bounded workspace-native entitlement facts, not account-pooled usage. |
+| `AccountWorkspaces` | Also all membership workspaces of the canonical prefix Users, as required by native `User::is_pro`. |
+| `SubmissionQuota` | Primary named workspaces/forms plus the admin-workspace closure of every candidate quota owner; native `PlanPolicy` alone selects the actual winning owner and metered subset. |
+
+Dependency roots never add OAuth grants, target access or disclosure. The
+submission profile does not turn a dependency workspace into a primary target.
+Storage remains the named workspace's native byte counter. Signed usage remains
+the existing completed-signed OR active-signing-participant query, windowed on
+the response's creation time. `PlanPolicy::assertSignedUsageAfterWrite(workspace,
+previousUsage)` requires an active complete submission-quota scope: native code
+captures the baseline internally, writes the real rows, and rejects only a net
+increase above a finite current allowance. No HTTP/MCP-supplied baseline is
+permission. This helper does not stage or publish provider/storage effects.
+
+The scope bypasses persistent and model-instance entitlement caches, loaded
+relations and global flag memoization while reusing the existing native plan,
+license and feature-flag rules. Generic customer trials and discrete signed
+quota windows provide real fixed time boundaries, including the native Carbon
+anniversary/overflow behavior. Legacy rolling-year usage is recomputed for each
+write rather than stored as an allowance. The original native grandfather,
+status-only subscription trial and pricing-disabled behavior is preserved.
+
+The migration adds hidden User/Workspace entitlement histories and singleton
+operator/global-flag revisions. `NativeEntitlementChanges` serializes maintained
+Customer/Subscription/Item, License, feature-assignment and membership model
+mutations; surrounding native boundaries cover Paddle aggregate/item replacement,
+manual grants, AppSumo replacement/claim, registration/invitation, default
+workspace creation and User/Workspace deletion/succession. Local mirrors acquire
+roots after provider HTTP, never around that request. Relevant change-back
+advances history; notes and dunning bookkeeping are not entitlement changes.
+Vetoed model saves roll back associated local writes. Billing-derived branding
+updates are a queued after-commit listener which rechecks fresh roots in bounded
+batches, not a late lock inside a billing transaction.
+
+The compiled qualified writer generation is **1** for `FormDefinition`,
+`WorkspaceRead`, and `AccountWorkspaces` only. The immutable boot-bound
+`NativeEntitlementCapabilities` is the installation capability; `supports(profile)`
+performs no I/O. An ordinary application boot verifies the explicit runtime
+generation, PostgreSQL driver, history schema, singleton state and private
+effective-config fingerprint before supporting those three profiles.
+`FORMY_NATIVE_ENTITLEMENT_AUTHORITY_GENERATION` still defaults to **0**, so all
+profiles remain unavailable in the default installation. Public MCP exposure,
+operation modules and admission also remain off by default. Production sets the
+generation from Terraform's `native_entitlement_authority_generation`. A deploy
+cannot change it: the seal check stops a release whose generation differs from
+the one the services run (exit 5, as for a writer generation change). Only the
+drained activation in
+[Native entitlement authority generation 1](/development/mcp-generation-one-activation)
+switches it, and the committed default then follows.
+
+`SubmissionQuota` remains explicitly false even after a qualified boot. Its
+actual response/signing/reservation producers and races are a separate gate,
+not a prerequisite for the first three profiles. This qualification does not
+authorize PDF rendering, file publication or storage reservation, external
+signing, bulk sending or fiscal provider effects. The real form-safety callback
+is different: it remains mandatory, platform-owned processing after a native
+save commits, and retains its own queue/privacy/operator-notification rollout.
+
+Before a later qualified activation, drain PHP requests, queues, schedules and
+webhooks and enter maintenance. Apply migrations to the complete writer cohort,
+then run `php artisan native-entitlements:advance --acknowledge-writer-drain`
+and restart that cohort before leaving maintenance. The command advances the
+operator revision and private effective-config fingerprint; it cannot prove a
+drain or make raw SQL, old binaries, bulk imports or restored history safe.
+Configuration, writer generation or history mismatch denies authority. The
+root defaults are 32 workspaces and 256 Users (hard maxima 128 and 1,024);
+overflow rejects rather than truncates. That drain is "The full writer drain"
+below, run by hand; a re-seal after a configuration change holds the
+entitlement write freeze instead.
+
+#### Re-sealing after a configuration change
+
+The sealed state also goes stale when a deploy changes any input of the
+fingerprint. The inputs are:
+
+- a feature-flag catalog entry;
+- the entitlement keys of the `plans` config: `currency`, `default_tier`,
+  `extra_seat_price`, `pro_integrations`, `tier_order` and `tiers`;
+- the `pricing.production` ids;
+- whether pricing is enabled;
+- a deployment flag the catalog names (`FORMY_EVIDENCE_ENABLED`,
+  `MORNING_INTEGRATION_ENABLED`, the repeatable-groups switch);
+- `FORMY_V2_*`, `EXTRA_PRO_USERS_EMAILS` and `SELF_HOSTED`;
+- the timezone and `APP_KEY`.
+
+The `plans` keys that only decide when an owner is warned,
+`quota_alert_thresholds` and `storage_alert_thresholds`, are exempt. Each list
+is a constant in `NativeEntitlementManifest`. A test fails when a top-level
+`plans` key is in neither, and until it is classified the key stays in the
+fingerprint. Add a notification-only key to `EXEMPT_PLAN_KEYS`. Add anything
+that changes what a workspace may do to `FINGERPRINTED_PLAN_KEYS`.
+
+A deploy that changes none of them keeps the state current. While the state is
+stale, writers still record webhooks and payments, but every
+`NativeEntitlementRoots` caller fails. A paid upgrade's `HandleSubscriptionCreated`
+ends in `failed_jobs`, and the customer's forms stay branded.
+
+This has happened twice. The `protected_signing` catalog flag shipped on
+2026-09-24 without a re-seal, and nothing showed until a paid upgrade failed on
+2026-10-04. On 2026-10-12 `storage_alert_thresholds`, a notification setting,
+did the same, back when the fingerprint covered all of `plans`.
+
+`php artisan native-entitlements:check` is read-only. The scheduler runs it
+when it boots, which is the run CloudWatch sees, and again every 15 minutes
+through the watchdog. When the state is stale, the check logs
+`NativeEntitlementConfigStale`. The `formy-native-entitlement-unavailable`
+alarm fires on that marker, or on `Native entitlement generation is
+unavailable.` in the api, queue or scheduler logs.
+
+##### The deploy gate
+
+Every deploy now asks the question before it rolls out. After `terraform plan`
+and before `terraform apply`, `deploy-prod.yml` registers
+a one-off task definition from the planned `formy-queue` task definition, with
+this release's image, environment and secrets, and runs
+`php artisan native-entitlements:check --deploy-gate` against the state
+production sealed. The task skips the image entrypoint, so it migrates nothing.
+
+The `seal-gate` job asks first, while the client image is still building: it
+plans exactly as the terraform job does and checks the planned definition. The
+terraform job then plans again and takes that answer only when it is a pass
+for the same gate definition (a digest of it). After anything else, a
+mismatch, a skipped or failed `seal-gate`, or a different plan, it runs the
+check itself. A re-seal skips `seal-gate`.
+`--deploy-gate` exits 3 on a mismatch and does not log the alarm's marker: the
+configuration is not live, so production is not stale. It exits 5 when the
+release changes the writer generation, which no re-seal can adopt (below).
+
+When the check exits 3 or 5, the deploy stops with nothing applied and
+production keeps the previous release. The job's summary says why and how to go on. A
+deploy the gate cannot evaluate stops the same way. Docs-only and superseded
+pushes never reach the terraform job, so the gate costs them nothing.
+
+##### Re-sealing
+
+A re-seal no longer drains the writers. Until 2026-10-31 it scaled
+`formy-api`, `formy-queue` and `formy-scheduler` to zero, so the API answered
+503 for about ten minutes and respondents in the middle of a form lost their
+submission's outcome (FORMY-PHP-48, then FORMY-PHP-4J the next morning). Now
+it holds the **entitlement write freeze** instead, and only billing and
+entitlement writes stop.
+
+The freeze is two columns on the sealed state row
+(`native_entitlement_policy_state.writes_frozen_until` and `writes_frozen_by`),
+read by `NativeEntitlementFreeze`. Taking it, extending it and re-sealing under
+it all lock that row `FOR UPDATE`. Every billing or entitlement write
+(`NativeEntitlementChanges`) and every `NativeEntitlementRoots` transaction
+holds the same row `FOR SHARE` or `FOR UPDATE` until it commits. So taking the
+freeze waits out every write already in flight, every later one sees it, and
+`native-entitlements:advance --under-freeze` seals exactly the billing facts
+the old seal covered, with only the configuration changed. That is the same
+guarantee the drain gave, without stopping anything else. The advance refuses
+to run unless the freeze it names is held, and a writer generation change still
+fails `lock()`'s shape check, as it does under a drain.
+
+A row lock only covers what happens inside a transaction, and a billing route
+or job calls Paddle outside one: a checkout bootstrap, a plan change or a seat
+sync (`WorkspaceUsersUpdated`) could check the freeze, find none, and have its
+Paddle change land after the freeze was taken. So every frozen route, every
+deferred job and the Paddle and AppSumo webhooks also run inside the **writer
+fence**
+(`NativeEntitlementFreeze::whileWritable()`), a shared PostgreSQL advisory lock
+held for the whole request or job. Taking the freeze first takes the same lock
+exclusively, inside its transaction and before the row lock, so it waits for
+every fenced writer still running. A fenced writer never waits: while the
+freeze holds or waits for the lock, it is refused at once with the same
+`billing_updating`. Freeze and writers take the two locks in the same order, so
+they cannot deadlock, and taking the freeze still gives up after
+`lock_timeout` (60 seconds) rather than hanging. The fence is held on a
+database connection of its own, so a write that fails inside a transaction
+cannot keep it. A Paddle call that timed out can still land at Paddle later,
+as it can outside a freeze; Paddle then reports it by webhook, which waits for
+the freeze to lift like any other, so the sealed facts do not move.
+
+While it holds:
+
+| Path | During the freeze |
+| --- | --- |
+| Checkout bootstrap and recovery, change plan, upgrade to yearly, cancel, resume, billing details, plan trial start, Pro-offer accept | 503 `{"code":"billing_updating"}` with `Retry-After` before the controller calls Paddle or writes anything (`entitlements.unfrozen` route middleware) |
+| Moderator billing tools (grant, cancel, refund, extend trial, own tier, user feature flags, apply a discount, approve a discount request, edit a Paddle customer) and the enterprise contract and workspace-link tools | The same 503. The staff screens show the server's localized message inline rather than the toast |
+| Paddle webhooks (`/paddle/webhook`) | 503 with `Retry-After` before the event is claimed, so Paddle delivers it again later; nothing is lost |
+| AppSumo webhook | 503 JSON, which AppSumo retries |
+| Queued `HandleSubscriptionCreated`, `StartPlanTrial`, `WorkspaceUsersUpdated` and `PublishSigningReminder` | Put back on the queue, a fresh copy with its attempts reset, to run up to two minutes later (`DeferWhileEntitlementWritesFrozen`); never failed |
+| Scheduled `pro-grants:process` and the signing-reminder publication sweep | Skip that run and succeed; the next run picks the work up |
+| Any other write that reaches `NativeEntitlementChanges` | Refused with the same 503 |
+| Form views, submissions, editing, sign-in, registration, workspace members (their seat sync waits, above), reads, every other job and scheduled task | Unaffected |
+
+The 503 body carries `retry_after` (30 to 300 seconds, what is left of the
+freeze), and its message is `messages.billing.updating`, in Hebrew or English.
+In the browser `client/lib/billing-updating.js` shows "Billing is being updated,
+try again in a few minutes" with a **Try again** action instead of an error.
+Neither the API nor the browser reports it to Sentry
+(`EntitlementWritesFrozen` is `ShouldntReport`, and `apiFailure.js` treats
+`billing_updating` as an application code). Every such 503 logs one
+`EntitlementWritesFrozenAnswered` line, which the `formy-api-5xx` alarm
+subtracts, and every deferred job logs `NativeEntitlementJobDeferred`.
+
+The freeze always ends by itself, `FREEZE_MINUTES` (120, also the most it
+allows) after it was last taken, so a run that dies cannot hold billing up for
+longer. That is longer than the deploy job's 90-minute timeout, so it cannot
+lapse while the job that took it still runs, and the recovery job normally
+lifts it within minutes of a failure. Only its
+holder (`deploy-prod/<run id>` or `reseal/<run id>`) can re-seal under it or
+lift it. Lifting it is idempotent: a freeze that lapsed or was already lifted
+is success.
+
+A stale seal under the freeze is a re-seal in progress, not an outage:
+`native-entitlements:check` says so without logging
+`NativeEntitlementConfigStale`, and a `NativeEntitlementRoots` caller gets the
+`billing_updating` 503 instead of `Native entitlement generation is
+unavailable.`, so the `formy-native-entitlement-unavailable` alarm stays quiet.
+That lasts from the moment this release's tasks start until the re-seal, about
+5 to 10 minutes, and only on this release's tasks; the previous release's tasks
+still match the seal and serve those callers as usual. The callers are an
+owner sending or cancelling a signing reminder, the MCP authority, discovery
+and file paths, and the queued reminder and subscription jobs, which wait as
+above. Form views, submissions and editing do not go through
+`NativeEntitlementRoots::run()` and are not affected.
+
+Browsers report any other 503 from the gateway, during a deploy or an outage
+say, as `ApiGatewayUnreachable` (FORMY-PHP-48), but only once a GET has failed
+its delayed retry, once per tab per status in half an hour, and never from a
+crawler (`client/lib/sentry/apiFailure.js`). The re-seals of October 2026 were
+reported that way. A re-seal now leaves the API up, so it should report
+nothing; an `ApiGatewayUnreachable` during one is a real outage.
+
+There are two ways to re-seal. Both run `scripts/native-entitlement-seal.sh`,
+share the `deploy-prod` concurrency group and freeze only inside the re-seal
+window (below).
+
+- **Shipping a release the gate stopped.** Run **Deploy to Production** on
+  `main` with **reseal** checked. A manual run of a commit that
+  scripts/preflight.sh verified skips cloud CI, as its push did; any other
+  commit, or a run with **cloud_ci** checked, runs cloud CI first. The
+  gate then has to report the release as stale; one that matches stops before
+  anything is frozen. The terraform job then:
+  1. takes the freeze (`freeze`) from the queue task definition production runs
+     now, before apply, so no writer of either release changes a billing fact
+     against a seal that is about to move;
+  2. applies. This release's tasks start on a seal that is stale for them,
+     which under the freeze answers `billing_updating`;
+  3. waits until `formy-api`, `formy-queue` and `formy-scheduler` each run only
+     this release's task definition (`await-release`, up to 20 minutes). It
+     fails at once on a failed or rolled-back rollout;
+  4. re-seals (`advance-frozen`, below) from this release's queue task
+     definition;
+  5. forces a rolling new deployment of the three (`restart`), with the API up,
+     so no task keeps what it read at boot from before the re-seal;
+  6. always lifts the freeze if the re-seal did not, first from the task
+     definition it was taken from, then from this release's.
+
+  After that the deploy continues: `wait-web` and `wait-workers`, and after
+  `wait-web` the MCP policy and smoke.
+  In late October 2026 apply took three to four minutes and the services were
+  stable five to nine minutes later, so billing is frozen for about 10 to 20
+  minutes. If the job itself dies (a timeout, a cancellation, a lost runner),
+  the `reseal-recover` job lifts the freeze this run took.
+- **Re-sealing the release already running.** Use this when an environment
+  variable or secret changed outside a deploy, or a re-seal did not finish. Run
+  **Re-seal native entitlements**
+  (`.github/workflows/native-entitlement-reseal.yml`) and type `reseal`. It
+  checks the live queue task definition first and stops if the state already
+  matches. It then checks that each writer runs one deployment, freezes,
+  re-seals from the live queue task definition, lifts the freeze if the
+  re-seal did not, and restarts the writers. Billing is frozen for a few
+  minutes. Its `recover` job lifts the freeze if the job dies.
+
+`advance-frozen` runs one one-off task from the queue task definition
+(container `queue`). Its command is not `queue:work`, so the entrypoint takes
+the api role and migrates first. It then runs, in one shell:
+
+```
+php artisan native-entitlements:freeze --holder=<holder> --minutes=120 --extend
+php artisan native-entitlements:advance --under-freeze=<holder>
+php artisan native-entitlements:check --strict
+php artisan native-entitlements:unfreeze --holder=<holder>
+php artisan native-entitlements:retry-failed
+```
+
+each only after the one before succeeded. `--extend` only extends the freeze
+this holder still holds: if it lapsed, was lifted or another holder took it,
+the re-seal fails with nothing sealed rather than quietly taking a fresh one,
+and the job lifts whatever it still holds.
+`retry-failed` retries every failed `HandleSubscriptionCreated` and any other
+failed job whose exception is the stale-state failure; a failure there after a
+good seal is only a warning; retry those jobs by hand.
+
+**The first freeze re-seal needs a live release that has the freeze.** The
+freeze is taken from the task definition production runs, so a release without
+`native-entitlements:freeze` fails the `freeze` step with nothing applied and
+nothing frozen. Deploy this change normally first; a normal push never
+re-seals.
+
+**A writer generation change cannot be re-sealed.** `--deploy-gate` exits 5 for
+it and the deploy stops with nothing frozen or applied; `advance --under-freeze`
+refuses it too. It ships with its own migration and the drained activation
+under "Native profiles and deployment gates".
+
+##### Lifting a freeze by hand
+
+Only when both a run's lift step and its recovery job failed, and you cannot
+wait for the freeze to lapse. First check that no **Deploy to Production** run
+with **reseal** and no **Re-seal native entitlements** run is in progress. Then,
+with production credentials:
+
+```bash
+CLUSTER=formy-prod bash scripts/native-entitlement-seal.sh unfreeze <holder>
+```
+
+`<holder>` is in the run's summary and in the `NativeEntitlementWritesFrozen`
+log line in `/ecs/formy/queue` (`deploy-prod/<run id>` or `reseal/<run id>`). The script runs
+`php artisan native-entitlements:unfreeze --holder=<holder>` as a one-off task
+from the queue task definition `formy-queue` runs now, in its own subnets and
+security group. To lift a freeze whatever holds it, run the same one-off task
+with `native-entitlements:unfreeze --force`. Then check the state with
+`php artisan native-entitlements:check`: if the re-seal did not finish and the
+new release is live, run **Re-seal native entitlements**.
+
+##### The full writer drain
+
+`scripts/native-entitlement-seal.sh` keeps the drain the re-seals used before
+the freeze (`drain`, `advance`, `restore`, `untouched`, and the Terraform
+variable `writers_drained`). No workflow runs it any more, and none may. It is
+what a drained activation under "Native profiles and deployment gates" uses, by
+hand:
+
+1. `drain` puts up the maintenance rule (below), scales `formy-queue` and
+   `formy-scheduler` to 0, then `formy-api`, and waits until every task of the
+   three reports `lastStatus` `STOPPED`. It scales nothing when the rule cannot
+   go up.
+2. Apply with `-var writers_drained=true` if the activation ships a release:
+   the api and queue move to the new task definitions at zero tasks. Switching
+   the native entitlement authority generation needs no apply:
+   `set-generation <0|1>` points each service at a copy of its task definition
+   with only that variable changed
+   ([the activation runbook](/development/mcp-generation-one-activation)).
+3. `advance <queue-task-definition>` runs a one-off task that migrates, then
+   runs `php artisan down`,
+   `php artisan native-entitlements:advance --acknowledge-writer-drain`,
+   `php artisan up`, `native-entitlements:check` and
+   `native-entitlements:retry-failed`.
+4. `restore <api> <queue> <scheduler>` (2 2 1, the `writer_desired_counts`
+   output) sets the counts back, waits up to five minutes for a healthy
+   `formy-api` target and always takes the maintenance rule down. Run it
+   whatever happened after `drain`.
+
+The API answers 503 for the whole drain. On 2026-10-05 it was down for about
+five and a half minutes this way.
+
+##### The re-seal window
+
+A re-seal's freeze may start only from 01:00 up to 05:00 Israel time, every
+day.
+`scripts/reseal-window.sh` reads the clock with `TZ=Asia/Jerusalem`, so the
+window follows daylight saving time (Israel left it on 2026-10-25). If the zone
+does not resolve to IST or IDT on the runner, it refuses. The bounds are
+`RESEAL_WINDOW_START` and `RESEAL_WINDOW_END` in the `env` of both
+`deploy-prod.yml` and `native-entitlement-reseal.yml`
+(`api/tests/Unit/ResealWindowScriptTest.php` keeps the two equal).
+
+**Deploy to Production** with **reseal** asks twice. It asks first in the
+`changes` job, before cloud CI and the image builds spend anything. It asks
+again in the terraform job, right before the freeze, because the freeze comes
+one to two hours after the run starts: 57 minutes to 2 hours 12 minutes in
+October 2026. Start a re-seal run early in the window, by 02:30 at the latest.
+A refusal in the terraform job leaves production on the previous release, with
+nothing frozen or applied. **Re-seal native entitlements** asks once, after it
+has found the state stale and before it freezes. A push never re-seals, so it
+is never asked.
+
+A refusal fails the run with a `Re-seal window` error that gives the time in
+Israel and the window. To re-seal outside it, run the workflow again with
+**reseal_outside_window_override** checked (a boolean input, off by default, on
+both workflows). The run then warns `Re-seal window overridden` instead. Use it
+when waiting costs more than owners being asked to retry their billing changes
+for a quarter of an hour: paid upgrades failing on a stale seal, say. Forms and
+submissions keep working either way.
+
+The window comes from real traffic between 2026-10-13 and 2026-10-29. The
+first column is the site distribution's hourly CloudFront `Requests`, by Israel
+hour, averaged over the days. Bots make the average spiky, so the median is
+there too. The other columns are `POST /api/forms/*/answer` form submissions per
+hour, from the `/ecs/formy/api` logs (2026-10-17 to 2026-10-29; the logs keep
+14 days).
+
+| Israel hour | CloudFront requests, mean | Median | Submissions per hour | Share of the day's submissions |
+| --- | --- | --- | --- | --- |
+| 00 | 617 | 410 | 3.2 | 1.7% |
+| **01** | 828 | 432 | 1.1 | 0.6% |
+| **02** | 602 | 332 | 0.4 | 0.2% |
+| **03** | 403 | 324 | 0.2 | 0.1% |
+| **04** | 299 | 211 | 0.8 | 0.4% |
+| 05 | 545 | 272 | 2.1 | 1.1% |
+| 06 | 764 | 460 | 3.0 | 1.6% |
+| 07 | 433 | 393 | 2.8 | 1.5% |
+| 08 | 937 | 729 | 7.5 | 3.9% |
+| 09 | 1,030 | 905 | 9.6 | 5.0% |
+| 10 | 1,162 | 1,088 | 9.4 | 4.9% |
+| 11 | 1,292 | 1,018 | 16.8 | 8.8% |
+| 12 | 1,000 | 857 | 7.3 | 3.8% |
+| 13 | 880 | 707 | 7.8 | 4.1% |
+| 14 | 1,041 | 945 | 4.6 | 2.4% |
+| 15 | 925 | 957 | 5.8 | 3.0% |
+| 16 | 788 | 759 | 9.4 | 4.9% |
+| 17 | 805 | 792 | 5.6 | 2.9% |
+| 18 | 831 | 827 | 21.7 | 11.4% |
+| 19 | 698 | 745 | 30.9 | 16.2% |
+| 20 | 843 | 615 | 18.6 | 9.7% |
+| 21 | 1,039 | 855 | 9.8 | 5.1% |
+| 22 | 675 | 691 | 9.3 | 4.9% |
+| 23 | 600 | 544 | 3.2 | 1.7% |
+
+01:00 to 05:00 holds 1.3% of the day's submissions, and three of the four
+lowest CloudFront medians (02, 03 and 04; the fourth is 05). The window was
+chosen for the drain, which hurt respondents, so the submissions decided: they
+pick up again from 05:00. Friday and Saturday were not quieter in a way two
+weeks of data can show, so the window is the same every day.
+
+The freeze leaves respondents alone and delays only billing: checkouts, plan
+changes, Paddle's and AppSumo's webhooks and paid upgrades. Those were not
+measured by hour. The window stays because it is the quietest time for the
+site as a whole, and because a re-seal is still a production change best made
+when few people are working in Formy. With the freeze, the override is a much
+smaller cost than it was. A freeze that starts at 04:59 in a deploy ends by
+about 05:20. Revisit the window with more history, or when the traffic
+changes.
+
+##### The maintenance rule
+
+While the writers are drained by hand (`drain`, "The full writer drain"
+above; a re-seal never puts this rule up), a listener rule on the shared load
+balancer answers Formy's API itself. CodePal's hosts are on the same load
+balancer, so the rule matches only Formy's:
+
+- load balancer `formy-alb`, the HTTPS listener (443), priority 90: after the
+  `www` redirect (50) and before every API forward (100 and up). Terraform
+  must leave priority 90 free; `NativeEntitlementSealScriptTest` fails when
+  `infra/terraform` uses it;
+- host header `formy.co.il` or `www.formy.co.il`, and path `/api/*`;
+- a fixed response: 503, `application/json`,
+  `{"code":"maintenance","retry_after":30,"message":"Formy is being updated. Please try again in a few minutes."}`.
+  A fixed response cannot set a `Retry-After` header, so the delay is in the
+  body;
+- the tag `formy:purpose=reseal-maintenance`. The script finds the rule by its
+  tag, so running `drain` twice adds one rule, and taking it down when it is
+  not up succeeds.
+
+`drain` adds it before it scales anything, and `restore` always takes it down,
+also after a failure. `untouched` fails while it is up.
+
+Forms on custom domains call the API at `formy.co.il/api` too, so they get the
+same answer. Server-side rendering calls the API inside the VPC, past the load
+balancer, so a form page rendered during the drain first shows the generic
+"unavailable" text; the browser then asks again, gets the maintenance answer
+and switches to the calm one. The other paths the load balancer sends to the
+API (`/open/*`, `/forms/assets/*`, `/broadcasting/*`, `/local/temp/*`,
+`/storage/*`, `/mcp` and the OAuth discovery documents) still answer its own
+503 during the drain.
+
+In the browser (`client/lib/api-maintenance.js`):
+
+- `apiFailure.js` treats `maintenance` as an application code, so the 503 is
+  not reported to Sentry, and `sentry.client.config.ts` drops any error that
+  carries it;
+- a public form that fails to load shows "Formy is being updated"
+  (`forms.maintenance.*` in every locale) and loads itself once the API is
+  back. It asks again after `retry_after` seconds (kept between 30 and 60),
+  waits half as long again before each later try, up to a minute, and pauses
+  while the tab is hidden. Its "Try again" button still works;
+- the feature-flag request on public pages already fails quietly.
+
+##### If the maintenance rule lingers
+
+The `formy-reseal-maintenance-rule-lingering` alarm (`infra/terraform/alarms.tf`)
+fires when the load balancer answers with fixed responses in 7 of 9 five-minute
+periods, about 35 of 45 minutes. A drain holds the rule for about ten
+minutes, and even one whose advance task runs into its 15-minute timeout holds
+it for only about 25. Only a drain in which every step runs into its
+timeout, about 40 minutes, can outlast it, and step 1 below rules that out.
+Its metric, `HTTP_Fixed_Response_Count`, counts every fixed response on the
+load balancer, CodePal's included: CloudWatch has no rule-scoped load balancer
+metric. The only other fixed-response rule is the `/__pdf/*` 404, CodePal's
+rules all forward, and the metric had no datapoint at all from 2026-10-15 to
+2026-10-30, so anything sustained is the maintenance rule. Should CodePal ever
+add a fixed-response rule, the alarm can fire with no drain anywhere; step 3
+tells the two apart. A rule with no traffic to answer counts
+nothing, so on a quiet night the alarm can take longer. Replayed over two weeks of the API's own requests, with the rule
+going up at any time between 01:00 and 05:00, the alarm would have fired after
+40 minutes in the median, 75 at the 95th percentile and two hours at worst.
+
+When it fires:
+
+1. Check that no drain is still going: whoever ran `drain` by hand has not
+   run `restore` yet. If one is, let it finish; its restore takes the rule
+   down. Re-seals no longer put the rule up.
+2. Check that the API is up: `aws ecs describe-services --cluster formy-prod
+   --services formy-api --query 'services[0].[desiredCount,runningCount]'`
+   should show 2 and 2. If it does not, restore the writers first
+   (`scripts/native-entitlement-seal.sh restore 2 2 1`, or
+   `aws ecs update-service`).
+3. Find the rule and confirm its tag:
+
+   ```bash
+   LISTENER="$(aws elbv2 describe-listeners --load-balancer-arn "$(aws elbv2 describe-load-balancers --names formy-alb --query 'LoadBalancers[0].LoadBalancerArn' --output text)" --query 'Listeners[?Port==`443`].ListenerArn | [0]' --output text)"
+   RULE="$(aws elbv2 describe-rules --listener-arn "$LISTENER" --query "Rules[?Priority=='90'].RuleArn" --output text)"
+   aws elbv2 describe-tags --resource-arns "$RULE"
+   ```
+
+   The tags must include `formy:purpose` = `reseal-maintenance`. If they do
+   not, priority 90 holds some other rule: do not delete it. If `RULE` is
+   empty, no maintenance rule is up and another rule is answering: the
+   `/__pdf/*` 404, or a fixed-response rule of CodePal's at 1-39 on either
+   listener (`describe-rules ... --query "Rules[?Actions[?Type=='fixed-response']]"`).
+   No drain is to blame; tell CodePal if the rule is theirs.
+4. Delete it: `aws elbv2 delete-rule --rule-arn "$RULE"`. Then
+   `curl -s https://formy.co.il/api/content/feature-flags` should no longer
+   answer `{"code":"maintenance",...}`.
+
+A failed `restore` repeats these commands. `scripts/native-entitlement-seal.sh
+restore 2 2 1`, run with production credentials and `CLUSTER=formy-prod`, also
+takes the rule down, after it sets the counts.
+
+Activation requires an explicit drain/cutover for pre-witness native records.
+Missing/mixed witnesses on native v0 or v1 execution, refresh and content reads
+must reject; never retrofit a witness, hash or expiry. Original absent ten-key
+proposal bytes remain data-compatible, and non-entitlement v0 remains
+original-live-token-bound. Content-free status metadata has its own fresh
+owner/action/disclosure/`JobsRead` check, not an execution or content lease.
+New native-entitled admissions require version 1. Their discovery-only adapters
+are not eligible until actual execution and retained hooks are supplied.
+Existing non-entitlement v0 behavior remains original-live-token-bound.
+
+The isolated PostgreSQL runner accepts `--suite=entitlements` and an optional
+`--filter=<PHPUnit selector>`. It exercises real native writers, complete-root
+blocking in independent processes, owner churn retries, history change-back,
+veto/savepoint rollback, deletion/cascades and quota clock/usage boundaries.
+CI runs the full four-file entitlement selector in its own isolated PostgreSQL
+step. A passing native-root suite does not enable an MCP capability or qualify
+the separate phase, retained-read, projected-admission, or provider-effect paths.
+
+Run `php scripts/test-mcp-oauth-postgres.php --suite=native-capability`
+from the repository root for the bounded installation qualification. Use
+`--backend=local` with installed PostgreSQL 16 and PHP 8.3, or the default
+test-owned container. CI runs this distinct four-file selector:
+
+| Test file in `api/tests/Postgres/` | Proof |
+| --- | --- |
+| `NativeEntitlementBootTest.php` | A fresh ordinary provider boot after real migration and acknowledged epoch advance; exactly three supported profiles; default-off, driver/schema/state/generation/fingerprint failures; zero-I/O capability queries. |
+| `NativeEntitlementInstallationTest.php` | Actual HTTP login, OAuth registration/consent/token issuance, and Kernel/SDK execution across three protocol eras; all four configured draft adapters, real revisions/history and after-commit jobs, immutable retained outcomes, native workspace reads and current authority loss. |
+| `NativeEntitlementEpochTest.php` | Real command maintenance/acknowledgement guards, no outer-transaction advance, monotonic epoch and fingerprint adoption, stale old witnesses/approvals/content without retrofit, and separately authorized status metadata. |
+| `NativeEntitlementBillingCallbackTest.php` | Real committed billing events and database queue workers, fresh rooted branding batches, and rollback/no-dispatch controls. |
+
+These fixtures use disposable, identity-checked PostgreSQL and configure the
+application before its first provider boot. They do not inject a true
+capability, replace canonical registries, manually boot a provider again, or
+insert approval/operation records as a substitute for native execution.
+`AccountWorkspaces` retains the existing account-membership closure proof;
+this checkpoint does not add an account tool. The tests do not certify a
+production writer drain or enable hard-gated lifecycle tools.
+
+### Rooted MCP phase entry
+
+`McpAuthorityPhases::run(context, operationId, arguments, phase, callback,
+proposal, committedResult, snapshot)` is the common entry for direct operations,
+admission, browser approval, worker execution, status and retained results.
+It revalidates the real credential or persisted execution grant, resolves the
+canonical domain policy and bounds discovery before acquiring any victim roots.
+Native discovery is not authority: the actual actor/owner User prefix, global
+policy state, `McpEntitlementLifecycleLocks` Connection/Client prefix, target
+roots and fresh native facts precede every domain callback.
+
+`McpAuthoritySnapshot` is a read-only saved-record/idempotency recheck after
+lifecycle serialization and before target acquisition. A concurrently committed
+admission may require different result roots. In that case the core rolls back
+and rediscovers, at most three times, without calling prepare, commit, refresh,
+projection or approval-consumption hooks. It never retries domain work after it
+has started. Nested lifecycle use must match the actual held scope; an unrelated
+connection cannot add late roots.
+
+Missing or mismatched native witnesses reject before domain lock/refresh/effect
+hooks. `assertProposal()` compares newly prepared and refreshed values with the
+actual active scope before persistence or commit. Private witness histories stay
+separate from the OAuth credential fingerprint. Direct/native live reads and
+retained projections also recheck the live credential before returning.
+
+Status is deliberately different from content/execution: it checks current
+owner, original action/disclosure, `JobsRead`, object metadata and current native
+roots without invoking mutation authorization, refresh, retained content hooks
+or a worker lease. A changed historical witness therefore need not erase a safe
+job receipt. It does not make result bytes, artifacts or expired execution
+authority available.
+
+The `--suite=native-authority` PostgreSQL suite qualifies this core using real
+native plan/history facts and the shared native definition writer. Independent
+processes demonstrate owner/global blocking through admission, retained
+projection and worker claim, callback-free idempotency rediscovery, pre-hook
+browser-approval rejection and concealed foreign-target preflight. These
+test-only adapters do not qualify the four production authoring consumers,
+any new provider/storage producer, or production MCP exposure. Compiled native
+capability generation remains zero.
+
+### Retained-result authority
+
+`McpExecutionGrantValidator::assertResultAuthority(freshLiveContext, operation)`
+is an assertion, not a worker credential or a future download lease. It
+requires an active transaction. The caller retains canonical User, Connection,
+Client, sorted target roots and relevant authorization-row locks through the
+read checkpoint, before taking operation/grant/effect/artifact locks.
+
+The assertion shares the actual worker grant-record validation: immutable
+identity, versions, request/proposal/target hashes, genuine consumed approval
+when required,
+source family/token provenance, native security/membership history, explicit
+revocation and the original fixed deadline. For explicit retained policies,
+`retainedRequirements()` opens the actual verified sealed authorization value
+and `McpExecutionBinding::restoreAuthorization()` strictly restores the original
+targets, fields, sensitivity, approval classification and additional grants.
+These are requirements, not a durable permission or a caller-authored snapshot.
+The common grant evaluator ANDs those frozen requirements with current live
+token/consent/object boundaries and `JobsRead`, then separately ANDs the
+additional current requirements returned by `authorizeRetained()`. This check
+precedes `lockResultTargets()` and `lockRetainedAuthorization()` and is repeated
+after their locks; `revalidateResult()` runs before projection. Projection is
+followed by another live retained-authority check. No ordinary post-write
+mutation-policy hash is compared with a pre-write snapshot.
+
+Existing non-native v1 policies without these additive hooks retain the
+stricter original-target digest comparison; a native policy or a half-installed
+retained hook pair cannot use that compatibility path. Worker execution still
+requires exact equality with its original authorization digest. Both the
+reviewed execution policy and exact
+`DurableOperationAdapter` must still be registered. A genuinely committed
+canonical direct operation may instead have no approval and no effects; it
+must be `succeeded`. This exception never enables worker dispatch.
+
+The generic assertion does **not** invoke `revalidateDispatch`. A database-only
+mutation can forbid worker dispatch, and its committed revision intentionally
+differs from its prepared revision. The domain must separately validate its
+reviewed retained-result source/entitlement witnesses under the same locks.
+The source-read export domain explicitly reuses its read-safe
+`revalidateDispatch` with the real live context; that hook must validate, not
+execute or create another snapshot. Historical mutation results need their own
+reviewed witness rules rather than a fabricated worker context or a generic
+pre-mutation revision comparison.
+
+Committed `queued`, `running`, `accepted`, `delivered`, `succeeded` and
+`partially_succeeded` states are eligible for this authority assertion.
+Uncommitted, unsuccessful, cancelled, stale, revoked, expired and pruned work
+is denied. This state set permits a domain's closed pending metadata, not an
+artifact ID or bytes before completion. The domain must additionally require
+its owned ready artifact and successful effect, apply artifact expiry and
+field/disclosure policy, and repeat the live checkpoint after any unlocked
+bounded filesystem read before returning content. `forOperation()` remains
+strictly worker-only for `queued` and `running`; no terminal worker context is
+constructed for result reads.
+
+Natural original access expiry and ordinary same-scope rotation do not erase
+the operation grant, but the reader still needs a currently valid live bearer.
+Explicit revocation of the original source access token blocks its retained
+results even when a newer same-family bearer remains valid. No result access
+renews the fixed deadline, captured idle horizon or retained authority.
+These common checks do not qualify an artifact producer, storage adapter or
+download endpoint by themselves.
+
+`cancel(context, operationId, idempotencyKey)` prepares the canonical
+`operations.cancel` operation through the same approval engine. The canonical
+registry classifies cancellation as approval-gated. Until a real cancellation
+adapter is registered, this entry fails closed. Internal cancellation
+checkpoints and revocation fencing do not grant an MCP caller direct mutation
+authority.
+
+Register one `OperationAdapter` per implemented canonical mutation/version:
+
+| Method | Obligation |
+| --- | --- |
+| `validate` | Apply the strict executable operation schema; preserve raw JSON types. |
+| `lockTargets` | Lock all relevant workspaces, then forms, in ascending order. Use the frozen proposal on later phases. |
+| `prepare` | Resolve an exact proposal without provider requests, writes, deliveries, or quota consumption. |
+| `refresh` | Recompute the approved selection, revisions, destination, cost, and quota without expanding live filters. Changed semantics require a new approval. |
+| `preview` | Return an allowlisted first-party projection of actual consequences, never credentials or an LLM-authored replacement. |
+| `commit` | Apply only database domain changes in the caller's transaction; no network or queue dispatch. |
+| `revalidateDispatch` | Recheck frozen semantics and current entitlement/limits immediately before dispatch, including precisely recorded revisions changed by the approved commit itself. A domain may explicitly reuse a reviewed read-safe implementation for retained results; generic result validation never invokes it. |
+| `projectResult` | Reauthorize disclosure and return only permitted typed result data. |
+
+`OperationAdapters` and `EffectExecutors` must be singleton application services
+when runtime registration is added. `OperationRecordPolicy` implements actual
+owned-record policies for `operations.status`, `operations.result`, and
+`operations.cancel`; the parent runtime explicitly registers these in
+`McpOperationPolicies`. It does not authorize unrelated domain operations.
+
+Acquire locks in this order: canonical User, MCP connection, active Client
+shared lock, sorted workspaces/forms, actual authorization fact rows, operation,
+approval, execution grant, outbox rows. State-only maintenance acquires
+the same identity roots before the ledger and never calls a domain effect.
+Authorization must be revalidated under the serialization locks; a saved
+credential context is not authority.
+
+`McpOperationPolicy::authorize` receives `McpPolicyContext`. Worker opt-in also
+requires `McpExecutionPolicy::lockAuthorization(context, contract, arguments)`.
+Lock actual current membership/MFA/domain fact rows and recheck uncached
+authorization; a cached plan accessor or a generic true predicate is not proof.
+`DurableOperationAdapter` widens only `lockTargets` and `revalidateDispatch` to
+the common policy view. Admission, prepare/refresh, preview, commit and output
+projection remain live-context-only.
+
+The late policy hook cannot acquire other billing-owner Users after Workspace
+locks. Native subscription/item/license/feature-flag witnesses and their
+monotonic history need a separately reviewed pre-root lockset/writer layer.
+Completed-only export can be qualified independently; partial export remains an
+explicit unsupported profile until that layer exists, not a false paid-user
+denial. A purged form also needs an operation-bound tombstone policy before
+post-purge replay/result access can be supported; never fabricate a Form or
+substitute generic workspace authority.
+
+## Browser approval API
+
+The human URL is
+`/settings/mcp/approvals/{approval_id}#handoff=<opaque-secret>`.
+It is deliberately outside `/mcp/*`, which production ingress routes to the
+API. IDs and URLs alone confer no authority.
+
+The separately includable `api/routes/mcp-approvals.php` uses
+`McpOAuthBoundary:browser` and `AuthenticateMcpBrowser`. The API requires the
+exact first-party Origin, a real Formy JWT bearer session, JSON, and no
+impersonation. MCP OAuth, PATs, cookies alone, and local-actor mode cannot
+approve.
+
+`POST /mcp/approvals/{approval_id}/bind` accepts only:
+
+```json
+{"handoff": "<64 lowercase hexadecimal characters>"}
+```
+
+The response contains the approval/operation IDs, canonical operation/version,
+proposal hash, approval expiry, decision expiry, a single-use `decision_token`,
+the domain's exact `preview`, `effect: "not_executed"`, and:
+
+```json
+{
+  "actor": {"id": 123, "name": "Current account name"},
+  "client": {"id": "client-uuid", "name": "Unverified client label", "metadata_trusted": false},
+  "verification": {
+    "password_required": true,
+    "two_factor_required": false,
+    "passwordless_supported": false
+  }
+}
+```
+
+Actor IDs are integers and client IDs are UUID strings, taken from the current
+canonical actor and the persisted operation's actual client. Display names are
+inert text, not trusted branding; no email, avatar, credentials or arbitrary
+client metadata is returned. The UI must compare the actor ID to its explicitly
+confirmed real-JWT identity and display the canonical IDs.
+
+`two_factor_required` reflects current canonical account state, not a caller
+flag. Binding fixes the current user and exact JWT session hash. Another JWT,
+even for the same user, cannot rebind or decide this approval. A same-session
+rebind rotates the decision token but does not reset failed verification
+attempts.
+
+`POST /mcp/approvals/{approval_id}/decision` accepts:
+
+```json
+{
+  "decision": "approve",
+  "decision_token": "<64 lowercase hexadecimal characters>",
+  "password": "<entered only in trusted Formy UI>",
+  "two_factor_code": "<current code, when required>"
+}
+```
+
+`decision` is `approve` or `deny`. Denial requires the same bound browser token
+but not the password or second factor. Approval checks the current password
+and current MFA configuration using Formy's canonical verification methods.
+Passwords and codes are never persisted. Failed verification attempts are
+durably limited to five per approval; a failed HTTP response cannot roll back
+that counter.
+
+The decision endpoint revalidates current delegated authority and the frozen
+proposal. It consumes the approval once in the same transaction as domain
+changes, the ledger outcome, version-1 execution grant when applicable, and every
+effect intent. Rollback rolls back all of them. Denied, expired, revoked, stale,
+and cancelled states remain explicit.
+
+The consumed-approval/native commit phase has its own savepoint inside the
+already locked approval transaction. A commit-time `StaleProposal` rolls back
+native writes, execution grants, outbox intents, consumption and phase
+after-commit callbacks, then marks the reloaded operation/approval stale while
+retaining the canonical outer locks. A competing approval cannot enter between
+rollback and classification. Verification-attempt accounting remains durable;
+non-stale failures retain their existing rollback semantics.
+
+Native commit and durable execution callbacks enter a separate, bounded audit
+actor scope only after current authority is checked. Their actual model audit
+events retain the canonical actor after commit without setting a JWT guard or
+converting the dedicated principal into a User. Scope exit, rollback and nested
+errors restore prior identity; privacy-only operator work is not attributed to
+the last MCP user. See the
+[audit identity contract](/development/mcp-oauth-foundation#native-history-and-deletion-order).
+
+Keep handoff/decision material only in memory, remove URL fragments promptly,
+render preview text as untrusted content, and exclude this flow from telemetry.
+Fixed errors implement `McpSafeHttpException` and pass through the real default
+Handler without validation values, SQL, provider bodies, or stack traces.
+These browser control endpoints use the fixed
+`{error, error_description, retryable: false}` HTTP envelope, with shared
+`Schemas\ErrorCode` messages where codes overlap. MCP tool handlers must use the
+standard contract error envelope instead of forwarding browser HTTP bodies.
+
+## Outbox and worker guarantees
+
+Only committed intents are sent to Laravel's existing queue. The supported
+enqueue path is `OutboxDispatcher` through `McpPrivateQueueDispatch`. The
+reviewed serialized command contains an effect UUID and fixed queue controls,
+not a token, proposal, provider configuration, or recipient payload. An
+after-commit dispatch failure leaves the database intent available for the
+bounded dispatcher scan.
+
+An ID-only job object is insufficient on its own: Laravel also dehydrates
+visible and hidden `Context`, and Sentry can attach the caller's baggage and
+trace. The enqueue helper runs the complete dispatch in `McpPrivateExecution`,
+uses the framework's restoring context scope, and isolates Sentry propagation
+with empty, frozen baggage and a new opaque trace. It does not mutate unrelated
+shared log context. The private logging tap removes that context from diagnostics
+inside the boundary; ordinary caller context and logging are restored afterward.
+
+`McpQueuePayloadGuard` checks the final `JobQueueing` event before normal queue
+persistence. Its closed 8 KiB envelope permits only reviewed framework metadata,
+the exact final effect-job class and canonical serialized command, an effect
+UUID, and narrowly bounded technical queue/tracing fields. Unexpected custom or
+dehydrated metadata, disguised job names, altered handler/command controls, and
+changed baggage are rejected, not silently removed. The guard never
+unserializes payloads. `ExecuteMcpEffect` also checks the actual framework job
+body before resolving the worker, covering the sync driver, which does not emit
+`JobQueueing`.
+
+This is not a guard for arbitrary `pushRaw`, third-party queue implementations,
+or ad-hoc dispatch paths. Use the approved enqueue helper, keep the provider
+listeners installed before worker failure-storage listeners, and requalify the
+closed envelope on framework/SDK upgrades. The actual database and sync
+pipelines are covered by the queue-privacy feature suite; installing a different
+connector is not evidence that its pipeline is qualified.
+
+`ExecuteMcpEffect` uses queue `mcp-effects`, one queue attempt, a 45-second job
+timeout, and a 30-second provider-attempt budget. Ledger retries, not generic
+queue retries, control effect execution. The application schedules
+`mcp:operations:maintain --limit=100` every minute with overlap protection and
+watchdog monitoring, independently of OAuth/resource exposure. Deploy a real
+consumer and verify both it and maintenance before enabling adapters.
+Configure queue visibility/retry-after above the 90-second lease and allow
+graceful worker draining. Do not enable a queue with no deployed consumer.
+
+The complete job, dispatcher, and maintenance entrypoints run inside the
+qualified `McpPrivateExecution` boundary, including service resolution,
+execution, queue acknowledgements, diagnostics, and cleanup. The old outer
+`EffectJobFailed` replacement is removed. Uncaught failures are detached,
+value-free `McpPrivateExecutionFailure` instances; the real default Handler and
+Sentry integration recognize them even after the scope exits. Qualification
+uses `zend.exception_ignore_args=0`; a null previous exception alone does not
+prove that provider arguments or service graphs are absent from the trace.
+
+Laravel can fail a timed-out job from its signal handler without unwinding the
+job callback. The provider's exact MCP `JobFailed` listener therefore replaces
+the exception before the real `WorkCommand` failed-job storage listener runs,
+including failures before `handle` enters. It rechecks the stored body without
+unserializing it. An identified MCP body with legacy ambient metadata or an
+unreviewed serialized command is not copied into `failed_jobs`: the listener
+emits a fixed typed diagnostic and stops subsequent storage listeners. It does
+not clear a durable send checkpoint or turn uncertainty into a retry.
+
+An outer callback catch cannot provide this guarantee. Timeout qualification
+invokes the real framework failure path without sending a process-killing
+signal. `ExecuteMcpEffect` has no data-touching native `failed` callback; any
+future callback that runs before `JobFailed` needs its own private entrypoint.
+This is not a claim that every host signal, supervisor shutdown, emergency sink,
+or untrusted legacy command deserialization has been qualified. Drain or safely
+quarantine old/ad-hoc messages before enabling the approved path.
+
+The worker revalidates current authority at claim and immediately before the
+serialized send checkpoint. It verifies the consumed approval, payload hash,
+identity binding, current domain semantics, and cancellation state. A unique
+effect key is passed to the specific provider driver.
+
+| Durable checkpoint | Recovery |
+| --- | --- |
+| Pending or expired lease before send | Recheck authority, fence the old claimant, retry within the finite budget. |
+| Sending, acknowledgement missing | Mark `uncertain`; never blindly resend. |
+| Driver positively proves no request was sent | Bounded backoff, then a fresh authorized claim. |
+| Accepted by provider | Preserve `accepted`; do not report delivery or business completion. |
+| Delivered/completed with actual evidence | Preserve the specific observed state. |
+| Late result from a fenced/expired claimant | Reject it; do not overwrite the newer outcome. |
+
+Each claim increments its fencing token. Completion requires the same
+unexpired fence. Three attempts maximum and backoff of 5, 30, and 120 seconds
+bound recoverable before-send failures. Non-idempotent requests with an unknown
+outcome require provider-specific receipt lookup/reconciliation, not a stock
+retry command. No universal exactly-once claim is made.
+
+A queue acknowledgement can also fail after the queue already stored the job.
+The next bounded scan may then enqueue a duplicate message. Both messages carry
+the same effect identity; the durable claim/fence and terminal-state checks, not
+a claimed exactly-once queue delivery, protect execution.
+
+Cancellation prevents unstarted items and invalidates leased claims. It does
+not undo requests already accepted externally. An in-flight send may finish
+accepted/delivered or become uncertain; the receipt preserves both its outcome
+and the cancellation request. Per-item IDs are opaque one-based ordinals,
+never recipient IDs or PII. Receipts return at most 100 outcomes with an
+explicit truncation flag.
+
+Connection revocation stops future delegated effects at the live serialized
+authorization checkpoint. `OperationMaintenance::revokeConnection()` permits
+bounded proactive fencing by the auth lifecycle integration. It does not
+disable committed ordinary Formy integrations, undo publication, retract
+messages, or revoke an already completed signature.
+
+## Limits and recovery operations
+
+Hard ceilings are enforced by `OperationLimits`, even if configuration is
+accidentally increased:
+
+| Limit | Ceiling |
+| --- | --- |
+| Canonical request / stored result | 64 KiB each |
+| Immutable proposal | 128 KiB |
+| Individual effect | 32 KiB |
+| Frozen targets, rows, recipients, effects | 500 each |
+| Approval lifetime | 15 minutes, also bounded by operation/token expiry |
+| Browser decision lifetime | 5 minutes, also bounded by approval expiry |
+| Version-1 fixed execution lifetime | 24 hours default, at most 7 days, also bounded by consent/family/retention |
+| Operation/content retention horizon | 7 days |
+| Worker lease | 90 seconds; configuration cannot lower it below 60 seconds |
+| Ledger attempts | 3 |
+| Maintenance phase | 1–500 records |
+
+The maintenance command recovers stale leases, expires pending approvals and
+operations, prunes retained content, and dispatches due committed intents.
+It never resends `uncertain` effects.
+
+Do not drop operation/outbox tables during a binary rollback. Restore
+procedures must fence all restored pending/running intents and reconcile
+post-backup provider effects before restarting consumers. Database restoration
+cannot establish that an external effect did not happen. Production
+restore/reconciliation and shutdown drills remain release gates, not guarantees
+inferred from local queue tests.
+
+## Qualification
+
+Use PHP 8.3 and this checkout's dependencies restored from the lockfile:
+
+```bash
+cd api
+php -d memory_limit=-1 vendor/bin/pest \
+  tests/Unit/Service/Mcp tests/Feature/Mcp \
+  --fail-on-warning --fail-on-deprecation
+```
+
+The core feature suites use the real default HTTP Handler and committed,
+isolated SQLite transactions so after-commit dispatch and rollback are actually
+observed. Their domain/provider adapters are explicitly synthetic and never
+registered in production.
+
+From the repository root, the PostgreSQL qualification provisions a uniquely
+named disposable container and cleans up only that run's resources:
+
+```bash
+php scripts/test-mcp-oauth-postgres.php --suite=operations
+php scripts/test-mcp-oauth-postgres.php --backend=local --suite=authority
+php scripts/test-mcp-oauth-postgres.php --backend=local --suite=lifecycle
+php scripts/test-mcp-oauth-postgres.php --backend=local --suite=native-authority
+php scripts/test-mcp-oauth-postgres.php --backend=local --suite=native-capability
+php scripts/test-mcp-oauth-postgres.php --backend=local --suite=operation-runtime
+```
+
+The harness verifies the actual PDO driver, database identity, owner, marker,
+checkout, and isolated cache paths. Separate PHP workers test database
+uniqueness, competing approval decisions through the real Handler, revocation
+before the serialized authorization point, duplicate claims, stale fencing,
+and transactional rollback. Never replace this with an in-memory SQLite run
+labelled as a PostgreSQL race.
+
+The operation-runtime selector instead composes only actual production modules.
+It uses real HTTP OAuth and first-party approval, the maintained SDK dispatcher,
+and a fresh database queue worker booting those same modules with public resource,
+artifact HTTP, and new admission disabled. Its CSV/JSON files, original output
+contracts, idempotency, revocation and configuration-drift checks do not rely on
+synthetic domain adapters or directly inserted approval/artifact rows.
+
+The authority suite includes expiry/rotation, attenuation, explicit access
+revocation between claim and send, native MFA enrollment, Client retirement,
+actual membership/domain-fact locks and the real shared definition writer.
+The lifecycle suite runs actual native model callbacks and the real submission
+file-deletion listener while isolating external announcements, mail and queue
+effects. It covers concurrent security/membership generations, both
+definition/delete orderings, Workspace-first cascade/late audit, real audit FK
+holders, native membership/invitation races, rollback, admin succession and
+creator-owned forms in shared/former workspaces. Staged file-cleanup intents are
+not an external storage deletion receipt.

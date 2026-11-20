@@ -1,0 +1,163 @@
+---
+title: "Native safety processing"
+description: "Private platform anti-abuse jobs and bounded, anti-replay operator notifications without delegated MCP delivery authority."
+---
+
+## Authority and current data
+
+Formy's existing anti-abuse processing remains an independent platform security
+function. Saving a real form can schedule analysis of the **current** form,
+including changes newer than an MCP proposal. The original eligibility and
+sampling rules remain; a positive result raises an admin alert. It never
+automatically blocks an account. Only the existing authorized admin action
+does that.
+
+`FormSpamCheckListener` is a synchronous scheduler, not a queued event carrying
+a Form model. It defers `CheckFormSafety(formId)` until the outer transaction
+commits. The callback retains only the ID. Enqueue-time Context and Sentry
+isolation starts when the callback actually runs, not while registering it.
+Rollback schedules nothing. A queue failure after commit is explicit but
+cannot undo or repeat an already committed form/history/operation save.
+
+The job enters `McpPrivateExecution` before loading the form or resolving
+`FormSpamService`. The native service/prompt/provider path is unchanged.
+The native testing/e2e environment exclusion remains; qualification separately
+exercises actual local and production branches with an intercepted external
+transport. Native security processing does not borrow an execution grant,
+refresh an OAuth token, or stop merely because the originating MCP connection
+is revoked.
+
+## Private queue profiles
+
+The queue guard accepts exactly the reviewed `ExecuteMcpEffect`,
+`CheckFormSafety`, and `SendAdminAlert` profiles. Native jobs contain an
+integer form ID or delivery UUID, not models, content, recipients, Context,
+credentials, or arbitrary serialized middleware. Canonical envelopes are
+limited to 8 KiB and fixed technical metadata.
+
+The first fixed native middleware validates the profile before dynamic
+middleware and dependency resolution. Failure reporting uses the existing
+detached private failure type before real failed-job storage; unsafe recognized
+legacy bodies are not copied into that store.
+
+| Native job | Attempts | Worker timeout | Visibility requirement |
+| --- | --- | --- | --- |
+| `CheckFormSafety` | 1 | 300 seconds, fail on timeout | Database/Redis `retry_after` must be strictly greater than 300 |
+| `SendAdminAlert` | 1 | 60 seconds, fail on timeout | Database/Redis `retry_after` must be strictly greater than 60 |
+
+Only sync, database, and Redis are reviewed. There is no fallback to an
+unreviewed driver. Sync has no queue-worker alarm: native provider/socket
+request and retry limits apply instead. In particular, a 300-second declaration
+does not magically impose a total sync deadline. The existing GPT request
+budgets are normally 90 seconds with a 10-second connection timeout; large
+requests can use 240 seconds, and native retry loops can make multiple calls.
+A timeout does not prove that a provider received nothing or charged nothing.
+
+## Native operator notification
+
+`AdminAlertService` retains its actual alert, deduplication, severity
+escalation, and admin-only moderation semantics. Alert creation/update and its
+notification intent now share a transaction. `SendAdminAlert(deliveryId)`
+loads the alert and recipient configuration only inside private execution.
+It uses the real `AdminAlertMail` through `sendNow`, so it does not accidentally
+enqueue an unprotected `SendQueuedMailable`.
+
+Recipients are the current server-owned `FORMY_MODERATION_EMAIL`, falling
+back to `ADMIN_EMAILS`. They are not supplied by an MCP proposal or caller.
+There must be 1–50 valid addresses. The pre-rendered body is capped at 256 KiB.
+Configuration and rendering happen before the atomic transport-attempt claim.
+Invalid configuration leaves an explicit `before_attempt` failure and no
+claimed send; it does not report acceptance.
+
+`AdminAlertMailManager` is a dedicated instance. It does not alter global mail
+configuration or ordinary mail behavior. SMTP receives a 30-second socket
+timeout; SES/SES-v2 use zero SDK retries with 30-second request and 5-second
+connection limits; Mailgun/Postmark use 30-second bounded HTTP clients.
+Array/log are supported. Sendmail, failover, and unknown transports are
+unavailable. Sync SMTP's socket limit is per operation, not a total delivery
+deadline.
+
+The existing `MessageSending`/`MessageSent` listeners and email ledger still
+record canonical mail facts. The all-category suppression policy can refuse
+the send. Those components are not a pretransport claim: the recorder is
+best-effort, and the broadcast retry workflow is specific to reviewed
+campaign/template/customer recipients. No synthetic broadcast or recipient
+ledger is created for platform security mail.
+
+### Single attempt and uncertainty
+
+The minimal `admin_alert_deliveries` table stores a UUID, a unique server-derived
+hash of alert ID and severity, nullable alert reference, state, fixed failure
+code, dispatch counters, and timestamps/deadlines. It stores no body,
+recipients, provider payload, or secret. The model prevents rebinding the
+intent/deadlines/attempt time and prevents deleting anti-replay tombstones.
+
+Only the atomic `pending` to `sending` claim sets `attempted_at`. Duplicated
+jobs, maintenance, and stock `queue:retry` cannot reset that claim. Actual
+transport return records `accepted`, **never** `delivered`. A null return
+records `failed/send_refused`. An exception after entering the transport path
+records `uncertain/transport_unknown`, even if the transport may already have
+accepted the message. There is no blind resend or exactly-once guarantee.
+
+An abandoned `sending` row becomes `uncertain/abandoned_attempt` after two
+minutes. Late actual acceptance can refine the record, but cannot create a
+second attempt. Missing delivery IDs never recreate an intent. Deleting the
+alert nulls the FK, and an unattempted delivery with no target cannot send.
+
+## Recovery and retention
+
+The application scheduler runs the bounded command every minute with overlap
+protection and the existing watchdog's failure/missing-run monitoring,
+independently of MCP OAuth and resource exposure. The same command is available
+for an explicitly managed recovery run:
+
+```bash
+php artisan formy:admin-alert-deliveries-maintain --limit=100
+```
+
+The limit is an integer from 1 to 1,000; the scheduled limit is 100.
+Maintenance recovers abandoned attempts, expires pending intents, and can
+re-enqueue only unattempted pending work. There are at most three automatic
+dispatches, at least one minute apart. Repairing configuration does not
+authorize a resend after `attempted_at` was set.
+
+The immutable attempt deadline is seven days. After thirty days, maintenance
+erases the alert reference and keeps only the opaque anti-replay tombstone and
+safe technical state. This does not change the existing alert/email-content
+retention policies. Expiry and deletion never imply that a previously
+accepted message was recalled.
+
+## Coordinated rollout
+
+Before enabling the changed native callbacks, apply the delivery migration,
+configure reviewed queue visibility/worker deadlines and operator mail, and
+install bounded maintenance. These requirements affect ordinary native form
+saves too, not just MCP. A deployment using the usual 90-second Redis
+visibility must change it before running the 300-second form-safety job.
+
+Drain or explicitly quarantine legacy queued/failed full
+`FormSpamCheckListener` events and `AdminAlertMail` mailables. Their old
+deserialization/bootstrap is not retroactively protected by the new middleware.
+Do not blindly replay ambiguous historical mail. Deploy the coordinated
+privacy hooks and restart the relevant workers together; a mix of old and new
+job classes is not a qualified rollout.
+
+This layer does not register MCP mutations, complete native entitlement
+fencing, or qualify the full product. The authoring preview exposes the fixed
+`standard_automated_safety_processing` consequence only for changed definitions.
+Its `cost:not_applicable` means no customer-requested priced action, not
+provider-free platform operation.
+
+## Evidence
+
+The committed-database native suite uses actual database queue jobs, the real
+default Handler, the maintained mailable and mail listeners, synthetic external
+provider/mail transports, and actual worker alarm handling in an owned fork.
+Both timeout profiles exercise Laravel's real failed-job path; the mail case
+also proves ambiguous send recovery does not resend. Current operator policy,
+suppression, configuration failure, enqueue recovery, bounded dispatch, missing
+references, FK deletion, and tombstone preservation have distinct cases.
+
+The isolated PostgreSQL authoring suite verifies actual driver/database identity
+and separate backend PIDs for native notification uniqueness and send claims.
+No shared database, real OpenAI request, or real operator email is used.

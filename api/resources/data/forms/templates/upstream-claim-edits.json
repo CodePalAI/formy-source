@@ -1,0 +1,318 @@
+{
+  "description": "Formy's edits to the English upstream template records, applied whenever the API serves one (TemplateController::servedUpstreamTemplate): the template pages show each record's Hebrew layer, while API readers get the English record itself. Read from production on 2026-11-15 after R9, 60 of the 84 records Formy serves offered a Zapier integration of the product's own (\"webhook or Zapier integration\" and two variants, 105 times), while Formy's Zapier app is off outside a short pilot list. Nine offered a feature above Free without naming its plan, or a payment in the form, though no plan can take a payment in a form today, or a legal review nobody made. Each rule and edit says how many times it expects to match in each record, and each residual pattern names a reading that must not be left after the edits. Once per catalog refresh, a count that differs or a residual hit goes to Sentry; the records are served either way. Zapier named beside webhooks as a route (\"through webhooks or Zapier\") stays: it names Zapier's own webhook steps. Decision log: docs/seo/decision-log/2026-11-15-other-plan-gates-named.md, D6.",
+  "schema": 1,
+  "rules": [
+    {
+      "id": "zapier-app-offer",
+      "why": "Offers a Zapier integration of the product's own. Formy's Zapier app is off outside a short pilot list (services.zapier.enabled and pilot_emails); webhooks are on every plan.",
+      "pattern": "\\bwebhooks? (?:or|and) Zapier integration\\b",
+      "replace": "webhook integration",
+      "expected": {
+        "account-statement-request-form-template": 2,
+        "affiliate-program-application-form-template": 2,
+        "alumni-career-development-survey-template": 2,
+        "alumni-mentorship-program-application-form-template": 2,
+        "alumni-yearbook-submission-form-template": 1,
+        "audience-feedback-and-satisfaction-survey-template": 2,
+        "business-credit-application-form-template": 2,
+        "charitable-gift-receipt-request-form-template": 1,
+        "charitable-program-evaluation-survey-template": 2,
+        "course-evaluation-survey-template": 2,
+        "customer-complaint-form-template": 1,
+        "customer-feedback-and-survey-form-template": 2,
+        "customer-support-and-inquiry-form-template": 1,
+        "direct-deposit-authorization-form-template": 2,
+        "donation-form-template": 1,
+        "donor-feedback-and-satisfaction-survey-template": 2,
+        "employee-exit-interview-form-template": 1,
+        "event-sponsorship-proposal-form-template": 2,
+        "event-ticket-purchase-form-template": 2,
+        "expense-reimbursement-form-template": 2,
+        "field-trip-permission-slip-form-template": 1,
+        "film-or-movie-screening-request-form-template": 2,
+        "food-drive-donation-collection-form-template": 1,
+        "game-beta-tester-application-form-template": 2,
+        "game-development-workshop-registration-template": 2,
+        "game-partner-inquiry-form-template": 2,
+        "gaming-preferences-and-suggestions-form-template": 2,
+        "gaming-tournament-registration-form-template": 2,
+        "garbage-collection-form-template": 1,
+        "grant-application-form-template": 2,
+        "healthcare-provider-feedback-form-template": 2,
+        "it-helpdesk-ticket-submission-form-template": 1,
+        "legal-petition-form-template": 2,
+        "loan-application-form-template": 2,
+        "loyalty-program-enrollment-form-template": 2,
+        "medical-history-questionnaire-template": 2,
+        "membership-registration-template": 2,
+        "network-access-request-form-template": 2,
+        "newsletter-subscription-and-updates-preferences-template": 1,
+        "non-disclosure-agreement-nda-request-template": 2,
+        "performer-audition-registration-form-template": 1,
+        "player-feedback-and-bug-report-template": 2,
+        "product-inquiry-and-quote-request-form-template": 2,
+        "product-return-and-exchange-form-template": 2,
+        "product-review-template": 2,
+        "product-warranty-registration-form-template": 2,
+        "purchase-order-form-template": 2,
+        "sales-lead-capture-form-template": 2,
+        "scholarship-application-form-template": 2,
+        "student-absence-reporting-form-template": 1,
+        "student-enrollment-application-form-template": 2,
+        "subscription-cancellation-request-form-template": 2,
+        "teacher-professional-development-workshop-registration-form-template": 1,
+        "training-and-development-needs-assessment-form-template": 2,
+        "travel-request-form-template": 2,
+        "tutoring-request-form-template": 2,
+        "venue-rental-request-form-template": 2,
+        "volunteer-application-form-template": 1,
+        "volunteer-hours-tracking-template": 2,
+        "warranty-registration-form-template": 2
+      }
+    }
+  ],
+  "edits": [
+    {
+      "slug": "client-inquiry-service-request-form-template",
+      "why": "Real-time numbers are the analytics feature, Basic and up.",
+      "find": "robust integration options, real-time analytics, and secure data management",
+      "replace": "robust integration options and secure data management",
+      "expected": 1
+    },
+    {
+      "slug": "product-feedback-feature-evaluation-survey-template",
+      "why": "Real-time numbers are the analytics feature, Basic and up.",
+      "find": "Real-time analytics and seamless integrations empower",
+      "replace": "Seamless integrations empower",
+      "expected": 1
+    },
+    {
+      "slug": "internal-announcement-submission-form-template",
+      "why": "Offers file uploads as a builder feature without its plan (Lite and up).",
+      "find": "including rich text input, file uploads, and custom confirmation messages",
+      "replace": "including rich text input and custom confirmation messages",
+      "expected": 1
+    },
+    {
+      "slug": "internal-announcement-submission-form-template",
+      "why": "Offers file attachments as a builder feature without its plan (Lite and up).",
+      "find": "supports rich text formatting, file attachments, and custom thank-you pages",
+      "replace": "supports rich text formatting and custom thank-you pages",
+      "expected": 1
+    },
+    {
+      "slug": "session-booking-and-payment-form-template",
+      "why": "Offers a Stripe payment integration; no plan can take a payment in a form today.",
+      "find": "session or package selection, preferred date and time, and a Stripe payment integration for secure transactions.",
+      "replace": "session or package selection, and preferred date and time.",
+      "expected": 1
+    },
+    {
+      "slug": "session-booking-and-payment-form-template",
+      "why": "Offers a Stripe payment integration; no plan can take a payment in a form today.",
+      "find": "for creating and customizing forms with advanced features like Stripe payment integration.",
+      "replace": "for creating and customizing forms.",
+      "expected": 1
+    },
+    {
+      "slug": "session-booking-and-payment-form-template",
+      "why": "Offers payment integrations; no plan can take a payment in a form today.",
+      "find": "customizable features along with secure payment integrations, allowing",
+      "replace": "customizable features, allowing",
+      "expected": 1
+    },
+    {
+      "slug": "event-ticket-purchase-form-template",
+      "why": "Offers a connection to a payment gateway; no plan can take a payment in a form today.",
+      "find": "automate your ticket sales process and connect with your preferred payment gateway.",
+      "replace": "automate your ticket sales process.",
+      "expected": 1
+    },
+    {
+      "slug": "event-ticket-purchase-form-template",
+      "why": "Offers a connection to a payment gateway; no plan can take a payment in a form today.",
+      "find": "allowing for automated ticket sales and integration with your preferred payment gateway.",
+      "replace": "allowing for automated ticket sales.",
+      "expected": 1
+    },
+    {
+      "slug": "session-booking-and-payment-form-template",
+      "why": "Offers paying in the form; no plan can take a payment in a form today.",
+      "find": "enhances the efficiency of booking and payment processes, ensuring clients can easily schedule sessions and make payments in a single, straightforward step.",
+      "replace": "enhances the efficiency of booking processes, ensuring clients can easily schedule sessions in a single, straightforward step.",
+      "expected": 1
+    },
+    {
+      "slug": "session-booking-and-payment-form-template",
+      "why": "Offers a secure payment system; no plan can take a payment in a form today.",
+      "find": "By integrating a secure payment system and organized session booking structure, it simplifies",
+      "replace": "By integrating an organized session booking structure, it simplifies",
+      "expected": 1
+    },
+    {
+      "slug": "session-booking-and-payment-form-template",
+      "why": "Offers collecting payments in the form; no plan can take a payment in a form today.",
+      "find": "the process of booking sessions and collecting payments for coaches",
+      "replace": "the process of booking sessions for coaches",
+      "expected": 1
+    },
+    {
+      "slug": "session-booking-and-payment-form-template",
+      "why": "Offers collecting payments in the form; no plan can take a payment in a form today.",
+      "find": "scheduling client sessions and collecting payments in advance or at the time of booking, reducing administrative tasks.",
+      "replace": "scheduling client sessions, reducing administrative tasks.",
+      "expected": 1
+    },
+    {
+      "slug": "session-booking-and-payment-form-template",
+      "why": "Offers an integrated payment option; no plan can take a payment in a form today.",
+      "find": "who seek to enhance their booking process while providing clients with a convenient, integrated payment option.",
+      "replace": "who seek to enhance their booking process.",
+      "expected": 1
+    },
+    {
+      "slug": "session-booking-and-payment-form-template",
+      "why": "Offers secure payment handling; no plan can take a payment in a form today.",
+      "find": "administrative tasks, provides a professional booking experience, and ensures secure payment handling, boosting",
+      "replace": "administrative tasks and provides a professional booking experience, boosting",
+      "expected": 1
+    },
+    {
+      "slug": "client-inquiry-service-request-form-template",
+      "why": "The analytics feature is Basic and up.",
+      "find": "robust customization, analytics, and automation features",
+      "replace": "robust customization and automation features",
+      "expected": 1
+    },
+    {
+      "slug": "product-feedback-feature-evaluation-survey-template",
+      "why": "The analytics feature is Basic and up.",
+      "find": "customizable templates, robust analytics, and secure data management",
+      "replace": "customizable templates, and secure data management",
+      "expected": 1
+    },
+    {
+      "slug": "garbage-collection-form-template",
+      "why": "The analytics feature is Basic and up.",
+      "find": "including automatic sorting, notifications, and analytics.",
+      "replace": "including automatic sorting and notifications.",
+      "expected": 1
+    },
+    {
+      "slug": "internal-announcement-submission-form-template",
+      "why": "Names the plan for the template's own upload field (Lite and up).",
+      "find": "rich text content, and optional file uploads.",
+      "replace": "rich text content, and optional file uploads (available from Lite).",
+      "expected": 1
+    },
+    {
+      "slug": "alumni-yearbook-submission-form-template",
+      "why": "Names the plan for the template's own photo upload field (Lite and up).",
+      "find": "memories, and photos to",
+      "replace": "memories, and photos (available from Lite) to",
+      "expected": 2
+    },
+    {
+      "slug": "alumni-yearbook-submission-form-template",
+      "why": "Names the plan for the template's own photo upload field (Lite and up).",
+      "find": "memories, and photos.",
+      "replace": "memories, and photos (available from Lite).",
+      "expected": 1
+    },
+    {
+      "slug": "event-ticket-purchase-form-template",
+      "why": "Selling tickets online reads as paying in the form; no plan can take a payment in a form today.",
+      "find": "who want to sell tickets online in a hassle-free manner.",
+      "replace": "who want to take ticket orders online in a hassle-free manner.",
+      "expected": 1
+    },
+    {
+      "slug": "event-ticket-purchase-form-template",
+      "why": "Buying tickets online reads as paying in the form; no plan can take a payment in a form today.",
+      "find": "need a convenient way for attendees to purchase them online.",
+      "replace": "need a convenient way for attendees to order them online.",
+      "expected": 1
+    },
+    {
+      "slug": "donation-form-template",
+      "why": "Collecting donations online reads as paying in the form; no plan can take a payment in a form today.",
+      "find": "you can easily collect donations online and streamline the donation process.",
+      "replace": "you can easily collect donation pledges online and streamline the donation process.",
+      "expected": 1
+    },
+    {
+      "slug": "donation-form-template",
+      "why": "Contributing online reads as paying in the form; no plan can take a payment in a form today.",
+      "find": "making it easy for donors to contribute to your cause online.",
+      "replace": "making it easy for donors to pledge to your cause online.",
+      "expected": 1
+    },
+    {
+      "slug": "legal-petition-form-template",
+      "why": "Claims the template meets legal standards; Formy has made no legal review of it.",
+      "find": "well-structured templates designed to meet legal standards, ensuring",
+      "replace": "well-structured templates, ensuring",
+      "expected": 1
+    }
+  ],
+  "structure": [
+    {
+      "slug": "purchase-order-form-template",
+      "why": "The page and a form made from it already have save and continue later off (B8.2); the record says so too.",
+      "set": {
+        "save_for_later": false
+      }
+    },
+    {
+      "slug": "session-booking-and-payment-form-template",
+      "property": "fbc84f8d-68b6-4231-8cb8-62834fe21f22",
+      "why": "A required text field named for Stripe that asks for payment details. The page's Hebrew layer names it for the follow-up and says the form doesn't collect payment for now.",
+      "set": {
+        "name": "Payment and follow-up",
+        "help": "Don't enter a card number or CVV in a text field. The form doesn't collect payment for now: payment is completed outside the form.",
+        "placeholder": "A follow-up note, without card details"
+      }
+    }
+  ],
+  "residual": [
+    {
+      "id": "zapier-app-offer",
+      "why": "Formy offering a Zapier integration of its own, in any wording. Zapier named beside webhooks passes; a sentence that names Zapier and no webhook is flagged.",
+      "patterns": [
+        "\\bZapier(?:(?:'|’)s)?[\\s-]+(?:integrations?|apps?|connectors?|connections?|plugins?|add-?ons?|support)\\b",
+        "\\b(?:integrat|connect|link|sync)\\w*\\s+(?:\\w+ly\\s+)?(?:with|via|through|into|to|using)\\s+(?:the\\s+)?Zapier\\b(?!\\s*,?\\s*(?:(?:and|or)\\s+)?web[\\s-]?hooks?\\b)",
+        "\\b(?:our|its|their|OpnForm(?:'|’)s|Formy(?:'|’)s)\\s+(?:own\\s+|native\\s+|built-in\\s+|official\\s+)?Zapier\\b",
+        "(?:^|(?<=[.!?<>\\n]))(?=[^.!?<>\\n]*?\\bZapier\\b)(?![^.!?<>\\n]*?\\bweb[\\s-]?hooks?\\b)[^.!?<>\\n]*"
+      ]
+    },
+    {
+      "id": "stripe",
+      "why": "No plan can take a payment in a form today.",
+      "patterns": [
+        "\\bStripe\\b"
+      ]
+    },
+    {
+      "id": "payment-integration",
+      "why": "No plan can take a payment in a form today: a payment gateway, system or integration, or payments taken in the form.",
+      "patterns": [
+        "\\bpayments?\\s+(?:gateways?|integrations?|processors?|providers?|systems?|options?|handling|processing)\\b",
+        "\\b(?:collect\\w*|accept\\w*|process\\w*|tak(?:e|es|ing)|receiv\\w*|mak(?:e|es|ing))\\s+(?:online\\s+|secure\\s+)?payments\\b"
+      ]
+    },
+    {
+      "id": "analytics",
+      "why": "The analytics feature is Basic and up; the answer summary is on every plan. A link to its page, or analytics software as a destination, passes.",
+      "patterns": [
+        "(?<![\\w/-])analytics\\b(?!\\s+(?:software|tools?|platforms?|services?|providers?|apps?)\\b)"
+      ]
+    },
+    {
+      "id": "builder-uploads",
+      "why": "File uploads are Lite and up; a mention of the template's own upload field names the plan: (available from Lite).",
+      "patterns": [
+        "\\bfile\\s+(?:uploads?|attachments?)\\b(?!\\s+\\(available from Lite\\))"
+      ]
+    }
+  ]
+}

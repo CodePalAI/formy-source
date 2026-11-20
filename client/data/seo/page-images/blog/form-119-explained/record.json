@@ -1,0 +1,119 @@
+{
+  "schema": 1,
+  "path": "/blog/form-119-explained",
+  "inputs": {
+    "content": "3a5715584b6d",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/blog/form-119-explained.1aac6f8ddab7.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 63210,
+    "sourceType": "composite",
+    "alt": "טופס 119: נקודות זיכוי על לימודים. מדריך בבלוג של Formy, עם צילום מסך של התבנית \"בקשת נקודות זיכוי על לימודים\" בטלפון."
+  },
+  "figures": [
+    {
+      "id": "cover",
+      "alt": "טופס 119: נקודות זיכוי על לימודים. מדריך בבלוג של Formy, עם צילום מסך של התבנית \"בקשת נקודות זיכוי על לימודים\" בטלפון.",
+      "width": 1200,
+      "height": 630,
+      "sourceType": "composite",
+      "files": [
+        {
+          "src": "/img/figures/blog/form-119-explained-cover-480.60ae18621cfd.avif",
+          "type": "image/avif",
+          "width": 480,
+          "height": 252,
+          "bytes": 7566
+        },
+        {
+          "src": "/img/figures/blog/form-119-explained-cover-480.d3f0289fd9fb.webp",
+          "type": "image/webp",
+          "width": 480,
+          "height": 252,
+          "bytes": 11426
+        },
+        {
+          "src": "/img/figures/blog/form-119-explained-cover-800.c3fa36fd4f39.avif",
+          "type": "image/avif",
+          "width": 800,
+          "height": 420,
+          "bytes": 12798
+        },
+        {
+          "src": "/img/figures/blog/form-119-explained-cover-800.d6b6e21e1ccd.webp",
+          "type": "image/webp",
+          "width": 800,
+          "height": 420,
+          "bytes": 20420
+        },
+        {
+          "src": "/img/figures/blog/form-119-explained-cover-1200.c302b26990a4.avif",
+          "type": "image/avif",
+          "width": 1200,
+          "height": 630,
+          "bytes": 16143
+        },
+        {
+          "src": "/img/figures/blog/form-119-explained-cover-1200.c84fe594e4e5.webp",
+          "type": "image/webp",
+          "width": 1200,
+          "height": 630,
+          "bytes": 32312
+        }
+      ]
+    },
+    {
+      "id": "form-119-phone",
+      "kind": "phone",
+      "source": "/templates/form-119",
+      "section": "טופס 119, טופס 101 ותבנית Formy",
+      "alt": "התבנית \"בקשת נקודות זיכוי על לימודים\" בטלפון: הכותרת, הסבר קצר והשדות שם פרטי, שם משפחה, מספר זהות, אימייל, טלפון נייד, סוג התואר או ההסמכה, שם המוסד ותחום הלימודים",
+      "caption": "התבנית של Formy לבקשת נקודות זיכוי על לימודים, כפי שהיא נראית בטלפון. היא אינה טופס 119 הרשמי של רשות המסים, ובעמוד התבנית אפשר ליצור ממנה טופס משלכם.",
+      "link": {
+        "to": "/templates/form-119",
+        "label": "לעמוד התבנית של טופס 119"
+      },
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/form-119-phone-390.a9bec0893032.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 14880
+        },
+        {
+          "src": "/img/figures/templates/form-119-phone-390.3a590f4f4ada.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 22044
+        },
+        {
+          "src": "/img/figures/templates/form-119-phone-780.d84b4bfa3fdc.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 24473
+        },
+        {
+          "src": "/img/figures/templates/form-119-phone-780.7ec9b7b87852.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 44964
+        }
+      ],
+      "inputs": {
+        "content": "2bfbdda3d9a5",
+        "image": "dca04fed35ac"
+      }
+    }
+  ]
+}

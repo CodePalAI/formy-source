@@ -1,0 +1,19 @@
+[
+    {
+        "name": "workspaceId",
+        "label": "Workspace",
+        "type": "select",
+        "required": true,
+        "options": {
+            "store": "rpc://listWorkspaces"
+        }
+    },
+    {
+        "name": "limit",
+        "label": "Limit",
+        "type": "uinteger",
+        "default": 10,
+        "required": false,
+        "help": "The maximum number of forms to return. Leave it empty to return every form in the workspace."
+    }
+]

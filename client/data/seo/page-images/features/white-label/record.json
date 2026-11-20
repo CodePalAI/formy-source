@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/features/white-label",
+  "inputs": {
+    "content": "73136787600f",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/features/white-label.085f5dd24960.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 56474,
+    "sourceType": "composite",
+    "alt": "מסירים את המיתוג של Formy, ממסלול Lite. יכולת של Formy, עם צילום מסך של הגדרות המיתוג בעורך: העלאת לוגו ותמונת כריכה, והסתרת מיתוג Formy פועלת."
+  },
+  "figures": []
+}
