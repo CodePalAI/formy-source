@@ -1,0 +1,22 @@
+{
+    "url": "/external/make/webhook",
+    "method": "DELETE",
+
+    // Sent as query parameters rather than a body: a DELETE with a payload is
+    // handled inconsistently by proxies, and Formy validates query and body
+    // identically.
+    "qs": {
+        "form_id": "{{webhook.formId}}",
+        "hookUrl": "{{webhook.hookUrl}}"
+    },
+
+    "response": {
+        "error": {
+            "message": "[{{statusCode}}] Formy could not remove this trigger: {{ifempty(body.message, 'unknown error')}}"
+            // No 404 branch on purpose. Formy answers a detach for something
+            // already gone with `{"removed": 0}` and a 200, so turning a
+            // scenario off after the integration was deleted by hand in Formy
+            // is a success rather than an error nobody can clear.
+        }
+    }
+}

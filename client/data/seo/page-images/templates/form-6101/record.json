@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "path": "/templates/form-6101",
+  "inputs": {
+    "content": "942b412f7c3a",
+    "page": "44e2a7b614f1",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/templates/form-6101.3454baf41ca3.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 69253,
+    "sourceType": "composite",
+    "alt": "שאלון הכנה לטופס 6101 (דין וחשבון רב שנתי). תבנית ב-Formy, עם צילום מסך שלה בטלפון."
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "שאלון הכנה לטופס 6101, עם טקסט פתיחה ואחריו השאלה \"מה צריך לעשות בביטוח הלאומי?\"",
+      "caption": "כך נראה בטלפון העמוד הראשון בתבנית \"שאלון הכנה לטופס 6101\" של Formy, עוד לפני שתשנו בה משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/form-6101-phone-390.f247f4cf9a8d.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 11910
+        },
+        {
+          "src": "/img/figures/templates/form-6101-phone-390.82b7117896dd.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 18070
+        },
+        {
+          "src": "/img/figures/templates/form-6101-phone-780.243eb234f121.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 17368
+        },
+        {
+          "src": "/img/figures/templates/form-6101-phone-780.e6ce2786329f.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 37718
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "schema": "formy.lastmod-neutral-manifest/v1",
+  "name": "compare-h1b-blog-2026-11-18",
+  "description": "URLs this commit changes without a change of meaning, in the commit that carries \"Lastmod-Neutral-Manifest: client/data/seo/lastmod-neutral-manifests/compare-h1b-blog-2026-11-18.json\" (lane H, batch H1b; the coordinator's rulings of 2026-11-18, 15:48, items 6 and 8, and on the automation post, option A). /blog/switch-to-formy loses only its link to /compare/docusign-alternatives-israel and the label of its link to /blog/digital-signature-software-israel; no word of its content changed. /blog/free-digital-signature is not listed: besides its link to /compare/easydo it loses its lines on IsraeliSign's status (the coordinator's ruling of 2026-11-18, 20:11), and this commit dates it. /integrations, /integrations/how-to-connect-your-form-with-zapier and /features/zapier-make-integration change only the label or the teaser of their link to /blog/make-vs-zapier-vs-n8n, which no longer compares Make with Zapier and n8n. The five comparison posts this commit rewrites (digital-signature-software-israel, digital-signature-pricing-israel, digital-signature-hidden-costs, digital-form-systems-comparison, make-vs-zapier-vs-n8n) are dated by it: facts left them. Written by hand for one commit; the batch is in docs/seo/decision-log/2026-11-18-compare-h1b-switching-pages.md.",
+  "urls": [
+    "/blog/switch-to-formy",
+    "/features/zapier-make-integration",
+    "/integrations",
+    "/integrations/how-to-connect-your-form-with-zapier"
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/solutions/customer-feedback-survey",
+    "cover": false,
+    "entry": {
+      "kicker": "משוב לקוחות",
+      "headline": "סקר שביעות רצון עם CSAT ו-NPS",
+      "visual": {
+        "phones": [
+          "/templates/customer-feedback-and-survey-form-template",
+          "/templates/product-feedback-feature-evaluation-survey-template"
+        ]
+      },
+      "hero": {
+        "phones": [
+          "/templates/customer-feedback-and-survey-form-template",
+          "/templates/product-feedback-feature-evaluation-survey-template"
+        ]
+      }
+    },
+    "names": [
+      "טופס משוב לקוחות וסקר שביעות רצון",
+      "סקר משוב על מוצר והערכת פיצ'רים"
+    ],
+    "heroNames": [
+      "טופס משוב לקוחות וסקר שביעות רצון",
+      "סקר משוב על מוצר והערכת פיצ'רים"
+    ]
+  },
+  "drawn": {
+    "kicker": "משוב לקוחות",
+    "headline": "סקר שביעות רצון עם CSAT ו-NPS"
+  },
+  "lines": {
+    "headline": [
+      "סקר שביעות רצון",
+      "עם CSAT ו-NPS"
+    ]
+  }
+}

@@ -1,0 +1,39 @@
+{
+    "key": "recovery.verify-email",
+    "name": "שחזור: אימות דוא״ל",
+    "description": "שתי הודעות למי שנרשם ולא אימת את כתובת הדוא״ל. נשלח דרך מנגנון השחזור: העיתוי, התדירות והעצירה נקבעים לפי מצב המשתמש בפועל ולא לפי לוח זמנים קבוע. מגיע כבוי; ההפעלה מחייבת גם את מתג השחזור וגם שינוי סטטוס ידני.",
+    "trigger_event": "user.email_unverified",
+    "trigger_filters": null,
+    "recovery_purpose": "verify_email",
+    "exit_events": [
+        "user.email_verified",
+        "user.activated"
+    ],
+    "goal_event": "user.email_verified",
+    "goal_window_hours": 168,
+    "reentry_policy": "once",
+    "status": "paused",
+    "steps": [
+        {
+            "position": 1,
+            "type": "send",
+            "template_key": "transactional.recovery-verify-email-1",
+            "conditions": [
+                "user.email_still_unverified"
+            ]
+        },
+        {
+            "position": 2,
+            "type": "wait",
+            "wait_minutes": 1440
+        },
+        {
+            "position": 3,
+            "type": "send",
+            "template_key": "transactional.recovery-verify-email-2",
+            "conditions": [
+                "user.email_still_unverified"
+            ]
+        }
+    ]
+}

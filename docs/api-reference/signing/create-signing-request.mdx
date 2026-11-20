@@ -1,0 +1,136 @@
+---
+openapi: post /api/external/forms/{formId}/signing-requests
+---
+
+# Create Signing Request
+
+Send one document, already filled in, to one person for signature.
+
+This is the single-recipient case of the bulk sender. It exists for the ordinary
+shape of an agreement: a deal closes in a CRM, and the terms that were agreed —
+the package, the monthly fee, the add-ons — have to appear on the contract the
+client opens, already filled in and not editable by them.
+
+The alternative is a hand-built prefill URL, which puts every figure of a
+commercial agreement in a link the recipient can read and edit before signing.
+Use this endpoint for anything you would not want changed.
+
+## Authentication & Scope
+
+Requires a Personal Access Token with the `forms-write` ability. The token's
+owner must have edit access to the form; a form in another workspace answers
+`404`, not `403`.
+
+## Document purpose and verification
+
+The form's persisted `signing_document_type` declares its intended use.
+`general` is the default; `will` rejects this endpoint with `422` and an
+`errors.signing_document_type` message. This prevents declared will/inheritance
+execution through ordinary Formy signing, not all information collection
+concerning inheritance. It is not content classification or a legal-compliance
+determination. See [document-purpose limits](/features/signature-verification#declare-the-document-purpose).
+
+All new steps default to **no one-time-code requirement**, including signature
+steps. The author can explicitly set `require_identity_verification: true`
+on a step to require a code, or `false` to switch it off. Existing step choices
+and in-flight participant snapshots are preserved, including explicit opt-ins.
+The code checks access to the mailbox or phone used by the configured delivery
+channel, not legal identity or
+authority to sign. This endpoint cannot override the configured verification
+requirement in its request body.
+
+## Request
+
+```http
+POST /api/external/forms/{formId}/signing-requests HTTP/1.1
+Host: formy.co.il
+Content-Type: application/json
+Authorization: ******
+```
+
+`formId` accepts either the numeric form id or the form slug.
+
+Any other field in the body is ignored. (Corrected on 2026-10-17: this page used to list a `name` field "used in the invitation"; `CreateSigningRequestRequest` validates only `email` and `data`, and the controller reads only those and `expected_form_revision`.)
+
+### Body Parameters
+
+| Field | Type   | Required | Description                                                               |
+| ----- | ------ | -------- | ------------------------------------------------------------------------- |
+| expected_form_revision | integer | Yes | Positive `definition_revision` of the saved form you reviewed. |
+| email | string | Yes      | Who to send the document to. Receives the signing invitation.             |
+| data  | object | No       | The answers the document opens with, keyed by **field id**. Max 200 keys. |
+
+### Finding your field ids
+
+Open the form and go to **Integrations → Automation & API**. That screen lists
+every field id for that form and builds a working example of this request
+against it. The id is also shown in each field's settings panel in the editor.
+
+Example request:
+
+```json
+{
+  "expected_form_revision": 8,
+  "email": "client@example.com",
+  "data": {
+    "a1b2c3d4-0000-4000-8000-000000000001": "Package 2",
+    "a1b2c3d4-0000-4000-8000-000000000002": 13000
+  }
+}
+```
+
+<Note>
+  A key that names no field on the form is **rejected**, not ignored. Silently
+  dropping it is how an automation sends a hundred contracts with an empty
+  package name and nobody notices until a client signs one.
+</Note>
+
+### Fields you cannot set
+
+If a signing step reads its signer from a field, that field is overwritten with
+`email` — a caller cannot redirect the signature elsewhere. Any field a step uses
+for a phone number is cleared, because this endpoint takes no phone number and
+the signing link is a bearer credential.
+
+## Response
+
+`201 Created`
+
+```json
+{
+  "id": 4821,
+  "form_id": 99,
+  "form_revision": 8,
+  "submission_revision": 2,
+  "etag": "\"submission-99-4821-v2\"",
+  "status": "pending",
+  "form_slug": "service-agreement",
+  "email": "client@example.com",
+  "data": {
+    "a1b2c3d4-0000-4000-8000-000000000001": "Package 2",
+    "a1b2c3d4-0000-4000-8000-000000000002": 13000
+  }
+}
+```
+
+The invitation is sent before this responds. A `201` means the recipient was
+asked to sign. If the invitation cannot be delivered, nothing is created and the
+call fails — there is no state in which this returns success for a document
+nobody received.
+
+The response includes the actual persisted versions and a strong `ETag` header.
+Do not calculate the response revision yourself; starting a signing round is a
+separate semantic transition from creating the response. A `428` means the
+reviewed form version is missing; `412` means the form changed; `422` also covers
+malformed versions. Review changed fields, routing and terms before making a new
+request—do not silently replace the version in an old request.
+
+`422 Unprocessable Entity` – A field id in `data` does not exist on the form, the
+declared document purpose is unsupported for signing, the form is not set up
+for signing, or the workspace has reached its signed-document
+or invitation limit.
+
+`403 Forbidden` – The token does not include the `forms-write` ability.
+
+`404 Not Found` – No such form, or it belongs to a workspace the token cannot
+reach.

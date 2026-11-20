@@ -1,0 +1,127 @@
+{
+  "schema": 1,
+  "path": "/blog/health-declaration-form",
+  "inputs": {
+    "content": "94577290786e",
+    "renderer": "f1e1d5e72ee9",
+    "fan": "d5c8a019b68c"
+  },
+  "card": {
+    "src": "/img/og/blog/health-declaration-form.4f08fbb7c2e4.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 90373,
+    "sourceType": "composite",
+    "alt": "טופס הצהרת בריאות דיגיטלי. מדריך בבלוג של Formy, עם שתי תבניות בטלפון: \"הצהרת בריאות למתאמן בחדר כושר\" ו\"הצהרת בריאות לחוגים, קייטנות ואירועים\".",
+    "previous": [
+      {
+        "src": "/img/og/blog/health-declaration-form.c58203147b31.jpg",
+        "bytes": 88282,
+        "until": "2027-05-11"
+      }
+    ]
+  },
+  "figures": [
+    {
+      "id": "cover",
+      "alt": "טופס הצהרת בריאות דיגיטלי. מדריך בבלוג של Formy, עם שתי תבניות בטלפון: \"הצהרת בריאות למתאמן בחדר כושר\" ו\"הצהרת בריאות לחוגים, קייטנות ואירועים\".",
+      "width": 1200,
+      "height": 630,
+      "sourceType": "composite",
+      "files": [
+        {
+          "src": "/img/figures/blog/health-declaration-form-cover-480.83e192bbcd61.avif",
+          "type": "image/avif",
+          "width": 480,
+          "height": 252,
+          "bytes": 9847
+        },
+        {
+          "src": "/img/figures/blog/health-declaration-form-cover-480.fd23c66f854e.webp",
+          "type": "image/webp",
+          "width": 480,
+          "height": 252,
+          "bytes": 14050
+        },
+        {
+          "src": "/img/figures/blog/health-declaration-form-cover-800.f269eea596b7.avif",
+          "type": "image/avif",
+          "width": 800,
+          "height": 420,
+          "bytes": 20163
+        },
+        {
+          "src": "/img/figures/blog/health-declaration-form-cover-800.f85909f3979f.webp",
+          "type": "image/webp",
+          "width": 800,
+          "height": 420,
+          "bytes": 29592
+        },
+        {
+          "src": "/img/figures/blog/health-declaration-form-cover-1200.8cfbe477ba94.avif",
+          "type": "image/avif",
+          "width": 1200,
+          "height": 630,
+          "bytes": 32770
+        },
+        {
+          "src": "/img/figures/blog/health-declaration-form-cover-1200.11b0d1696613.webp",
+          "type": "image/webp",
+          "width": 1200,
+          "height": 630,
+          "bytes": 52378
+        }
+      ]
+    },
+    {
+      "id": "health-declaration-phone",
+      "kind": "phone",
+      "source": "/templates/health-declaration-form-template",
+      "section": "איך זה נראה: הצהרה לחוג או לקייטנה, מהעורך ועד החתימה",
+      "alt": "התבנית \"הצהרת בריאות לחוגים, קייטנות ואירועים\" בטלפון: טקסט פתיחה שמבהיר שהטופס אינו אישור רפואי ואינו טופס רשמי, הנחיה למארגנים לפני הפרסום, ואחריהם שדות לשם הפעילות, למועד שלה, לקבוצה ולשם המשתתף",
+      "caption": "התבנית של Formy להצהרת בריאות לחוגים, לקייטנות ולאירועים, כפי שהיא נראית בטלפון לפני שינויים. הפסקה \"למארגנים, לפני הפרסום\" אומרת מה לכתוב במקומה: מי אוסף את המידע ולמה, איך פונים אליו, מי רשאי לראות את המידע וכמה זמן שומרים אותו.",
+      "link": {
+        "to": "/templates/health-declaration-form-template",
+        "label": "לעמוד התבנית להצהרה לחוגים, לקייטנות ולאירועים"
+      },
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/health-declaration-form-template-phone-390.7d2e4ea44955.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 20316
+        },
+        {
+          "src": "/img/figures/templates/health-declaration-form-template-phone-390.60fd5e258f75.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 33696
+        },
+        {
+          "src": "/img/figures/templates/health-declaration-form-template-phone-780.31d9832daa5c.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 31083
+        },
+        {
+          "src": "/img/figures/templates/health-declaration-form-template-phone-780.204ea0f61b95.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 69092
+        }
+      ],
+      "inputs": {
+        "content": "cbe785575dcd",
+        "image": "dbb65e18d1cb"
+      }
+    }
+  ]
+}
