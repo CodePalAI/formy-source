@@ -1,0 +1,137 @@
+---
+title: "Annual report remote signing"
+description: "Send a client's annual report PDF for remote signing in one step: a code before the document, a read confirmation, a drawn signature, a signing path and copies for both parties."
+---
+
+<Note>
+This mode is dark-launched. Only Formy staff and allowlisted accounts can send
+reports; customers see nothing until the customer switch is turned on (see
+[Configuration](#configuration)).
+</Note>
+
+A representative (an accountant, tax advisor or bookkeeper) uploads a
+client's annual report (דוח שנתי) as a PDF, enters the client's contact
+details and sends it, in one action. The flow follows the controls in the
+Israel Tax Authority's rules for remote signing of an annual report by a
+representative (18 January 2023): identification before the document, a
+locked document, a read confirmation, a drawn signature, a recorded signing
+path and an event log.
+
+<Warning>
+These remain ordinary electronic signatures, as described in
+[Signing an original PDF](/features/document-signing). The mode does not make
+Formy a certification authority, and nothing in it is a Tax Authority approval.
+The representative remains responsible for the client's initial
+identification and for transmitting the signed report.
+</Warning>
+
+## Sending a report
+
+Open **דוחות שנתיים** in the dashboard and choose **שליחת דוח לחתימה**:
+
+1. Enter the client's name, email address, optional mobile number and tax year.
+2. Upload the report PDF: up to 25 MiB and 100 pages (ordinary original-PDF
+   forms keep 10 MiB and 30 pages).
+3. Choose the page and position of the signature box.
+4. Choose how the client proves who they are before the report opens: a
+   one-time code (email, or SMS where SMS is available and the client agreed),
+   a detail agreed in advance such as the ID card's issue date, or both. Only a
+   slow hash of the agreed detail is stored.
+5. Confirm the attestation: how you identified the client (in person, or by
+   prior acquaintance) and that the contact details belong to the client.
+6. Send.
+
+Formy creates a dedicated form for the report (one drawn-signature field
+placed on the report, the completion certificate on, one response at most,
+closing with the link), files it under the **דוחות שנתיים** folder, records the
+attestation and the creation context, and sends the client a link. The link
+carries no code and no document. Sending again issues a new link and the old
+one stops working; cancelling closes the form.
+
+## What the client does
+
+1. Opens the link. The page shows who sent it and nothing about the report.
+2. Asks for a one-time code, which arrives in a separate message, and/or types
+   the agreed detail. Five wrong agreed details lock the link for 30 minutes.
+   Each guess is judged under a row lock, so parallel guesses cannot exceed the
+   limit or lift a lock that is running.
+3. Only after verification does the server release the field definitions and a
+   15-minute link to the PDF bytes. The report is shown read-only; its SHA-256
+   is checked in the browser before signing is possible.
+4. Ticks "קראתי את המסמך שהוצג לי לפני החתימה עליו". The server stores the
+   wording's SHA-256 and its own timestamp.
+5. Draws a signature and accepts the electronic-signature consent.
+6. Downloads the signed copy from the final screen.
+
+Verification lasts one browser session (an hour at most) and is stored in
+session storage only. A newer verification ends an older session. The client
+can come back later, verify again and download the signed copy; the record
+keeps the verification that led to the signature, and the later one is in the
+event log.
+
+Every public endpoint of the report's form (`/forms/{form}`, its answer,
+upload and identity-code endpoints) answers 404: the signing link is the only
+way in.
+
+## What is recorded
+
+- **Signing path.** The completion certificate adds a "נתיב החתימה" block: the
+  document's creator (name and email), its creation time, the sender (whoever
+  sent the link the client used: a colleague who sent it again is the sender,
+  and the creator stays the creator), the sending time and that send's IP
+  address, the signer, the initial
+  identification, the verification method and time, the read confirmation, and
+  the original file's name, SHA-256 and page count. The signer's IP address,
+  device and signing time are on the certificate as before. All of it is
+  captured on the server, never taken from the request body.
+- **Event log.** Every action of every party is an entry with the server's time,
+  IP address and user agent: creation, attestation, invitation, link opened,
+  code sent, verified or wrong, agreed detail verified or wrong, lock, document
+  opened, source served, read confirmed, signature submitted or rejected,
+  signed, copies emailed, downloads, cancellation and any detected change to the
+  document. Each entry is hash-chained to the previous one and authenticated
+  with `FORMY_SIGNING_EVIDENCE_SECRET`; an edited, removed or reordered entry
+  fails verification. The log up to the signature is sealed into the response's
+  signature evidence, and the [record check](/features/signature-verification)
+  reports it as `event_log`.
+- **Integrity.** The request pins the SHA-256 of the PDF that was sent. If the
+  form's PDF is replaced afterwards, the client cannot sign and the change is
+  logged. After signing, the response takes no further submissions, and a
+  changed signed PDF no longer matches the authenticated artifact.
+- **Locked after signing.** Nobody can change the signed response, the
+  workspace's owners and editors included: the dashboard edit, an upload into
+  the response and every other owner path answer `423` with
+  `code: annual_report_signed` and a plain message, before any validation.
+  Each refused attempt is a `response_edit_refused` entry in the event log.
+  Viewing, downloading, verifying and deleting are unchanged. A correction is a
+  corrected report sent for a new signature.
+
+## Copies
+
+After the signature, a queued job renders the signed PDF with its certificate
+and emails it to the client and to the representative who created the request
+and any colleague who sent it again, while they are still members of the
+workspace (otherwise to the workspace admins), whatever the form's own email
+settings say. Files above 7 MiB are not attached; the email points to the
+download instead. Each copy is logged with the digest of the exact bytes sent.
+
+## Configuration
+
+| Variable | Default | Effect |
+| --- | --- | --- |
+| `ANNUAL_REPORT_SIGNING_ENABLED` | `true` | Kill switch for the whole mode, links included. Off, stored records stay readable to their owners. |
+| `ANNUAL_REPORT_SIGNING_CUSTOMERS_ENABLED` | `false` | The customer switch. Off, only admins, moderators and the allowlist can send. |
+| `ANNUAL_REPORT_SIGNING_USER_IDS` | empty | Comma-separated user ids allowed to send while the customer switch is off. |
+| `ANNUAL_REPORT_LINK_TTL_DAYS` | `30` | How long a signing link stays valid. |
+| `ANNUAL_REPORT_ACCESS_TTL_SECONDS` | `3600` | How long a verified browser session lasts. |
+| `ANNUAL_REPORT_ATTACHMENT_MAX_BYTES` | `7340032` | Largest signed PDF attached to a copy email. |
+
+The gate is configuration, not an account feature flag or a plan feature, so
+changing it does not touch the native entitlement seal. On Formy Cloud the two
+switches are the repository variables `ANNUAL_REPORT_SIGNING_CUSTOMERS_ENABLED`
+and `ANNUAL_REPORT_SIGNING_USER_IDS`, which the deploy passes to Terraform.
+
+The mode needs the original-PDF pipeline (`FORMY_PDF_ENABLED`, a real
+renderer and the internal document service; see
+[Signing an original PDF](/features/document-signing#runtime-requirements)).
+Each signed report counts as one signed document in the workspace's plan.

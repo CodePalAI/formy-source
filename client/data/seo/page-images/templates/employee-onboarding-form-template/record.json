@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "path": "/templates/employee-onboarding-form-template",
+  "inputs": {
+    "content": "89b4ec7ae601",
+    "page": "63386ed3e173",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/templates/employee-onboarding-form-template.7f6eadb87991.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 67729,
+    "sourceType": "composite",
+    "alt": "טופס קליטת עובד חדש. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון.",
+    "previous": [
+      {
+        "src": "/img/og/templates/employee-onboarding-form-template.71e53def108c.jpg",
+        "bytes": 67667,
+        "until": "2027-05-08"
+      }
+    ]
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "טופס קליטה לעבודה, עם השדות שם פרטי, התפקיד שסוכם איתכם, תאריך תחילת העבודה ועוד. בכותרת יש מקום לשם העסק",
+      "caption": "כך נראה בטלפון העמוד הראשון של \"טופס קליטה לעבודה\", עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/employee-onboarding-form-template-phone-390.329572ac65f6.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 16718
+        },
+        {
+          "src": "/img/figures/templates/employee-onboarding-form-template-phone-390.0195347143c8.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 25820
+        },
+        {
+          "src": "/img/figures/templates/employee-onboarding-form-template-phone-780.02b1011f2219.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 26420
+        },
+        {
+          "src": "/img/figures/templates/employee-onboarding-form-template-phone-780.b5be4f28aced.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 54264
+        }
+      ]
+    }
+  ]
+}

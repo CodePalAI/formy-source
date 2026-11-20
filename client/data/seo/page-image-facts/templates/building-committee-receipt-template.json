@@ -1,0 +1,33 @@
+{
+  "facts": {
+    "name": "קבלה על תשלום ועד בית",
+    "government": false,
+    "withShot": true,
+    "form": {
+      "title": "קבלה חדשה לוועד הבית",
+      "formTitle": "קבלה על תשלום לוועד הבית",
+      "labels": [
+        "מספר קבלה",
+        "תאריך קבלת התשלום",
+        "התקבל מאת",
+        "מספר דירה",
+        "סוג התשלום",
+        "עבור"
+      ],
+      "titleBelowField": false,
+      "introShare": 0.17,
+      "fieldCount": 4,
+      "multiPage": false
+    }
+  },
+  "drawn": {
+    "kicker": "תבנית טופס",
+    "headline": "קבלה על תשלום ועד בית"
+  },
+  "lines": {
+    "headline": [
+      "קבלה על תשלום",
+      "ועד בית"
+    ]
+  }
+}

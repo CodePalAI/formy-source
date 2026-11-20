@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "path": "/templates/sales-lead-capture-form-template",
+  "inputs": {
+    "content": "b45139a218dd",
+    "page": "5984df509e31",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/templates/sales-lead-capture-form-template.5deb213f58a9.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 61838,
+    "sourceType": "composite",
+    "alt": "טופס לידים למכירות. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון."
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "טופס לידים למכירות, עם השדות שם החברה, תקציב משוער (₪), מקור הפנייה ועוד",
+      "caption": "כך נראה \"טופס לידים למכירות\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/sales-lead-capture-form-template-phone-390.48f4865c33e9.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 15556
+        },
+        {
+          "src": "/img/figures/templates/sales-lead-capture-form-template-phone-390.2087faecec57.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 23372
+        },
+        {
+          "src": "/img/figures/templates/sales-lead-capture-form-template-phone-780.b1bcf83744e9.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 26613
+        },
+        {
+          "src": "/img/figures/templates/sales-lead-capture-form-template-phone-780.0d9f72678afe.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 48268
+        }
+      ]
+    }
+  ]
+}

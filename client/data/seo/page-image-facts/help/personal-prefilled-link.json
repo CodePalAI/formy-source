@@ -1,0 +1,26 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/help/personal-prefilled-link",
+    "cover": false,
+    "entry": {
+      "kicker": "מרכז העזרה",
+      "headline": "איך שולחים קישור אישי עם מילוי מראש",
+      "visual": {
+        "shot": "/img/product/prefilled-links-phone-he.jpg",
+        "alt": "טופס בטלפון שבו השם דנה כהן כבר ממולא, וחבילה 2 והמחיר החודשי נעולים"
+      }
+    },
+    "names": []
+  },
+  "drawn": {
+    "kicker": "מרכז העזרה",
+    "headline": "איך שולחים קישור אישי עם מילוי מראש"
+  },
+  "lines": {
+    "headline": [
+      "איך שולחים קישור אישי",
+      "עם מילוי מראש"
+    ]
+  }
+}

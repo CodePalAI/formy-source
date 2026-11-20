@@ -1,0 +1,27 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/compare/signflow",
+    "cover": false,
+    "entry": {
+      "kicker": "השוואה",
+      "headline": "Formy מול SignFlow",
+      "sub": "איך כל מערכת מתמחרת: קרדיטים, מנוי ותוספות, ומתי להישאר עם SignFlow"
+    },
+    "names": []
+  },
+  "drawn": {
+    "kicker": "השוואה",
+    "headline": "Formy מול SignFlow",
+    "sub": "איך כל מערכת מתמחרת: קרדיטים, מנוי ותוספות, ומתי להישאר עם SignFlow"
+  },
+  "lines": {
+    "headline": [
+      "Formy מול SignFlow"
+    ],
+    "sub": [
+      "איך כל מערכת מתמחרת: קרדיטים, מנוי",
+      "ותוספות, ומתי להישאר עם SignFlow"
+    ]
+  }
+}

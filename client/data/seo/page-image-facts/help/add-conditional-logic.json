@@ -1,0 +1,32 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/help/add-conditional-logic",
+    "cover": false,
+    "entry": {
+      "kicker": "מרכז העזרה",
+      "headline": "איך מוסיפים לוגיקה מותנית לטופס",
+      "visual": {
+        "shot": "/img/product/help-logic-overview-he.jpg",
+        "alt": "כלל בטופס שמציג את השדה מספר הזמנה ומחייב אותו כשסוג הפנייה הוא תלונה",
+        "crop": [
+          425,
+          250,
+          680,
+          535
+        ]
+      }
+    },
+    "names": []
+  },
+  "drawn": {
+    "kicker": "מרכז העזרה",
+    "headline": "איך מוסיפים לוגיקה מותנית לטופס"
+  },
+  "lines": {
+    "headline": [
+      "איך מוסיפים",
+      "לוגיקה מותנית לטופס"
+    ]
+  }
+}
