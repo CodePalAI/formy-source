@@ -1,0 +1,26 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/help/embed-form-on-website",
+    "cover": false,
+    "entry": {
+      "kicker": "מרכז העזרה",
+      "headline": "איך מטמיעים טופס באתר",
+      "visual": {
+        "shot": "/img/product/help-embed-popup-options-he.jpg",
+        "alt": "התאמת הטופס המוטמע כפופאפ: צבע המעגל, אימוג׳י, מיקום בפינת המסך ורוחב מרבי"
+      }
+    },
+    "names": []
+  },
+  "drawn": {
+    "kicker": "מרכז העזרה",
+    "headline": "איך מטמיעים טופס באתר"
+  },
+  "lines": {
+    "headline": [
+      "איך מטמיעים",
+      "טופס באתר"
+    ]
+  }
+}

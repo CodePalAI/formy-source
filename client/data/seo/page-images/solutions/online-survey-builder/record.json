@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "path": "/solutions/online-survey-builder",
+  "inputs": {
+    "content": "4c98df0b2b4e",
+    "renderer": "f1e1d5e72ee9",
+    "fan": "d5c8a019b68c",
+    "hero": "b3d1376bab38"
+  },
+  "card": {
+    "src": "/img/og/solutions/online-survey-builder.816a1676abb9.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 89072,
+    "sourceType": "composite",
+    "alt": "מערכת ליצירת סקרים אונליין. פתרון של Formy, עם שלוש תבניות בטלפון: \"סקר שביעות רצון ומשוב עובדים\", \"סקר הערכת קורס\" ו\"סקר שביעות רצון מטופלים\".",
+    "previous": [
+      {
+        "src": "/img/og/solutions/online-survey-builder.6a3f537e38e2.jpg",
+        "bytes": 89931,
+        "until": "2027-05-11"
+      }
+    ]
+  },
+  "figures": [
+    {
+      "id": "hero",
+      "alt": "שלוש תבניות של Formy בטלפון: \"סקר שביעות רצון ומשוב עובדים\", \"סקר הערכת קורס\" ו\"סקר שביעות רצון מטופלים\"",
+      "caption": "כך נראות בטלפון התבניות האלה, עוד לפני שתשנו בהן משהו.",
+      "width": 1200,
+      "height": 900,
+      "sourceType": "composite",
+      "files": [
+        {
+          "src": "/img/figures/solutions/online-survey-builder-hero-800.691acf73f3b2.avif",
+          "type": "image/avif",
+          "width": 800,
+          "height": 600,
+          "bytes": 28118
+        },
+        {
+          "src": "/img/figures/solutions/online-survey-builder-hero-800.6dff75d28460.webp",
+          "type": "image/webp",
+          "width": 800,
+          "height": 600,
+          "bytes": 40436
+        },
+        {
+          "src": "/img/figures/solutions/online-survey-builder-hero-1200.f6cc42a555af.avif",
+          "type": "image/avif",
+          "width": 1200,
+          "height": 900,
+          "bytes": 44052
+        },
+        {
+          "src": "/img/figures/solutions/online-survey-builder-hero-1200.d3d31c99c573.webp",
+          "type": "image/webp",
+          "width": 1200,
+          "height": 900,
+          "bytes": 66014
+        }
+      ]
+    }
+  ]
+}

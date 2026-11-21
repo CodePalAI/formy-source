@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "path": "/templates/patient-satisfaction-survey-template",
+  "inputs": {
+    "content": "0d68ec9ad680",
+    "page": "926ea8b315ab",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/templates/patient-satisfaction-survey-template.423f9fe9f4c1.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 78507,
+    "sourceType": "composite",
+    "alt": "סקר שביעות רצון מטופלים. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון.",
+    "previous": [
+      {
+        "src": "/img/og/templates/patient-satisfaction-survey-template.106d40154fc3.jpg",
+        "bytes": 80118,
+        "until": "2027-05-08"
+      }
+    ]
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "סקר שביעות רצון מטופלים, עם טקסט פתיחה ואחריו השאלה \"באופן כללי, איך היה הביקור?\"",
+      "caption": "כך נראה הטופס \"סקר שביעות רצון מטופלים\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/patient-satisfaction-survey-template-phone-390.c93c10620287.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 19738
+        },
+        {
+          "src": "/img/figures/templates/patient-satisfaction-survey-template-phone-390.ca9ed3861adf.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 33474
+        },
+        {
+          "src": "/img/figures/templates/patient-satisfaction-survey-template-phone-780.29eca836d819.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 30156
+        },
+        {
+          "src": "/img/figures/templates/patient-satisfaction-survey-template-phone-780.a1289281b964.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 69534
+        }
+      ]
+    }
+  ]
+}

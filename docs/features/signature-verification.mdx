@@ -1,0 +1,299 @@
+---
+title: "Signature inspection and stored evidence checks"
+description: "Choose between local file inspection and checking a Formy submission record, and understand what each result does not establish."
+---
+
+## Choose the right check
+
+Use [the free file inspector](https://formy.co.il/tools/signature-verification)
+when you have received a file and need guidance on which verification tool to
+use. You do not need an account. The file is read in your browser, not uploaded
+to Formy or to a third-party validator.
+
+Use [the Formy record check](https://formy.co.il/verify) when you hold the
+reference from a Formy completion certificate. This separate workflow sends
+the reference to Formy's server and checks the stored submission record. You
+can optionally select a PDF up to 50 MiB: the browser computes its complete
+SHA-256 checksum and sends only that checksum for comparison with the archived
+rendition. The file contents stay in the browser. Treat the reference as
+private: a person holding it can look up the record's verification summary.
+Workspace owners can also open a signed response in the responses screen and
+choose **Check signature**. The check opens with that response's reference
+already filled in.
+
+After choosing a PDF, select **Verify** to compare it. An unreadable or invalid
+file blocks comparison until you replace it or explicitly choose **Remove PDF —
+check the record only**. Changing the reference clears the previous result.
+A PDF mismatch means the selected bytes differ from the archived revision; it
+does not by itself establish that the stored record was altered. Confirm the
+reference and revision or request the original PDF from the sender.
+
+<Warning>
+Neither workflow determines legal validity or a person's legal identity.
+The local inspector does not perform cryptographic signature verification.
+The record check does not independently validate certificate trust,
+revocation, a cryptographic seal or a third-party timestamp.
+</Warning>
+
+## Interpret the local file result
+
+| Input | What the inspector observes | What remains unknown |
+| --- | --- | --- |
+| PDF | Raw `/ByteRange` or `/Type /Sig` markers and readable metadata strings, if present | Whether a signature exists and verifies, which signer a string belongs to, and whether content changed |
+| PKCS#7 / CMS | A PEM header or a SignedData byte marker near the start | Container contents, signatures, certificates and embedded or detached content |
+| `.signed`, `.sgn`, `.p7s`, `.p7m`, `.p7b`, `.cms`, `.pkcs7`, `.der` without recognized markers | Filename extension only | Actual format and whether the file contains any signature |
+| XML / XAdES | Signature namespace and related text markers in the first 8 KiB | XML structure, signed references and signature validity |
+| Office (`.docx`, `.xlsx`, `.pptx`) | A ZIP prefix and filename extension | Internal contents and signatures; open the document in the corresponding Office application |
+| Unsupported or unrecognized bytes | No supported format was identified | Whether the file is signed |
+
+Markers are informational, not a successful verification. Unsigned, malformed
+or modified files can contain the same text. CMS SignedData can also contain
+certificates without any signatures. Renaming a file does not turn it into
+a signed document.
+
+Names, dates, locations and SubFilter values extracted from PDF are unverified
+strings. The inspector does not associate them with a verified signature
+dictionary. An RFC3161 marker is not a validated timestamp.
+
+### Local display and recording privacy
+
+You can see the filename and extracted details locally. The inspector's entire
+interactive area, including file selection, results and errors, uses
+`ph-no-capture` to exclude its contents from PostHog autocapture and session
+replay, `sentry-block` to block Sentry replay content, and
+`data-clarity-mask="true"` to mask content in Microsoft Clarity. The filename
+wraps as text rather than being copied into a `title` attribute, which can
+otherwise appear in Sentry interaction breadcrumbs independently of replay.
+
+These controls protect the inspector's displayed content, not all page
+telemetry: recorders can retain placeholder dimensions or masked interactions.
+Page visits and the optional business-signing links outside the inspector
+remain subject to the existing analytics settings and consent controls.
+The local inspector does not send file contents to a validation provider.
+
+### Wait for the inspector to be ready
+
+The file picker is disabled in the initial server-rendered page while the
+inspector shows a loading status. It becomes available once the interactive
+component has mounted in your browser, so an early native file selection
+cannot be accepted without a reader ready to process it. Wait until loading
+finishes before choosing or dragging a file. Files are not queued or replayed
+from before initialization.
+
+If JavaScript cannot load or is disabled, the picker stays disabled. The
+explanatory content and ordinary navigation links remain available; this
+readiness gate applies only to the inspector, not the page or business links.
+
+### Scan and error limits
+
+Files up to 20 MiB are read as one contiguous Blob slice. For larger files,
+only the first 5 MiB are read initially; when that range has a PDF header,
+the last 5 MiB are also read. The inspector scans those ranges independently,
+without joining text across the unread gap. The displayed file size remains
+the original file size, not the number of bytes read, and a partial read never
+becomes a complete-file result. Compressed, encrypted or unscanned content
+may contain information that the inspector does not display. XML detection
+examines only the first 8 KiB of the initial range. These are read and search
+limits, not upload allowances or proof that the entire file was inspected.
+Choosing another file, cancelling the read or leaving the page aborts the
+active reader. Clearing the input selection allows the same file to be
+selected again after an error.
+
+An empty file, a read failure or an inspection error produces an error rather
+than a positive result. Selecting another file supersedes the earlier read;
+results and extracted details from the earlier file must not reappear.
+
+## Complete verification in a suitable tool
+
+For PDF, follow
+[Adobe's signature validation instructions](https://helpx.adobe.com/acrobat/desktop/e-sign-documents/manage-digital-signatures/validate-digital-sign.html).
+Review signed content and revisions, certificate trust and revocation, and
+the source of signing time separately. Do not rely only on a displayed name
+or a status icon.
+
+For other formats, ask the sender which system created the file and which
+tool supports it. If it came from Sign&Verify, consult the
+[government instructions](https://www.gov.il/he/pages/digital_signature).
+A detached signature requires the original signed content as well as the
+signature file. The local inspector does not extract that content.
+
+A failed or incomplete check is not a valid result. Do not upload confidential
+documents to an unfamiliar validation service simply to resolve an error.
+
+## Understand the Formy record check
+
+The reference endpoint accepts a submission's UUID public reference. It
+recomputes a SHA-256 hash from the stored submission answers and compares it
+with the saved document hash. When an audit trail exists, it also recomputes
+the event hash chain and compares it with the stored hashes and tip.
+New evidence also authenticates the recorded form wording and evidence with a
+dedicated server key. Routed signatures have authenticated per-revision form
+and answer snapshots, and the check verifies their participant evidence chain.
+
+When several signers of one document shared an email address, each signer's
+identity statement is bound into their link of that participant chain: the
+name they typed, the name set on the step, whether the two match and when
+they declared it. Optional steps skipped because their address field was blank
+are sealed into that revision's form snapshot, with the step and the reason.
+Both record what happened and what the signer stated. They do not establish
+who signed.
+
+- A content, authentication, participant-chain or archived-PDF integrity mismatch
+  is a failed check.
+- A matching content hash does not establish that a missing audit trail,
+  consent record or email-verification record exists.
+- Consent and email verification are reported only when recorded. Email
+  verification records access to an email address in that workflow, not
+  a person's legal identity. The public response masks the email and does
+  not include raw IP addresses or user agents.
+- Signing and event times are stored records, not independently validated
+  timestamps. Client event times originate from the browser.
+- Seal status is reported stored metadata, not an independent seal check.
+
+The signed-answers hash and the generated-PDF hash are different values. A
+matching selected PDF establishes equality with the authenticated archived
+bytes, not that a signer applied a cryptographic signature to those bytes.
+If no archive exists, the selected file cannot be reported as verified.
+
+Legacy unkeyed evidence remains readable but is not reported as authenticated.
+A legacy PDF captured later, or reconstructed without a preserved signing-time
+layout, has an explicit provenance warning; reconstructed PDFs also carry a
+visible label. Current corrected revisions do not inherit the original
+respondent's signature or consent.
+
+For [original-PDF forms](/features/document-signing), new signing snapshots
+also authenticate the original source's checksum and the field placements.
+The unfilled source and completed rendition have different checksums. The
+optional PDF comparison on the record-check page expects a completed archived
+rendition, not the unfilled original. Including a source checksum in the
+record does not turn either file into a certificate-backed digital signature.
+
+Renderer fixes apply to newly generated renditions. Previously preserved PDFs
+are not automatically repaired: byte-integrity checks do not establish that
+an older rendition contains every field or has the intended layout. Keep the
+original file and checksum if an incomplete historical PDF is identified;
+deleting or replacing its stored bytes will cause an integrity failure, not
+safe regeneration. There is no presentation-only, same-state repair endpoint.
+A genuine requested correction can start a new revision and signing round,
+preserving the old evidence. A presentation-only historical repair would need
+a separately authorized workflow that clearly distinguishes the corrected
+rendition from the original.
+
+Signed PDF repeater labels come from the authenticated signing-time form
+properties, not mutable repeater metadata. Display metadata is rebuilt from
+those properties, including legacy display settings pinned inside the snapshot's
+repeater definition. Changing a live form password does not redact an internal
+PDF whose requester has already been authorized.
+
+Signing archives retain authenticated stored artifacts across signing states
+and revisions, with stable revision/scope/state-hash filenames. Archive creation
+verifies the stored bytes against their recorded checksums and includes those
+checksums in the manifest. Missing or corrupt recorded artifacts cause an
+error rather than silent replacement. Existing originals remain downloadable
+when a correction is open or abandoned. Missing PDFs are not reconstructed for
+paused, cancelled, declined or expired flows, or from changed source content.
+A missing stage is generated only from an intact sealed current revision.
+
+These are platform-mediated checks, not a tamper-proof guarantee. Unkeyed
+legacy hashes can be recomputed by someone who changes their source records.
+New authentication adds a separate key requirement, but Formy still controls
+the verifier and its keys. The checks do not independently establish identity,
+authority, trusted signing time or compliance with a statutory signature tier.
+Signing archives and bulk PDF exports include exact-byte checksums. A manifest
+can detect inconsistent files but is not an independently signed attestation.
+
+## Collect signatures as a separate job
+
+If you need customers, employees or suppliers to fill out and sign a form,
+you can use [Formy's signature field](https://formy.co.il/features/digital-signature)
+and export a PDF with the available submission evidence. Evidence depends on
+the form settings and records actually captured.
+
+That optional business workflow is separate from checking a received file.
+Creating an account or buying a plan is not required to use the local inspector.
+
+### Check collection and procurement requirements
+
+The following product limits were reviewed against the implementation on
+September 18, 2026. Content owner: Formy. This is not a legal opinion, certification
+or confirmation of a particular deployment's infrastructure controls.
+
+- One-time-code verification is **optional and off by default** on new forms and
+  all new signing steps. In submission settings, use **Verify signer email
+  (one-time code)** to enable or disable it for public form signatures
+  (`require_signer_identity_verification`). For a routed participant, use the
+  visible one-time-code switch on that participant's step
+  (`require_identity_verification`). Existing saved choices and in-flight
+  participant snapshots retain their preferences; there is no bulk opt-out.
+  Public-form verification uses email; participant verification uses the
+  configured delivery channel and checks mailbox or phone access, not civil
+  identity. Unsigned responses do not require a code even when the form opts in.
+- The AI generator also leaves OTP off unless explicitly requested. The editor
+  assistant can enable or disable the form setting when asked, for example
+  “Enable OTP for signatures” or “Sign without email verification”. A signature,
+  legal or business-template request alone never enables it. Unrelated AI edits
+  preserve an existing opt-in; ambiguous requests leave the setting unchanged.
+  Required email fields, “secure signature” wording, labels or headings that
+  mention OTP, and document/attachment text are not requests for OTP.
+  For a scanned-document generation, only a
+  separate owner instruction outside the preserved transcription can opt in.
+  Participant-step verification remains separately configurable by the owner.
+- Newly created forms still default to including a completion certificate in
+  the submission PDF. This is independent of the email-code choice.
+- For each routed participant, the completion certificate shows how a one-time
+  code was delivered (email, SMS or WhatsApp) and notes when an SMS failed and
+  the code went to email instead. Where several signers shared one email
+  address, it says so, prints the name each one typed with a note that a typed
+  name is a statement and not proof of who signed, and says when a code went to
+  that shared mailbox and therefore cannot show which of them signed. Optional
+  steps that were skipped are listed under their own heading. (Reviewed
+  against the implementation on October 23, 2026.)
+- One-time codes are held per participant. Signers who share a mailbox get
+  separate codes; when the step requires a code and Formy holds a signer's own
+  mobile number, that signer's code goes by SMS instead of to the shared
+  mailbox.
+- The completion certificate remains optional. Its default does not enable
+  email attachments, thank-you-page downloads or webhook delivery. If included,
+  it contains available recorded evidence; it is not a digital
+  certificate issued by a certification authority. Review the personal
+  information and private verification reference before sharing the PDF.
+- Signing-context IP capture is separate from the plan-gated analytics IP
+  column. Available request context is not civil-identity verification.
+  An email code, when required, checks mailbox access rather than civil
+  identity or authority to sign for someone else.
+- Automatic submission retention is opt-in per form. It excludes signed
+  submissions, submissions with signature evidence and those linked to a
+  Morning document issuance. Authorized manual deletion remains possible.
+  This is not a guaranteed storage period or a promise to delete every backup,
+  downloaded copy, email attachment or external integration record.
+
+Before collecting sensitive information, confirm the required access,
+retention and deletion policy with your organization. Request current
+information about hosting, subprocessors, processing agreements, backups
+and recovery rather than treating a feature or a provider's marketing as
+evidence of deployed controls. Confirm document-specific signing requirements
+with the receiving organization and an appropriately qualified professional.
+No Formy signature field, PDF or record-check result guarantees legal
+admissibility, regulatory acceptance or privacy compliance.
+
+### Declare the document purpose
+
+In submission/signing settings, choose the document's intended purpose.
+The form API accepts `signing_document_type: "general" | "will"`; omission
+defaults to `general` on creation and preserves the stored value on update.
+Existing forms use `general` unless their author declares otherwise.
+
+`will` covers declared will/inheritance execution that requires statutory
+formalities. Formy rejects signature-field setup, signing-flow enabling and
+signature execution for this category, including API-created signing requests
+and participant signing. Remove signature fields and disable signing flows
+to collect ordinary information without executing a document.
+
+<Warning>
+This is a declared-use restriction, not content classification. Formy does
+not detect undeclared wills or determine whether your document satisfies the
+law. It does not prohibit every electronic interaction concerning inheritance,
+notarial work or powers of attorney. Obtain qualified advice about the actual
+instrument and required formalities; ordinary Formy signing is not a substitute
+for them.
+</Warning>

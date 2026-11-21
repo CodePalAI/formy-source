@@ -1,0 +1,14 @@
+[
+    {
+        "label": "Triggers",
+        "modules": ["watchFormSubmissions"]
+    },
+    {
+        "label": "Forms",
+        "modules": ["listForms", "createSigningRequest"]
+    },
+    {
+        "label": "Other",
+        "modules": ["makeApiCall", "getSubmissionSample"]
+    }
+]

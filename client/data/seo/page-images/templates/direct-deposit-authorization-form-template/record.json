@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "path": "/templates/direct-deposit-authorization-form-template",
+  "inputs": {
+    "content": "f63bab2d9d8b",
+    "page": "8eccd81bb105",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/templates/direct-deposit-authorization-form-template.6fc789cecf31.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 65284,
+    "sourceType": "composite",
+    "alt": "טופס הרשאה להפקדה ישירה. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון."
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "טופס הרשאה להפקדה ישירה, עם השדות שם העובד או העובדת, מספר עובד או עובדת, שם הבנק ועוד",
+      "caption": "כך נראה \"טופס הרשאה להפקדה ישירה\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/direct-deposit-authorization-form-template-phone-390.c5068015f08f.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 16893
+        },
+        {
+          "src": "/img/figures/templates/direct-deposit-authorization-form-template-phone-390.5c0e50154579.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 26722
+        },
+        {
+          "src": "/img/figures/templates/direct-deposit-authorization-form-template-phone-780.98bf96cbff76.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 27239
+        },
+        {
+          "src": "/img/figures/templates/direct-deposit-authorization-form-template-phone-780.e8bf2ea812cb.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 54394
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,126 @@
+{
+  "schema": 1,
+  "path": "/blog/digital-signature-information-security",
+  "inputs": {
+    "content": "88342785b8c9",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/blog/digital-signature-information-security.72f0cd16dc5d.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 42085,
+    "sourceType": "digitalCreation",
+    "alt": "מה צריך להגן עליו בתהליך חתימה. הצפנה, שלמות המסמך, שובל ביקורת, פישינג, ומה לשאול שירות חתימה. מדריך בבלוג של Formy."
+  },
+  "figures": [
+    {
+      "id": "cover",
+      "alt": "מה צריך להגן עליו בתהליך חתימה. הצפנה, שלמות המסמך, שובל ביקורת, פישינג, ומה לשאול שירות חתימה. מדריך בבלוג של Formy.",
+      "width": 1200,
+      "height": 630,
+      "sourceType": "digitalCreation",
+      "files": [
+        {
+          "src": "/img/figures/blog/digital-signature-information-security-cover-480.e7f36bcd5fa8.avif",
+          "type": "image/avif",
+          "width": 480,
+          "height": 252,
+          "bytes": 5860
+        },
+        {
+          "src": "/img/figures/blog/digital-signature-information-security-cover-480.b51bddc260f7.webp",
+          "type": "image/webp",
+          "width": 480,
+          "height": 252,
+          "bytes": 9822
+        },
+        {
+          "src": "/img/figures/blog/digital-signature-information-security-cover-800.5c64a5ab3364.avif",
+          "type": "image/avif",
+          "width": 800,
+          "height": 420,
+          "bytes": 9485
+        },
+        {
+          "src": "/img/figures/blog/digital-signature-information-security-cover-800.252da3a69ea5.webp",
+          "type": "image/webp",
+          "width": 800,
+          "height": 420,
+          "bytes": 16462
+        },
+        {
+          "src": "/img/figures/blog/digital-signature-information-security-cover-1200.796c4e8687bc.avif",
+          "type": "image/avif",
+          "width": 1200,
+          "height": 630,
+          "bytes": 10949
+        },
+        {
+          "src": "/img/figures/blog/digital-signature-information-security-cover-1200.d4210bf3000c.webp",
+          "type": "image/webp",
+          "width": 1200,
+          "height": 630,
+          "bytes": 25734
+        }
+      ]
+    },
+    {
+      "id": "signature-record-check-phone",
+      "kind": "capture",
+      "source": "verify-phone",
+      "section": "שלמות המסמך: איך יודעים שלא שונה דבר אחרי החתימה",
+      "alt": "בדיקת רשומת חתימה ב-Formy בטלפון, לאישור קבלת ציוד לדוגמה: הכותרת \"גיבובי התוכן ויומן הפעולות תואמים\", מזהה החתימה, טביעת SHA-256 של קובץ ה-PDF, ו\"אומת\" בארבע בדיקות, כולל התאמת הקובץ שנבחר לארכיון",
+      "caption": "צילום מסך מ-14.11.2026 של בדיקת רשומת חתימה בסביבת בדיקה של Formy, לתגובה לדוגמה: המזהה והטביעות קיימים רק בסביבה הזו, ולא יימצאו באתר. קובץ ה-PDF שנבחר הושווה לטביעה של העותק שנשמר בארכיון, והיא תאמה.",
+      "width": 780,
+      "height": 1392,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/blog/digital-signature-information-security-signature-record-check-phone-390.83817de90eed.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 696,
+          "bytes": 12705
+        },
+        {
+          "src": "/img/figures/blog/digital-signature-information-security-signature-record-check-phone-390.9d2082faffee.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 696,
+          "bytes": 18722
+        },
+        {
+          "src": "/img/figures/blog/digital-signature-information-security-signature-record-check-phone-780.49888547ba07.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1392,
+          "bytes": 24563
+        },
+        {
+          "src": "/img/figures/blog/digital-signature-information-security-signature-record-check-phone-780.f09c62195a35.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1392,
+          "bytes": 42300
+        }
+      ],
+      "crop": {
+        "x": 0,
+        "y": 104,
+        "width": 390,
+        "height": 696
+      },
+      "capturedAt": "2026-11-14",
+      "stackCommit": "2ae79e3324d647c8bc12311aa116f0ba0b31faf4",
+      "captureRun": "20261114-080459",
+      "inputs": {
+        "content": "1a87054f438f",
+        "image": "dd8f8c792ecf",
+        "scene": "95a4b89e144d",
+        "encoder": "60894305004d"
+      }
+    }
+  ]
+}
