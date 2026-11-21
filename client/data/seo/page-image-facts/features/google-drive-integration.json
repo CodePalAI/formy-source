@@ -1,0 +1,33 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/features/google-drive-integration",
+    "cover": false,
+    "entry": {
+      "kicker": "חיבור ל-Google Drive",
+      "headline": "כל קובץ מהטופס נשמר בתיקייה של הלקוח",
+      "visual": {
+        "shot": "/img/product/google-drive-sheets-links-he.jpg",
+        "alt": "חיבור Google Drive עם תיקיית שורש מסמכי לקוחות ומיון לפי שם הלקוח ושנת המס",
+        "crop": [
+          280,
+          85,
+          720,
+          380
+        ]
+      }
+    },
+    "names": []
+  },
+  "drawn": {
+    "kicker": "חיבור ל-Google Drive",
+    "headline": "כל קובץ מהטופס נשמר בתיקייה של הלקוח"
+  },
+  "lines": {
+    "headline": [
+      "כל קובץ מהטופס",
+      "נשמר בתיקייה",
+      "של הלקוח"
+    ]
+  }
+}

@@ -1,0 +1,24 @@
+# Formy overlay for upstream docker-compose.dev.yml.
+#
+# Usage:
+#   docker compose -f docker-compose.dev.yml -f docker-compose.formy.yml up -d
+#
+# The upstream dev file already gives us everything we want for Phase 0
+# (Postgres 16, no Redis, sync queues, file cache, mail=log). This overlay
+# only adds Formy-specific env: seeding, actor provider, product naming,
+# telemetry off, Hebrew-first client defaults.
+
+services:
+  api:
+    environment:
+      APP_NAME: "${APP_NAME:-Formy}"
+      APP_DEV_CORS_ORIGINS: "http://localhost:3000,http://127.0.0.1:3000,http://localhost:3300,http://127.0.0.1:3300,http://dev.formy.co.il:3300"
+      FORMY_LOCAL_SEED: "true"
+      FORMY_ACTOR_PROVIDER: "${FORMY_ACTOR_PROVIDER:-auth}"
+      TELEMETRY_ENABLED: "false"
+
+  ui:
+    environment:
+      NUXT_PUBLIC_APP_NAME: "${APP_NAME:-Formy}"
+      NUXT_PUBLIC_DEFAULT_LOCALE: he
+      NUXT_PUBLIC_DEFAULT_DIR: rtl

@@ -1,0 +1,31 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/solutions/fitness-forms",
+    "cover": false,
+    "entry": {
+      "kicker": "חדרי כושר ומאמנים",
+      "headline": "הצהרת בריאות והסכם אימון אישי",
+      "visual": {
+        "phones": [
+          "/templates/gym-health-declaration-form-template",
+          "/templates/personal-trainer-agreement-form-template"
+        ]
+      }
+    },
+    "names": [
+      "הצהרת בריאות למתאמן בחדר כושר",
+      "הסכם אימון אישי"
+    ]
+  },
+  "drawn": {
+    "kicker": "חדרי כושר ומאמנים",
+    "headline": "הצהרת בריאות והסכם אימון אישי"
+  },
+  "lines": {
+    "headline": [
+      "הצהרת בריאות",
+      "והסכם אימון אישי"
+    ]
+  }
+}

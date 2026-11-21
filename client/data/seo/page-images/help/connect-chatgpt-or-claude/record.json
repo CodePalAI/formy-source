@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/help/connect-chatgpt-or-claude",
+  "inputs": {
+    "content": "9ffe07de8a6a",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/help/connect-chatgpt-or-claude.6c8dfc7431df.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 56582,
+    "sourceType": "composite",
+    "alt": "איך מחברים את ChatGPT או Claude ל-Formy. מאמר במרכז העזרה של Formy, עם צילום מסך של פרטי החיבור של עוזר AI לדוגמה: מועד מתן ההסכמה, תוקף ההסכמה ושימוש אחרון."
+  },
+  "figures": []
+}

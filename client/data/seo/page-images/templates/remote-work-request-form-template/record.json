@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "path": "/templates/remote-work-request-form-template",
+  "inputs": {
+    "content": "3ee7d43f8bc2",
+    "page": "3f9d2094d362",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/templates/remote-work-request-form-template.f69a909d5ce1.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 66868,
+    "sourceType": "composite",
+    "alt": "בקשת הסדר עבודה מרחוק. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון."
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "בקשת הסדר עבודה מרחוק, עם השדות אסמכתת הבקשה, שם העובד ותפקיד, צוות או מחלקה ועוד",
+      "caption": "כך נראה הטופס \"בקשת הסדר עבודה מרחוק\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/remote-work-request-form-template-phone-390.cc9cfdb7c0d3.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 16266
+        },
+        {
+          "src": "/img/figures/templates/remote-work-request-form-template-phone-390.0483d5eb3a43.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 27164
+        },
+        {
+          "src": "/img/figures/templates/remote-work-request-form-template-phone-780.999cb0e1dbca.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 28459
+        },
+        {
+          "src": "/img/figures/templates/remote-work-request-form-template-phone-780.fcf88a29d499.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 56460
+        }
+      ]
+    }
+  ]
+}

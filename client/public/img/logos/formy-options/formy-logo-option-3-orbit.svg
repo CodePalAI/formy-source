@@ -1,0 +1,12 @@
+<svg width="920" height="240" viewBox="0 0 920 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="920" height="240" fill="white"/>
+  <g transform="translate(24 24)">
+    <circle cx="72" cy="72" r="72" fill="#EEF2FF"/>
+    <circle cx="72" cy="72" r="44" stroke="#1D4ED8" stroke-width="8"/>
+    <path d="M31 78C38 53 58 36 82 36C108 36 130 56 134 82" stroke="#1D4ED8" stroke-width="8" stroke-linecap="round"/>
+    <circle cx="131" cy="84" r="10" fill="#1D4ED8"/>
+    <path d="M50 83L66 99L96 68" stroke="#0EA5E9" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="194" y="108" fill="#0F172A" font-family="'Manrope', 'Avenir Next', 'Segoe UI', sans-serif" font-size="88" font-weight="700" letter-spacing="-2">formy</text>
+  <text x="198" y="148" fill="#64748B" font-family="'Manrope', 'Avenir Next', 'Segoe UI', sans-serif" font-size="24" font-weight="500" letter-spacing="0.3">Fast. Fluent. Frictionless.</text>
+</svg>
