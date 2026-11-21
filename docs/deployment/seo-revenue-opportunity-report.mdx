@@ -1,0 +1,244 @@
+---
+title: "Private landing-page evidence report"
+description: "Run an offline, repeatable decision report without conflating search visibility, signup activation and captured revenue."
+---
+
+## Run the opt-in report
+
+Use this report for internal editorial investigation, not public claims or
+accounting. It reads explicitly supplied local snapshots and writes a **new**
+private JSON file. It never loads credentials, calls a provider, queries a
+database, changes billing or updates a task board. There is no scheduled job,
+dashboard endpoint or automatic recommendation execution.
+
+From the repository root, using the supported Node 22 runtime:
+
+```bash
+node client/scripts/seo-revenue-opportunities.mjs \
+  --input /private/seo/report-input.json \
+  --out /private/seo/landing-report.json
+```
+
+The output directory must already exist outside the repository. Existing output
+files are never overwritten; new files use mode `0600`. Treat even aggregate
+counts as private business evidence. Never commit the input descriptor, source
+snapshots or generated report. The command prints a confirmation, not the report.
+Failures return a nonzero exit code without echoing source records or private
+filesystem paths.
+
+## Declare the input scope
+
+The first supported cohort adapter is `legacy-first-touch-aggregates-v1`. This is
+an adapter version for the retained read-only aggregate export, **not** an
+acquisition normalizer version or the current financial contract. It deliberately
+does not invent an updated production collector.
+
+Create a private descriptor with explicit bounds verified against the original
+query definitions. Relative source paths resolve beside the descriptor:
+
+```json
+{
+  "schema_version": 1,
+  "cohorts_file": "cohorts.json",
+  "cohort_queries_file": "cohort-query-definitions.json",
+  "cohort_scope": {
+    "contract_version": "legacy-first-touch-aggregates-v1",
+    "label": "current_28d",
+    "signup_from": "2026-01-01T08:00:00Z",
+    "signup_to_exclusive": "2026-01-29T08:00:00Z",
+    "observed_at": "2026-01-30T08:00:00Z",
+    "exclusion_policy": "legacy-staff-blocked-test-domains-v1",
+    "acquisition_model": "stored_first_touch",
+    "normalizer_version": null,
+    "landing_row_limit": 200
+  },
+  "gsc": {
+    "records": {
+      "totals": "search-property-total.json",
+      "pages": "search-pages.json",
+      "queryPages": "search-query-page.json"
+    }
+  }
+}
+```
+
+These dates are synthetic examples. Replace them with the source's actual
+half-open signup window and observation time. `observed_at` must match the
+export's `generated_at`. Bounds are operator-declared and preserved as such:
+hashing query definitions proves which file was supplied, not that a SQL query
+was run or that a handwritten scope matches its SQL.
+
+Select exactly one of `current_28d`, `previous_28d` or `current_90d`. The last
+overlaps the first two; the report never adds them together. Keep different
+windows in separate reports. A source definition change requires a new reviewed
+adapter, not relabeling the new data with this legacy version.
+
+### Cohort source shape
+
+The source has `generated_at`, `read_only: "on"`, and
+`reports.cohort_by_landing` / `reports.cohort_by_channel`. Each row has `label`,
+`channel`, and these integer counts. Landing rows also have `landing`:
+
+```text
+signups
+verified_as_of
+built_form_as_of
+published_form_as_of
+completed_response_proxy_as_of
+signed_response_proxy_as_of
+positive_payment_as_of
+mature_d7_signups
+built_form_d7
+signed_response_proxy_d7
+positive_payment_d7
+mature_d30_signups
+positive_payment_d30
+```
+
+All fields are mandatory: an omitted measurement is not a measured zero.
+Negative, fractional, unsafe-integer, duplicate, over-denominator or impossible
+maturity observations fail. The adapter rejects more than the declared 200
+landing rows. Unknown channel labels are grouped without exposing their text.
+Other export sections, including legacy browser assists, self-reported answers
+and customer histories, are never consumed or forwarded.
+
+The legacy exclusion policy means the source excluded blocked users, configured
+staff and its original internal/example-domain predicates. The report cannot
+recover deleted users or unknown internal accounts, and does not rerun those
+exclusions. It is not equivalent to the newer `seo-eligible-users-v1` implementation.
+
+### Search source options
+
+Retained records are local JSON objects with `property`, `fetchedAt`, `request`
+and `response`. They must contain actual request dimensions: `[]` for totals,
+`["page"]` for pages, and `["query", "page"]` for pairs. Query-only exports cannot
+substitute for pairs. The existing GSC client's normalization and pagination
+checks are reused with a local response reader; **there is no network fallback**.
+If another page is required but absent from the retained input, the report fails.
+
+Only `sc-domain:formy.co.il`, explicit search type/data state, appropriate
+`byProperty`/`byPage` aggregation, and an optional exact three-letter country
+filter are supported. Unsupported filters fail rather than exposing arbitrary
+query/page expressions. Conflicting dataset windows or filters also fail.
+
+Alternatively, reuse the existing [GSC pull](/seo-gsc-opportunity-loop) byte
+capture/replay contract:
+
+```json
+{
+  "gsc": {
+    "capture_directory": "/private/seo/captures/run-example",
+    "window": "28d"
+  }
+}
+```
+
+This replaces `gsc.records` in the complete descriptor. The directory must be a
+completed version-1 capture from the existing pull command, with matching
+request/response hashes. Choose `7d`, `28d`, `90d` or `28d-prev`. Do not run a new
+GSC pull without separate authorization.
+
+You may omit `gsc`, or individual retained datasets. `not_requested`,
+`no_rows_returned`, and observed rows remain distinct. A missing page/pair is
+never converted to zero demand, zero signup conversion or deindexation.
+
+## Read the decision bands
+
+The `pages` array is sorted by canonical path, **not commercial priority**.
+
+| Band | Supporting evidence | Action boundary |
+| --- | --- | --- |
+| `investigate_observed_activation` | At least one published account in the selected landing cohort | Inspect the workflow and buyer fit; publication alone is not counterparty success. |
+| `investigate_observed_signup_demand` | Signup observations, without recorded publication in that group | Investigate the signup-to-publication handoff; do not assume paid intent. |
+| `search_only_observation` | Returned page or actual query/page visibility | Review aggregate intent; missing cohort rows do not establish zero signups. |
+| `insufficient_coverage` | Unreconciled landings or no supported observation | Recommendation is explicitly unavailable, with a reason. |
+
+Each band includes the supporting observed counts and coverage status. It is a
+qualitative investigation prompt, not a weighted score, ranking, significance
+test, causal conclusion, cash forecast or permission to remove useful free tools.
+Channels remain separate within each page. An all-channel page observation must
+not be presented as nonbrand-organic conversion.
+
+## Reconcile before interpreting
+
+For **every** selected cohort metric and channel:
+
+```text
+independent source total = returned landing total + unallocated residual
+```
+
+Private/unknown landing buckets stay in these totals. Their path text is withheld.
+Nonzero residuals mark the report incomplete and withhold page recommendations;
+returned counts exceeding independent totals fail. The source's global
+all-account payment total is a different population and is not used as a
+selected-window denominator. Matching aggregates establishes only internal
+reconciliation, not a complete production census or financial ledger.
+
+Search property totals, returned page sums and returned query/page sums are
+separate. Signed differences and response aggregation come from the existing GSC
+extraction contract. Equal sums or exhausted pagination do not establish
+completeness, and a difference does not identify its cause.
+`search.signup_window_alignment` flags different or partial calendar windows;
+matching Pacific dates still means different populations and event times.
+
+The source first-touch cohort includes all stored engines/countries. GSC uses
+its own search type, country, inclusive Pacific dates and page aggregation.
+First-touch landing is not last-touch assistance, and the signup date is not the
+search click date. **Never divide cohort signups by GSC clicks.**
+
+## Preserve privacy and historical meaning
+
+The report uses exact committed public route inventories and the existing
+`LEGACY_MARKETING_REDIRECTS` map. `public_raw_paths` preserves known aliases
+without rewriting stored acquisition. It removes query strings/fragments and
+withholds external hosts, private form/editor paths and unrecognized routes.
+Inventory membership does not prove a page is currently deployed or indexed.
+Remote-only pages absent from the committed inventory remain withheld.
+
+No query text is returned, only aggregate `brand_mention` / `no_brand_mention`
+counts for actual query/page pairs. A brand mention is a textual classifier,
+not proof of navigational intent. Neither group identifies a customer's query.
+No account name, email, browser ID, private form slug or answer is emitted.
+Anonymous history is never assigned to a later account, even when it contains
+only one observed account.
+
+## Keep unavailable outcomes unavailable
+
+Zero mature accounts means `status: unavailable`, `value: null`, with the source
+count and denominator retained. Mature measured zeroes may have a rate of zero.
+D7 build/signature observations are cumulative signup-relative source proxies,
+not calendar-week retention. As-of counts can include later follow-up.
+
+D7 publication and meaningful counterparty completion are explicitly unavailable:
+the legacy source does not measure them. Signed responses can include owner
+tests. Do not equate a generated document or sender signature with acceptance.
+
+Legacy `positive_payment_*` fields are exposed only as **historical positive
+original completed-record accounts**. A fully credited Paddle invoice may still
+be completed. These predicates are not retroactively promoted to
+`local-financial-evidence-v1`; all captured/settled/net/retained outcomes remain
+unavailable. No money is summed, currencies combined, or catalog MRR inferred.
+Future qualified checkout capture events cannot reconcile historical cash.
+
+## Repeat, review and roll back
+
+Keep the source files immutable. Input, cohort, query-definition, public-inventory
+and search-source hashes travel with the report, without local file paths.
+Retained parsed-JSON provenance is explicitly different from verified original
+byte-capture replay; its original HTTP status is unavailable, not reconstructed
+from the local validation response. Identical files and code produce identical
+report content.
+
+Review editorial decisions after 14 and 28 days from an actual confirmed release,
+using equal windows and mature D7/D30 populations. The supported primary signal
+is observed publication among signup accounts, not retained revenue. Small
+samples may require continued observation; implementation is not SEO uplift.
+
+Rollback requires only stopping the opt-in command or reverting its new
+implementation files. There are no migrations, collectors, billing changes,
+public routes or stored first-touch updates to reverse.
+
+Primary references: [Google search/onsite discrepancies](https://developers.google.com/search/docs/monitor-debug/google-analytics-search-console),
+[Search Analytics limits](https://developers.google.com/webmaster-tools/v1/how-tos/all-your-data),
+[cohort definitions](https://support.google.com/analytics/answer/9670133),
+[Paddle credits and adjustments](https://developer.paddle.com/build/transactions/create-transaction-adjustments/).

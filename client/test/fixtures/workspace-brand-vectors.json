@@ -1,0 +1,776 @@
+{
+  "_comment": "Shared by client/test/unit/workspace-brand.test.ts and api/tests/Unit/Forms/FormBrandParityTest.php. The browser previews and the API that serves respondents and renders PDFs must agree on every case.",
+  "normalize_page_background": [
+    {
+      "name": "short hex colour",
+      "input": {
+        "type": "color",
+        "color": "#ABC"
+      },
+      "expected": {
+        "type": "color",
+        "color": "#aabbcc"
+      }
+    },
+    {
+      "name": "colour with surrounding non-breaking spaces",
+      "input": {
+        "type": "color",
+        "color": " #0F766E "
+      },
+      "expected": {
+        "type": "color",
+        "color": "#0f766e"
+      }
+    },
+    {
+      "name": "named colour is refused",
+      "input": {
+        "type": "color",
+        "color": "red"
+      },
+      "expected": null
+    },
+    {
+      "name": "gradient with a string angle",
+      "input": {
+        "type": "gradient",
+        "from": "#FDF2E9",
+        "to": "#e8f0fe",
+        "angle": "200",
+        "junk": 1
+      },
+      "expected": {
+        "type": "gradient",
+        "from": "#fdf2e9",
+        "to": "#e8f0fe",
+        "angle": 200
+      }
+    },
+    {
+      "name": "gradient angle is clamped",
+      "input": {
+        "type": "gradient",
+        "from": "#000000",
+        "to": "#ffffff",
+        "angle": 999
+      },
+      "expected": {
+        "type": "gradient",
+        "from": "#000000",
+        "to": "#ffffff",
+        "angle": 360
+      }
+    },
+    {
+      "name": "gradient angle defaults",
+      "input": {
+        "type": "gradient",
+        "from": "#000000",
+        "to": "#ffffff"
+      },
+      "expected": {
+        "type": "gradient",
+        "from": "#000000",
+        "to": "#ffffff",
+        "angle": 160
+      }
+    },
+    {
+      "name": "gradient angle rounds like Math.round",
+      "input": {
+        "type": "gradient",
+        "from": "#000000",
+        "to": "#ffffff",
+        "angle": 90.5
+      },
+      "expected": {
+        "type": "gradient",
+        "from": "#000000",
+        "to": "#ffffff",
+        "angle": 91
+      }
+    },
+    {
+      "name": "gradient without an end is nothing",
+      "input": {
+        "type": "gradient",
+        "from": "#000000"
+      },
+      "expected": null
+    },
+    {
+      "name": "photo keeps only what it knows, clamped",
+      "input": {
+        "type": "image",
+        "image": " https://cdn.example.test/bg.jpg ",
+        "image_small": "https://cdn.example.test/bg-small.jpg",
+        "color": "#123456",
+        "focal_point": {
+          "x": 120,
+          "y": -5
+        },
+        "brightness": -150,
+        "overlay": 95,
+        "tone": "dark",
+        "onload": "x"
+      },
+      "expected": {
+        "type": "image",
+        "image": "https://cdn.example.test/bg.jpg",
+        "image_small": "https://cdn.example.test/bg-small.jpg",
+        "color": "#123456",
+        "focal_point": {
+          "x": 100,
+          "y": 0
+        },
+        "brightness": -100,
+        "overlay": 80
+      }
+    },
+    {
+      "name": "photo defaults",
+      "input": {
+        "type": "image",
+        "image": "http://cdn.example.test/bg.png"
+      },
+      "expected": {
+        "type": "image",
+        "image": "http://cdn.example.test/bg.png",
+        "color": "#d4d4d4",
+        "focal_point": {
+          "x": 50,
+          "y": 50
+        },
+        "brightness": 0,
+        "overlay": 0
+      }
+    },
+    {
+      "name": "negative brightness rounds like Math.round",
+      "input": {
+        "type": "image",
+        "image": "https://cdn.example.test/a.jpg",
+        "brightness": -2.5
+      },
+      "expected": {
+        "type": "image",
+        "image": "https://cdn.example.test/a.jpg",
+        "color": "#d4d4d4",
+        "focal_point": {
+          "x": 50,
+          "y": 50
+        },
+        "brightness": -2,
+        "overlay": 0
+      }
+    },
+    {
+      "name": "photo focal point reads decimal strings and ignores the rest",
+      "input": {
+        "type": "image",
+        "image": "https://cdn.example.test/a.jpg",
+        "focal_point": {
+          "x": "25.5",
+          "y": [
+            5
+          ]
+        },
+        "overlay": true,
+        "brightness": "  "
+      },
+      "expected": {
+        "type": "image",
+        "image": "https://cdn.example.test/a.jpg",
+        "color": "#d4d4d4",
+        "focal_point": {
+          "x": 25.5,
+          "y": 50
+        },
+        "brightness": 0,
+        "overlay": 0
+      }
+    },
+    {
+      "name": "a bad small rendition is dropped",
+      "input": {
+        "type": "image",
+        "image": "https://cdn.example.test/a.jpg",
+        "image_small": "ftp://cdn.example.test/a.jpg"
+      },
+      "expected": {
+        "type": "image",
+        "image": "https://cdn.example.test/a.jpg",
+        "color": "#d4d4d4",
+        "focal_point": {
+          "x": 50,
+          "y": 50
+        },
+        "brightness": 0,
+        "overlay": 0
+      }
+    },
+    {
+      "name": "javascript URL is refused",
+      "input": {
+        "type": "image",
+        "image": "javascript:alert(1)"
+      },
+      "expected": null
+    },
+    {
+      "name": "data URL is refused",
+      "input": {
+        "type": "image",
+        "image": "data:image/png;base64,AAAA"
+      },
+      "expected": null
+    },
+    {
+      "name": "relative URL is refused",
+      "input": {
+        "type": "image",
+        "image": "/forms/assets/a.png"
+      },
+      "expected": null
+    },
+    {
+      "name": "scheme without a host is refused",
+      "input": {
+        "type": "image",
+        "image": "https://"
+      },
+      "expected": null
+    },
+    {
+      "name": "URL with a newline is refused",
+      "input": {
+        "type": "image",
+        "image": "https://cdn.example.test/a\n.png"
+      },
+      "expected": null
+    },
+    {
+      "name": "unknown type",
+      "input": {
+        "type": "video",
+        "video": "https://cdn.example.test/a.mp4"
+      },
+      "expected": null
+    },
+    {
+      "name": "a list is not a background",
+      "input": [],
+      "expected": null
+    },
+    {
+      "name": "a string is not a background",
+      "input": "#ffffff",
+      "expected": null
+    },
+    {
+      "name": "null",
+      "input": null,
+      "expected": null
+    }
+  ],
+  "normalize_letterhead": [
+    {
+      "name": "artwork from a PDF with string margins",
+      "input": {
+        "mode": "artwork",
+        "image": "https://cdn.example.test/paper.png",
+        "source": "pdf",
+        "margin_top": "45",
+        "margin_bottom": 33.4,
+        "margin_side": 5,
+        "extra": true
+      },
+      "expected": {
+        "mode": "artwork",
+        "image": "https://cdn.example.test/paper.png",
+        "source": "pdf",
+        "margin_top": 45,
+        "margin_bottom": 33,
+        "margin_side": 10
+      }
+    },
+    {
+      "name": "artwork defaults",
+      "input": {
+        "mode": "artwork",
+        "image": "https://cdn.example.test/paper.png",
+        "source": "docx"
+      },
+      "expected": {
+        "mode": "artwork",
+        "image": "https://cdn.example.test/paper.png",
+        "source": "image",
+        "margin_top": 40,
+        "margin_bottom": 30,
+        "margin_side": 18
+      }
+    },
+    {
+      "name": "artwork margins clamp and round half up",
+      "input": {
+        "mode": "artwork",
+        "image": "https://cdn.example.test/paper.png",
+        "margin_top": 40.5,
+        "margin_bottom": 500,
+        "margin_side": 99
+      },
+      "expected": {
+        "mode": "artwork",
+        "image": "https://cdn.example.test/paper.png",
+        "source": "image",
+        "margin_top": 41,
+        "margin_bottom": 90,
+        "margin_side": 60
+      }
+    },
+    {
+      "name": "only plain decimal numbers count as margins",
+      "input": {
+        "mode": "artwork",
+        "image": "https://cdn.example.test/paper.png",
+        "margin_top": "0x10",
+        "margin_bottom": [],
+        "margin_side": " "
+      },
+      "expected": {
+        "mode": "artwork",
+        "image": "https://cdn.example.test/paper.png",
+        "source": "image",
+        "margin_top": 40,
+        "margin_bottom": 30,
+        "margin_side": 18
+      }
+    },
+    {
+      "name": "exponent and signed spellings are numbers",
+      "input": {
+        "mode": "artwork",
+        "image": "https://cdn.example.test/paper.png",
+        "margin_top": "1e1",
+        "margin_bottom": " +55.5 ",
+        "margin_side": ".5e2"
+      },
+      "expected": {
+        "mode": "artwork",
+        "image": "https://cdn.example.test/paper.png",
+        "source": "image",
+        "margin_top": 10,
+        "margin_bottom": 56,
+        "margin_side": 50
+      }
+    },
+    {
+      "name": "artwork without an image is nothing",
+      "input": {
+        "mode": "artwork",
+        "margin_top": 40
+      },
+      "expected": null
+    },
+    {
+      "name": "composed lines are single, trimmed and cut",
+      "input": {
+        "mode": "composed",
+        "logo": false,
+        "name": "  העמותה\n\tלדוגמה   בע\"מ  ",
+        "contact": "רחוב הדוגמה 1, תל אביב · 03-0000000 · office@example.test · www.example.test · רחוב הדוגמה 1, תל אביב · 03-0000000 · office@example.test · www.example.test · רחוב הדוגמה 1, תל אביב · 03-0000000 · office@example.test · www.example.test · סוף · וזה כבר נחתך 😀😀",
+        "align": "left"
+      },
+      "expected": {
+        "mode": "composed",
+        "logo": false,
+        "name": "העמותה לדוגמה בע\"מ",
+        "contact": "רחוב הדוגמה 1, תל אביב · 03-0000000 · office@example.test · www.example.test · רחוב הדוגמה 1, תל אביב · 03-0000000 · office@example.test · www.example.test · רחוב הדוגמה 1, תל אביב · 03-0000000 · office@example.test · www.example.test · סוף",
+        "rule": true,
+        "align": "start"
+      }
+    },
+    {
+      "name": "a name is cut by characters, never inside one",
+      "input": {
+        "mode": "composed",
+        "name": "אאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאא😀😀"
+      },
+      "expected": {
+        "mode": "composed",
+        "logo": true,
+        "name": "אאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאא😀",
+        "contact": "",
+        "rule": true,
+        "align": "start"
+      }
+    },
+    {
+      "name": "composed defaults",
+      "input": {
+        "mode": "composed"
+      },
+      "expected": {
+        "mode": "composed",
+        "logo": true,
+        "name": "",
+        "contact": "",
+        "rule": true,
+        "align": "start"
+      }
+    },
+    {
+      "name": "composed keeps a centred alignment and a cleared rule",
+      "input": {
+        "mode": "composed",
+        "name": "Example Ltd",
+        "rule": false,
+        "align": "center",
+        "contact": " office@example.test "
+      },
+      "expected": {
+        "mode": "composed",
+        "logo": true,
+        "name": "Example Ltd",
+        "contact": "office@example.test",
+        "rule": false,
+        "align": "center"
+      }
+    },
+    {
+      "name": "unknown mode",
+      "input": {
+        "mode": "watermark"
+      },
+      "expected": null
+    },
+    {
+      "name": "a list is not a letterhead",
+      "input": [
+        "artwork"
+      ],
+      "expected": null
+    }
+  ],
+  "normalize_brand": [
+    {
+      "name": "everything set",
+      "input": {
+        "logo_picture": "https://cdn.example.test/logo.png",
+        "color": "#0F766E",
+        "font_family": "david libre",
+        "page_background": {
+          "type": "color",
+          "color": "#F1F5F9"
+        },
+        "letterhead": {
+          "mode": "composed",
+          "name": "Example"
+        },
+        "unknown": "x"
+      },
+      "expected": {
+        "logo_picture": "https://cdn.example.test/logo.png",
+        "color": "#0f766e",
+        "font_family": "David Libre",
+        "page_background": {
+          "type": "color",
+          "color": "#f1f5f9"
+        },
+        "letterhead": {
+          "mode": "composed",
+          "logo": true,
+          "name": "Example",
+          "contact": "",
+          "rule": true,
+          "align": "start"
+        }
+      }
+    },
+    {
+      "name": "the default font is no brand font, and an unknown one is ignored",
+      "input": {
+        "font_family": "Rubik",
+        "color": "#123456"
+      },
+      "expected": {
+        "logo_picture": null,
+        "color": "#123456",
+        "font_family": null,
+        "page_background": null,
+        "letterhead": null
+      }
+    },
+    {
+      "name": "an unknown font alone is no brand",
+      "input": {
+        "font_family": "Comic Sans MS"
+      },
+      "expected": null
+    },
+    {
+      "name": "all invalid is no brand",
+      "input": {
+        "logo_picture": "javascript:x",
+        "color": "blue",
+        "page_background": {
+          "type": "color"
+        }
+      },
+      "expected": null
+    },
+    {
+      "name": "empty",
+      "input": {},
+      "expected": null
+    },
+    {
+      "name": "null",
+      "input": null,
+      "expected": null
+    }
+  ],
+  "apply": [
+    {
+      "name": "a form on Formy's defaults takes the whole brand",
+      "form": {
+        "color": "#3B82F6",
+        "font_family": null,
+        "logo_picture": null,
+        "settings": {},
+        "pdf_settings": {
+          "enabled": true
+        }
+      },
+      "brand": {
+        "logo_picture": "https://cdn.example.test/logo.png",
+        "color": "#0f766e",
+        "font_family": "Heebo",
+        "page_background": {
+          "type": "color",
+          "color": "#f1f5f9"
+        },
+        "letterhead": {
+          "mode": "artwork",
+          "image": "https://cdn.example.test/paper.png"
+        }
+      },
+      "letterhead_allowed": true,
+      "expected": {
+        "color": "#0f766e",
+        "font_family": "Heebo",
+        "logo_picture": "https://cdn.example.test/logo.png",
+        "page_background": {
+          "type": "color",
+          "color": "#f1f5f9"
+        },
+        "letterhead": {
+          "mode": "artwork",
+          "image": "https://cdn.example.test/paper.png",
+          "source": "image",
+          "margin_top": 40,
+          "margin_bottom": 30,
+          "margin_side": 18
+        }
+      }
+    },
+    {
+      "name": "a form's own values win, and Rubik by name still inherits",
+      "form": {
+        "color": "#ff0000",
+        "font_family": "Rubik",
+        "logo_picture": "https://cdn.example.test/own.png",
+        "settings": {
+          "page_background": {
+            "type": "gradient",
+            "from": "#000000",
+            "to": "#111111",
+            "angle": 90
+          }
+        },
+        "pdf_settings": {
+          "letterhead": {
+            "mode": "composed",
+            "name": "Own"
+          }
+        }
+      },
+      "brand": {
+        "logo_picture": "https://cdn.example.test/logo.png",
+        "color": "#0f766e",
+        "font_family": "Heebo",
+        "page_background": {
+          "type": "color",
+          "color": "#f1f5f9"
+        },
+        "letterhead": {
+          "mode": "artwork",
+          "image": "https://cdn.example.test/paper.png"
+        }
+      },
+      "letterhead_allowed": true,
+      "expected": {
+        "color": "#ff0000",
+        "font_family": "Heebo",
+        "logo_picture": "https://cdn.example.test/own.png",
+        "page_background": {
+          "type": "gradient",
+          "from": "#000000",
+          "to": "#111111",
+          "angle": 90
+        },
+        "letterhead": {
+          "mode": "composed",
+          "name": "Own"
+        }
+      }
+    },
+    {
+      "name": "an opt-out keeps Formy's default over the brand",
+      "form": {
+        "color": "#3b82f6",
+        "font_family": "",
+        "logo_picture": "",
+        "settings": {
+          "brand_opt_out": [
+            "color",
+            "logo",
+            "letterhead",
+            "nonsense"
+          ]
+        },
+        "pdf_settings": {}
+      },
+      "brand": {
+        "logo_picture": "https://cdn.example.test/logo.png",
+        "color": "#0f766e",
+        "font_family": "Heebo",
+        "letterhead": {
+          "mode": "composed",
+          "name": "Brand"
+        }
+      },
+      "letterhead_allowed": true,
+      "expected": {
+        "color": "#3b82f6",
+        "font_family": "Heebo",
+        "logo_picture": "",
+        "page_background": null,
+        "letterhead": null
+      }
+    },
+    {
+      "name": "without the plan, a form's own letterhead is kept but not printed",
+      "form": {
+        "color": "#3B82F6",
+        "font_family": null,
+        "logo_picture": null,
+        "settings": {},
+        "pdf_settings": {
+          "letterhead": {
+            "mode": "composed",
+            "name": "Own"
+          },
+          "enabled": true
+        }
+      },
+      "brand": null,
+      "letterhead_allowed": false,
+      "expected": {
+        "color": "#3B82F6",
+        "font_family": null,
+        "logo_picture": null,
+        "page_background": null,
+        "letterhead": null
+      }
+    },
+    {
+      "name": "a brand letterhead never applies without the plan",
+      "form": {
+        "color": "#3B82F6",
+        "font_family": null,
+        "logo_picture": null,
+        "settings": {},
+        "pdf_settings": {}
+      },
+      "brand": {
+        "letterhead": {
+          "mode": "composed",
+          "name": "Brand"
+        },
+        "color": "#0f766e"
+      },
+      "letterhead_allowed": false,
+      "expected": {
+        "color": "#0f766e",
+        "font_family": null,
+        "logo_picture": null,
+        "page_background": null,
+        "letterhead": null
+      }
+    },
+    {
+      "name": "no brand leaves the form as it is",
+      "form": {
+        "color": "#22c55e",
+        "font_family": "Assistant",
+        "logo_picture": null,
+        "settings": {
+          "page_background": {
+            "type": "color",
+            "color": "#eeeeee"
+          }
+        },
+        "pdf_settings": {}
+      },
+      "brand": null,
+      "letterhead_allowed": true,
+      "expected": {
+        "color": "#22c55e",
+        "font_family": "Assistant",
+        "logo_picture": null,
+        "page_background": {
+          "type": "color",
+          "color": "#eeeeee"
+        },
+        "letterhead": null
+      }
+    },
+    {
+      "name": "an invalid own background inherits the brand's",
+      "form": {
+        "color": "#3B82F6",
+        "font_family": null,
+        "logo_picture": null,
+        "settings": {
+          "page_background": {
+            "type": "color",
+            "color": "nope"
+          }
+        },
+        "pdf_settings": {}
+      },
+      "brand": {
+        "page_background": {
+          "type": "gradient",
+          "from": "#ECFDF5",
+          "to": "#E0F2FE"
+        }
+      },
+      "letterhead_allowed": true,
+      "expected": {
+        "color": "#3B82F6",
+        "font_family": null,
+        "logo_picture": null,
+        "page_background": {
+          "type": "gradient",
+          "from": "#ecfdf5",
+          "to": "#e0f2fe",
+          "angle": 160
+        },
+        "letterhead": null
+      }
+    }
+  ]
+}

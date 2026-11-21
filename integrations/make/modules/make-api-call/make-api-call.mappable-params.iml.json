@@ -1,0 +1,60 @@
+[
+    {
+        "name": "url",
+        "label": "URL",
+        "type": "text",
+        "required": true,
+        "help": "Enter a path relative to `https://formy.co.il/api`. For example: `/external/workspaces` or `/open/forms/123`"
+    },
+    {
+        "name": "method",
+        "label": "Method",
+        "type": "select",
+        "default": "GET",
+        "required": true,
+        "options": [
+            { "label": "GET", "value": "GET" },
+            { "label": "POST", "value": "POST" },
+            { "label": "PUT", "value": "PUT" },
+            { "label": "PATCH", "value": "PATCH" },
+            { "label": "DELETE", "value": "DELETE" }
+        ]
+    },
+    {
+        "name": "headers",
+        "label": "Headers",
+        "type": "array",
+        "help": "You don't have to add authorization headers; we already did that for you.",
+        "spec": {
+            "label": "Header",
+            "type": "collection",
+            "spec": [
+                { "name": "key", "label": "Key", "type": "text" },
+                { "name": "value", "label": "Value", "type": "text" }
+            ]
+        },
+        "labels": { "add": "Add header" },
+        "default": [
+            { "key": "Content-Type", "value": "application/json" }
+        ]
+    },
+    {
+        "name": "qs",
+        "label": "Query string",
+        "type": "array",
+        "spec": {
+            "label": "Parameter",
+            "type": "collection",
+            "spec": [
+                { "name": "key", "label": "Key", "type": "text" },
+                { "name": "value", "label": "Value", "type": "text" }
+            ]
+        },
+        "labels": { "add": "Add parameter" }
+    },
+    {
+        "name": "body",
+        "label": "Body",
+        "type": "any"
+    }
+]

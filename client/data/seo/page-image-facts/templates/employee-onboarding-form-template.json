@@ -1,0 +1,33 @@
+{
+  "facts": {
+    "name": "תבנית לטופס קליטת עובד חדש",
+    "government": false,
+    "withShot": true,
+    "form": {
+      "title": "קליטה לעבודה ב[שם העסק]",
+      "formTitle": "טופס קליטה לעבודה",
+      "labels": [
+        "שם פרטי",
+        "שם משפחה",
+        "טלפון נייד",
+        "אימייל",
+        "התפקיד שסוכם איתכם",
+        "תאריך תחילת העבודה",
+        "מלאו לכם 18?"
+      ],
+      "titleBelowField": false,
+      "introShare": 0.21,
+      "fieldCount": 5,
+      "multiPage": true
+    }
+  },
+  "drawn": {
+    "kicker": "תבנית טופס",
+    "headline": "טופס קליטת עובד חדש"
+  },
+  "lines": {
+    "headline": [
+      "טופס קליטת עובד חדש"
+    ]
+  }
+}

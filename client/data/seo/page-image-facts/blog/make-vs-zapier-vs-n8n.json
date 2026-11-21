@@ -1,0 +1,27 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/blog/make-vs-zapier-vs-n8n",
+    "cover": true,
+    "entry": {
+      "kicker": "אוטומציות",
+      "headline": "איזו פלטפורמת אוטומציה לחבר לטופס",
+      "sub": "מה Formy שולחת, איך מחברים את Make ומתי מספיק Webhook ישיר"
+    },
+    "names": []
+  },
+  "drawn": {
+    "kicker": "אוטומציות",
+    "headline": "איזו פלטפורמת אוטומציה לחבר לטופס",
+    "sub": "מה Formy שולחת, איך מחברים את Make ומתי מספיק Webhook ישיר"
+  },
+  "lines": {
+    "headline": [
+      "איזו פלטפורמת",
+      "אוטומציה לחבר לטופס"
+    ],
+    "sub": [
+      "מה Formy שולחת, איך מחברים את Make ומתי מספיק Webhook ישיר"
+    ]
+  }
+}

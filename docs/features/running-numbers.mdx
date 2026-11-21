@@ -1,0 +1,107 @@
+---
+title: "Running Numbers"
+description: "Give every response its own readable number, such as receipt 2027-0044, continue an existing receipt book, and start a new series each year."
+---
+
+A text field can number responses by itself. Turn on **Automatic running
+number** (מספר רץ אוטומטי) in the field's settings, under **Advanced**
+(מתקדם). The field is hidden from respondents, and every new completed
+response receives the next number.
+
+<Info>
+Running numbers are part of the `generated_ids` plan feature, available on
+Lite and above. On a plan without it, new responses are not numbered; numbers
+already issued stay on their responses.
+</Info>
+
+## How a number reads
+
+The **Numbering** (הגדרות המספור) panel below the switch shapes the value:
+
+| Setting | Example | Result for number 44 |
+| --- | --- | --- |
+| **Prefix** (קידומת), optional | `2027-` | `2027-44` |
+| **Minimum digits** (מינימום ספרות) | `4` | `0044` |
+| Both | `2027-` and `4` | `2027-0044` |
+
+A prefix holds up to 20 characters: letters, digits, single spaces between
+words and `- _ / . #`. The stored answer is the whole formatted value, so it
+appears the same way in the responses table, exports, emails, PDFs and
+integrations.
+
+The panel shows the value the next response will receive ("התגובה הבאה תקבל")
+before anything is saved.
+
+## Continue an existing receipt book
+
+Set **Next number** (המספר הבא) to the number the next response should receive,
+for example `1044`, and choose **Save numbering** (שמירת המספור).
+
+- The next number is not part of the form's definition. Saving it changes
+  only the numbering: other edits waiting in the editor are not saved with it,
+  and the change takes effect from the next response.
+- On a form that has not been saved yet, the values apply when the form is
+  first saved.
+
+## No number is ever issued twice
+
+Every running-number field compares against the numbers already stored on the
+form's responses:
+
+- A next number, or a prefix, that would issue a value a response already holds
+  is refused in the panel, which offers the next free value ("להמשיך מ-…") in
+  one tap.
+- If a value is taken anyway, for example after a prefix changed, numbering
+  steps past every value a response already holds.
+- A value sent with a new response is ignored: the form numbers it itself.
+  Prefilled values from bulk send or the signing API never fill a running-number
+  field either. When you edit a response as its owner, you can correct its
+  number only to another number in the same format that no other response holds.
+- Undo in the editor doesn't bring back an older prefix or padding once you've
+  saved new ones. To change them again, use the panel.
+
+## Start a new series
+
+Each year, change the prefix and set the next number back to 1 in one save.
+**Start a new series** (התחלת סדרה חדשה) does both: it moves a past year in the
+prefix to the current one and sets the next number to 1, so the next response
+receives, say, `2028-0001`. The prefix, padding and next number are applied
+together, so no response is numbered with the new prefix and the old counter.
+
+<Warning>
+Numbers already issued never change. A new prefix or padding applies only to
+new responses.
+</Warning>
+
+## On the PDF
+
+The number prints on each response's PDF, even though the field is hidden in
+the form, with no extra setting. That covers the PDF you download from the
+responses table, the copy attached to emails and the one sent to integrations.
+A blank printable form shows where the number goes; a response that has no
+number yet (a partial one) prints none.
+
+To keep the number off the PDF, open the field's **PDF display**
+(תצוגה ב-PDF) and choose **Web form only** (רק בטופס). The number is still
+stored on every response and shown in the responses table and exports. The
+form's **Include hidden fields** setting is not needed for running numbers.
+
+A form that fills an uploaded original PDF places only fields the respondent
+sees, so a hidden running number can't be placed on that document: it is issued
+after the respondent has seen and signed it.
+
+## Several running-number fields
+
+All running-number fields of a form share one counter. In each response they
+receive the same number, each in its own format; the panel names the other
+fields that share it.
+
+## Copies, templates and the AI assistant
+
+- **Duplicate** keeps each field's prefix and padding and restarts the copy at 1.
+  A form created from a template starts at 1 too.
+- When you create a form with AI, you can ask for numbered receipts, for example
+  "receipts numbered from 2027-0001" or "continue from 1044".
+- In an existing form, the AI assistant proposes a numbering change as a request
+  you confirm. It shows the next value first and applies the prefix, padding and
+  next number together.
