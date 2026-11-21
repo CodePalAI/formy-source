@@ -1,0 +1,26 @@
+{
+  "facts": {
+    "name": "תבנית לטופס לכידת לידים ואוטומציה עם ActivePieces",
+    "government": false,
+    "withShot": true,
+    "form": {
+      "title": "טופס לכידת לידים ואוטומציה עם ActivePieces",
+      "formTitle": "טופס לכידת לידים ואוטומציה עם ActivePieces",
+      "labels": [],
+      "titleBelowField": false,
+      "introShare": 0.76,
+      "fieldCount": 0,
+      "multiPage": true
+    }
+  },
+  "drawn": {
+    "kicker": "תבנית טופס",
+    "headline": "טופס לכידת לידים ואוטומציה עם ActivePieces"
+  },
+  "lines": {
+    "headline": [
+      "טופס לכידת לידים ואוטומציה",
+      "עם ActivePieces"
+    ]
+  }
+}

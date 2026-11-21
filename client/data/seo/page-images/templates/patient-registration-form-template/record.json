@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "path": "/templates/patient-registration-form-template",
+  "inputs": {
+    "content": "0e82bd5fd55f",
+    "page": "e748f8ad3e4b",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/templates/patient-registration-form-template.b6555dca662c.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 76116,
+    "sourceType": "composite",
+    "alt": "טופס רישום מטופל חדש. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון."
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "רישום מטופל חדש, עם טקסט פתיחה ואחריו השדות שם פרטי, תאריך לידה, מגדר ועוד",
+      "caption": "כך נראה הטופס \"רישום מטופל חדש\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/patient-registration-form-template-phone-390.dc9ce5f5c3cc.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 16439
+        },
+        {
+          "src": "/img/figures/templates/patient-registration-form-template-phone-390.ff24cebb1190.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 29250
+        },
+        {
+          "src": "/img/figures/templates/patient-registration-form-template-phone-780.0c611b6e9766.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 24408
+        },
+        {
+          "src": "/img/figures/templates/patient-registration-form-template-phone-780.e4867c1c1947.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 60634
+        }
+      ]
+    }
+  ]
+}

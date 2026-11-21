@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "path": "/templates/form-1346",
+  "inputs": {
+    "content": "90873366685e",
+    "page": "f7aa57136ae8",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/templates/form-1346.de18cb043af7.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 58519,
+    "sourceType": "composite",
+    "alt": "טופס 1346 - דיווח על נקיטת עמדה חייבת בדיווח. תבנית ב-Formy, עם צילום מסך שלה בטלפון.",
+    "previous": [
+      {
+        "src": "/img/og/templates/form-1346.d49fa869111b.jpg",
+        "bytes": 58461,
+        "until": "2027-05-08"
+      }
+    ]
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "דיווח על עמדה חייבת בדיווח - טופס 1346, עם השדות שם הנישום, מספר זהות או ח.פ., סוג הנישום, שנת המס ועוד",
+      "caption": "כך נראית בטלפון התבנית \"דיווח על עמדה חייבת בדיווח - טופס 1346\" של Formy, עוד לפני שתשנו בה משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/form-1346-phone-390.cc9011498fa2.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 12060
+        },
+        {
+          "src": "/img/figures/templates/form-1346-phone-390.1538c8ce1eaa.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 17944
+        },
+        {
+          "src": "/img/figures/templates/form-1346-phone-780.34f4bcb5b793.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 18855
+        },
+        {
+          "src": "/img/figures/templates/form-1346-phone-780.06857e3e855b.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 34498
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "path": "/features/custom-domain",
+  "inputs": {
+    "content": "9c311b30f827",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/features/custom-domain.3cf6a90caa74.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 44588,
+    "sourceType": "digitalCreation",
+    "alt": "דומיין מותאם לטפסים: זמינות ותנאי חיבור. חיבור דומיין מותאם אינו זמין כעת; הטופס משותף בקישור הרגיל. עמוד מידע של Formy.",
+    "previous": [
+      {
+        "src": "/img/og/features/custom-domain.48c8f775f2ae.jpg",
+        "bytes": 45355,
+        "until": "2027-05-14"
+      }
+    ]
+  },
+  "figures": []
+}

@@ -1,0 +1,27 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/blog/online-registration-form-guide",
+    "cover": true,
+    "entry": {
+      "kicker": "הרשמה",
+      "headline": "טופס הרשמה לקורס, לסדנה או לחוג",
+      "visual": {
+        "phone": "/templates/teacher-professional-development-workshop-registration-form-template"
+      }
+    },
+    "names": [
+      "טופס הרשמה להשתלמות מקצועית למורים"
+    ]
+  },
+  "drawn": {
+    "kicker": "הרשמה",
+    "headline": "טופס הרשמה לקורס, לסדנה או לחוג"
+  },
+  "lines": {
+    "headline": [
+      "טופס הרשמה לקורס,",
+      "לסדנה או לחוג"
+    ]
+  }
+}

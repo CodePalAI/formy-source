@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/videos",
+  "inputs": {
+    "content": "75bbb109b3fb",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/videos/index.5f23a489967d.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 42648,
+    "sourceType": "digitalCreation",
+    "alt": "טפסים, חתימות ותשובות ב-Formy. טופס שה-AI בונה, טופס עם חתימה, חוזה בשני צדדים, תשובות ו-PDF. סרטוני ההדרכה של Formy."
+  },
+  "figures": []
+}

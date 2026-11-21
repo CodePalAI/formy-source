@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/compare/jotform",
+  "inputs": {
+    "content": "c6a04d141972",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/compare/jotform.24f46dc4c714.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 39924,
+    "sourceType": "digitalCreation",
+    "alt": "Formy מול Jotform. תגובות ומסמכים חתומים, מכסות ומחיר, ומתי Jotform יכולה להתאים יותר. השוואה של Formy."
+  },
+  "figures": []
+}
