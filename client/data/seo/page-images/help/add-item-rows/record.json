@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/help/add-item-rows",
+  "inputs": {
+    "content": "7116962caf01",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/help/add-item-rows.953a6b7480f9.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 54491,
+    "sourceType": "composite",
+    "alt": "איך מוסיפים לטופס רשימת פריטים. מאמר במרכז העזרה של Formy, עם צילום מסך של טופס הרשמה בטלפון עם רשימת משתתפים: משתתף 2 עם שם מלא, דוא״ל וארוחה."
+  },
+  "figures": []
+}

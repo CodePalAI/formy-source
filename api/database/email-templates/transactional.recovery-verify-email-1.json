@@ -1,0 +1,38 @@
+{
+    "key": "transactional.recovery-verify-email-1",
+    "name": "שחזור: אימות כתובת — הודעה ראשונה",
+    "description": "כחמש דקות אחרי ההרשמה, כשהכתובת עדיין לא אומתה. קצרה בכוונה: המטרה היחידה היא הלחיצה על הקישור.",
+    "category": "transactional",
+    "trigger_key": "user.email_unverified",
+    "body_format": "blocks",
+    "default_locale": "he",
+    "from_name": null,
+    "from_email": null,
+    "reply_to": null,
+    "is_system": true,
+    "content": {
+        "he": {
+            "subject": "{{ user.first_name }}, נותרה לחיצה אחת",
+            "preheader": "אימות הכתובת פותח את החשבון",
+            "blocks": [
+                {
+                    "type": "heading",
+                    "text": "נותרה לחיצה אחת"
+                },
+                {
+                    "type": "paragraph",
+                    "text": "החשבון ב{{ app.name }} מוכן, אבל הוא ממתין לאימות של {{ user.email }}. זה נשמע כמו בירוקרטיה, ובעצם זה מה שמאפשר לנו לשלוח אליך את התגובות שיגיעו לטפסים שלך."
+                },
+                {
+                    "type": "button",
+                    "text": "אימות הכתובת",
+                    "url": "{{ verification_url }}"
+                },
+                {
+                    "type": "paragraph",
+                    "text": "הקישור נשלח גם בהודעה הקודמת, אז אם כבר אימתת — הכול בסדר ואפשר להתעלם."
+                }
+            ]
+        }
+    }
+}

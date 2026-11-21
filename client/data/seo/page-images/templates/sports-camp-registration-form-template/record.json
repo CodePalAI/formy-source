@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "path": "/templates/sports-camp-registration-form-template",
+  "inputs": {
+    "content": "3dd137018b93",
+    "page": "848d4afcd325",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/templates/sports-camp-registration-form-template.4b4352694430.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 77102,
+    "sourceType": "composite",
+    "alt": "טופס בקשת הרשמה למחנה ספורט. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון."
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "טופס בקשת הרשמה למחנה ספורט, עם השדות התוכנית או ענף הספורט המבוקש, המחזורים המבוקשים ועוד",
+      "caption": "כך נראה \"טופס בקשת הרשמה למחנה ספורט\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/sports-camp-registration-form-template-phone-390.1ad6b2f211b7.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 24273
+        },
+        {
+          "src": "/img/figures/templates/sports-camp-registration-form-template-phone-390.d5ddc809e4e3.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 38318
+        },
+        {
+          "src": "/img/figures/templates/sports-camp-registration-form-template-phone-780.f176a7e3fe92.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 36873
+        },
+        {
+          "src": "/img/figures/templates/sports-camp-registration-form-template-phone-780.aebaa969c01f.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 79274
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "schema": 1,
+  "slug": "child-pickup-authorization-form-template",
+  "version": "f3c018db",
+  "recordedAt": "2026-10-19T18:46:17.674Z",
+  "uploadDate": "2026-10-16",
+  "title": "טופס אישור איסוף ילד: מי מורשה לאסוף, עד מתי ובאילו הגבלות",
+  "description": "תבנית לאישור איסוף ילד מגן, צהרון או קייטנה: ההורים רושמים מהנייד מי מורשה לאסוף, לאילו תאריכים ובאילו הגבלות, והצוות רואה כל הרשאה, שינוי וביטול בטבלה אחת.",
+  "duration": 43.6,
+  "width": 1280,
+  "height": 720,
+  "media": {
+    "video": "child-pickup-authorization-form-template.f3c018db.mp4",
+    "poster": {
+      "jpg": "child-pickup-authorization-form-template.f3c018db.jpg",
+      "webp": "child-pickup-authorization-form-template.f3c018db.webp",
+      "avif": "child-pickup-authorization-form-template.f3c018db.avif"
+    },
+    "captions": "child-pickup-authorization-form-template.f3c018db.he.vtt",
+    "bytes": {
+      "video": 3887440,
+      "jpg": 73947,
+      "webp": 31314,
+      "avif": 20645,
+      "captions": 870
+    }
+  },
+  "portrait": null,
+  "chapters": [
+    {
+      "start": 0,
+      "title": "אישור איסוף ילד"
+    },
+    {
+      "start": 11.8,
+      "title": "ממלאים מהנייד"
+    },
+    {
+      "start": 30.83,
+      "title": "מה מקבל הצוות"
+    }
+  ],
+  "cues": [
+    {
+      "start": 1.67,
+      "end": 6.5,
+      "text": "בטופס אישור איסוף ילד, ההורים רושמים מי מורשה לאסוף."
+    },
+    {
+      "start": 7,
+      "end": 11.47,
+      "text": "הרשאה חדשה, שינוי או ביטול: מסמנים במפורש."
+    },
+    {
+      "start": 12.27,
+      "end": 16.33,
+      "text": "ממלאים מהנייד: מי אוסף, ומה הקשר לילד."
+    },
+    {
+      "start": 16.83,
+      "end": 20.47,
+      "text": "קובעים תוקף: מיום שלישי עד חמישי."
+    },
+    {
+      "start": 20.97,
+      "end": 26.23,
+      "text": "ומסמנים הגבלות: רק בשער הראשי, ועם מסמך מזהה."
+    },
+    {
+      "start": 26.73,
+      "end": 30.5,
+      "text": "מאשרים מה הרשומה עושה ומה לא, ושולחים."
+    },
+    {
+      "start": 31.3,
+      "end": 36.27,
+      "text": "ואצלכם, הכל בטבלה אחת: מי, עד מתי ובאילו הגבלות."
+    },
+    {
+      "start": 36.77,
+      "end": 40.2,
+      "text": "גם ביטול נשמר כרשומה משלו, עם תאריך."
+    }
+  ],
+  "placement": "after-preview",
+  "youtubeId": "yiSUwQZkXXs",
+  "placements": [
+    {
+      "where": "/templates/child-pickup-authorization-form-template (own page, TemplateVideo, placement after-preview)",
+      "status": "added",
+      "format": "16:9",
+      "owner": "worker (client/data/templates/videos/child-pickup-authorization-form-template.json) + central TemplateVideo",
+      "reason": "Primary and only home (VOLUME MODE: no placements beyond the template page). Click-to-play after the live preview, poster only until played; the only video on the page."
+    }
+  ],
+  "screenOnly": true
+}

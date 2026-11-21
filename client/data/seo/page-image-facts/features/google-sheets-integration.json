@@ -1,0 +1,33 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/features/google-sheets-integration",
+    "cover": false,
+    "entry": {
+      "kicker": "חיבור ל-Google Sheets",
+      "headline": "תשובות הטופס נכנסות כשורות ל-Google Sheets",
+      "visual": {
+        "shot": "/img/product/feature-google-sheets-integration-he.jpg",
+        "alt": "חיבור Google Sheets בטופס: החשבון לדוגמה מחובר, ונבחר \"יצירת קובץ Google Sheets חדש\"",
+        "crop": [
+          340,
+          290,
+          830,
+          471
+        ]
+      }
+    },
+    "names": []
+  },
+  "drawn": {
+    "kicker": "חיבור ל-Google Sheets",
+    "headline": "תשובות הטופס נכנסות כשורות ל-Google Sheets"
+  },
+  "lines": {
+    "headline": [
+      "תשובות הטופס",
+      "נכנסות כשורות",
+      "ל-Google Sheets"
+    ]
+  }
+}

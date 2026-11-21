@@ -1,0 +1,9 @@
+{
+  "schema": "formy.lastmod-neutral-manifest/v1",
+  "name": "guides-and-developers-hubs-2026-11-15",
+  "description": "Hubs dated from a whole catalog file, in the commit that carries \"Lastmod-Neutral-Manifest: client/data/seo/lastmod-neutral-manifests/guides-and-developers-hubs-2026-11-15.json\". That commit changes the apartment-rental guide's metaDescription in client/data/guides/catalog.js, and the updatedAt of the webhooks and signing-requests docs in client/data/developers/catalog.js. /guides renders each guide's title, eyebrow, reader, summary and breadcrumb, and /developers each doc's title, summary and breadcrumb; neither renders a metaDescription or an updatedAt, so neither hub changed and generate-sitemap-lastmod.mjs keeps their dates. The guide and the two docs are not listed: their own pages changed. Written by hand for one commit, not by lastmod-squash-manifest.mjs; the batch is in docs/seo/decision-log/2026-11-15-other-plan-gates-named.md.",
+  "urls": [
+    "/developers",
+    "/guides"
+  ]
+}

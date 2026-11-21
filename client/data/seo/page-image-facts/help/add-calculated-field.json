@@ -1,0 +1,26 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/help/add-calculated-field",
+    "cover": false,
+    "entry": {
+      "kicker": "מרכז העזרה",
+      "headline": "איך מוסיפים שדה מחושב לטופס",
+      "visual": {
+        "shot": "/img/product/calculated-fields-respondent-he.jpg",
+        "alt": "טופס הזמנה בטלפון שמחשב בזמן המילוי סכום לפני מע״מ, מע״מ 18% וסה״כ לתשלום"
+      }
+    },
+    "names": []
+  },
+  "drawn": {
+    "kicker": "מרכז העזרה",
+    "headline": "איך מוסיפים שדה מחושב לטופס"
+  },
+  "lines": {
+    "headline": [
+      "איך מוסיפים",
+      "שדה מחושב לטופס"
+    ]
+  }
+}

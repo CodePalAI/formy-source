@@ -1,0 +1,54 @@
+{
+  "key": "onboarding.verify-nudge",
+  "name": "סולם תזכורות לאימות דוא״ל",
+  "description": "שלוש הודעות על פני שבוע (יום 1, 3, 7) למי שנרשם וטרם אימת את כתובתו. נשאר בקטגוריית שירות — חשבון לא מאומת אינו שמיש — ונעצר מיד עם האימות.",
+  "trigger_event": "user.email_unverified",
+  "trigger_filters": null,
+  "exit_events": [
+    "user.email_verified",
+    "user.activated"
+  ],
+  "goal_event": "user.activated",
+  "goal_window_hours": 336,
+  "reentry_policy": "once",
+  "status": "shadow",
+  "steps": [
+    {
+      "position": 1,
+      "type": "send",
+      "template_key": "transactional.user-email-unverified",
+      "conditions": [
+        "user.email_still_unverified",
+        "user.still_active"
+      ]
+    },
+    {
+      "position": 2,
+      "type": "wait",
+      "wait_minutes": 2880
+    },
+    {
+      "position": 3,
+      "type": "send",
+      "template_key": "transactional.verify-nudge-2",
+      "conditions": [
+        "user.email_still_unverified",
+        "user.still_active"
+      ]
+    },
+    {
+      "position": 4,
+      "type": "wait",
+      "wait_minutes": 5760
+    },
+    {
+      "position": 5,
+      "type": "send",
+      "template_key": "transactional.verify-nudge-3",
+      "conditions": [
+        "user.email_still_unverified",
+        "user.still_active"
+      ]
+    }
+  ]
+}

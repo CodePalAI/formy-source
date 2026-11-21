@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/sitemap",
+  "inputs": {
+    "content": "1477e5a1b9b0",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/sitemap/index.f7f250926c69.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 38667,
+    "sourceType": "digitalCreation",
+    "alt": "מפת האתר של Formy. יכולות, פתרונות, תבניות, מדריכים, השוואות, כלים ואינטגרציות."
+  },
+  "figures": []
+}
