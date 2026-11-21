@@ -1,0 +1,89 @@
+{
+    "app": {
+        "name": "Formy"
+    },
+    "forms": {
+        "maintenance": {
+            "title": "Formy est en cours de mise à jour",
+            "description": "Cela prend quelques minutes. Gardez cette page ouverte : le formulaire se chargera tout seul dès que nous aurons terminé.",
+            "retry": "Réessayer",
+            "retrying": "Nouvelle tentative…",
+            "submit_paused": "Formy est en cours de mise à jour pour quelques minutes. Tout ce que vous avez rempli est toujours là : vous pourrez renvoyer le formulaire dans un instant."
+        },
+        "buttons": {
+            "submit": "Envoyer",
+            "next": "Suivant",
+            "previous": "Précédent",
+            "re_fill": "Envoyer une autre réponse"
+        },
+        "powered_by": "Développé par",
+        "password_protected": "Ce formulaire est protégé par un mot de passe.",
+        "invalid_password": "Mot de passe invalide.",
+        "password_required": "Mot de passe requis.",
+        "create_form_free": "Créez votre formulaire gratuitement avec Formy",
+        "submit": "Envoyer",
+        "wrong_form_structure": "Il y a un problème avec la structure de ce formulaire. Si vous êtes le propriétaire du formulaire, veuillez nous contacter.",
+        "cannot_access_here": "Ce contenu ne peut pas être accessible ici. Cliquez sur le lien ci-dessous pour accéder à ce contenu.",
+        "open_form": "Ouvrir le formulaire",
+        "restricted_to_workspace": "Restreint aux membres de l'espace de travail de Notion. Connectez-vous pour accéder à ce contenu.",
+        "select": {
+            "search": "Rechercher",
+            "searchOrTypeToCreateNew": "Rechercher ou écrivez quelque chose pour créer une nouvelle option",
+            "typeSomethingToAddAnOption": "Écrivez quelque chose pour ajouter une option",
+            "noOptionAvailable": "Aucune option disponible",
+            "create": "Créer"
+        },
+        "fileInput": {
+            "chooseFiles": "Cliquez pour choisir un/des fichier(s) ou déposez-le(s) ici | Cliquez pour choisir un fichier ou déposez-le ici",
+            "sizeLimit": "Taille limite: {count}MB par fichier",
+            "uploadingFile": "Envoi de votre fichier en cours..."
+        },
+        "cameraUpload": {
+            "allowCameraPermission": "Autoriser l'accès à la caméra",
+            "allowCameraPermissionDescription": "Vous devez autoriser l'accès à la caméra avant de pouvoir prendre des photos. Allez dans les paramètres du navigateur pour activer l'accès à la caméra sur cette page.",
+            "gotIt": "J'ai compris !",
+            "cameraDeviceError": "Erreur de caméra",
+            "cameraDeviceErrorDescription": "Une erreur inconnue est survenue lors de la tentative de démarrage du périphérique webcam.",
+            "goBack": "Retour"
+        },
+        "signatureInput": {
+            "uploadFileInstead": "Uploader un fichier à la place",
+            "clear": "Effacer"
+        },
+        "barcodeInput": {
+            "clickToOpenCamera": "Cliquez pour ouvrir la caméra"
+        },
+        "payment": {
+            "amount_to_pay": "Montant à payer",
+            "success": "Paiement réussi",
+            "name_on_card": "Nom sur la carte",
+            "billing_email": "Adresse e-mail de facturation",
+            "payment_disclaimer": "Votre carte de crédit sera débitée lorsque vous cliquerez sur ce bouton. Les paiements sont traités en toute sécurité via Stripe.",
+            "errors": {
+                "missingFormOrProvider": "Slug de formulaire ou ID de fournisseur manquant.",
+                "failedAccountDetails": "Échec de la récupération des détails du compte Stripe.",
+                "setupError": "Une erreur s'est produite lors de la configuration de Stripe.",
+                "systemNotReady": "Le système de paiement n'est pas prêt. Veuillez patienter un moment et réessayer.",
+                "misconfigured": "Système de paiement mal configuré. Veuillez actualiser et réessayer.",
+                "notFullyReady": "Le système de paiement n'est pas tout à fait prêt. Veuillez actualiser et réessayer.",
+                "paymentRequired": "Veuillez effectuer le paiement avant de pouvoir continuer.",
+                "nameRequired": "Le nom du titulaire de la carte est requis.",
+                "emailRequired": "L'adresse e-mail de facturation est requise.",
+                "invalidEmail": "Adresse e-mail de facturation invalide.",
+                "failedIntent": "Échec de la création de l'intention de paiement.",
+                "processingFailed": "Le traitement du paiement a échoué."
+            }
+        },
+        "validation_error": "Erreur de validation",
+        "validation_error_with_count": "Erreur de validation ({count} champs)",
+        "toggle": {
+            "yes": "Oui",
+            "no": "Non"
+        }
+    },
+    "otp_input": {
+        "paste_code": "Coller le code",
+        "paste_no_code": "Le presse-papiers ne contient pas de code à 6 chiffres.",
+        "paste_failed": "Impossible de lire le presse-papiers. Collez le code dans le champ."
+    }
+}

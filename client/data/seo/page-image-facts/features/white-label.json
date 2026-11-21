@@ -1,0 +1,33 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/features/white-label",
+    "cover": false,
+    "entry": {
+      "kicker": "White Label לטפסים",
+      "headline": "מסירים את המיתוג של Formy, ממסלול Lite",
+      "visual": {
+        "shot": "/img/product/feature-white-label-he.jpg",
+        "alt": "הגדרות המיתוג בעורך: העלאת לוגו ותמונת כריכה, והסתרת מיתוג Formy פועלת",
+        "crop": [
+          300,
+          474,
+          900,
+          488
+        ]
+      }
+    },
+    "names": []
+  },
+  "drawn": {
+    "kicker": "White Label לטפסים",
+    "headline": "מסירים את המיתוג של Formy, ממסלול Lite"
+  },
+  "lines": {
+    "headline": [
+      "מסירים את המיתוג",
+      "של Formy,",
+      "ממסלול Lite"
+    ]
+  }
+}

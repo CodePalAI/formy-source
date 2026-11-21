@@ -1,0 +1,97 @@
+{
+  "schema": 1,
+  "slug": "customer-repair-intake-form-template",
+  "version": "12d8bcfd",
+  "recordedAt": "2026-10-19T19:04:26.036Z",
+  "uploadDate": "2026-10-16",
+  "title": "טופס קבלת מוצר לתיקון: מה נמסר, באיזה מצב ומה אושר לבדיקה",
+  "description": "תבנית מוכנה לקבלת מוצר במעבדה: מסמנים מהנייד אילו אביזרים נמסרו, מתעדים נזק קיים, והלקוח בוחר מה הוא מאשר לבדיקה. כל הקבלות בטבלה אחת, וקובץ PDF לכל קבלה.",
+  "duration": 44.8,
+  "width": 1280,
+  "height": 720,
+  "media": {
+    "video": "customer-repair-intake-form-template.12d8bcfd.mp4",
+    "poster": {
+      "jpg": "customer-repair-intake-form-template.12d8bcfd.jpg",
+      "webp": "customer-repair-intake-form-template.12d8bcfd.webp",
+      "avif": "customer-repair-intake-form-template.12d8bcfd.avif"
+    },
+    "captions": "customer-repair-intake-form-template.12d8bcfd.he.vtt",
+    "bytes": {
+      "video": 4380961,
+      "jpg": 72915,
+      "webp": 31638,
+      "avif": 22238,
+      "captions": 885
+    }
+  },
+  "portrait": null,
+  "chapters": [
+    {
+      "start": 0,
+      "title": "טופס קבלת מוצר לתיקון"
+    },
+    {
+      "start": 12.27,
+      "title": "קבלה בדלפק"
+    },
+    {
+      "start": 30.87,
+      "title": "מה מקבלים"
+    }
+  ],
+  "cues": [
+    {
+      "start": 1.67,
+      "end": 6.87,
+      "text": "טופס קבלת מוצר לתיקון: רשומה אחת לכל פריט שנכנס למעבדה."
+    },
+    {
+      "start": 7.37,
+      "end": 11.87,
+      "text": "בפנים: פרטי הלקוח, זיהוי הפריט, ותיאור התקלה."
+    },
+    {
+      "start": 12.73,
+      "end": 16.6,
+      "text": "בדלפק, מסמנים מהנייד אילו אביזרים נמסרו,"
+    },
+    {
+      "start": 17.1,
+      "end": 20.6,
+      "text": "ומתעדים את המצב החיצוני, לפני כל טיפול."
+    },
+    {
+      "start": 22.53,
+      "end": 26.63,
+      "text": "הלקוח בוחר מה הוא מאשר, והאישור חל על הבדיקה בלבד."
+    },
+    {
+      "start": 27.13,
+      "end": 30.43,
+      "text": "שומרים, וממשיכים מיד לפריט הבא."
+    },
+    {
+      "start": 31.33,
+      "end": 35.47,
+      "text": "אצלכם, כל הקבלות בטבלה אחת, שורה לכל פריט."
+    },
+    {
+      "start": 36.57,
+      "end": 40.6,
+      "text": "ולכל קבלה יש PDF, עם כל מה שתועד בדלפק."
+    }
+  ],
+  "placement": "after-preview",
+  "youtubeId": "gdC7NYJtd_E",
+  "placements": [
+    {
+      "where": "/templates/customer-repair-intake-form-template (own page, TemplateVideo, placement after-preview)",
+      "status": "added",
+      "format": "16:9",
+      "owner": "worker (client/data/templates/videos/customer-repair-intake-form-template.json) + central TemplateVideo",
+      "reason": "Primary and only home (VOLUME MODE: no placements beyond the template page). The 16:9 showcase sits right after the live preview, where a repair-lab owner checking the form sees it working at the counter."
+    }
+  ],
+  "screenOnly": true
+}

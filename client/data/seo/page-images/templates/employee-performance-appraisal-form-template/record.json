@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "path": "/templates/employee-performance-appraisal-form-template",
+  "inputs": {
+    "content": "9c929d3bff0e",
+    "page": "e1369fb6b63e",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/templates/employee-performance-appraisal-form-template.231bdcd77186.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 60266,
+    "sourceType": "composite",
+    "alt": "טופס הערכת ביצועים לעובדים. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון.",
+    "previous": [
+      {
+        "src": "/img/og/templates/employee-performance-appraisal-form-template.39cba2d0ee75.jpg",
+        "bytes": 64907,
+        "until": "2027-05-08"
+      }
+    ]
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "הערכת ביצועים תקופתית, עם השדות שם העובד או העובדת, תפקיד, צוות או מחלקה ועוד. בכותרת יש מקום לשם העסק",
+      "caption": "כך נראה הטופס \"הערכת ביצועים תקופתית\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/employee-performance-appraisal-form-template-phone-390.e421c6d385f7.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 17504
+        },
+        {
+          "src": "/img/figures/templates/employee-performance-appraisal-form-template-phone-390.1b0008b219ea.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 27122
+        },
+        {
+          "src": "/img/figures/templates/employee-performance-appraisal-form-template-phone-780.41d76b06330e.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 24907
+        },
+        {
+          "src": "/img/figures/templates/employee-performance-appraisal-form-template-phone-780.df059c34e8be.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 54012
+        }
+      ]
+    }
+  ]
+}

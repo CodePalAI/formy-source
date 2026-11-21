@@ -1,0 +1,1027 @@
+/*
+ * The side panel and the record component: one card's round trip, drawn as
+ * a vertical track. The spine runs down the inline-start edge (the right,
+ * in Hebrew); each stop is a node on it.
+ */
+
+.panel {
+  display: grid;
+  /* One column that may be narrower than any line inside it (WCAG 1.4.10). */
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  block-size: 100vh;
+  block-size: 100dvh;
+  background: var(--fb-white);
+}
+
+
+/* ---------- Header ---------- */
+
+.panel-header {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  min-block-size: 56px;
+  padding: 8px 12px 8px 8px;
+  border-block-end: 1px solid var(--fb-gray-3);
+  background: var(--fb-white);
+}
+
+.record-glyph {
+  display: grid;
+  place-items: center;
+  inline-size: 32px;
+  block-size: 32px;
+  border-radius: var(--r-card);
+  background: var(--fb-gray-2);
+  color: var(--fb-gray-9);
+}
+
+.panel-header-title {
+  min-inline-size: 0;
+}
+
+.panel-header-name {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: 700;
+  color: var(--fb-gray-10);
+}
+
+.panel-header-sub {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--fb-gray-8);
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.panel-header-sub .dot {
+  inline-size: 3px;
+  block-size: 3px;
+  border-radius: 50%;
+  background: var(--fb-gray-6);
+  flex: none;
+}
+
+.panel-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.panel-body {
+  position: relative;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  scroll-padding-block: 12px;
+}
+
+.panel-body:focus-visible {
+  outline-offset: -2px;
+}
+
+.panel-body::after {
+  content: '';
+  display: block;
+  block-size: 8px;
+}
+
+/* ---------- The track ---------- */
+
+.track {
+  position: relative;
+  padding: 16px 16px 4px;
+}
+
+.stop {
+  --node: 12px;
+  --rail: 24px;
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--rail) minmax(0, 1fr);
+  column-gap: 10px;
+  padding-block-end: 18px;
+}
+
+.stop:last-child {
+  padding-block-end: 6px;
+}
+
+/* The spine segment from this stop to the next. */
+.stop::before,
+.stop::after {
+  content: '';
+  position: absolute;
+  inset-inline-start: calc(var(--rail) / 2 - 1px);
+  inset-block-start: 22px;
+  inset-block-end: -2px;
+  inline-size: 2px;
+  border-radius: 2px;
+  background: var(--fb-gray-4);
+}
+
+.stop::after {
+  background: var(--fb-green-mark);
+  transform-origin: top;
+  transform: scaleY(0);
+  transition: transform 220ms var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 60ms);
+}
+
+.stop[data-segment='done']::after {
+  transform: scaleY(1);
+}
+
+.stop:last-child::before,
+.stop:last-child::after {
+  display: none;
+}
+
+.stop-node {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  inline-size: var(--rail);
+  block-size: 22px;
+}
+
+.stop-node::before {
+  content: '';
+  inline-size: var(--node);
+  block-size: var(--node);
+  border-radius: 50%;
+  border: 2px solid var(--fb-gray-7);
+  background: var(--fb-white);
+  transition: background-color 180ms var(--ease-out), border-color 180ms var(--ease-out), box-shadow 180ms var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 60ms);
+}
+
+.stop[data-state='current'] .stop-node::before {
+  border-color: var(--fb-navy);
+  box-shadow: 0 0 0 4px var(--fb-navy-tint);
+}
+
+.stop[data-state='waiting'] .stop-node::before {
+  border-color: var(--fb-navy);
+}
+
+.stop[data-state='done'] .stop-node::before {
+  --node: 16px;
+  border-color: var(--fb-green-mark);
+  background: var(--fb-green-mark);
+}
+
+.stop[data-state='attention'] .stop-node::before {
+  --node: 16px;
+  border-color: var(--fb-amber-mark);
+  background: var(--fb-amber-mark);
+}
+
+.stop[data-state='error'] .stop-node::before {
+  --node: 16px;
+  border-color: var(--fb-red-mark);
+  background: var(--fb-red-mark);
+}
+
+.stop-node svg {
+  position: absolute;
+  color: var(--fb-white);
+  inline-size: 10px;
+  block-size: 10px;
+  stroke-width: 2.4;
+}
+
+.stop-node svg path {
+  stroke-dasharray: 16;
+  stroke-dashoffset: 16;
+  animation: draw 200ms var(--ease-out) forwards;
+  animation-delay: calc(var(--i, 0) * 60ms + 100ms);
+}
+
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.stop-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  min-block-size: 22px;
+}
+
+.stop-title {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 700;
+  color: var(--fb-gray-10);
+}
+
+.stop[data-state='ahead'] .stop-title {
+  font-weight: 400;
+  color: var(--fb-gray-8);
+}
+
+.stop-time {
+  flex: none;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--fb-gray-8);
+}
+
+.stop--compact {
+  padding-block-end: 10px;
+}
+
+.stop--compact .stop-head {
+  display: block;
+  min-block-size: 22px;
+  line-height: 20px;
+}
+
+.stop--compact .stop-title {
+  display: inline;
+}
+
+.stop--compact .stop-inline-meta {
+  font-size: 12px;
+  color: var(--fb-gray-8);
+}
+
+.stop-meta {
+  margin-block-start: 1px;
+  font-size: 12px;
+  line-height: 17px;
+  color: var(--fb-gray-8);
+}
+
+.stop-content {
+  grid-column: 2;
+  margin-block-start: 10px;
+  min-inline-size: 0;
+}
+
+.stop-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 14px;
+  margin-block-start: 4px;
+}
+
+/* ---------- The compose station ---------- */
+
+.form-pick {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: start;
+  padding: 10px 10px 10px 12px;
+  border: 1px solid var(--fb-gray-3);
+  border-radius: var(--r-card);
+  background: var(--fb-white);
+  box-shadow: var(--shadow-card);
+}
+
+.form-pick-icon {
+  display: grid;
+  place-items: center;
+  inline-size: 32px;
+  block-size: 32px;
+  border-radius: var(--r-card);
+  background: var(--fb-ocean-tint);
+  color: var(--fb-ocean);
+}
+
+.form-pick-title {
+  display: block;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 700;
+  color: var(--fb-gray-10);
+}
+
+.form-pick-reason {
+  display: block;
+  margin-block-start: 1px;
+  font-size: 12px;
+  line-height: 17px;
+  color: var(--fb-gray-8);
+}
+
+.asks-line {
+  margin-block-start: 8px;
+  font-size: 13px;
+  line-height: 19px;
+  color: var(--fb-gray-9);
+  text-wrap: pretty;
+}
+
+.asks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-block-start: 8px;
+}
+
+.asks .chip {
+  font-weight: 400;
+}
+
+.preview-wrap {
+  position: relative;
+  margin-block-start: 14px;
+  padding-block: 4px 2px;
+}
+
+.preview-caption {
+  max-inline-size: 300px;
+  margin: 10px auto 0;
+  font-size: 12px;
+  line-height: 17px;
+  color: var(--fb-gray-8);
+  text-align: center;
+  text-wrap: balance;
+}
+
+.ahead-line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-block-start: 6px;
+}
+
+.ahead-line .chip {
+  font-weight: 400;
+  background: var(--fb-gray-1);
+  border: 1px solid var(--fb-gray-3);
+  color: var(--fb-gray-9);
+}
+
+/* ---------- The dock ---------- */
+
+.dock {
+  position: relative;
+  z-index: 5;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  padding: 12px 16px 14px;
+  background: var(--fb-white);
+  box-shadow: var(--shadow-dock);
+}
+
+/*
+ * Fireberry floats its own round 36px button over the side panel's bottom
+ * inline-end corner, 11px in from both edges (seen in the real CRM,
+ * 2026-10-25): the side panel's dock keeps its last row above it.
+ */
+.panel:not(.panel--record) > .dock {
+  padding-block-end: 54px;
+}
+
+.dock-to {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-block-size: 24px;
+  font-size: 12px;
+  line-height: 17px;
+  color: var(--fb-gray-8);
+}
+
+.dock-to-who {
+  min-inline-size: 0;
+  /* Never cut off: who receives it may be a long company name (WCAG 1.4.12). */
+  overflow-wrap: anywhere;
+}
+
+.dock-to-who b {
+  color: var(--fb-gray-10);
+  font-weight: 700;
+}
+
+.dock-plan {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 2px 8px;
+  font-size: 12px;
+  line-height: 17px;
+  color: var(--fb-gray-8);
+  text-align: center;
+}
+
+.dock-plan--warn {
+  color: var(--fb-amber);
+}
+
+.dock-sheet {
+  display: grid;
+  gap: 10px;
+  animation: enter 220ms var(--ease-out) both;
+}
+
+.dock-sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.dock-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dock-row > * {
+  flex: 1;
+}
+
+.dock-row > .dock-more {
+  flex: none;
+}
+
+.recipient-grid {
+  display: grid;
+  gap: 8px;
+}
+
+/* ---------- Sent follow-ups: QR and the link ---------- */
+
+.qr {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid var(--fb-gray-3);
+  border-radius: var(--r-card);
+  background: var(--fb-white);
+}
+
+.qr svg {
+  inline-size: 148px;
+  block-size: 148px;
+}
+
+.link-box {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 6px;
+  align-items: center;
+}
+
+.link-box input {
+  direction: ltr;
+  text-align: left;
+  font-family: var(--mono);
+  font-size: 12px;
+}
+
+/* ---------- Code entry ---------- */
+
+.code {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 6px;
+  direction: ltr;
+}
+
+.code-cell {
+  display: grid;
+  place-items: center;
+  block-size: 44px;
+  border: 1px solid var(--fb-gray-7);
+  border-radius: 6px;
+  background: var(--fb-white);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--fb-gray-10);
+  transition: border-color 140ms var(--ease-out), box-shadow 140ms var(--ease-out);
+}
+
+.code-cell:nth-child(3) {
+  margin-inline-end: 8px;
+}
+
+.code-cell[data-active='true'] {
+  border-color: var(--fb-ocean);
+  box-shadow: 0 0 0 3px var(--fb-ocean-tint);
+}
+
+.code[data-error='true'] .code-cell {
+  border-color: var(--fb-red-mark);
+  animation: shake 300ms var(--ease-out);
+}
+
+@keyframes shake {
+  25% {
+    transform: translateX(-3px);
+  }
+
+  75% {
+    transform: translateX(3px);
+  }
+}
+
+.code-input {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  opacity: 0;
+  border: 0;
+  font-size: 16px;
+  letter-spacing: 2em;
+  caret-color: transparent;
+  cursor: text;
+}
+
+.code-input:focus-visible + .code-focus {
+  display: block;
+}
+
+.code-caret {
+  inline-size: 2px;
+  block-size: 20px;
+  background: var(--fb-ocean);
+  animation: blink 1s steps(1) infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.workspace-list {
+  display: grid;
+  gap: 6px;
+}
+
+.workspace-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-block-size: 40px;
+  padding: 8px 10px;
+  border: 1px solid var(--fb-gray-3);
+  border-radius: var(--r-card);
+  background: var(--fb-white);
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.workspace-option:has(input:checked) {
+  border-color: var(--fb-navy);
+  box-shadow: 0 0 0 1px var(--fb-navy);
+}
+
+/* ---------- A sent request ---------- */
+
+.trip-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-block-end: 14px;
+}
+
+.trip-title {
+  min-inline-size: 0;
+}
+
+.trip-title b {
+  display: block;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.trip-title span {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--fb-gray-8);
+}
+
+/* ---------- The return ---------- */
+
+.return {
+  display: grid;
+  gap: 8px;
+}
+
+.return-list {
+  display: grid;
+  gap: 2px;
+}
+
+/* Fireberry's own field row: the card's label over its value, which wraps. */
+.return-row {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr);
+  column-gap: 8px;
+  align-items: start;
+  padding: 5px 6px;
+  border-radius: 6px;
+}
+
+.return-row-mark {
+  grid-row: 1 / span 2;
+  margin-block-start: 2px;
+  color: var(--fb-green-mark);
+}
+
+.return-row-label {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--fb-gray-8);
+}
+
+.return-row-value {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 700;
+  color: var(--fb-gray-10);
+  overflow-wrap: anywhere;
+}
+
+.return-row--same .return-row-value {
+  font-weight: 400;
+  color: var(--fb-gray-9);
+}
+
+.return-row--same .return-row-mark {
+  color: var(--fb-gray-7);
+}
+
+.return-row--failed .return-row-mark {
+  color: var(--fb-red-mark);
+}
+
+.return-row.flow {
+  animation: flow 220ms var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 40ms + 120ms);
+}
+
+@keyframes flow {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+    background: var(--fb-green-tint);
+  }
+
+  60% {
+    background: var(--fb-green-tint);
+  }
+}
+
+.return-row.flow .return-row-mark path {
+  stroke-dasharray: 16;
+  stroke-dashoffset: 16;
+  animation: draw 200ms var(--ease-out) forwards;
+  animation-delay: calc(var(--i, 0) * 40ms + 220ms);
+}
+
+.conflict {
+  display: grid;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--fb-amber-edge);
+  border-radius: var(--r-card);
+  background: var(--fb-amber-tint);
+}
+
+.conflict-label {
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 700;
+  color: var(--fb-amber);
+}
+
+.conflict-values {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0;
+}
+
+.conflict-values dt {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--fb-gray-8);
+}
+
+.conflict-values dd {
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 700;
+  color: var(--fb-gray-10);
+  overflow-wrap: anywhere;
+}
+
+.conflict-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.conflict-actions .btn {
+  white-space: normal;
+  line-height: 16px;
+  padding-block: 6px;
+}
+
+/* The return's ending: the signed PDF as a chip, the note as one line. */
+.return-end {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  padding-inline-start: 6px;
+}
+
+.pdf-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-block-size: 26px;
+  padding: 2px 10px;
+  border: 1px solid var(--fb-gray-3);
+  border-radius: var(--r-pill);
+  background: var(--fb-white);
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--fb-gray-9);
+}
+
+.pdf-chip svg {
+  flex: none;
+  color: var(--fb-red);
+}
+
+.pdf-chip--attached {
+  border-color: var(--fb-green-edge);
+  background: var(--fb-green-tint);
+  color: var(--fb-green);
+}
+
+.note-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--fb-gray-8);
+}
+
+.note-line svg {
+  flex: none;
+}
+
+.pdf-chip.flow,
+.note-line.flow {
+  animation: enter 220ms var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 40ms + 160ms);
+}
+
+/* ---------- Earlier requests ---------- */
+
+.history {
+  margin: 4px 16px 16px;
+  border-block-start: 1px solid var(--fb-gray-3);
+  padding-block-start: 12px;
+}
+
+.history-title {
+  margin-block-end: 6px;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 700;
+  color: var(--fb-gray-10);
+}
+
+.history-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 2px 10px;
+  align-items: center;
+  inline-size: 100%;
+  min-block-size: 48px;
+  padding: 8px 8px;
+  margin-inline: -8px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  text-align: start;
+  transition: background-color 140ms var(--ease-out);
+}
+
+.history-item:hover {
+  background: var(--fb-gray-1);
+}
+
+.history-item b {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.history-item span.meta {
+  grid-column: 1;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--fb-gray-8);
+}
+
+.history-item .chip {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+}
+
+/* ---------- Empty and quiet states ---------- */
+
+.quiet {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  padding: 40px 28px 24px;
+  text-align: center;
+}
+
+.quiet-mark {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  margin-block-end: 8px;
+}
+
+.quiet-mark::before {
+  content: '';
+  position: absolute;
+  inset-block: 6px;
+  inset-inline-start: 50%;
+  inline-size: 2px;
+  translate: -1px 0;
+  background: var(--fb-gray-4);
+}
+
+.quiet-mark i {
+  position: relative;
+  inline-size: 12px;
+  block-size: 12px;
+  border-radius: 50%;
+  border: 2px solid var(--fb-gray-7);
+  background: var(--fb-white);
+}
+
+.quiet-mark i:first-child {
+  border-color: var(--fb-navy);
+  box-shadow: 0 0 0 4px var(--fb-navy-tint);
+}
+
+.quiet h2 {
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: 700;
+  text-wrap: balance;
+}
+
+.quiet p {
+  max-inline-size: 320px;
+  font-size: 13px;
+  line-height: 19px;
+  color: var(--fb-gray-8);
+  text-wrap: pretty;
+}
+
+.section-pad {
+  padding: 0 16px;
+}
+
+.stack {
+  display: grid;
+  gap: 10px;
+}
+
+.recap {
+  display: grid;
+  gap: 6px;
+  margin: 12px 16px 0;
+  padding: 12px;
+  border-radius: var(--r-card);
+  background: var(--fb-navy);
+  color: var(--fb-white);
+}
+
+.recap p {
+  font-size: 12px;
+  line-height: 17px;
+  color: rgb(255 255 255 / 85%);
+}
+
+.recap b {
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.recap .btn {
+  justify-self: start;
+}
+
+.recap .btn--ghost {
+  --btn-ink: var(--fb-white);
+}
+
+.recap .btn--ghost:hover:not(:disabled) {
+  --btn-bg: rgb(255 255 255 / 12%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stop::after {
+    transition: none;
+  }
+
+  .stop-node svg path,
+  .return-row.flow .return-row-mark path {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+
+  .return-row.flow,
+  .pdf-chip.flow,
+  .note-line.flow {
+    animation: none;
+  }
+
+  .code[data-error='true'] .code-cell {
+    animation: none;
+  }
+}
+
+/* The record component can be as wide as the card: keep a readable column. */
+.panel--record .panel-body > *,
+.panel--record .dock > * {
+  max-inline-size: 640px;
+}
+
+/*
+ * Reflow (WCAG 1.4.10): at 200% zoom the 450px panel is 225 CSS pixels wide.
+ * The depicted phone is a picture whose facts the caption and the "will be
+ * asked" line already say, so it steps aside; channel icons drop so the
+ * names fit.
+ */
+@media (max-width: 340px) {
+  .preview-wrap .fp {
+    display: none;
+  }
+
+  .segmented-option svg {
+    display: none;
+  }
+
+  .track {
+    padding-inline: 10px;
+  }
+
+  .stop {
+    --rail: 18px;
+    column-gap: 8px;
+  }
+
+  .dock {
+    padding-inline: 10px;
+  }
+
+  /* A label longer than the line wraps instead of pushing the panel wider. */
+  .btn {
+    white-space: normal;
+    line-height: 1.25;
+    padding-block: 6px;
+  }
+}

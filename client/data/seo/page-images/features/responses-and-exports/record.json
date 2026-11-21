@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/features/responses-and-exports",
+  "inputs": {
+    "content": "451f35c972fc",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/features/responses-and-exports.888e02112de4.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 67091,
+    "sourceType": "composite",
+    "alt": "כל התגובות בטבלה, עם ייצוא לאקסל ול-PDF. יכולת של Formy, עם צילום מסך של טבלת התגובות של טופס הרשמה לכנס, עם 12 תגובות לדוגמה: שם, מועד שליחה ואימייל בכל שורה."
+  },
+  "figures": []
+}

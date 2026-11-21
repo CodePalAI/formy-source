@@ -1,0 +1,97 @@
+{
+  "schema": 1,
+  "slug": "childcare-incident-record-form-template",
+  "version": "63fda859",
+  "recordedAt": "2026-10-19T18:49:27.129Z",
+  "uploadDate": "2026-10-16",
+  "title": "טופס תיעוד אירוע ויידוע הורים: מה נצפה, מה נעשה ומי ממשיך",
+  "description": "תבנית לתיעוד אירוע במעון, בגן או בצהרון: הצוות רושם מהנייד מה נצפה בפועל ומה נמסר, מה נעשה ובידי מי, ומה עלה בניסיון ליצור קשר עם ההורה, וכל הרשומות בטבלה אחת.",
+  "duration": 42.3,
+  "width": 1280,
+  "height": 720,
+  "media": {
+    "video": "childcare-incident-record-form-template.63fda859.mp4",
+    "poster": {
+      "jpg": "childcare-incident-record-form-template.63fda859.jpg",
+      "webp": "childcare-incident-record-form-template.63fda859.webp",
+      "avif": "childcare-incident-record-form-template.63fda859.avif"
+    },
+    "captions": "childcare-incident-record-form-template.63fda859.he.vtt",
+    "bytes": {
+      "video": 4108613,
+      "jpg": 82796,
+      "webp": 37722,
+      "avif": 26064,
+      "captions": 880
+    }
+  },
+  "portrait": null,
+  "chapters": [
+    {
+      "start": 0,
+      "title": "תיעוד אירוע במסגרת"
+    },
+    {
+      "start": 12.5,
+      "title": "ממלאים מהנייד"
+    },
+    {
+      "start": 30.6,
+      "title": "מה נשמר אצל המסגרת"
+    }
+  ],
+  "cues": [
+    {
+      "start": 1.67,
+      "end": 5.83,
+      "text": "בטופס תיעוד אירוע, הצוות רושם אירוע אחד לילד אחד."
+    },
+    {
+      "start": 6.33,
+      "end": 12.17,
+      "text": "מה ראיתם, מה סיפרו לכם ומה עשיתם: כל דבר בשדה משלו."
+    },
+    {
+      "start": 12.97,
+      "end": 16.13,
+      "text": "קודם הנוהל, ואחר כך ממלאים מהנייד."
+    },
+    {
+      "start": 16.63,
+      "end": 20.6,
+      "text": "מה נצפה אחרי האירוע: עובדות, בלי אבחנה."
+    },
+    {
+      "start": 21.1,
+      "end": 24.97,
+      "text": "ותוצאת הניסיון ליצור קשר עם ההורה, כמו שהייתה."
+    },
+    {
+      "start": 25.47,
+      "end": 30.27,
+      "text": "מי ממשיך מכאן, אישור שפעלתם לפי הנוהל, ושומרים."
+    },
+    {
+      "start": 31.07,
+      "end": 34.5,
+      "text": "ואצלכם, כל הרשומות בטבלה אחת."
+    },
+    {
+      "start": 35,
+      "end": 38.93,
+      "text": "ורואים איפה ההורה עוד לא עודכן, ומי ממשיך."
+    }
+  ],
+  "placement": "after-preview",
+  "youtubeId": "BjIvZwTq7Cg",
+  "placements": [
+    {
+      "where": "/templates/childcare-incident-record-form-template (own page, TemplateVideo, placement after-preview)",
+      "status": "added",
+      "format": "16:9",
+      "owner": "worker (client/data/templates/videos/childcare-incident-record-form-template.json) + central TemplateVideo",
+      "reason": "Primary and only home (VOLUME MODE: no placements beyond the template page). The video follows the live preview: it shows the record being filled on a phone after a minor fall in the yard (source of knowledge, what was observed, the contact outcome, who follows up, the procedure confirmation), then the table of records with what is still open."
+    }
+  ],
+  "screenOnly": true
+}

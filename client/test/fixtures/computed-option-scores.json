@@ -1,0 +1,216 @@
+{
+  "_comment": "Shared contract between client/lib/forms/computed/optionScores.js and api/app/Service/Forms/Computed/OptionScoreResolver.php. Asserted by client/test/unit/computed-option-scores.test.ts (Vitest) and api/tests/Unit/Service/Forms/Computed/OptionScoreResolverParityTest.php (Pest). Add a case here and BOTH suites pick it up, so the total the respondent watches cannot drift from the one the server stores.",
+  "cases": [
+    {
+      "name": "customer scenario: Hebrew sentences scored 1-4",
+      "properties": [
+        {
+          "id": "q1",
+          "name": "כשיש לי פתאום קצת זמן שהוא רק שלי",
+          "type": "select",
+          "option_scores_enabled": true,
+          "select": {
+            "options": [
+              { "id": "a", "name": "זמן לעצמי? סוף סוף להספיק כביסה, כלים", "score": 1 },
+              { "id": "b", "name": "אני כנראה פשוט אנוח או אעשה משהו כיפי", "score": 2 },
+              { "id": "c", "name": "אני נהנית מהזמן, אבל לפעמים רק כשנהיה שקט", "score": 3 },
+              { "id": "d", "name": "אני יודעת בדיוק מה בא לי לעשות", "score": 4 }
+            ]
+          }
+        }
+      ],
+      "values": { "q1": "אני נהנית מהזמן, אבל לפעמים רק כשנהיה שקט" },
+      "expected": { "q1": 3 }
+    },
+    {
+      "name": "scoring off leaves the label alone, so legacy numeric-label forms are untouched",
+      "properties": [
+        {
+          "id": "q1",
+          "name": "Q1",
+          "type": "select",
+          "select": {
+            "options": [
+              { "id": "a", "name": "3 stars", "score": 9 }
+            ]
+          }
+        }
+      ],
+      "values": { "q1": "3 stars" },
+      "expected": { "q1": "3 stars" }
+    },
+    {
+      "name": "an unanswered scored question stays missing rather than scoring zero",
+      "properties": [
+        {
+          "id": "q1",
+          "name": "Q1",
+          "type": "select",
+          "option_scores_enabled": true,
+          "select": { "options": [{ "id": "a", "name": "כן", "score": 5 }] }
+        }
+      ],
+      "values": { "q1": null },
+      "expected": { "q1": null }
+    },
+    {
+      "name": "an empty string answer stays missing",
+      "properties": [
+        {
+          "id": "q1",
+          "name": "Q1",
+          "type": "select",
+          "option_scores_enabled": true,
+          "select": { "options": [{ "id": "a", "name": "כן", "score": 5 }] }
+        }
+      ],
+      "values": { "q1": "  " },
+      "expected": { "q1": "  " }
+    },
+    {
+      "name": "an empty multi-select stays missing",
+      "properties": [
+        {
+          "id": "q1",
+          "name": "Q1",
+          "type": "multi_select",
+          "option_scores_enabled": true,
+          "multi_select": { "options": [{ "id": "a", "name": "כן", "score": 5 }] }
+        }
+      ],
+      "values": { "q1": [] },
+      "expected": { "q1": [] }
+    },
+    {
+      "name": "a multi-select sums every chosen option",
+      "properties": [
+        {
+          "id": "q1",
+          "name": "Q1",
+          "type": "multi_select",
+          "option_scores_enabled": true,
+          "multi_select": {
+            "options": [
+              { "id": "a", "name": "א", "score": 1 },
+              { "id": "b", "name": "ב", "score": 2 },
+              { "id": "c", "name": "ג", "score": 4 }
+            ]
+          }
+        }
+      ],
+      "values": { "q1": ["א", "ג"] },
+      "expected": { "q1": 5 }
+    },
+    {
+      "name": "an answer matching no option scores zero rather than blanking the quiz",
+      "properties": [
+        {
+          "id": "q1",
+          "name": "Q1",
+          "type": "select",
+          "option_scores_enabled": true,
+          "allow_creation": true,
+          "select": { "options": [{ "id": "a", "name": "כן", "score": 3 }] }
+        }
+      ],
+      "values": { "q1": "משהו שהמשיב הקליד" },
+      "expected": { "q1": 0 }
+    },
+    {
+      "name": "a blank or missing score reads as zero",
+      "properties": [
+        {
+          "id": "q1",
+          "name": "Q1",
+          "type": "select",
+          "option_scores_enabled": true,
+          "select": {
+            "options": [
+              { "id": "a", "name": "א", "score": null },
+              { "id": "b", "name": "ב" }
+            ]
+          }
+        }
+      ],
+      "values": { "q1": "ב" },
+      "expected": { "q1": 0 }
+    },
+    {
+      "name": "a numeric string score is honoured, so a hand-edited form still totals",
+      "properties": [
+        {
+          "id": "q1",
+          "name": "Q1",
+          "type": "select",
+          "option_scores_enabled": true,
+          "select": { "options": [{ "id": "a", "name": "א", "score": "2.5" }] }
+        }
+      ],
+      "values": { "q1": "א" },
+      "expected": { "q1": 2.5 }
+    },
+    {
+      "name": "a non-numeric score reads as zero instead of poisoning the total",
+      "properties": [
+        {
+          "id": "q1",
+          "name": "Q1",
+          "type": "select",
+          "option_scores_enabled": true,
+          "select": { "options": [{ "id": "a", "name": "א", "score": "לא מספר" }] }
+        }
+      ],
+      "values": { "q1": "א" },
+      "expected": { "q1": 0 }
+    },
+    {
+      "name": "negative points are allowed, for a penalty answer",
+      "properties": [
+        {
+          "id": "q1",
+          "name": "Q1",
+          "type": "select",
+          "option_scores_enabled": true,
+          "select": { "options": [{ "id": "a", "name": "א", "score": -2 }] }
+        }
+      ],
+      "values": { "q1": "א" },
+      "expected": { "q1": -2 }
+    },
+    {
+      "name": "unscored fields and non-select fields pass through untouched",
+      "properties": [
+        {
+          "id": "q1",
+          "name": "Q1",
+          "type": "select",
+          "option_scores_enabled": true,
+          "select": { "options": [{ "id": "a", "name": "א", "score": 7 }] }
+        },
+        { "id": "n1", "name": "N1", "type": "number" },
+        { "id": "t1", "name": "T1", "type": "text" }
+      ],
+      "values": { "q1": "א", "n1": 12, "t1": "שלום" },
+      "expected": { "q1": 7, "n1": 12, "t1": "שלום" }
+    },
+    {
+      "name": "an option label that is a number still resolves by exact label match",
+      "properties": [
+        {
+          "id": "q1",
+          "name": "Q1",
+          "type": "select",
+          "option_scores_enabled": true,
+          "select": {
+            "options": [
+              { "id": "a", "name": "0", "score": 10 },
+              { "id": "b", "name": "1", "score": 20 }
+            ]
+          }
+        }
+      ],
+      "values": { "q1": "0" },
+      "expected": { "q1": 10 }
+    }
+  ]
+}

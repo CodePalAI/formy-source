@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "path": "/templates/hr-policy-acknowledgment-form-template",
+  "inputs": {
+    "content": "48c0ac4f492f",
+    "page": "113d57be61da",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/templates/hr-policy-acknowledgment-form-template.5f3417540d94.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 68130,
+    "sourceType": "composite",
+    "alt": "טופס אישור קריאת מדיניות משאבי אנוש. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון."
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "טופס אישור קריאת מדיניות משאבי אנוש, עם השדות אימייל ארגוני, מחלקה, מספר עובד ועוד",
+      "caption": "כך נראה \"טופס אישור קריאת מדיניות משאבי אנוש\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/hr-policy-acknowledgment-form-template-phone-390.3a2aff674d4e.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 16848
+        },
+        {
+          "src": "/img/figures/templates/hr-policy-acknowledgment-form-template-phone-390.a8291bb56497.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 25982
+        },
+        {
+          "src": "/img/figures/templates/hr-policy-acknowledgment-form-template-phone-780.0537e77ef97d.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 27400
+        },
+        {
+          "src": "/img/figures/templates/hr-policy-acknowledgment-form-template-phone-780.ee8efc71dc2e.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 52438
+        }
+      ]
+    }
+  ]
+}

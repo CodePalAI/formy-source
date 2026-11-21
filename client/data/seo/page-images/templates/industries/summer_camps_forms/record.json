@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "path": "/templates/industries/summer_camps_forms",
+  "inputs": {
+    "content": "9930bc367a0d",
+    "renderer": "f1e1d5e72ee9",
+    "fan": "d5c8a019b68c"
+  },
+  "card": {
+    "src": "/img/og/templates/industries--summer-camps-forms.241ab4313592.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 98230,
+    "sourceType": "composite",
+    "alt": "טפסים לקייטנה: הרשמה והצהרת בריאות. אוסף תבניות של Formy, עם שלוש תבניות בטלפון: \"טופס בקשת הרשמה למחנה ספורט\", \"הצהרת בריאות לחוגים, קייטנות ואירועים\" ו\"טופס אישור הורים לטיול\".",
+    "previous": [
+      {
+        "src": "/img/og/templates/industries--summer-camps-forms.7ec740161cdd.jpg",
+        "bytes": 98723,
+        "until": "2027-05-11"
+      }
+    ]
+  },
+  "figures": []
+}

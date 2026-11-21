@@ -1,0 +1,29 @@
+{
+  "allowed": [
+    "/", "/home", "/welcome", "/pricing", "/login", "/register",
+    "/about", "/contact", "/privacy-policy", "/terms", "/terms-conditions",
+    "/refund-policy", "/accessibility-statement", "/security-policy", "/editorial-policy", "/authors/tomer-gal",
+    "/sitemap",
+    "/subscriptions/success", "/subscriptions/error", "/subscription/success", "/subscription/error",
+    "/settings", "/settings/profile", "/settings/account", "/settings/password",
+    "/settings/security", "/settings/notifications", "/settings/billing",
+    "/settings/subscription", "/settings/subscriptions", "/settings/connections",
+    "/settings/integrations", "/settings/api-tokens", "/settings/preferences",
+    "/settings/workspace", "/settings/workspaces", "/settings/privacy",
+    "/templates", "/templates/types/contact_forms", "/templates/industries/healthcare",
+    "/blog", "/blog/a-post", "/tools/calculator", "/features/form-branding",
+    "/solutions/small-business", "/compare/typeform", "/integrations/google-sheets",
+    "/help", "/help/add-calculated-field", "/guides", "/guides/employee-onboarding",
+    "/developers", "/developers/api", "/changelog", "/changelog/2026-10",
+    "/videos", "/videos/form-with-signature-from-template"
+  ],
+  "excluded": [
+    "/settings/reset-password/secret", "/settings/unknown", "/admin/users",
+    "/forms/private", "/signing/private", "/templates/private/another/token",
+    "/templates/UPPERCASE", "/templates/-invalid", "/blog/%2e%2e/private",
+    "/pricing?token=private", "/pricing#private", "//evil.test",
+    "/templates/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "/help/add-calculated-field/more", "/changelog/2026-10/entry", "/developers/API",
+    "/reports", "/reports/2026-israeli-signing", "/customers", "/customers/acme"
+  ]
+}
