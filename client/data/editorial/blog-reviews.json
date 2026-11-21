@@ -1,0 +1,419 @@
+{
+  "version": 1,
+  "reviews": [
+    {
+      "route": "/blog",
+      "revision": "e69d886c3c428e6d20ab449384b2546bd8e40c00c6a4dd6d678fe38498754831",
+      "method": "standing-approval",
+      "approvedBy": "Tomer Gal (CTO)",
+      "approval": "approved by Tomer Gal (CTO) — standing approval, 2026-10-16",
+      "recordedAt": "2026-11-20T15:43:27Z",
+      "decision": "docs/seo/decision-log/2026-10-16-tomer-authorship-standing-approval.md"
+    },
+    {
+      "route": "/blog/health-declaration-form",
+      "revision": "82b9720215e42a9c581df7c48e8d73afda33799e14fb37c46b7202f643698715",
+      "method": "standing-approval",
+      "approvedBy": "Tomer Gal (CTO)",
+      "approval": "approved by Tomer Gal (CTO) — standing approval, 2026-10-16",
+      "recordedAt": "2026-11-20T05:18:13Z",
+      "decision": "docs/seo/decision-log/2026-10-16-tomer-authorship-standing-approval.md"
+    },
+    {
+      "route": "/blog/how-to-build-a-survey",
+      "revision": "aa6170dd51afe1ec8067833d1b00033d74880ccb84f2488bf6c39fae3ce3bca0",
+      "method": "standing-approval",
+      "approvedBy": "Tomer Gal (CTO)",
+      "approval": "approved by Tomer Gal (CTO) — standing approval, 2026-10-16",
+      "recordedAt": "2026-11-20T05:18:13Z",
+      "decision": "docs/seo/decision-log/2026-10-16-tomer-authorship-standing-approval.md"
+    },
+    {
+      "route": "/blog/form-101-explained",
+      "revision": "d631557a3139e3d6c7d2336ac651f981331a284c9dc30716378d69b7906710fa",
+      "method": "standing-approval",
+      "approvedBy": "Tomer Gal (CTO)",
+      "approval": "approved by Tomer Gal (CTO) — standing approval, 2026-10-16",
+      "recordedAt": "2026-11-20T05:18:13Z",
+      "decision": "docs/seo/decision-log/2026-10-16-tomer-authorship-standing-approval.md"
+    },
+    {
+      "route": "/blog/event-registration-form-guide",
+      "revision": "f4bf0a8eea6c8df899c31cda06507c986304b13ea6f8a29546602fde25144460",
+      "method": "standing-approval",
+      "approvedBy": "Tomer Gal (CTO)",
+      "approval": "approved by Tomer Gal (CTO) — standing approval, 2026-10-16",
+      "recordedAt": "2026-11-20T05:18:13Z",
+      "decision": "docs/seo/decision-log/2026-10-16-tomer-authorship-standing-approval.md"
+    },
+    {
+      "route": "/blog/google-forms-rtl-guide",
+      "revision": "b38f656d3b9c6346a9d45676a621ab8d0aa0b333cde88add7f74aab68b84690a",
+      "method": "standing-approval",
+      "approvedBy": "Tomer Gal (CTO)",
+      "approval": "approved by Tomer Gal (CTO) — standing approval, 2026-10-16",
+      "recordedAt": "2026-11-20T05:18:13Z",
+      "decision": "docs/seo/decision-log/2026-10-16-tomer-authorship-standing-approval.md"
+    },
+    {
+      "route": "/blog/form-106-explained",
+      "revision": "e5002951faee78dbb466417c5e2e81a571b513b88406179bf3058541cdfe7dd8",
+      "method": "standing-approval",
+      "approvedBy": "Tomer Gal (CTO)",
+      "approval": "approved by Tomer Gal (CTO) — standing approval, 2026-10-16",
+      "recordedAt": "2026-11-20T05:18:13Z",
+      "decision": "docs/seo/decision-log/2026-10-16-tomer-authorship-standing-approval.md"
+    },
+    {
+      "route": "/blog/online-payment-form-guide",
+      "revision": "6321f9baa7529159a742e6d13d9bcb06becc8ba7f8865ea7f99ff8754a9a870f",
+      "method": "standing-approval",
+      "approvedBy": "Tomer Gal (CTO)",
+      "approval": "approved by Tomer Gal (CTO) — standing approval, 2026-10-16",
+      "recordedAt": "2026-11-20T05:18:13Z",
+      "decision": "docs/seo/decision-log/2026-10-16-tomer-authorship-standing-approval.md"
+    },
+    {
+      "route": "/blog/contact-form-guide",
+      "revision": "3ee74004189f493a979db043e01f88ac1f306ee0f6300d4dfae41a3a6d37e36f",
+      "method": "standing-approval",
+      "approvedBy": "Tomer Gal (CTO)",
+      "approval": "approved by Tomer Gal (CTO) — standing approval, 2026-10-16",
+      "recordedAt": "2026-11-20T05:18:13Z",
+      "decision": "docs/seo/decision-log/2026-10-16-tomer-authorship-standing-approval.md"
+    },
+    {
+      "route": "/blog/appointment-booking-form-guide",
+      "revision": "f15b155dc73e84a1e07f07c91937bf0504db11f25c6800350bf0a08c06a3d371",
+      "method": "standing-approval",
+      "approvedBy": "Tomer Gal (CTO)",
+      "approval": "approved by Tomer Gal (CTO) — standing approval, 2026-10-16",
+      "recordedAt": "2026-11-20T05:18:13Z",
+      "decision": "docs/seo/decision-log/2026-10-16-tomer-authorship-standing-approval.md"
+    },
+    {
+      "route": "/blog/form-116-explained",
+      "revision": "c71dc7da634959bc0ef29b72b9603fa91cf7fd957ebcd6bfd9910e43fc9dc4f2",
+      "method": "standing-approval",
+      "approvedBy": "Tomer Gal (CTO)",
+      "approval": "approved by Tomer Gal (CTO) — standing approval, 2026-10-16",
+      "recordedAt": "2026-11-20T05:18:13Z",
+      "decision": "docs/seo/decision-log/2026-10-16-tomer-authorship-standing-approval.md"
+    },
+    {
+      "route": "/blog/form-119-explained",
+      "revision": "9d6709cb80d4edf48b2d7ab7739d824e669356d3f1c39010e184841dc53294b7",
+      "method": "standing-approval",
+      "approvedBy": "Tomer Gal (CTO)",
+      "approval": "approved by Tomer Gal (CTO) — standing approval, 2026-10-16",
+      "recordedAt": "2026-11-20T05:18:13Z",
+      "decision": "docs/seo/decision-log/2026-10-16-tomer-authorship-standing-approval.md"
+    },
+    {
+      "route": "/blog/form-161-explained",
+      "revision": "a3bc7f5bad44b569f5da460f8ba3eeb54fc0091a44cf9a0abcce64a30b31277c",
+      "method": "standing-approval",
+      "approvedBy": "Tomer Gal (CTO)",
+      "approval": "approved by Tomer Gal (CTO) — standing approval, 2026-10-16",
+      "recordedAt": "2026-11-20T05:18:13Z",
+      "decision": "docs/seo/decision-log/2026-10-16-tomer-authorship-standing-approval.md"
+    },
+    {
+      "route": "/blog/form-100-explained",
+      "revision": "1e4a7cd9dc9793c182de35d122e434d4015e2921e4b5e5b377c7ac191045b287",
+      "method": "standing-approval",
+      "approvedBy": "Tomer Gal (CTO)",
+      "approval": "approved by Tomer Gal (CTO) — standing approval, 2026-10-16",
+      "recordedAt": "2026-11-20T05:18:13Z",
+      "decision": "docs/seo/decision-log/2026-10-16-tomer-authorship-standing-approval.md"
+    },
+    {
+      "route": "/blog/form-1514-explained",
+      "revision": "9bf685ea5a2c3b1d33d96617c21c955cc1f70df32da557f5c50e457a4629da86",
+      "method": "standing-approval",
+      "approvedBy": "Tomer Gal (CTO)",
+      "approval": "approved by Tomer Gal (CTO) — standing approval, 2026-10-16",
+      "recordedAt": "2026-11-20T05:18:13Z",
+      "decision": "docs/seo/decision-log/2026-10-16-tomer-authorship-standing-approval.md"
+    },
+    {
+      "route": "/blog/rsvp-form-guide",
+      "revision": "43f5a48a63f2f3126383e9fe6491212938c2ff08e4d41014a203d1d32c26f6fe",
+      "method": "standing-approval",
+      "approvedBy": "Tomer Gal (CTO)",
+      "approval": "approved by Tomer Gal (CTO) — standing approval, 2026-10-16",
+      "recordedAt": "2026-11-20T05:18:13Z",
+      "decision": "docs/seo/decision-log/2026-10-16-tomer-authorship-standing-approval.md"
+    },
+    {
+      "route": "/blog/anonymous-survey-guide",
+      "revision": "96c0731b68cd76501583db67cbb4d9714d2197746a215de2211c6a449dabe5cf",
+      "method": "standing-approval",
+      "approvedBy": "Tomer Gal (CTO)",
+      "approval": "approved by Tomer Gal (CTO) — standing approval, 2026-10-16",
+      "recordedAt": "2026-11-20T05:18:13Z",
+      "decision": "docs/seo/decision-log/2026-10-16-tomer-authorship-standing-approval.md"
+    },
+    {
+      "route": "/blog/lead-form-guide",
+      "revision": "b8fb810879796908ed271d6be76c81ffe367602bba130f47854d9a622b193444",
+      "method": "standing-approval",
+      "approvedBy": "Tomer Gal (CTO)",
+      "approval": "approved by Tomer Gal (CTO) — standing approval, 2026-10-16",
+      "recordedAt": "2026-11-20T15:43:27Z",
+      "decision": "docs/seo/decision-log/2026-10-16-tomer-authorship-standing-approval.md"
+    },
+    {
+      "route": "/blog/customer-satisfaction-survey-guide",
+      "revision": "352f8c6f24508453f2f360cd62374d62c24abe9711395e9cfe41aedb85728324",
+      "method": "standing-approval",
+      "approvedBy": "Tomer Gal (CTO)",
+      "approval": "approved by Tomer Gal (CTO) — standing approval, 2026-10-16",
+      "recordedAt": "2026-11-20T05:18:13Z",
+      "decision": "docs/seo/decision-log/2026-10-16-tomer-authorship-standing-approval.md"
+    },
+    {
+      "route": "/blog/online-registration-form-guide",
+      "revision": "f98db1c89c8c09d8d699259136509e12255117a67c0d634024e9eefa2e3b8ef3",
+      "method": "standing-approval",
+      "approvedBy": "Tomer Gal (CTO)",
+      "approval": "approved by Tomer Gal (CTO) — standing approval, 2026-10-16",
+      "recordedAt": "2026-11-20T05:18:13Z",
+      "decision": "docs/seo/decision-log/2026-10-16-tomer-authorship-standing-approval.md"
+    },
+    {
+      "route": "/blog/free-digital-signature",
+      "revision": "994f21e4c12b7331c9d53f45f1833834193a8e757b3b198d798edbbf93c8fe7d",
+      "method": "standing-approval",
+      "approvedBy": "Tomer Gal (CTO)",
+      "approval": "approved by Tomer Gal (CTO) — standing approval, 2026-10-16",
+      "recordedAt": "2026-11-20T05:18:13Z",
+      "decision": "docs/seo/decision-log/2026-10-16-tomer-authorship-standing-approval.md"
+    },
+    {
+      "route": "/blog/how-to-sign-a-pdf",
+      "revision": "84b14727500bde52d45d1c7c5fc60d39575d2127be2708de2373bad992db7e7f",
+      "method": "standing-approval",
+      "approvedBy": "Tomer Gal (CTO)",
+      "approval": "approved by Tomer Gal (CTO) — standing approval, 2026-10-16",
+      "recordedAt": "2026-11-20T15:43:27Z",
+      "decision": "docs/seo/decision-log/2026-10-16-tomer-authorship-standing-approval.md"
+    },
+    {
+      "route": "/blog/digital-signature-business-use-cases",
+      "revision": "1ba9c47ed00b0baea38714823c4f6d81bef5bf6f241758dde4d2ea327aa0b822",
+      "method": "standing-approval",
+      "approvedBy": "Tomer Gal (CTO)",
+      "approval": "approved by Tomer Gal (CTO) — standing approval, 2026-10-16",
+      "recordedAt": "2026-11-20T05:18:13Z",
+      "decision": "docs/seo/decision-log/2026-10-16-tomer-authorship-standing-approval.md"
+    },
+    {
+      "route": "/blog/mobile-digital-signature",
+      "revision": "ac353264e070a04ee2d810e692a04ef2da82304224002ce8f0540ccf6a532e86",
+      "method": "standing-approval",
+      "approvedBy": "Tomer Gal (CTO)",
+      "approval": "approved by Tomer Gal (CTO) — standing approval, 2026-10-16",
+      "recordedAt": "2026-11-20T05:18:13Z",
+      "decision": "docs/seo/decision-log/2026-10-16-tomer-authorship-standing-approval.md"
+    },
+    {
+      "route": "/blog/approved-vs-regular-digital-signature",
+      "revision": "56eacc5504e7de29ab5e2363d7cfa01f6aa8b1a79b802a0cb632814f7fd0fb3e",
+      "method": "standing-approval",
+      "approvedBy": "Tomer Gal (CTO)",
+      "approval": "approved by Tomer Gal (CTO) — standing approval, 2026-10-16",
+      "recordedAt": "2026-11-20T05:18:13Z",
+      "decision": "docs/seo/decision-log/2026-10-16-tomer-authorship-standing-approval.md"
+    },
+    {
+      "route": "/blog/digital-signature-information-security",
+      "revision": "93637113a5c81ce6774e7aad20393d92c4e267b634769964bb46afc156d89c48",
+      "method": "standing-approval",
+      "approvedBy": "Tomer Gal (CTO)",
+      "approval": "approved by Tomer Gal (CTO) — standing approval, 2026-10-16",
+      "recordedAt": "2026-11-20T05:18:13Z",
+      "decision": "docs/seo/decision-log/2026-10-16-tomer-authorship-standing-approval.md"
+    },
+    {
+      "route": "/blog/digital-signature-complete-guide",
+      "revision": "7035e21d69dfb56e4bead2b1075c7fbd342517ab46aa8f106d571c68f3105b09",
+      "method": "standing-approval",
+      "approvedBy": "Tomer Gal (CTO)",
+      "approval": "approved by Tomer Gal (CTO) — standing approval, 2026-10-16",
+      "recordedAt": "2026-11-20T15:43:27Z",
+      "decision": "docs/seo/decision-log/2026-10-16-tomer-authorship-standing-approval.md"
+    },
+    {
+      "route": "/blog/digital-signature-for-lawyers",
+      "revision": "5d40ed310fd54ae98aef2abc9e8a5bc018f6a5c26d0119f3c5a70ea877fa6085",
+      "method": "standing-approval",
+      "approvedBy": "Tomer Gal (CTO)",
+      "approval": "approved by Tomer Gal (CTO) — standing approval, 2026-10-16",
+      "recordedAt": "2026-11-20T05:18:13Z",
+      "decision": "docs/seo/decision-log/2026-10-16-tomer-authorship-standing-approval.md"
+    },
+    {
+      "route": "/blog/digital-signature-benefits",
+      "revision": "f3e4d2eb7047acc003df72cd3a642cbbb402305968d17d315cbaf6f96ad1d0bc",
+      "method": "standing-approval",
+      "approvedBy": "Tomer Gal (CTO)",
+      "approval": "approved by Tomer Gal (CTO) — standing approval, 2026-10-16",
+      "recordedAt": "2026-11-20T05:18:13Z",
+      "decision": "docs/seo/decision-log/2026-10-16-tomer-authorship-standing-approval.md"
+    },
+    {
+      "route": "/blog/benefits-of-digital-forms",
+      "revision": "430e050d7e57afdac5af31b5ab9463ce427857d43e025ea70fb272090a0434be",
+      "method": "standing-approval",
+      "approvedBy": "Tomer Gal (CTO)",
+      "approval": "approved by Tomer Gal (CTO) — standing approval, 2026-10-16",
+      "recordedAt": "2026-11-20T05:18:13Z",
+      "decision": "docs/seo/decision-log/2026-10-16-tomer-authorship-standing-approval.md"
+    },
+    {
+      "route": "/blog/how-to-sign-in-word",
+      "revision": "4db1ce2f209e8cf878166ca0de02d849134e1cf4a91c6ff85bbc3fd032ff75cd",
+      "method": "standing-approval",
+      "approvedBy": "Tomer Gal (CTO)",
+      "approval": "approved by Tomer Gal (CTO) — standing approval, 2026-10-16",
+      "recordedAt": "2026-11-20T15:43:27Z",
+      "decision": "docs/seo/decision-log/2026-10-16-tomer-authorship-standing-approval.md"
+    },
+    {
+      "route": "/blog/digital-stamp-guide",
+      "revision": "1ba45eff63a31cf98da314bb76cf97e0fce908a169e36cfb1c026018eb7cb41f",
+      "method": "standing-approval",
+      "approvedBy": "Tomer Gal (CTO)",
+      "approval": "approved by Tomer Gal (CTO) — standing approval, 2026-10-16",
+      "recordedAt": "2026-11-20T15:43:27Z",
+      "decision": "docs/seo/decision-log/2026-10-16-tomer-authorship-standing-approval.md"
+    },
+    {
+      "route": "/blog/digital-signature-software-comparison",
+      "revision": "077aa11f223a882bb590e192c206cf4993065c0f67c85604ad3b501bad646bf8",
+      "method": "standing-approval",
+      "approvedBy": "Tomer Gal (CTO)",
+      "approval": "approved by Tomer Gal (CTO) — standing approval, 2026-10-16",
+      "recordedAt": "2026-11-20T15:43:27Z",
+      "decision": "docs/seo/decision-log/2026-10-16-tomer-authorship-standing-approval.md"
+    },
+    {
+      "route": "/blog/rental-agreement-guide",
+      "revision": "e84ed426cb7d934187aad4270f5365ea209aed1b3c672882ef5b1e2b913b96eb",
+      "method": "standing-approval",
+      "approvedBy": "Tomer Gal (CTO)",
+      "approval": "approved by Tomer Gal (CTO) — standing approval, 2026-10-16",
+      "recordedAt": "2026-11-20T05:18:13Z",
+      "decision": "docs/seo/decision-log/2026-10-16-tomer-authorship-standing-approval.md"
+    },
+    {
+      "route": "/blog/how-to-create-a-form",
+      "revision": "50a4c789a4907b6936518b67ab7b198b3514527ff150b7bda61bd0b22348cb8c",
+      "method": "standing-approval",
+      "approvedBy": "Tomer Gal (CTO)",
+      "approval": "approved by Tomer Gal (CTO) — standing approval, 2026-10-16",
+      "recordedAt": "2026-11-20T15:43:27Z",
+      "decision": "docs/seo/decision-log/2026-10-16-tomer-authorship-standing-approval.md"
+    },
+    {
+      "route": "/blog/form-1500-explained",
+      "revision": "f13defdefa6969dadbdbf1d823196bf6fe3b85b2745bf70e5289031e70843933",
+      "method": "standing-approval",
+      "approvedBy": "Tomer Gal (CTO)",
+      "approval": "approved by Tomer Gal (CTO) — standing approval, 2026-10-16",
+      "recordedAt": "2026-11-20T05:18:13Z",
+      "decision": "docs/seo/decision-log/2026-10-16-tomer-authorship-standing-approval.md"
+    },
+    {
+      "route": "/blog/open-ended-survey-questions",
+      "revision": "33a2274782ca634bbd5841a40b690f6bc76ebb3dc2c2d93a73e5319dc4b0874b",
+      "method": "standing-approval",
+      "approvedBy": "Tomer Gal (CTO)",
+      "approval": "approved by Tomer Gal (CTO) — standing approval, 2026-10-16",
+      "recordedAt": "2026-11-20T05:18:13Z",
+      "decision": "docs/seo/decision-log/2026-10-16-tomer-authorship-standing-approval.md"
+    },
+    {
+      "route": "/blog/employee-satisfaction-survey-guide",
+      "revision": "eba47e9ba1470c8d1f2f71a70a2fefc9b073bceb246d30b4a14b1ea7c2d8d0d8",
+      "method": "standing-approval",
+      "approvedBy": "Tomer Gal (CTO)",
+      "approval": "approved by Tomer Gal (CTO) — standing approval, 2026-10-16",
+      "recordedAt": "2026-11-20T05:18:13Z",
+      "decision": "docs/seo/decision-log/2026-10-16-tomer-authorship-standing-approval.md"
+    },
+    {
+      "route": "/blog/rental-guarantor-guide",
+      "revision": "2b57200f2b56f465ab8ede5a303aa61c84f74a2309b83b350bc1500af8abc87e",
+      "method": "standing-approval",
+      "approvedBy": "Tomer Gal (CTO)",
+      "approval": "approved by Tomer Gal (CTO) — standing approval, 2026-10-16",
+      "recordedAt": "2026-11-20T05:18:13Z",
+      "decision": "docs/seo/decision-log/2026-10-16-tomer-authorship-standing-approval.md"
+    },
+    {
+      "route": "/blog/freelancer-vs-employee-contract",
+      "revision": "f92a37d1613e176bd360ca103ba2e7e847bd1c5ca0c64e2f6821e4521af53fd2",
+      "method": "standing-approval",
+      "approvedBy": "Tomer Gal (CTO)",
+      "approval": "approved by Tomer Gal (CTO) — standing approval, 2026-10-16",
+      "recordedAt": "2026-11-20T05:18:13Z",
+      "decision": "docs/seo/decision-log/2026-10-16-tomer-authorship-standing-approval.md"
+    },
+    {
+      "route": "/blog/digital-signature-pricing-israel",
+      "revision": "838cbf27504ed33cdfc5fc0faf595942f9a01de03aa76212aed0f17e71596517",
+      "method": "standing-approval",
+      "approvedBy": "Tomer Gal (CTO)",
+      "approval": "approved by Tomer Gal (CTO) — standing approval, 2026-10-16",
+      "recordedAt": "2026-11-20T15:43:27Z",
+      "decision": "docs/seo/decision-log/2026-10-16-tomer-authorship-standing-approval.md"
+    },
+    {
+      "route": "/blog/digital-signature-hidden-costs",
+      "revision": "40001b53b52d5f5c84b649f70ccbd12451303bf40bacbbd26b1da405d5f0e653",
+      "method": "standing-approval",
+      "approvedBy": "Tomer Gal (CTO)",
+      "approval": "approved by Tomer Gal (CTO) — standing approval, 2026-10-16",
+      "recordedAt": "2026-11-20T05:18:13Z",
+      "decision": "docs/seo/decision-log/2026-10-16-tomer-authorship-standing-approval.md"
+    },
+    {
+      "route": "/blog/digital-signature-software-israel",
+      "revision": "e84e5b930b65fdb1aac12a00c36d938dc24390fd96a8a3567f769edcc1069aac",
+      "method": "standing-approval",
+      "approvedBy": "Tomer Gal (CTO)",
+      "approval": "approved by Tomer Gal (CTO) — standing approval, 2026-10-16",
+      "recordedAt": "2026-11-20T05:18:13Z",
+      "decision": "docs/seo/decision-log/2026-10-16-tomer-authorship-standing-approval.md"
+    },
+    {
+      "route": "/blog/switch-to-formy",
+      "revision": "ef015a264d9da768063e898f72ac1eb193dfdc8ebfbe863e72b3a6e31a0101db",
+      "method": "standing-approval",
+      "approvedBy": "Tomer Gal (CTO)",
+      "approval": "approved by Tomer Gal (CTO) — standing approval, 2026-10-16",
+      "recordedAt": "2026-11-20T15:43:27Z",
+      "decision": "docs/seo/decision-log/2026-10-16-tomer-authorship-standing-approval.md"
+    },
+    {
+      "route": "/blog/make-vs-zapier-vs-n8n",
+      "revision": "2fa1c44e115e9b24bd3fe417eb46b3a04a15fc205dd8486d786af0376a6407e7",
+      "method": "standing-approval",
+      "approvedBy": "Tomer Gal (CTO)",
+      "approval": "approved by Tomer Gal (CTO) — standing approval, 2026-10-16",
+      "recordedAt": "2026-11-20T05:18:13Z",
+      "decision": "docs/seo/decision-log/2026-10-16-tomer-authorship-standing-approval.md"
+    },
+    {
+      "route": "/blog/bulk-update-pdf-word-forms",
+      "revision": "42ad709e985188fa608bb54ecfe94664301918dc218162446de6936ea312833c",
+      "method": "standing-approval",
+      "approvedBy": "Tomer Gal (CTO)",
+      "approval": "approved by Tomer Gal (CTO) — standing approval, 2026-10-16",
+      "recordedAt": "2026-11-20T15:43:27Z",
+      "decision": "docs/seo/decision-log/2026-10-16-tomer-authorship-standing-approval.md"
+    }
+  ]
+}

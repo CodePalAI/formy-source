@@ -1,0 +1,33 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/features/morning-integration",
+    "cover": false,
+    "entry": {
+      "kicker": "חיבור למורנינג",
+      "headline": "מסמך במורנינג מכל תגובה שעומדת בתנאים",
+      "visual": {
+        "shot": "/img/product/feature-morning-integration-he.jpg",
+        "alt": "חלון ההגדרות של מורנינג ב-Formy, שבו בוחרים את סוג המסמך ואת הגדרת המע״מ",
+        "crop": [
+          374,
+          24,
+          806,
+          425
+        ]
+      }
+    },
+    "names": []
+  },
+  "drawn": {
+    "kicker": "חיבור למורנינג",
+    "headline": "מסמך במורנינג מכל תגובה שעומדת בתנאים"
+  },
+  "lines": {
+    "headline": [
+      "מסמך במורנינג",
+      "מכל תגובה",
+      "שעומדת בתנאים"
+    ]
+  }
+}

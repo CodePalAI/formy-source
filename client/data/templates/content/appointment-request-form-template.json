@@ -1,0 +1,201 @@
+{
+  "schema": 1,
+  "he": {
+    "name": "תבנית לטופס בקשת תור",
+    "short_description": "אפשרו ללקוחות לבקש תור, לבחור מועד מועדף ולפרט את סיבת הפנייה בטופס שמקצר תיאום, מפחית טלפונים חוזרים ומשפר את חוויית השירות.",
+    "seo_title": "טופס בקשת תור דיגיטלי בעברית - תבנית מוכנה",
+    "seo_description": "צרו טופס בקשת תור בעברית לאיסוף פרטי לקוח, מועד מועדף וסיבת פנייה. תבנית בעברית מוכנה לקליניקות, יועצים ונותני שירות.",
+    "description": "<h1>טופס בקשת תור</h1><p>תבנית זו מיועדת לעסקים, קליניקות, מרפאות, מטפלים, יועצים וצוותי שירות שרוצים לקבל בקשות לתיאום תור בצורה מסודרת, מהירה וברורה. במקום לאסוף פרטים דרך שיחות, הודעות או מיילים חלקיים, הטופס מרכז במקום אחד את פרטי הקשר, המועד המועדף, סיבת הפנייה והערות נוספות שיכולות לעזור לכם לחזור ללקוח מוכנים יותר.</p><h2>מתי ולמה להשתמש בתבנית</h2><p>כדאי להשתמש בתבנית הזו כשאתם רוצים לאפשר ללקוחות לבקש תור דרך האתר, עמוד נחיתה או קישור ישיר, בלי להעמיס על הצוות בתיאומים ידניים. טופס בקשת תור דיגיטלי עוזר לצמצם חוסרים במידע, לקצר את הזמן בין הפנייה הראשונה לבין יצירת הקשר, ולשפר את חוויית השירות כבר מהרגע הראשון.</p><h2>למי התבנית מתאימה</h2><p>התבנית מתאימה למרפאות, קליניקות, מטפלים, יועצים, מרכזי שירות, נותני שירות מקצועיים וכל עסק שפועל על בסיס פגישות או חלונות זמן קבועים. היא שימושית במיוחד כשצריך לקבל מראש מידע בסיסי על מטרת הפנייה, להציע חזרה מסודרת ללקוח ולבנות תהליך תיאום שנראה מקצועי גם במובייל וגם בדסקטופ.</p><h2>למה כדאי לבנות את הטופס הזה ב-Formy</h2><p>עם Formy אפשר להעתיק את התבנית בתוך דקות, להתאים את השדות, הניסוח, המיתוג והעברית לתהליך העבודה שלכם, ולפרסם טופס בקשת תור בעברית שנראה אמין, נוח למילוי ומוכן להמשך טיפול. כך אתם עולים לאוויר מהר יותר, אוספים פניות איכותיות יותר ומחברים כל בקשה להתראות, לאוטומציות ולהמשך תיאום בלי להתחיל מאפס.</p>",
+    "questions": [
+      {
+        "question": "מתי כדאי להשתמש בטופס בקשת תור דיגיטלי?",
+        "answer": "כדאי להשתמש בו כשאתם רוצים לאפשר ללקוחות להשאיר בקשת תור בכל שעה, בלי להסתמך על שיחות טלפון או הודעות ידניות. הטופס מתאים במיוחד לעסקים שמנהלים יומן פגישות, קבלת קהל, ייעוצים או שירותים שדורשים תיאום מוקדם ורוצים לקבל כל פנייה בפורמט אחיד וברור."
+      },
+      {
+        "question": "אילו פרטים התבנית אוספת?",
+        "answer": "התבנית אוספת שם מלא, כתובת אימייל, מספר טלפון, תאריך ושעה מועדפים, סיבת הפנייה ופרטים נוספים לפי הצורך. השילוב הזה עוזר לכם להבין במה מדובר כבר בשלב הראשון, לחזור ללקוח עם הקשר מתאים, ולצמצם הודעות השלמה מיותרות."
+      },
+      {
+        "question": "למי התבנית מתאימה במיוחד?",
+        "answer": "התבנית מתאימה למרפאות, קליניקות, מטפלים, יועצים, מרכזי שירות, מאמנים, נציגי שירות וכל עסק שמנהל תורים או פגישות. אפשר להתאים אותה בקלות גם לעסקים קטנים וגם לצוותים גדולים שרוצים תהליך תיאום ברור, מקצועי ויעיל יותר."
+      },
+      {
+        "question": "איך הטופס הזה משפר את תהליך התיאום?",
+        "answer": "הטופס מרכז מראש את כל המידע הבסיסי שנדרש כדי לטפל בפנייה: מי הלקוח, מתי נוח לו, ולמה הוא צריך את התור. כך קל יותר לתעדף פניות, לחזור עם חלופה מתאימה אם צריך, וליצור חוויית שירות מסודרת שמקטינה בלבול ומקצרת את זמן התגובה."
+      },
+      {
+        "question": "למה כדאי להשתמש ב-Formy כדי לבנות טופס בקשת תור?",
+        "answer": "Formy מאפשרת לקחת תבנית מוכנה, להתאים אותה במהירות למיתוג ולתהליך התיאום שלכם, ולפרסם טופס בלי להתחיל מאפס. כך אפשר להשיק מהר יותר עמוד שנראה מקצועי, לאסוף בקשות איכותיות יותר, ולחבר כל פנייה להמשך טיפול, להתראות או לאוטומציות."
+      }
+    ],
+    "structure": {
+      "layout_rtl": true,
+      "title": "טופס בקשת תור",
+      "description": "<p>מלאו את הפרטים הבאים כדי שנוכל לחזור אליכם ולתאם מועד שמתאים לכם.</p>",
+      "submit_button_text": "שליחת בקשת התור",
+      "re_fill_button_text": "שליחת בקשה נוספת",
+      "submitted_text": "<p>תודה, בקשת התור נשלחה בהצלחה. נחזור אליכם בהקדם עם אישור או עם הצעה למועד מתאים.</p>",
+      "properties": [
+        {
+          "name": "כותרת הטופס",
+          "content": "<h1>טופס בקשת תור</h1><p>השאירו פרטים, בחרו מועד מועדף וספרו בקצרה מה מטרת הפנייה כדי שנוכל לתאם אתכם במהירות.</p>"
+        },
+        {
+          "name": "שם מלא",
+          "placeholder": "למשל: יעל כהן"
+        },
+        {
+          "name": "כתובת אימייל",
+          "help": "נשלח לכתובת הזו אישור, עדכון או המשך תיאום לפי הצורך.",
+          "placeholder": "yael@example.com"
+        },
+        {
+          "name": "מספר טלפון",
+          "help": "נשתמש במספר הזה רק אם נצטרך ליצור קשר לגבי התיאום.",
+          "placeholder": "050-123-4567"
+        },
+        {
+          "name": "תאריך ושעה מועדפים",
+          "help": "בחרו את המועד שנוח לכם, ואנחנו ננסה להתאים אליו את התיאום."
+        },
+        {
+          "name": "סיבת הפנייה",
+          "placeholder": "למשל: פגישת ייעוץ ראשונית"
+        },
+        {
+          "name": "פרטים נוספים",
+          "placeholder": "אם יש רקע שחשוב שנכיר, אילוצי זמן או בקשות מיוחדות, כתבו כאן"
+        }
+      ]
+    }
+  },
+  "fallback": {
+    "id": "fallback-appointment-request-form-template",
+    "slug": "appointment-request-form-template",
+    "name": "Appointment Request Form Template",
+    "short_description": "Effortlessly schedule appointments with our user-friendly Appointment Request Form.",
+    "description": "<h2>Appointment Request Form</h2><p>This form template allows users to request appointments.</p><h2>Why and when to use this form</h2><p>Use this form when you want to allow users to easily schedule appointments with your organization. It can be used for various purposes such as booking consultations, meetings, or services.</p><h2>Target audience and benefits</h2><p>This form is suitable for businesses, organizations, or professionals who provide appointment-based services. By using this form, you can streamline the appointment booking process, save time, and improve overall customer satisfaction.</p><h2>Formy - The best tool to build this form</h2><p>Formy is the perfect tool for building this appointment request form. With Formy, you can easily duplicate this template in just a few seconds, saving you time and effort. Additionally, Formy offers seamless integration with other tools through our webhook integration, allowing you to automate workflows and enhance productivity.</p>",
+    "image_url": "/img/templates/photo-1553877522-43269d4ea984.jpg",
+    "cover_image_url": null,
+    "types": [
+      "appointment_forms",
+      "request_forms",
+      "contact_forms"
+    ],
+    "industries": [
+      "healthcare_forms",
+      "customer_service_forms",
+      "salon_forms",
+      "veterinary_service_forms"
+    ],
+    "related_templates": [
+      "customer-information-update-form-template",
+      "customer-support-and-inquiry-form-template",
+      "personal-data-deletion-request-form-template",
+      "parent-teacher-conference-request-form-template",
+      "library-book-request-form-template",
+      "tutoring-request-form-template",
+      "patient-registration-form-template",
+      "prescription-refill-request-form-template"
+    ],
+    "questions": [
+      {
+        "question": "מתי כדאי להשתמש בטופס בקשת פגישה?",
+        "answer": "כדאי להשתמש בו כאשר לקוחות, מטופלים, מועמדים או ספקים צריכים לבקש מועד לפגישה, ייעוץ, שירות או שיחה. הטופס מתאים לעסקים וארגונים בישראל שרוצים לצמצם שיחות תיאום ולאסוף מראש את פרטי הבקשה."
+      },
+      {
+        "question": "למה טופס בקשת פגישה משפר את תהליך התיאום?",
+        "answer": "הטופס מאפשר לקבל מראש שם, פרטי קשר, סוג הפגישה, מועד מועדף והערות חשובות. כך הצוות יכול לחזור עם אפשרויות רלוונטיות יותר, לצמצם הלוך ושוב ולתת חוויית שירות מסודרת."
+      },
+      {
+        "question": "למי התבנית הזו מתאימה במיוחד?",
+        "answer": "התבנית מתאימה לקליניקות, יועצים, משרדי שירות, מוסדות חינוך, חברות B2B, צוותי מכירות וכל מי שמנהל פגישות לפי תיאום מראש. היא טובה במיוחד כאשר רוצים לאפשר בקשה נוחה מהמובייל."
+      },
+      {
+        "question": "אילו פרטים כדאי לכלול בבקשת פגישה?",
+        "answer": "כדאי לכלול שם מלא, אימייל, טלפון, סוג השירות או הפגישה, תאריך ושעה מועדפים, מיקום או העדפת אונליין, ושדה פתוח להסבר קצר. המידע הזה עוזר לתעדף ולתאם פגישה שמתאימה לשני הצדדים."
+      },
+      {
+        "question": "למה כדאי לבנות טופס בקשת פגישה ב-Formy?",
+        "answer": "Formy מאפשרת להקים טופס פגישה בעברית, להתאים את השדות לתהליך השירות שלכם ולשתף קישור באתר, במייל או בוואטסאפ. כך אפשר לקבל בקשות מסודרות ולחסוך זמן תיאום בלי פיתוח מורכב."
+      }
+    ],
+    "structure": {
+      "color": "#64748b",
+      "title": "Appointment Request Form",
+      "properties": [
+        {
+          "id": "de263b67-66d0-47ff-a8f5-028a173ca04e",
+          "name": "Title",
+          "type": "nf-text",
+          "align": "left",
+          "content": "<h1>Appointment Request Form</h1>"
+        },
+        {
+          "id": "52eba225-4e0d-4070-97c2-58c012c608b9",
+          "help": null,
+          "name": "Full Name",
+          "type": "text",
+          "hidden": false,
+          "required": true,
+          "placeholder": "John Doe"
+        },
+        {
+          "id": "6dab6298-ee51-457b-b4f0-7de7df97e386",
+          "help": "We will contact you at this email address.",
+          "name": "Email",
+          "type": "email",
+          "hidden": false,
+          "required": true,
+          "placeholder": "john@example.com"
+        },
+        {
+          "id": "d9367bcd-e589-487e-b858-1c1fd61446cd",
+          "help": "Please provide your phone number.",
+          "name": "Phone Number",
+          "type": "phone_number",
+          "hidden": false,
+          "required": true,
+          "placeholder": "123-456-7890"
+        },
+        {
+          "id": "514edb5f-0b0c-4508-a954-04b80e8354d8",
+          "help": null,
+          "name": "Date and Time",
+          "type": "date",
+          "hidden": false,
+          "required": true,
+          "placeholder": null
+        },
+        {
+          "id": "61ce55cc-bd70-482d-ba33-c07efe91a854",
+          "help": null,
+          "name": "Reason for Appointment",
+          "type": "text",
+          "hidden": false,
+          "required": true,
+          "placeholder": null
+        },
+        {
+          "id": "fa845fb6-5772-4b90-ae30-559521621b35",
+          "help": null,
+          "name": "Additional Comments",
+          "type": "text",
+          "hidden": false,
+          "required": false,
+          "multi_lines": true,
+          "placeholder": null,
+          "max_char_limit": "2000"
+        }
+      ],
+      "description": "<p>Please fill out the form below to request an appointment.</p>",
+      "re_fillable": false,
+      "use_captcha": false,
+      "redirect_url": null,
+      "submitted_text": "<p>Thank you for requesting an appointment. We will get back to you shortly.</p>",
+      "uppercase_labels": false,
+      "submit_button_text": "Submit"
+    }
+  },
+  "local_order": 85
+}

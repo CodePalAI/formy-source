@@ -1,0 +1,32 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/features/conversion-tracking",
+    "cover": false,
+    "entry": {
+      "kicker": "מעקב המרות",
+      "headline": "קוד המעקב נטען רק אחרי שהממלא מאשר",
+      "visual": {
+        "shot": "/img/product/help-analytics-settings-he.jpg",
+        "alt": "בחירת כלי המדידה של הטופס, עם Google Analytics נבחר ומזהה המדידה שלו",
+        "crop": [
+          420,
+          100,
+          500,
+          440
+        ]
+      }
+    },
+    "names": []
+  },
+  "drawn": {
+    "kicker": "מעקב המרות",
+    "headline": "קוד המעקב נטען רק אחרי שהממלא מאשר"
+  },
+  "lines": {
+    "headline": [
+      "קוד המעקב נטען",
+      "רק אחרי שהממלא מאשר"
+    ]
+  }
+}

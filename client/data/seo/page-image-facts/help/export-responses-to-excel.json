@@ -1,0 +1,32 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/help/export-responses-to-excel",
+    "cover": false,
+    "entry": {
+      "kicker": "מרכז העזרה",
+      "headline": "איך מייצאים תשובות לאקסל",
+      "visual": {
+        "shot": "/img/product/repeatable-items-export-rows-he.jpg",
+        "alt": "החלון ייצוא תגובות, עם סוג הקובץ גיליון Excel מסומן ולצדו CSV, JSON ו-PDF",
+        "crop": [
+          0,
+          0,
+          960,
+          625
+        ]
+      }
+    },
+    "names": []
+  },
+  "drawn": {
+    "kicker": "מרכז העזרה",
+    "headline": "איך מייצאים תשובות לאקסל"
+  },
+  "lines": {
+    "headline": [
+      "איך מייצאים",
+      "תשובות לאקסל"
+    ]
+  }
+}

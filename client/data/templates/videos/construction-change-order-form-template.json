@@ -1,0 +1,97 @@
+{
+  "schema": 1,
+  "slug": "construction-change-order-form-template",
+  "version": "683ce2bf",
+  "recordedAt": "2026-10-19T18:54:27.739Z",
+  "uploadDate": "2026-10-16",
+  "title": "הוראת שינוי לפרויקט בנייה ושיפוץ: עלות, לוח זמנים והחלטת הלקוח",
+  "description": "סרטון קצר על תבנית הוראת שינוי של Formy: רשומה נפרדת לכל שינוי בעבודה שכבר סוכמה, עם הסיכום המקורי, ההשפעה על העלות ועל לוח הזמנים, תמונה מהשטח (ממסלול Lite) והחלטת הלקוח.",
+  "duration": 46.2,
+  "width": 1280,
+  "height": 720,
+  "media": {
+    "video": "construction-change-order-form-template.683ce2bf.mp4",
+    "poster": {
+      "jpg": "construction-change-order-form-template.683ce2bf.jpg",
+      "webp": "construction-change-order-form-template.683ce2bf.webp",
+      "avif": "construction-change-order-form-template.683ce2bf.avif"
+    },
+    "captions": "construction-change-order-form-template.683ce2bf.he.vtt",
+    "bytes": {
+      "video": 4420811,
+      "jpg": 72491,
+      "webp": 29646,
+      "avif": 20725,
+      "captions": 913
+    }
+  },
+  "portrait": null,
+  "chapters": [
+    {
+      "start": 0,
+      "title": "מה זו הוראת שינוי"
+    },
+    {
+      "start": 14.57,
+      "title": "מתעדים שינוי בשטח"
+    },
+    {
+      "start": 32.4,
+      "title": "מה מקבלים"
+    }
+  ],
+  "cues": [
+    {
+      "start": 1.67,
+      "end": 6.87,
+      "text": "לקבלנים: הוראת שינוי היא רשומה נפרדת לכל שינוי בעבודה שכבר סוכמה."
+    },
+    {
+      "start": 7.37,
+      "end": 13.3,
+      "text": "בפנים: מה סוכם ומה משתנה, העלות, הזמנים והחלטת הלקוח."
+    },
+    {
+      "start": 15.03,
+      "end": 19.57,
+      "text": "בשטח ממלאים מהנייד: מה התגלה, ומה מוצע לעשות."
+    },
+    {
+      "start": 20.07,
+      "end": 24.23,
+      "text": "מסמנים תוספת עלות וסכום, וכמה ימי עבודה זה מוסיף."
+    },
+    {
+      "start": 24.73,
+      "end": 27.53,
+      "text": "ומצרפים תמונה של מה שנמצא בקיר."
+    },
+    {
+      "start": 28.37,
+      "end": 32.07,
+      "text": "ורושמים את החלטת הלקוח, ושומרים."
+    },
+    {
+      "start": 32.87,
+      "end": 36.93,
+      "text": "אצלכם, כל השינויים בטבלה אחת, עם ההחלטות."
+    },
+    {
+      "start": 37.43,
+      "end": 41.23,
+      "text": "ואפשר להוריד כל הוראה כ־PDF, עם התמונה."
+    }
+  ],
+  "placement": "after-preview",
+  "youtubeId": "6BniRJW-Ero",
+  "placements": [
+    {
+      "where": "/templates/construction-change-order-form-template (own page, TemplateVideo, placement after-preview)",
+      "status": "added",
+      "format": "16:9",
+      "owner": "worker (client/data/templates/videos/construction-change-order-form-template.json) + central TemplateVideo",
+      "reason": "Primary and only home (VOLUME MODE: no placements beyond the template page): right after the live preview, where a contractor deciding on this change order sees one filled on a phone on site, the changes table with the client decisions and the PDF with the site photo."
+    }
+  ],
+  "screenOnly": true
+}

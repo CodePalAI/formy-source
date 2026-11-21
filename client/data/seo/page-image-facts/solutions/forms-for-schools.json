@@ -1,0 +1,45 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/solutions/forms-for-schools",
+    "cover": false,
+    "entry": {
+      "kicker": "בתי ספר",
+      "headline": "רישום תלמידים, אישורי הורים ודיווחי היעדרות",
+      "visual": {
+        "phones": [
+          "/templates/student-enrollment-application-form-template",
+          "/templates/field-trip-permission-slip-form-template",
+          "/templates/student-absence-reporting-form-template"
+        ]
+      },
+      "hero": {
+        "phones": [
+          "/templates/student-enrollment-application-form-template",
+          "/templates/field-trip-permission-slip-form-template",
+          "/templates/student-absence-reporting-form-template"
+        ]
+      }
+    },
+    "names": [
+      "טופס הרשמה ללימודים",
+      "טופס אישור הורים לטיול",
+      "טופס דיווח היעדרות תלמידים"
+    ],
+    "heroNames": [
+      "טופס הרשמה ללימודים",
+      "טופס אישור הורים לטיול",
+      "טופס דיווח היעדרות תלמידים"
+    ]
+  },
+  "drawn": {
+    "kicker": "בתי ספר",
+    "headline": "רישום תלמידים, אישורי הורים ודיווחי היעדרות"
+  },
+  "lines": {
+    "headline": [
+      "רישום תלמידים, אישורי",
+      "הורים ודיווחי היעדרות"
+    ]
+  }
+}

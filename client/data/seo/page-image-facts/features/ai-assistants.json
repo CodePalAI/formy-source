@@ -1,0 +1,26 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/features/ai-assistants",
+    "cover": false,
+    "entry": {
+      "kicker": "עוזרי AI",
+      "headline": "חיבור ChatGPT ו-Claude לטפסים ולתגובות",
+      "visual": {
+        "shot": "/img/product/ai-assistants-consent-choice-he.jpg",
+        "alt": "מסך אישור החיבור, שבו בוחרים מה עוזר ה-AI יוכל לראות ובאילו טפסים"
+      }
+    },
+    "names": []
+  },
+  "drawn": {
+    "kicker": "עוזרי AI",
+    "headline": "חיבור ChatGPT ו-Claude לטפסים ולתגובות"
+  },
+  "lines": {
+    "headline": [
+      "חיבור ChatGPT ו-Claude",
+      "לטפסים ולתגובות"
+    ]
+  }
+}
