@@ -1,0 +1,45 @@
+{
+    "key": "lifecycle.form-first-submission",
+    "name": "התשובה הראשונה התקבלה",
+    "description": null,
+    "category": "lifecycle",
+    "trigger_key": "form.first_submission",
+    "body_format": "blocks",
+    "default_locale": "he",
+    "from_name": null,
+    "from_email": null,
+    "reply_to": null,
+    "is_system": true,
+    "content": {
+        "he": {
+            "subject": "התקבלה התגובה הראשונה ב{{ form.title }}",
+            "preheader": "התשובות שמורות בעמוד התגובות של הטופס",
+            "blocks": [
+                {
+                    "type": "heading",
+                    "text": "יש תגובה ראשונה"
+                },
+                {
+                    "type": "paragraph",
+                    "text": "{{ form.title }} קיבל את התגובה הראשונה שלו, והיא מחכה לך בעמוד התגובות של הטופס. מכאן זה בדרך כלל מתגלגל."
+                },
+                {
+                    "type": "button",
+                    "text": "צפייה בתגובות",
+                    "url": "{{ form.submissions_url }}"
+                },
+                {
+                    "type": "paragraph",
+                    "text": "אפשר לקבל כל תגובה חדשה ישר למייל, עם כל התשובות שבה: מפעילים <a href=\"{{ form.integrations_url }}\">התראת אימייל</a> בלשונית אינטגרציות של הטופס."
+                },
+                {
+                    "type": "divider"
+                },
+                {
+                    "type": "paragraph",
+                    "text": "כדי להפסיק לקבל עדכונים מסוג זה אפשר <a href=\"{{ unsubscribe_url }}\">להסיר את הכתובת מהרשימה</a> או <a href=\"{{ preferences_url }}\">לעדכן את העדפות הדיוור</a>."
+                }
+            ]
+        }
+    }
+}

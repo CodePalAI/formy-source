@@ -1,0 +1,34 @@
+{
+    "key": "transactional.subscription-payment-recovered",
+    "name": "התשלום חזר לתקינות",
+    "description": "עוצר את רצף הגבייה. מחליף payment_recovered.",
+    "category": "transactional",
+    "trigger_key": "subscription.payment_recovered",
+    "body_format": "blocks",
+    "default_locale": "he",
+    "from_name": null,
+    "from_email": null,
+    "reply_to": null,
+    "is_system": true,
+    "content": {
+        "he": {
+            "subject": "התשלום ל{{ app.name }} עבר בהצלחה",
+            "preheader": "החשבון פעיל, אין מה לעשות",
+            "blocks": [
+                {
+                    "type": "heading",
+                    "text": "הכול מסודר"
+                },
+                {
+                    "type": "paragraph",
+                    "text": "שלום {{ user.first_name }}, החיוב עבור {{ subscription.plan }} עבר והחשבון פעיל כרגיל."
+                },
+                {
+                    "type": "button",
+                    "text": "ניהול המנוי",
+                    "url": "{{ subscription.update_url }}"
+                }
+            ]
+        }
+    }
+}

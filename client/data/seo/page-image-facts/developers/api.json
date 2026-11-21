@@ -1,0 +1,27 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/developers/api",
+    "cover": false,
+    "entry": {
+      "kicker": "Developers",
+      "headline": "Formy REST API: tokens and endpoints",
+      "visual": {
+        "code": "{\n  \"name\": \"Dana Cohen\",\n  \"email\": \"dana@example.com\"\n}",
+        "alt": "the 200 OK answer that names the account a valid token acts for"
+      },
+      "lang": "en"
+    },
+    "names": []
+  },
+  "drawn": {
+    "kicker": "Developers",
+    "headline": "Formy REST API: tokens and endpoints"
+  },
+  "lines": {
+    "headline": [
+      "Formy REST API:",
+      "tokens and endpoints"
+    ]
+  }
+}

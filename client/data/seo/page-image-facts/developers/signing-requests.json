@@ -1,0 +1,27 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/developers/signing-requests",
+    "cover": false,
+    "entry": {
+      "kicker": "Developers",
+      "headline": "Send a filled-in document for signature",
+      "visual": {
+        "code": "{\n  \"id\": 2,\n  \"status\": \"in_progress\",\n  \"form_slug\": \"service-agreement\",\n  \"email\": \"client@example.com\",\n  …\n}",
+        "alt": "the start of the 201 Created response: its ID, signing status, form slug and email"
+      },
+      "lang": "en"
+    },
+    "names": []
+  },
+  "drawn": {
+    "kicker": "Developers",
+    "headline": "Send a filled-in document for signature"
+  },
+  "lines": {
+    "headline": [
+      "Send a filled-in",
+      "document for signature"
+    ]
+  }
+}

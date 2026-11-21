@@ -1,0 +1,32 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/features/file-upload",
+    "cover": false,
+    "entry": {
+      "kicker": "העלאת קבצים",
+      "headline": "מצרפים PDF ותמונות בתוך הטופס",
+      "visual": {
+        "shot": "/img/product/feature-file-upload-he.jpg",
+        "alt": "טופס מסמכים לדוח השנתי, עם שני קבצים שהועלו לשדה טופס 106 ואישורים שנתיים",
+        "crop": [
+          94,
+          0,
+          1014,
+          652
+        ]
+      }
+    },
+    "names": []
+  },
+  "drawn": {
+    "kicker": "העלאת קבצים",
+    "headline": "מצרפים PDF ותמונות בתוך הטופס"
+  },
+  "lines": {
+    "headline": [
+      "מצרפים PDF",
+      "ותמונות בתוך הטופס"
+    ]
+  }
+}

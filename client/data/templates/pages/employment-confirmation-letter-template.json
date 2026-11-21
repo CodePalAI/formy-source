@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "slug": "employment-confirmation-letter-template",
+  "sources": [
+    {
+      "title": "חוק הודעה מוקדמת לפיטורים ולהתפטרות, התשס״א–2001, סעיף 8: אישור לעובד על תקופת עבודתו",
+      "url": "https://he.wikisource.org/wiki/חוק_הודעה_מוקדמת_לפיטורים_ולהתפטרות#סעיף_8",
+      "publisher": "ויקיטקסט",
+      "accessed": "2026-11-12"
+    },
+    {
+      "title": "איך מגישים תביעה? - אבטלה",
+      "url": "https://www.btl.gov.il/benefits/Unemployment/Pages/submit.aspx",
+      "publisher": "הביטוח הלאומי",
+      "accessed": "2026-11-12"
+    },
+    {
+      "title": "בל/1514: אישור המעסיק על תקופת ההעסקה ועל השכר (מהדורה 11.2017)",
+      "url": "https://www.btl.gov.il/%D7%98%D7%A4%D7%A1%D7%99%D7%9D%20%D7%95%D7%90%D7%99%D7%A9%D7%95%D7%A8%D7%99%D7%9D/Documents/t1514.pdf",
+      "publisher": "הביטוח הלאומי",
+      "accessed": "2026-11-12"
+    },
+    {
+      "title": "בל/1500: תביעה לדמי אבטלה (מהדורה 05.2026)",
+      "url": "https://www.btl.gov.il/%D7%98%D7%A4%D7%A1%D7%99%D7%9D%20%D7%95%D7%90%D7%99%D7%A9%D7%95%D7%A8%D7%99%D7%9D/Documents/t1500.pdf",
+      "publisher": "הביטוח הלאומי",
+      "accessed": "2026-11-12"
+    },
+    {
+      "title": "אבטלה - טפסים",
+      "url": "https://www.btl.gov.il/%D7%98%D7%A4%D7%A1%D7%99%D7%9D%20%D7%95%D7%90%D7%99%D7%A9%D7%95%D7%A8%D7%99%D7%9D/forms/unemployment_forms/Pages/default.aspx",
+      "publisher": "הביטוח הלאומי",
+      "accessed": "2026-11-12"
+    }
+  ],
+  "last_reviewed": "2026-11-12"
+}

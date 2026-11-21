@@ -1,0 +1,11 @@
+<svg width="920" height="240" viewBox="0 0 920 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="920" height="240" fill="white"/>
+  <g transform="translate(24 24)">
+    <circle cx="72" cy="72" r="72" fill="#ECFEFF"/>
+    <path d="M40 22H84L112 50V114C112 126.15 102.15 136 90 136H40C27.85 136 18 126.15 18 114V44C18 31.85 27.85 22 40 22Z" fill="white" stroke="#0F766E" stroke-width="8" stroke-linejoin="round"/>
+    <path d="M84 22V42C84 46.42 87.58 50 92 50H112" stroke="#0F766E" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M36 90C47 74 65 74 76 90C87 106 105 106 116 90" stroke="#14B8A6" stroke-width="8" stroke-linecap="round"/>
+  </g>
+  <text x="194" y="108" fill="#0F172A" font-family="'Manrope', 'Avenir Next', 'Segoe UI', sans-serif" font-size="88" font-weight="700" letter-spacing="-2">formy</text>
+  <text x="198" y="148" fill="#64748B" font-family="'Manrope', 'Avenir Next', 'Segoe UI', sans-serif" font-size="24" font-weight="500" letter-spacing="0.3">Clarity in every field</text>
+</svg>

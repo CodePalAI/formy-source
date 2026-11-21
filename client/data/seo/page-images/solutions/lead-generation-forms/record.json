@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "path": "/solutions/lead-generation-forms",
+  "inputs": {
+    "content": "b228014f5543",
+    "renderer": "f1e1d5e72ee9",
+    "fan": "d5c8a019b68c",
+    "hero": "b3d1376bab38"
+  },
+  "card": {
+    "src": "/img/og/solutions/lead-generation-forms.4d0d66697200.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 80862,
+    "sourceType": "composite",
+    "alt": "איסוף לידים והכנה לשיחת המשך. פתרון של Formy, עם שלוש תבניות בטלפון: \"טופס פניית לקוח ובקשת שירות\", \"טופס הרשמה לניוזלטר והעדפות דיוור\" ו\"טופס לידים למכירות\".",
+    "previous": [
+      {
+        "src": "/img/og/solutions/lead-generation-forms.980137275347.jpg",
+        "bytes": 81442,
+        "until": "2027-05-11"
+      },
+      {
+        "src": "/img/og/solutions/lead-generation-forms.1297e38bb1d4.jpg",
+        "bytes": 83467,
+        "until": "2027-05-11"
+      }
+    ]
+  },
+  "figures": [
+    {
+      "id": "hero",
+      "alt": "שלוש תבניות של Formy בטלפון: \"טופס פניית לקוח ובקשת שירות\", \"טופס הרשמה לניוזלטר והעדפות דיוור\" ו\"טופס לידים למכירות\"",
+      "caption": "כך נראות בטלפון התבניות האלה, עוד לפני שתשנו בהן משהו.",
+      "width": 1200,
+      "height": 900,
+      "sourceType": "composite",
+      "files": [
+        {
+          "src": "/img/figures/solutions/lead-generation-forms-hero-800.dc0722743121.avif",
+          "type": "image/avif",
+          "width": 800,
+          "height": 600,
+          "bytes": 24582
+        },
+        {
+          "src": "/img/figures/solutions/lead-generation-forms-hero-800.6571a1666f8f.webp",
+          "type": "image/webp",
+          "width": 800,
+          "height": 600,
+          "bytes": 35134
+        },
+        {
+          "src": "/img/figures/solutions/lead-generation-forms-hero-1200.c74554a9eeab.avif",
+          "type": "image/avif",
+          "width": 1200,
+          "height": 900,
+          "bytes": 39729
+        },
+        {
+          "src": "/img/figures/solutions/lead-generation-forms-hero-1200.3a0d61e638f8.webp",
+          "type": "image/webp",
+          "width": 1200,
+          "height": 900,
+          "bytes": 57898
+        }
+      ]
+    }
+  ]
+}

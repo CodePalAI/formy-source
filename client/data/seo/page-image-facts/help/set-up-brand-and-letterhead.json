@@ -1,0 +1,32 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/help/set-up-brand-and-letterhead",
+    "cover": false,
+    "entry": {
+      "kicker": "מרכז העזרה",
+      "headline": "איך מגדירים מיתוג ונייר מכתבים לכל הטפסים",
+      "visual": {
+        "shot": "/img/product/help-workspace-brand-he.jpg",
+        "alt": "הלוגו והצבע המודגש של עסק לדוגמה בהגדרות המיתוג",
+        "crop": [
+          380,
+          245,
+          640,
+          405
+        ]
+      }
+    },
+    "names": []
+  },
+  "drawn": {
+    "kicker": "מרכז העזרה",
+    "headline": "איך מגדירים מיתוג ונייר מכתבים לכל הטפסים"
+  },
+  "lines": {
+    "headline": [
+      "איך מגדירים מיתוג ונייר",
+      "מכתבים לכל הטפסים"
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/blog/appointment-booking-form-guide",
+    "cover": true,
+    "entry": {
+      "kicker": "זימון תורים",
+      "headline": "טופס קביעת תור דיגיטלי",
+      "visual": {
+        "phone": "/templates/appointment-request-form-template"
+      }
+    },
+    "names": [
+      "טופס בקשת תור"
+    ]
+  },
+  "drawn": {
+    "kicker": "זימון תורים",
+    "headline": "טופס קביעת תור דיגיטלי"
+  },
+  "lines": {
+    "headline": [
+      "טופס קביעת תור דיגיטלי"
+    ]
+  }
+}

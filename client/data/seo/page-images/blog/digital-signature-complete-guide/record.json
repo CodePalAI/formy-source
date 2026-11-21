@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "path": "/blog/digital-signature-complete-guide",
+  "inputs": {
+    "content": "47ec67a683e3",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/blog/digital-signature-complete-guide.c24b91f4cb74.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 65883,
+    "sourceType": "composite",
+    "alt": "איך חותמים על מסמך ומה קובע החוק. מדריך בבלוג של Formy, עם צילום מסך של תוצאת הבדיקה של רשומת חתימה לאישור קבלת ציוד: גיבובי התוכן ויומן הפעולות תואמים.",
+    "previous": [
+      {
+        "src": "/img/og/blog/digital-signature-complete-guide.71a7676a9ba0.jpg",
+        "bytes": 66203,
+        "until": "2027-05-13"
+      }
+    ]
+  },
+  "figures": [
+    {
+      "id": "cover",
+      "alt": "איך חותמים על מסמך ומה קובע החוק. מדריך בבלוג של Formy, עם צילום מסך של תוצאת הבדיקה של רשומת חתימה לאישור קבלת ציוד: גיבובי התוכן ויומן הפעולות תואמים.",
+      "width": 1200,
+      "height": 630,
+      "sourceType": "composite",
+      "files": [
+        {
+          "src": "/img/figures/blog/digital-signature-complete-guide-cover-480.68069ed22520.avif",
+          "type": "image/avif",
+          "width": 480,
+          "height": 252,
+          "bytes": 7356
+        },
+        {
+          "src": "/img/figures/blog/digital-signature-complete-guide-cover-480.5bb37fce70a7.webp",
+          "type": "image/webp",
+          "width": 480,
+          "height": 252,
+          "bytes": 10642
+        },
+        {
+          "src": "/img/figures/blog/digital-signature-complete-guide-cover-800.ead72ad83ac2.avif",
+          "type": "image/avif",
+          "width": 800,
+          "height": 420,
+          "bytes": 13645
+        },
+        {
+          "src": "/img/figures/blog/digital-signature-complete-guide-cover-800.7a913a4e2e8b.webp",
+          "type": "image/webp",
+          "width": 800,
+          "height": 420,
+          "bytes": 20728
+        },
+        {
+          "src": "/img/figures/blog/digital-signature-complete-guide-cover-1200.0ab7d9c05bd0.avif",
+          "type": "image/avif",
+          "width": 1200,
+          "height": 630,
+          "bytes": 20659
+        },
+        {
+          "src": "/img/figures/blog/digital-signature-complete-guide-cover-1200.f41d6a74a9e0.webp",
+          "type": "image/webp",
+          "width": 1200,
+          "height": 630,
+          "bytes": 35594
+        }
+      ]
+    }
+  ]
+}
