@@ -1,0 +1,27 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/blog/lead-form-guide",
+    "cover": true,
+    "entry": {
+      "kicker": "לידים",
+      "headline": "טופס לידים: איך בונים טופס שממיר",
+      "visual": {
+        "phone": "/templates/sales-lead-capture-form-template"
+      }
+    },
+    "names": [
+      "טופס לידים למכירות"
+    ]
+  },
+  "drawn": {
+    "kicker": "לידים",
+    "headline": "טופס לידים: איך בונים טופס שממיר"
+  },
+  "lines": {
+    "headline": [
+      "טופס לידים:",
+      "איך בונים טופס שממיר"
+    ]
+  }
+}

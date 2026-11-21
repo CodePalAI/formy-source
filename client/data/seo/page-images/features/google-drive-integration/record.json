@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/features/google-drive-integration",
+  "inputs": {
+    "content": "c3967afeed65",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/features/google-drive-integration.f9b2e30fd574.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 59844,
+    "sourceType": "composite",
+    "alt": "כל קובץ מהטופס נשמר בתיקייה של הלקוח. יכולת של Formy, עם צילום מסך של חיבור Google Drive עם תיקיית שורש מסמכי לקוחות ומיון לפי שם הלקוח ושנת המס."
+  },
+  "figures": []
+}

@@ -1,0 +1,31 @@
+{
+  "facts": {
+    "name": "אישור איסוף ילד",
+    "government": false,
+    "withShot": true,
+    "form": {
+      "title": null,
+      "formTitle": "אישור איסוף ילד",
+      "labels": [
+        "שם המסגרת או מזהה הקבוצה",
+        "שם הילד",
+        "כיתה או קבוצה",
+        "שם ההורה או האפוטרופוס הממלא",
+        "הקשר שלכם לילד"
+      ],
+      "titleBelowField": false,
+      "introShare": 0.19,
+      "fieldCount": 5,
+      "multiPage": false
+    }
+  },
+  "drawn": {
+    "kicker": "תבנית טופס",
+    "headline": "אישור איסוף ילד"
+  },
+  "lines": {
+    "headline": [
+      "אישור איסוף ילד"
+    ]
+  }
+}

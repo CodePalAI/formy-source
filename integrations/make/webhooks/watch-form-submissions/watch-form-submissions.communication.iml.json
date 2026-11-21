@@ -1,0 +1,30 @@
+{
+    // Formy delivers with a 10-second timeout and does not retry, so the
+    // acknowledgement goes out before anything else happens.
+    "respond": {
+        "type": "json",
+        "status": 200,
+        "body": {
+            "ok": true
+        }
+    },
+
+    // Formy posts one submission per request, already in its final shape:
+    // there is nothing to iterate over and nothing to filter out. Two things
+    // change. The PDF: a form set to send the file itself adds it as
+    // `pdf_base64`, and a scenario wants a file it can hand to the next module,
+    // not a long base64 string, so the string is swapped for a file name and
+    // binary data. Both stay empty when the delivery carried no file; the
+    // signed `pdf_url` passes through unchanged. The payment: Formy sends its
+    // `paid_at` as ISO 8601 text, and the interface types it as a date, so
+    // `parsePayment` (functions/) parses it. It runs inside the spread, through
+    // `withParsedPayment`, because a `payment` key here would not replace the
+    // spread's and would give a delivery without a payment an empty one. This
+    // is done here rather than in the trigger's communication, which has to
+    // stay empty (see there).
+    "output": {
+        "{{...}}": "{{withParsedPayment(omit(body, 'pdf_base64'))}}",
+        "pdf_file_name": "{{if(body.pdf_base64, body.form_slug + '-' + body.submission_id + '.pdf', null)}}",
+        "pdf_file": "{{if(body.pdf_base64, toBinary(body.pdf_base64, 'base64'), null)}}"
+    }
+}

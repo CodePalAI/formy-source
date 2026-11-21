@@ -1,0 +1,172 @@
+---
+title: "ChatGPT directory readiness"
+description: "Whether Formy's MCP server is ready to ship as a public ChatGPT plugin, the gates that remain, and the smallest listing worth submitting once they clear."
+---
+
+Assessed on 2026-10-10 for growth board task #44. The question was whether Formy
+can publish its MCP server as a ChatGPT plugin (formerly "ChatGPT app") so that
+people can create a Hebrew form or send one for signature from inside ChatGPT.
+
+## Verdict
+
+**Not ready for a public listing.** The server is live and technically sound.
+When this was assessed, the job a listing would promise, creating a form, was
+switched off in production, and no hosted assistant had ever completed a
+connection to it. Creating a form came on with generation 1 on 2026-11-12
+(gate 1, below). The remaining gates are owner decisions and real-account
+checks, not missing code.
+
+## What production does today
+
+Checked live on 2026-10-10:
+
+- `https://formy.co.il/mcp` answers an unauthenticated request with the OAuth
+  challenge. Authorization-server metadata advertises PKCE (`S256`), dynamic
+  client registration and client ID metadata documents (CIMD). Protected-resource
+  metadata names the canonical resource.
+- The reviewed client profiles in `infra/terraform/mcp-client-profiles.json`
+  include ChatGPT's published CIMD (`https://chatgpt.com/oauth/client.json`) and
+  its exact callback, and production allows the `https://chatgpt.com` origin.
+  ChatGPT's published document still matches that profile.
+- Every tool has explicit `readOnlyHint`, `destructiveHint`, `idempotentHint` and
+  `openWorldHint` annotations, which the directory requires.
+
+Production configuration and usage, read with
+`infra/prod-readonly/run.sh infra/prod-readonly/snippets/mcp-adoption.php`
+(all-time counts, read-only database session):
+
+| Measure | Value |
+| --- | --- |
+| Operation modules installed | draft authoring, form lifecycle, submission exports, cancellation |
+| Operation admission | enabled |
+| Native entitlement authority generation | `0` (not verified); `1` since the activation on 2026-11-12 |
+| OAuth clients ever registered | 1 (Claude hosted) |
+| ChatGPT clients ever registered | 0 |
+| Connections ever approved | 0 |
+| Authorization requests | 6, all on 2026-09-23, none reached sign-in |
+| Operations ever admitted | 0 |
+
+On 2026-10-10 the native entitlement authority was at generation `0`, so every
+tool that needs native entitlement evidence stayed hidden. Assistants could list
+workspaces and forms, read a form's structure and fields, read and summarize
+submissions, check integrations, and request a submission export that waits for
+approval in Formy. They could not create or edit a draft, unpublish, trash,
+cancel, browse folders or read history.
+
+**Update 2026-11-12.** Production runs generation 1 since the activation, as
+[MCP production operations](/development/mcp-production-operations#production-composition)
+describes. A connection whose consent includes the grants can now also create a
+blank draft (`formy_create_draft`) and edit drafts (`formy_apply_form_changes`),
+never a published form, ask to publish or unpublish a form
+(`formy_change_form_visibility`) or to move forms to the trash
+(`formy_trash_forms`), each of which waits for approval in Formy (see
+[form lifecycle](/development/mcp-form-lifecycle)), browse folders and read a
+form's history. There is still no MCP tool for sending a document for signature.
+
+## Gates
+
+| # | Gate | Owner | Why it blocks a listing |
+| --- | --- | --- | --- |
+| 1 | Roll out native entitlement authority generation 1 through its own qualified release (it changes billing and entitlement write paths app-wide) | Owner | Cleared on 2026-11-12 with the drained activation. Without it the listing could not create a form, its central promise. OpenAI rejects plugins that do not reliably do what they claim, and "trial or demo" plugins. |
+| 2 | Complete one real end-to-end connection from a ChatGPT account (and one from Claude), then run the directory's positive and negative cases against it | Owner | Production smoke checks prove routing, not a host sign-in. Nobody has ever finished one. |
+| 3 | Decide whether a listed plugin may read submission contents | Owner, legal | The guidelines bar processing protected health information and government identifiers. Clinic intake and forms that collect ID numbers are core Formy use cases, so a public listing should start from form building and form metadata, keep submission content behind the separate `data.sensitive.read` grant, or leave it out. |
+| 4 | Cover AI-assistant connections in the privacy policy | Owner, legal | The directory requires a policy that covers the data the plugin handles. `/privacy-policy` covers OpenAI as a processor for Formy's own AI tools, not data a user sends to a third-party assistant through MCP. |
+| 5 | Verify the OpenAI organization (individual or business) and name a support contact | Owner | Required before submission. |
+| 6 | Prepare a dedicated reviewer account with sample data, no MFA, no email codes | Owner | Reviewers must sign in immediately. Formy's normal sign-in works; the account must not have two-factor authentication. |
+| 7 | Serve the domain challenge at `/.well-known/openai-apps-challenge` | Code, after the owner starts a submission | The portal issues a per-submission token that must be served as plain text on the MCP host. Today the path returns 404. |
+| 8 | Record a walkthrough video and write release notes | Owner | Required review material. |
+
+Gates 1 and 2 decide whether the rest is worth doing. Gate 1 cleared on
+2026-11-12, so gate 2 now decides it.
+
+## The connection page made promises production could not keep
+
+`/settings/mcp` told every customer that an assistant could "create forms, edit
+drafts" and suggested "Create a draft workshop registration form…" as a first
+request. With authoring hidden, that request fails. The page now reads a
+`capabilities.draft_authoring` flag from `GET /mcp/connections`, true only when
+the draft-authoring and form-lifecycle modules (which carry draft editing and
+`formy_create_draft`) are installed, admission is enabled and the native
+entitlement authority is verified. Until then it describes reading forms and
+responses and suggests a read request instead. The promise returns by itself when
+gate 1 clears, and gate 1 cleared on 2026-11-12.
+
+The ChatGPT steps on that page followed a flow OpenAI has since changed. They now
+follow OpenAI's current documentation: turn on developer mode under
+**Settings → Apps → Advanced settings**, then **Plugins → + → Add custom MCP
+server**, **Create as a plugin**, and call it with **@** in a chat. OpenAI's help
+center (updated 2026-10-08) limits writing actions to Business, Enterprise and
+Edu workspaces where an admin enables developer mode, and Pro to reading. It no
+longer lists Plus, so the page no longer claims "Plus and above". Gate 2 should
+confirm the clicks in a real account.
+
+**Update 2026-10-16.** OpenAI's help article (now "Connecting custom MCP servers
+in ChatGPT") says the current Plugins experience needs no developer mode: add the
+server from **Plugins → + → Add custom MCP server**, enter it under
+**Connection**, choose OAuth, tick **I understand and want to continue** and
+click **Create as a plugin**. Full MCP is for Business (admins and owners only)
+and Enterprise/Edu; Pro connects for read/fetch only, and the web only. The
+in-product guide now leads with that flow and keeps developer mode as a fallback
+note for accounts still on the older screens. Claude's custom-connector form also
+gained a **Continue** step with an **OAuth client** choice (keep **Use Claude's
+published identity**), which the guide now includes. The customer page
+`/features/ai-assistants` and Anthropic's and OpenAI's help articles carry the
+same steps.
+
+## The smallest listing worth submitting
+
+Once gate 2 clears too (gate 1 cleared on 2026-11-12), list the server as it is,
+without new tools:
+
+1. **Build a form from a description.** `formy_create_draft` creates an
+   unpublished form in a workspace the user granted, and the draft-authoring
+   tools add fields, settings, calculations and logic to it.
+2. **Find and explain my forms.** Workspace and form listing, form structure and
+   field inspection.
+3. **Finish in Formy.** The person reviews the draft in Formy's editor and
+   publishes it there, or approves the assistant's request to publish it in
+   Formy; unpublishing and trashing from the assistant wait for approval in
+   Formy too.
+
+Leave submission contents and exports out of the first listing (gate 3). Do not
+add a signature-sending tool for the listing: build it in the product first, then
+expose it with its own approval preview.
+
+Listing copy must not mention prices, trials or upgrades, compare Formy with other
+products, or append "MCP" or "Plugin" to the name. A first draft:
+
+| Field | English | Hebrew |
+| --- | --- | --- |
+| Name | Formy | Formy |
+| Subtitle | Build Hebrew forms from a description | בונים טפסים בעברית מתוך תיאור |
+| Description | Describe the form you need and Formy builds it as a draft in your workspace: Hebrew fields, required questions, conditional logic and settings. Find your forms, check what each one asks, and open a draft in Formy to review and publish it. Formy accesses only the workspaces and forms you choose when you connect. | תארו את הטופס שאתם צריכים ו-Formy בונה אותו כטיוטה בסביבת העבודה שלכם: שדות בעברית, שאלות חובה, לוגיקה מותנית והגדרות. מוצאים את הטפסים שלכם, בודקים מה כל טופס שואל, ופותחים את הטיוטה ב-Formy כדי לבדוק ולפרסם. Formy ניגש רק לסביבות העבודה ולטפסים שבחרתם בחיבור. |
+| Starter prompts | Create a workshop registration form with name, phone, email and a date choice. · Which forms do I have in Formy? · Which questions in my registration form are required? | צור טופס הרשמה לסדנה עם שם, טלפון, אימייל ובחירת תאריך. · אילו טפסים יש לי ב-Formy? · אילו שאלות בטופס ההרשמה שלי הן חובה? |
+
+The directory currently takes a ZIP with `plugin.json` and `mcp.json` (Agent
+Plugins format). Point `mcp.json` at `https://formy.co.il/mcp` with OAuth and
+CIMD; the reviewed `chatgpt` profile already accepts ChatGPT's CIMD and its
+dynamic-registration fallback. Hosted tool changes are rescanned daily after
+publication, so the listing follows the server without new uploads.
+
+## A faster route inside ChatGPT
+
+Upstream OpnForm lets an assistant create and preview a private form draft
+**without an account**, and asks for OAuth only to save or manage forms. That
+puts the product in front of people before they sign up, which is the step
+ChatGPT visitors already take on Formy's site. It does not depend on gate 1,
+because nothing is written to a customer's workspace until they claim the draft.
+It is filed as its own growth board task.
+
+## Re-measuring
+
+Run `infra/prod-readonly/run.sh infra/prod-readonly/snippets/mcp-adoption.php`
+weekly. Success for this work is the first approved ChatGPT connection, then
+connections used in the last 7 days; the listing itself becomes measurable only
+after gates 1 to 8.
+
+## Sources
+
+- OpenAI, [Upload and submit your plugin](https://developers.openai.com/plugins/deploy/submission) and [Plugin guidelines](https://developers.openai.com/plugins/plugin-guidelines), read 2026-10-10.
+- OpenAI, [Add custom MCP server](https://developers.openai.com/api/docs/guides/custom-mcp-server) and [Connect and test your plugin](https://developers.openai.com/plugins/deploy/connect-chatgpt), read 2026-10-10.
+- OpenAI Help Center, [Developer mode and MCP apps in ChatGPT](https://help.openai.com/en/articles/12584461-developer-mode-and-mcp-apps-in-chatgpt), updated 2026-10-08.
+- OpnForm, [Use OpnForm with AI assistants through MCP](https://docs.opnform.com/integrations/mcp), read 2026-10-10.
