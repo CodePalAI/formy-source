@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "path": "/blog/rsvp-form-guide",
+  "inputs": {
+    "content": "3c68bcc3fe86",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/blog/rsvp-form-guide.b1edee049279.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 62903,
+    "sourceType": "composite",
+    "alt": "טופס אישור הגעה לאירוע. מדריך בבלוג של Formy, עם צילום מסך של התבנית \"טופס אישור הגעה ורישום אורחים לטקס סיום\" בטלפון."
+  },
+  "figures": [
+    {
+      "id": "cover",
+      "alt": "טופס אישור הגעה לאירוע. מדריך בבלוג של Formy, עם צילום מסך של התבנית \"טופס אישור הגעה ורישום אורחים לטקס סיום\" בטלפון.",
+      "width": 1200,
+      "height": 630,
+      "sourceType": "composite",
+      "files": [
+        {
+          "src": "/img/figures/blog/rsvp-form-guide-cover-480.851f7de7d2d7.avif",
+          "type": "image/avif",
+          "width": 480,
+          "height": 252,
+          "bytes": 7473
+        },
+        {
+          "src": "/img/figures/blog/rsvp-form-guide-cover-480.a79532a86d53.webp",
+          "type": "image/webp",
+          "width": 480,
+          "height": 252,
+          "bytes": 11050
+        },
+        {
+          "src": "/img/figures/blog/rsvp-form-guide-cover-800.b6ad2fc5b87d.avif",
+          "type": "image/avif",
+          "width": 800,
+          "height": 420,
+          "bytes": 13143
+        },
+        {
+          "src": "/img/figures/blog/rsvp-form-guide-cover-800.0876a88c0031.webp",
+          "type": "image/webp",
+          "width": 800,
+          "height": 420,
+          "bytes": 20068
+        },
+        {
+          "src": "/img/figures/blog/rsvp-form-guide-cover-1200.4de2eb9b2f93.avif",
+          "type": "image/avif",
+          "width": 1200,
+          "height": 630,
+          "bytes": 17523
+        },
+        {
+          "src": "/img/figures/blog/rsvp-form-guide-cover-1200.c0e896e50f67.webp",
+          "type": "image/webp",
+          "width": 1200,
+          "height": 630,
+          "bytes": 32342
+        }
+      ]
+    }
+  ]
+}

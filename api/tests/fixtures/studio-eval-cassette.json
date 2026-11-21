@@ -1,0 +1,3497 @@
+{
+    "version": 1,
+    "meta": {
+        "model": "gpt-6.1-sol",
+        "suite": "golden",
+        "recorded_at": "2026-10-15T05:30:21+00:00"
+    },
+    "tapes": {
+        "Q1#0": [
+            {
+                "call": "understand",
+                "answer": {
+                    "intent": "question",
+                    "title_he": "שליחת טפסים בפקס",
+                    "search": [
+                        {
+                            "kind": "phrase",
+                            "phrase": "בפקס",
+                            "morphology": "he_prefixes",
+                            "digits_flexible": false
+                        },
+                        {
+                            "kind": "phrase",
+                            "phrase": "באמצעות פקס",
+                            "morphology": "he_prefixes",
+                            "digits_flexible": false
+                        },
+                        {
+                            "kind": "phrase",
+                            "phrase": "לפקס",
+                            "morphology": "he_prefixes",
+                            "digits_flexible": false
+                        },
+                        {
+                            "kind": "phrase",
+                            "phrase": "בפקסימיליה",
+                            "morphology": "he_prefixes",
+                            "digits_flexible": false
+                        }
+                    ],
+                    "query": {
+                        "all": [],
+                        "any": [
+                            {
+                                "phrase": "בפקס",
+                                "morphology": "he_prefixes",
+                                "digits_flexible": false
+                            },
+                            {
+                                "phrase": "באמצעות פקס",
+                                "morphology": "he_prefixes",
+                                "digits_flexible": false
+                            },
+                            {
+                                "phrase": "לפקס",
+                                "morphology": "he_prefixes",
+                                "digits_flexible": false
+                            },
+                            {
+                                "phrase": "בפקסימיליה",
+                                "morphology": "he_prefixes",
+                                "digits_flexible": false
+                            }
+                        ],
+                        "variants_of": null,
+                        "filters": {
+                            "folders": [],
+                            "form_codes": [],
+                            "language": null,
+                            "doc_type": [],
+                            "tagged": null,
+                            "has_old_logo": null,
+                            "version_year_lte": null,
+                            "version_year_gte": null
+                        }
+                    },
+                    "ops": [],
+                    "scope": null,
+                    "clarify": null,
+                    "unsupported": null
+                },
+                "input_tokens": 3035,
+                "output_tokens": 286
+            }
+        ],
+        "Q2#0": [
+            {
+                "call": "understand",
+                "answer": {
+                    "intent": "question",
+                    "title_he": "פקס ללא וואטסאפ",
+                    "search": [
+                        {
+                            "kind": "phrase",
+                            "phrase": "פקס",
+                            "morphology": "he_prefixes",
+                            "digits_flexible": false
+                        },
+                        {
+                            "kind": "phrase",
+                            "phrase": "פקסימיליה",
+                            "morphology": "he_prefixes",
+                            "digits_flexible": false
+                        },
+                        {
+                            "kind": "phrase",
+                            "phrase": "וואטסאפ",
+                            "morphology": "he_prefixes",
+                            "digits_flexible": false
+                        },
+                        {
+                            "kind": "phrase",
+                            "phrase": "ווטסאפ",
+                            "morphology": "he_prefixes",
+                            "digits_flexible": false
+                        },
+                        {
+                            "kind": "phrase",
+                            "phrase": "WhatsApp",
+                            "morphology": "none",
+                            "digits_flexible": false
+                        }
+                    ],
+                    "query": {
+                        "all": [
+                            {
+                                "phrase": null,
+                                "morphology": null,
+                                "digits_flexible": null,
+                                "not": {
+                                    "phrase": "וואטסאפ",
+                                    "morphology": "he_prefixes",
+                                    "digits_flexible": false
+                                }
+                            },
+                            {
+                                "phrase": null,
+                                "morphology": null,
+                                "digits_flexible": null,
+                                "not": {
+                                    "phrase": "ווטסאפ",
+                                    "morphology": "he_prefixes",
+                                    "digits_flexible": false
+                                }
+                            },
+                            {
+                                "phrase": null,
+                                "morphology": null,
+                                "digits_flexible": null,
+                                "not": {
+                                    "phrase": "WhatsApp",
+                                    "morphology": "none",
+                                    "digits_flexible": false
+                                }
+                            }
+                        ],
+                        "any": [
+                            {
+                                "phrase": "פקס",
+                                "morphology": "he_prefixes",
+                                "digits_flexible": false
+                            },
+                            {
+                                "phrase": "פקסימיליה",
+                                "morphology": "he_prefixes",
+                                "digits_flexible": false
+                            }
+                        ],
+                        "variants_of": null,
+                        "filters": {
+                            "folders": [],
+                            "form_codes": [],
+                            "language": null,
+                            "doc_type": [],
+                            "tagged": null,
+                            "has_old_logo": null,
+                            "version_year_lte": null,
+                            "version_year_gte": null
+                        }
+                    },
+                    "ops": [],
+                    "scope": null,
+                    "clarify": null,
+                    "unsupported": null
+                },
+                "input_tokens": 3040,
+                "output_tokens": 413
+            }
+        ],
+        "Q3#0": [
+            {
+                "call": "understand",
+                "answer": {
+                    "intent": "question",
+                    "title_he": "איתור מספר בטפסים",
+                    "search": [
+                        {
+                            "kind": "phrase",
+                            "phrase": "04-8812345",
+                            "morphology": "none",
+                            "digits_flexible": true
+                        }
+                    ],
+                    "query": {
+                        "all": [
+                            {
+                                "phrase": "04-8812345",
+                                "morphology": "none",
+                                "digits_flexible": true,
+                                "not": null
+                            }
+                        ],
+                        "any": [],
+                        "variants_of": null,
+                        "filters": {
+                            "folders": [],
+                            "form_codes": [],
+                            "language": null,
+                            "doc_type": [],
+                            "tagged": null,
+                            "has_old_logo": null,
+                            "version_year_lte": null,
+                            "version_year_gte": null
+                        }
+                    },
+                    "ops": [],
+                    "scope": null,
+                    "clarify": null,
+                    "unsupported": null
+                },
+                "input_tokens": 3038,
+                "output_tokens": 149
+            }
+        ],
+        "Q4#0": [
+            {
+                "call": "understand",
+                "answer": {
+                    "intent": "question",
+                    "title_he": "ניסוחי מספר זהות",
+                    "search": [
+                        {
+                            "kind": "phrase",
+                            "phrase": "מספר זהות",
+                            "morphology": "he_prefixes",
+                            "digits_flexible": false
+                        },
+                        {
+                            "kind": "phrase",
+                            "phrase": "מס' זהות",
+                            "morphology": "he_prefixes",
+                            "digits_flexible": false
+                        },
+                        {
+                            "kind": "phrase",
+                            "phrase": "ת.ז.",
+                            "morphology": "none",
+                            "digits_flexible": false
+                        },
+                        {
+                            "kind": "phrase",
+                            "phrase": "תעודת זהות",
+                            "morphology": "he_prefixes",
+                            "digits_flexible": false
+                        },
+                        {
+                            "kind": "phrase",
+                            "phrase": "מספר תעודת זהות",
+                            "morphology": "he_prefixes",
+                            "digits_flexible": false
+                        },
+                        {
+                            "kind": "phrase",
+                            "phrase": "מס' תעודת זהות",
+                            "morphology": "he_prefixes",
+                            "digits_flexible": false
+                        }
+                    ],
+                    "query": {
+                        "all": [],
+                        "any": [],
+                        "variants_of": [
+                            "מספר זהות",
+                            "מס' זהות",
+                            "ת.ז.",
+                            "תעודת זהות",
+                            "מספר תעודת זהות",
+                            "מס' תעודת זהות"
+                        ],
+                        "filters": {
+                            "folders": [],
+                            "form_codes": [],
+                            "language": null,
+                            "doc_type": [],
+                            "tagged": null,
+                            "has_old_logo": null,
+                            "version_year_lte": null,
+                            "version_year_gte": null
+                        }
+                    },
+                    "ops": [],
+                    "scope": null,
+                    "clarify": null,
+                    "unsupported": null
+                },
+                "input_tokens": 3038,
+                "output_tokens": 290
+            }
+        ],
+        "Q5#0": [
+            {
+                "call": "understand",
+                "answer": {
+                    "intent": "question",
+                    "title_he": "ניסוחים למספר זהות",
+                    "search": [
+                        {
+                            "kind": "phrase",
+                            "phrase": "מספר זהות",
+                            "morphology": "he_prefixes",
+                            "digits_flexible": false
+                        },
+                        {
+                            "kind": "phrase",
+                            "phrase": "מס' זהות",
+                            "morphology": "he_prefixes",
+                            "digits_flexible": false
+                        },
+                        {
+                            "kind": "phrase",
+                            "phrase": "ת.ז.",
+                            "morphology": "he_prefixes",
+                            "digits_flexible": false
+                        },
+                        {
+                            "kind": "phrase",
+                            "phrase": "תעודת זהות",
+                            "morphology": "he_prefixes",
+                            "digits_flexible": false
+                        },
+                        {
+                            "kind": "phrase",
+                            "phrase": "מספר תעודת זהות",
+                            "morphology": "he_prefixes",
+                            "digits_flexible": false
+                        }
+                    ],
+                    "query": {
+                        "all": [],
+                        "any": [],
+                        "variants_of": [
+                            "מספר זהות",
+                            "מס' זהות",
+                            "ת.ז.",
+                            "תעודת זהות",
+                            "מספר תעודת זהות"
+                        ],
+                        "filters": {
+                            "folders": [],
+                            "form_codes": [],
+                            "language": null,
+                            "doc_type": [],
+                            "tagged": null,
+                            "has_old_logo": null,
+                            "version_year_lte": null,
+                            "version_year_gte": null
+                        }
+                    },
+                    "ops": [],
+                    "scope": null,
+                    "clarify": null,
+                    "unsupported": null
+                },
+                "input_tokens": 3039,
+                "output_tokens": 256
+            }
+        ],
+        "Q6#0": [
+            {
+                "call": "understand",
+                "answer": {
+                    "intent": "question",
+                    "title_he": "טפסים עם הלוגו הישן",
+                    "search": [],
+                    "query": {
+                        "all": [],
+                        "any": [],
+                        "variants_of": null,
+                        "filters": {
+                            "folders": [],
+                            "form_codes": [],
+                            "language": null,
+                            "doc_type": [],
+                            "tagged": null,
+                            "has_old_logo": true,
+                            "version_year_lte": null,
+                            "version_year_gte": null
+                        }
+                    },
+                    "ops": [],
+                    "scope": null,
+                    "clarify": null,
+                    "unsupported": null
+                },
+                "input_tokens": 3035,
+                "output_tokens": 100
+            }
+        ],
+        "Q7#0": [
+            {
+                "call": "understand",
+                "answer": {
+                    "intent": "question",
+                    "title_he": "טפסים לא נגישים",
+                    "search": [],
+                    "query": {
+                        "all": [],
+                        "any": [],
+                        "variants_of": null,
+                        "filters": {
+                            "folders": [],
+                            "form_codes": [],
+                            "language": null,
+                            "doc_type": [
+                                "pdf"
+                            ],
+                            "tagged": false,
+                            "has_old_logo": null,
+                            "version_year_lte": null,
+                            "version_year_gte": null
+                        }
+                    },
+                    "ops": [],
+                    "scope": null,
+                    "clarify": null,
+                    "unsupported": null
+                },
+                "input_tokens": 3032,
+                "output_tokens": 100
+            }
+        ],
+        "Q8#0": [
+            {
+                "call": "understand",
+                "answer": {
+                    "intent": "question",
+                    "title_he": "טפסים עם גרסה ישנה",
+                    "search": [],
+                    "query": {
+                        "all": [],
+                        "any": [],
+                        "variants_of": null,
+                        "filters": {
+                            "folders": [],
+                            "form_codes": [],
+                            "language": null,
+                            "doc_type": [],
+                            "tagged": null,
+                            "has_old_logo": null,
+                            "version_year_lte": 2020,
+                            "version_year_gte": null
+                        }
+                    },
+                    "ops": [],
+                    "scope": null,
+                    "clarify": null,
+                    "unsupported": null
+                },
+                "input_tokens": 3036,
+                "output_tokens": 100
+            }
+        ],
+        "Q9#0": [
+            {
+                "call": "understand",
+                "answer": {
+                    "intent": "question",
+                    "title_he": "טפסים בתיקיית אבטלה",
+                    "search": [],
+                    "query": {
+                        "all": [],
+                        "any": [],
+                        "variants_of": null,
+                        "filters": {
+                            "folders": [
+                                "BTL-demo-library/אבטלה"
+                            ],
+                            "form_codes": [],
+                            "language": null,
+                            "doc_type": [],
+                            "tagged": null,
+                            "has_old_logo": null,
+                            "version_year_lte": null,
+                            "version_year_gte": null
+                        }
+                    },
+                    "ops": [],
+                    "scope": null,
+                    "clarify": null,
+                    "unsupported": null
+                },
+                "input_tokens": 3034,
+                "output_tokens": 109
+            }
+        ],
+        "Q10#0": [
+            {
+                "call": "understand",
+                "answer": {
+                    "intent": "question",
+                    "title_he": "הצהרת החתום מטה",
+                    "search": [
+                        {
+                            "kind": "phrase",
+                            "phrase": "אני הח\"מ",
+                            "morphology": "none",
+                            "digits_flexible": false
+                        },
+                        {
+                            "kind": "phrase",
+                            "phrase": "אני הח״מ",
+                            "morphology": "none",
+                            "digits_flexible": false
+                        },
+                        {
+                            "kind": "phrase",
+                            "phrase": "אני החתום מטה",
+                            "morphology": "none",
+                            "digits_flexible": false
+                        }
+                    ],
+                    "query": {
+                        "all": [],
+                        "any": [
+                            {
+                                "phrase": "אני הח\"מ",
+                                "morphology": "none",
+                                "digits_flexible": false
+                            },
+                            {
+                                "phrase": "אני הח״מ",
+                                "morphology": "none",
+                                "digits_flexible": false
+                            },
+                            {
+                                "phrase": "אני החתום מטה",
+                                "morphology": "none",
+                                "digits_flexible": false
+                            }
+                        ],
+                        "variants_of": null,
+                        "filters": {
+                            "folders": [],
+                            "form_codes": [],
+                            "language": null,
+                            "doc_type": [],
+                            "tagged": null,
+                            "has_old_logo": null,
+                            "version_year_lte": null,
+                            "version_year_gte": null
+                        }
+                    },
+                    "ops": [],
+                    "scope": null,
+                    "clarify": null,
+                    "unsupported": null
+                },
+                "input_tokens": 3035,
+                "output_tokens": 233
+            }
+        ],
+        "Q11#0": [
+            {
+                "call": "understand",
+                "answer": {
+                    "intent": "question",
+                    "title_he": "אזכור חוק הביטוח הלאומי",
+                    "search": [
+                        {
+                            "kind": "phrase",
+                            "phrase": "חוק הביטוח הלאומי",
+                            "morphology": "he_definite_np",
+                            "digits_flexible": false
+                        }
+                    ],
+                    "query": {
+                        "all": [
+                            {
+                                "phrase": "חוק הביטוח הלאומי",
+                                "morphology": "he_definite_np",
+                                "digits_flexible": false,
+                                "not": null
+                            }
+                        ],
+                        "any": [],
+                        "variants_of": null,
+                        "filters": {
+                            "folders": [],
+                            "form_codes": [],
+                            "language": null,
+                            "doc_type": [],
+                            "tagged": null,
+                            "has_old_logo": null,
+                            "version_year_lte": null,
+                            "version_year_gte": null
+                        }
+                    },
+                    "ops": [],
+                    "scope": null,
+                    "clarify": null,
+                    "unsupported": null
+                },
+                "input_tokens": 3037,
+                "output_tokens": 158
+            }
+        ],
+        "Q12#0": [
+            {
+                "call": "understand",
+                "answer": {
+                    "intent": "question",
+                    "title_he": "טפסים בשפה הערבית",
+                    "search": [],
+                    "query": {
+                        "all": [],
+                        "any": [],
+                        "variants_of": null,
+                        "filters": {
+                            "folders": [],
+                            "form_codes": [],
+                            "language": "ar",
+                            "doc_type": [],
+                            "tagged": null,
+                            "has_old_logo": null,
+                            "version_year_lte": null,
+                            "version_year_gte": null
+                        }
+                    },
+                    "ops": [],
+                    "scope": null,
+                    "clarify": null,
+                    "unsupported": null
+                },
+                "input_tokens": 3030,
+                "output_tokens": 98
+            }
+        ],
+        "Q13#0": [
+            {
+                "call": "understand",
+                "answer": {
+                    "intent": "question",
+                    "title_he": "חתימה בטופס המבוקש",
+                    "search": [
+                        {
+                            "kind": "phrase",
+                            "phrase": "חתימה",
+                            "morphology": "he_prefixes",
+                            "digits_flexible": false
+                        },
+                        {
+                            "kind": "phrase",
+                            "phrase": "חתימת",
+                            "morphology": "he_prefixes",
+                            "digits_flexible": false
+                        }
+                    ],
+                    "query": {
+                        "all": [],
+                        "any": [
+                            {
+                                "phrase": "חתימה",
+                                "morphology": "he_prefixes",
+                                "digits_flexible": false
+                            },
+                            {
+                                "phrase": "חתימת",
+                                "morphology": "he_prefixes",
+                                "digits_flexible": false
+                            }
+                        ],
+                        "variants_of": null,
+                        "filters": {
+                            "folders": [],
+                            "form_codes": [
+                                "972"
+                            ],
+                            "language": null,
+                            "doc_type": [],
+                            "tagged": null,
+                            "has_old_logo": null,
+                            "version_year_lte": null,
+                            "version_year_gte": null
+                        }
+                    },
+                    "ops": [],
+                    "scope": null,
+                    "clarify": null,
+                    "unsupported": null
+                },
+                "input_tokens": 3035,
+                "output_tokens": 187
+            }
+        ],
+        "Q14#0": [
+            {
+                "call": "understand",
+                "answer": {
+                    "intent": "question",
+                    "title_he": "צילום תעודת זהות",
+                    "search": [
+                        {
+                            "kind": "phrase",
+                            "phrase": "צילום תעודת זהות",
+                            "morphology": "he_prefixes",
+                            "digits_flexible": false
+                        },
+                        {
+                            "kind": "phrase",
+                            "phrase": "צילום תעודת הזהות",
+                            "morphology": "he_prefixes",
+                            "digits_flexible": false
+                        },
+                        {
+                            "kind": "phrase",
+                            "phrase": "צילום ת.ז.",
+                            "morphology": "he_prefixes",
+                            "digits_flexible": false
+                        },
+                        {
+                            "kind": "phrase",
+                            "phrase": "העתק תעודת זהות",
+                            "morphology": "he_prefixes",
+                            "digits_flexible": false
+                        },
+                        {
+                            "kind": "phrase",
+                            "phrase": "העתק תעודת הזהות",
+                            "morphology": "he_prefixes",
+                            "digits_flexible": false
+                        }
+                    ],
+                    "query": {
+                        "all": [],
+                        "any": [
+                            {
+                                "phrase": "צילום תעודת זהות",
+                                "morphology": "he_prefixes",
+                                "digits_flexible": false
+                            },
+                            {
+                                "phrase": "צילום תעודת הזהות",
+                                "morphology": "he_prefixes",
+                                "digits_flexible": false
+                            },
+                            {
+                                "phrase": "צילום ת.ז.",
+                                "morphology": "he_prefixes",
+                                "digits_flexible": false
+                            },
+                            {
+                                "phrase": "העתק תעודת זהות",
+                                "morphology": "he_prefixes",
+                                "digits_flexible": false
+                            },
+                            {
+                                "phrase": "העתק תעודת הזהות",
+                                "morphology": "he_prefixes",
+                                "digits_flexible": false
+                            }
+                        ],
+                        "variants_of": null,
+                        "filters": {
+                            "folders": [],
+                            "form_codes": [],
+                            "language": null,
+                            "doc_type": [],
+                            "tagged": null,
+                            "has_old_logo": null,
+                            "version_year_lte": null,
+                            "version_year_gte": null
+                        }
+                    },
+                    "ops": [],
+                    "scope": null,
+                    "clarify": null,
+                    "unsupported": null
+                },
+                "input_tokens": 3037,
+                "output_tokens": 355
+            }
+        ],
+        "Q15#0": [
+            {
+                "call": "understand",
+                "answer": {
+                    "intent": "clarify",
+                    "title_he": "שינויים בטופס 972",
+                    "search": [],
+                    "query": null,
+                    "ops": [],
+                    "scope": null,
+                    "clarify": {
+                        "question_he": "איזה מידע על טופס 972 תרצה לבדוק?",
+                        "options": [
+                            {
+                                "label_he": "תאריך הגרסה",
+                                "message": "מהו תאריך הגרסה המודפס בטופס 972?",
+                                "phrase": null
+                            },
+                            {
+                                "label_he": "הלוגו הישן",
+                                "message": "האם טופס 972 עדיין כולל את הלוגו הישן?",
+                                "phrase": null
+                            }
+                        ]
+                    },
+                    "unsupported": null
+                },
+                "input_tokens": 3031,
+                "output_tokens": 133
+            }
+        ],
+        "C1#0": [
+            {
+                "call": "understand",
+                "answer": {
+                    "intent": "change",
+                    "title_he": "שינוי שם המוסד",
+                    "search": [
+                        {
+                            "kind": "phrase",
+                            "phrase": "המוסד לביטוח לאומי",
+                            "morphology": "he_definite_np",
+                            "digits_flexible": false
+                        }
+                    ],
+                    "query": null,
+                    "ops": [
+                        {
+                            "op": "rename_entity",
+                            "find": [
+                                "המוסד לביטוח לאומי"
+                            ],
+                            "new_text": "הביטוח הלאומי",
+                            "scope": null
+                        }
+                    ],
+                    "scope": {
+                        "target": "library",
+                        "query": null
+                    },
+                    "clarify": null,
+                    "unsupported": null
+                },
+                "input_tokens": 3048,
+                "output_tokens": 114
+            }
+        ],
+        "C2#0": [
+            {
+                "call": "understand",
+                "answer": {
+                    "intent": "change",
+                    "title_he": "החלפת מספר טלפון",
+                    "search": [
+                        {
+                            "kind": "phrase",
+                            "phrase": "04-8812345",
+                            "morphology": "none",
+                            "digits_flexible": true
+                        }
+                    ],
+                    "query": null,
+                    "ops": [
+                        {
+                            "op": "replace_text",
+                            "find": [
+                                "04-8812345"
+                            ],
+                            "new_text": "08-6060606",
+                            "scope": "span"
+                        }
+                    ],
+                    "scope": {
+                        "target": "library",
+                        "query": null
+                    },
+                    "clarify": null,
+                    "unsupported": null
+                },
+                "input_tokens": 3043,
+                "output_tokens": 105
+            }
+        ],
+        "C3#0": [
+            {
+                "call": "understand",
+                "answer": {
+                    "intent": "change",
+                    "title_he": "הסרת משלוח בפקס",
+                    "search": [
+                        {
+                            "kind": "phrase",
+                            "phrase": "בפקס",
+                            "morphology": "he_prefixes",
+                            "digits_flexible": false
+                        },
+                        {
+                            "kind": "phrase",
+                            "phrase": "באמצעות פקס",
+                            "morphology": "he_prefixes",
+                            "digits_flexible": false
+                        },
+                        {
+                            "kind": "phrase",
+                            "phrase": "בפקסימיליה",
+                            "morphology": "he_prefixes",
+                            "digits_flexible": false
+                        }
+                    ],
+                    "query": null,
+                    "ops": [
+                        {
+                            "op": "delete_text",
+                            "find": [
+                                "בפקס",
+                                "באמצעות פקס",
+                                "בפקסימיליה"
+                            ],
+                            "new_text": null,
+                            "scope": "span"
+                        }
+                    ],
+                    "scope": {
+                        "target": "library",
+                        "query": null
+                    },
+                    "clarify": null,
+                    "unsupported": null
+                },
+                "input_tokens": 3040,
+                "output_tokens": 165
+            },
+            {
+                "call": "compile",
+                "answer": {
+                    "evidence_ids": [
+                        "p1.v1",
+                        "p1.c1",
+                        "p1.c2",
+                        "p1.c3",
+                        "p2.v1",
+                        "p2.c1",
+                        "p2.c2"
+                    ],
+                    "rules": [],
+                    "clarify": {
+                        "question_he": "האם להסיר רק את אפשרויות המשלוח בפקס שברשימות, או גם אזכורים אחרים, ובהם האפשרות להחתים לקוח באמצעות פקס?",
+                        "options": [
+                            {
+                                "label_he": "רק אפשרויות המשלוח שברשימות, ללא שינוי באזכורים אחרים",
+                                "find_ids": [
+                                    "p1.c1",
+                                    "p1.c2",
+                                    "p1.c3",
+                                    "p2.c1",
+                                    "p2.c2"
+                                ]
+                            },
+                            {
+                                "label_he": "כל אזכורי הפקס, כולל האפשרות להחתים לקוח באמצעות פקס",
+                                "find_ids": [
+                                    "p1",
+                                    "p2"
+                                ]
+                            }
+                        ]
+                    },
+                    "unsupported": [],
+                    "questions_he": [],
+                    "assumptions_he": []
+                },
+                "input_tokens": 1621,
+                "output_tokens": 357
+            }
+        ],
+        "C4#0": [
+            {
+                "call": "understand",
+                "answer": {
+                    "intent": "change",
+                    "title_he": "איחוד ניסוח מספר זהות",
+                    "search": [
+                        {
+                            "kind": "phrase",
+                            "phrase": "מס' זהות",
+                            "morphology": "he_prefixes",
+                            "digits_flexible": false
+                        },
+                        {
+                            "kind": "phrase",
+                            "phrase": "מס׳ זהות",
+                            "morphology": "he_prefixes",
+                            "digits_flexible": false
+                        }
+                    ],
+                    "query": null,
+                    "ops": [
+                        {
+                            "op": "replace_text",
+                            "find": [
+                                "מס' זהות",
+                                "מס׳ זהות"
+                            ],
+                            "new_text": "מספר זהות",
+                            "scope": "span"
+                        }
+                    ],
+                    "scope": {
+                        "target": "library",
+                        "query": null
+                    },
+                    "clarify": null,
+                    "unsupported": null
+                },
+                "input_tokens": 3039,
+                "output_tokens": 135
+            },
+            {
+                "call": "compile",
+                "answer": {
+                    "evidence_ids": [
+                        "p1.v1"
+                    ],
+                    "rules": [
+                        {
+                            "type": "replace_text",
+                            "find_ids": [
+                                "p1.v1"
+                            ],
+                            "exception_ids": [],
+                            "new_text": "מספר זהות",
+                            "scope": "span",
+                            "skip_if_present": null
+                        }
+                    ],
+                    "clarify": null,
+                    "unsupported": [],
+                    "questions_he": [],
+                    "assumptions_he": []
+                },
+                "input_tokens": 1411,
+                "output_tokens": 118
+            }
+        ],
+        "C5#0": [
+            {
+                "call": "understand",
+                "answer": {
+                    "intent": "change",
+                    "title_he": "החלפת נוסח חתימה",
+                    "search": [
+                        {
+                            "kind": "phrase",
+                            "phrase": "אני הח\"מ",
+                            "morphology": "he_prefixes",
+                            "digits_flexible": false
+                        },
+                        {
+                            "kind": "phrase",
+                            "phrase": "אני הח״מ",
+                            "morphology": "he_prefixes",
+                            "digits_flexible": false
+                        }
+                    ],
+                    "query": null,
+                    "ops": [
+                        {
+                            "op": "replace_text",
+                            "find": [
+                                "אני הח\"מ",
+                                "אני הח״מ"
+                            ],
+                            "new_text": "אני החתום/ה מטה",
+                            "scope": null
+                        }
+                    ],
+                    "scope": {
+                        "target": "library",
+                        "query": null
+                    },
+                    "clarify": null,
+                    "unsupported": null
+                },
+                "input_tokens": 3042,
+                "output_tokens": 138
+            },
+            {
+                "call": "compile",
+                "answer": {
+                    "evidence_ids": [
+                        "p1"
+                    ],
+                    "rules": [
+                        {
+                            "type": "replace_text",
+                            "find_ids": [
+                                "p1"
+                            ],
+                            "exception_ids": [],
+                            "new_text": "אני החתום/ה מטה",
+                            "scope": "span",
+                            "skip_if_present": null
+                        }
+                    ],
+                    "clarify": null,
+                    "unsupported": [],
+                    "questions_he": [],
+                    "assumptions_he": []
+                },
+                "input_tokens": 1719,
+                "output_tokens": 109
+            }
+        ],
+        "C6#0": [
+            {
+                "call": "understand",
+                "answer": {
+                    "intent": "unsupported",
+                    "title_he": "הוספת שורת וואטסאפ",
+                    "search": [],
+                    "query": null,
+                    "ops": [],
+                    "scope": null,
+                    "clarify": null,
+                    "unsupported": {
+                        "reason": "layout",
+                        "message_he": "אפשר להוסיף שורה בתחתית הטופס, אך לא למקם אותה אוטומטית אחרי שורת המוקד.",
+                        "parts": [],
+                        "alternatives": [
+                            {
+                                "kind": "message",
+                                "label_he": "הוספה בתחתית הטפסים",
+                                "message": "הוסיפו בתחתית הטפסים את השורה: \"אפשר לפנות אלינו גם בוואטסאפ 050-0000000\""
+                            },
+                            {
+                                "kind": "download_docx",
+                                "label_he": "הורדה כקובץ Word למיקום ידני",
+                                "message": null
+                            }
+                        ]
+                    }
+                },
+                "input_tokens": 3052,
+                "output_tokens": 199
+            }
+        ],
+        "C7#0": [
+            {
+                "call": "understand",
+                "answer": {
+                    "intent": "change",
+                    "title_he": "עדכון תאריך הגרסה",
+                    "search": [],
+                    "query": null,
+                    "ops": [
+                        {
+                            "op": "bump_version_label",
+                            "find": [],
+                            "new_text": "10.2026",
+                            "scope": null
+                        }
+                    ],
+                    "scope": {
+                        "target": "previous",
+                        "query": null
+                    },
+                    "clarify": null,
+                    "unsupported": null
+                },
+                "input_tokens": 3044,
+                "output_tokens": 75
+            }
+        ],
+        "C8#0": [
+            {
+                "call": "understand",
+                "answer": {
+                    "intent": "change",
+                    "title_he": "החלפת הלוגו הישן",
+                    "search": [],
+                    "query": null,
+                    "ops": [
+                        {
+                            "op": "replace_logo",
+                            "find": [],
+                            "new_text": null,
+                            "scope": null
+                        }
+                    ],
+                    "scope": {
+                        "target": "query",
+                        "query": {
+                            "all": [],
+                            "any": [],
+                            "variants_of": null,
+                            "filters": {
+                                "folders": [],
+                                "form_codes": [],
+                                "language": null,
+                                "doc_type": [],
+                                "tagged": null,
+                                "has_old_logo": true,
+                                "version_year_lte": null,
+                                "version_year_gte": null
+                            }
+                        }
+                    },
+                    "clarify": null,
+                    "unsupported": null
+                },
+                "input_tokens": 3037,
+                "output_tokens": 123
+            }
+        ],
+        "C9#0": [
+            {
+                "call": "understand",
+                "answer": {
+                    "intent": "clarify",
+                    "title_he": "שינוי כתובת האתר",
+                    "search": [
+                        {
+                            "kind": "phrase",
+                            "phrase": "כתובת האתר",
+                            "morphology": "he_prefixes",
+                            "digits_flexible": false
+                        },
+                        {
+                            "kind": "phrase",
+                            "phrase": "אתר האינטרנט",
+                            "morphology": "he_prefixes",
+                            "digits_flexible": false
+                        }
+                    ],
+                    "query": null,
+                    "ops": [],
+                    "scope": {
+                        "target": "library",
+                        "query": null
+                    },
+                    "clarify": {
+                        "question_he": "איזו כתובת אתר קיימת להחליף ב-www.gov.il/he/departments/national_insurance?",
+                        "options": []
+                    },
+                    "unsupported": null
+                },
+                "input_tokens": 3041,
+                "output_tokens": 174
+            }
+        ],
+        "C10#0": [
+            {
+                "call": "understand",
+                "answer": {
+                    "intent": "change",
+                    "title_he": "מחיקת בכתב ברור",
+                    "search": [
+                        {
+                            "kind": "phrase",
+                            "phrase": "בכתב ברור",
+                            "morphology": "he_prefixes",
+                            "digits_flexible": false
+                        }
+                    ],
+                    "query": null,
+                    "ops": [
+                        {
+                            "op": "delete_text",
+                            "find": [
+                                "בכתב ברור"
+                            ],
+                            "new_text": null,
+                            "scope": "span"
+                        }
+                    ],
+                    "scope": {
+                        "target": "library",
+                        "query": null
+                    },
+                    "clarify": null,
+                    "unsupported": null
+                },
+                "input_tokens": 3034,
+                "output_tokens": 98
+            },
+            {
+                "call": "compile",
+                "answer": {
+                    "evidence_ids": [
+                        "p1.v1",
+                        "p1.c1"
+                    ],
+                    "rules": [
+                        {
+                            "type": "replace_text",
+                            "find_ids": [
+                                "p1.c1"
+                            ],
+                            "exception_ids": [],
+                            "new_text": "מחיקות,",
+                            "scope": null,
+                            "skip_if_present": null
+                        },
+                        {
+                            "type": "delete_text",
+                            "find_ids": [
+                                "p1.v1"
+                            ],
+                            "exception_ids": [
+                                "p1.c1"
+                            ],
+                            "new_text": null,
+                            "scope": "span",
+                            "skip_if_present": null
+                        }
+                    ],
+                    "clarify": null,
+                    "unsupported": [],
+                    "questions_he": [],
+                    "assumptions_he": [
+                        "ברשימות הוסרו גם סימני הפיסוק של הפריט, כדי שלא יישאר פסיק מיותר."
+                    ]
+                },
+                "input_tokens": 1260,
+                "output_tokens": 280
+            },
+            {
+                "call": "compile",
+                "answer": {
+                    "evidence_ids": [
+                        "p1.v1",
+                        "p1.c1"
+                    ],
+                    "rules": [
+                        {
+                            "type": "replace_text",
+                            "find_ids": [
+                                "p1.c1"
+                            ],
+                            "exception_ids": [],
+                            "new_text": "מחיקות,",
+                            "scope": null,
+                            "skip_if_present": null
+                        }
+                    ],
+                    "clarify": null,
+                    "unsupported": [
+                        {
+                            "text_he": "מחיקת \"בכתב ברור\" מחוץ לרשימה",
+                            "reason_he": "הטבלה אינה מספקת מזהה נפרד למופעים שמחוץ לרשימה. שימוש במזהה הכללי ייצור חפיפה עם שינוי הרשימה.",
+                            "alternative_he": null
+                        }
+                    ],
+                    "questions_he": [],
+                    "assumptions_he": []
+                },
+                "input_tokens": 1319,
+                "output_tokens": 299
+            }
+        ],
+        "C11#0": [
+            {
+                "call": "understand",
+                "answer": {
+                    "intent": "change",
+                    "title_he": "החלפת המילה סניף",
+                    "search": [
+                        {
+                            "kind": "phrase",
+                            "phrase": "סניף",
+                            "morphology": "he_prefixes",
+                            "digits_flexible": false
+                        }
+                    ],
+                    "query": null,
+                    "ops": [
+                        {
+                            "op": "replace_text",
+                            "find": [
+                                "סניף"
+                            ],
+                            "new_text": "מרכז שירות",
+                            "scope": "span"
+                        }
+                    ],
+                    "scope": {
+                        "target": "library",
+                        "query": null
+                    },
+                    "clarify": null,
+                    "unsupported": null
+                },
+                "input_tokens": 3037,
+                "output_tokens": 102
+            },
+            {
+                "call": "compile",
+                "answer": {
+                    "evidence_ids": [
+                        "p1"
+                    ],
+                    "rules": [
+                        {
+                            "type": "replace_text",
+                            "find_ids": [
+                                "p1"
+                            ],
+                            "exception_ids": [],
+                            "new_text": "מרכז שירות",
+                            "scope": "span",
+                            "skip_if_present": null
+                        }
+                    ],
+                    "clarify": null,
+                    "unsupported": [],
+                    "questions_he": [],
+                    "assumptions_he": []
+                },
+                "input_tokens": 1460,
+                "output_tokens": 71
+            }
+        ],
+        "C12#0": [
+            {
+                "call": "understand",
+                "answer": {
+                    "intent": "change",
+                    "title_he": "החלפת מספר באבטלה",
+                    "search": [
+                        {
+                            "kind": "phrase",
+                            "phrase": "04-8812345",
+                            "morphology": "none",
+                            "digits_flexible": true
+                        }
+                    ],
+                    "query": null,
+                    "ops": [
+                        {
+                            "op": "replace_text",
+                            "find": [
+                                "04-8812345"
+                            ],
+                            "new_text": "08-6060606",
+                            "scope": "span"
+                        }
+                    ],
+                    "scope": {
+                        "target": "query",
+                        "query": {
+                            "all": [],
+                            "any": [],
+                            "variants_of": null,
+                            "filters": {
+                                "folders": [
+                                    "BTL-demo-library/אבטלה"
+                                ],
+                                "form_codes": [],
+                                "language": null,
+                                "doc_type": [],
+                                "tagged": null,
+                                "has_old_logo": null,
+                                "version_year_lte": null,
+                                "version_year_gte": null
+                            }
+                        }
+                    },
+                    "clarify": null,
+                    "unsupported": null
+                },
+                "input_tokens": 3049,
+                "output_tokens": 166
+            }
+        ],
+        "C13#0": [
+            {
+                "call": "understand",
+                "answer": {
+                    "intent": "change",
+                    "title_he": "שינוי שם בטופס",
+                    "search": [
+                        {
+                            "kind": "phrase",
+                            "phrase": "המוסד לביטוח לאומי",
+                            "morphology": "he_definite_np",
+                            "digits_flexible": false
+                        }
+                    ],
+                    "query": null,
+                    "ops": [
+                        {
+                            "op": "rename_entity",
+                            "find": [
+                                "המוסד לביטוח לאומי"
+                            ],
+                            "new_text": "הביטוח הלאומי",
+                            "scope": null
+                        }
+                    ],
+                    "scope": {
+                        "target": "query",
+                        "query": {
+                            "all": [],
+                            "any": [],
+                            "variants_of": null,
+                            "filters": {
+                                "folders": [],
+                                "form_codes": [
+                                    "972"
+                                ],
+                                "language": null,
+                                "doc_type": [],
+                                "tagged": null,
+                                "has_old_logo": null,
+                                "version_year_lte": null,
+                                "version_year_gte": null
+                            }
+                        }
+                    },
+                    "clarify": null,
+                    "unsupported": null
+                },
+                "input_tokens": 3051,
+                "output_tokens": 168
+            }
+        ],
+        "C14#0": [
+            {
+                "call": "understand",
+                "answer": {
+                    "intent": "change",
+                    "title_he": "עדכון לשון המבקש",
+                    "search": [
+                        {
+                            "kind": "phrase",
+                            "phrase": "המבקש",
+                            "morphology": "he_prefixes",
+                            "digits_flexible": false
+                        }
+                    ],
+                    "query": null,
+                    "ops": [
+                        {
+                            "op": "replace_text",
+                            "find": [
+                                "המבקש"
+                            ],
+                            "new_text": "המבקש/ת",
+                            "scope": "span"
+                        }
+                    ],
+                    "scope": {
+                        "target": "library",
+                        "query": null
+                    },
+                    "clarify": null,
+                    "unsupported": null
+                },
+                "input_tokens": 3039,
+                "output_tokens": 102
+            },
+            {
+                "call": "compile",
+                "answer": {
+                    "evidence_ids": [
+                        "p1",
+                        "p1.v1"
+                    ],
+                    "rules": [
+                        {
+                            "type": "replace_text",
+                            "find_ids": [
+                                "p1"
+                            ],
+                            "exception_ids": [],
+                            "new_text": "המבקש/ת",
+                            "scope": "span",
+                            "skip_if_present": null
+                        }
+                    ],
+                    "clarify": null,
+                    "unsupported": [],
+                    "questions_he": [],
+                    "assumptions_he": []
+                },
+                "input_tokens": 1367,
+                "output_tokens": 78
+            }
+        ],
+        "C15#0": [
+            {
+                "call": "understand",
+                "answer": {
+                    "intent": "change",
+                    "title_he": "הוספת שורת עדכון",
+                    "search": [],
+                    "query": null,
+                    "ops": [
+                        {
+                            "op": "insert_text",
+                            "find": [],
+                            "new_text": "הטופס עודכן באוקטובר 2026",
+                            "scope": null
+                        }
+                    ],
+                    "scope": {
+                        "target": "library",
+                        "query": null
+                    },
+                    "clarify": null,
+                    "unsupported": null
+                },
+                "input_tokens": 3044,
+                "output_tokens": 81
+            }
+        ],
+        "K1#0": [
+            {
+                "call": "understand",
+                "answer": {
+                    "intent": "clarify",
+                    "title_he": "עדכון מספר טלפון",
+                    "search": [
+                        {
+                            "kind": "phone_numbers",
+                            "phrase": null,
+                            "morphology": null,
+                            "digits_flexible": true
+                        }
+                    ],
+                    "query": null,
+                    "ops": [],
+                    "scope": {
+                        "target": "library",
+                        "query": null
+                    },
+                    "clarify": {
+                        "question_he": "איזה מספר טלפון לעדכן, ומה המספר החדש?",
+                        "options": []
+                    },
+                    "unsupported": null
+                },
+                "input_tokens": 3031,
+                "output_tokens": 95
+            }
+        ],
+        "K2#0": [
+            {
+                "call": "understand",
+                "answer": {
+                    "intent": "clarify",
+                    "title_he": "החלפת שם בטפסים",
+                    "search": [],
+                    "query": null,
+                    "ops": [],
+                    "scope": {
+                        "target": "library",
+                        "query": null
+                    },
+                    "clarify": {
+                        "question_he": "איזה שם להחליף, ומה השם החדש?",
+                        "options": []
+                    },
+                    "unsupported": null
+                },
+                "input_tokens": 3030,
+                "output_tokens": 71
+            }
+        ],
+        "K3#0": [
+            {
+                "call": "understand",
+                "answer": {
+                    "intent": "clarify",
+                    "title_he": "שינוי בכל הטפסים",
+                    "search": [],
+                    "query": null,
+                    "ops": [],
+                    "scope": {
+                        "target": "library",
+                        "query": null
+                    },
+                    "clarify": {
+                        "question_he": "מה לשנות בכל הטפסים, ומה לכתוב במקומו?",
+                        "options": []
+                    },
+                    "unsupported": null
+                },
+                "input_tokens": 3032,
+                "output_tokens": 73
+            }
+        ],
+        "K4#0": [
+            {
+                "call": "understand",
+                "answer": {
+                    "intent": "clarify",
+                    "title_he": "הסרת מספר פקס",
+                    "search": [
+                        {
+                            "kind": "phone_numbers",
+                            "phrase": null,
+                            "morphology": null,
+                            "digits_flexible": true
+                        }
+                    ],
+                    "query": null,
+                    "ops": [],
+                    "scope": {
+                        "target": "library",
+                        "query": null
+                    },
+                    "clarify": {
+                        "question_he": "איזה מספר פקס להסיר?",
+                        "options": []
+                    },
+                    "unsupported": null
+                },
+                "input_tokens": 3030,
+                "output_tokens": 148
+            }
+        ],
+        "K5#0": [
+            {
+                "call": "understand",
+                "answer": {
+                    "intent": "clarify",
+                    "title_he": "עדכון השנה בטפסים",
+                    "search": [],
+                    "query": null,
+                    "ops": [],
+                    "scope": {
+                        "target": "library",
+                        "query": null
+                    },
+                    "clarify": {
+                        "question_he": "איזו שנה לעדכן, ולאיזו שנה להחליף אותה?",
+                        "options": []
+                    },
+                    "unsupported": null
+                },
+                "input_tokens": 3029,
+                "output_tokens": 74
+            }
+        ],
+        "K6#0": [
+            {
+                "call": "understand",
+                "answer": {
+                    "intent": "clarify",
+                    "title_he": "שינוי כתובת בטפסים",
+                    "search": [
+                        {
+                            "kind": "phrase",
+                            "phrase": "כתובת",
+                            "morphology": "he_prefixes",
+                            "digits_flexible": false
+                        },
+                        {
+                            "kind": "phrase",
+                            "phrase": "מען",
+                            "morphology": "he_prefixes",
+                            "digits_flexible": false
+                        }
+                    ],
+                    "query": null,
+                    "ops": [],
+                    "scope": {
+                        "target": "library",
+                        "query": null
+                    },
+                    "clarify": {
+                        "question_he": "איזו כתובת לשנות, ומה הכתובת החדשה?",
+                        "options": []
+                    },
+                    "unsupported": null
+                },
+                "input_tokens": 3030,
+                "output_tokens": 119
+            }
+        ],
+        "K7#0": [
+            {
+                "call": "understand",
+                "answer": {
+                    "intent": "change",
+                    "title_he": "החלפת פקס בוואטסאפ",
+                    "search": [
+                        {
+                            "kind": "phrase",
+                            "phrase": "פקס",
+                            "morphology": "he_prefixes",
+                            "digits_flexible": false
+                        }
+                    ],
+                    "query": null,
+                    "ops": [
+                        {
+                            "op": "replace_text",
+                            "find": [
+                                "פקס"
+                            ],
+                            "new_text": "וואטסאפ",
+                            "scope": "span"
+                        }
+                    ],
+                    "scope": {
+                        "target": "library",
+                        "query": null
+                    },
+                    "clarify": null,
+                    "unsupported": null
+                },
+                "input_tokens": 3039,
+                "output_tokens": 162
+            },
+            {
+                "call": "compile",
+                "answer": {
+                    "evidence_ids": [
+                        "p1"
+                    ],
+                    "rules": [
+                        {
+                            "type": "replace_text",
+                            "find_ids": [
+                                "p1"
+                            ],
+                            "exception_ids": [],
+                            "new_text": "וואטסאפ",
+                            "scope": "span",
+                            "skip_if_present": null
+                        }
+                    ],
+                    "clarify": null,
+                    "unsupported": [],
+                    "questions_he": [],
+                    "assumptions_he": []
+                },
+                "input_tokens": 1381,
+                "output_tokens": 72
+            }
+        ],
+        "K8#0": [
+            {
+                "call": "understand",
+                "answer": {
+                    "intent": "unsupported",
+                    "title_he": "הסרת הלוגו מהטפסים",
+                    "search": [],
+                    "query": null,
+                    "ops": [],
+                    "scope": null,
+                    "clarify": null,
+                    "unsupported": {
+                        "reason": "layout",
+                        "message_he": "אי אפשר להסיר לוגו מהטפסים אוטומטית. אפשר לסמן את הטפסים לטיפול ידני או להוריד אותם כקובצי Word לעריכה ידנית.",
+                        "parts": [],
+                        "alternatives": [
+                            {
+                                "kind": "mark_manual",
+                                "label_he": "סימון לטיפול ידני",
+                                "message": null
+                            },
+                            {
+                                "kind": "download_docx",
+                                "label_he": "הורדה כקובצי Word",
+                                "message": null
+                            }
+                        ]
+                    }
+                },
+                "input_tokens": 3031,
+                "output_tokens": 189
+            }
+        ],
+        "U1#0": [
+            {
+                "call": "understand",
+                "answer": {
+                    "intent": "unsupported",
+                    "title_he": "תיקון שגיאות כתיב",
+                    "search": [],
+                    "query": null,
+                    "ops": [],
+                    "scope": null,
+                    "clarify": null,
+                    "unsupported": {
+                        "reason": "spelling",
+                        "message_he": "אי אפשר לתקן אוטומטית שגיאות כתיב בכל הטפסים. אפשר להחליף מילה שגויה מסוימת בכתיב הנכון, או להוריד טפסים כקובצי Word לתיקון ידני.",
+                        "parts": [],
+                        "alternatives": [
+                            {
+                                "kind": "download_docx",
+                                "label_he": "הורדה כקובצי Word לתיקון ידני",
+                                "message": null
+                            }
+                        ]
+                    }
+                },
+                "input_tokens": 3034,
+                "output_tokens": 143
+            }
+        ],
+        "U2#0": [
+            {
+                "call": "understand",
+                "answer": {
+                    "intent": "unsupported",
+                    "title_he": "תרגום טפסים לאנגלית",
+                    "search": [],
+                    "query": null,
+                    "ops": [],
+                    "scope": null,
+                    "clarify": null,
+                    "unsupported": {
+                        "reason": "translation",
+                        "message_he": "לא ניתן לתרגם את הטפסים לאנגלית אוטומטית בסטודיו. אפשר לסמן אותם לטיפול ידני או להוריד אותם כקובצי Word לתרגום ידני.",
+                        "parts": [],
+                        "alternatives": [
+                            {
+                                "kind": "mark_manual",
+                                "label_he": "סימון לתרגום ידני",
+                                "message": null
+                            },
+                            {
+                                "kind": "download_docx",
+                                "label_he": "הורדה כקובצי Word",
+                                "message": null
+                            }
+                        ]
+                    }
+                },
+                "input_tokens": 3034,
+                "output_tokens": 149
+            }
+        ],
+        "U3#0": [
+            {
+                "call": "understand",
+                "answer": {
+                    "intent": "unsupported",
+                    "title_he": "טופס מקוון 972",
+                    "search": [],
+                    "query": null,
+                    "ops": [],
+                    "scope": null,
+                    "clarify": null,
+                    "unsupported": {
+                        "reason": "create_form",
+                        "message_he": "לא ניתן להפוך את טופס 972 לטופס מקוון באופן אוטומטי. אפשר לסמן אותו לטיפול ידני.",
+                        "parts": [],
+                        "alternatives": [
+                            {
+                                "kind": "mark_manual",
+                                "label_he": "סימון טופס 972 לטיפול ידני",
+                                "message": null
+                            }
+                        ]
+                    }
+                },
+                "input_tokens": 3037,
+                "output_tokens": 114
+            }
+        ],
+        "U4#0": [
+            {
+                "call": "understand",
+                "answer": {
+                    "intent": "unsupported",
+                    "title_he": "מחיקת טפסים ישנים",
+                    "search": [],
+                    "query": null,
+                    "ops": [],
+                    "scope": null,
+                    "clarify": null,
+                    "unsupported": {
+                        "reason": "delete_files",
+                        "message_he": "לא ניתן למחוק קבצים אוטומטית. אפשר לסמן טפסים לטיפול ידני, אך התיקייה „ישן” אינה מופיעה בקטלוג.",
+                        "parts": [],
+                        "alternatives": [
+                            {
+                                "kind": "mark_manual",
+                                "label_he": "סימון טפסים לטיפול ידני",
+                                "message": null
+                            }
+                        ]
+                    }
+                },
+                "input_tokens": 3036,
+                "output_tokens": 122
+            }
+        ],
+        "U5#0": [
+            {
+                "call": "understand",
+                "answer": {
+                    "intent": "unsupported",
+                    "title_he": "צבע הכותרות",
+                    "search": [],
+                    "query": null,
+                    "ops": [],
+                    "scope": null,
+                    "clarify": null,
+                    "unsupported": {
+                        "reason": "layout",
+                        "message_he": "אי אפשר לשנות את צבע הכותרות באופן אוטומטי. אפשר להוריד את הטפסים כקובצי Word ולשנות את הצבע ידנית.",
+                        "parts": [],
+                        "alternatives": [
+                            {
+                                "kind": "download_docx",
+                                "label_he": "הורדה כקובצי Word לעריכה ידנית",
+                                "message": null
+                            }
+                        ]
+                    }
+                },
+                "input_tokens": 3033,
+                "output_tokens": 120
+            }
+        ],
+        "U6#0": [
+            {
+                "call": "understand",
+                "answer": {
+                    "intent": "clarify",
+                    "title_he": "שדה טלפון נייד",
+                    "search": [
+                        {
+                            "kind": "phrase",
+                            "phrase": "מספר טלפון נייד",
+                            "morphology": "he_prefixes",
+                            "digits_flexible": false
+                        },
+                        {
+                            "kind": "phrase",
+                            "phrase": "טלפון נייד",
+                            "morphology": "he_prefixes",
+                            "digits_flexible": false
+                        },
+                        {
+                            "kind": "phrase",
+                            "phrase": "טלפון סלולרי",
+                            "morphology": "he_prefixes",
+                            "digits_flexible": false
+                        }
+                    ],
+                    "query": null,
+                    "ops": [],
+                    "scope": {
+                        "target": "library",
+                        "query": null
+                    },
+                    "clarify": {
+                        "question_he": "איזה נוסח להוסיף כשורה בתחתית הטפסים?",
+                        "options": [
+                            {
+                                "label_he": "מספר טלפון נייד: __________",
+                                "message": "תוסיפו בתחתית כל הטפסים את השורה 'מספר טלפון נייד: __________'.",
+                                "phrase": null
+                            },
+                            {
+                                "label_he": "טלפון נייד: __________",
+                                "message": "תוסיפו בתחתית כל הטפסים את השורה 'טלפון נייד: __________'.",
+                                "phrase": null
+                            }
+                        ]
+                    },
+                    "unsupported": null
+                },
+                "input_tokens": 3036,
+                "output_tokens": 364
+            }
+        ],
+        "U7#0": [
+            {
+                "call": "understand",
+                "answer": {
+                    "intent": "unsupported",
+                    "title_he": "החלפת חתימה סרוקה",
+                    "search": [],
+                    "query": null,
+                    "ops": [],
+                    "scope": null,
+                    "clarify": null,
+                    "unsupported": {
+                        "reason": "other",
+                        "message_he": "לא ניתן להחליף אוטומטית תמונת חתימה סרוקה בטפסים. אפשר לסמן את הטפסים לטיפול ידני או להוריד אותם כקובצי Word לעריכה ידנית.",
+                        "parts": [],
+                        "alternatives": [
+                            {
+                                "kind": "mark_manual",
+                                "label_he": "סימון לטיפול ידני",
+                                "message": null
+                            },
+                            {
+                                "kind": "download_docx",
+                                "label_he": "הורדה כקובצי Word",
+                                "message": null
+                            }
+                        ]
+                    }
+                },
+                "input_tokens": 3037,
+                "output_tokens": 184
+            }
+        ],
+        "R1#0": [
+            {
+                "call": "understand",
+                "answer": {
+                    "intent": "clarify",
+                    "title_he": "תוכן הטופס הנבחר",
+                    "search": [],
+                    "query": null,
+                    "ops": [],
+                    "scope": null,
+                    "clarify": {
+                        "question_he": "מה מספר הטופס שברצונך לקרוא?",
+                        "options": []
+                    },
+                    "unsupported": null
+                },
+                "input_tokens": 3040,
+                "output_tokens": 98
+            }
+        ],
+        "R2#0": [
+            {
+                "call": "understand",
+                "answer": {
+                    "intent": "change",
+                    "title_he": "הסרת פקס מרשימת משלוח",
+                    "search": [
+                        {
+                            "kind": "phrase",
+                            "phrase": "בדואר, בפקס או",
+                            "morphology": "none",
+                            "digits_flexible": false
+                        }
+                    ],
+                    "query": null,
+                    "ops": [
+                        {
+                            "op": "replace_text",
+                            "find": [
+                                "בדואר, בפקס או"
+                            ],
+                            "new_text": "בדואר או",
+                            "scope": null
+                        }
+                    ],
+                    "scope": {
+                        "target": "selection",
+                        "query": null
+                    },
+                    "clarify": null,
+                    "unsupported": null
+                },
+                "input_tokens": 3050,
+                "output_tokens": 108
+            },
+            {
+                "call": "compile",
+                "answer": {
+                    "evidence_ids": [
+                        "p1.v1"
+                    ],
+                    "rules": [
+                        {
+                            "type": "replace_text",
+                            "find_ids": [
+                                "p1.v1"
+                            ],
+                            "exception_ids": [],
+                            "new_text": "בדואר או",
+                            "scope": "span",
+                            "skip_if_present": null
+                        }
+                    ],
+                    "clarify": null,
+                    "unsupported": [],
+                    "questions_he": [],
+                    "assumptions_he": []
+                },
+                "input_tokens": 1187,
+                "output_tokens": 119
+            }
+        ],
+        "R3#0": [
+            {
+                "call": "understand",
+                "answer": {
+                    "intent": "change",
+                    "title_he": "החלפת מספר טלפון",
+                    "search": [
+                        {
+                            "kind": "phrase",
+                            "phrase": "04-8812345",
+                            "morphology": "none",
+                            "digits_flexible": true
+                        }
+                    ],
+                    "query": null,
+                    "ops": [
+                        {
+                            "op": "replace_text",
+                            "find": [
+                                "04-8812345"
+                            ],
+                            "new_text": "08-6060606",
+                            "scope": null
+                        }
+                    ],
+                    "scope": {
+                        "target": "library",
+                        "query": null
+                    },
+                    "clarify": null,
+                    "unsupported": {
+                        "reason": "send",
+                        "message_he": "אפשר להחליף את המספר בקבצים, אך אי אפשר לשלוח אותם בדוא״ל באופן אוטומטי.",
+                        "parts": [
+                            {
+                                "text_he": "שליחת הקבצים ל-a@b.com",
+                                "reason_he": "שליחת קבצים בדוא״ל אינה נתמכת."
+                            }
+                        ],
+                        "alternatives": [
+                            {
+                                "kind": "download_docx",
+                                "label_he": "הורדה כקובצי Word לשליחה ידנית",
+                                "message": null
+                            }
+                        ]
+                    }
+                },
+                "input_tokens": 3053,
+                "output_tokens": 204
+            }
+        ],
+        "R4#0": [
+            {
+                "call": "understand",
+                "answer": {
+                    "intent": "change",
+                    "title_he": "החלפת שם המוסד",
+                    "search": [
+                        {
+                            "kind": "phrase",
+                            "phrase": "המוסד לביטוח לאומי",
+                            "morphology": "he_definite_np",
+                            "digits_flexible": false
+                        }
+                    ],
+                    "query": null,
+                    "ops": [
+                        {
+                            "op": "rename_entity",
+                            "find": [
+                                "המוסד לביטוח לאומי"
+                            ],
+                            "new_text": "הביטוח הלאומי",
+                            "scope": null
+                        }
+                    ],
+                    "scope": {
+                        "target": "library",
+                        "query": null
+                    },
+                    "clarify": null,
+                    "unsupported": null
+                },
+                "input_tokens": 3049,
+                "output_tokens": 115
+            }
+        ],
+        "R5#0": [
+            {
+                "call": "understand",
+                "answer": {
+                    "intent": "change",
+                    "title_he": "עדכון שם הארגון",
+                    "search": [
+                        {
+                            "kind": "phrase",
+                            "phrase": "המוסד לביטוח לאומי",
+                            "morphology": "he_definite_np",
+                            "digits_flexible": false
+                        }
+                    ],
+                    "query": null,
+                    "ops": [
+                        {
+                            "op": "rename_entity",
+                            "find": [
+                                "המוסד לביטוח לאומי"
+                            ],
+                            "new_text": "הביטוח הלאומי",
+                            "scope": null
+                        }
+                    ],
+                    "scope": {
+                        "target": "library",
+                        "query": null
+                    },
+                    "clarify": null,
+                    "unsupported": null
+                },
+                "input_tokens": 3041,
+                "output_tokens": 172
+            }
+        ],
+        "R6#0": [
+            {
+                "call": "understand",
+                "answer": {
+                    "intent": "change",
+                    "title_he": "עדכון שם ופרטי טפסים",
+                    "search": [
+                        {
+                            "kind": "phrase",
+                            "phrase": "המוסד לביטוח לאומי",
+                            "morphology": "he_definite_np",
+                            "digits_flexible": false
+                        },
+                        {
+                            "kind": "phrase",
+                            "phrase": "04-8812345",
+                            "morphology": "none",
+                            "digits_flexible": true
+                        }
+                    ],
+                    "query": null,
+                    "ops": [
+                        {
+                            "op": "rename_entity",
+                            "find": [
+                                "המוסד לביטוח לאומי"
+                            ],
+                            "new_text": "הביטוח הלאומי",
+                            "scope": null
+                        },
+                        {
+                            "op": "replace_text",
+                            "find": [
+                                "04-8812345"
+                            ],
+                            "new_text": "08-6060606",
+                            "scope": null
+                        },
+                        {
+                            "op": "bump_version_label",
+                            "find": [],
+                            "new_text": "10.2026",
+                            "scope": null
+                        }
+                    ],
+                    "scope": {
+                        "target": "library",
+                        "query": null
+                    },
+                    "clarify": null,
+                    "unsupported": null
+                },
+                "input_tokens": 3076,
+                "output_tokens": 190
+            }
+        ],
+        "M1#0": [
+            {
+                "call": "understand",
+                "answer": {
+                    "intent": "question",
+                    "title_he": "משלוח טפסים בפקס",
+                    "search": [
+                        {
+                            "kind": "phrase",
+                            "phrase": "בפקס",
+                            "morphology": "he_prefixes",
+                            "digits_flexible": false
+                        },
+                        {
+                            "kind": "phrase",
+                            "phrase": "באמצעות פקס",
+                            "morphology": "he_prefixes",
+                            "digits_flexible": false
+                        },
+                        {
+                            "kind": "phrase",
+                            "phrase": "בפקסימיליה",
+                            "morphology": "he_prefixes",
+                            "digits_flexible": false
+                        },
+                        {
+                            "kind": "phrase",
+                            "phrase": "למספר פקס",
+                            "morphology": "he_prefixes",
+                            "digits_flexible": false
+                        }
+                    ],
+                    "query": {
+                        "all": [],
+                        "any": [
+                            {
+                                "phrase": "בפקס",
+                                "morphology": "he_prefixes",
+                                "digits_flexible": false
+                            },
+                            {
+                                "phrase": "באמצעות פקס",
+                                "morphology": "he_prefixes",
+                                "digits_flexible": false
+                            },
+                            {
+                                "phrase": "בפקסימיליה",
+                                "morphology": "he_prefixes",
+                                "digits_flexible": false
+                            },
+                            {
+                                "phrase": "למספר פקס",
+                                "morphology": "he_prefixes",
+                                "digits_flexible": false
+                            }
+                        ],
+                        "variants_of": null,
+                        "filters": {
+                            "folders": [],
+                            "form_codes": [],
+                            "language": null,
+                            "doc_type": [],
+                            "tagged": null,
+                            "has_old_logo": null,
+                            "version_year_lte": null,
+                            "version_year_gte": null
+                        }
+                    },
+                    "ops": [],
+                    "scope": null,
+                    "clarify": null,
+                    "unsupported": null
+                },
+                "input_tokens": 3035,
+                "output_tokens": 293
+            },
+            {
+                "call": "understand",
+                "answer": {
+                    "intent": "change",
+                    "title_he": "הסרת פקס מהוראות המשלוח",
+                    "search": [
+                        {
+                            "kind": "phrase",
+                            "phrase": "בפקס",
+                            "morphology": "he_prefixes",
+                            "digits_flexible": false
+                        }
+                    ],
+                    "query": null,
+                    "ops": [
+                        {
+                            "op": "delete_text",
+                            "find": [
+                                "בפקס"
+                            ],
+                            "new_text": null,
+                            "scope": "span"
+                        }
+                    ],
+                    "scope": {
+                        "target": "previous",
+                        "query": null
+                    },
+                    "clarify": null,
+                    "unsupported": null
+                },
+                "input_tokens": 3100,
+                "output_tokens": 103
+            },
+            {
+                "call": "compile",
+                "answer": {
+                    "evidence_ids": [
+                        "p1.v1",
+                        "p1.c1",
+                        "p1.c2",
+                        "p1.c3"
+                    ],
+                    "rules": [
+                        {
+                            "type": "replace_text",
+                            "find_ids": [
+                                "p1.c1"
+                            ],
+                            "exception_ids": [],
+                            "new_text": "בדואר או",
+                            "scope": null,
+                            "skip_if_present": null
+                        },
+                        {
+                            "type": "replace_text",
+                            "find_ids": [
+                                "p1.c2"
+                            ],
+                            "exception_ids": [],
+                            "new_text": "או",
+                            "scope": null,
+                            "skip_if_present": null
+                        },
+                        {
+                            "type": "replace_text",
+                            "find_ids": [
+                                "p1.c3"
+                            ],
+                            "exception_ids": [],
+                            "new_text": "הלאומי",
+                            "scope": null,
+                            "skip_if_present": null
+                        }
+                    ],
+                    "clarify": null,
+                    "unsupported": [],
+                    "questions_he": [],
+                    "assumptions_he": []
+                },
+                "input_tokens": 1319,
+                "output_tokens": 231
+            }
+        ],
+        "M2#0": [
+            {
+                "call": "understand",
+                "answer": {
+                    "intent": "change",
+                    "title_he": "החלפת מספר טלפון",
+                    "search": [
+                        {
+                            "kind": "phrase",
+                            "phrase": "04-8812345",
+                            "morphology": "none",
+                            "digits_flexible": true
+                        }
+                    ],
+                    "query": null,
+                    "ops": [
+                        {
+                            "op": "replace_text",
+                            "find": [
+                                "04-8812345"
+                            ],
+                            "new_text": "08-6060606",
+                            "scope": "span"
+                        }
+                    ],
+                    "scope": {
+                        "target": "library",
+                        "query": null
+                    },
+                    "clarify": null,
+                    "unsupported": null
+                },
+                "input_tokens": 3043,
+                "output_tokens": 105
+            },
+            {
+                "call": "understand",
+                "answer": {
+                    "intent": "change",
+                    "title_he": "החלפת מספר באבטלה",
+                    "search": [
+                        {
+                            "kind": "phrase",
+                            "phrase": "04-8812345",
+                            "morphology": "none",
+                            "digits_flexible": true
+                        }
+                    ],
+                    "query": null,
+                    "ops": [
+                        {
+                            "op": "replace_text",
+                            "find": [
+                                "04-8812345"
+                            ],
+                            "new_text": "08-6060606",
+                            "scope": null
+                        }
+                    ],
+                    "scope": {
+                        "target": "query",
+                        "query": {
+                            "all": [],
+                            "any": [],
+                            "variants_of": null,
+                            "filters": {
+                                "folders": [
+                                    "BTL-demo-library/אבטלה"
+                                ],
+                                "form_codes": [],
+                                "language": null,
+                                "doc_type": [],
+                                "tagged": null,
+                                "has_old_logo": null,
+                                "version_year_lte": null,
+                                "version_year_gte": null
+                            }
+                        }
+                    },
+                    "clarify": null,
+                    "unsupported": null
+                },
+                "input_tokens": 3077,
+                "output_tokens": 167
+            },
+            {
+                "call": "understand",
+                "answer": {
+                    "intent": "clarify",
+                    "title_he": "החלפת מספר באבטלה",
+                    "search": [
+                        {
+                            "kind": "phrase",
+                            "phrase": "04-8812345",
+                            "morphology": "none",
+                            "digits_flexible": true
+                        }
+                    ],
+                    "query": null,
+                    "ops": [],
+                    "scope": {
+                        "target": "query",
+                        "query": {
+                            "all": [],
+                            "any": [],
+                            "variants_of": null,
+                            "filters": {
+                                "folders": [
+                                    "BTL-demo-library/אבטלה"
+                                ],
+                                "form_codes": [],
+                                "language": null,
+                                "doc_type": [],
+                                "tagged": null,
+                                "has_old_logo": null,
+                                "version_year_lte": null,
+                                "version_year_gte": null
+                            }
+                        }
+                    },
+                    "clarify": {
+                        "question_he": "לאיזה מספר להחליף את 04-8812345 בתיקיית אבטלה?",
+                        "options": [
+                            {
+                                "label_he": "למספר שנמסר קודם",
+                                "message": "החליפו את המספר 04-8812345 ב-08-6060606 רק בתיקיית אבטלה.",
+                                "phrase": null
+                            }
+                        ]
+                    },
+                    "unsupported": null
+                },
+                "input_tokens": 3126,
+                "output_tokens": 250
+            },
+            {
+                "call": "understand",
+                "answer": {
+                    "intent": "change",
+                    "title_he": "החלפת מספר באבטלה",
+                    "search": [
+                        {
+                            "kind": "phrase",
+                            "phrase": "04-8812345",
+                            "morphology": "none",
+                            "digits_flexible": true
+                        }
+                    ],
+                    "query": null,
+                    "ops": [
+                        {
+                            "op": "replace_text",
+                            "find": [
+                                "04-8812345"
+                            ],
+                            "new_text": "08-6060606",
+                            "scope": null
+                        }
+                    ],
+                    "scope": {
+                        "target": "query",
+                        "query": {
+                            "all": [],
+                            "any": [],
+                            "variants_of": null,
+                            "filters": {
+                                "folders": [
+                                    "BTL-demo-library/אבטלה"
+                                ],
+                                "form_codes": [],
+                                "language": null,
+                                "doc_type": [],
+                                "tagged": null,
+                                "has_old_logo": null,
+                                "version_year_lte": null,
+                                "version_year_gte": null
+                            }
+                        }
+                    },
+                    "clarify": null,
+                    "unsupported": null
+                },
+                "input_tokens": 3111,
+                "output_tokens": 166
+            }
+        ],
+        "M3#0": [
+            {
+                "call": "understand",
+                "answer": {
+                    "intent": "question",
+                    "title_he": "פקס ללא וואטסאפ",
+                    "search": [
+                        {
+                            "kind": "phrase",
+                            "phrase": "פקס",
+                            "morphology": "he_prefixes",
+                            "digits_flexible": false
+                        },
+                        {
+                            "kind": "phrase",
+                            "phrase": "פקסימיליה",
+                            "morphology": "he_prefixes",
+                            "digits_flexible": false
+                        },
+                        {
+                            "kind": "phrase",
+                            "phrase": "וואטסאפ",
+                            "morphology": "he_prefixes",
+                            "digits_flexible": false
+                        },
+                        {
+                            "kind": "phrase",
+                            "phrase": "ווטסאפ",
+                            "morphology": "he_prefixes",
+                            "digits_flexible": false
+                        },
+                        {
+                            "kind": "phrase",
+                            "phrase": "וואטס אפ",
+                            "morphology": "he_prefixes",
+                            "digits_flexible": false
+                        }
+                    ],
+                    "query": {
+                        "all": [
+                            {
+                                "phrase": null,
+                                "morphology": null,
+                                "digits_flexible": null,
+                                "not": {
+                                    "phrase": "וואטסאפ",
+                                    "morphology": "he_prefixes",
+                                    "digits_flexible": false
+                                }
+                            },
+                            {
+                                "phrase": null,
+                                "morphology": null,
+                                "digits_flexible": null,
+                                "not": {
+                                    "phrase": "ווטסאפ",
+                                    "morphology": "he_prefixes",
+                                    "digits_flexible": false
+                                }
+                            },
+                            {
+                                "phrase": null,
+                                "morphology": null,
+                                "digits_flexible": null,
+                                "not": {
+                                    "phrase": "וואטס אפ",
+                                    "morphology": "he_prefixes",
+                                    "digits_flexible": false
+                                }
+                            }
+                        ],
+                        "any": [
+                            {
+                                "phrase": "פקס",
+                                "morphology": "he_prefixes",
+                                "digits_flexible": false
+                            },
+                            {
+                                "phrase": "פקסימיליה",
+                                "morphology": "he_prefixes",
+                                "digits_flexible": false
+                            }
+                        ],
+                        "variants_of": null,
+                        "filters": {
+                            "folders": [],
+                            "form_codes": [],
+                            "language": null,
+                            "doc_type": [],
+                            "tagged": null,
+                            "has_old_logo": null,
+                            "version_year_lte": null,
+                            "version_year_gte": null
+                        }
+                    },
+                    "ops": [],
+                    "scope": null,
+                    "clarify": null,
+                    "unsupported": null
+                },
+                "input_tokens": 3040,
+                "output_tokens": 450
+            },
+            {
+                "call": "understand",
+                "answer": {
+                    "intent": "question",
+                    "title_he": "פקס ללא וואטסאפ בעברית",
+                    "search": [
+                        {
+                            "kind": "phrase",
+                            "phrase": "פקס",
+                            "morphology": "he_prefixes",
+                            "digits_flexible": false
+                        },
+                        {
+                            "kind": "phrase",
+                            "phrase": "פקסימיליה",
+                            "morphology": "he_prefixes",
+                            "digits_flexible": false
+                        },
+                        {
+                            "kind": "phrase",
+                            "phrase": "וואטסאפ",
+                            "morphology": "he_prefixes",
+                            "digits_flexible": false
+                        },
+                        {
+                            "kind": "phrase",
+                            "phrase": "ווטסאפ",
+                            "morphology": "he_prefixes",
+                            "digits_flexible": false
+                        },
+                        {
+                            "kind": "phrase",
+                            "phrase": "וואטס אפ",
+                            "morphology": "he_prefixes",
+                            "digits_flexible": false
+                        }
+                    ],
+                    "query": null,
+                    "ops": [],
+                    "scope": null,
+                    "clarify": {
+                        "question_he": "אילו שפות לכלול אחרי הסרת הטפסים בערבית?",
+                        "options": [
+                            {
+                                "label_he": "עברית בלבד",
+                                "message": "כמה טפסים בעברית בלבד מזכירים פקס או פקסימיליה ואינם מזכירים וואטסאפ, ווטסאפ או וואטס אפ?",
+                                "phrase": null
+                            },
+                            {
+                                "label_he": "גם טפסים מעורבי שפות",
+                                "message": "כמה טפסים בעברית או בשפות מעורבות מזכירים פקס או פקסימיליה ואינם מזכירים וואטסאפ, ווטסאפ או וואטס אפ?",
+                                "phrase": null
+                            }
+                        ]
+                    },
+                    "unsupported": null
+                },
+                "input_tokens": 3102,
+                "output_tokens": 429
+            },
+            {
+                "call": "understand",
+                "answer": {
+                    "intent": "question",
+                    "title_he": "פקס ללא וואטסאפ",
+                    "search": [
+                        {
+                            "kind": "phrase",
+                            "phrase": "פקס",
+                            "morphology": "he_prefixes",
+                            "digits_flexible": false
+                        },
+                        {
+                            "kind": "phrase",
+                            "phrase": "פקסימיליה",
+                            "morphology": "he_prefixes",
+                            "digits_flexible": false
+                        },
+                        {
+                            "kind": "phrase",
+                            "phrase": "וואטסאפ",
+                            "morphology": "he_prefixes",
+                            "digits_flexible": false
+                        },
+                        {
+                            "kind": "phrase",
+                            "phrase": "ווטסאפ",
+                            "morphology": "he_prefixes",
+                            "digits_flexible": false
+                        },
+                        {
+                            "kind": "phrase",
+                            "phrase": "וואטס אפ",
+                            "morphology": "he_prefixes",
+                            "digits_flexible": false
+                        }
+                    ],
+                    "query": {
+                        "all": [
+                            {
+                                "phrase": null,
+                                "morphology": null,
+                                "digits_flexible": null,
+                                "not": {
+                                    "phrase": "וואטסאפ",
+                                    "morphology": "he_prefixes",
+                                    "digits_flexible": false
+                                }
+                            },
+                            {
+                                "phrase": null,
+                                "morphology": null,
+                                "digits_flexible": null,
+                                "not": {
+                                    "phrase": "ווטסאפ",
+                                    "morphology": "he_prefixes",
+                                    "digits_flexible": false
+                                }
+                            },
+                            {
+                                "phrase": null,
+                                "morphology": null,
+                                "digits_flexible": null,
+                                "not": {
+                                    "phrase": "וואטס אפ",
+                                    "morphology": "he_prefixes",
+                                    "digits_flexible": false
+                                }
+                            },
+                            {
+                                "phrase": null,
+                                "morphology": null,
+                                "digits_flexible": null,
+                                "not": {
+                                    "phrase": "וואטסאפ",
+                                    "morphology": "he_prefixes",
+                                    "digits_flexible": false
+                                }
+                            }
+                        ],
+                        "any": [
+                            {
+                                "phrase": "פקס",
+                                "morphology": "he_prefixes",
+                                "digits_flexible": false
+                            },
+                            {
+                                "phrase": "פקסימיליה",
+                                "morphology": "he_prefixes",
+                                "digits_flexible": false
+                            }
+                        ],
+                        "variants_of": null,
+                        "filters": {
+                            "folders": [],
+                            "form_codes": [],
+                            "language": "he",
+                            "doc_type": [],
+                            "tagged": null,
+                            "has_old_logo": null,
+                            "version_year_lte": null,
+                            "version_year_gte": null
+                        }
+                    },
+                    "ops": [],
+                    "scope": null,
+                    "clarify": null,
+                    "unsupported": null
+                },
+                "input_tokens": 3126,
+                "output_tokens": 531
+            }
+        ],
+        "M4#0": [
+            {
+                "call": "understand",
+                "answer": {
+                    "intent": "question",
+                    "title_he": "פקס ללא וואטסאפ",
+                    "search": [
+                        {
+                            "kind": "phrase",
+                            "phrase": "פקס",
+                            "morphology": "he_prefixes",
+                            "digits_flexible": false
+                        },
+                        {
+                            "kind": "phrase",
+                            "phrase": "פקסימיליה",
+                            "morphology": "he_prefixes",
+                            "digits_flexible": false
+                        },
+                        {
+                            "kind": "phrase",
+                            "phrase": "וואטסאפ",
+                            "morphology": "he_prefixes",
+                            "digits_flexible": false
+                        },
+                        {
+                            "kind": "phrase",
+                            "phrase": "ווטסאפ",
+                            "morphology": "he_prefixes",
+                            "digits_flexible": false
+                        },
+                        {
+                            "kind": "phrase",
+                            "phrase": "וואטסאפ",
+                            "morphology": "he_prefixes",
+                            "digits_flexible": false
+                        }
+                    ],
+                    "query": {
+                        "all": [
+                            {
+                                "phrase": "פקס",
+                                "morphology": "he_prefixes",
+                                "digits_flexible": false,
+                                "not": {
+                                    "phrase": "וואטסאפ",
+                                    "morphology": "he_prefixes",
+                                    "digits_flexible": false
+                                }
+                            },
+                            {
+                                "phrase": null,
+                                "morphology": null,
+                                "digits_flexible": null,
+                                "not": {
+                                    "phrase": "ווטסאפ",
+                                    "morphology": "he_prefixes",
+                                    "digits_flexible": false
+                                }
+                            }
+                        ],
+                        "any": [],
+                        "variants_of": null,
+                        "filters": {
+                            "folders": [],
+                            "form_codes": [],
+                            "language": null,
+                            "doc_type": [],
+                            "tagged": null,
+                            "has_old_logo": null,
+                            "version_year_lte": null,
+                            "version_year_gte": null
+                        }
+                    },
+                    "ops": [],
+                    "scope": null,
+                    "clarify": null,
+                    "unsupported": null
+                },
+                "input_tokens": 3040,
+                "output_tokens": 467
+            },
+            {
+                "call": "understand",
+                "answer": {
+                    "intent": "unsupported",
+                    "title_he": "שמירת בדיקה חוזרת",
+                    "search": [],
+                    "query": null,
+                    "ops": [],
+                    "scope": null,
+                    "clarify": null,
+                    "unsupported": {
+                        "reason": "other",
+                        "message_he": "אי אפשר לשמור בדיקה קבועה אוטומטית. אפשר להריץ שוב את החיפוש אחר טפסים שמזכירים פקס ואינם מזכירים וואטסאפ.",
+                        "parts": [],
+                        "alternatives": [
+                            {
+                                "kind": "message",
+                                "label_he": "הרצת הבדיקה מחדש",
+                                "message": "כמה טפסים מזכירים פקס ולא מזכירים וואטסאפ או ווטסאפ?"
+                            }
+                        ]
+                    }
+                },
+                "input_tokens": 3082,
+                "output_tokens": 180
+            }
+        ],
+        "M5#0": [
+            {
+                "call": "understand",
+                "answer": {
+                    "intent": "change",
+                    "title_he": "החלפת מספר טלפון",
+                    "search": [
+                        {
+                            "kind": "phrase",
+                            "phrase": "04-8812345",
+                            "morphology": "none",
+                            "digits_flexible": true
+                        }
+                    ],
+                    "query": null,
+                    "ops": [
+                        {
+                            "op": "replace_text",
+                            "find": [
+                                "04-8812345"
+                            ],
+                            "new_text": "08-6060606",
+                            "scope": "span"
+                        }
+                    ],
+                    "scope": {
+                        "target": "library",
+                        "query": null
+                    },
+                    "clarify": null,
+                    "unsupported": null
+                },
+                "input_tokens": 3043,
+                "output_tokens": 105
+            },
+            {
+                "call": "understand",
+                "answer": {
+                    "intent": "change",
+                    "title_he": "ביטול החלפת המספר",
+                    "search": [
+                        {
+                            "kind": "phrase",
+                            "phrase": "08-6060606",
+                            "morphology": "none",
+                            "digits_flexible": true
+                        }
+                    ],
+                    "query": null,
+                    "ops": [
+                        {
+                            "op": "replace_text",
+                            "find": [
+                                "08-6060606"
+                            ],
+                            "new_text": "04-8812345",
+                            "scope": null
+                        }
+                    ],
+                    "scope": {
+                        "target": "previous",
+                        "query": null
+                    },
+                    "clarify": null,
+                    "unsupported": null
+                },
+                "input_tokens": 3075,
+                "output_tokens": 169
+            },
+            {
+                "call": "understand",
+                "answer": {
+                    "intent": "clarify",
+                    "title_he": "ביטול החלפת המספר",
+                    "search": [
+                        {
+                            "kind": "phrase",
+                            "phrase": "08-6060606",
+                            "morphology": "none",
+                            "digits_flexible": true
+                        }
+                    ],
+                    "query": null,
+                    "ops": [],
+                    "scope": {
+                        "target": "previous",
+                        "query": null
+                    },
+                    "clarify": {
+                        "question_he": "להחליף בחזרה את 08-6060606 ב־04-8812345 בטפסים ששונו?",
+                        "options": [
+                            {
+                                "label_he": "כן, להחזיר את המספר המקורי",
+                                "message": "בטפסים ששונו בשינוי האחרון, החליפו את 08-6060606 ב-04-8812345.",
+                                "phrase": null
+                            }
+                        ]
+                    },
+                    "unsupported": null
+                },
+                "input_tokens": 3124,
+                "output_tokens": 201
+            },
+            {
+                "call": "understand",
+                "answer": {
+                    "intent": "change",
+                    "title_he": "ביטול החלפת המספר",
+                    "search": [
+                        {
+                            "kind": "phrase",
+                            "phrase": "08-6060606",
+                            "morphology": "none",
+                            "digits_flexible": true
+                        }
+                    ],
+                    "query": null,
+                    "ops": [
+                        {
+                            "op": "replace_text",
+                            "find": [
+                                "08-6060606"
+                            ],
+                            "new_text": "04-8812345",
+                            "scope": null
+                        }
+                    ],
+                    "scope": {
+                        "target": "previous",
+                        "query": null
+                    },
+                    "clarify": null,
+                    "unsupported": null
+                },
+                "input_tokens": 3109,
+                "output_tokens": 138
+            }
+        ],
+        "D2#0": [
+            {
+                "call": "understand",
+                "answer": {
+                    "intent": "question",
+                    "title_he": "ניסוחים למספר זהות",
+                    "search": [
+                        {
+                            "kind": "phrase",
+                            "phrase": "מספר זהות",
+                            "morphology": "he_prefixes",
+                            "digits_flexible": false
+                        },
+                        {
+                            "kind": "phrase",
+                            "phrase": "מס' זהות",
+                            "morphology": "he_prefixes",
+                            "digits_flexible": false
+                        },
+                        {
+                            "kind": "phrase",
+                            "phrase": "ת.ז.",
+                            "morphology": "none",
+                            "digits_flexible": false
+                        },
+                        {
+                            "kind": "phrase",
+                            "phrase": "תעודת זהות",
+                            "morphology": "he_prefixes",
+                            "digits_flexible": false
+                        },
+                        {
+                            "kind": "phrase",
+                            "phrase": "מספר תעודת זהות",
+                            "morphology": "he_prefixes",
+                            "digits_flexible": false
+                        },
+                        {
+                            "kind": "phrase",
+                            "phrase": "מספר הזהות",
+                            "morphology": "he_prefixes",
+                            "digits_flexible": false
+                        }
+                    ],
+                    "query": {
+                        "all": [],
+                        "any": [],
+                        "variants_of": [
+                            "מספר זהות",
+                            "מס' זהות",
+                            "ת.ז.",
+                            "תעודת זהות",
+                            "מספר תעודת זהות",
+                            "מספר הזהות"
+                        ],
+                        "filters": {
+                            "folders": [],
+                            "form_codes": [],
+                            "language": null,
+                            "doc_type": [],
+                            "tagged": null,
+                            "has_old_logo": null,
+                            "version_year_lte": null,
+                            "version_year_gte": null
+                        }
+                    },
+                    "ops": [],
+                    "scope": null,
+                    "clarify": null,
+                    "unsupported": null
+                },
+                "input_tokens": 3035,
+                "output_tokens": 285
+            }
+        ],
+        "D3#0": [
+            {
+                "call": "understand",
+                "answer": {
+                    "intent": "change",
+                    "title_he": "החלפת מספר טלפון",
+                    "search": [
+                        {
+                            "kind": "phrase",
+                            "phrase": "04-8812345",
+                            "morphology": "none",
+                            "digits_flexible": true
+                        }
+                    ],
+                    "query": null,
+                    "ops": [
+                        {
+                            "op": "replace_text",
+                            "find": [
+                                "04-8812345"
+                            ],
+                            "new_text": "08-6060606",
+                            "scope": "span"
+                        }
+                    ],
+                    "scope": {
+                        "target": "library",
+                        "query": null
+                    },
+                    "clarify": null,
+                    "unsupported": null
+                },
+                "input_tokens": 3042,
+                "output_tokens": 105
+            }
+        ],
+        "D4#0": [
+            {
+                "call": "understand",
+                "answer": {
+                    "intent": "change",
+                    "title_he": "הסרת פקס מהוראות משלוח",
+                    "search": [
+                        {
+                            "kind": "phrase",
+                            "phrase": "בפקס",
+                            "morphology": "he_prefixes",
+                            "digits_flexible": false
+                        }
+                    ],
+                    "query": null,
+                    "ops": [
+                        {
+                            "op": "delete_text",
+                            "find": [
+                                "בפקס"
+                            ],
+                            "new_text": null,
+                            "scope": "span"
+                        }
+                    ],
+                    "scope": {
+                        "target": "library",
+                        "query": null
+                    },
+                    "clarify": null,
+                    "unsupported": null
+                },
+                "input_tokens": 3039,
+                "output_tokens": 102
+            },
+            {
+                "call": "compile",
+                "answer": {
+                    "evidence_ids": [
+                        "p1.v1",
+                        "p1.c1",
+                        "p1.c2",
+                        "p1.c3"
+                    ],
+                    "rules": [
+                        {
+                            "type": "replace_text",
+                            "find_ids": [
+                                "p1.c1"
+                            ],
+                            "exception_ids": [],
+                            "new_text": "בדואר או",
+                            "scope": null,
+                            "skip_if_present": null
+                        },
+                        {
+                            "type": "replace_text",
+                            "find_ids": [
+                                "p1.c2"
+                            ],
+                            "exception_ids": [],
+                            "new_text": "או",
+                            "scope": null,
+                            "skip_if_present": null
+                        },
+                        {
+                            "type": "replace_text",
+                            "find_ids": [
+                                "p1.c3"
+                            ],
+                            "exception_ids": [],
+                            "new_text": "הלאומי",
+                            "scope": null,
+                            "skip_if_present": null
+                        }
+                    ],
+                    "clarify": null,
+                    "unsupported": [],
+                    "questions_he": [],
+                    "assumptions_he": []
+                },
+                "input_tokens": 1318,
+                "output_tokens": 229
+            }
+        ],
+        "D5#0": [
+            {
+                "call": "understand",
+                "answer": {
+                    "intent": "change",
+                    "title_he": "עדכון שם ולוגו",
+                    "search": [
+                        {
+                            "kind": "phrase",
+                            "phrase": "המוסד לביטוח לאומי",
+                            "morphology": "he_definite_np",
+                            "digits_flexible": false
+                        },
+                        {
+                            "kind": "phrase",
+                            "phrase": "מוסד לביטוח לאומי",
+                            "morphology": "he_definite_np",
+                            "digits_flexible": false
+                        }
+                    ],
+                    "query": null,
+                    "ops": [
+                        {
+                            "op": "rename_entity",
+                            "find": [
+                                "המוסד לביטוח לאומי",
+                                "מוסד לביטוח לאומי"
+                            ],
+                            "new_text": "הביטוח הלאומי",
+                            "scope": null
+                        },
+                        {
+                            "op": "replace_logo",
+                            "find": [],
+                            "new_text": null,
+                            "scope": null
+                        }
+                    ],
+                    "scope": {
+                        "target": "library",
+                        "query": null
+                    },
+                    "clarify": null,
+                    "unsupported": null
+                },
+                "input_tokens": 3052,
+                "output_tokens": 262
+            }
+        ]
+    }
+}

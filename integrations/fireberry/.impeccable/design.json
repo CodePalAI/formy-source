@@ -1,0 +1,1230 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-10-24T19:44:49Z",
+  "title": "Design System: Formy for Fireberry",
+  "extensions": {
+    "scope": {
+      "package": "integrations/fireberry",
+      "designMd": "integrations/fireberry/DESIGN.md",
+      "surfaces": [
+        "side panel (src/surfaces/side)",
+        "record component (src/surfaces/record)",
+        "Formy page (src/surfaces/global)"
+      ],
+      "sources": [
+        "src/ui/base.css",
+        "src/ui/panel.css",
+        "src/ui/global.css",
+        "src/preview/preview.css",
+        "src/ui/primitives.tsx",
+        "src/ui/icons.tsx",
+        "src/features/*.tsx",
+        "src/preview/PhonePreview.tsx",
+        "src/app/PanelApp.tsx",
+        "src/app/GlobalApp.tsx",
+        "src/core/card.ts"
+      ],
+      "relation": "The root DESIGN.md (Formy: Rubik, blue and cyan) stays authoritative for the Nuxt client. This package wears Fireberry's chrome; Formy's palette and Rubik appear only inside the depicted phone (.fp), under the root rule 'Do depict a third-party app in its own colours and type, scoped to the depiction'."
+    },
+    "colorMeta": {
+      "fb-white": {
+        "role": "neutral",
+        "displayName": "White",
+        "cssVariable": "--fb-white",
+        "source": "src/ui/base.css",
+        "tonalRamp": [
+          "#16181d",
+          "#414858",
+          "#565f76",
+          "#8a93a8",
+          "#c4c9d4",
+          "#e2e3e9",
+          "#f1f2f4",
+          "#f9f9fb"
+        ]
+      },
+      "fb-gray-1": {
+        "role": "neutral",
+        "displayName": "Gray 1, hover wash",
+        "cssVariable": "--fb-gray-1",
+        "source": "src/ui/base.css",
+        "tonalRamp": [
+          "#16181d",
+          "#414858",
+          "#565f76",
+          "#8a93a8",
+          "#c4c9d4",
+          "#e2e3e9",
+          "#f1f2f4",
+          "#f9f9fb"
+        ]
+      },
+      "fb-gray-2": {
+        "role": "neutral",
+        "displayName": "Gray 2, page ground",
+        "cssVariable": "--fb-gray-2",
+        "source": "src/ui/base.css",
+        "tonalRamp": [
+          "#16181d",
+          "#414858",
+          "#565f76",
+          "#8a93a8",
+          "#c4c9d4",
+          "#e2e3e9",
+          "#f1f2f4",
+          "#f9f9fb"
+        ]
+      },
+      "fb-gray-3": {
+        "role": "neutral",
+        "displayName": "Gray 3, hairline",
+        "cssVariable": "--fb-gray-3",
+        "source": "src/ui/base.css",
+        "tonalRamp": [
+          "#16181d",
+          "#414858",
+          "#565f76",
+          "#8a93a8",
+          "#c4c9d4",
+          "#e2e3e9",
+          "#f1f2f4",
+          "#f9f9fb"
+        ]
+      },
+      "fb-gray-4": {
+        "role": "neutral",
+        "displayName": "Gray 4, spine and button edge",
+        "cssVariable": "--fb-gray-4",
+        "source": "src/ui/base.css",
+        "tonalRamp": [
+          "#16181d",
+          "#414858",
+          "#565f76",
+          "#8a93a8",
+          "#c4c9d4",
+          "#e2e3e9",
+          "#f1f2f4",
+          "#f9f9fb"
+        ]
+      },
+      "fb-gray-5": {
+        "role": "neutral",
+        "displayName": "Gray 5, hover edge and disabled fill",
+        "cssVariable": "--fb-gray-5",
+        "source": "src/ui/base.css",
+        "tonalRamp": [
+          "#16181d",
+          "#414858",
+          "#565f76",
+          "#8a93a8",
+          "#c4c9d4",
+          "#e2e3e9",
+          "#f1f2f4",
+          "#f9f9fb"
+        ]
+      },
+      "fb-gray-6": {
+        "role": "neutral",
+        "displayName": "Gray 6, separator dot and disabled label",
+        "cssVariable": "--fb-gray-6",
+        "source": "src/ui/base.css",
+        "tonalRamp": [
+          "#16181d",
+          "#414858",
+          "#565f76",
+          "#8a93a8",
+          "#c4c9d4",
+          "#e2e3e9",
+          "#f1f2f4",
+          "#f9f9fb"
+        ]
+      },
+      "fb-gray-7": {
+        "role": "neutral",
+        "displayName": "Gray 7, 3:1 edge and ahead ring (Fireberry's label gray, never readable text)",
+        "cssVariable": "--fb-gray-7",
+        "source": "src/ui/base.css",
+        "tonalRamp": [
+          "#16181d",
+          "#414858",
+          "#565f76",
+          "#8a93a8",
+          "#c4c9d4",
+          "#e2e3e9",
+          "#f1f2f4",
+          "#f9f9fb"
+        ]
+      },
+      "fb-gray-8": {
+        "role": "neutral",
+        "displayName": "Gray 8, label gray (6.4:1)",
+        "cssVariable": "--fb-gray-8",
+        "source": "src/ui/base.css",
+        "tonalRamp": [
+          "#16181d",
+          "#414858",
+          "#565f76",
+          "#8a93a8",
+          "#c4c9d4",
+          "#e2e3e9",
+          "#f1f2f4",
+          "#f9f9fb"
+        ]
+      },
+      "fb-gray-9": {
+        "role": "neutral",
+        "displayName": "Gray 9, secondary ink",
+        "cssVariable": "--fb-gray-9",
+        "source": "src/ui/base.css",
+        "tonalRamp": [
+          "#16181d",
+          "#414858",
+          "#565f76",
+          "#8a93a8",
+          "#c4c9d4",
+          "#e2e3e9",
+          "#f1f2f4",
+          "#f9f9fb"
+        ]
+      },
+      "fb-gray-10": {
+        "role": "neutral",
+        "displayName": "Gray 10, value ink",
+        "cssVariable": "--fb-gray-10",
+        "source": "src/ui/base.css",
+        "tonalRamp": [
+          "#16181d",
+          "#414858",
+          "#565f76",
+          "#8a93a8",
+          "#c4c9d4",
+          "#e2e3e9",
+          "#f1f2f4",
+          "#f9f9fb"
+        ]
+      },
+      "fb-navy": {
+        "role": "secondary",
+        "displayName": "Stage Navy",
+        "cssVariable": "--fb-navy",
+        "source": "src/ui/base.css (the stage bar's current-stage navy)",
+        "tonalRamp": [
+          "#191942",
+          "#25255b",
+          "#484c85",
+          "#666ba8",
+          "#868ccb",
+          "#b0b6eb",
+          "#dadfff",
+          "#ececf3"
+        ]
+      },
+      "fb-navy-tint": {
+        "role": "secondary",
+        "displayName": "Stage Tint",
+        "cssVariable": "--fb-navy-tint",
+        "source": "src/ui/base.css",
+        "tonalRamp": [
+          "#191942",
+          "#25255b",
+          "#484c85",
+          "#666ba8",
+          "#868ccb",
+          "#b0b6eb",
+          "#dadfff",
+          "#ececf3"
+        ]
+      },
+      "fb-ocean": {
+        "role": "tertiary",
+        "displayName": "Link Ocean",
+        "cssVariable": "--fb-ocean",
+        "source": "src/ui/base.css",
+        "tonalRamp": [
+          "#001c49",
+          "#023477",
+          "#1f58ad",
+          "#266fd9",
+          "#4790fd",
+          "#90bcff",
+          "#bed3f3",
+          "#e9f0fb"
+        ]
+      },
+      "fb-ocean-strong": {
+        "role": "tertiary",
+        "displayName": "Link Ocean Strong",
+        "cssVariable": "--fb-ocean-strong",
+        "source": "src/ui/base.css",
+        "tonalRamp": [
+          "#001c49",
+          "#023477",
+          "#1f58ad",
+          "#266fd9",
+          "#4790fd",
+          "#90bcff",
+          "#bed3f3",
+          "#e9f0fb"
+        ]
+      },
+      "fb-ocean-tint": {
+        "role": "tertiary",
+        "displayName": "Ocean Tint",
+        "cssVariable": "--fb-ocean-tint",
+        "source": "src/ui/base.css",
+        "tonalRamp": [
+          "#001c49",
+          "#023477",
+          "#1f58ad",
+          "#266fd9",
+          "#4790fd",
+          "#90bcff",
+          "#bed3f3",
+          "#e9f0fb"
+        ]
+      },
+      "fb-ocean-edge": {
+        "role": "tertiary",
+        "displayName": "Ocean Edge, also text selection",
+        "cssVariable": "--fb-ocean-edge",
+        "source": "src/ui/base.css",
+        "tonalRamp": [
+          "#001c49",
+          "#023477",
+          "#1f58ad",
+          "#266fd9",
+          "#4790fd",
+          "#90bcff",
+          "#bed3f3",
+          "#e9f0fb"
+        ]
+      },
+      "fb-green": {
+        "role": "primary",
+        "displayName": "Action Green (@fireberry/ds success at its AA stop, 5.3:1 with white)",
+        "cssVariable": "--fb-green",
+        "source": "src/ui/base.css",
+        "tonalRamp": [
+          "#01261a",
+          "#00432f",
+          "#165641",
+          "#1b684e",
+          "#20795b",
+          "#2ba179",
+          "#aeead6",
+          "#ebf9f5"
+        ]
+      },
+      "fb-green-hover": {
+        "role": "primary",
+        "displayName": "Action Green Hover",
+        "cssVariable": "--fb-green-hover",
+        "source": "src/ui/base.css",
+        "tonalRamp": [
+          "#01261a",
+          "#00432f",
+          "#165641",
+          "#1b684e",
+          "#20795b",
+          "#2ba179",
+          "#aeead6",
+          "#ebf9f5"
+        ]
+      },
+      "fb-green-press": {
+        "role": "primary",
+        "displayName": "Action Green Press",
+        "cssVariable": "--fb-green-press",
+        "source": "src/ui/base.css",
+        "tonalRamp": [
+          "#01261a",
+          "#00432f",
+          "#165641",
+          "#1b684e",
+          "#20795b",
+          "#2ba179",
+          "#aeead6",
+          "#ebf9f5"
+        ]
+      },
+      "fb-green-mark": {
+        "role": "primary",
+        "displayName": "Done Green (mark only)",
+        "cssVariable": "--fb-green-mark",
+        "source": "src/ui/base.css",
+        "tonalRamp": [
+          "#01261a",
+          "#00432f",
+          "#165641",
+          "#1b684e",
+          "#20795b",
+          "#2ba179",
+          "#aeead6",
+          "#ebf9f5"
+        ]
+      },
+      "fb-green-tint": {
+        "role": "primary",
+        "displayName": "Done Tint",
+        "cssVariable": "--fb-green-tint",
+        "source": "src/ui/base.css",
+        "tonalRamp": [
+          "#01261a",
+          "#00432f",
+          "#165641",
+          "#1b684e",
+          "#20795b",
+          "#2ba179",
+          "#aeead6",
+          "#ebf9f5"
+        ]
+      },
+      "fb-green-edge": {
+        "role": "primary",
+        "displayName": "Done Edge",
+        "cssVariable": "--fb-green-edge",
+        "source": "src/ui/base.css",
+        "tonalRamp": [
+          "#01261a",
+          "#00432f",
+          "#165641",
+          "#1b684e",
+          "#20795b",
+          "#2ba179",
+          "#aeead6",
+          "#ebf9f5"
+        ]
+      },
+      "fb-red": {
+        "role": "status-failure",
+        "displayName": "Failure Red, text (5.4:1)",
+        "cssVariable": "--fb-red",
+        "source": "src/ui/base.css",
+        "tonalRamp": [
+          "#420105",
+          "#6e010e",
+          "#992e2e",
+          "#c03a3a",
+          "#f14949",
+          "#f9b8b8",
+          "#fed6d2",
+          "#fef5f5"
+        ]
+      },
+      "fb-red-mark": {
+        "role": "status-failure",
+        "displayName": "Failure Red, mark (errors only)",
+        "cssVariable": "--fb-red-mark",
+        "source": "src/ui/base.css",
+        "tonalRamp": [
+          "#420105",
+          "#6e010e",
+          "#992e2e",
+          "#c03a3a",
+          "#f14949",
+          "#f9b8b8",
+          "#fed6d2",
+          "#fef5f5"
+        ]
+      },
+      "fb-red-tint": {
+        "role": "status-failure",
+        "displayName": "Failure Tint",
+        "cssVariable": "--fb-red-tint",
+        "source": "src/ui/base.css",
+        "tonalRamp": [
+          "#420105",
+          "#6e010e",
+          "#992e2e",
+          "#c03a3a",
+          "#f14949",
+          "#f9b8b8",
+          "#fed6d2",
+          "#fef5f5"
+        ]
+      },
+      "fb-red-edge": {
+        "role": "status-failure",
+        "displayName": "Failure Edge",
+        "cssVariable": "--fb-red-edge",
+        "source": "src/ui/base.css",
+        "tonalRamp": [
+          "#420105",
+          "#6e010e",
+          "#992e2e",
+          "#c03a3a",
+          "#f14949",
+          "#f9b8b8",
+          "#fed6d2",
+          "#fef5f5"
+        ]
+      },
+      "fb-amber": {
+        "role": "status-decision",
+        "displayName": "Decision Amber, text (6.2:1)",
+        "cssVariable": "--fb-amber",
+        "source": "src/ui/base.css (Fireberry's orange, its design system's warning)",
+        "tonalRamp": [
+          "#321800",
+          "#542d02",
+          "#794304",
+          "#915208",
+          "#c2720a",
+          "#e5ad7e",
+          "#fbddb6",
+          "#fefaf5"
+        ]
+      },
+      "fb-amber-mark": {
+        "role": "status-decision",
+        "displayName": "Decision Amber, mark (3.7:1)",
+        "cssVariable": "--fb-amber-mark",
+        "source": "src/ui/base.css",
+        "tonalRamp": [
+          "#321800",
+          "#542d02",
+          "#794304",
+          "#915208",
+          "#c2720a",
+          "#e5ad7e",
+          "#fbddb6",
+          "#fefaf5"
+        ]
+      },
+      "fb-amber-tint": {
+        "role": "status-decision",
+        "displayName": "Decision Tint",
+        "cssVariable": "--fb-amber-tint",
+        "source": "src/ui/base.css",
+        "tonalRamp": [
+          "#321800",
+          "#542d02",
+          "#794304",
+          "#915208",
+          "#c2720a",
+          "#e5ad7e",
+          "#fbddb6",
+          "#fefaf5"
+        ]
+      },
+      "fb-amber-edge": {
+        "role": "status-decision",
+        "displayName": "Decision Edge",
+        "cssVariable": "--fb-amber-edge",
+        "source": "src/ui/base.css",
+        "tonalRamp": [
+          "#321800",
+          "#542d02",
+          "#794304",
+          "#915208",
+          "#c2720a",
+          "#e5ad7e",
+          "#fbddb6",
+          "#fefaf5"
+        ]
+      },
+      "formy-mark": {
+        "role": "identity",
+        "displayName": "Formy Mark (the asterisk logo, never a UI colour)",
+        "source": "src/ui/icons.tsx: FormyMark stroke",
+        "tonalRamp": [
+          "#012236",
+          "#023c5c",
+          "#025885",
+          "#0d79b2",
+          "#039be5",
+          "#70c4fe",
+          "#c6e6fe",
+          "#f0f8ff"
+        ]
+      },
+      "depiction-brand": {
+        "role": "depiction",
+        "displayName": "Formy Action Blue (inside .fp only)",
+        "cssVariable": "--fp-brand",
+        "source": "src/preview/preview.css; root DESIGN.md brand-action",
+        "tonalRamp": [
+          "#162044",
+          "#1e336f",
+          "#1f3a85",
+          "#1d3fa6",
+          "#2563eb",
+          "#82bbff",
+          "#d6eaff",
+          "#ecf5ff"
+        ]
+      },
+      "depiction-ink": {
+        "role": "depiction",
+        "displayName": "Formy Ink",
+        "cssVariable": "--fp-ink",
+        "source": "src/preview/preview.css",
+        "tonalRamp": [
+          "#0a0a10",
+          "#15151c",
+          "#25252f",
+          "#3a3a4d",
+          "#68687c",
+          "#c4c4d0",
+          "#ededf2",
+          "#f7f7f9"
+        ]
+      },
+      "depiction-ink-strong": {
+        "role": "depiction",
+        "displayName": "Formy Ink Strong",
+        "cssVariable": "--fp-ink-strong",
+        "source": "src/preview/preview.css",
+        "tonalRamp": [
+          "#0a0a10",
+          "#15151c",
+          "#25252f",
+          "#3a3a4d",
+          "#68687c",
+          "#c4c4d0",
+          "#ededf2",
+          "#f7f7f9"
+        ]
+      },
+      "depiction-ink-label": {
+        "role": "depiction",
+        "displayName": "Formy Label Ink",
+        "cssVariable": "--fp-ink-label",
+        "source": "src/preview/preview.css",
+        "tonalRamp": [
+          "#0a0a10",
+          "#15151c",
+          "#25252f",
+          "#3a3a4d",
+          "#68687c",
+          "#c4c4d0",
+          "#ededf2",
+          "#f7f7f9"
+        ]
+      },
+      "depiction-ink-body": {
+        "role": "depiction",
+        "displayName": "Formy Body Ink",
+        "cssVariable": "--fp-ink-body",
+        "source": "src/preview/preview.css",
+        "tonalRamp": [
+          "#0a0a10",
+          "#15151c",
+          "#25252f",
+          "#3a3a4d",
+          "#68687c",
+          "#c4c4d0",
+          "#ededf2",
+          "#f7f7f9"
+        ]
+      },
+      "depiction-ink-muted": {
+        "role": "depiction",
+        "displayName": "Formy Muted Ink",
+        "cssVariable": "--fp-ink-muted",
+        "source": "src/preview/preview.css",
+        "tonalRamp": [
+          "#0a0a10",
+          "#15151c",
+          "#25252f",
+          "#3a3a4d",
+          "#68687c",
+          "#c4c4d0",
+          "#ededf2",
+          "#f7f7f9"
+        ]
+      },
+      "depiction-stroke": {
+        "role": "depiction",
+        "displayName": "Formy Field Stroke",
+        "cssVariable": "--fp-stroke",
+        "source": "src/preview/preview.css",
+        "tonalRamp": [
+          "#0a0a10",
+          "#15151c",
+          "#25252f",
+          "#3a3a4d",
+          "#68687c",
+          "#c4c4d0",
+          "#ededf2",
+          "#f7f7f9"
+        ]
+      },
+      "depiction-stroke-soft": {
+        "role": "depiction",
+        "displayName": "Formy Locked Stroke",
+        "cssVariable": "--fp-stroke-soft",
+        "source": "src/preview/preview.css",
+        "tonalRamp": [
+          "#0a0a10",
+          "#15151c",
+          "#25252f",
+          "#3a3a4d",
+          "#68687c",
+          "#c4c4d0",
+          "#ededf2",
+          "#f7f7f9"
+        ]
+      },
+      "depiction-sunken": {
+        "role": "depiction",
+        "displayName": "Formy Sunken (locked fields)",
+        "cssVariable": "--fp-sunken",
+        "source": "src/preview/preview.css",
+        "tonalRamp": [
+          "#0a0a10",
+          "#15151c",
+          "#25252f",
+          "#3a3a4d",
+          "#68687c",
+          "#c4c4d0",
+          "#ededf2",
+          "#f7f7f9"
+        ]
+      },
+      "depiction-ask-fill": {
+        "role": "depiction",
+        "displayName": "Asked-field fill",
+        "source": "src/preview/preview.css: .fp-field--ask",
+        "tonalRamp": [
+          "#162044",
+          "#1e336f",
+          "#1f3a85",
+          "#1d3fa6",
+          "#2563eb",
+          "#82bbff",
+          "#d6eaff",
+          "#ecf5ff"
+        ]
+      },
+      "depiction-required": {
+        "role": "depiction",
+        "displayName": "Required asterisk",
+        "source": "src/preview/preview.css: .fp-required",
+        "tonalRamp": [
+          "#420002",
+          "#6d0408",
+          "#9d080f",
+          "#dc2626",
+          "#fa4941",
+          "#fe9c90",
+          "#ffd6d1",
+          "#fff4f2"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Formy page section heads and the signed-out connect card.",
+        "source": "src/ui/global.css: .gp-section-head h2, .connect-card-intro h2"
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Quiet-state headings and the t-title class.",
+        "source": "src/ui/base.css: .t-title; src/ui/panel.css: .quiet h2"
+      },
+      "title-sm": {
+        "displayName": "Title small",
+        "purpose": "The panel header's record name (one line, ellipsis, full name in title) and sheet heads on the page.",
+        "source": "src/ui/panel.css: .panel-header-name; src/ui/global.css: .sheet-head h3"
+      },
+      "strong": {
+        "displayName": "Strong",
+        "purpose": "Stop titles, the recommended form's name, written values in the return and the conflict, the trip head, panel section heads.",
+        "source": "src/ui/panel.css: .stop-title, .form-pick-title, .return-row-value, .conflict-values dd, .history-title"
+      },
+      "plain": {
+        "displayName": "Plain",
+        "purpose": "A stop still ahead; a value that was already right in the card.",
+        "source": "src/ui/panel.css: .stop[data-state='ahead'] .stop-title, .return-row--same .return-row-value"
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "The missing line, quiet-state text, the dock's connect sentence.",
+        "source": "src/ui/base.css: .t-body; src/ui/panel.css: .asks-line, .quiet p"
+      },
+      "meta": {
+        "displayName": "Meta",
+        "purpose": "Stop meta, the reason under the form, the caption, the recipient line, the plan line, notes.",
+        "source": "src/ui/panel.css: .stop-meta, .form-pick-reason, .preview-caption, .dock-to, .dock-plan; src/ui/base.css: .note, .t-meta"
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Return field labels, conflict column heads, times, the header's object and status, the PDF chip and note line.",
+        "source": "src/ui/panel.css: .return-row-label, .stop-time, .panel-header-sub, .pdf-chip, .note-line"
+      },
+      "label-strong": {
+        "displayName": "Label strong",
+        "purpose": "Chips, channel options, form field labels.",
+        "source": "src/ui/base.css: .chip, .segmented-option, .field-label"
+      },
+      "button": {
+        "displayName": "Button",
+        "purpose": "All buttons at the 32px size.",
+        "source": "src/ui/base.css: .btn"
+      },
+      "button-lg": {
+        "displayName": "Button large",
+        "purpose": "The 40px buttons: send, connect, another form.",
+        "source": "src/ui/base.css: .btn--lg"
+      },
+      "code-digit": {
+        "displayName": "Code digit",
+        "purpose": "The six cells of the sign-in code.",
+        "source": "src/ui/panel.css: .code-cell"
+      },
+      "depiction-heading": {
+        "displayName": "Depicted heading (Rubik)",
+        "purpose": "The form's first heading inside the depicted phone, drawn at 0.66 zoom.",
+        "source": "src/preview/preview.css: .fp-heading"
+      },
+      "depiction-body": {
+        "displayName": "Depicted body (Rubik)",
+        "purpose": "Text blocks inside the depicted form.",
+        "source": "src/preview/preview.css: .fp-text"
+      },
+      "depiction-label": {
+        "displayName": "Depicted label (Rubik)",
+        "purpose": "Field labels inside the depicted form; Formy blue when the field will be asked.",
+        "source": "src/preview/preview.css: .fp-label"
+      },
+      "depiction-input": {
+        "displayName": "Depicted input (Rubik)",
+        "purpose": "Field values and placeholders inside the depicted form.",
+        "source": "src/preview/preview.css: .fp-input"
+      }
+    },
+    "shadows": [
+      {
+        "name": "card-lift",
+        "value": "0 1px 2px rgb(22 24 29 / 6%), 0 0 0 1px rgb(22 24 29 / 2%)",
+        "purpose": "The recommended form's row and the Formy page's sheets.",
+        "source": "src/ui/base.css: --shadow-card"
+      },
+      {
+        "name": "menu-pop",
+        "value": "0 12px 28px -8px rgb(22 24 29 / 22%), 0 2px 6px rgb(22 24 29 / 8%)",
+        "purpose": "Menus only.",
+        "source": "src/ui/base.css: --shadow-pop"
+      },
+      {
+        "name": "dock-shade",
+        "value": "0 -1px 0 var(--fb-gray-3), 0 -10px 24px -18px rgb(22 24 29 / 30%)",
+        "purpose": "The bottom dock: a hairline with a faint upward shade.",
+        "source": "src/ui/base.css: --shadow-dock"
+      },
+      {
+        "name": "primary-seat",
+        "value": "0 1px 1px rgb(22 86 65 / 24%)",
+        "purpose": "Under green buttons; removed when disabled.",
+        "source": "src/ui/base.css: .btn--primary"
+      },
+      {
+        "name": "selected-channel-edge",
+        "value": "0 1px 2px rgb(22 24 29 / 10%), 0 0 0 1.5px var(--fb-navy)",
+        "purpose": "The selected channel is told by a navy edge, not a shade of gray.",
+        "source": "src/ui/base.css: .segmented-option[aria-checked='true']"
+      },
+      {
+        "name": "current-stop-halo",
+        "value": "0 0 0 4px var(--fb-navy-tint)",
+        "purpose": "The current stop's ring.",
+        "source": "src/ui/panel.css: .stop[data-state='current'] .stop-node::before"
+      },
+      {
+        "name": "field-focus",
+        "value": "0 0 0 1px var(--fb-ocean), 0 0 0 4px var(--fb-ocean-tint)",
+        "purpose": "A focused text field (with an ocean border).",
+        "source": "src/ui/base.css: .input:focus"
+      },
+      {
+        "name": "code-cell-active",
+        "value": "0 0 0 3px var(--fb-ocean-tint)",
+        "purpose": "The active code cell (with an ocean border).",
+        "source": "src/ui/panel.css: .code-cell[data-active='true']"
+      },
+      {
+        "name": "field-invalid",
+        "value": "0 0 0 3px var(--fb-red-tint)",
+        "purpose": "An invalid field (with a red mark border).",
+        "source": "src/ui/base.css: .input[aria-invalid='true']"
+      },
+      {
+        "name": "toggle-knob",
+        "value": "0 1px 2px rgb(22 24 29 / 25%)",
+        "purpose": "The Formy page's toggle knob.",
+        "source": "src/ui/global.css: .toggle-track::after"
+      },
+      {
+        "name": "depicted-device",
+        "value": "0 0 0 1px rgb(22 24 29 / 40%), 0 1px 0 1px rgb(255 255 255 / 6%) inset, 0 22px 40px -22px rgb(22 24 29 / 55%), 0 8px 14px -10px rgb(22 24 29 / 30%)",
+        "purpose": "The depicted phone only; never on controls.",
+        "source": "src/preview/preview.css: .fp"
+      },
+      {
+        "name": "depicted-form-card",
+        "value": "0 10px 24px -18px rgb(21 21 28 / 35%)",
+        "purpose": "Formy's own card inside the depicted phone only.",
+        "source": "src/preview/preview.css: .fp-card"
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.23, 1, 0.32, 1)",
+        "purpose": "The one easing for entries, exits, presses and colour changes.",
+        "source": "src/ui/base.css: --ease-out"
+      },
+      {
+        "name": "enter",
+        "value": "220ms",
+        "purpose": "Entries rise 6px out of transparency (.enter, the dock's sheets, the conflict card, follow-ups); 40ms per item via --i.",
+        "source": "src/ui/base.css: --t-enter, .enter"
+      },
+      {
+        "name": "exit",
+        "value": "140ms",
+        "purpose": "Menus close to translateY(-2px) scale(0.98).",
+        "source": "src/ui/base.css: --t-exit, menu-out"
+      },
+      {
+        "name": "menu-open",
+        "value": "180ms from translateY(-4px) scale(0.97)",
+        "purpose": "Menus open toward their trigger (transform-origin top or bottom).",
+        "source": "src/ui/base.css: menu-in"
+      },
+      {
+        "name": "fade",
+        "value": "180ms opacity",
+        "purpose": "Quiet states and the Formy page's sections.",
+        "source": "src/ui/base.css: .fade; src/ui/global.css: .gp-section"
+      },
+      {
+        "name": "press",
+        "value": "scale(0.97) over 120ms",
+        "purpose": "Buttons and channel options; nothing pops in from scale(0).",
+        "source": "src/ui/base.css: .btn:active, .segmented-option:active"
+      },
+      {
+        "name": "colour-change",
+        "value": "160ms (controls), 140ms (rows, nav items, filters, code cells)",
+        "purpose": "Background, border, colour and shadow transitions.",
+        "source": "src/ui/base.css; src/ui/panel.css; src/ui/global.css"
+      },
+      {
+        "name": "stop-node",
+        "value": "180ms, delayed 60ms per stop",
+        "purpose": "Node fill, ring and halo changes along the track.",
+        "source": "src/ui/panel.css: .stop-node::before"
+      },
+      {
+        "name": "spine-fill",
+        "value": "220ms scaleY(0) to scaleY(1) from the top, delayed 60ms per stop",
+        "purpose": "A reached segment draws green along its length.",
+        "source": "src/ui/panel.css: .stop::after"
+      },
+      {
+        "name": "glyph-draw",
+        "value": "200ms stroke-dashoffset 16 to 0",
+        "purpose": "Stop glyphs draw 100ms after their node; return checks 100ms after their row.",
+        "source": "src/ui/panel.css: draw"
+      },
+      {
+        "name": "return-row",
+        "value": "220ms from translateY(-4px), opacity 0 and a done-tint wash; 40ms stagger plus 120ms; capped at 8",
+        "purpose": "Written fields landing in the card.",
+        "source": "src/ui/panel.css: .return-row.flow"
+      },
+      {
+        "name": "return-artifacts",
+        "value": "220ms enter, 160ms after the last row",
+        "purpose": "The PDF chip, then the note line.",
+        "source": "src/ui/panel.css: .pdf-chip.flow, .note-line.flow"
+      },
+      {
+        "name": "meter",
+        "value": "240ms width",
+        "purpose": "Usage meters on the Formy page.",
+        "source": "src/ui/global.css: .meter-bar > span"
+      },
+      {
+        "name": "toggle",
+        "value": "180ms knob, 160ms track",
+        "purpose": "The Formy page's switch.",
+        "source": "src/ui/global.css: .toggle-track"
+      },
+      {
+        "name": "depicted-entrance",
+        "value": "240ms from translateY(8px) scale(0.985)",
+        "purpose": "The depicted phone's arrival.",
+        "source": "src/preview/preview.css: .fp-enter"
+      },
+      {
+        "name": "code-error",
+        "value": "300ms shake of 3px",
+        "purpose": "A wrong sign-in code.",
+        "source": "src/ui/panel.css: shake"
+      },
+      {
+        "name": "loops",
+        "value": "spinner 700ms linear; skeleton shimmer 1.4s ease-in-out; caret blink 1s steps(1)",
+        "purpose": "Busy and loading states only.",
+        "source": "src/ui/base.css; src/ui/panel.css; src/preview/preview.css"
+      },
+      {
+        "name": "reduced-motion",
+        "value": "every animation and transition 1ms with no delay and one iteration",
+        "purpose": "Presses stop scaling, skeletons stop, the spine, checks, return rows, PDF chip, note line, code shake and the depicted phone show finished; nothing fades either.",
+        "source": "src/ui/base.css, src/ui/panel.css, src/preview/preview.css: @media (prefers-reduced-motion: reduce)"
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "reflow",
+        "value": "max-width: 340px",
+        "purpose": "The 450px panel at 200% zoom (225 CSS px): the depicted phone and channel icons step aside, rail 18px, gutters 10px, long labels wrap (the recipient line wraps at every width).",
+        "source": "src/ui/panel.css"
+      },
+      {
+        "name": "page-stack",
+        "value": "max-width: 760px",
+        "purpose": "The Formy page's section list moves above the working column and wraps; key-value pairs stack.",
+        "source": "src/ui/global.css"
+      }
+    ],
+    "focus": {
+      "default": "outline: 2px solid var(--fb-ocean); outline-offset: 2px; border-radius: var(--r-control)",
+      "field": "border-color: var(--fb-ocean); box-shadow: 0 0 0 1px var(--fb-ocean), 0 0 0 4px var(--fb-ocean-tint)",
+      "menuItem": "background: var(--fb-gray-2); outline: 2px solid var(--fb-ocean); outline-offset: -2px",
+      "panelBody": "the scrolling main takes focus itself (tabIndex 0), with its outline drawn inside (outline-offset: -2px)",
+      "source": "src/ui/base.css; src/ui/panel.css; src/ui/primitives.tsx"
+    },
+    "surfaces": {
+      "sidePanel": "450×844, header (at least 56px) / scrolling body / dock, one minmax(0, 1fr) column, 16px gutters",
+      "recordComponent": "the same app on Account and Opportunity cards; header 'Formy'; body and dock children capped at 640px (captured at 960×640)",
+      "formyPage": "gray 2 ground, 64px header, 232px section list, working column padded 24px 28px 48px, sections at most 920px (captured at 1280×800)",
+      "trackGeometry": "track padding 16px 16px 4px; rail 24px; column gap 10px; 18px between stops (10px compact, 6px last); spine 2px at the rail's center from 22px below a stop to 2px past it; ring 12px, filled disc 16px, glyph 10px at stroke 2.4"
+    },
+    "depiction": {
+      "scope": ".fp (src/preview/preview.css, src/preview/PhonePreview.tsx)",
+      "device": "236px × 360px, 7px bezel padding, 34px top corners over a 27px screen, cropped at the bottom and masked out over the last 48px",
+      "page": "zoom 0.66 (not a transform, so the scroll area is as tall as what is drawn); opens with the first asked field 40% down the screen",
+      "asked": "1.5px dashed Formy blue outline on #f7fbff, label in Formy blue",
+      "access": "aria-hidden and unfocusable; the caption and the missing line state its facts; hidden under 340px",
+      "authority": "root DESIGN.md: 'Do depict a third-party app in its own colours and type, scoped to the depiction'; 'a depicted third-party interface drawn in that interface's own colours and type'"
+    },
+    "notCanonized": [
+      {
+        "item": "--fb-navy-edge (#c9c9dc)",
+        "where": "src/ui/base.css:44",
+        "why": "Defined, never used."
+      },
+      {
+        "item": "--ease-in-out",
+        "where": "src/ui/base.css:83",
+        "why": "Defined, never used; the shimmer uses the ease-in-out keyword."
+      },
+      {
+        "item": ".btn--navy and its #1c1c48 hover",
+        "where": "src/ui/base.css:326-335",
+        "why": "No Button uses the navy variant; navy marks state, it does not fill buttons."
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary send button",
+      "kind": "button",
+      "refersTo": "button-send",
+      "description": "The one green action in view: full width, 40px, names the person and the channel; hover, press and disabled states from base.css.",
+      "html": "<button type='button' class='ds-btn-primary' dir='rtl' lang='he'><svg width='16' height='16' viewBox='0 0 16 16' fill='none' stroke='currentColor' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true' focusable='false'><path d='M8 2.2a5.8 5.8 0 0 0-5 8.75L2.3 13.7l2.85-.72A5.8 5.8 0 1 0 8 2.2z'/><path d='M5.9 6.2c.2 1.7 1.9 3.5 3.8 3.9l.8-.9 1.2.5'/></svg><span>שליחה לשמרית בוואטסאפ</span></button>",
+      "css": ".ds-btn-primary{display:inline-flex;align-items:center;justify-content:center;gap:6px;inline-size:100%;min-block-size:40px;padding:0 16px;border:1px solid var(--fb-green,#20795b);border-radius:4px;background:var(--fb-green,#20795b);color:#fff;font-family:var(--font,Arimo,Arial,'Segoe UI',system-ui,sans-serif);font-size:14px;font-weight:700;line-height:1;white-space:nowrap;box-shadow:0 1px 1px rgb(22 86 65 / 24%);cursor:pointer;transition:background-color 160ms cubic-bezier(.23,1,.32,1),border-color 160ms cubic-bezier(.23,1,.32,1),transform 120ms cubic-bezier(.23,1,.32,1)}.ds-btn-primary svg{flex:none}.ds-btn-primary:hover:not(:disabled){background:var(--fb-green-hover,#1b684e);border-color:var(--fb-green-hover,#1b684e)}.ds-btn-primary:active:not(:disabled){background:var(--fb-green-press,#165641);border-color:var(--fb-green-press,#165641);transform:scale(.97)}.ds-btn-primary:focus-visible{outline:2px solid var(--fb-ocean,#266fd9);outline-offset:2px}.ds-btn-primary:disabled{background:var(--fb-gray-5,#c4c9d4);border-color:var(--fb-gray-5,#c4c9d4);box-shadow:none;cursor:default}@media (prefers-reduced-motion:reduce){.ds-btn-primary{transition-duration:1ms}.ds-btn-primary:active:not(:disabled){transform:none}}"
+    },
+    {
+      "name": "Secondary button",
+      "kind": "button",
+      "refersTo": "button-default",
+      "description": "White with a gray 4 edge: another form from the card (large, full width), plan management, both conflict choices.",
+      "html": "<div class='ds-btn-stack' dir='rtl' lang='he'><button type='button' class='ds-btn ds-btn--lg'><svg width='16' height='16' viewBox='0 0 16 16' fill='none' stroke='currentColor' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true' focusable='false'><path d='M8 3v10M3 8h10'/></svg><span>שליחת טופס נוסף מהכרטיס</span></button><button type='button' class='ds-btn'><svg width='16' height='16' viewBox='0 0 16 16' fill='none' stroke='currentColor' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true' focusable='false'><path d='M9 2.8h4.2V7M13 3L7.6 8.4M11.4 9.6V12a1.2 1.2 0 0 1-1.2 1.2H4A1.2 1.2 0 0 1 2.8 12V5.8A1.2 1.2 0 0 1 4 4.6h2.4'/></svg><span>ניהול המסלול ב-Formy</span></button></div>",
+      "css": ".ds-btn-stack{display:grid;gap:10px;justify-items:start;inline-size:100%}.ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-block-size:32px;padding:0 12px;border:1px solid var(--fb-gray-4,#d3d6df);border-radius:4px;background:var(--fb-white,#fff);color:var(--fb-gray-10,#16181d);font-family:var(--font,Arimo,Arial,'Segoe UI',system-ui,sans-serif);font-size:13px;font-weight:700;line-height:1;white-space:nowrap;cursor:pointer;transition:background-color 160ms cubic-bezier(.23,1,.32,1),border-color 160ms cubic-bezier(.23,1,.32,1),transform 120ms cubic-bezier(.23,1,.32,1)}.ds-btn svg{flex:none}.ds-btn--lg{justify-self:stretch;min-block-size:40px;padding:0 16px;font-size:14px}.ds-btn:hover:not(:disabled){background:var(--fb-gray-1,#f9f9fb);border-color:var(--fb-gray-5,#c4c9d4)}.ds-btn:active:not(:disabled){transform:scale(.97)}.ds-btn:focus-visible{outline:2px solid var(--fb-ocean,#266fd9);outline-offset:2px}.ds-btn:disabled{background:var(--fb-gray-2,#f1f2f4);border-color:var(--fb-gray-3,#e2e3e9);color:var(--fb-gray-7,#8a93a8);cursor:default}@media (prefers-reduced-motion:reduce){.ds-btn{transition-duration:1ms}.ds-btn:active:not(:disabled){transform:none}}"
+    },
+    {
+      "name": "Link and ghost buttons",
+      "kind": "button",
+      "refersTo": "button-link",
+      "description": "Ocean link buttons (with the red danger link) for following and quiet actions; transparent ghost buttons, including the header's 32px menu square.",
+      "html": "<div class='ds-quiet-actions' dir='rtl' lang='he'><button type='button' class='ds-link' aria-haspopup='menu' aria-expanded='false'><span>טופס אחר</span><svg width='16' height='16' viewBox='0 0 16 16' fill='none' stroke='currentColor' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true' focusable='false'><path d='M4 6l4 4 4-4'/></svg></button><button type='button' class='ds-link'>קישור חדש לתזכורת</button><button type='button' class='ds-link ds-link--danger'>ביטול הבקשה</button><button type='button' class='ds-ghost'>אחר כך</button><button type='button' class='ds-ghost ds-ghost--icon' aria-label='תפריט Formy' aria-haspopup='menu' aria-expanded='false'><svg width='16' height='16' viewBox='0 0 16 16' stroke='none' fill='currentColor' aria-hidden='true' focusable='false'><circle cx='3.5' cy='8' r='1.3'/><circle cx='8' cy='8' r='1.3'/><circle cx='12.5' cy='8' r='1.3'/></svg></button></div>",
+      "css": ".ds-quiet-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;font-family:var(--font,Arimo,Arial,'Segoe UI',system-ui,sans-serif)}.ds-link,.ds-ghost{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid transparent;border-radius:4px;background:transparent;font-family:inherit;font-size:13px;font-weight:700;line-height:1;white-space:nowrap;cursor:pointer;transition:background-color 160ms cubic-bezier(.23,1,.32,1),color 160ms cubic-bezier(.23,1,.32,1),transform 120ms cubic-bezier(.23,1,.32,1)}.ds-link{min-block-size:24px;padding:0 2px;color:var(--fb-ocean,#266fd9);text-underline-offset:3px}.ds-link:hover{color:var(--fb-ocean-strong,#1f58ad);text-decoration:underline}.ds-link--danger{color:var(--fb-red,#c03a3a)}.ds-link--danger:hover{color:#992e2e}.ds-ghost{min-block-size:32px;padding:0 12px;color:var(--fb-gray-9,#414858)}.ds-ghost:hover{background:var(--fb-gray-2,#f1f2f4)}.ds-ghost--icon{inline-size:32px;padding:0}.ds-link:active,.ds-ghost:active{transform:scale(.97)}.ds-link:focus-visible,.ds-ghost:focus-visible{outline:2px solid var(--fb-ocean,#266fd9);outline-offset:2px}@media (prefers-reduced-motion:reduce){.ds-link,.ds-ghost{transition-duration:1ms}.ds-link:active,.ds-ghost:active{transform:none}}"
+    },
+    {
+      "name": "Panel header",
+      "kind": "nav",
+      "refersTo": "panel-header",
+      "description": "56px Fireberry header: the record glyph tile, the record's name over its object and status, the Formy menu.",
+      "html": "<header class='ds-panel-header' dir='rtl' lang='he'><span class='ds-record-glyph' aria-hidden='true'><svg width='16' height='16' viewBox='0 0 16 16' fill='none' stroke='currentColor' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true' focusable='false'><circle cx='8' cy='5.6' r='2.6'/><path d='M2.8 13.6c.7-2.4 2.8-3.8 5.2-3.8s4.5 1.4 5.2 3.8'/></svg></span><div class='ds-ph-title'><h1 class='ds-ph-name' title='שמרית נרקיס (דוגמה)'>שמרית נרקיס (דוגמה)</h1><div class='ds-ph-sub'><span>לקוח</span><span class='ds-ph-dot' aria-hidden='true'></span><span>חדש</span></div></div><button type='button' class='ds-ph-menu' aria-label='תפריט Formy' aria-haspopup='menu' aria-expanded='false'><svg width='16' height='16' viewBox='0 0 16 16' stroke='none' fill='currentColor' aria-hidden='true' focusable='false'><circle cx='3.5' cy='8' r='1.3'/><circle cx='8' cy='8' r='1.3'/><circle cx='12.5' cy='8' r='1.3'/></svg></button></header>",
+      "css": ".ds-panel-header{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;min-block-size:56px;padding:8px 12px 8px 8px;border-block-end:1px solid var(--fb-gray-3,#e2e3e9);background:var(--fb-white,#fff);color:var(--fb-gray-10,#16181d);font-family:var(--font,Arimo,Arial,'Segoe UI',system-ui,sans-serif)}.ds-record-glyph{display:grid;place-items:center;inline-size:32px;block-size:32px;border-radius:8px;background:var(--fb-gray-2,#f1f2f4);color:var(--fb-gray-9,#414858)}.ds-ph-title{min-inline-size:0}.ds-ph-name{display:block;margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px;line-height:20px;font-weight:700}.ds-ph-sub{display:flex;align-items:center;gap:6px;overflow:hidden;white-space:nowrap;font-size:12px;line-height:16px;color:var(--fb-gray-8,#565f76)}.ds-ph-dot{flex:none;inline-size:3px;block-size:3px;border-radius:50%;background:var(--fb-gray-6,#a7adbe)}.ds-ph-menu{display:inline-grid;place-items:center;inline-size:32px;block-size:32px;padding:0;border:1px solid transparent;border-radius:4px;background:transparent;color:var(--fb-gray-9,#414858);cursor:pointer;transition:background-color 160ms cubic-bezier(.23,1,.32,1),transform 120ms cubic-bezier(.23,1,.32,1)}.ds-ph-menu:hover{background:var(--fb-gray-2,#f1f2f4)}.ds-ph-menu:active{transform:scale(.97)}.ds-ph-menu:focus-visible{outline:2px solid var(--fb-ocean,#266fd9);outline-offset:2px}@media (prefers-reduced-motion:reduce){.ds-ph-menu{transition-duration:1ms}.ds-ph-menu:active{transform:none}}"
+    },
+    {
+      "name": "Round-trip track stops",
+      "kind": "custom",
+      "refersTo": "track-node-ring",
+      "description": "The signature: stops on a 2px gray spine. Done is a green disc with a drawn check; waiting a navy ring; ahead a hollow gray ring; a decision an amber disc with '!'. A segment turns green only when the next stop is reached.",
+      "html": "<div class='ds-track-demo' dir='rtl' lang='he'><ol class='ds-track' aria-label='המסלול של הבקשה'><li class='ds-stop' data-state='done' style='--i:0'><span class='ds-stop-node'><svg viewBox='0 0 16 16' fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M3.5 8.5l3 3 6-7'/></svg></span><div><div class='ds-stop-head'><h2 class='ds-stop-title'><span class='ds-sr'>הושלם:</span> נשלח</h2><span class='ds-stop-time'>לפני 2 דק׳</span></div><div class='ds-stop-meta'>בוואטסאפ</div></div></li><li class='ds-stop' data-state='waiting' style='--i:1'><span class='ds-stop-node'></span><div><div class='ds-stop-head'><h2 class='ds-stop-title'><span class='ds-sr'>ממתין:</span> נפתח</h2></div><div class='ds-stop-meta'>נראה כאן ברגע שהקישור ייפתח</div></div></li><li class='ds-stop' data-state='ahead' style='--i:2'><span class='ds-stop-node'></span><div><div class='ds-stop-head'><h2 class='ds-stop-title'><span class='ds-sr'>בהמשך:</span> מולא ונחתם</h2></div><div class='ds-stop-meta'>החתימה נשמרת ב-Formy עם תיעוד מלא</div></div></li></ol><ol class='ds-track' aria-label='החזרה לכרטיס'><li class='ds-stop' data-state='done' data-segment='done' style='--i:0'><span class='ds-stop-node'><svg viewBox='0 0 16 16' fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M3.5 8.5l3 3 6-7'/></svg></span><div><div class='ds-stop-head'><h2 class='ds-stop-title'><span class='ds-sr'>הושלם:</span> נפתח</h2><span class='ds-stop-time'>לפני 9 דק׳</span></div><div class='ds-stop-meta'>הקישור נפתח בטלפון</div></div></li><li class='ds-stop' data-state='done' style='--i:1'><span class='ds-stop-node'><svg viewBox='0 0 16 16' fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M3.5 8.5l3 3 6-7'/></svg></span><div><div class='ds-stop-head'><h2 class='ds-stop-title'><span class='ds-sr'>הושלם:</span> מולא ונחתם</h2><span class='ds-stop-time'>לפני דקה</span></div><div class='ds-stop-meta'>התקבל 24.10, 22:00</div></div></li><li class='ds-stop' data-state='attention' style='--i:2'><span class='ds-stop-node'><svg viewBox='0 0 16 16' fill='none' stroke='currentColor' stroke-linecap='round' aria-hidden='true'><path d='M8 4.5v4.2M8 11.4v.1'/></svg></span><div><div class='ds-stop-head'><h2 class='ds-stop-title'><span class='ds-sr'>דורש החלטה:</span> פרט אחד שונה ממה שבכרטיס</h2></div><div class='ds-stop-meta'>ערך שכבר בכרטיס לא נדרס בלי אישור. בחרו מה להשאיר:</div></div></li></ol></div>",
+      "css": ".ds-track-demo{display:grid;gap:8px;font-family:var(--font,Arimo,Arial,'Segoe UI',system-ui,sans-serif);color:var(--fb-gray-10,#16181d)}.ds-track{position:relative;margin:0;padding:16px 16px 4px;list-style:none}.ds-stop{--node:12px;--rail:24px;position:relative;display:grid;grid-template-columns:var(--rail) minmax(0,1fr);column-gap:10px;padding-block-end:18px}.ds-stop:last-child{padding-block-end:6px}.ds-stop::before,.ds-stop::after{content:'';position:absolute;inset-inline-start:calc(var(--rail) / 2 - 1px);inset-block-start:22px;inset-block-end:-2px;inline-size:2px;border-radius:2px;background:var(--fb-gray-4,#d3d6df)}.ds-stop::after{background:var(--fb-green-mark,#2ba179);transform-origin:top;transform:scaleY(0);transition:transform 220ms cubic-bezier(.23,1,.32,1);transition-delay:calc(var(--i,0) * 60ms)}.ds-stop[data-segment=done]::after{transform:scaleY(1)}.ds-stop:last-child::before,.ds-stop:last-child::after{display:none}.ds-stop-node{position:relative;z-index:1;display:grid;place-items:center;inline-size:var(--rail);block-size:22px}.ds-stop-node::before{content:'';box-sizing:border-box;inline-size:var(--node);block-size:var(--node);border-radius:50%;border:2px solid var(--fb-gray-7,#8a93a8);background:var(--fb-white,#fff);transition:background-color 180ms cubic-bezier(.23,1,.32,1),border-color 180ms cubic-bezier(.23,1,.32,1),box-shadow 180ms cubic-bezier(.23,1,.32,1);transition-delay:calc(var(--i,0) * 60ms)}.ds-stop[data-state=current] .ds-stop-node::before{border-color:var(--fb-navy,#25255b);box-shadow:0 0 0 4px var(--fb-navy-tint,#ececf3)}.ds-stop[data-state=waiting] .ds-stop-node::before{border-color:var(--fb-navy,#25255b)}.ds-stop[data-state=done] .ds-stop-node::before{--node:16px;border-color:var(--fb-green-mark,#2ba179);background:var(--fb-green-mark,#2ba179)}.ds-stop[data-state=attention] .ds-stop-node::before{--node:16px;border-color:var(--fb-amber-mark,#c2720a);background:var(--fb-amber-mark,#c2720a)}.ds-stop[data-state=error] .ds-stop-node::before{--node:16px;border-color:var(--fb-red-mark,#f14949);background:var(--fb-red-mark,#f14949)}.ds-stop-node svg{position:absolute;inline-size:10px;block-size:10px;color:#fff;stroke-width:2.4}.ds-stop-node svg path{stroke-dasharray:16;stroke-dashoffset:16;animation:ds-stop-draw 200ms cubic-bezier(.23,1,.32,1) forwards;animation-delay:calc(var(--i,0) * 60ms + 100ms)}@keyframes ds-stop-draw{to{stroke-dashoffset:0}}.ds-stop-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;min-block-size:22px}.ds-stop-title{margin:0;font-size:14px;line-height:20px;font-weight:700;color:var(--fb-gray-10,#16181d)}.ds-stop[data-state=ahead] .ds-stop-title{font-weight:400;color:var(--fb-gray-8,#565f76)}.ds-stop-time{flex:none;font-size:12px;line-height:16px;color:var(--fb-gray-8,#565f76)}.ds-stop-meta{margin-block-start:1px;font-size:12px;line-height:17px;color:var(--fb-gray-8,#565f76)}.ds-sr{position:absolute;inline-size:1px;block-size:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}@media (prefers-reduced-motion:reduce){.ds-stop::after,.ds-stop-node::before{transition:none}.ds-stop-node svg path{animation:none;stroke-dashoffset:0}}"
+    },
+    {
+      "name": "Return field rows",
+      "kind": "custom",
+      "refersTo": "return-row",
+      "description": "Fireberry's own field row: the card's label over its new value, which wraps; a green check that draws in; rows land 40ms apart on a brief done-tint wash. Fields already right fold behind one link.",
+      "html": "<div class='ds-return' dir='rtl' lang='he'><ul class='ds-return-list' aria-label='מה נכנס לכרטיס'><li class='ds-return-row ds-flow' style='--i:0'><span class='ds-return-mark' role='img' aria-label='נכתב לכרטיס'><svg width='14' height='14' viewBox='0 0 16 16' fill='none' stroke='currentColor' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true' focusable='false'><path d='M3.5 8.5l3 3 6-7'/></svg></span><span class='ds-return-label'>דואר אלקטרוני</span><span class='ds-return-value'><bdi dir='ltr'>shimrit@example.com</bdi></span></li><li class='ds-return-row ds-flow' style='--i:1'><span class='ds-return-mark' role='img' aria-label='נכתב לכרטיס'><svg width='14' height='14' viewBox='0 0 16 16' fill='none' stroke='currentColor' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true' focusable='false'><path d='M3.5 8.5l3 3 6-7'/></svg></span><span class='ds-return-label'>רחוב</span><span class='ds-return-value'>הרצל 12</span></li><li class='ds-return-row ds-flow' style='--i:2'><span class='ds-return-mark' role='img' aria-label='נכתב לכרטיס'><svg width='14' height='14' viewBox='0 0 16 16' fill='none' stroke='currentColor' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true' focusable='false'><path d='M3.5 8.5l3 3 6-7'/></svg></span><span class='ds-return-label'>מיקוד</span><span class='ds-return-value'><bdi dir='ltr'>3303111</bdi></span></li><li class='ds-return-row ds-return-row--same'><span class='ds-return-mark' role='img' aria-label='כבר היה בכרטיס'><svg width='14' height='14' viewBox='0 0 16 16' fill='none' stroke='currentColor' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true' focusable='false'><path d='M3.5 8.5l3 3 6-7'/></svg></span><span class='ds-return-label'>טלפון נייד</span><span class='ds-return-value'><bdi dir='ltr'>050-123-4567</bdi></span></li></ul><button type='button' class='ds-return-more' aria-expanded='true'>הסתרת הפרטים שלא השתנו</button></div>",
+      "css": ".ds-return{display:grid;gap:8px;font-family:var(--font,Arimo,Arial,'Segoe UI',system-ui,sans-serif)}.ds-return-list{display:grid;gap:2px;margin:0;padding:0;list-style:none}.ds-return-row{display:grid;grid-template-columns:16px minmax(0,1fr);column-gap:8px;align-items:start;padding:5px 6px;border-radius:6px}.ds-return-mark{grid-row:1 / span 2;margin-block-start:2px;color:var(--fb-green-mark,#2ba179)}.ds-return-label{font-size:12px;line-height:16px;color:var(--fb-gray-8,#565f76)}.ds-return-value{font-size:14px;line-height:20px;font-weight:700;color:var(--fb-gray-10,#16181d);overflow-wrap:anywhere}.ds-return-row--same .ds-return-value{font-weight:400;color:var(--fb-gray-9,#414858)}.ds-return-row--same .ds-return-mark{color:var(--fb-gray-7,#8a93a8)}.ds-return-row--failed .ds-return-mark{color:var(--fb-red-mark,#f14949)}.ds-flow{animation:ds-row-land 220ms cubic-bezier(.23,1,.32,1) both;animation-delay:calc(var(--i,0) * 40ms + 120ms)}@keyframes ds-row-land{from{opacity:0;transform:translateY(-4px);background:var(--fb-green-tint,#ebf9f5)}60%{background:var(--fb-green-tint,#ebf9f5)}}.ds-flow .ds-return-mark path{stroke-dasharray:16;stroke-dashoffset:16;animation:ds-row-draw 200ms cubic-bezier(.23,1,.32,1) forwards;animation-delay:calc(var(--i,0) * 40ms + 220ms)}@keyframes ds-row-draw{to{stroke-dashoffset:0}}.ds-return-more{justify-self:start;min-block-size:24px;padding:0 2px;border:0;border-radius:4px;background:transparent;color:var(--fb-ocean,#266fd9);font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;text-underline-offset:3px}.ds-return-more:hover{color:var(--fb-ocean-strong,#1f58ad);text-decoration:underline}.ds-return-more:focus-visible{outline:2px solid var(--fb-ocean,#266fd9);outline-offset:2px}@media (prefers-reduced-motion:reduce){.ds-flow{animation:none}.ds-flow .ds-return-mark path{animation:none;stroke-dashoffset:0}}"
+    },
+    {
+      "name": "Conflict card",
+      "kind": "card",
+      "refersTo": "conflict-card",
+      "description": "A field that differs from the card stays open on decision tint: the field's name in amber, both values plain side by side, two equal default buttons. Neither is green or preselected.",
+      "html": "<div class='ds-conflict' role='group' aria-label='עיר: הערך שבכרטיס שונה מהתשובה' dir='rtl' lang='he'><span class='ds-conflict-label'>עיר</span><dl class='ds-conflict-values'><div><dt>בכרטיס עכשיו</dt><dd>חיפה</dd></div><div><dt>בתשובה בטופס</dt><dd>תל אביב</dd></div></dl><div class='ds-conflict-actions'><button type='button' class='ds-conflict-btn'>להשאיר כמו בכרטיס</button><button type='button' class='ds-conflict-btn'>לעדכן לתשובה</button></div></div>",
+      "css": ".ds-conflict{display:grid;gap:10px;padding:10px 12px;border:1px solid var(--fb-amber-edge,#fbddb6);border-radius:8px;background:var(--fb-amber-tint,#fefaf5);color:var(--fb-gray-10,#16181d);font-family:var(--font,Arimo,Arial,'Segoe UI',system-ui,sans-serif);animation:ds-conflict-in 220ms cubic-bezier(.23,1,.32,1) both}@keyframes ds-conflict-in{from{opacity:0;transform:translateY(6px)}}.ds-conflict-label{font-size:13px;line-height:18px;font-weight:700;color:var(--fb-amber,#915208)}.ds-conflict-values{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0}.ds-conflict-values dt{font-size:12px;line-height:16px;color:var(--fb-gray-8,#565f76)}.ds-conflict-values dd{margin:0;font-size:14px;line-height:20px;font-weight:700;color:var(--fb-gray-10,#16181d);overflow-wrap:anywhere}.ds-conflict-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.ds-conflict-btn{display:inline-flex;align-items:center;justify-content:center;min-block-size:32px;padding:6px 12px;border:1px solid var(--fb-gray-4,#d3d6df);border-radius:4px;background:var(--fb-white,#fff);color:var(--fb-gray-10,#16181d);font-family:inherit;font-size:13px;font-weight:700;line-height:16px;white-space:normal;cursor:pointer;transition:background-color 160ms cubic-bezier(.23,1,.32,1),border-color 160ms cubic-bezier(.23,1,.32,1),transform 120ms cubic-bezier(.23,1,.32,1)}.ds-conflict-btn:hover:not(:disabled){background:var(--fb-gray-1,#f9f9fb);border-color:var(--fb-gray-5,#c4c9d4)}.ds-conflict-btn:active:not(:disabled){transform:scale(.97)}.ds-conflict-btn:focus-visible{outline:2px solid var(--fb-ocean,#266fd9);outline-offset:2px}.ds-conflict-btn:disabled{background:var(--fb-gray-2,#f1f2f4);border-color:var(--fb-gray-3,#e2e3e9);color:var(--fb-gray-7,#8a93a8);cursor:default}@media (prefers-reduced-motion:reduce){.ds-conflict{animation:none}.ds-conflict-btn{transition-duration:1ms}.ds-conflict-btn:active:not(:disabled){transform:none}}"
+    },
+    {
+      "name": "PDF chip and note line",
+      "kind": "chip",
+      "refersTo": "pdf-chip",
+      "description": "The return's ending: the signed PDF as a pill with the red PDF glyph (done-tint when attached to the card's files), then the timeline note as one gray line; both arrive after the last row.",
+      "html": "<div class='ds-return-end' dir='rtl' lang='he'><span class='ds-pdf-chip ds-arrive' style='--i:3'><svg width='14' height='14' viewBox='0 0 16 16' fill='none' stroke='currentColor' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true' focusable='false'><path d='M4 2h5.2L12.5 5.3V13a1 1 0 0 1-1 1h-7.5a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1z'/><path d='M9 2v3.5h3.5'/><path d='M5.2 11.6c1.3-.7 3.6-3.2 3.1-4.6-.4-1.1-1.6.1-.7 1.6.8 1.3 2.2 2.5 3 2.2.7-.3-.8-1.1-2.9-.4-1.2.4-2.2.9-2.5 1.2z' stroke-width='1.1'/></svg><span>PDF חתום שמור ב-Formy</span></span><span class='ds-note-line ds-arrive' style='--i:4'><svg width='14' height='14' viewBox='0 0 16 16' fill='none' stroke='currentColor' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true' focusable='false'><path d='M3 2.5h10v8l-3 3H3z'/><path d='M10 13.5v-3h3M5.5 6h5M5.5 8.4h3.4'/></svg><span>נוספה הערה לכרטיס</span></span><span class='ds-pdf-chip ds-pdf-chip--attached'><svg width='14' height='14' viewBox='0 0 16 16' fill='none' stroke='currentColor' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true' focusable='false'><path d='M4 2h5.2L12.5 5.3V13a1 1 0 0 1-1 1h-7.5a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1z'/><path d='M9 2v3.5h3.5'/><path d='M5.2 11.6c1.3-.7 3.6-3.2 3.1-4.6-.4-1.1-1.6.1-.7 1.6.8 1.3 2.2 2.5 3 2.2.7-.3-.8-1.1-2.9-.4-1.2.4-2.2.9-2.5 1.2z' stroke-width='1.1'/></svg><span>PDF חתום בקבצים של הכרטיס</span></span></div>",
+      "css": ".ds-return-end{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding-inline-start:6px;font-family:var(--font,Arimo,Arial,'Segoe UI',system-ui,sans-serif)}.ds-pdf-chip{display:inline-flex;align-items:center;gap:6px;min-block-size:26px;padding:2px 10px;border:1px solid var(--fb-gray-3,#e2e3e9);border-radius:999px;background:var(--fb-white,#fff);font-size:12px;line-height:16px;color:var(--fb-gray-9,#414858)}.ds-pdf-chip svg{flex:none;color:var(--fb-red,#c03a3a)}.ds-pdf-chip--attached{border-color:var(--fb-green-edge,#aeead6);background:var(--fb-green-tint,#ebf9f5);color:var(--fb-green,#20795b)}.ds-note-line{display:inline-flex;align-items:center;gap:6px;font-size:12px;line-height:16px;color:var(--fb-gray-8,#565f76)}.ds-note-line svg{flex:none}.ds-arrive{animation:ds-artifact-in 220ms cubic-bezier(.23,1,.32,1) both;animation-delay:calc(var(--i,0) * 40ms + 160ms)}@keyframes ds-artifact-in{from{opacity:0;transform:translateY(6px)}}@media (prefers-reduced-motion:reduce){.ds-arrive{animation:none}}"
+    },
+    {
+      "name": "Code entry cells",
+      "kind": "input",
+      "refersTo": "code-cell",
+      "description": "Six 44px cells laid out left to right with a gap after the third; the active cell takes an ocean edge, halo and blinking caret; a wrong code shakes the row with red mark edges. One transparent input covers the cells.",
+      "html": "<div class='ds-code-step' dir='rtl' lang='he'><p class='ds-code-lead'>שלחנו קוד בן 6 ספרות <span class='ds-nowrap'>ל-<bdi dir='ltr'><b>name@example.com</b></bdi></span></p><div class='ds-code'><span class='ds-code-cell' aria-hidden='true'>4</span><span class='ds-code-cell' aria-hidden='true'>8</span><span class='ds-code-cell' aria-hidden='true'>1</span><span class='ds-code-cell' data-active='true' aria-hidden='true'><span class='ds-code-caret'></span></span><span class='ds-code-cell' aria-hidden='true'></span><span class='ds-code-cell' aria-hidden='true'></span><input class='ds-code-input' inputmode='numeric' autocomplete='one-time-code' pattern='[0-9]*' maxlength='6' value='481' aria-label='הקוד בן 6 הספרות שנשלח ל-name@example.com'></div><div class='ds-code-foot'><span>הקוד תקף ל-10 דקות.</span><span>שליחה שוב בעוד <bdi dir='ltr'>0:42</bdi></span></div></div>",
+      "css": ".ds-code-step{display:grid;gap:10px;color:var(--fb-gray-10,#16181d);font-family:var(--font,Arimo,Arial,'Segoe UI',system-ui,sans-serif)}.ds-code-lead{margin:0;font-size:13px;line-height:19px}.ds-nowrap{white-space:nowrap}.ds-code{position:relative;display:grid;grid-template-columns:repeat(6,1fr);gap:6px;direction:ltr}.ds-code-cell{display:grid;place-items:center;block-size:44px;border:1px solid var(--fb-gray-7,#8a93a8);border-radius:6px;background:var(--fb-white,#fff);font-size:20px;font-weight:700;color:var(--fb-gray-10,#16181d);transition:border-color 140ms cubic-bezier(.23,1,.32,1),box-shadow 140ms cubic-bezier(.23,1,.32,1)}.ds-code-cell:nth-child(3){margin-inline-end:8px}.ds-code-cell[data-active=true]{border-color:var(--fb-ocean,#266fd9);box-shadow:0 0 0 3px var(--fb-ocean-tint,#e9f0fb)}.ds-code[data-error=true] .ds-code-cell{border-color:var(--fb-red-mark,#f14949);animation:ds-code-shake 300ms cubic-bezier(.23,1,.32,1)}@keyframes ds-code-shake{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}.ds-code-caret{inline-size:2px;block-size:20px;background:var(--fb-ocean,#266fd9);animation:ds-code-blink 1s steps(1) infinite}@keyframes ds-code-blink{50%{opacity:0}}.ds-code-input{position:absolute;inset:0;inline-size:100%;block-size:100%;opacity:0;border:0;font-size:16px;letter-spacing:2em;caret-color:transparent;cursor:text}.ds-code-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;min-block-size:24px;font-size:12px;line-height:17px;color:var(--fb-gray-8,#565f76)}@media (prefers-reduced-motion:reduce){.ds-code[data-error=true] .ds-code-cell,.ds-code-caret{animation:none}.ds-code-cell{transition-duration:1ms}}"
+    },
+    {
+      "name": "Send dock",
+      "kind": "custom",
+      "refersTo": "dock",
+      "description": "Pinned at the bottom as a named region: the three-way channel switch with 'more' beside it, the recipient line, one full-width green button that names the person and the channel, and one quiet line with the trial and the price (sample figures from the plan matrix). In the side panel its bottom padding is 54px, so the last row clears Fireberry's round floating button in the bottom-left corner.",
+      "html": "<section class='ds-dock' aria-label='שליחה' dir='rtl' lang='he'><div class='ds-dock-row'><div class='ds-seg' role='radiogroup' aria-label='איך לשלוח'><button type='button' role='radio' aria-checked='true' class='ds-seg-opt'><svg width='16' height='16' viewBox='0 0 16 16' fill='none' stroke='currentColor' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true' focusable='false'><path d='M8 2.2a5.8 5.8 0 0 0-5 8.75L2.3 13.7l2.85-.72A5.8 5.8 0 1 0 8 2.2z'/><path d='M5.9 6.2c.2 1.7 1.9 3.5 3.8 3.9l.8-.9 1.2.5'/></svg><span>וואטסאפ</span></button><button type='button' role='radio' aria-checked='false' tabindex='-1' class='ds-seg-opt'><svg width='16' height='16' viewBox='0 0 16 16' fill='none' stroke='currentColor' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true' focusable='false'><rect x='2.3' y='2.8' width='11.4' height='8.4' rx='2'/><path d='M5 11.2v2.3l2.7-2.3M5 6.2h6M5 8.4h3.6'/></svg><span>SMS</span></button><button type='button' role='radio' aria-checked='false' aria-disabled='true' tabindex='-1' title='צריך כתובת מייל' class='ds-seg-opt'><svg width='16' height='16' viewBox='0 0 16 16' fill='none' stroke='currentColor' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true' focusable='false'><rect x='2' y='3.5' width='12' height='9' rx='1.6'/><path d='M2.6 4.4L8 8.4l5.4-4'/></svg><span>מייל</span></button></div><button type='button' class='ds-dock-more' aria-label='דרכים נוספות לשלוח' aria-haspopup='menu' aria-expanded='false'><svg width='16' height='16' viewBox='0 0 16 16' stroke='none' fill='currentColor' aria-hidden='true' focusable='false'><circle cx='3.5' cy='8' r='1.3'/><circle cx='8' cy='8' r='1.3'/><circle cx='12.5' cy='8' r='1.3'/></svg></button></div><div class='ds-dock-to'><span class='ds-dock-who'>אל <b>שמרית נרקיס</b> · <bdi dir='ltr'>050-123-4567</bdi></span><button type='button' class='ds-dock-link'>שינוי</button></div><button type='button' class='ds-dock-send'><svg width='16' height='16' viewBox='0 0 16 16' fill='none' stroke='currentColor' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true' focusable='false'><path d='M8 2.2a5.8 5.8 0 0 0-5 8.75L2.3 13.7l2.85-.72A5.8 5.8 0 1 0 8 2.2z'/><path d='M5.9 6.2c.2 1.7 1.9 3.5 3.8 3.9l.8-.9 1.2.5'/></svg><span>שליחה לשמרית בוואטסאפ</span></button><p class='ds-dock-plan'>14 ימי ניסיון של Basic מתחילים בשליחה הראשונה ללקוח. בלי כרטיס אשראי, ואחר כך 89 ₪ לחודש.</p></section>",
+      "css": ".ds-dock{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;padding:12px 16px 14px;background:var(--fb-white,#fff);box-shadow:0 -1px 0 var(--fb-gray-3,#e2e3e9),0 -10px 24px -18px rgb(22 24 29 / 30%);color:var(--fb-gray-10,#16181d);font-family:var(--font,Arimo,Arial,'Segoe UI',system-ui,sans-serif)}.ds-dock-row{display:flex;align-items:center;gap:6px}.ds-seg{flex:1;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:2px;padding:2px;border:1px solid var(--fb-gray-3,#e2e3e9);border-radius:6px;background:var(--fb-gray-2,#f1f2f4)}.ds-seg-opt{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-block-size:30px;padding:0 8px;border:0;border-radius:4px;background:transparent;color:var(--fb-gray-8,#565f76);font-family:inherit;font-size:12px;font-weight:700;cursor:pointer;transition:background-color 160ms cubic-bezier(.23,1,.32,1),color 160ms cubic-bezier(.23,1,.32,1),box-shadow 160ms cubic-bezier(.23,1,.32,1),transform 120ms cubic-bezier(.23,1,.32,1)}.ds-seg-opt:hover{color:var(--fb-gray-10,#16181d)}.ds-seg-opt:active{transform:scale(.97)}.ds-seg-opt[aria-checked=true]{background:var(--fb-white,#fff);color:var(--fb-navy,#25255b);box-shadow:0 1px 2px rgb(22 24 29 / 10%),0 0 0 1.5px var(--fb-navy,#25255b)}.ds-seg-opt[aria-disabled=true]{color:var(--fb-gray-6,#a7adbe);cursor:default}.ds-dock-more{flex:none;display:inline-grid;place-items:center;inline-size:36px;block-size:36px;padding:0;border:1px solid var(--fb-gray-4,#d3d6df);border-radius:4px;background:var(--fb-white,#fff);color:var(--fb-gray-10,#16181d);cursor:pointer;transition:background-color 160ms cubic-bezier(.23,1,.32,1),border-color 160ms cubic-bezier(.23,1,.32,1),transform 120ms cubic-bezier(.23,1,.32,1)}.ds-dock-more:hover{background:var(--fb-gray-1,#f9f9fb);border-color:var(--fb-gray-5,#c4c9d4)}.ds-dock-more:active{transform:scale(.97)}.ds-dock-to{display:flex;align-items:center;justify-content:space-between;gap:8px;min-block-size:24px;font-size:12px;line-height:17px;color:var(--fb-gray-8,#565f76)}.ds-dock-who{min-inline-size:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ds-dock-who b{font-weight:700;color:var(--fb-gray-10,#16181d)}.ds-dock-link{min-block-size:24px;padding:0 2px;border:0;border-radius:4px;background:transparent;color:var(--fb-ocean,#266fd9);font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;text-underline-offset:3px}.ds-dock-link:hover{color:var(--fb-ocean-strong,#1f58ad);text-decoration:underline}.ds-dock-send{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-block-size:40px;padding:0 16px;border:1px solid var(--fb-green,#20795b);border-radius:4px;background:var(--fb-green,#20795b);color:#fff;font-family:inherit;font-size:14px;font-weight:700;line-height:1;white-space:nowrap;box-shadow:0 1px 1px rgb(22 86 65 / 24%);cursor:pointer;transition:background-color 160ms cubic-bezier(.23,1,.32,1),transform 120ms cubic-bezier(.23,1,.32,1)}.ds-dock-send:hover{background:var(--fb-green-hover,#1b684e);border-color:var(--fb-green-hover,#1b684e)}.ds-dock-send:active{background:var(--fb-green-press,#165641);border-color:var(--fb-green-press,#165641);transform:scale(.97)}.ds-dock-plan{margin:0;font-size:12px;line-height:17px;color:var(--fb-gray-8,#565f76);text-align:center}.ds-seg-opt:focus-visible,.ds-dock-more:focus-visible,.ds-dock-link:focus-visible,.ds-dock-send:focus-visible{outline:2px solid var(--fb-ocean,#266fd9);outline-offset:2px}@media (max-width:340px){.ds-dock{padding-inline:10px}.ds-seg-opt svg{display:none}.ds-dock-who{white-space:normal}.ds-dock-send{white-space:normal;line-height:1.25;padding-block:6px}}@media (prefers-reduced-motion:reduce){.ds-seg-opt,.ds-dock-more,.ds-dock-send{transition-duration:1ms}.ds-seg-opt:active,.ds-dock-more:active,.ds-dock-send:active{transform:none}}"
+    },
+    {
+      "name": "Status chips",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "20px pills that state a request's status in words; colour only confirms it.",
+      "html": "<div class='ds-chips' dir='rtl' lang='he'><span class='ds-chip ds-chip--sent'>נשלח</span><span class='ds-chip ds-chip--opened'>נפתח</span><span class='ds-chip ds-chip--warn'>מחכה להחלטה</span><span class='ds-chip ds-chip--done'>בכרטיס</span><span class='ds-chip ds-chip--muted'>בוטל</span><span class='ds-chip ds-chip--test'>בדיקה</span></div>",
+      "css": ".ds-chips{display:flex;flex-wrap:wrap;gap:6px;font-family:var(--font,Arimo,Arial,'Segoe UI',system-ui,sans-serif)}.ds-chip{display:inline-flex;align-items:center;gap:4px;min-block-size:20px;padding:0 8px;border-radius:999px;background:var(--fb-gray-2,#f1f2f4);color:var(--fb-gray-9,#414858);font-size:12px;line-height:16px;font-weight:700;white-space:nowrap}.ds-chip--sent{background:var(--fb-ocean-tint,#e9f0fb);color:var(--fb-ocean-strong,#1f58ad)}.ds-chip--opened{background:var(--fb-navy-tint,#ececf3);color:var(--fb-navy,#25255b)}.ds-chip--done{background:var(--fb-green-tint,#ebf9f5);color:var(--fb-green,#20795b)}.ds-chip--warn{background:var(--fb-amber-tint,#fefaf5);color:var(--fb-amber,#915208);border:1px solid var(--fb-amber-edge,#fbddb6)}.ds-chip--muted{background:var(--fb-gray-2,#f1f2f4);color:var(--fb-gray-8,#565f76);font-weight:400}.ds-chip--test{background:var(--fb-white,#fff);border:1px dashed var(--fb-gray-5,#c4c9d4);color:var(--fb-gray-8,#565f76);font-weight:400}"
+    },
+    {
+      "name": "Text field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "A bold gray 9 label over a 32px field with a 3:1 gray 7 edge; Latin fields run left to right aligned to the end; focus is an ocean edge and halo; errors are red and announced.",
+      "html": "<div class='ds-field' dir='rtl' lang='he'><label class='ds-field-label' for='ds-email'>לאיזה מייל לשלוח את הקוד?</label><input id='ds-email' class='ds-input' type='email' dir='ltr' value='name@example.com' aria-describedby='ds-email-hint'><p id='ds-email-hint' class='ds-field-hint'>בדרך כלל זה המייל שאיתו אתם נכנסים לפיירברי.</p></div>",
+      "css": ".ds-field{display:grid;gap:4px;font-family:var(--font,Arimo,Arial,'Segoe UI',system-ui,sans-serif)}.ds-field-label{font-size:12px;line-height:16px;font-weight:700;color:var(--fb-gray-9,#414858)}.ds-input{box-sizing:border-box;inline-size:100%;min-block-size:32px;padding:6px 10px;border:1px solid var(--fb-gray-7,#8a93a8);border-radius:4px;background:var(--fb-white,#fff);color:var(--fb-gray-10,#16181d);font-family:inherit;font-size:13px;line-height:18px;text-align:end;transition:border-color 160ms cubic-bezier(.23,1,.32,1),box-shadow 160ms cubic-bezier(.23,1,.32,1)}.ds-input:hover{border-color:var(--fb-gray-8,#565f76)}.ds-input:focus,.ds-input:focus-visible{outline:none;border-color:var(--fb-ocean,#266fd9);box-shadow:0 0 0 1px var(--fb-ocean,#266fd9),0 0 0 4px var(--fb-ocean-tint,#e9f0fb)}.ds-input[aria-invalid=true]{border-color:var(--fb-red-mark,#f14949);box-shadow:0 0 0 3px var(--fb-red-tint,#fef5f5)}.ds-field-hint{margin:0;font-size:12px;line-height:16px;color:var(--fb-gray-8,#565f76)}.ds-field-error{margin:0;font-size:12px;line-height:16px;color:var(--fb-red,#c03a3a)}@media (prefers-reduced-motion:reduce){.ds-input{transition-duration:1ms}}"
+    }
+  ],
+  "narrative": {
+    "northStar": "A Fireberry Feature, Built by Formy",
+    "overview": "The phrase is the build's own: the opening comment of `src/ui/base.css` says the panel should read \"as a Fireberry feature built by Formy\". The side panel (450×844, opening on the inline end of Fireberry's record page), the record component on Account and Opportunity cards, and the Formy page under Fireberry's top menu all wear Fireberry's record page: white sheets on a pale gray ground, hairline edges, Arimo at 12 to 16px, gray labels over near-black values, 4px controls and 8px cards. The values are the host's, captured from app.fireberry.com and the @fireberry/ds theme. Where a host value misses WCAG AA, the next darker stop of the same ramp stands in (\"labels at gray 8, the action at green 10\", in the file's words), so the chrome looks native and still reads.\n\nFormy shows in the details, not in the colours. One vertical track draws each card's round trip, from the send (the first stop) to the card itself (the last). The answers come back written under the card's own field names. The send button names the person and the channel. The customer's form is drawn on a phone exactly as Formy renders it, in Formy's own palette and Rubik. That phone is the one place Formy's look appears. The root `DESIGN.md` licenses it: \"Do depict a third-party app in its own colours and type, scoped to the depiction\", recorded there as \"a depicted third-party interface drawn in that interface's own colours and type\". Here the roles are reversed: Fireberry is the host, and Formy is the depicted app. The root system stays authoritative for the Nuxt client; none of its tokens apply to this package's chrome.\n\nDensity is a working column's. The panel is one 16px-guttered column with 12 to 14px type, a 24px rail on the inline-start (right) edge carrying the track, and one dock pinned at the bottom. Motion is short and serves state: entries take 180 to 240ms on one custom ease-out, `cubic-bezier(0.23, 1, 0.32, 1)`; exits take 140ms; staggers step 40ms for rows and 60ms for track stops; presses settle to `scale(0.97)`; nothing grows from `scale(0)` except the spine's fill, which draws along its length. Under `prefers-reduced-motion` every animation and transition collapses to 1ms with no delay, presses stop scaling, and the return, the checks, and the spine appear finished.",
+    "keyCharacteristics": [
+      "Fireberry's gray ramp and five functional hues; Arimo at 400 and 700 only; 4px controls, 6px rows, 8px cards, pills only for status and filters.",
+      "One green button per decision; navy marks where you are; ocean marks what you can follow or what has focus; amber waits on a person; red marks a failure.",
+      "The round trip as a vertical track: a 2px spine, 12px rings, 16px filled discs whose glyphs draw in.",
+      "The return written as Fireberry field rows, label over value, closed by the PDF chip and one note line.",
+      "Formy's palette and Rubik confined to the depicted phone (`.fp`).",
+      "Hebrew and right to left everywhere; Latin, digits, phones and emails isolated left to right.",
+      "Flat surfaces separated by hairlines; one card lift, one menu pop, one dock shade."
+    ],
+    "rules": [
+      {
+        "name": "The One Green Rule",
+        "body": "Action green fills one button per decision. The panel never shows two: the dock is either the send button or one step of connecting. \"שליחת טופס נוסף מהכרטיס\" and both conflict choices stay white.",
+        "section": "colors"
+      },
+      {
+        "name": "The Mark and Text Rule",
+        "body": "Each status hue, and the gray ramp, has a mark stop for discs, checks, edges and fills (green #2BA179, amber #C2720A, red #F14949, gray #8A93A8) and a darker text stop for words (#20795B, #915208, #C03A3A, #565F76). A mark is never set as readable text; gray 7 inks only a disabled button's label.",
+        "section": "colors"
+      },
+      {
+        "name": "The Depiction Rule",
+        "body": "Formy blue, Formy's inks and Rubik exist only inside `.fp`, the depicted phone; nothing there leaks into the Fireberry chrome around it.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two Weights Rule",
+        "body": "Arimo is set at 400 and 700 only; no stylesheet in `src/ui` uses 500 or 600. Emphasis is the step from gray 8 to gray 10 and from 400 to 700, never a third weight.",
+        "section": "typography"
+      },
+      {
+        "name": "The Isolated Latin Rule",
+        "body": "Phone numbers, emails, codes, Latin names and countdowns inside Hebrew sit in `<bdi dir=\"ltr\">` (the `Ltr` primitive), so they never reorder the sentence; a returned value that starts with a digit, a sign or a Latin letter and holds no Hebrew is isolated the same way. Fields that take Latin run left to right: phone and email fields are `dir=\"ltr\"` with their text aligned to the end (the right, the panel's reading edge), and the code entry and the personal link field are laid out left to right. A Hebrew prefix stays glued to its Latin word inside a `nowrap` span (\"ל-\" before an email), and a Latin name takes \"ל-\" while a Hebrew one takes \"ל\" (`toName`).",
+        "section": "typography"
+      },
+      {
+        "name": "The Shrinkable Column Rule",
+        "body": "At 200% zoom the 450px panel is 225 CSS px, and nothing may push it sideways. Under 340px the depicted phone steps aside (the caption and the \"missing\" line already say what it shows), the channel icons drop so the names fit, the rail narrows to 18px with an 8px gap, the track and dock gutters narrow to 10px, and long button labels wrap instead of widening the column. The recipient line wraps at every width; it is never cut off.",
+        "section": "layout"
+      },
+      {
+        "name": "The Hairline First Rule",
+        "body": "A new surface separates with a gray 3 hairline before it reaches for a shadow, and it may use only the card lift, the menu pop or the dock shade. Focus and selection are drawn as edges, never as lift.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Three Corners Rule",
+        "body": "4px for controls, 6px for rows, 8px for things; pills only for status and filters; circles only for track nodes. The phone's 34px device corners belong to the depiction and are not a radius for the chrome.",
+        "section": "shapes"
+      },
+      {
+        "name": "The Reached Segment Rule",
+        "body": "A segment of the spine turns green only when the stop after it has been reached; the last one fills only when the card is fully updated, so a decision still waiting leaves it gray.",
+        "section": "components"
+      },
+      {
+        "name": "The Equal Choice Rule",
+        "body": "A conflict shows both values in the same plain weight and offers two equal default buttons; neither is green, neither is preselected, and the panel never leans toward overwriting the card.",
+        "section": "components"
+      },
+      {
+        "name": "The Card's Own Words Rule",
+        "body": "The return names every field by the card's own label, and the ahead stop names the card fields the answers will fill; the panel never invents a field name.",
+        "section": "components"
+      }
+    ],
+    "dos": [
+      "Do take every colour from the `--fb-*` palette in `src/ui/base.css`, and, where a Fireberry value misses AA, use the next darker stop of the same ramp, as gray 8 (#565F76) stands in for Fireberry's #8A93A8 labels.",
+      "Do keep readable text at gray 8 or darker (only disabled controls go lighter) and keep gray 7 (#8A93A8) for edges and rings that need 3:1.",
+      "Do give each decision one green button, and let the send button name the person and the channel (\"שליחה לשמרית בוואטסאפ\").",
+      "Do draw a request as the four-stop track (2px gray 4 spine, 12px rings, 16px discs), fill a segment green only when the next stop is reached, and give every stop a hidden state word.",
+      "Do write the return as label-over-value rows in the card's own labels, end it with the PDF chip and one note line, and keep a conflict open with both values plain and two equal default buttons.",
+      "Do show every time in Israel time (`Asia/Jerusalem`): Formy's API sends instants, while Fireberry sends Israel local time (the SDK with no zone, and the v3 query's `createdon` with a `Z` it does not mean), so a Fireberry date is read by its date part only (`fireberryDate`).",
+      "Do isolate phone numbers, emails, codes and Latin names in `<bdi dir=\"ltr\">`, and keep a Hebrew prefix in the same `nowrap` run as its Latin word.",
+      "Do declare the panel's and the dock's columns `minmax(0, 1fr)`, let the recipient line wrap at every width, and under 340px let long button labels wrap while the depicted phone and the channel icons step aside.",
+      "Do keep a person's name, a price phrase (\"ואחר כך 89 ₪ לחודש\") and a closing instruction (\"בחרו מה להשאיר:\") whole on one line with no-break spaces, so a line never ends on half a name or leaves one word alone.",
+      "Do make the panel body focusable and the dock a named region, and set `aria-controls` on a menu button only while its menu exists.",
+      "Do move on `cubic-bezier(0.23, 1, 0.32, 1)`: entries in 180 to 240ms, exits in 140ms, staggers of 40ms for rows and 60ms for stops, presses at `scale(0.97)`; under reduced motion show the finished state at once.",
+      "Do draw the customer's form inside `.fp` only, in Formy's palette and Rubik, 236px wide, cropped at the bottom, `aria-hidden`, with a caption that says what it shows.",
+      "Do cap the record component's content at 640px."
+    ],
+    "donts": [
+      "Don't set a heading or a title in ocean blue; section heads such as \"בקשות קודמות בכרטיס\" are ink, and ocean is for links and focus.",
+      "Don't use Formy blue (#2563EB), Formy's inks or Rubik anywhere outside the depicted phone.",
+      "Don't set readable text in gray 7 (#8A93A8) or in a mark stop (#2BA179, #C2720A, #F14949).",
+      "Don't use amber for anything that is not waiting on a person or a recoverable trouble, and don't use red marks for anything but a failure.",
+      "Don't fill a second button green beside the primary, and don't make either conflict choice green.",
+      "Don't add a shadow beyond the card lift, the menu pop and the dock shade, and don't lift focus or selection; draw them as edges.",
+      "Don't add a third Arimo weight or a display face.",
+      "Don't pop anything in from `scale(0)` (the spine's fill grows from `scaleY(0)` because it draws a line along its length, not because an element appears), and don't keep any movement under `prefers-reduced-motion`.",
+      "Don't truncate a returned value; it wraps.",
+      "Don't carry the depicted device's 34px corners, bezel or shadows onto controls; they belong to the depiction."
+    ]
+  }
+}

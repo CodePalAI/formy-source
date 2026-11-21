@@ -1,0 +1,26 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/blog/rsvp-form-guide",
+    "cover": true,
+    "entry": {
+      "kicker": "אירועים",
+      "headline": "טופס אישור הגעה לאירוע",
+      "visual": {
+        "phone": "/templates/graduation-rsvp-guest-registration-template"
+      }
+    },
+    "names": [
+      "טופס אישור הגעה ורישום אורחים לטקס סיום"
+    ]
+  },
+  "drawn": {
+    "kicker": "אירועים",
+    "headline": "טופס אישור הגעה לאירוע"
+  },
+  "lines": {
+    "headline": [
+      "טופס אישור הגעה לאירוע"
+    ]
+  }
+}

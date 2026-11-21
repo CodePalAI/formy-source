@@ -1,0 +1,27 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/compare/jotform",
+    "cover": false,
+    "entry": {
+      "kicker": "השוואה",
+      "headline": "Formy מול Jotform",
+      "sub": "תגובות ומסמכים חתומים, מכסות ומחיר, ומתי Jotform יכולה להתאים יותר"
+    },
+    "names": []
+  },
+  "drawn": {
+    "kicker": "השוואה",
+    "headline": "Formy מול Jotform",
+    "sub": "תגובות ומסמכים חתומים, מכסות ומחיר, ומתי Jotform יכולה להתאים יותר"
+  },
+  "lines": {
+    "headline": [
+      "Formy מול Jotform"
+    ],
+    "sub": [
+      "תגובות ומסמכים חתומים, מכסות ומחיר,",
+      "ומתי Jotform יכולה להתאים יותר"
+    ]
+  }
+}

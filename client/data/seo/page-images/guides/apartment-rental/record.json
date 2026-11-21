@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/guides/apartment-rental",
+  "inputs": {
+    "content": "4dbc31cabb5e",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/guides/apartment-rental.1250ccf58090.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 66227,
+    "sourceType": "composite",
+    "alt": "השכרת דירה בחתימה דיגיטלית. מדריך של Formy, עם צילום מסך של התבנית \"חוזה שכירות\" בטלפון."
+  },
+  "figures": []
+}

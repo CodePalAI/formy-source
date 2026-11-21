@@ -1,0 +1,26 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/features/repeatable-items",
+    "cover": false,
+    "entry": {
+      "kicker": "רשימת פריטים",
+      "headline": "כמה פריטים, משתתפים או הוצאות במילוי אחד",
+      "visual": {
+        "shot": "/img/product/repeatable-items-respondent-he.jpg",
+        "alt": "טופס הרשמה עם כמה משתתפים: כרטיס לכל משתתף, עם שם מלא, דוא״ל וארוחה"
+      }
+    },
+    "names": []
+  },
+  "drawn": {
+    "kicker": "רשימת פריטים",
+    "headline": "כמה פריטים, משתתפים או הוצאות במילוי אחד"
+  },
+  "lines": {
+    "headline": [
+      "כמה פריטים, משתתפים",
+      "או הוצאות במילוי אחד"
+    ]
+  }
+}

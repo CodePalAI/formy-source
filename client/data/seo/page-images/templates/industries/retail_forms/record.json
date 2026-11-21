@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "path": "/templates/industries/retail_forms",
+  "inputs": {
+    "content": "a3371b7ea068",
+    "renderer": "f1e1d5e72ee9",
+    "fan": "d5c8a019b68c"
+  },
+  "card": {
+    "src": "/img/og/templates/industries--retail-forms.47f1b7f295ee.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 85867,
+    "sourceType": "composite",
+    "alt": "טפסים לחנות: תיקונים והחזרות. אוסף תבניות של Formy, עם שלוש תבניות בטלפון: \"טופס החזרת או החלפת מוצר\", \"טופס קבלת מוצר לתיקון\" ו\"טופס אישור מסירה ותיעוד חוסרים ונזקים\".",
+    "previous": [
+      {
+        "src": "/img/og/templates/industries--retail-forms.1b21d7a3519f.jpg",
+        "bytes": 87158,
+        "until": "2027-05-11"
+      }
+    ]
+  },
+  "figures": []
+}
