@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <title>זיכרון דברים למכירת רכב - נוסח ריק להדפסה | Formy</title>
+  <!--
+    Source of public/files/car-sale-agreement-blank.pdf, the printable blank of the
+    car-sale-agreement-form-template. The labels below are copied verbatim from that
+    template's fields; test/unit/car-sale-agreement-blank-pdf.test.ts fails when the two
+    drift apart, and when this file changes without the PDF being rendered again.
+    Render from client/ with a local Chrome:
+      "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new \
+        --disable-gpu --no-pdf-header-footer \
+        --print-to-pdf=public/files/car-sale-agreement-blank.pdf \
+        "file://$PWD/data/seo/car-sale-agreement-blank.html"
+  -->
+  <style>
+    @font-face { font-family: Rubik; src: url("../../public/fonts/rubik/Rubik-VariableFont_wght.woff2") format("woff2"); font-weight: 300 900; }
+    @page { size: A4 portrait; margin: 12mm 15mm 10mm; }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: #25252f; background: #ffffff; font-family: Rubik, sans-serif; font-size: 10.5pt; line-height: 1.45; }
+    header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 1.5pt solid #15151c; padding-bottom: 3mm; }
+    h1 { margin: 0; color: #15151c; font-size: 21pt; font-weight: 700; line-height: 1.2; }
+    .sub { margin: 1mm 0 0; font-size: 9.5pt; color: #52526a; }
+    .brand { direction: ltr; color: #2563eb; font-size: 15pt; font-weight: 700; letter-spacing: -0.01em; }
+    .intro { margin: 3mm 0 0; }
+    h2 { margin: 3.6mm 0 0; padding-bottom: 1mm; border-bottom: 0.6pt solid #c6d4e5; font-size: 11pt; font-weight: 700; }
+    .grid { display: grid; grid-template-columns: repeat(6, 1fr); column-gap: 6mm; }
+    .f { margin: 0; padding-top: 2mm; }
+    .s1 { grid-column: span 1; }
+    .s2 { grid-column: span 2; }
+    .s3 { grid-column: span 3; }
+    .s4 { grid-column: span 4; }
+    .s6 { grid-column: 1 / -1; }
+    .l { display: block; font-size: 9.5pt; font-weight: 500; color: #3a3a4d; }
+    .w { display: block; height: 6.8mm; border-bottom: 0.75pt solid #68687c; }
+    .opts { display: flex; flex-wrap: wrap; align-items: flex-end; column-gap: 4.5mm; height: 6.8mm; padding-bottom: 1mm; border-bottom: 0.75pt solid #68687c; }
+    .o { display: inline-flex; align-items: center; gap: 1.6mm; white-space: nowrap; }
+    .box { display: inline-block; width: 3.4mm; height: 3.4mm; border: 0.75pt solid #3a3a4d; border-radius: 0.6mm; }
+    .other { display: inline-block; width: 16mm; border-bottom: 0.75pt solid #68687c; }
+    .check { display: flex; align-items: flex-start; gap: 2.2mm; margin: 0; padding-top: 3mm; }
+    .check .box { margin-top: 0.9mm; flex: none; }
+    .help { display: block; font-size: 9pt; color: #52526a; }
+    .lines .w { height: 6.6mm; }
+    .date { display: flex; flex-direction: column; justify-content: flex-end; }
+    .sigbox { height: 20mm; border: 0.75pt solid #68687c; border-radius: 1.5mm; margin-top: 1mm; }
+    footer { display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: 6mm; margin-top: 4.5mm; padding-top: 2mm; border-top: 0.6pt solid #15151c; font-size: 9pt; color: #52526a; }
+    footer p { margin: 0; }
+    a { color: inherit; text-decoration: none; }
+    section, .f, .check { break-inside: avoid; }
+    @media print { body { print-color-adjust: exact; -webkit-print-color-adjust: exact; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>זיכרון דברים למכירת רכב</h1>
+      <p class="sub">נוסח ריק למילוי ידני · מדפיסים שני עותקים, אחד לכל צד</p>
+    </div>
+    <span class="brand">Formy</span>
+  </header>
+  <p class="intro">מלאו את פרטי המוכר, הקונה, הרכב ותנאי העסקה, וחתמו שני הצדדים בסיום.</p>
+
+  <section>
+    <h2>הצדדים</h2>
+    <div class="grid">
+      <p class="f s2"><span class="l">שם מלא — המוכר</span><span class="w"></span></p>
+      <p class="f s2"><span class="l">תעודת זהות — המוכר</span><span class="w"></span></p>
+      <p class="f s2"><span class="l">טלפון — המוכר</span><span class="w"></span></p>
+      <p class="f s2"><span class="l">שם מלא — הקונה</span><span class="w"></span></p>
+      <p class="f s2"><span class="l">תעודת זהות — הקונה</span><span class="w"></span></p>
+      <p class="f s2"><span class="l">טלפון — הקונה</span><span class="w"></span></p>
+    </div>
+  </section>
+
+  <section>
+    <h2>הרכב</h2>
+    <div class="grid">
+      <p class="f s3"><span class="l">יצרן ודגם הרכב</span><span class="w"></span></p>
+      <p class="f s3"><span class="l">מספר רישוי</span><span class="w"></span></p>
+      <p class="f s1"><span class="l">שנת ייצור</span><span class="w"></span></p>
+      <p class="f s2"><span class="l">קילומטראז' (קריאת מד המרחק)</span><span class="w"></span></p>
+      <p class="f s3"><span class="l">מספר שלדה</span><span class="w"></span></p>
+      <p class="f s3"><span class="l">תיבת הילוכים</span><span class="opts"><span class="o"><span class="box"></span>אוטומטית</span><span class="o"><span class="box"></span>ידנית</span></span></p>
+      <p class="f s3"><span class="l">מספר בעלים (יד)</span><span class="w"></span></p>
+    </div>
+  </section>
+
+  <section>
+    <h2>המחיר, התשלום והמועדים</h2>
+    <div class="grid">
+      <p class="f s2"><span class="l">מחיר מוסכם (₪)</span><span class="w"></span></p>
+      <p class="f s4"><span class="l">אופן התשלום</span><span class="opts"><span class="o"><span class="box"></span>מזומן</span><span class="o"><span class="box"></span>העברה בנקאית</span><span class="o"><span class="box"></span>ביט</span><span class="o"><span class="box"></span>שיק</span><span class="o"><span class="box"></span>אחר<span class="other"></span></span></span></p>
+      <p class="f s3"><span class="l">מקדמה ששולמה (₪)</span><span class="w"></span></p>
+      <p class="f s3"><span class="l">יתרה לתשלום (₪)</span><span class="w"></span></p>
+      <p class="f s3"><span class="l">מועד מסירת הרכב</span><span class="w"></span></p>
+      <p class="f s3"><span class="l">מועד העברת הבעלות</span><span class="w"></span></p>
+    </div>
+  </section>
+
+  <section>
+    <h2>מצב הרכב והערות</h2>
+    <p class="check"><span class="box"></span><span>הרכב נמכר במצבו הנוכחי (AS-IS) לאחר שהקונה בדק והתרשם<span class="help">אישור הקונה כי בדק את הרכב והתרשם ממצבו לפני החתימה.</span></span></p>
+    <div class="f lines"><span class="l">הערות וסעיפים נוספים</span><span class="w"></span><span class="w"></span><span class="w"></span></div>
+  </section>
+
+  <section>
+    <h2>חתימות</h2>
+    <div class="grid">
+      <div class="f s2"><span class="l">חתימת המוכר</span><div class="sigbox"></div></div>
+      <div class="f s2"><span class="l">חתימת הקונה</span><div class="sigbox"></div></div>
+      <div class="f s2 date"><span class="l">תאריך החתימה</span><span class="w"></span></div>
+    </div>
+  </section>
+
+  <footer>
+    <p>נוסח לדוגמה. אינו ייעוץ משפטי.</p>
+    <p>אפשר למלא ולחתום על אותם פרטים גם בטלפון: <a href="https://formy.co.il/templates/car-sale-agreement-form-template"><bdi dir="ltr">formy.co.il/templates/car-sale-agreement-form-template</bdi></a></p>
+  </footer>
+</body>
+</html>

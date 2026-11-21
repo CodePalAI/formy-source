@@ -1,0 +1,42 @@
+{
+    "key": "transactional.verify-nudge-2",
+    "name": "אימות כתובת — תזכורת שנייה (יום 3)",
+    "description": "התזכורת השנייה לאימות. מסבירה מה נחסם בפועל בלי אימות, במקום לחזור על אותו קישור בלי הקשר.",
+    "category": "transactional",
+    "trigger_key": "user.email_unverified",
+    "body_format": "blocks",
+    "default_locale": "he",
+    "from_name": null,
+    "from_email": null,
+    "reply_to": null,
+    "is_system": true,
+    "content": {
+        "he": {
+            "subject": "החשבון ממתין לאימות",
+            "preheader": "בלי אימות לא נוכל לשלוח אליכם תשובות שממלאים בטפסים",
+            "blocks": [
+                {
+                    "type": "heading",
+                    "text": "מה מחכה מאחורי האימות"
+                },
+                {
+                    "type": "paragraph",
+                    "text": "שלום {{ user.first_name }}, הכתובת {{ user.email }} עדיין לא אומתה, ולכן החשבון מוגבל."
+                },
+                {
+                    "type": "paragraph",
+                    "text": "אימות הוא מה שמאפשר לנו לשלוח אליכם התראה בכל פעם שמישהו ממלא טופס, לשחזר סיסמה אם תאבד, ולוודא שהתשובות שאתם אוספים מגיעות ליעד. עד אז הן פשוט לא יוצאות לדרך."
+                },
+                {
+                    "type": "button",
+                    "text": "אימות הכתובת",
+                    "url": "{{ verification_url }}"
+                },
+                {
+                    "type": "paragraph",
+                    "text": "הקישור הזה חדש ותקף, גם אם הקודם פג."
+                }
+            ]
+        }
+    }
+}

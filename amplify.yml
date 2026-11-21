@@ -1,0 +1,22 @@
+version: 1
+frontend:
+  phases:
+    preBuild:
+      commands:
+        - cd client
+        - npm ci
+    build:
+      commands:
+        - |
+          export NUXT_PUBLIC_ENV=production
+          export NUXT_PUBLIC_APP_URL=https://formy.co.il
+          export SEO_REQUIRE_PRODUCTION=true
+          npm run validate:seo-env
+          npm run build
+  artifacts:
+    baseDirectory: client/.amplify-hosting
+    files:
+      - '**/*'
+  cache:
+    paths:
+      - client/node_modules/**/*

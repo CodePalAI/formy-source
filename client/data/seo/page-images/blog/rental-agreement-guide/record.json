@@ -1,0 +1,175 @@
+{
+  "schema": 1,
+  "path": "/blog/rental-agreement-guide",
+  "inputs": {
+    "content": "fda6401ef36d",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/blog/rental-agreement-guide.646aa86da9ac.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 58695,
+    "sourceType": "composite",
+    "alt": "נספח הארכת חוזה שכירות: מה חייב להופיע. מדריך בבלוג של Formy, עם צילום מסך של התבנית \"נספח הארכת חוזה שכירות\" בטלפון."
+  },
+  "figures": [
+    {
+      "id": "cover",
+      "alt": "נספח הארכת חוזה שכירות: מה חייב להופיע. מדריך בבלוג של Formy, עם צילום מסך של התבנית \"נספח הארכת חוזה שכירות\" בטלפון.",
+      "width": 1200,
+      "height": 630,
+      "sourceType": "composite",
+      "files": [
+        {
+          "src": "/img/figures/blog/rental-agreement-guide-cover-480.6d00df4f5425.avif",
+          "type": "image/avif",
+          "width": 480,
+          "height": 252,
+          "bytes": 6799
+        },
+        {
+          "src": "/img/figures/blog/rental-agreement-guide-cover-480.be9bc1820a9d.webp",
+          "type": "image/webp",
+          "width": 480,
+          "height": 252,
+          "bytes": 10454
+        },
+        {
+          "src": "/img/figures/blog/rental-agreement-guide-cover-800.409fd84e7c9c.avif",
+          "type": "image/avif",
+          "width": 800,
+          "height": 420,
+          "bytes": 11342
+        },
+        {
+          "src": "/img/figures/blog/rental-agreement-guide-cover-800.111cfd688046.webp",
+          "type": "image/webp",
+          "width": 800,
+          "height": 420,
+          "bytes": 18558
+        },
+        {
+          "src": "/img/figures/blog/rental-agreement-guide-cover-1200.f61b46a52c71.avif",
+          "type": "image/avif",
+          "width": 1200,
+          "height": 630,
+          "bytes": 14428
+        },
+        {
+          "src": "/img/figures/blog/rental-agreement-guide-cover-1200.2e5084cbdc69.webp",
+          "type": "image/webp",
+          "width": 1200,
+          "height": 630,
+          "bytes": 29570
+        }
+      ]
+    },
+    {
+      "id": "rental-agreement-phone",
+      "kind": "phone",
+      "source": "/templates/rental-agreement-form-template",
+      "section": "מה חייב לכלול חוזה שכירות למגורים לפי החוק",
+      "alt": "התבנית \"חוזה שכירות\" בטלפון: הכותרת, הסבר קצר, ואחריהם השם, מספר הזהות או הח\"פ, הטלפון והכתובת של המשכיר ושל השוכר, ואז כתובת הנכס המושכר",
+      "caption": "התבנית של Formy לחוזה שכירות, כפי שהיא נראית בטלפון לפני שינויים. כבר במסך הראשון יש בה שדות לשני הפרטים הראשונים שבתוספת השנייה: כתובת הדירה, ושמות הצדדים, מספרי הזהות והמען שלהם.",
+      "link": {
+        "to": "/templates/rental-agreement-form-template",
+        "label": "לעמוד התבנית של חוזה השכירות"
+      },
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/rental-agreement-form-template-phone-390.e843a7c9c762.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 15528
+        },
+        {
+          "src": "/img/figures/templates/rental-agreement-form-template-phone-390.4fef3699304d.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 25354
+        },
+        {
+          "src": "/img/figures/templates/rental-agreement-form-template-phone-780.81c13b730083.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 26320
+        },
+        {
+          "src": "/img/figures/templates/rental-agreement-form-template-phone-780.3a5e9219d576.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 51388
+        }
+      ],
+      "inputs": {
+        "content": "6aefc14a30d7",
+        "image": "78cee0fe672c"
+      }
+    },
+    {
+      "id": "rental-round-tenant-step",
+      "kind": "capture",
+      "source": "rental-round-step",
+      "section": "עבודה חוזרת: מגדירים את התפקידים לפני ששולחים",
+      "alt": "הגדרות סבב החתימות ב-Formy: בסדר הסבב, אחרי משיב הטופס, בא השלב \"חתימת השוכר\". בשלב נדרשת חתימה בלי חותמת, והנמען נקבע לפי תשובה בטופס, בשדה \"אימייל השוכר\"",
+      "caption": "צילום מסך מ-14.11.2026 של סבב החתימות בטופס לדוגמה שנוצר מתבנית חוזה השכירות ונוסף לו השדה \"אימייל השוכר\": בשלב \"חתימת השוכר\" נשלחת בקשת חתימה לכתובת שהמשכיר מזין בשדה הזה.",
+      "width": 1072,
+      "height": 1048,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/blog/rental-agreement-guide-rental-round-tenant-step-536.d07041b826ef.avif",
+          "type": "image/avif",
+          "width": 536,
+          "height": 524,
+          "bytes": 9067
+        },
+        {
+          "src": "/img/figures/blog/rental-agreement-guide-rental-round-tenant-step-536.6012c56809bb.webp",
+          "type": "image/webp",
+          "width": 536,
+          "height": 524,
+          "bytes": 13388
+        },
+        {
+          "src": "/img/figures/blog/rental-agreement-guide-rental-round-tenant-step-1072.5fa5e5744597.avif",
+          "type": "image/avif",
+          "width": 1072,
+          "height": 1048,
+          "bytes": 14945
+        },
+        {
+          "src": "/img/figures/blog/rental-agreement-guide-rental-round-tenant-step-1072.30f168bf5a20.webp",
+          "type": "image/webp",
+          "width": 1072,
+          "height": 1048,
+          "bytes": 27372
+        }
+      ],
+      "crop": {
+        "x": 50,
+        "y": 181,
+        "width": 536,
+        "height": 524
+      },
+      "capturedAt": "2026-11-14",
+      "stackCommit": "2ae79e3324d647c8bc12311aa116f0ba0b31faf4",
+      "captureRun": "20261114-080459",
+      "inputs": {
+        "content": "9bd51a56bfb1",
+        "image": "dfb07ba00b5d",
+        "scene": "3e1ddea918f0",
+        "encoder": "60894305004d"
+      }
+    }
+  ]
+}

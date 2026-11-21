@@ -1,0 +1,126 @@
+---
+title: "SMS form notifications"
+description: "Send independent transactional SMS notifications to your team or a consenting respondent on any paid Formy plan."
+---
+
+**התראת SMS** is a separate integration under your form's **Integrations** page, alongside Email, Google Sheets and Webhook. It sends after a completed response meets the integration's conditions. It does not send marketing campaigns, PDF attachments, WhatsApp messages or fallback emails.
+
+## Plans and credits
+
+The Free tile is visible but locked with **Lite ומעלה**. Free cannot save, enable or execute SMS integrations, including after a downgrade or through a direct API call.
+
+Pausing or unconfiguring the platform SMS transport does not hide the tile. Paid customers can still open and save their settings, with an inline notice explaining that sending is unavailable. Responses skipped while the service is unavailable are not replayed when it becomes available.
+
+| Plan | Monthly shared message credits |
+| --- | --- |
+| Free | 0 |
+| Lite | 25 |
+| Basic | 150 |
+| Pro | 500 |
+| Unlimited | No monthly ceiling |
+
+Each unique recipient consumes one credit from the workspace's shared phone-delivery allowance. Three recipients consume up to three credits per response. All plans, including Unlimited, remain subject to the hourly abuse limit. Definitive provider rejections release their reserved credit; an unknown outcome keeps it because the provider may already have accepted the message.
+
+This is Formy's message allowance, not Micropay's SMS-segment balance. A long
+message, especially in Hebrew, can use several provider credits. The platform
+account must have enough Micropay credit for delivery.
+
+## Notify the owner or team
+
+1. Open **התראת SMS** and select fixed numbers.
+2. Enter up to ten SMS-capable mobile numbers, separated by commas or line breaks. Formy normalizes and deduplicates them; landlines and malformed values are rejected.
+3. Confirm that every listed recipient agreed to receive transactional SMS about this form.
+4. Write the message, optionally insert form fields, set conditions and save.
+
+Saving records the authorized user's attestation and workspace-specific recipient permission. Changing the list clears the checkbox, and reopening the editor requires a fresh attestation before saving. Importing contacts, submitting answers or copying an integration does not grant fixed-recipient permission.
+
+## Send a receipt to the respondent
+
+1. Add a **phone** field to the form.
+2. Add an enabled, visible **checkbox**, unchecked by default. Copy the approved English label: `I agree to receive a transactional SMS about this form submission.` Or use the approved Hebrew label: `אני מסכים/ה לקבל הודעת SMS תפעולית בקשר לתגובה שלי לטופס הזה.`
+3. Save the form. In the SMS integration, choose respondent mode and select those two fields.
+4. Write the message, set any conditions and save.
+
+The destination comes only from the selected phone field in the completed response, not from an arbitrary integration payload destination. The consent checkbox must be visible and enabled for that response and have an actual affirmative submitted value. Missing or unchecked consent skips SMS even when that number previously consented. Saving respondent settings alone does not grant permission.
+
+Use the approved wording shown above or in the setup editor. Differences in
+case, spacing or a final period are accepted; additional clauses or different
+wording are not. Keyword matching cannot reliably distinguish consent from
+refusal. PDF-only checkboxes are never eligible, and changing a configured
+checkbox to an ineligible label or display mode blocks subsequent SMS.
+
+SMS consent is not prechecked from a URL, imported default data or a restored draft. Imported checked consent values are rejected by prefill validation; the respondent must make a fresh choice on the form.
+
+Global recipient opt-outs take precedence in both modes. Neither a settings save nor a checked response clears a suppression.
+
+To notify both your team and the respondent, create two SMS integrations on the
+same form: one with fixed recipients and one in respondent mode.
+Deduplication applies within each integration, not across them. If both target
+the same number, that recipient can receive two messages.
+
+## Message and sender
+
+Messages use Formy's shared approved sender **0533531067**. Customers cannot supply a sender or provider credentials.
+
+The message editor sends plain text and supports the existing field-mention picker. File uploads, signatures, hidden fields and secret fields are not offered as SMS mentions. The final message, including substituted values, must contain 1–1,000 UTF-8 characters. An oversized message is rejected, not truncated, so links and codes are never cut to fit.
+
+## Outcomes and duplicate prevention
+
+The existing integration history distinguishes:
+
+| Outcome | Meaning |
+| --- | --- |
+| Accepted by provider | The provider accepted the request. Handset delivery is not confirmed. |
+| Unknown | Acceptance or delivery could not be determined. No automatic replay occurs. |
+| Failed | A request was rejected or a limit prevented sending. |
+| Not sent | Consent, configuration, conditions or availability prevented sending. |
+
+Multiple-recipient runs show individual masked results. Failures do not send an extra email. A separately configured Email integration continues to run independently.
+
+Each integration/completed-response pair has a durable claim committed before provider HTTP. Repeated events, queue replays, settings changes and event-history cleanup cannot resend that pair. An interrupted run remains unknown rather than being blindly retried. If a run is interrupted partway through its recipients, the remaining recipients are not automatically replayed.
+
+Copies start inactive, without an inherited permission record. Open and save the copied integration before enabling it; fixed mode requires a fresh attestation, and respondent mode requires fresh consent on each response. Permissions are never transferred between workspaces.
+
+## Existing integration API
+
+Use the existing authenticated form-integration create/update routes with `integration_id: "sms"`. The server checks `manageIntegrations`, the `phone_delivery` entitlement and a paid tier before validating settings.
+
+```json Fixed recipients
+{
+  "integration_id": "sms",
+  "status": "active",
+  "logic": null,
+  "data": {
+    "recipient_mode": "fixed",
+    "recipients": ["0522345678", "0542345678"],
+    "fixed_consent_confirmed": true,
+    "message": "Formy: A response was received."
+  }
+}
+```
+
+`recipients` may also be a comma- or newline-separated string. Stored numbers are unique E.164 values. The attestation checkbox is consumed on the authorized save rather than returned as prechecked configuration.
+
+```json Respondent
+{
+  "integration_id": "sms",
+  "status": "active",
+  "logic": null,
+  "data": {
+    "recipient_mode": "respondent",
+    "phone_field_id": "phone",
+    "consent_field_id": "sms-consent",
+    "message": "Formy: Your form response was received."
+  }
+}
+```
+
+The field IDs must exist on that form. `message` accepts the existing mention editor's serialized field tags and is rendered as plain text before delivery. Permission metadata is server-generated; posting a copied permission object cannot authorize a recipient.
+
+## Deployment requirements
+
+The integration uses the existing `MessageDispatcher`, recipient-permission service, quotas and delivery ledger. Apply the new SMS notification-run migration after the base messaging migrations.
+
+For availability to **all paying workspaces**, the platform must enable the approved SMS transport and set `FORMY_SMS_ALL_WORKSPACES=true` (`messaging.channels.sms.all_workspaces`). This removes the workspace pilot restriction only. It does not grant Free access, recipient consent, extra credits or a higher hourly limit. WhatsApp configuration remains separate.
+
+Customers establish permission through the integration UI; an operator does not need to run a consent command for each new customer. Transport credentials remain server-side. For platform setup, see [SMS and WhatsApp transport configuration](/configuration/whatsapp-sms-setup).

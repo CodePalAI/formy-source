@@ -1,0 +1,27 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/compare/google-forms",
+    "cover": false,
+    "entry": {
+      "kicker": "השוואה",
+      "headline": "Formy מול Google Forms",
+      "sub": "חתימה בתוך הטופס, העלאת קבצים ממשיבים, ומתי להישאר עם Google Forms"
+    },
+    "names": []
+  },
+  "drawn": {
+    "kicker": "השוואה",
+    "headline": "Formy מול Google Forms",
+    "sub": "חתימה בתוך הטופס, העלאת קבצים ממשיבים, ומתי להישאר עם Google Forms"
+  },
+  "lines": {
+    "headline": [
+      "Formy מול Google Forms"
+    ],
+    "sub": [
+      "חתימה בתוך הטופס, העלאת קבצים",
+      "ממשיבים, ומתי להישאר עם Google Forms"
+    ]
+  }
+}

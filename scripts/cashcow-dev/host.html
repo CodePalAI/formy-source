@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CashCow dev host · Formy</title>
+  <style>
+    /* A stand-in for CashCow's store admin: just enough chrome to see the app
+       where merchants will, at the 1168px canvas CashCow gives apps. */
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif; background: #eef1f5; color: #1f2937; }
+    header { display: flex; align-items: center; gap: 16px; padding: 12px 20px; background: #1d2b3a; color: #fff; }
+    header strong { font-size: 15px; }
+    header span { opacity: .7; font-size: 13px; }
+    .controls { margin-inline-start: auto; display: flex; gap: 8px; }
+    .controls button { font: inherit; font-size: 13px; padding: 6px 12px; border-radius: 6px; border: 1px solid #ffffff55; background: transparent; color: #fff; cursor: pointer; }
+    .controls button[aria-pressed="true"] { background: #fff; color: #1d2b3a; }
+    main { padding: 24px 16px 64px; }
+    .crumbs { max-width: 1168px; margin: 0 auto 12px; font-size: 13px; color: #6b7280; }
+    .canvas { margin: 0 auto; width: 1168px; max-width: 100%; background: #fff; border: 1px solid #d7dce3; border-radius: 4px; }
+    .canvas.mobile { width: 390px; }
+    iframe { display: block; width: 100%; height: 800px; border: 0; }
+    .log { max-width: 1168px; margin: 12px auto 0; font: 12px ui-monospace, SFMono-Regular, Menlo, monospace; color: #6b7280; direction: ltr; text-align: left; }
+    .missing { max-width: 640px; margin: 48px auto; background: #fff; padding: 24px; border-radius: 8px; line-height: 1.6; }
+    code { direction: ltr; unicode-bidi: isolate; }
+  </style>
+</head>
+<body>
+  <header>
+    <strong>CashCow · ניהול החנות</strong>
+    <span>סביבת פיתוח מקומית</span>
+    <div class="controls" role="group" aria-label="רוחב המסגרת">
+      <button type="button" data-width="desktop" aria-pressed="true">מחשב · 1168</button>
+      <button type="button" data-width="mobile" aria-pressed="false">נייד · 390</button>
+    </div>
+  </header>
+  <main>
+    <p class="crumbs">תוספות › חנות האפליקציות › הגדרות האפליקציה › פורמי</p>
+    <div class="canvas" id="canvas"></div>
+    <p class="log" id="log"></p>
+  </main>
+  <script>
+    (function () {
+      var params = new URLSearchParams(location.search)
+      var src = params.get('src')
+      var canvas = document.getElementById('canvas')
+      var log = document.getElementById('log')
+
+      if (!src) {
+        canvas.outerHTML = '<div class="missing">חסרה כתובת להטענה. הריצו <code>scripts/cashcow-dev.sh</code> ופתחו את הקישור שהוא מדפיס.</div>'
+        return
+      }
+
+      if (params.get('width') === 'mobile') canvas.classList.add('mobile')
+
+      var frame = document.createElement('iframe')
+      frame.title = 'פורמי'
+      frame.src = src
+      canvas.appendChild(frame)
+
+      // All CashCow's appmarket_settings.js asks of its host: grow the frame
+      // to the height the app reports.
+      window.addEventListener('message', function (event) {
+        if (event.source !== frame.contentWindow) return
+        var data = event.data
+        if (typeof data === 'string') {
+          try { data = JSON.parse(data) } catch (error) { return }
+        }
+        if (data && data.type === 'height' && Number(data.height) > 0) {
+          frame.style.height = Math.max(200, Math.ceil(Number(data.height))) + 'px'
+          log.textContent = 'height <- ' + Math.ceil(Number(data.height)) + 'px  (' + new URL(src).origin + ')'
+        }
+      })
+
+      document.querySelectorAll('[data-width]').forEach(function (button) {
+        var mobile = button.getAttribute('data-width') === 'mobile'
+        button.setAttribute('aria-pressed', String(mobile === canvas.classList.contains('mobile')))
+        button.addEventListener('click', function () {
+          canvas.classList.toggle('mobile', mobile)
+          document.querySelectorAll('[data-width]').forEach(function (other) {
+            other.setAttribute('aria-pressed', String(other === button))
+          })
+        })
+      })
+    })()
+  </script>
+</body>
+</html>

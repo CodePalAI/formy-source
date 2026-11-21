@@ -1,0 +1,211 @@
+/* Formy design tokens — Editorial Minimal, light-only outside the admin
+ * console (see the `body.formy-admin-dark` block below).
+ *
+ * Single source of truth for color, typography scale, spacing rhythm, radii,
+ * shadows, and motion. Imported first by css/app.css. Tailwind v4 reads these
+ * via the @theme directive there.
+ *
+ * Conventions:
+ *  --color-ink-* : single neutral scale (replaces ad-hoc gray/slate references
+ *      across chrome). Always use ink-* for text/borders/surfaces inside the
+ *      app shell. Form respondent themes keep their own palette.
+ *  --color-brand-* / --color-accent-* : refined indigo + violet, used for the
+ *      app primary (CTA, focus, links). Form rendering keeps `--color-form`
+ *      defaulted to blue-500 for backwards compat with existing creator forms.
+ *  --space-*, --text-*, --leading-*, --radius-*, --shadow-*, --dur-*, --ease-*
+ *      are token aliases for use in custom CSS only; markup should keep using
+ *      Tailwind classes whose underlying scales these tokens calibrate.
+ */
+
+/* The surfaces and the ink scale are also the light sheet's. The admin
+ * console flips them on <body> (below); a `.formy-light-sheet` inside it, a
+ * panel that paints its own white like the cookie-consent banner every page
+ * mounts, takes the light values back so its text is not near-white on white.
+ * Nuxt UI's own variables still follow `.dark` there, so a light sheet is
+ * built from plain Tailwind classes. */
+:root,
+body.formy-admin-dark .formy-light-sheet {
+    /* ── Surfaces ────────────────────────────────────────────────────── */
+    --color-surface: #ffffff;
+    --color-surface-muted: #f8fbff;
+    --color-surface-sunken: #f2f6fb;
+    --color-surface-elevated: #fcfdff;
+    --color-surface-glass: rgba(255, 255, 255, 0.78);
+    --color-surface-overlay: rgba(15, 15, 21, 0.32);
+    --color-stroke-soft: #dbe5f1;
+    --color-stroke-strong: #c6d4e5;
+    --color-focus-ring: #005fcc;
+
+    /* ── Ink (neutral) scale ─────────────────────────────────────────── */
+    --color-ink-50: #f7f7f9;
+    --color-ink-100: #ededf2;
+    --color-ink-200: #dcdce4;
+    --color-ink-300: #c4c4d0;
+    /* ink-400 is a non-text tone (borders, disabled states, decorative icons):
+       2.7:1 on white. Use ink-500+ for any text a user must read.
+
+       ink-500 is darkened from #74748a so small text clears WCAG AA 4.5:1 on
+       every surface the app paints it on, not only white. The earlier #6b6b80
+       was chosen against white (5.2:1) and ink-50 (4.9:1) and cleared both —
+       but on ink-100 it lands at 4.46:1, and ink-100 is what the pill and chip
+       backgrounds use. axe caught it at serious impact on the bulk-send mode
+       switch. Ratios now: white 5.44, ink-50 5.09, ink-100 4.66,
+       surface-sunken 5.01. `ink-token-contrast.test.ts` holds them there. */
+    --color-ink-400: #9d9dad;
+    --color-ink-500: #68687c;
+    --color-ink-600: #52526a;
+    --color-ink-700: #3a3a4d;
+    --color-ink-800: #25252f;
+    --color-ink-900: #15151c;
+    --color-ink-950: #0a0a10;
+}
+
+:root {
+    /* ── Brand (modern blue) ──────────────────────────────────────────── */
+    --color-brand-50: #ecf5ff;
+    --color-brand-100: #d6eaff;
+    --color-brand-200: #afd4ff;
+    --color-brand-300: #82bbff;
+    --color-brand-400: #4f98ff;
+    --color-brand-500: #2563eb;
+    --color-brand-600: #1e4fd0;
+    --color-brand-700: #1d3fa6;
+    --color-brand-800: #1f3a85;
+    --color-brand-900: #1e336f;
+    --color-brand-950: #162044;
+
+    /* ── Accent (cyan, used for gradients & highlights) ──────────────── */
+    --color-accent-50: #ecfeff;
+    --color-accent-100: #cffafe;
+    --color-accent-200: #a5f3fc;
+    --color-accent-300: #67e8f9;
+    --color-accent-400: #22d3ee;
+    --color-accent-500: #06b6d4;
+    --color-accent-600: #0891b2;
+    --color-accent-700: #0e7490;
+    --color-accent-800: #155e75;
+    --color-accent-900: #164e63;
+
+    /* ── Typography ──────────────────────────────────────────────────── */
+    --text-xs: 0.75rem;     /* 12px */
+    --text-sm: 0.8125rem;   /* 13px */
+    --text-base: 0.9375rem; /* 15px */
+    --text-md: 1.0625rem;   /* 17px */
+    --text-lg: 1.25rem;     /* 20px */
+    --text-xl: 1.5rem;      /* 24px */
+    --text-2xl: 1.875rem;   /* 30px */
+    --text-3xl: 2.25rem;    /* 36px */
+    --text-4xl: 3rem;       /* 48px */
+    --text-display: 4rem;   /* 64px */
+
+    --leading-tight: 1.15;
+    --leading-snug: 1.35;
+    --leading-normal: 1.55;
+    --leading-relaxed: 1.75;
+
+    --tracking-tight: -0.02em;
+    --tracking-snug: -0.01em;
+    --tracking-normal: 0;
+    --tracking-wide: 0.04em;
+    --tracking-eyebrow: 0.18em;
+
+    --weight-regular: 400;
+    --weight-medium: 500;
+    --weight-semibold: 600;
+    --weight-bold: 700;
+
+    /* ── Radius ──────────────────────────────────────────────────────── */
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --radius-xl: 16px;
+    --radius-2xl: 24px;
+    --radius-full: 9999px;
+
+    /* ── Shadow (cool ink, layered) ──────────────────────────────────── */
+    --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+    --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.04);
+    --shadow-md: 0 6px 16px rgba(15, 23, 42, 0.06), 0 2px 4px rgba(15, 23, 42, 0.04);
+    --shadow-lg: 0 18px 36px rgba(15, 23, 42, 0.07), 0 4px 8px rgba(15, 23, 42, 0.04);
+    --shadow-pop: 0 30px 60px rgba(15, 23, 42, 0.12), 0 8px 16px rgba(15, 23, 42, 0.05);
+    --shadow-glow-brand: 0 18px 60px -20px rgba(37, 99, 235, 0.38);
+
+    /* ── Motion ──────────────────────────────────────────────────────── */
+    --dur-fast: 120ms;
+    --dur: 180ms;
+    --dur-slow: 260ms;
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+    --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+    /* ── Document states (employee onboarding stations) ──────────────
+     * DESIGN.md's done-green, lead-amber and users-error, named for the
+     * five states a document moves through. Text on the solid fills is
+     * white (done 4.9:1, danger 5.6:1); review text sits on its surface. */
+    --color-state-done: oklch(52.7% 0.154 150.069);
+    --color-state-done-surface: color-mix(in oklab, oklch(52.7% 0.154 150.069) 9%, white);
+    --color-state-review-surface: oklch(98.7% 0.022 95.277);
+    --color-state-review-edge: oklch(92.4% 0.12 95.746);
+    --color-state-review-ink: oklch(41.4% 0.112 45.904);
+    --color-state-danger: oklch(50.5% 0.213 27.518);
+    --color-state-danger-surface: color-mix(in oklab, oklch(50.5% 0.213 27.518) 7%, white);
+}
+
+/* ── Admin console: the one dark surface in the app shell ──────────────
+ * pages/admin.vue puts `dark formy-admin-dark` on <body> for every /admin
+ * route. `dark` switches Nuxt UI and the `dark:` variants the backoffice is
+ * written in; this block flips the chrome that wraps it (sidebar, crumbs,
+ * support launcher), which is painted in the light-only tokens above and has
+ * no `dark:` variants of its own. The ink scale is mirrored onto Tailwind's
+ * neutral so chrome text lands on the same greys as the admin content, and
+ * ink-500 → neutral-400 keeps secondary text above 4.5:1 on every surface
+ * here (6:1 on the ink-100 chip tone, 7.8:1 on the canvas).
+ *
+ * Scoped to its own class, not `.dark`, because respondent forms also theme
+ * <body> dark and must keep their own palette. */
+body.formy-admin-dark {
+    --color-surface: var(--color-neutral-900);
+    --color-surface-muted: var(--color-neutral-900);
+    --color-surface-sunken: var(--color-neutral-950);
+    --color-surface-elevated: var(--color-neutral-800);
+    --color-surface-glass: color-mix(in oklab, var(--color-neutral-900) 78%, transparent);
+    --color-surface-overlay: color-mix(in oklab, var(--color-neutral-950) 64%, transparent);
+    --color-stroke-soft: var(--color-neutral-800);
+    --color-stroke-strong: var(--color-neutral-700);
+
+    --color-ink-50: var(--color-neutral-900);
+    --color-ink-100: var(--color-neutral-800);
+    --color-ink-200: var(--color-neutral-700);
+    --color-ink-300: var(--color-neutral-600);
+    --color-ink-400: var(--color-neutral-500);
+    --color-ink-500: var(--color-neutral-400);
+    --color-ink-600: var(--color-neutral-300);
+    --color-ink-700: var(--color-neutral-200);
+    --color-ink-800: var(--color-neutral-100);
+    --color-ink-900: var(--color-neutral-50);
+    --color-ink-950: var(--color-white);
+
+    /* Nuxt UI's dark "dimmed" text (select placeholders) is neutral-500, 4.2:1
+     * on an input here; text inputs already use ink-500 → neutral-400. */
+    --ui-text-dimmed: var(--ui-color-neutral-400);
+
+    color-scheme: dark;
+}
+
+/* A light sheet in the console keeps its native controls (checkboxes,
+ * scrollbars) light too; its palette is declared with :root above. */
+body.formy-admin-dark .formy-light-sheet {
+    color-scheme: light;
+}
+
+/* Reduced motion — respected globally. Decorative animations and page
+ * transitions are killed; functional transitions (focus rings) remain. */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+    }
+}

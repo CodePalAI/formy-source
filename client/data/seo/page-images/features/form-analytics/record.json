@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/features/form-analytics",
+  "inputs": {
+    "content": "e3f4f95346f4",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/features/form-analytics.3bc471141ad8.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 53569,
+    "sourceType": "composite",
+    "alt": "כמה צפו, כמה שלחו ומאיפה הגיעו. יכולת של Formy, עם צילום מסך של סיכום האנליטיקה של טופס לדוגמה: צפיות, תגובות ושיעור השלמה, מעל גרף הצפיות."
+  },
+  "figures": []
+}

@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "path": "/templates/customer-information-update-form-template",
+  "inputs": {
+    "content": "eb5915120c87",
+    "page": "f305add31193",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/templates/customer-information-update-form-template.e0b75dbafc7b.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 64521,
+    "sourceType": "composite",
+    "alt": "טופס עדכון פרטי לקוח. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון.",
+    "previous": [
+      {
+        "src": "/img/og/templates/customer-information-update-form-template.456a7b28a715.jpg",
+        "bytes": 64672,
+        "until": "2027-05-08"
+      }
+    ]
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "טופס עדכון פרטי לקוח, עם השדות שם מלא, כתובת אימייל, הכתובת הקודמת ועוד",
+      "caption": "כך נראה \"טופס עדכון פרטי לקוח\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/customer-information-update-form-template-phone-390.8eeb9c1b62e0.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 16296
+        },
+        {
+          "src": "/img/figures/templates/customer-information-update-form-template-phone-390.991be6167538.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 24540
+        },
+        {
+          "src": "/img/figures/templates/customer-information-update-form-template-phone-780.08e1be7f0dc7.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 26583
+        },
+        {
+          "src": "/img/figures/templates/customer-information-update-form-template-phone-780.4f4ed6759584.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 51528
+        }
+      ]
+    }
+  ]
+}

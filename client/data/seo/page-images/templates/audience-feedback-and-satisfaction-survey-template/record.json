@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "path": "/templates/audience-feedback-and-satisfaction-survey-template",
+  "inputs": {
+    "content": "f5d49238956b",
+    "page": "3cbd938a4f4d",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/templates/audience-feedback-and-satisfaction-survey-template.55e7e7c8e2e3.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 60589,
+    "sourceType": "composite",
+    "alt": "סקר משוב ושביעות רצון מהקהל. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון.",
+    "previous": [
+      {
+        "src": "/img/og/templates/audience-feedback-and-satisfaction-survey-template.81fa776b0110.jpg",
+        "bytes": 60489,
+        "until": "2027-05-08"
+      }
+    ]
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "סקר משוב ושביעות רצון מהקהל, עם השדות גיל, מגדר, שביעות רצון כללית ועוד",
+      "caption": "כך נראה הטופס \"סקר משוב ושביעות רצון מהקהל\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/audience-feedback-and-satisfaction-survey-template-phone-390.d353d6971ed2.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 15087
+        },
+        {
+          "src": "/img/figures/templates/audience-feedback-and-satisfaction-survey-template-phone-390.3f1707ca73e8.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 22420
+        },
+        {
+          "src": "/img/figures/templates/audience-feedback-and-satisfaction-survey-template-phone-780.844510d2eddd.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 24552
+        },
+        {
+          "src": "/img/figures/templates/audience-feedback-and-satisfaction-survey-template-phone-780.0649d45daca4.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 44526
+        }
+      ]
+    }
+  ]
+}

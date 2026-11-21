@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "path": "/templates/property-listing-intake-form-template",
+  "inputs": {
+    "content": "c706d87e1d13",
+    "page": "d4ce0f46374f",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/templates/property-listing-intake-form-template.18b35dbef3bf.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 74536,
+    "sourceType": "composite",
+    "alt": "קליטת פרטי נכס לקראת הכנת מודעה. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון."
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "קליטת פרטי נכס, עם השדות שם מוסר הפרטים, טלפון ליצירת קשר, המעמד שלכם ביחס לנכס ועוד",
+      "caption": "כך נראה הטופס \"קליטת פרטי נכס\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/property-listing-intake-form-template-phone-390.3797e5f5d5d1.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 20561
+        },
+        {
+          "src": "/img/figures/templates/property-listing-intake-form-template-phone-390.6171b7706585.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 30510
+        },
+        {
+          "src": "/img/figures/templates/property-listing-intake-form-template-phone-780.6f9aed08dcd3.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 30578
+        },
+        {
+          "src": "/img/figures/templates/property-listing-intake-form-template-phone-780.4d2e39400557.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 65116
+        }
+      ]
+    }
+  ]
+}

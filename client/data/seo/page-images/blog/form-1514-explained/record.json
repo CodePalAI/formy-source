@@ -1,0 +1,182 @@
+{
+  "schema": 1,
+  "path": "/blog/form-1514-explained",
+  "inputs": {
+    "content": "f74c75f0af37",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/blog/form-1514-explained.2fa996e25803.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 48219,
+    "sourceType": "digitalCreation",
+    "alt": "טופס 1514: אישור המעסיק לדמי אבטלה. המעסיק ממלא וחותם על תקופת ההעסקה והשכר, והעובד מצרף אותו לתביעה. מדריך בבלוג של Formy."
+  },
+  "figures": [
+    {
+      "id": "cover",
+      "alt": "טופס 1514: אישור המעסיק לדמי אבטלה. המעסיק ממלא וחותם על תקופת ההעסקה והשכר, והעובד מצרף אותו לתביעה. מדריך בבלוג של Formy.",
+      "width": 1200,
+      "height": 630,
+      "sourceType": "digitalCreation",
+      "files": [
+        {
+          "src": "/img/figures/blog/form-1514-explained-cover-480.8630d02dc1ff.avif",
+          "type": "image/avif",
+          "width": 480,
+          "height": 252,
+          "bytes": 6504
+        },
+        {
+          "src": "/img/figures/blog/form-1514-explained-cover-480.ce457ce23356.webp",
+          "type": "image/webp",
+          "width": 480,
+          "height": 252,
+          "bytes": 11274
+        },
+        {
+          "src": "/img/figures/blog/form-1514-explained-cover-800.781ad93c5308.avif",
+          "type": "image/avif",
+          "width": 800,
+          "height": 420,
+          "bytes": 10256
+        },
+        {
+          "src": "/img/figures/blog/form-1514-explained-cover-800.315db8b0b2d2.webp",
+          "type": "image/webp",
+          "width": 800,
+          "height": 420,
+          "bytes": 19106
+        },
+        {
+          "src": "/img/figures/blog/form-1514-explained-cover-1200.4ceb50e67fbe.avif",
+          "type": "image/avif",
+          "width": 1200,
+          "height": 630,
+          "bytes": 12547
+        },
+        {
+          "src": "/img/figures/blog/form-1514-explained-cover-1200.940306640732.webp",
+          "type": "image/webp",
+          "width": 1200,
+          "height": 630,
+          "bytes": 29870
+        }
+      ]
+    },
+    {
+      "id": "document-request-phone",
+      "kind": "capture",
+      "source": "request-phone",
+      "section": "איך המעסיק מפיק את המסמכים בלי בלגן",
+      "alt": "טופס \"בקשת מסמכים ממאפיית השקד\" בטלפון: דנה ישראלי מילאה שם, טלפון ואימייל, סימנה מכתב על הפסקת העבודה ותלושי שכר מתוך ארבעה מסמכים, וכתבה בהערות אילו תלושים היא צריכה",
+      "caption": "צילום מסך מ-13.11.2026 של טופס לדוגמה שנבנה ב-Formy למדריך הזה, ואינו תבנית: דנה, העובדת הבדויה מהדוגמה, מבקשת בו מהמאפייה את המסמכים לתביעה. כל בקשה שנשלחת נשמרת ברשימת התגובות של הטופס.",
+      "width": 756,
+      "height": 1432,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/blog/form-1514-explained-document-request-phone-378.5e4282fead6d.avif",
+          "type": "image/avif",
+          "width": 378,
+          "height": 716,
+          "bytes": 12074
+        },
+        {
+          "src": "/img/figures/blog/form-1514-explained-document-request-phone-378.ef431b78ed4d.webp",
+          "type": "image/webp",
+          "width": 378,
+          "height": 716,
+          "bytes": 16848
+        },
+        {
+          "src": "/img/figures/blog/form-1514-explained-document-request-phone-756.2e562df7210a.avif",
+          "type": "image/avif",
+          "width": 756,
+          "height": 1432,
+          "bytes": 23602
+        },
+        {
+          "src": "/img/figures/blog/form-1514-explained-document-request-phone-756.ab43df29d2b0.webp",
+          "type": "image/webp",
+          "width": 756,
+          "height": 1432,
+          "bytes": 34972
+        }
+      ],
+      "crop": {
+        "x": 6,
+        "y": 6,
+        "width": 378,
+        "height": 716
+      },
+      "capturedAt": "2026-11-13",
+      "stackCommit": "acf352bb8919582eee1935ce6da7872e8e415104",
+      "captureRun": "20261113-090054",
+      "inputs": {
+        "content": "f18fe2c1ddf9",
+        "image": "022a5070212c",
+        "scene": "614ff3ff8514",
+        "encoder": "60894305004d"
+      }
+    },
+    {
+      "id": "dismissal-notice-pdf",
+      "kind": "capture",
+      "source": "termination-pdf",
+      "section": "איך המעסיק מפיק את המסמכים בלי בלגן",
+      "alt": "אזור \"חתימת מורשה החתימה מטעם המעסיק\" ב-PDF של הודעת פיטורים לדוגמה: חתימה שצוירה על המסך מעל חותמת \"מאפיית השקד\", מעל הקו שמתחתיו כתוב \"חתימה וחותמת\", ולצידה השדה \"תאריך מתן ההודעה\"",
+      "caption": "קטע מ-PDF שהופק ב-Formy ב-13.11.2026: הודעת פיטורים לדוגמה ממאפיית השקד לעובדת בדויה אחרת, לא לדנה. בתבנית מכתב סיום העסקה, החותמת כבויה; ממסלול לייט אפשר להפעיל אותה בשדה החתימה של הטופס שיוצרים מהתבנית, כמו בטופס שבו נחתמה ההודעה הזו.",
+      "width": 1084,
+      "height": 412,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/blog/form-1514-explained-dismissal-notice-pdf-542.7ce6e92c518e.avif",
+          "type": "image/avif",
+          "width": 542,
+          "height": 206,
+          "bytes": 5591
+        },
+        {
+          "src": "/img/figures/blog/form-1514-explained-dismissal-notice-pdf-542.ea7245e7d9f7.webp",
+          "type": "image/webp",
+          "width": 542,
+          "height": 206,
+          "bytes": 7782
+        },
+        {
+          "src": "/img/figures/blog/form-1514-explained-dismissal-notice-pdf-1084.ac3308b11261.avif",
+          "type": "image/avif",
+          "width": 1084,
+          "height": 412,
+          "bytes": 9200
+        },
+        {
+          "src": "/img/figures/blog/form-1514-explained-dismissal-notice-pdf-1084.2c5ea11f9753.webp",
+          "type": "image/webp",
+          "width": 1084,
+          "height": 412,
+          "bytes": 15854
+        }
+      ],
+      "crop": {
+        "x": 290,
+        "y": 150,
+        "width": 542,
+        "height": 206
+      },
+      "capturedAt": "2026-11-13",
+      "stackCommit": "835ec863dc1aed8a5bf9ba47c770627227f6b9c1",
+      "captureRun": "20261113-091812",
+      "inputs": {
+        "content": "87fe627ed091",
+        "image": "d60e6d71c38a",
+        "scene": "5a876a31f7b5",
+        "encoder": "60894305004d"
+      }
+    }
+  ]
+}

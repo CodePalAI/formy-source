@@ -1,0 +1,230 @@
+---
+title: "MCP blank draft creation"
+description: "Native blank creation, transaction-owned initialization, captured callback context and durable no-write recovery."
+---
+
+`forms.create` version `1`, exposed as `formy_create_draft`, implements only
+`variant: blank`. It creates one real unpublished Form in an **existing**,
+fully granted workspace through `FormDefinitionOperations::create`.
+It does not call a controller, impersonate a browser actor or insert a Form
+directly.
+
+<Warning>
+This source implementation has separate qualification and deployment gates.
+It does not enable the public resource, native authority or new admissions;
+their existing defaults remain off and the operation-module list remains
+empty. Source, syntax and fixture definitions are not PostgreSQL, SDK, browser
+or release qualification.
+</Warning>
+
+## Exact public input
+
+The SDK tool accepts this closed object:
+
+```json
+{
+  "operation": "forms.create",
+  "variant": "blank",
+  "workspace_id": 12,
+  "title": "New request form",
+  "idempotency_key": "afec4e4e-1cda-4fbd-8dd2-52becf89c113"
+}
+```
+
+The SDK wrapper requires the exact `operation: forms.create` selector and
+removes it before calling the native four-property adapter input.
+A positive integer workspace ID, a title
+of 1-255 characters and a canonical UUID are required. Native normalization
+and validation still apply, including trimming the title and rejecting an
+empty normalized title. Extra settings, properties, template IDs, publication
+flags, actor IDs and synthetic revision preconditions are rejected.
+
+The native `previewCreate` and `create` methods share the existing normalizer,
+validator, cleaner and defaults. The MCP adapter does not maintain a second
+default catalog. The initial language is the native Hebrew-only language;
+properties are empty and visibility is draft. Native creating/saved hooks
+remain active, including PDF defaults, audit and mandatory platform safety.
+Draft creation does not consume the active/public-form cap or grant permission
+to publish. There is no new draft-count cap or fabricated quota charge.
+
+`explicit_structure`, `template`, imports, duplication, publication and
+workspace creation are not implemented by this profile.
+
+## Current authority, not a creation token
+
+You need all three existing grants over the whole target workspace:
+`forms.drafts.write`, `forms.metadata.read` and `operations.read`.
+A finite Form selection, even with those same grants, cannot authorize a new
+Form. The workspace must already exist in the connection's immutable consent.
+The new row does not silently add a workspace or broaden a Form-limited grant.
+
+Every admission and content read uses the canonical credential validator,
+current native `view`, `ownsWorkspace` and `create` Gates, the established
+authority-phase path and the real `FormDefinition` entitlement profile.
+No local actor, privileged current-user fallback or always-allow policy is
+introduced. Recovery also needs current creation and disclosure authority; it
+does not turn an old grant snapshot into durable permission.
+
+The operation is direct-only. If policy upgrades it to require approval or an
+effect intent, admission fails closed. The internal `form_initialization`
+preview is a sealed semantic contract, **not** a browser renderer, approval
+capability or provider preview. No initializer approval UI is registered.
+
+## Transaction-owned new-row transition
+
+Private proposal schema `2` contains exactly one initialization target:
+
+```json
+{
+  "type": "form_initialization",
+  "workspace_id": 12,
+  "creation_key": "afec4e4e-1cda-4fbd-8dd2-52becf89c113"
+}
+```
+
+There is no pre-existing Form ID or revision to compare. The encrypted proposal
+binds the actual prepared definition, creation claim, profile, required grants,
+native witness and any immutable recovery source. It contains no row or
+recipient selection, destination, monetary cost, quota use or provider intent.
+
+`FormCreationDiscovery` opens only at DB transaction level zero, after live
+credential validation. It binds the exact request hash and reads at most one
+claim's bounded metadata to discover an already-created Form. It cannot decrypt
+claim facts or old receipts, authorize a target or admit a new Form into a root.
+Its frame rejects copied, mismatched, reentrant, cross-connection and expired
+transaction contexts and closes in `finally`.
+
+The normal root prefix remains sorted canonical Users, native policy state,
+canonical OAuth Connection/Client, sorted Workspaces, existing Forms and native
+facts. Claim/ledger locks follow that serialized authority prefix.
+The original `assertReadSet` membership rules are unchanged.
+
+For a new creation, `NativeFormInitialization::run` owns a real nested
+transaction/savepoint around the native save **and the first Result
+projection**. The genuine `FormCreated` event captures the new model while that
+initializer is saving. It verifies the same connection/PDO, actual transaction,
+actor/workspace, inserted identity, native revision `1`, unpublished empty
+definition and prepared values.
+
+Only that initializer's live, private proof can issue a separate Result scope
+containing the newborn Form. A matching workspace witness, caller-constructed
+proof, copied frame or arbitrary persisted Form cannot do so. The parent's
+read set remains fixed. The derived scope closes and restores the parent before
+leaving the owned transaction; rollback, savepoint rollback, ended PDO
+transactions and service-binding drift invalidate it.
+
+A false native save, missing persisted identity, changed preparation or failed
+first projection rolls back the Form, claim completion, ledger and execution
+grant. An in-memory model is not a successful creation receipt.
+That guarantee is about failure before commit. An after-commit callback or
+response failure cannot undo an already committed Form; reuse the same UUID
+and recover its recorded outcome rather than creating another draft.
+
+## Captured native callback context
+
+`FormCreated` captures a server-owned `NativeFormCreationContext` with profile
+`mcp_blank_v1` and actor/workspace/Form IDs. It is immutable, serializable event
+data, never authorization. No credential or request secret enters it.
+
+Only that captured creation profile suppresses the optional `form.created`
+customer journey and first-form marketing conversion. The queued creation
+listener checks it before enqueueing and again when handling the event;
+the after-commit marketing listener checks the same captured context.
+Suppression does not depend on the original request still existing, a
+process-local flag, an empty provider configuration or later Form visibility.
+Serialization and model rehydration preserve the decision even after ordinary
+edits or relocation.
+
+Audit and `FormSaved` mandatory safety continue through their real native
+listeners and after-commit queue: native `form.created` queues the safety job
+and nothing else. Formy sends no anonymous instance telemetry; the upstream
+reporter was removed on 2026-10-14.
+
+Later ordinary publication, submission and creation retain their existing
+behavior. Older serialized events without the new context remain ordinary.
+No production `fakeEvents`, `saveQuietly`, global queue suppression or callback
+catch-and-ignore path is used.
+
+Readiness requires the exact creation listeners, existing save-safety hooks,
+reviewed finite queue visibility and operator-notification configuration.
+Optional customer-provider configuration is not treated as proof of inertness.
+
+## Stable claims and lost replies
+
+`mcp_form_creation_claims` has a database-unique `(identity_scope, key_hash)`.
+The identity binds canonical actor, client, operation and operation version;
+the UUID key is independent of connection and consent replacement. Workspace
+and title belong to the request hash, not a new uniqueness namespace.
+The client is the canonical `client_id` from the validated credential context,
+not a caller-supplied client name or protocol-identifier alias. A different
+canonical client has a different creation namespace.
+
+Canonical hashing preserves scalar types, object/list distinctions and list
+order, while equivalent object-property ordering hashes equally.
+The claim retains immutable original principal, connection, consent, policy,
+proposal and source-operation provenance. Encrypted creation facts use the
+existing finite payload and retention limits; raw OAuth tokens are never saved.
+
+| Situation | Result |
+| --- | --- |
+| Same request and current original consent | After current read authorization, return the existing receipt without another create or callback. Token refresh does not allocate a new Form. |
+| Same request, same actor/client, newly approved connection or consent | Recheck current whole-workspace authority and the real same-workspace Form, then issue a new current-consent receipt with `recovered` / `not_reexecuted`. The old receipt remains owned by its original consent. |
+| Same key, changed title or workspace | Conflict, not another creation or authority over a different target. |
+| Another creator wins after discovery | Refuse the stale discovery rather than adopting the winner into an already-acquired scope. A fresh identical invocation can discover and recover the winner; the ledger's existing same-consent snapshot retry remains bounded. |
+| Fully rolled-back attempt with no surviving admission or Form | The key can be retried; no success or spent reservation is manufactured. |
+| A persisted terminal reservation without complete creation facts | Keep the key spent; do not interpret failed, denied or stale state as permission to create again. |
+| Expired, erased, deleted, relocated or otherwise unavailable source | Refuse recovery; never recreate the lost target under the old key. |
+
+Recovery reads dedicated encrypted creation facts only after current grants,
+native Gates and the actual held Form root are verified. It reads old operation
+metadata to verify provenance, not the old consent's receipt as delegated
+authority. It does not re-run creation, normalize a replacement definition or
+extend the original claim/source retention. New live entitlement history can
+authorize a no-write recovery without rewriting the original creation facts.
+
+## Historical result and retention
+
+The native result is a closed `form_creation_result` version `1` with:
+operation/version, `variant: blank`, `observation: recorded`, workspace/Form
+IDs, `initial_revision: 1`, the matching `initial_etag`, initial
+`visibility: draft`, and the created/committed or recovered/not_reexecuted pair.
+It contains no title, full definition, mutable Form resource, secret or link.
+It does not assert that the Form is still draft.
+
+The real runtime wrapper contains `{receipt, approval: null, result}` and the
+receipt's actual succeeded state. Zero outbox effects are correct for this
+transactional database mutation; they do not mean the Form was not created.
+Status and result use the existing retained-record surfaces with the exact
+registered creation origin. Metadata status does not disclose encrypted
+content; content remains bound to current original action/disclosure grants,
+real target identity and the applicable native history.
+
+Privacy erasure prunes dedicated claim facts and all linked creation/recovery
+receipt payloads. Bounded maintenance continues this sweep even when modules or
+new admission are disabled. The minimal spent-key barrier remains, so expiry or
+erasure cannot turn replay into a second Form. Permanent Form deletion nulls the
+claim's Form reference without deleting that barrier. Permanent actor/client
+namespace deletion retires its claims; revoking a connection does not.
+
+Revocation, erasure and cancellation do not undo an ordinary Form already
+committed. This profile has no MCP outbox worker/provider action and does not
+expand the existing cancellation target-origin list. Its ordinary mandatory
+native safety queue remains active.
+
+## Qualification boundaries
+
+Focused source tests cover closed schemas and retained formats, real shared
+native creation, veto/identity rollback through the default Handler, immutable
+scope lifetime, current-authority recovery, claims/privacy and actual native
+callback configuration. The dedicated
+`NativeEntitlementFormCreationTest` uses the maintained `native-lifecycle`
+PostgreSQL launcher selector, genuine first-provider installation and real
+overlapping locks.
+
+Its optional `MCP_CREATION_WIRE_DIRECTORY` capture writes exclusive, untouched
+three-era raw catalog pages and actual dispatch request/response bodies, with
+the full installed workspace/account scope explicitly labelled. Public SDK and
+actual Ajv2020 validation must use those fresh captures. Earlier precursor or
+eight-origin descriptor results are not evidence for this expanded workflow.
+The existing 65,536-byte ceiling is unchanged; no historical branch may be
+omitted to fit it.
