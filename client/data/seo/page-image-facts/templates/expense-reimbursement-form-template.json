@@ -1,0 +1,33 @@
+{
+  "facts": {
+    "name": "תבנית לטופס החזר הוצאות",
+    "government": false,
+    "withShot": true,
+    "form": {
+      "title": "טופס החזר הוצאות",
+      "formTitle": "טופס החזר הוצאות",
+      "labels": [
+        "שם העובד או העובדת",
+        "מספר עובד",
+        "תיאור ההוצאה",
+        "סכום ההוצאה",
+        "קטגוריית ההוצאה",
+        "תאריך ההוצאה",
+        "קבלות והוכחות תשלום"
+      ],
+      "titleBelowField": false,
+      "introShare": 0.08,
+      "fieldCount": 5,
+      "multiPage": false
+    }
+  },
+  "drawn": {
+    "kicker": "תבנית טופס",
+    "headline": "טופס החזר הוצאות"
+  },
+  "lines": {
+    "headline": [
+      "טופס החזר הוצאות"
+    ]
+  }
+}

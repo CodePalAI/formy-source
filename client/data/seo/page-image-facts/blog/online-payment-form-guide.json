@@ -1,0 +1,32 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/blog/online-payment-form-guide",
+    "cover": true,
+    "entry": {
+      "kicker": "תשלומים",
+      "headline": "טופס תשלום: מה בודקים לפני גבייה",
+      "visual": {
+        "shot": "/img/product/feature-payment-forms-he.jpg",
+        "alt": "הודעת תודה אחרי הרשמה, עם קישור לתשלום מקדמה לדוגמה של 100 ₪ בעמוד התשלום של העסק",
+        "crop": [
+          80,
+          25,
+          1040,
+          550
+        ]
+      }
+    },
+    "names": []
+  },
+  "drawn": {
+    "kicker": "תשלומים",
+    "headline": "טופס תשלום: מה בודקים לפני גבייה"
+  },
+  "lines": {
+    "headline": [
+      "טופס תשלום:",
+      "מה בודקים לפני גבייה"
+    ]
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "schema": "formy.lastmod-neutral-manifest/v1",
+  "name": "developers-hub-2026-11-14",
+  "description": "The /developers/api card's updatedAt in client/data/developers/catalog.js moved in the commit that carries \"Lastmod-Neutral-Manifest: client/data/seo/lastmod-neutral-manifests/developers-hub-2026-11-14.json\". /developers renders each doc's title, summary and breadcrumb, never its date, so the hub did not change and generate-sitemap-lastmod.mjs keeps its date. /developers/api is not listed: its words changed. Written by hand for one commit, not by lastmod-squash-manifest.mjs; the batch is in docs/seo/decision-log/2026-11-14-plan-gated-features-named.md.",
+  "urls": [
+    "/developers"
+  ]
+}

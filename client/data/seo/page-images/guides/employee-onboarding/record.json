@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/guides/employee-onboarding",
+  "inputs": {
+    "content": "9085b8847012",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/guides/employee-onboarding.33f3c3482868.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 65874,
+    "sourceType": "composite",
+    "alt": "קליטת עובד חדש מרחוק. מדריך של Formy, עם צילום מסך של התבנית \"טופס קליטה לעבודה\" בטלפון."
+  },
+  "figures": []
+}

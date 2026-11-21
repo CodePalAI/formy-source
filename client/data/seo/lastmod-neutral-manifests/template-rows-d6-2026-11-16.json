@@ -1,0 +1,15 @@
+{
+  "schema": "formy.lastmod-neutral-manifest/v1",
+  "name": "template-rows-d6-2026-11-16",
+  "description": "The template pages whose content files changed in the commit that carries \"Lastmod-Neutral-Manifest: client/data/seo/lastmod-neutral-manifests/template-rows-d6-2026-11-16.json\" without a change to what the page shows. A page is built on its fallback only where the API has no row for its slug, and each of these has a row. appointment-request-form-template, graduation-rsvp-guest-registration-template and rental-extension-addendum-form-template change only their fallback's description, and personal-trainer-agreement-form-template its fallback's short_description, description, questions and structure. Each new fallback equals the row that the commit's content refresh (api/resources/data/forms/templates/content-refresh-2026-11-16.json) writes, so a database seeded from the files gets that row, and every column the refresh writes to these rows is one the page's Hebrew layer or page file replaces (each page renders the same with production's row, read on 2026-11-15 after R9, and with the entry). form-101's fallback takes the description, questions and structure of the row production serves, and form-501's its short_description, description and questions; the refresh leaves both rows as they are. rental-agreement-form-template's fallback loses the sentence about lease-end reminders; its row is a different text that never had it. health-declaration-form-template and personal-trainer-agreement-form-template change their Hebrew layer's questions to their page files' questions, which their pages already show. generate-sitemap-lastmod.mjs keeps these pages' dates. Left out, so the commit dates them: political-petition-form-template (its description loses a stray dash), work-log-form-template (its form's description names Lite for photos), session-booking-and-payment-form-template (a field's help), and freelance-service-agreement-form-template, whose page shows the description the refresh writes to its row (TEMPLATE_PAGE_DATA_SOURCES). gym-health-declaration-form-template and mortgage-pre-approval-application-template are not listed: no file of theirs changes, and their pages show the same form on their new rows. Written by hand for one commit, not by lastmod-squash-manifest.mjs; the batch is D6, in docs/seo/decision-log/2026-11-15-other-plan-gates-named.md.",
+  "urls": [
+    "/templates/appointment-request-form-template",
+    "/templates/form-101",
+    "/templates/form-501",
+    "/templates/graduation-rsvp-guest-registration-template",
+    "/templates/health-declaration-form-template",
+    "/templates/personal-trainer-agreement-form-template",
+    "/templates/rental-agreement-form-template",
+    "/templates/rental-extension-addendum-form-template"
+  ]
+}

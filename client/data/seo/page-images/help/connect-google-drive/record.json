@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/help/connect-google-drive",
+  "inputs": {
+    "content": "760aad457560",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/help/connect-google-drive.d87e613a0878.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 53507,
+    "sourceType": "composite",
+    "alt": "איך מחברים טופס לתיקייה ב-Google Drive. מאמר במרכז העזרה של Formy, עם צילום מסך של חיבור הטופס ל-Google Drive: מתג מופעל, החשבון המחובר ושם תיקיית השורש."
+  },
+  "figures": []
+}

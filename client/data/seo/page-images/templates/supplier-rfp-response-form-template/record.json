@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "path": "/templates/supplier-rfp-response-form-template",
+  "inputs": {
+    "content": "3eee0dd0724f",
+    "page": "76c24aab6b53",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/templates/supplier-rfp-response-form-template.3c02c0c7779b.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 72565,
+    "sourceType": "composite",
+    "alt": "מענה ספק לפנייה לקבלת הצעות. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון."
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "מענה ספק לפנייה לקבלת הצעות, עם השדות מזהה מסמך הדרישות, גרסת מסמך הדרישות שעליה עניתם, סוג המענה ועוד",
+      "caption": "כך נראה הטופס \"מענה ספק לפנייה לקבלת הצעות\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/supplier-rfp-response-form-template-phone-390.031ebd99dab9.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 19288
+        },
+        {
+          "src": "/img/figures/templates/supplier-rfp-response-form-template-phone-390.8d6fcab01459.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 29738
+        },
+        {
+          "src": "/img/figures/templates/supplier-rfp-response-form-template-phone-780.5c8fc4a4b618.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 28496
+        },
+        {
+          "src": "/img/figures/templates/supplier-rfp-response-form-template-phone-780.f563b81b8c2b.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 62086
+        }
+      ]
+    }
+  ]
+}

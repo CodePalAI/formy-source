@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "path": "/templates/vehicle-handover-form-template",
+  "inputs": {
+    "content": "b78924226f2c",
+    "page": "e5eb72d371f9",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/templates/vehicle-handover-form-template.b91f38e10519.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 57472,
+    "sourceType": "composite",
+    "alt": "טופס מסירה והחזרת רכב. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון."
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "טופס מסירה והחזרת רכב, עם השדות סוג הפעולה, תאריך המסירה, יצרן ודגם הרכב, מספר רישוי ועוד",
+      "caption": "כך נראה \"טופס מסירה והחזרת רכב\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/vehicle-handover-form-template-phone-390.5f14060f5be7.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 10971
+        },
+        {
+          "src": "/img/figures/templates/vehicle-handover-form-template-phone-390.3cb0a7fb3754.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 17770
+        },
+        {
+          "src": "/img/figures/templates/vehicle-handover-form-template-phone-780.0f2beaeb4b06.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 17932
+        },
+        {
+          "src": "/img/figures/templates/vehicle-handover-form-template-phone-780.9414e85398c4.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 36154
+        }
+      ]
+    }
+  ]
+}

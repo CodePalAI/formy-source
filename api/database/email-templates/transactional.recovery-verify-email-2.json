@@ -1,0 +1,38 @@
+{
+    "key": "transactional.recovery-verify-email-2",
+    "name": "שחזור: אימות כתובת — תזכורת אחרונה",
+    "description": "ההודעה השנייה והאחרונה בנושא האימות. מזכירה שהקישור פג ומציעה דרך יציאה אנושית.",
+    "category": "transactional",
+    "trigger_key": "user.email_unverified",
+    "body_format": "blocks",
+    "default_locale": "he",
+    "from_name": null,
+    "from_email": null,
+    "reply_to": null,
+    "is_system": true,
+    "content": {
+        "he": {
+            "subject": "הקישור לאימות עדיין ממתין",
+            "preheader": "אחרי זה לא נזכיר שוב",
+            "blocks": [
+                {
+                    "type": "heading",
+                    "text": "הקישור עדיין ממתין"
+                },
+                {
+                    "type": "paragraph",
+                    "text": "שלום {{ user.first_name }}, הכתובת {{ user.email }} עדיין לא אומתה. אם הקישור הקודם פג, זה קישור חדש ותקף."
+                },
+                {
+                    "type": "button",
+                    "text": "אימות הכתובת",
+                    "url": "{{ verification_url }}"
+                },
+                {
+                    "type": "paragraph",
+                    "text": "זו התזכורת האחרונה בנושא. אם משהו לא עובד או שנרשמת בכתובת שגויה, אפשר פשוט להשיב למייל הזה — אדם אמיתי קורא."
+                }
+            ]
+        }
+    }
+}
