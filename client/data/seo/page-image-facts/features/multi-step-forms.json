@@ -1,0 +1,32 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/features/multi-step-forms",
+    "cover": false,
+    "entry": {
+      "kicker": "טפסים מרובי עמודים",
+      "headline": "טופס בכמה עמודים, עם פס התקדמות",
+      "visual": {
+        "shot": "/img/product/feature-multi-step-forms-he.jpg",
+        "alt": "עמוד שכר ופנסיה בטופס רב-שלבי, עם פס התקדמות למעלה וכפתורי הקודם והבא",
+        "crop": [
+          100,
+          0,
+          1000,
+          745
+        ]
+      }
+    },
+    "names": []
+  },
+  "drawn": {
+    "kicker": "טפסים מרובי עמודים",
+    "headline": "טופס בכמה עמודים, עם פס התקדמות"
+  },
+  "lines": {
+    "headline": [
+      "טופס בכמה עמודים,",
+      "עם פס התקדמות"
+    ]
+  }
+}

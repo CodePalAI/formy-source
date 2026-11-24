@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>הדרך של תגובה לטופס: מ-Formy, דרך כתובת Webhook, אל היעד</title>
+<!--
+  The webhook flow of /blog/make-vs-zapier-vs-n8n, as its intro and its first
+  section tell it, and nothing more: Formy sends one HTTP request for each new
+  response, to the address the platform creates (Make, Zapier or n8n), and the
+  platform passes the response on to where it should land. Drawn by
+  ../diagram.mjs at 400 CSS px, three times over. Its text is 17px or more,
+  above the site's 15px body size on purpose: the post shows it at 320px on a
+  360px phone, where 17px reads at 13.6px.
+-->
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #ffffff; }
+  body {
+    font-family: Rubik, sans-serif;
+    color: #3a3a4d;
+    -webkit-font-smoothing: antialiased;
+  }
+  [data-diagram] {
+    width: 400px;
+    padding: 24px 20px;
+    background: #ffffff;
+  }
+  .node {
+    padding: 14px 16px 16px;
+    border: 1px solid #c4c4d0;
+    border-radius: 12px;
+    background: #ffffff;
+  }
+  .node--start {
+    border-color: #afd4ff;
+    background: #ecf5ff;
+  }
+  .node h2 {
+    font-size: 20px;
+    line-height: 28px;
+    font-weight: 600;
+    color: #15151c;
+  }
+  .node--start h2 { color: #1f3a85; }
+  .node p {
+    margin-top: 2px;
+    font-size: 18px;
+    line-height: 26px;
+    color: #52526a;
+    text-wrap: balance;
+  }
+  .platforms {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .platform {
+    padding: 4px 12px;
+    border: 1px solid #dcdce4;
+    border-radius: 8px;
+    background: #f8fbff;
+    font-size: 18px;
+    line-height: 26px;
+    font-weight: 600;
+    color: #3a3a4d;
+    direction: ltr;
+    unicode-bidi: isolate;
+  }
+  .or {
+    font-size: 17px;
+    line-height: 26px;
+    color: #68687c;
+  }
+  .step {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: 76px;
+    padding-inline-start: 17px;
+  }
+  .step svg {
+    flex: none;
+    width: 24px;
+    height: 76px;
+    color: #2563eb;
+  }
+  .step b {
+    display: block;
+    font-size: 18px;
+    line-height: 26px;
+    font-weight: 600;
+    color: #15151c;
+  }
+  .step span {
+    display: block;
+    font-size: 17px;
+    line-height: 24px;
+    color: #52526a;
+  }
+</style>
+</head>
+<body>
+<div data-diagram>
+  <div class="node node--start">
+    <h2>Formy</h2>
+    <p>מתקבלת תגובה חדשה לטופס</p>
+  </div>
+  <div class="step">
+    <svg viewBox="0 0 24 76" aria-hidden="true"><path d="M12 8v58M5.5 58.5 12 66l6.5-7.5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div>
+      <b>בקשת HTTP אחת</b>
+      <span>עם נתוני השדות, לפי מזהה השדה</span>
+    </div>
+  </div>
+  <div class="node">
+    <h2>כתובת Webhook</h2>
+    <p>נוצרת אצל הפלטפורמה</p>
+    <div class="platforms">
+      <span class="platform">Make</span>
+      <span class="or">או</span>
+      <span class="platform">Zapier</span>
+      <span class="or">או</span>
+      <span class="platform">n8n</span>
+    </div>
+  </div>
+  <div class="step">
+    <svg viewBox="0 0 24 76" aria-hidden="true"><path d="M12 8v58M5.5 58.5 12 66l6.5-7.5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div>
+      <b>התשובה עוברת הלאה</b>
+    </div>
+  </div>
+  <div class="node">
+    <h2>היעד</h2>
+    <p>CRM, גיליון, הודעה בצוות או מערכת חשבונות</p>
+  </div>
+</div>
+</body>
+</html>

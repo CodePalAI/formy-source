@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/compare/pandadoc",
+  "inputs": {
+    "content": "795b6f6b2b05",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/compare/pandadoc.0b5444e873da.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 40222,
+    "sourceType": "digitalCreation",
+    "alt": "Formy מול PandaDoc. הצעות מחיר וחוזים לחתימה, תמחור, ומתי PandaDoc מתאימה יותר. השוואה של Formy."
+  },
+  "figures": []
+}

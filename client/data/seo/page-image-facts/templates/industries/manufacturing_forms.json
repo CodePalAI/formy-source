@@ -1,0 +1,32 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/templates/industries/manufacturing_forms",
+    "cover": false,
+    "entry": {
+      "kicker": "תבניות",
+      "headline": "טפסים לתעשייה ולייצור",
+      "visual": {
+        "phones": [
+          "/templates/incoming-quality-inspection-form-template",
+          "/templates/equipment-maintenance-service-log-form-template",
+          "/templates/work-log-form-template"
+        ]
+      }
+    },
+    "names": [
+      "ביקורת קבלה של חומר נכנס",
+      "יומן טיפולים ותחזוקת ציוד",
+      "טופס יומן עבודה"
+    ]
+  },
+  "drawn": {
+    "kicker": "תבניות",
+    "headline": "טפסים לתעשייה ולייצור"
+  },
+  "lines": {
+    "headline": [
+      "טפסים לתעשייה ולייצור"
+    ]
+  }
+}

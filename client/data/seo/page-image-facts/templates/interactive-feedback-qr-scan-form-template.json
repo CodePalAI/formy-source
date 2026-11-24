@@ -1,0 +1,31 @@
+{
+  "facts": {
+    "name": "תבנית למשוב אינטראקטיבי עם סריקת QR",
+    "government": false,
+    "withShot": true,
+    "form": {
+      "title": "טופס משוב אינטראקטיבי עם סריקת QR",
+      "formTitle": "טופס משוב אינטראקטיבי עם סריקת QR",
+      "labels": [
+        "שם מלא",
+        "דוא\"ל",
+        "סריקת קוד QR",
+        "משוב או הצעות לשיפור"
+      ],
+      "titleBelowField": false,
+      "introShare": 0.05,
+      "fieldCount": 3,
+      "multiPage": false
+    }
+  },
+  "drawn": {
+    "kicker": "תבנית טופס",
+    "headline": "משוב אינטראקטיבי עם סריקת QR"
+  },
+  "lines": {
+    "headline": [
+      "משוב אינטראקטיבי",
+      "עם סריקת QR"
+    ]
+  }
+}

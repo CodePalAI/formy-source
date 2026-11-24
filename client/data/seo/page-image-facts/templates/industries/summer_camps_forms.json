@@ -1,0 +1,33 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/templates/industries/summer_camps_forms",
+    "cover": false,
+    "entry": {
+      "kicker": "תבניות",
+      "headline": "טפסים לקייטנה: הרשמה והצהרת בריאות",
+      "visual": {
+        "phones": [
+          "/templates/sports-camp-registration-form-template",
+          "/templates/health-declaration-form-template",
+          "/templates/field-trip-permission-slip-form-template"
+        ]
+      }
+    },
+    "names": [
+      "טופס בקשת הרשמה למחנה ספורט",
+      "הצהרת בריאות לחוגים, קייטנות ואירועים",
+      "טופס אישור הורים לטיול"
+    ]
+  },
+  "drawn": {
+    "kicker": "תבניות",
+    "headline": "טפסים לקייטנה: הרשמה והצהרת בריאות"
+  },
+  "lines": {
+    "headline": [
+      "טפסים לקייטנה:",
+      "הרשמה והצהרת בריאות"
+    ]
+  }
+}

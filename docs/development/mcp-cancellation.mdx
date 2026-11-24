@@ -1,0 +1,246 @@
+---
+title: "Origin-bound MCP cancellation"
+description: "Fresh human-approved cancellation through the existing ledger, source authority and outbox fences."
+---
+
+## Release boundary
+
+`operations.cancel` version 1 is a bounded control command, not a provider
+executor or a rollback API. It uses the existing operation ledger, browser
+approvals, execution grants and maintenance. It creates no outbox effects.
+
+The standalone `CancellationModule` does not install itself. The shared
+application/worker bootstrap installs it only when you explicitly select
+`cancellation` with at least one originating module. Installation, new admission,
+resource exposure, native capability, required-client qualification and genuine
+browser UI qualification remain distinct. Runtime native generation and public
+admission defaults remain off, and the module list defaults to empty.
+
+The component tests use real OAuth-issued source operations through the
+existing HTTP runtime and the actual browser approval routes and exception
+handler. Those component tests use core cancellation calls. The separate
+`--suite=operation-runtime` cohort exercises the installed `formy_cancel_operation`
+SDK surface through managed policy3 OAuth, real browser decision endpoints and
+the common dispatcher; it is not a live browser or ingress certification.
+
+## Input and source eligibility
+
+The canonical operation is `operations.cancel`; its planned tool name is
+`formy_cancel_operation`. The input is exactly:
+
+```json
+{
+  "operation_id": "10000000-0000-4000-8000-000000000001",
+  "idempotency_key": "20000000-0000-4000-8000-000000000002"
+}
+```
+
+Both values are UUIDs. Do not send a workspace, form, approval boolean, action,
+provider, job class, schedule, or retry instruction.
+
+These are the **native semantic arguments**. The existing shared
+`LedgerOperationTool` SDK wrapper separately requires
+`operation: "operations.cancel"`, even for a single candidate, and strips that
+selector before native validation. Standard composition therefore uses three
+wire keys but still exactly two backend keys. The tool is discoverable only
+when its module, admission, source prerequisites and caller grants permit it.
+
+The seven origin candidates are `forms.fields.draft`, `forms.settings.draft`,
+`forms.calculations.draft`, `forms.logic.draft`, `forms.trash`,
+`forms.visibility`, and `submissions.export`, each at operation/schema/authority
+version 1 with its actual installed implementation. Export support is limited
+to the real frozen **completed-submission CSV/JSON** format. A control cannot
+target another control, a legacy record, or an arbitrary registered adapter.
+
+| Frozen proof mode | Fresh admission | Source authority |
+| --- | --- | --- |
+| `pending` | Genuine `awaiting_approval`, without committed result, execution grant or effects | Original live stored credential reference and exactly recovered original requirements |
+| `committed` | `queued` or `running`, including leased/sending items | Actual sealed source execution grant and committed result |
+
+All current native candidates commit synchronously with zero MCP effects.
+Their committed records are therefore terminal and cannot receive a fresh
+cancellation. The genuine URL-bearing draft-help change is a native pending
+approval example; an ordinary immediate draft edit is not. Ordinary Formy
+safety callbacks are not cancellation effects. Trash and visibility (publish and
+draft) exposure retain their separate readiness gates.
+
+Fresh admission rejects an already requested, completed, failed, cancelled,
+accepted or uncertain source. An already-admitted control can later observe
+same-mode progress and return a truthful no-op. A pending source that commits
+is **stale**, including when it commits between DB0 discovery and root locks.
+The command never silently promotes its proof mode; request a new admission
+only if the new source state is independently eligible.
+
+## Authority and fresh confirmation
+
+The caller must retain the same actor, client, connection, immutable
+consent/version, policy and token family. Cancellation requires
+`operations.read`, `operations.cancel`, the original source requirements, and
+the current source action/disclosure/sensitive/additional grants and field
+bounds. Current membership and native Gates still apply; the control is not a
+readonly-role export exception.
+
+For a completed export, the existing explicit form/field export authority plus
+`operations.cancel` is a suitable grant ceiling, not unconditional permission.
+Start both export and cancellation under the same cancellation-capable
+connection and consent. Re-consenting later does not transfer an old source.
+`artifacts.read` remains separate artifact access authority.
+
+Pending proof uses the genuine original live token reference. Ordinary token
+rotation invalidates that pending reference. Committed proof instead uses
+`McpExecutionGrantValidator::controlRequirements()`: normal same-scope rotation
+does not invalidate the saved grant, but explicit source-token revocation,
+grant/family revocation, attenuation, history changes and expiry still do.
+There is no worker-context substitution, missing-grant fallback, or
+ignore-revocation/state option.
+
+Admission and browser binding do not stop work. Approving uses the existing
+first-party browser JWT, exact Origin, bound handoff/decision token, current
+password and applicable current MFA. An OAuth token, PAT, cookie alone, another
+JWT session, or the URL/IDs alone cannot approve. Passwordless fresh approval
+remains unsupported. Denying, expiring or staling the control does not stop its
+source.
+
+## Frozen preview and result
+
+`CancellationSchemas` defines closed input, fourteen-key preview, six-key result
+and thirteen-key nested receipt schemas. `CancellationPreviewContract` and
+`CancellationPlan` enforce their semantic correspondence as well as types.
+
+The preview records the source identity/version, explicit proof mode, observed
+state, whether its pending approval is included, original planned effect count,
+maximum unstarted count and source-bounded expiry. Counts refer to **MCP effects,
+not exported rows**. Pending sources have an unstarted maximum of zero.
+The sending-inclusive maximum is only an upper bound: an in-flight send can
+later be proven not sent, but cancellation cannot recall it.
+
+The five ordered warnings are `work_continues_until_confirmation`,
+`in_flight_effects_may_complete`, `accepted_effects_not_recalled`,
+`uncertain_effects_not_retried`, and `no_rollback`.
+
+The control result contains exactly `target_operation_id`, `outcome`,
+`pending_approval_cancelled`, `newly_cancelled_items`,
+`target_receipt_at_commit`, and `rollback`. `rollback` is always `not_performed`.
+Keep this source snapshot separate from the control's own zero-effect receipt.
+The snapshot is immutable; later source progress must not replace it.
+
+| Outcome | Meaning |
+| --- | --- |
+| `cancellation_requested` | This transaction set the source cancellation marker; it may have stopped zero items if work was already sending. |
+| `already_requested` | Another admitted control already set the marker; no new fence or source write. |
+| `no_unstarted_work` | The source reached a non-active state in the same proof mode before confirmation; no source write or cancellation marker. |
+
+The no-op outcomes have a false pending-approval flag and zero newly cancelled
+items. A true pending-approval flag means the genuine pending source approval
+was cancelled, not approved or falsely consumed. Sending/accepted/completed
+items are not counted as newly cancelled.
+
+## Transaction, roots and recovery
+
+DB0 discovery produces a typed `McpCancellationTarget`, not durable authority.
+A native origin declares its genuine native read set; the completed-export
+branch declares its exact form and frozen row identities. A native source can
+never borrow the export branch or a conditional direct-read exemption.
+
+The common native/User prefix and Connection/Client lifecycle precede sorted
+Workspace/Form facts. Existing source and control ledger rows are locked by
+ascending UUID, then both snapshots are rechecked, then approval/grant rows
+are locked in operation UUID order. Only then do content hooks run. A new
+command's absence is lifecycle/idempotency-serialized absence, not a fictitious
+row lock. `CancellationAdapter::lockTargets()` acquires no ledger locks.
+
+Each control phase has at most three pre-body attempts for source progress. Source
+commit-mode drift is stale; command drift stays with the existing admission
+or approval caller. A competing decision cannot invalidate the winning
+committed control. A frame or content hook that has begun is never replayed.
+Ordinary operation snapshots retain their original progress semantics.
+
+`McpCancellationFrame` is passed explicitly as the second control-phase
+callback argument. Canonical adapters/policies stay in their registries;
+`forPhase(frame)` creates local bound objects and preserves canonical identity
+checks. No active target is stored in the container. The frame binds the PDO,
+actual transaction record, lifecycle and token/family identity. Return,
+exceptions, an observed savepoint rollback or replacement transaction close
+its authority. New cancellation discovery inside an existing transaction is
+rejected.
+
+The decision atomically consumes its own approval, issues its own grant,
+invokes the existing `OperationCancellation::locked()` primitive and saves its
+result. Failure rolls all of these back. The primitive fences pending/leased
+effects; it leaves sending effects and accepted provider work alone. Recovery
+after an expired sending lease remains uncertain, never an automatic resend.
+Cancellation itself has no executor or dispatch path.
+
+## Retention and erasure
+
+The indexed, immutable `subject_operation_id` references the source with a
+restricting foreign key. The source identity and control retention are included
+in the control binding. Fix source-bounded expiry/retention **before hashing**,
+including the pending approval/live-token or committed grant horizons, actual
+native deadline when present, and private export snapshot deadline. A null
+native deadline is not a date and never widens the existing finite bounds.
+Refresh and workers do not extend them.
+
+The encrypted control copies minimal identities, requirement hashes and
+requirements, field selections, finite effect keys and code-authored preview.
+It does not copy response rows, recipients, provider payloads or source credentials.
+Keep the original source requirement hash separate from the control union hash.
+Native witness absence/mismatch is never repaired during refresh.
+
+Source prune or retention expiry denies control content synchronously, before
+dependent erasure completes. Existing maintenance erases dependent control
+payloads in indexed bounded batches after the old source transaction and all
+its locks end. It does not recursively acquire lower-UUID dependents while
+holding source locks. The maintenance sweep covers a missed after-commit hint;
+it also preserves deleted-actor cleanup. Pruning cannot recreate work or reuse
+an idempotency key. Metadata status does not invoke frozen-content hooks, but
+still requires current available roots and target/action authority.
+
+## Composition and qualification
+
+Register the actual source modules and
+`CancellationModule::register(Container): McpOperationTool` against the same
+canonical operation/schema/adapter/policy/preview registries. Add that returned
+tool to the explicit candidates **before** constructing
+`McpOperationToolRegistry` and the status/result record contracts. Do not install
+the old generic `OperationRecordPolicy` under `operations.cancel`, replace a
+registry, or bind a phase-local adapter globally. The common bootstrap follows
+this order even when `cancellation` appears first in the configured list. Selecting
+it alone is a startup configuration error. It does not implicitly install storage
+when you select only native authoring/lifecycle origins.
+
+Run the maintained isolated PostgreSQL launcher in two bounded selections:
+
+```bash
+php -d memory_limit=-1 scripts/test-mcp-oauth-postgres.php \
+  --backend=local --suite=cancellation --filter=McpCancellationAuthorityTest
+php -d memory_limit=-1 scripts/test-mcp-oauth-postgres.php \
+  --backend=local --suite=cancellation --filter=McpCancellationConcurrencyTest
+```
+
+These require PHP 8.3 and local PostgreSQL 16. They preserve the launcher's
+180-second bound and own their database, process barriers and private storage.
+Native positives consume the actual compiled capability and ordinary
+first-provider installation proof, not injected readiness or a second provider
+boot. Unit/feature selectors are `CancellationSchemasTest`,
+`CancellationPlanTest` and `McpCancellationModuleTest`.
+
+CI runs the two bounded cancellation selections and the separate common runtime
+suite. The maintained cancellation fixture inherits managed OAuth initialization,
+registration, consent and resource-JWT checks without a second test-only issuance
+path. Historical component receipts retain their original issuer boundary.
+
+The common runtime verifies pending and queued export cancellation in all three
+protocol eras, current-scope denial, revoked bearer rejection, original structured/
+text parity, frozen results after admission pauses and eight-origin byte-aware
+catalog paging. A valid bearer whose source/control scope is missing receives
+the control's concealed `not_found` tool error with no result data; revoked
+bearers remain HTTP 401. Cancelling queued export work leaves its reserved,
+unpublished artifact record for maintenance; it does not create or expose bytes.
+The control has no effects of its own, and a fresh real worker cannot run the
+cancelled source effect.
+
+See [durable operations](/development/mcp-durable-operations) for outbox,
+revocation and backup/restore guarantees, and
+[submission exports](/development/mcp-submission-exports) for frozen source
+and artifact privacy.

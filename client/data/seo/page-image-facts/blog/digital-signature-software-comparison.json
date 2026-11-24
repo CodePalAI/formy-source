@@ -1,0 +1,32 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/blog/digital-signature-software-comparison",
+    "cover": true,
+    "entry": {
+      "kicker": "חתימה דיגיטלית",
+      "headline": "תוכנה לחתימה: מותקנת, תעודה או טופס?",
+      "visual": {
+        "shot": "/img/product/signature-form-signed-he.jpg",
+        "alt": "שדה חתימת הלקוח לאישור ביצוע העבודה, עם חתימה שצוירה בו וכפתור אישור וסיום",
+        "crop": [
+          170,
+          442,
+          860,
+          458
+        ]
+      }
+    },
+    "names": []
+  },
+  "drawn": {
+    "kicker": "חתימה דיגיטלית",
+    "headline": "תוכנה לחתימה: מותקנת, תעודה או טופס?"
+  },
+  "lines": {
+    "headline": [
+      "תוכנה לחתימה:",
+      "מותקנת, תעודה או טופס?"
+    ]
+  }
+}

@@ -1,0 +1,57 @@
+---
+openapi: put /open/workspaces/{workspaceId}/users/{userId}/update-role
+---
+
+# Update Workspace User Role
+
+Change a member's role within a workspace.
+
+## Authentication & Scope
+
+Requires a signed-in session with **admin** privileges in the workspace. **Personal Access Tokens cannot call this endpoint**: membership changes are left to a signed-in session, so a token gets `404`, whatever its abilities.
+
+<Note>
+  Corrected on 2026-10-17 (SEO #32) against `api/config/sanctum-routes.php`, which opens no member or invite change to tokens; this page used to name the `workspace-users-write` ability, which no route checks. The public reference is [formy.co.il/developers/api](https://formy.co.il/developers/api#not-available).
+</Note>
+
+## Request
+
+```http
+PUT /open/workspaces/{workspaceId}/users/{userId}/update-role HTTP/1.1
+Host: formy.co.il
+Content-Type: application/json
+Authorization: Bearer <token>
+```
+
+### Path Parameters
+
+| Parameter   | Type   | Description                 |
+|-------------|--------|-----------------------------|
+| workspaceId | number | ID of the workspace.        |
+| userId      | number | ID of the user to update.   |
+
+### Body Parameters
+
+| Field | Type   | Required | Description                                 |
+|-------|--------|----------|---------------------------------------------|
+| role  | string | Yes      | New role (`admin`, `user`, or `readonly`).  |
+
+Example:
+
+```json
+{
+  "role": "readonly"
+}
+```
+
+## Response
+
+`200 OK` – Confirmation message.
+
+```json
+{
+  "message": "User role changed successfully."
+}
+```
+
+`403 Forbidden` – Token lacks `workspace-users-write` or you lack permission.

@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "path": "/solutions/fitness-forms",
+  "inputs": {
+    "content": "697e3e97afb5",
+    "renderer": "f1e1d5e72ee9",
+    "fan": "d5c8a019b68c"
+  },
+  "card": {
+    "src": "/img/og/solutions/fitness-forms.19f7deb9dc5b.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 93044,
+    "sourceType": "composite",
+    "alt": "הצהרת בריאות והסכם אימון אישי. פתרון של Formy, עם שתי תבניות בטלפון: \"הצהרת בריאות למתאמן בחדר כושר\" ו\"הסכם אימון אישי\".",
+    "previous": [
+      {
+        "src": "/img/og/solutions/fitness-forms.8d19e36ef78c.jpg",
+        "bytes": 91454,
+        "until": "2027-05-11"
+      }
+    ]
+  },
+  "figures": []
+}
