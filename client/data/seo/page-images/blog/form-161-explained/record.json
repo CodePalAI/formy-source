@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "path": "/blog/form-161-explained",
+  "inputs": {
+    "content": "cfc9882474da",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/blog/form-161-explained.6ebaeec9dcf4.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 45793,
+    "sourceType": "digitalCreation",
+    "alt": "טופס 161: הודעה על פרישה מעבודה. ההבדל בין 161, 161א, 161ב ו-161ד, ובחירה: משיכה, רצף פיצויים או רצף קצבה. מדריך בבלוג של Formy.",
+    "previous": [
+      {
+        "src": "/img/og/blog/form-161-explained.052c28f6036e.jpg",
+        "bytes": 46828,
+        "until": "2027-05-20"
+      }
+    ]
+  },
+  "figures": [
+    {
+      "id": "cover",
+      "alt": "טופס 161: הודעה על פרישה מעבודה. ההבדל בין 161, 161א, 161ב ו-161ד, ובחירה: משיכה, רצף פיצויים או רצף קצבה. מדריך בבלוג של Formy.",
+      "width": 1200,
+      "height": 630,
+      "sourceType": "digitalCreation",
+      "files": [
+        {
+          "src": "/img/figures/blog/form-161-explained-cover-480.85838f3d5e8d.avif",
+          "type": "image/avif",
+          "width": 480,
+          "height": 252,
+          "bytes": 6231
+        },
+        {
+          "src": "/img/figures/blog/form-161-explained-cover-480.1a8305fea161.webp",
+          "type": "image/webp",
+          "width": 480,
+          "height": 252,
+          "bytes": 10608
+        },
+        {
+          "src": "/img/figures/blog/form-161-explained-cover-800.74a6db76cdea.avif",
+          "type": "image/avif",
+          "width": 800,
+          "height": 420,
+          "bytes": 9697
+        },
+        {
+          "src": "/img/figures/blog/form-161-explained-cover-800.7fa5c51e364c.webp",
+          "type": "image/webp",
+          "width": 800,
+          "height": 420,
+          "bytes": 18190
+        },
+        {
+          "src": "/img/figures/blog/form-161-explained-cover-1200.585cfa35a431.avif",
+          "type": "image/avif",
+          "width": 1200,
+          "height": 630,
+          "bytes": 11957
+        },
+        {
+          "src": "/img/figures/blog/form-161-explained-cover-1200.9c6c1d335cce.webp",
+          "type": "image/webp",
+          "width": 1200,
+          "height": 630,
+          "bytes": 28254
+        }
+      ]
+    }
+  ]
+}

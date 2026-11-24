@@ -1,0 +1,33 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/features/crm-integration",
+    "cover": false,
+    "entry": {
+      "kicker": "חיבור ל-CRM",
+      "headline": "מעבירים פניות ל-CRM דרך Make או Webhook",
+      "visual": {
+        "shot": "/img/product/feature-webhooks-he.jpg",
+        "alt": "הגדרת Webhook שמעביר כל תגובה לכתובת ב-CRM, עם ניסיונות חוזרים במשך 24 שעות",
+        "crop": [
+          60,
+          160,
+          1086,
+          572
+        ]
+      }
+    },
+    "names": []
+  },
+  "drawn": {
+    "kicker": "חיבור ל-CRM",
+    "headline": "מעבירים פניות ל-CRM דרך Make או Webhook"
+  },
+  "lines": {
+    "headline": [
+      "מעבירים פניות",
+      "ל-CRM דרך Make",
+      "או Webhook"
+    ]
+  }
+}

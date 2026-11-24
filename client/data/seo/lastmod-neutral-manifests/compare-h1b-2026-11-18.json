@@ -1,0 +1,14 @@
+{
+  "schema": "formy.lastmod-neutral-manifest/v1",
+  "name": "compare-h1b-2026-11-18",
+  "description": "URLs this commit changes only by removing a link to a page that left the index, in the commit that carries \"Lastmod-Neutral-Manifest: client/data/seo/lastmod-neutral-manifests/compare-h1b-2026-11-18.json\" (lane H, batch H1b; the coordinator's ruling of 2026-11-18, 15:48, items 6 and 8: only meaning-changing pages move). /features, /features/unlimited-responses (Typeform), /features/hebrew-rtl-forms (Fillout and Typeform), /features/approval-workflow (iForms and Fillout), /features/file-upload (Microsoft Forms), /features/calculated-fields (Fillout) and /compare/pandadoc (DocuSign) each lose only a link to one of the 11 switching pages, which left the index in this commit; no word of their content changed. Every other URL this commit changes is dated by it: /compare (its cards, texts and two FAQ answers changed), /solutions/digital-forms (its alternatives section lost the iForms row and its title changed) and the 11 switching pages, which leave the sitemap. Written by hand for one commit, not by lastmod-squash-manifest.mjs; the batch is in docs/seo/decision-log/2026-11-18-compare-h1b-switching-pages.md.",
+  "urls": [
+    "/compare/pandadoc",
+    "/features",
+    "/features/approval-workflow",
+    "/features/calculated-fields",
+    "/features/file-upload",
+    "/features/hebrew-rtl-forms",
+    "/features/unlimited-responses"
+  ]
+}

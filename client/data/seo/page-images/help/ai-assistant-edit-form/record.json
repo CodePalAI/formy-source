@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/help/ai-assistant-edit-form",
+  "inputs": {
+    "content": "44355476bd00",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/help/ai-assistant-edit-form.192f20b8fc43.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 45385,
+    "sourceType": "digitalCreation",
+    "alt": "איך משתמשים בעוזר ה-AI כדי לערוך טופס. מבקשים שינויים בשיחה, מצרפים מסמך, מאשרים פעולות ומבטלים כשצריך. מאמר במרכז העזרה של Formy."
+  },
+  "figures": []
+}

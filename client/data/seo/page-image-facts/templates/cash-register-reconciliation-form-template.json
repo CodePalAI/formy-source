@@ -1,0 +1,33 @@
+{
+  "facts": {
+    "name": "טופס סגירת קופה והתאמת מזומן",
+    "government": false,
+    "withShot": true,
+    "form": {
+      "title": null,
+      "formTitle": "טופס סגירת קופה והתאמת מזומן",
+      "labels": [
+        "חנות, סניף או נקודת מכירה",
+        "מזהה הקופה",
+        "מזהה המשמרת",
+        "תאריך ושעת הסגירה",
+        "מי ספר את הקופה",
+        "מטבע"
+      ],
+      "titleBelowField": false,
+      "introShare": 0.21,
+      "fieldCount": 4,
+      "multiPage": false
+    }
+  },
+  "drawn": {
+    "kicker": "תבנית טופס",
+    "headline": "טופס סגירת קופה והתאמת מזומן"
+  },
+  "lines": {
+    "headline": [
+      "טופס סגירת קופה",
+      "והתאמת מזומן"
+    ]
+  }
+}

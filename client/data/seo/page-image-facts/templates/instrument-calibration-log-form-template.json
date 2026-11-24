@@ -1,0 +1,34 @@
+{
+  "facts": {
+    "name": "טופס רישום כיול מכשירים",
+    "government": false,
+    "withShot": true,
+    "form": {
+      "title": null,
+      "formTitle": "טופס רישום כיול מכשירים",
+      "labels": [
+        "מזהה רשומת הכיול",
+        "סוג הרשומה",
+        "מזהה הרשומה הקודמת",
+        "תאריך ביצוע הבדיקה",
+        "שעת הביצוע",
+        "שם המבצע או המבצעת",
+        "תפקיד או הסמכה פנימית"
+      ],
+      "titleBelowField": false,
+      "introShare": 0,
+      "fieldCount": 6,
+      "multiPage": false
+    }
+  },
+  "drawn": {
+    "kicker": "תבנית טופס",
+    "headline": "טופס רישום כיול מכשירים"
+  },
+  "lines": {
+    "headline": [
+      "טופס רישום",
+      "כיול מכשירים"
+    ]
+  }
+}

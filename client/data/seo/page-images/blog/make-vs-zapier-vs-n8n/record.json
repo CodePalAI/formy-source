@@ -1,0 +1,137 @@
+{
+  "schema": 1,
+  "path": "/blog/make-vs-zapier-vs-n8n",
+  "inputs": {
+    "content": "0394365f996d",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/blog/make-vs-zapier-vs-n8n.983f3f9714bc.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 44227,
+    "sourceType": "digitalCreation",
+    "alt": "איזו פלטפורמת אוטומציה לחבר לטופס. מה Formy שולחת, איך מחברים את Make ומתי מספיק Webhook ישיר. מדריך בבלוג של Formy.",
+    "previous": [
+      {
+        "src": "/img/og/blog/make-vs-zapier-vs-n8n.d4cca494ab02.jpg",
+        "bytes": 46493,
+        "until": "2027-05-19"
+      }
+    ]
+  },
+  "figures": [
+    {
+      "id": "cover",
+      "alt": "איזו פלטפורמת אוטומציה לחבר לטופס. מה Formy שולחת, איך מחברים את Make ומתי מספיק Webhook ישיר. מדריך בבלוג של Formy.",
+      "width": 1200,
+      "height": 630,
+      "sourceType": "digitalCreation",
+      "files": [
+        {
+          "src": "/img/figures/blog/make-vs-zapier-vs-n8n-cover-480.092c03a66427.avif",
+          "type": "image/avif",
+          "width": 480,
+          "height": 252,
+          "bytes": 6210
+        },
+        {
+          "src": "/img/figures/blog/make-vs-zapier-vs-n8n-cover-480.c4b16492b3b3.webp",
+          "type": "image/webp",
+          "width": 480,
+          "height": 252,
+          "bytes": 10274
+        },
+        {
+          "src": "/img/figures/blog/make-vs-zapier-vs-n8n-cover-800.bb87dda935db.avif",
+          "type": "image/avif",
+          "width": 800,
+          "height": 420,
+          "bytes": 10095
+        },
+        {
+          "src": "/img/figures/blog/make-vs-zapier-vs-n8n-cover-800.0cf9107aedfd.webp",
+          "type": "image/webp",
+          "width": 800,
+          "height": 420,
+          "bytes": 17566
+        },
+        {
+          "src": "/img/figures/blog/make-vs-zapier-vs-n8n-cover-1200.ac7f6ea3e706.avif",
+          "type": "image/avif",
+          "width": 1200,
+          "height": 630,
+          "bytes": 11733
+        },
+        {
+          "src": "/img/figures/blog/make-vs-zapier-vs-n8n-cover-1200.30db50da4ac5.webp",
+          "type": "image/webp",
+          "width": 1200,
+          "height": 630,
+          "bytes": 27670
+        }
+      ]
+    },
+    {
+      "id": "webhook-flow",
+      "kind": "diagram",
+      "source": "webhook-flow",
+      "section": "שלוש הפלטפורמות מקבלות את אותם נתוני שדות",
+      "alt": "תרשים זרימה: כשמתקבלת תגובה חדשה לטופס, Formy שולחת בקשת HTTP אחת עם נתוני השדות לכתובת Webhook שנוצרת ב-Make, ב-Zapier או ב-n8n, ומשם התשובה עוברת ליעד: CRM, גיליון, הודעה בצוות או מערכת חשבונות",
+      "caption": "תרשים של הזרימה שהפרק הזה מתאר. שלוש הפלטפורמות מקבלות מ-Formy את אותם נתוני שדות, וההבדל ביניהן הוא במה שאפשר לעשות עם הנתונים אחרי שהם מגיעים.",
+      "width": 1200,
+      "height": 1536,
+      "sourceType": "digitalCreation",
+      "files": [
+        {
+          "src": "/img/figures/blog/make-vs-zapier-vs-n8n-webhook-flow-480.797369b91aa4.avif",
+          "type": "image/avif",
+          "width": 480,
+          "height": 614,
+          "bytes": 11995
+        },
+        {
+          "src": "/img/figures/blog/make-vs-zapier-vs-n8n-webhook-flow-480.7c416c519457.webp",
+          "type": "image/webp",
+          "width": 480,
+          "height": 614,
+          "bytes": 16602
+        },
+        {
+          "src": "/img/figures/blog/make-vs-zapier-vs-n8n-webhook-flow-800.30de0d8d366a.avif",
+          "type": "image/avif",
+          "width": 800,
+          "height": 1024,
+          "bytes": 18314
+        },
+        {
+          "src": "/img/figures/blog/make-vs-zapier-vs-n8n-webhook-flow-800.f71202ef3462.webp",
+          "type": "image/webp",
+          "width": 800,
+          "height": 1024,
+          "bytes": 27626
+        },
+        {
+          "src": "/img/figures/blog/make-vs-zapier-vs-n8n-webhook-flow-1200.72e94551e46a.avif",
+          "type": "image/avif",
+          "width": 1200,
+          "height": 1536,
+          "bytes": 22109
+        },
+        {
+          "src": "/img/figures/blog/make-vs-zapier-vs-n8n-webhook-flow-1200.f6c1d2982164.webp",
+          "type": "image/webp",
+          "width": 1200,
+          "height": 1536,
+          "bytes": 40674
+        }
+      ],
+      "inputs": {
+        "content": "980c18939af3",
+        "image": "a74c86bf8e12",
+        "renderer": "c52ce4bd0433"
+      }
+    }
+  ]
+}

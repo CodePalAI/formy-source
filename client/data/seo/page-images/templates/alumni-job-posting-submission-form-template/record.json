@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "path": "/templates/alumni-job-posting-submission-form-template",
+  "inputs": {
+    "content": "8d4d3c99f771",
+    "page": "25575d363127",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/templates/alumni-job-posting-submission-form-template.78be2f027c67.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 64735,
+    "sourceType": "composite",
+    "alt": "טופס הגשת מודעת דרושים לבוגרים. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון.",
+    "previous": [
+      {
+        "src": "/img/og/templates/alumni-job-posting-submission-form-template.01585dcc5ffa.jpg",
+        "bytes": 64750,
+        "until": "2027-05-08"
+      }
+    ]
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "טופס הגשת מודעת דרושים לבוגרים, עם השדות שם החברה או הארגון, שם המשרה, תיאור התפקיד ועוד",
+      "caption": "כך נראה \"טופס הגשת מודעת דרושים לבוגרים\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/alumni-job-posting-submission-form-template-phone-390.4d02fd764691.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 14020
+        },
+        {
+          "src": "/img/figures/templates/alumni-job-posting-submission-form-template-phone-390.002becb927c4.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 21362
+        },
+        {
+          "src": "/img/figures/templates/alumni-job-posting-submission-form-template-phone-780.05967a5aa128.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 22241
+        },
+        {
+          "src": "/img/figures/templates/alumni-job-posting-submission-form-template-phone-780.5308bacbf0da.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 42968
+        }
+      ]
+    }
+  ]
+}

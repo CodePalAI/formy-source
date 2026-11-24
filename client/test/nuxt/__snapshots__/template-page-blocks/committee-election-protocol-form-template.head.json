@@ -1,0 +1,487 @@
+{
+  "seo": [
+    {
+      "title": "פרוטוקול בחירת ועד בית | תבנית חינם למילוי והדפסה",
+      "description": "תבנית פרוטוקול בחירת ועד בית בעברית: נוכחים, קוורום, מועמדים, תוצאות הצבעה וחברי הוועד הנבחרים. מילוי מקוון מהנייד, חתימה דיגיטלית וייצוא ל-PDF לבנק ולרשויות.",
+      "keywords": "פרוטוקול בחירת ועד בית, בחירת ועד בית, טופס בחירת ועד בית, פרוטוקול בחירת ועד בית להורדה, פרוטוקול בחירת ועד בית למילוי, מינוי ועד בית, פרוטוקול מינוי ועד בית, פרוטוקול אסיפת בחירות, אסיפת בחירות ועד בית, איך בוחרים ועד בית, בחירת נציגות הבית המשותף, טופס פרוטוקול לבחירת ועד, דוגמה לפרוטוקול בחירת ועד בית, נציגות הבית המשותף, פרוטוקול בחירת נציגות, תבנית פרוטוקול בחירת ועד בית",
+      "canonical": "/templates/committee-election-protocol-form-template",
+      "ogImage": null,
+      "pageCard": false,
+      "ogType": "article",
+      "robots": null,
+      "breadcrumbs": [
+        {
+          "name": "בית",
+          "url": "/"
+        },
+        {
+          "name": "templates_page.breadcrumb_templates",
+          "url": "/templates"
+        },
+        {
+          "name": "טופס פרוטוקול בחירת ועד בית",
+          "url": "/templates/committee-election-protocol-form-template"
+        }
+      ]
+    }
+  ],
+  "scripts": [
+    {
+      "key": "template-webpage-jsonld",
+      "json": {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "@id": "https://formy.example/templates/committee-election-protocol-form-template#webpage",
+        "url": "https://formy.example/templates/committee-election-protocol-form-template",
+        "name": "פרוטוקול בחירת ועד בית | תבנית חינם למילוי והדפסה",
+        "headline": "טופס פרוטוקול בחירת ועד בית",
+        "description": "תבנית פרוטוקול בחירת ועד בית בעברית: נוכחים, קוורום, מועמדים, תוצאות הצבעה וחברי הוועד הנבחרים. מילוי מקוון מהנייד, חתימה דיגיטלית וייצוא ל-PDF לבנק ולרשויות.",
+        "inLanguage": "he-IL",
+        "keywords": "פרוטוקול בחירת ועד בית, בחירת ועד בית, טופס בחירת ועד בית, פרוטוקול בחירת ועד בית להורדה, פרוטוקול בחירת ועד בית למילוי, מינוי ועד בית, פרוטוקול מינוי ועד בית, פרוטוקול אסיפת בחירות, אסיפת בחירות ועד בית, איך בוחרים ועד בית, בחירת נציגות הבית המשותף, טופס פרוטוקול לבחירת ועד, דוגמה לפרוטוקול בחירת ועד בית, נציגות הבית המשותף, פרוטוקול בחירת נציגות, תבנית פרוטוקול בחירת ועד בית",
+        "isPartOf": {
+          "@id": "https://formy.example/#website"
+        },
+        "publisher": {
+          "@id": "https://formy.example/#organization"
+        },
+        "mainEntity": {
+          "@id": "https://formy.example/templates/committee-election-protocol-form-template#template"
+        },
+        "hasPart": [
+          {
+            "@type": "WebPageElement",
+            "@id": "https://formy.example/templates/committee-election-protocol-form-template#committee-election-overview",
+            "name": "מה זה פרוטוקול בחירת ועד בית",
+            "description": "הרישום של האסיפה שבה בעלי הדירות בחרו את נציגות הבית: ההודעה, המניין, ההצבעה והנבחרים. החלטה שנרשמה בספר ההחלטות מחייבת כל בעל דירה.",
+            "url": "https://formy.example/templates/committee-election-protocol-form-template#committee-election-overview"
+          },
+          {
+            "@type": "WebPageElement",
+            "@id": "https://formy.example/templates/committee-election-protocol-form-template#committee-election-legal",
+            "name": "הבסיס החוקי: חוק המקרקעין והתקנון המצוי",
+            "description": "לכל בית משותף יש נציגות, ובלי תקנון רשום חל התקנון המצוי: נציגות של חבר אחד עד חמישה, וגזבר כשיש בה יותר מחבר אחד.",
+            "url": "https://formy.example/templates/committee-election-protocol-form-template#committee-election-legal"
+          },
+          {
+            "@type": "WebPageElement",
+            "@id": "https://formy.example/templates/committee-election-protocol-form-template#committee-election-quorum",
+            "name": "מניין חוקי ושעה חלופית",
+            "description": "מניין חוקי הוא בעלי מחצית הדירות לפחות. בלי מניין, האסיפה חוקית רק בשעה החלופית שנקבעה בהודעה, ובה בכל מספר משתתפים.",
+            "url": "https://formy.example/templates/committee-election-protocol-form-template#committee-election-quorum"
+          },
+          {
+            "@type": "WebPageElement",
+            "@id": "https://formy.example/templates/committee-election-protocol-form-template#committee-election-voting",
+            "name": "הצבעה בהרמת ידיים או בקלפי",
+            "description": "ההצבעה בהרמת ידיים, ובקלפי אם דרשו זאת לפחות רבע מבעלי הדירות הנוכחים. לכל דירה קול אחד.",
+            "url": "https://formy.example/templates/committee-election-protocol-form-template#committee-election-voting"
+          },
+          {
+            "@type": "WebPageElement",
+            "@id": "https://formy.example/templates/committee-election-protocol-form-template#committee-election-who",
+            "name": "מי מצביע ומי יכול להיבחר",
+            "description": "בעל דירה מצביע בעצמו או באמצעות בא-כוח עם כתב מינוי חתום. התקנון המצוי לא קובע תנאים למי שנבחר.",
+            "url": "https://formy.example/templates/committee-election-protocol-form-template#committee-election-who"
+          },
+          {
+            "@type": "WebPageElement",
+            "@id": "https://formy.example/templates/committee-election-protocol-form-template#committee-election-includes",
+            "name": "מה רושמים בפרוטוקול, ולמה",
+            "description": "כל שדה בטופס והסעיף שהוא מתעד: ההודעה, סדר היום, המניין, ההצבעה, הקולות לכל מועמד, הנבחרים, הגזבר והכהונה.",
+            "url": "https://formy.example/templates/committee-election-protocol-form-template#committee-election-includes"
+          },
+          {
+            "@type": "WebPageElement",
+            "@id": "https://formy.example/templates/committee-election-protocol-form-template#committee-election-example",
+            "name": "דוגמה לפרוטוקול בחירת ועד בית",
+            "description": "בניין של 12 דירות שבו לא היה מניין בשעת הפתיחה, והאסיפה נפתחה בשעה החלופית שנקבעה בהודעה.",
+            "url": "https://formy.example/templates/committee-election-protocol-form-template#committee-election-example"
+          },
+          {
+            "@type": "WebPageElement",
+            "@id": "https://formy.example/templates/committee-election-protocol-form-template#committee-election-bank",
+            "name": "אחרי הבחירה: ספר ההחלטות, הבנק והחפיפה",
+            "description": "רושמים את ההחלטה בספר ההחלטות, מבררים בסניף אילו מסמכים הבנק מבקש, ומעבירים לנציגות החדשה את מסמכי הבית.",
+            "url": "https://formy.example/templates/committee-election-protocol-form-template#committee-election-bank"
+          },
+          {
+            "@type": "WebPageElement",
+            "@id": "https://formy.example/templates/committee-election-protocol-form-template#committee-election-mistakes",
+            "name": "טעויות שכדאי להימנע מהן",
+            "description": "הודעה מאוחרת, בחירה שלא הייתה בסדר היום, פתיחה בלי מניין, הרמת ידיים אחרי דרישה לקלפי ובא-כוח בלי כתב מינוי.",
+            "url": "https://formy.example/templates/committee-election-protocol-form-template#committee-election-mistakes"
+          },
+          {
+            "@type": "WebPageElement",
+            "@id": "https://formy.example/templates/committee-election-protocol-form-template#committee-election-how-it-works",
+            "name": "איך ממלאים את הפרוטוקול ב-Formy",
+            "description": "ממלאים בנייד בזמן האסיפה, יושב הראש והמזכיר/ה חותמים כל אחד בשדה שלו, ומורידים PDF מעמוד התודה.",
+            "url": "https://formy.example/templates/committee-election-protocol-form-template#committee-election-how-it-works"
+          },
+          {
+            "@type": "WebPageElement",
+            "@id": "https://formy.example/templates/committee-election-protocol-form-template#committee-election-related-forms",
+            "name": "טפסים נלווים לניהול ועד הבית",
+            "description": "פרוטוקול אסיפת דיירים לאסיפות של תקציב ותחזוקה, ותבניות נוספות של טופסי הצבעה ושל נדל\"ן.",
+            "url": "https://formy.example/templates/committee-election-protocol-form-template#committee-election-related-forms"
+          }
+        ]
+      }
+    },
+    {
+      "key": "template-creative-work-jsonld",
+      "json": {
+        "@context": "https://schema.org",
+        "@type": [
+          "CreativeWork",
+          "DigitalDocument"
+        ],
+        "@id": "https://formy.example/templates/committee-election-protocol-form-template#template",
+        "name": "טופס פרוטוקול בחירת ועד בית",
+        "description": "תבנית פרוטוקול בחירת ועד בית בעברית: נוכחים, קוורום, מועמדים, תוצאות הצבעה וחברי הוועד הנבחרים. מילוי מקוון מהנייד, חתימה דיגיטלית וייצוא ל-PDF לבנק ולרשויות.",
+        "inLanguage": "he-IL",
+        "url": "https://formy.example/templates/committee-election-protocol-form-template",
+        "mainEntityOfPage": {
+          "@id": "https://formy.example/templates/committee-election-protocol-form-template#webpage"
+        },
+        "isPartOf": {
+          "@id": "https://formy.example/#website"
+        },
+        "publisher": {
+          "@id": "https://formy.example/#organization"
+        },
+        "dateModified": "2026-09-01T09:00:00+03:00",
+        "alternateName": [
+          "פרוטוקול בחירת ועד בית",
+          "טופס פרוטוקול בחירת ועד בית",
+          "פרוטוקול בחירת נציגות הבית המשותף",
+          "בחירת ועד בית",
+          "מינוי ועד בית",
+          "פרוטוקול אסיפת בחירות",
+          "טופס פרוטוקול לבחירת ועד",
+          "דוגמה לפרוטוקול בחירת ועד בית"
+        ],
+        "keywords": "פרוטוקול בחירת ועד בית, בחירת ועד בית, טופס בחירת ועד בית, פרוטוקול בחירת ועד בית להורדה, פרוטוקול בחירת ועד בית למילוי, מינוי ועד בית, פרוטוקול מינוי ועד בית, פרוטוקול אסיפת בחירות, אסיפת בחירות ועד בית, איך בוחרים ועד בית, בחירת נציגות הבית המשותף, טופס פרוטוקול לבחירת ועד, דוגמה לפרוטוקול בחירת ועד בית, נציגות הבית המשותף, פרוטוקול בחירת נציגות, תבנית פרוטוקול בחירת ועד בית",
+        "isAccessibleForFree": true,
+        "audience": [
+          {
+            "@type": "Audience",
+            "audienceType": "בעלי דירות ודיירים בבית משותף"
+          },
+          {
+            "@type": "Audience",
+            "audienceType": "ועדי בתים, יושבי ראש ומזכירי ועד"
+          },
+          {
+            "@type": "Audience",
+            "audienceType": "מנהלי בניינים וחברות ניהול ואחזקה"
+          },
+          {
+            "@type": "Audience",
+            "audienceType": "ועדי שכונות ומתחמי מגורים"
+          }
+        ],
+        "about": [
+          {
+            "@type": "Thing",
+            "name": "בחירת ועד בית"
+          },
+          {
+            "@type": "Thing",
+            "name": "נציגות הבית המשותף"
+          },
+          {
+            "@type": "Thing",
+            "name": "אסיפת בעלי דירות"
+          },
+          {
+            "@type": "Thing",
+            "name": "ניהול בית משותף"
+          },
+          {
+            "@type": "Thing",
+            "name": "התקנון המצוי לבית משותף"
+          },
+          {
+            "@type": "Thing",
+            "name": "חוק המקרקעין"
+          }
+        ],
+        "potentialAction": [
+          {
+            "@type": "CreateAction",
+            "name": "יצירת פרוטוקול בחירת ועד בית ב-Formy",
+            "target": {
+              "@type": "EntryPoint",
+              "urlTemplate": "https://formy.example/templates/committee-election-protocol-form-template"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "template-faq-jsonld",
+      "json": {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "@id": "https://formy.example/templates/committee-election-protocol-form-template#faq",
+        "inLanguage": "he-IL",
+        "isPartOf": {
+          "@id": "https://formy.example/#website"
+        },
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "מה זה פרוטוקול בחירת ועד בית?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "פרוטוקול בחירת ועד בית הוא המסמך הרשמי שמתעד את בחירת נציגות הבית המשותף באסיפת בעלי הדירות. הוא מציין את כתובת הבניין, מועד האסיפה, הנוכחים, המועמדים, תוצאות ההצבעה ושמות חברי הוועד הנבחרים. זהו המסמך שמעניק לוועד החדש סמכות לפתוח ולנהל חשבון בנק, לחתום על חוזים בשם הבניין ולייצג את הדיירים מול הרשויות."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "מה חייב להופיע בפרוטוקול בחירת ועד בית?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "כדאי שהפרוטוקול יכלול את כתובת הבניין ומספר הדירות, מועד ומקום האסיפה, סוג האסיפה, שם יושב ראש האסיפה ורושם הפרוטוקול, מספר בעלי הדירות הנוכחים והאם נכח קוורום, שמות המועמדים, שיטת ההצבעה, תוצאות ההצבעה המדויקות, שמות חברי הוועד הנבחרים עם מספרי תעודת זהות ומספר דירה, מי מונה לגזבר, תקופת הכהונה וחתימות. רישום מספרי תעודת הזהות חשוב כי הבנק ידרוש אותם."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "template-committee-election-howto-jsonld",
+      "json": {
+        "@context": "https://schema.org",
+        "@type": "HowTo",
+        "@id": "https://formy.example/templates/committee-election-protocol-form-template#how-to-committee-election",
+        "name": "איך כותבים פרוטוקול בחירת ועד בית - שלב אחר שלב",
+        "description": "מדריך למילוי פרוטוקול בחירת ועד בית בעברית לפי התקנון המצוי: ההודעה וסדר היום, המניין או השעה החלופית, שיטת ההצבעה והקולות לכל מועמד, הנבחרים, וחתימות יושב ראש האסיפה ומזכיר/ת האסיפה.",
+        "inLanguage": "he-IL",
+        "mainEntityOfPage": {
+          "@id": "https://formy.example/templates/committee-election-protocol-form-template#webpage"
+        },
+        "totalTime": "PT15M",
+        "tool": [
+          {
+            "@type": "HowToTool",
+            "name": "תבנית פרוטוקול בחירת ועד בית של Formy"
+          },
+          {
+            "@type": "HowToTool",
+            "name": "טלפון נייד או מחשב עם דפדפן"
+          }
+        ],
+        "supply": [
+          {
+            "@type": "HowToSupply",
+            "name": "ההודעה על האסיפה ותאריך מסירתה"
+          },
+          {
+            "@type": "HowToSupply",
+            "name": "כתובת הבניין ומספר הדירות"
+          },
+          {
+            "@type": "HowToSupply",
+            "name": "רשימת הנוכחים, כתבי המינוי של באי-הכוח ושמות המועמדים"
+          },
+          {
+            "@type": "HowToSupply",
+            "name": "תוצאות ההצבעה ומספרי תעודת זהות של הנבחרים"
+          }
+        ],
+        "step": [
+          {
+            "@type": "HowToStep",
+            "name": "ממלאים את פרטי ההודעה והאסיפה",
+            "text": "ממלאים את כתובת הבניין ומספר הדירות, את תאריך מסירת ההודעה, את מועד האסיפה ומקומה ואת השעה החלופית אם נקבעה בהודעה, ומסמנים שבחירת הנציגות נכללה בסדר היום.",
+            "url": "https://formy.example/templates/committee-election-protocol-form-template#howto-step-1"
+          },
+          {
+            "@type": "HowToStep",
+            "name": "רושמים את הנוכחים ואת המניין",
+            "text": "רושמים כמה בעלי דירות נכחו, בעצמם או באמצעות בא-כוח, ומסמנים אם נכחו בעלי מחצית הדירות לפחות או שהאסיפה נפתחה בשעה החלופית שנקבעה בהודעה.",
+            "url": "https://formy.example/templates/committee-election-protocol-form-template#committee-election-quorum"
+          },
+          {
+            "@type": "HowToStep",
+            "name": "רושמים את שיטת ההצבעה ואת הקולות",
+            "text": "לפי סעיף 13(א) לתקנון המצוי ההצבעה היא בהרמת ידיים, ותתקיים הצבעה בקלפי אם דרשו זאת לפחות רבע מבעלי הדירות הנוכחים. רושמים את המועמדים ואת מספר הקולות שקיבל כל אחד.",
+            "url": "https://formy.example/templates/committee-election-protocol-form-template#committee-election-voting"
+          },
+          {
+            "@type": "HowToStep",
+            "name": "מתעדים את הנבחרים",
+            "text": "רושמים את חברי הנציגות שנבחרו עם שם, מספר תעודת זהות ומספר דירה, מי נבחר לגזבר, ואת הכהונה: עד בחירת נציגות חדשה באסיפה הכללית הרגילה הבאה.",
+            "url": "https://formy.example/templates/committee-election-protocol-form-template#committee-election-example"
+          },
+          {
+            "@type": "HowToStep",
+            "name": "חותמים ומורידים PDF",
+            "text": "בסוף האסיפה חותמים יושב ראש האסיפה ומזכיר/ת האסיפה, כל אחד בשדה שלו. אחרי השליחה מורידים את הפרוטוקול כקובץ PDF מעמוד התודה, ורושמים את ההחלטה בספר ההחלטות.",
+            "url": "https://formy.example/templates/committee-election-protocol-form-template#committee-election-bank"
+          }
+        ]
+      }
+    },
+    {
+      "key": "template-committee-election-itemlist-jsonld",
+      "json": {
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        "@id": "https://formy.example/templates/committee-election-protocol-form-template#sections",
+        "name": "נושאי המדריך לפרוטוקול בחירת ועד בית",
+        "numberOfItems": 11,
+        "itemListOrder": "https://schema.org/ItemListOrderAscending",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "מה זה פרוטוקול בחירת ועד בית",
+            "url": "https://formy.example/templates/committee-election-protocol-form-template#committee-election-overview",
+            "description": "הרישום של האסיפה שבה בעלי הדירות בחרו את נציגות הבית: ההודעה, המניין, ההצבעה והנבחרים. החלטה שנרשמה בספר ההחלטות מחייבת כל בעל דירה."
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "הבסיס החוקי: חוק המקרקעין והתקנון המצוי",
+            "url": "https://formy.example/templates/committee-election-protocol-form-template#committee-election-legal",
+            "description": "לכל בית משותף יש נציגות, ובלי תקנון רשום חל התקנון המצוי: נציגות של חבר אחד עד חמישה, וגזבר כשיש בה יותר מחבר אחד."
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "מניין חוקי ושעה חלופית",
+            "url": "https://formy.example/templates/committee-election-protocol-form-template#committee-election-quorum",
+            "description": "מניין חוקי הוא בעלי מחצית הדירות לפחות. בלי מניין, האסיפה חוקית רק בשעה החלופית שנקבעה בהודעה, ובה בכל מספר משתתפים."
+          },
+          {
+            "@type": "ListItem",
+            "position": 4,
+            "name": "הצבעה בהרמת ידיים או בקלפי",
+            "url": "https://formy.example/templates/committee-election-protocol-form-template#committee-election-voting",
+            "description": "ההצבעה בהרמת ידיים, ובקלפי אם דרשו זאת לפחות רבע מבעלי הדירות הנוכחים. לכל דירה קול אחד."
+          },
+          {
+            "@type": "ListItem",
+            "position": 5,
+            "name": "מי מצביע ומי יכול להיבחר",
+            "url": "https://formy.example/templates/committee-election-protocol-form-template#committee-election-who",
+            "description": "בעל דירה מצביע בעצמו או באמצעות בא-כוח עם כתב מינוי חתום. התקנון המצוי לא קובע תנאים למי שנבחר."
+          },
+          {
+            "@type": "ListItem",
+            "position": 6,
+            "name": "מה רושמים בפרוטוקול, ולמה",
+            "url": "https://formy.example/templates/committee-election-protocol-form-template#committee-election-includes",
+            "description": "כל שדה בטופס והסעיף שהוא מתעד: ההודעה, סדר היום, המניין, ההצבעה, הקולות לכל מועמד, הנבחרים, הגזבר והכהונה."
+          },
+          {
+            "@type": "ListItem",
+            "position": 7,
+            "name": "דוגמה לפרוטוקול בחירת ועד בית",
+            "url": "https://formy.example/templates/committee-election-protocol-form-template#committee-election-example",
+            "description": "בניין של 12 דירות שבו לא היה מניין בשעת הפתיחה, והאסיפה נפתחה בשעה החלופית שנקבעה בהודעה."
+          },
+          {
+            "@type": "ListItem",
+            "position": 8,
+            "name": "אחרי הבחירה: ספר ההחלטות, הבנק והחפיפה",
+            "url": "https://formy.example/templates/committee-election-protocol-form-template#committee-election-bank",
+            "description": "רושמים את ההחלטה בספר ההחלטות, מבררים בסניף אילו מסמכים הבנק מבקש, ומעבירים לנציגות החדשה את מסמכי הבית."
+          },
+          {
+            "@type": "ListItem",
+            "position": 9,
+            "name": "טעויות שכדאי להימנע מהן",
+            "url": "https://formy.example/templates/committee-election-protocol-form-template#committee-election-mistakes",
+            "description": "הודעה מאוחרת, בחירה שלא הייתה בסדר היום, פתיחה בלי מניין, הרמת ידיים אחרי דרישה לקלפי ובא-כוח בלי כתב מינוי."
+          },
+          {
+            "@type": "ListItem",
+            "position": 10,
+            "name": "איך ממלאים את הפרוטוקול ב-Formy",
+            "url": "https://formy.example/templates/committee-election-protocol-form-template#committee-election-how-it-works",
+            "description": "ממלאים בנייד בזמן האסיפה, יושב הראש והמזכיר/ה חותמים כל אחד בשדה שלו, ומורידים PDF מעמוד התודה."
+          },
+          {
+            "@type": "ListItem",
+            "position": 11,
+            "name": "טפסים נלווים לניהול ועד הבית",
+            "url": "https://formy.example/templates/committee-election-protocol-form-template#committee-election-related-forms",
+            "description": "פרוטוקול אסיפת דיירים לאסיפות של תקציב ותחזוקה, ותבניות נוספות של טופסי הצבעה ושל נדל\"ן."
+          }
+        ]
+      }
+    },
+    {
+      "key": "template-committee-election-glossary-jsonld",
+      "json": {
+        "@context": "https://schema.org",
+        "@type": "DefinedTermSet",
+        "@id": "https://formy.example/templates/committee-election-protocol-form-template#committee-election-glossary",
+        "name": "מילון מונחים - בחירת ועד בית",
+        "inLanguage": "he-IL",
+        "hasDefinedTerm": [
+          {
+            "@type": "DefinedTerm",
+            "@id": "https://formy.example/templates/committee-election-protocol-form-template#committee-election-glossary-netzigut",
+            "name": "נציגות הבית המשותף",
+            "description": "הגוף שמנהל את ענייני הבית המשותף, שבשפת יום-יום נקרא ועד הבית. לפי התקנון המצוי יש בה חבר אחד עד חמישה חברים (סעיף 15(א)).",
+            "inDefinedTermSet": "https://formy.example/templates/committee-election-protocol-form-template#committee-election-glossary"
+          },
+          {
+            "@type": "DefinedTerm",
+            "@id": "https://formy.example/templates/committee-election-protocol-form-template#committee-election-glossary-takanon-matzui",
+            "name": "התקנון המצוי",
+            "description": "התקנון שבתוספת לחוק המקרקעין. הוא חל על בית משותף שלא נרשם לו תקנון, ובעניין שהתקנון הרשום לא מסדיר (סעיף 64 לחוק).",
+            "inDefinedTermSet": "https://formy.example/templates/committee-election-protocol-form-template#committee-election-glossary"
+          },
+          {
+            "@type": "DefinedTerm",
+            "@id": "https://formy.example/templates/committee-election-protocol-form-template#committee-election-glossary-minyan-chuki",
+            "name": "מניין חוקי",
+            "description": "השתתפות של בעלי מחצית הדירות לפחות, בעצמם או באמצעות באי-כוח, באסיפה שההודעה עליה נמסרה כדין (סעיף 8(א) לתקנון המצוי).",
+            "inDefinedTermSet": "https://formy.example/templates/committee-election-protocol-form-template#committee-election-glossary"
+          },
+          {
+            "@type": "DefinedTerm",
+            "@id": "https://formy.example/templates/committee-election-protocol-form-template#committee-election-glossary-shaa-chalufit",
+            "name": "שעה חלופית",
+            "description": "שעה אחרת באותו יום שההודעה על האסיפה יכולה לקבוע, למקרה שבשעת הפתיחה אין מניין חוקי. אסיפה שנפתחת בה חוקית בכל מספר משתתפים (סעיף 8(ב) לתקנון המצוי).",
+            "inDefinedTermSet": "https://formy.example/templates/committee-election-protocol-form-template#committee-election-glossary"
+          },
+          {
+            "@type": "DefinedTerm",
+            "@id": "https://formy.example/templates/committee-election-protocol-form-template#committee-election-glossary-hatzbaa-bekalpi",
+            "name": "הצבעה בקלפי",
+            "description": "הצבעה בפתקים במקום הרמת ידיים. מתקיימת אם דרשו זאת לפחות רבע מבעלי הדירות הנוכחים (סעיף 13(א) לתקנון המצוי).",
+            "inDefinedTermSet": "https://formy.example/templates/committee-election-protocol-form-template#committee-election-glossary"
+          },
+          {
+            "@type": "DefinedTerm",
+            "@id": "https://formy.example/templates/committee-election-protocol-form-template#committee-election-glossary-gizbar",
+            "name": "גזבר הנציגות",
+            "description": "החבר שנבחר לגזבר בנציגות של יותר מחבר אחד. הוא מנהל פנקס הכנסות והוצאות ומפקיד את ההכנסות בחשבון בנק על שם הבית המשותף (סעיפים 15(א) ו-16 לתקנון המצוי).",
+            "inDefinedTermSet": "https://formy.example/templates/committee-election-protocol-form-template#committee-election-glossary"
+          },
+          {
+            "@type": "DefinedTerm",
+            "@id": "https://formy.example/templates/committee-election-protocol-form-template#committee-election-glossary-ba-koach",
+            "name": "בא-כוח וכתב מינוי",
+            "description": "מי שבעל דירה מינה להשתתף ולהצביע בשמו באסיפה. הוא מביא לנציגות, סמוך לפתיחת האסיפה, כתב מינוי חתום בידי בעל הדירה (סעיף 14 לתקנון המצוי).",
+            "inDefinedTermSet": "https://formy.example/templates/committee-election-protocol-form-template#committee-election-glossary"
+          },
+          {
+            "@type": "DefinedTerm",
+            "@id": "https://formy.example/templates/committee-election-protocol-form-template#committee-election-glossary-sefer-hachlatot",
+            "name": "ספר ההחלטות",
+            "description": "הספר שבו נרשמות החלטות בעלי הדירות. החלטה שהתקבלה לפי התקנון ונרשמה בו מחייבת כל בעל דירה, והוא פתוח לעיון כל בעל דירה בכל עת סבירה (סעיף 71(א) לחוק המקרקעין).",
+            "inDefinedTermSet": "https://formy.example/templates/committee-election-protocol-form-template#committee-election-glossary"
+          }
+        ]
+      }
+    }
+  ],
+  "links": []
+}

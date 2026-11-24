@@ -1,0 +1,26 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/help/batch-fill-from-a-list",
+    "cover": false,
+    "entry": {
+      "kicker": "מרכז העזרה",
+      "headline": "איך יוצרים תגובה לכל שורה ברשימה",
+      "visual": {
+        "shot": "/img/product/help-batch-fill-intro-he.jpg",
+        "alt": "הלשונית מילוי מרוכז, עם הכותרת תגובה לכל שורה ברשימה ושלושה צעדים ממוספרים"
+      }
+    },
+    "names": []
+  },
+  "drawn": {
+    "kicker": "מרכז העזרה",
+    "headline": "איך יוצרים תגובה לכל שורה ברשימה"
+  },
+  "lines": {
+    "headline": [
+      "איך יוצרים תגובה",
+      "לכל שורה ברשימה"
+    ]
+  }
+}
