@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/changelog/2026-11",
+  "inputs": {
+    "content": "8751b43944b6",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/changelog/2026-11.14752ea2918b.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 57965,
+    "sourceType": "composite",
+    "alt": "העדכונים בנובמבר 2026. חודש ביומן השינויים של Formy, עם צילום מסך של הגדרות נייר המכתבים ל-PDF: \"כותרת ותחתית\", שם הארגון \"המאפייה של נועה\" ושורת פרטי קשר."
+  },
+  "figures": []
+}

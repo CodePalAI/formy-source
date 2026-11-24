@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <title>יומן עבודה יומי - דף ריק להדפסה</title>
+  <style>
+    @font-face { font-family: Heebo; src: url("../../public/fonts/heebo/Heebo-VariableFont_wght.woff2") format("woff2"); font-weight: 100 900; }
+    @page { size: A4 portrait; margin: 14mm; }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: #18212b; background: white; font-family: Heebo, sans-serif; font-size: 11pt; line-height: 1.5; }
+    header { border-bottom: 2px solid #18212b; padding-bottom: 5mm; margin-bottom: 6mm; display: flex; justify-content: space-between; align-items: baseline; }
+    h1 { font-size: 25pt; margin: 0; font-weight: 700; }
+    h2 { font-size: 12pt; margin: 4mm 0 2mm; }
+    p { margin: 1mm 0; }
+    .brand { direction: ltr; font-size: 16pt; font-weight: 600; }
+    .muted { font-size: 9pt; color: #47515b; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; column-gap: 8mm; row-gap: 3mm; }
+    .line { min-height: 9mm; border-bottom: 1px solid #68717a; }
+    .full { grid-column: 1 / -1; }
+    .writing div { height: 8mm; border-bottom: 1px solid #a0a6ad; }
+    table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+    th, td { border: 1px solid #8c949c; text-align: right; padding: 2mm; }
+    th { font-weight: 500; background: #f1f3f4; }
+    td { height: 10mm; }
+    .quantity { width: 22%; }
+    footer { margin-top: 5mm; border-top: 1px solid #18212b; padding-top: 3mm; font-size: 8pt; }
+    section { break-inside: avoid; }
+    @media print { body { print-color-adjust: exact; -webkit-print-color-adjust: exact; } }
+  </style>
+</head>
+<body>
+  <header><div><h1>יומן עבודה יומי</h1><p class="muted">דף ריק למילוי ידני · עותק נפרד לכל יום עבודה</p></div><span class="brand">Formy</span></header>
+  <section class="grid" aria-label="פרטי הדיווח">
+    <div class="line">תאריך: </div><div class="line">שם העובד / הצוות: </div>
+    <div class="line full">אתר, פרויקט או לקוח: </div>
+    <div class="line">שעת התחלה: </div><div class="line">שעת סיום: </div>
+    <div class="line">הפסקות (דקות): </div><div class="line">סה״כ שעות (חישוב ידני): </div>
+  </section>
+  <section><h2>העבודה שבוצעה</h2><div class="writing"><div></div><div></div><div></div></div></section>
+  <section>
+    <h2>חומרים, ציוד וכלים</h2>
+    <table aria-label="רישום חומרים ידני">
+      <thead><tr><th>פריט / תיאור</th><th class="quantity">כמות ויחידה</th><th>הערה</th></tr></thead>
+      <tbody><tr><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td></tr></tbody>
+    </table>
+  </section>
+  <section><h2>תקלות, עיכובים ומה נותר להמשך</h2><div class="writing"><div></div><div></div><div></div></div></section>
+  <section class="grid">
+    <div class="line">אחראי להמשך טיפול: </div><div class="line">מועד מעקב: </div>
+    <div class="line">שם ממלא הדיווח: </div><div class="line">חתימת ממלא הדיווח (רשות): </div>
+  </section>
+  <footer>
+    <p>חתימת עובד אינה אישור לקוח. בדיקת הלקוח והסתייגויותיו מתועדות בנפרד.</p>
+    <p>רישום ידני: אין חישוב אוטומטי, עדכון מלאי או סנכרון. זה אינו אישור בטיחות או יומן סטטוטורי מאושר.</p>
+    <p>דף מקורי של Formy, חינם וללא הרשמה · <bdi>formy.co.il/templates/work-log-form-template</bdi></p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,2006 @@
+---
+title: Email System
+description: The internal email engine that replaced Make.com — ledger, templates, consent, automations, broadcasts, and the console surface
+---
+
+Every email Formy sends goes through one engine. It renders version-controlled
+templates, records what was sent in a ledger, honours consent and suppression
+before delivery, and runs multi-step journeys off application events. This
+replaced Make.com entirely.
+
+<Note>
+    **Why it moved in-house.** Make.com received a webhook and sent an email.
+    Nothing about that was visible from Formy: no record that a message went
+    out, no way to see a bounce, no unsubscribe that the app itself respected,
+    and no chance to re-check a condition between the trigger firing and the
+    email landing. Every one of those is now a property of the system rather
+    than something you take on trust.
+</Note>
+
+## The pieces
+
+| Piece | What it does | Where it lives |
+| --- | --- | --- |
+| **Ledger** | One row per email, with provider ids, opens, clicks, bounces and complaints | `/admin/emails` |
+| **Templates** | Versioned, localised subject + body, in blocks or raw HTML | `/admin/emails/templates` |
+| **Consent** | Per-category unsubscribe, plus hard suppression | `/admin/emails/suppressions` |
+| **Automations** | Event-triggered journeys with waits and conditions | `/admin/emails/automations` |
+| **Broadcasts** | One-off sends to a filtered audience | `/admin/emails/broadcasts` |
+
+## Categories
+
+Category is the single field that decides whether an email can be declined and
+whether it can be held.
+
+| Category | Can unsubscribe? | Held outside the send window? |
+| --- | --- | --- |
+| `transactional` | No | No |
+| `lifecycle` | Yes | Yes |
+| `marketing` | Yes | Yes |
+| `operational` | No | No |
+
+Transactional mail — password resets, receipts, submission notifications —
+ignores both, because a user who cannot receive a password reset has lost their
+account. Anything sent to persuade rather than to inform is not transactional,
+whatever it is named.
+
+`operational` is operator mail: abuse reports and integrity alerts, never sent
+to a customer.
+
+Run `php artisan email:catalog categories` for the live table; it is derived
+from the services that enforce the behaviour, so it cannot drift.
+
+### In-app support and contact
+
+The shared **Help & contact** panel posts to `/support/contact` without requiring
+authentication, a phone number, or marketing consent. It is available on app,
+marketing, authentication, and error pages, but not on public respondent forms,
+signing links, or inside iframes. Support, billing, sales, feedback, and other
+topics all go to the monitored support inbox for triage. The recipient follows
+`EmailSupport`: a valid `FORMY_EMAIL_SENDER_CONTACT`, then `FORMY_SUPPORT_EMAIL`.
+If neither is valid, the endpoint returns 503 instead of acknowledging a message
+that cannot be routed. Existing sales forms and their routing remain unchanged.
+
+Each message includes a reference in the subject and a Reply-To header for the
+sender. Automatic screen context is optional and contains only a route name,
+not the URL, query strings, form answers, or marketing attribution. Reporting an
+editor error prefills an editable technical report that the sender can review
+and remove sensitive details from before sending. Freeform messages should not
+include passwords, payment details, or other sensitive information. The endpoint
+does not emit marketing conversion events. Attachments can be sent through the
+panel's email or WhatsApp alternatives.
+
+HTTP 202 confirms that mail dispatch returned, **not delivery to the inbox**.
+The normal queue worker and mail transport must be running. Use the email ledger
+and provider delivery events to monitor actual delivery, as for other operational
+mail. There is no promised response time or separate ticket-management system.
+
+The panel preserves a draft in memory across closing and app navigation, and
+clears it on account changes. It does not persist message content in browser
+storage. A failed or unconfirmed send leaves the draft visible with alternatives;
+only a confirmed receipt clears its message. Initial validation failures allow
+editing; uncertain attempts retain an immutable payload and request UUID for
+manual retry for up to 15 minutes.
+
+Support reuses the sales contact replay guard under a separate `support-contact`
+cache namespace. Its fingerprint covers the normalized sender, topic, message,
+and optional screen name, so route navigation and consent changes do not block
+an identical retry. Accepted retries return the original reference without
+another mail dispatch. Conflicts, pending handoffs, and cache/queue failures are
+never presented as successful. The same bounded-replay limitations described
+below apply: this is not durable acceptance or exactly-once delivery.
+`FORMY_SUPPORT_RETRY_ENABLED=false` rejects requests with 503; it never disables
+protection while continuing to send. The public endpoint has separately prefixed
+limits of 5 requests per minute and 20 per hour per client, independent of normal
+page-load API traffic.
+
+### Sales inquiry observations
+
+The public sales contact endpoint sends operational mail to the configured sales
+recipient (or the existing admin fallback). Marketing consent is not required to
+submit an inquiry. The separate browser/server `Lead` conversion requires
+explicit marketing consent and reports `submitted_inquiry`, not qualification.
+Existing consented, hashed contact matching remains subject to the privacy
+policy; hashing is not anonymization. Inquiry text, attachments and raw contact
+fields are not conversion properties. The server event source is limited to the
+current same-origin homepage or pricing page, with a homepage contact fallback;
+it is not a first-touch acquisition report.
+
+Keep the following observations separate:
+
+| Observation | What it establishes |
+| --- | --- |
+| HTTP 202 | Validation succeeded and the mail dispatch returned; the mailable normally runs on a queue. |
+| Email ledger row | Mail reached the sending listener, not necessarily the moment the public request was accepted. |
+| `sent` | The mail transport accepted the message. |
+| `delivered` | A provider event reports delivery to the sales mailbox, not a response from the prospect. |
+| Qualified inquiry or opportunity | Not recorded by this endpoint or the email ledger. |
+| Linked account or payment | Not established by an inquiry, mail delivery or a conversion event. |
+
+The email ledger links `user_id` using the **recipient** address. For sales mail,
+that is the sales operator, not the prospect in Reply-To. Do not join that user
+to customer/payment cohorts or use submitted contact details to identify an
+account. Missing lifecycle or delivery evidence is unknown, not zero.
+
+#### Best-effort request replay
+
+The landing contact form sends an opaque `request_id` UUID with each new inquiry.
+It keeps the submitted body and ID only in the mounted form's memory, disables
+editing while the outcome is uncertain, and reuses them on a manual retry.
+A successful inquiry's "send another inquiry" action starts a new ID. An initial
+validation rejection permits corrections; an ambiguous request does not
+automatically become a new inquiry. The form stops retrying after 15 minutes and
+directs the visitor to the existing contact channels. A change in marketing
+consent stops the retry before transmitting the frozen body, so old advertising
+identifiers are not resent after consent is withdrawn. Marketing consent is
+never required to submit a new operational inquiry. Native fieldsets keep the
+form disabled until hydration, so cold HTML cannot submit contact fields by GET.
+
+`FORMY_SALES_RETRY_ENABLED` defaults to `true`. A keyed request uses the default
+cache's atomic `add` to reserve an immutable claim. The key and payload are
+HMAC-bound using the application key. The payload digest covers normalized
+contact fields, attachment bytes/names/types, acquisition, current source,
+marketing consent and existing Meta cookie inputs. None of these raw inputs are
+stored in the guard. Changing the payload or consent for an existing ID produces
+a conflict, not another contact's response.
+
+The claim and its owner-specific accepted receipt expire at the **original
+900-second deadline**. Neither processing time nor retries extend it. An exact
+accepted replay returns the same HTTP 202 body and event ID without buffering
+attachments or dispatching mail/marketing again. The guard stores only the
+payload HMAC, opaque owner token, expiry, receipt state and existing non-contact
+response metadata. The request ID is not a prospect/account identity and is not
+added to conversion properties or analytics exports.
+
+| Response | Meaning |
+| --- | --- |
+| 409 `sales_retry_pending` | A matching claim exists but acceptance is unconfirmed; `Retry-After: 15` is advisory, not permission to reclaim the claim. |
+| 409 `sales_retry_conflict` | This ID was bound to different input; no replay or new dispatch occurs. |
+| 503 `sales_retry_uncertain` | Handoff may have occurred, but an accepted receipt cannot safely be confirmed or saved. |
+| 503 `sales_retry_unavailable` | The guard is disabled or cannot establish a usable claim; keyed requests do not fall back to unprotected dispatch. |
+| 5xx from a cache/queue exception | The operation failed or its outcome is uncertain; this is never reported as accepted. |
+
+Calls that **omit** `request_id` retain legacy behavior: each POST creates fresh
+mail and a fresh event ID, even when the replay switch is off. A present invalid
+or empty ID returns 422. Existing request-rate limits still apply to retries.
+The shared browser/server event ID reconciles conversion copies; it does not
+make mail delivery idempotent.
+
+This is bounded operational replay, **not durable acceptance or exactly-once
+delivery**. All application nodes need the same central cache with atomic add;
+per-node array/file caches cannot establish a shared guard. Array-cache fixtures
+do not establish real multi-process Redis behavior. Keep these failure windows
+explicit:
+
+1. A crash after claiming but before dispatch leaves unqueued work pending. It is not automatically reclaimed or called accepted.
+2. Partial attachment buffering can fail. Cleanup targets only this attempt's known buffered files before mail dispatch; cleanup failure is reported and crash-orphaned files can remain.
+3. Queue acceptance followed by a lost acknowledgement or failed cache write is indistinguishable from unqueued work without a durable accepted-work receipt.
+4. A lost HTTP response can be replayed only while both the claim and accepted receipt remain available.
+5. Cache eviction/restart, expiry, an application-key change, a reload or another browser ID can permit duplicates. No customer/email/browser-identity deduplication is performed.
+6. Work that outlives its claim may overlap newer work. Owner-specific receipts prevent an old request from overwriting the new receipt, not overlapping external side effects.
+7. A mail worker can send and fail before acknowledgement, then send again on retry, independently of HTTP replay.
+8. A replay receipt establishes no qualification, opportunity or authorized account/payment linkage.
+
+Files possibly handed to the queue are never deleted by retry cleanup. Queue
+retries and provider event deduplication remain separate mechanisms.
+
+Ledger views require authenticated admin access. The configured 400-day ledger
+retention default alone does not establish enforced expiry, nor define retention
+for the inquiry body, mailbox or uploaded files. Do not infer a sales retention
+policy from form-submission retention. A durable inquiry lifecycle requires an
+approved owner, retention/erasure rules and an authorized, audited account-linking
+process before any additional storage or reporting is enabled.
+
+## The send window
+
+Non-transactional mail is held outside 08:00–21:00 Asia/Jerusalem, across
+Shabbat, and across the biblical festivals. Held mail is not dropped — it is
+delivered at the next opening.
+
+```bash
+FORMY_EMAIL_TIMEZONE=Asia/Jerusalem
+FORMY_EMAIL_RESPECT_SHABBAT=true
+FORMY_EMAIL_RESPECT_HOLIDAYS=true
+FORMY_EMAIL_REACTIVE_FRESH_MINUTES=30
+```
+
+### Fresh reactions skip quiet hours
+
+A reactive journey (see [initiation](#what-decides-which-of-those-a-message-is))
+that reaches its send within `FORMY_EMAIL_REACTIVE_FRESH_MINUTES` of enrolment
+is not held by quiet hours. The welcome for somebody who signs up at 21:09
+goes out at 21:09, and "your first response arrived" goes out a few minutes
+after that response. Held until 08:00, both described something the person had
+finished the night before.
+
+- **Quiet hours only.** Shabbat and the festivals still hold fresh mail.
+- **Measured from enrolment, not from now.** A run held past the window does
+  not become fresh again when it is retried at 02:00. It waits for the morning
+  like everything else.
+- **A journey's own quiet hours still apply.** If an operator set custom hours
+  on the journey, those hours win. Inheriting the system window does not count
+  as setting them.
+- **Recovery journeys are excluded.** They are enrolled by reactive triggers
+  but nudge about something that has *not* happened, so they keep the quiet
+  hours.
+- **Proactive mail is unchanged.**
+
+`0` turns the exemption off. The transport backstop judges only proactive mail,
+so it logs nothing for these sends.
+
+### Per-journey quiet hours
+
+The quiet-hours half of the window can be overridden on a single automation,
+from **שעות שקט** in the automation editor. Shabbat and the festivals cannot:
+they are a system-wide rule, not a per-journey preference.
+
+| Setting | Stored as | Meaning |
+| --- | --- | --- |
+| לפי הגדרת המערכת | `null` | Inherits `FORMY_EMAIL_QUIET_START`/`_END`. Changing the global window moves this journey with it. |
+| לשלוח בכל שעה | `{"enabled": false}` | No quiet hours. For mail the recipient is waiting for, not for nudges. |
+| שעות מותאמות | `{"enabled": true, "start": 22, "end": 7}` | This journey's own window, in whole hours, 0–23. |
+
+The opt-out needs its own `enabled` key because a null `start` is
+indistinguishable from an absent one — both would fall back to the global
+window, leaving no way to say "this journey has none".
+
+A window with only a `start` is rejected rather than stored: it would silently
+take its `end` from the global config, which reads in the panel as a setting
+that did not save. A window whose start equals its end is rejected too, since
+it means either "always quiet" or "never quiet" depending on how you read it.
+
+The same three shapes are accepted by `email:automations:import`, so a journey
+exported from one environment keeps its window in the next.
+
+## Templates
+
+A template is a JSON document in `api/database/email-templates/`. Editing it in
+the admin panel is fine; exporting it afterwards is what makes the change
+reviewable.
+
+```json
+{
+  "key": "lifecycle.user-registered",
+  "name": "ברוכים הבאים",
+  "category": "lifecycle",
+  "trigger_key": "user.registered",
+  "body_format": "blocks",
+  "default_locale": "he",
+  "content": {
+    "he": {
+      "subject": "שלום {{ user.first_name }}",
+      "preheader": "ברוכים הבאים",
+      "blocks": [
+        { "type": "heading", "text": "ברוך הבא, {{ user.first_name }}" },
+        { "type": "paragraph", "text": "תודה שנרשמת ל{{ app.name }}." },
+        { "type": "button", "text": "התחלה", "url": "{{ app.url }}" }
+      ]
+    }
+  }
+}
+```
+
+`content` is keyed by locale. `body_format` is `blocks` or `html`; blocks render
+through a shared layout that is already tested against the major clients, and
+raw HTML is the escape hatch for a design that needs one.
+
+Variables are Liquid. An unknown variable renders as an empty string rather than
+raising, which is why `email:render` exists — see below.
+
+Malformed Liquid and unsupported filters can be saved for editing, but cannot
+be published. The editor reports validation problems in Hebrew; editing a live
+template into an invalid state returns it to draft. Saved versions remain
+available in history for comparison and rollback.
+
+Because a missing variable is silent, anything that might be absent belongs in a
+conditional rather than next to a bare label. This is the difference between an
+email that drops a clause and one that reads `סכום: ` with nothing after it:
+
+```liquid
+{% if subscription.amount %} · סכום: {{ subscription.amount }}{% endif %}
+```
+
+Which variables a template may use depends on its trigger; the editor lists them
+and `email:render` fails loudly on one that does not exist. Two worth knowing
+about, because both are pre-formatted for an Israeli reader and must not be
+formatted again in the template:
+
+| Variable | Renders | Notes |
+| --- | --- | --- |
+| `subscription.amount` | `₪49.90`, `$12.50` | Symbol first, decimals only when non-zero. Absent when the billing provider could not be reached — always guard it. |
+| `subscription.valid_until` | `21/03/2026` | `d/m/Y`. The date access ends, not the next billing date — the local schema has no next-billing date, and a variable that silently renders the wrong one is worse than no variable. |
+
+### Importing a template file in the panel
+
+The panel reads templates from the database. Deploying a JSON file therefore
+does not add it to an installation that is already initialized, and production
+has no shell for `email:templates:import`. **ייבוא מ-JSON** on
+`/admin/emails/templates/new` covers that. Paste a template file, or the
+one-item list that `email:templates:export --stdout` prints, and click **מילוי
+הטופס**.
+
+It only fills the form, and only with the editor's own fields: key, name,
+description, category, trigger, format, locale, sender name, Reply-To, the
+advertising label and the content (subject, preheader, blocks or HTML).
+Nothing is stored until **שמירה**, which goes through the same endpoint and
+validation as a template typed by hand and creates a draft. Publishing stays a
+separate step. If the paste is not valid JSON, or is not exactly one template,
+the panel says why and leaves the form as it was. If the form already has
+edits, it asks before replacing them. The button appears only on a new
+template, so it cannot overwrite a saved one.
+
+`is_system` is not imported: a template saved from the panel is an ordinary
+template. To check in production that a saved template still matches its file,
+set the key at the top of `infra/prod-readonly/snippets/email-template-matches-shipped.php`
+and run it with `infra/prod-readonly/run.sh`. It is read-only, and it reports only
+whether the two are identical and which fields differ, never their content.
+
+### Every email ships a plain-text part
+
+Each message goes out as `multipart/alternative`: the HTML you designed, plus a
+`text/plain` alternative carrying the same words. Nothing to author — the text
+is derived from the finished HTML at send time by
+`App\Service\Email\EmailPlainTextRenderer`, so the two halves cannot drift.
+
+The alternative is derived from the *rendered* email rather than from the
+template's blocks on purpose. The unsubscribe link, the advertiser identity and
+the support line are added by the layout, not by any block, so walking the
+blocks would have produced a text part quietly missing the parts that are
+legally required to be there.
+
+What the renderer does with the parts that have no plain-text equivalent:
+
+| In the HTML | In the text |
+| --- | --- |
+| A button | Its label, then its URL on its own line |
+| A link inside a sentence | The sentence, then the URL after the paragraph |
+| An image | Its `alt` text, or nothing when the alt is empty |
+| The masthead logo link | Dropped — an email should not open with a URL |
+| The preheader | Dropped; it is `display:none` and the subject line already carries it |
+| A list | One `•` per item, kept tight |
+
+Links are collected and flushed at the end of their block rather than printed
+where they appear. A bare URL is a strong left-to-right run, and dropping one
+into the middle of a Hebrew sentence drags the punctuation to the wrong end of
+the line.
+
+Sending a text part is not cosmetic. A multipart message scores better with
+spam filters than an HTML-only one, and some recipients — screen readers,
+smartwatches, text-mode clients, and corporate gateways that strip HTML — see
+only this half.
+
+### Per-template advertising label
+
+Open a template in `/admin/emails/templates` and use **הוספת "פרסומת:" בתחילת
+הנושא**, beside the subject, to turn the automatic prefix on or off for that
+template. The control shows the deployment's configured label and appears only
+for advertising mail: the `marketing` category (campaigns, newsletters, promos),
+when `FORMY_EMAIL_ADVERTISING_CATEGORIES` includes it.
+
+Non-advertising mail — `transactional` (receipts, verification, billing),
+`lifecycle` (account and onboarding mail) and `operational` — never carries the
+label. `EmailMessage::ADVERTISING_CATEGORIES` caps the configured list, so
+listing `lifecycle` there has no effect, and a "פרסומת:" typed at the start of a
+non-advertising subject is removed when the email is rendered. Form submission
+notifications and other system mail do not go through templates and are never
+labelled. A one-off migration stripped such a prefix from stored
+non-advertising subjects; marketing subjects were left as authored.
+
+The setting is `advertising_label_enabled`, a boolean that defaults to `true`
+for existing and new templates. `true` follows the existing deployment label and
+category policy; `false` skips the automatic prefix for this template in every
+locale. It does not remove text you typed into the subject yourself.
+
+The editor preview, test emails, automation sends and broadcasts all use the
+same setting. Save before sending a test. Version history, rollback and
+`email:templates:export`/`import` preserve the choice. API callers can send
+`{"advertising_label_enabled": false}` when creating or updating a template;
+omitting the field on update or import preserves the stored value. Unsaved
+preview requests accept the same flag alongside `category`.
+
+<Warning>
+Advertising emails to Israeli recipients may require the word "פרסומת" at the
+start of the subject. Disabling the prefix does not reclassify the email or
+remove consent, unsubscribe, suppression or delivery-window requirements.
+</Warning>
+
+## Automations
+
+An automation is a journey: an event enrols somebody, steps run in order, and
+conditions are re-checked at the moment each step sends.
+
+```json
+{
+  "key": "engagement.form-no-responses",
+  "trigger_event": "form.no_responses",
+  "trigger_filters": { "stage": "day_3" },
+  "exit_events": ["form.first_submission"],
+  "reentry_policy": "after_completion",
+  "steps": [
+    { "position": 1, "type": "wait", "wait_minutes": 4320 },
+    {
+      "position": 2,
+      "type": "send",
+      "template_key": "lifecycle.form-no-responses",
+      "conditions": ["form.still_exists", "form.still_has_no_responses"]
+    }
+  ]
+}
+```
+
+Three fields carry most of the value:
+
+- **`conditions`** are evaluated when the step fires, not when the journey
+  started. A three-day nudge about an empty form checks the form is still empty
+  after those three days. Make.com decided at webhook time and could not
+  reconsider.
+- **`exit_events`** end a journey early. Paying on day 4 cancels the day-7
+  dunning chase that was already scheduled.
+- **`reentry_policy`** — `once`, `after_completion`, or `always` — decides
+  whether somebody can be enrolled again.
+
+An unknown condition fails closed. A step whose check cannot be evaluated does
+not send, because the check was written down precisely to stop some sends.
+
+A condition that stops a send is written to the person's journey with a
+reason, such as `already_notified` or `form_deleted`. An exit event that ends a
+journey early is written as `stage_advanced`. The Communications (דיוור) tab
+can then say why a message never went out.
+
+Two shipped journeys re-check more than "is the form still there":
+
+- **`onboarding.welcome` adapts instead of stopping.** A held welcome reaches
+  somebody who may have built a form since signing up. The template branches
+  on `user.has_forms` and `user.has_email_notification`. It links to their
+  forms rather than "create your first form", and it drops the tips they have
+  already done. A send of that version is recorded as `goal_reached_variant`.
+- **`engagement.first-submission` waits five minutes, then checks.** The wait
+  lets the form's own per-response notification go first.
+  `form.owner_not_already_notified` skips the email (`already_notified`) when
+  an active email notification on the form addressed the owner and delivered
+  after the first response. `form.first_response_still_news` skips it
+  (`superseded_by_responses`) when the run was held and more responses have
+  arrived since. The email itself carries no answers. Its button,
+  **צפייה בתגובות**, opens the form's responses page (`form.submissions_url`),
+  never the public link (`form.url`), which opens a blank copy of the form and
+  reads as an empty response. A second line links to the form's integrations
+  page (`form.integrations_url`), where an email notification sends every new
+  response, answers included, to the owner's inbox.
+
+### Published but never shared
+
+`engagement.form-never-shared` speaks to a form that went live and was never
+opened. `formy:send-form-never-shared-nudges` runs hourly and fires
+`form.never_shared` for a form that:
+
+- is public, and was first published (`publication_observed_at`) between 24
+  hours and 3 days ago;
+- has no views, no view statistics and no submissions, partial ones included;
+- has not passed its `closes_at`;
+- still has its workspace, and an owner who is not blocked.
+
+Views by a signed-in user, such as the owner previewing, are not counted.
+The sweep claims each form in `forms.never_shared_nudge_checked_at` before it
+dispatches. The journey's `reentry_policy` is `once`, so a form gets this email
+at most once. The email (`lifecycle.form-never-shared`) has the public link, a
+WhatsApp button and a link to the form's share page. The WhatsApp button opens
+`https://wa.me/?text=…` with the message and link already filled in. It is
+proactive lifecycle mail, so the contact ceiling, the send window,
+suppressions and unsubscribes all apply. If the email is held, the
+`form.still_never_shared` condition runs again before sending. The email is
+dropped if the form was opened, answered or taken offline in the meantime.
+People in the recovery cohort are claimed and skipped. Recovery's
+`published_no_responses` message already asks them to share the form.
+
+Forms published before the migration that added the marker
+(`2026_10_27_090000`), within four days of it, are claimed by that migration,
+so the reminder only ever goes out about forms published after the deploy.
+When the journey really sends (it is `active`), the sweep also claims the
+form's `no_responses_2d_checked_at`, so its owner is not sent the two-day
+"no responses yet" reminder as well. A form past its `closes_at` is skipped.
+
+The journey ships in `shadow`. On a deployment that has already run
+`email:bootstrap --activate`, import and activate it explicitly:
+
+```bash
+php artisan email:templates:import --path=database/email-templates/lifecycle.form-never-shared.json --activate
+php artisan email:automations:import --path=database/email-automations/engagement.form-never-shared.json
+```
+
+Then promote `engagement.form-never-shared` to `active` in the admin panel.
+
+Template and automation JSON reach an existing deployment only through an
+explicit import. `email:bootstrap` runs once and skips documents that already
+exist. When a fix to a shipped template has to reach production, where there is
+no shell, a migration carries it: migration `2026_10_29_100000` replaces
+`lifecycle.form-first-submission` with its shipped file only when the stored
+copy still equals the content shipped before it. It snapshots the old version
+first. A copy edited in the panel is left alone and logged, for an admin to
+update by hand.
+
+```bash
+php artisan email:templates:import --path=database/email-templates/lifecycle.user-registered.json
+php artisan email:automations:import --path=database/email-automations/engagement.first-submission.json
+```
+
+Form creation and the first completed response produce real lifecycle events.
+Partial responses do not count, and editing or replaying a completed response
+does not emit another first-response milestone. Existing completed responses
+are marked historical during migration, without sending retrospective emails.
+The milestone claim and its runs commit together; transport handoff happens
+only after the producer commits. A worker interruption after commit leaves a
+durable run for the scheduler rather than an event that was consumed without
+being enrolled.
+
+Delivery reloads the current user and owned form. Verification reminders create
+a fresh, 24-hour signed link at delivery, without rotating an existing code or
+storing the signed URL in the run. If the account's address changed, the old run
+fails instead of sending a link for the new address to the old inbox.
+
+Payment-failure and subscription-status webhooks may arrive in either order.
+The first dunning notice waits for both, deduplicates the failed transaction,
+and ignores older status updates after recovery. The notification fallback is
+used only when no active automation matches the immediate failure stage; a
+day-three follow-up alone must not suppress that first notice.
+
+### The onboarding ladders
+
+Two journeys do not speak to an event so much as to an absence, and they are
+the only ones that repeat.
+
+| Journey | Enrols | Touches | Over | Ends early on |
+| --- | --- | --- | --- | --- |
+| `onboarding.verify-nudge` | Signed up, address never confirmed | 3 | 7 days | `user.email_verified`, `user.activated` |
+| `onboarding.no-form-nudge` | Confirmed, never built anything | 5 | 30 days | `form.created`, `user.activated` |
+
+The no-form ladder lands on day 1, 3, 7, 14 and 30. The gaps widen on purpose:
+early messages are close enough to be useful while the intent is fresh, and the
+later ones are far enough apart that somebody who has decided we are not for
+them is not reminded of it weekly. Each message leads somewhere different — the
+AI builder, with three ideas that open it with the description already written;
+the template gallery; the AI builder again, but for turning a form they already
+have on paper, in a PDF or in Word into a digital one; a question about what
+stopped them; and finally a plain note that it is the last one — so a person who
+ignores all five has been offered five different things rather than the same
+thing five times. AI leads because it is the shortest path from an empty account
+to a real form.
+The last message says it is the last. That is the part that keeps this honest:
+if the ladder has not worked by day 30, the answer is an answer.
+
+Verification is **transactional** and the empty-account ladder is
+**lifecycle**. That is not a labelling detail. An unconfirmed address means the
+account does not work, so those three carry no unsubscribe footer and are
+exempt from the ceiling below; the no-form ladder is a marketing conversation,
+carries the footer, and yields to everything.
+
+Every step re-checks `user.still_has_no_forms` or `user.email_still_unverified`
+at the moment it fires. Somebody who acts on day 2 hears nothing on day 3, and
+the exit events end the run outright rather than leaving it to the conditions.
+
+### The contact ceiling
+
+Every journey above reasons about itself. The felt experience of being emailed
+is the sum of all of them plus whatever an operator sent by hand, and a
+thirty-day ladder is alive long enough to collide with all of it. The ceiling
+is the only thing that measures the sum.
+
+| Setting | Default | Meaning |
+| --- | --- | --- |
+| `FORMY_EMAIL_CONTACT_CEILING_ENABLED` | `true` | Whether the ceiling applies at all |
+| `FORMY_EMAIL_CONTACT_COOLDOWN_HOURS` | 24 | Minimum gap between two unsolicited emails |
+| `FORMY_EMAIL_CONTACT_MAX_PER_WEEK` | 3 | Rolling seven-day budget |
+| `FORMY_EMAIL_CONTACT_MAX_PER_MONTH` | 6 | Rolling thirty-day budget |
+
+Windows roll rather than align to the calendar, because a calendar day permits
+two emails eight hours apart on either side of midnight and calls it one a day.
+A limit of `0` switches a window off rather than silencing the person forever.
+
+Three boundaries decide what it governs:
+
+- **Transactional mail is exempt and uncounted.** A password reset or a
+  verification link is the account working. Holding one back to protect a
+  volume budget breaks the product to spare the inbox.
+- **Mail the recipient just earned is exempt and uncounted.** A welcome, a
+  "your form is live", a "you got your first response" answer an action taken
+  seconds earlier. Not counting them is the half that matters: otherwise a
+  person whose form is going well spends their whole budget on
+  congratulations and falls silent afterwards.
+- **It holds automated mail, not human mail.** A broadcast an admin wrote and
+  reviewed is an act of intent; a drip is a standing instruction, and when
+  they collide the standing instruction yields. The broadcast still spends
+  budget, so the drip goes quiet around it.
+
+#### What decides which of those a message is
+
+Not the category, and no longer the journey's trigger. Every send carries an
+`initiation` alongside its category, recorded on the ledger row:
+
+| Initiation | Means | Budget |
+| --- | --- | --- |
+| `requested` | The person asked for this one, now | Exempt, uncounted |
+| `reactive` | An answer to something they just did | Exempt, uncounted |
+| `proactive` | Our idea, on our schedule | Governed |
+
+The two axes are deliberately separate and their defaults point in opposite
+directions. A message with no category mapped defaults to `transactional`, so
+an unmapped password reset is never blocked. A message with no initiation
+mapped defaults to `proactive`, so an unmapped drip is never uncounted. Each
+default fails towards the answer that cannot hurt anybody.
+
+Category still governs the send window, which is why the two cannot be merged:
+"a lifecycle note must not arrive at 3am, a password reset must" holds for
+every lifecycle drip. The one place initiation reaches the window is a reactive
+reply evaluated within minutes of its trigger. It skips quiet hours, because the
+person it answers is awake. It never skips Shabbat or the festivals. See
+[Fresh reactions skip quiet hours](#fresh-reactions-skip-quiet-hours).
+
+#### The transport backstop
+
+Enforcement no longer lives only in the automation engine. `EnforceContactPolicy`
+listens on `MessageSending`, so anything that reaches the mailer is judged —
+including a controller that sends directly and never goes through a journey.
+That is how one account received four of our emails in an hour: three of the
+four were sent by code the automation engine never saw.
+
+| Setting | Default | Meaning |
+| --- | --- | --- |
+| `FORMY_EMAIL_CONTACT_POLICY_MODE` | `log` | `log` records what it would have stopped; `enforce` stops it |
+
+It ships in `log` mode, and in that mode it genuinely changes nothing: it calls
+the policy read-only rather than reserving a slot, because a gate that quietly
+spent somebody's budget would hold back the *next* email — a behaviour change
+in the mode whose whole promise is that there isn't one.
+
+<Warning>
+Any listener on `MessageSending` must return `null` to allow a message, never
+`true`. Laravel dispatches that event with `until()`, so the first non-null
+return halts the chain and every later listener is skipped. `EnforceEmailConsent`
+returned `true` on its allow path for months, which meant the contact policy
+listener was registered, constructed, unit-tested — and never once invoked on a
+real email.
+</Warning>
+
+An operator action is not metered. `ContactPolicy::authorise()` mints a
+single-use receipt for an admin resend, an admin template test, or
+`email:test-send` **without** taking a slot: the budget exists to stop us
+contacting somebody on our own initiative, and a human pressing "resend" is the
+opposite case. Taking a slot would also let an operator action silence a later
+automated email.
+
+A full ceiling **defers** a step, it does not cancel it — the same treatment
+the send window gets, and for the same reason: somebody over budget this week
+has not stopped being stuck, and the later rungs are the ones worth reaching.
+The run is rescheduled to the exact moment the window reopens, computed from
+the messages already sent, so a parked run wakes when there is genuinely room
+instead of probing hourly. Recovery runs record the deferral in the journey so
+`מסלול המיילים` can say why.
+
+### Which email gets the slot
+
+A ceiling on its own has a hole in it. If the day's one slot goes to whichever
+journey happens to be scheduled earliest, a monthly promotion enrolled last
+week can take the slot the past-due notice needed — and then hold it shut for
+the whole cooldown. Adding the ceiling without a ranking would have made the
+most important email in the system the easiest one to crowd out, so the two
+ship together.
+
+Proactive runs coming due in the same tick are ordered by what they unblock for
+the recipient, then by schedule:
+
+| Tier | What it is | Triggers |
+| --- | --- | --- |
+| 1 — blocker | They cannot proceed until they act | `user.email_unverified` |
+| 2 — stage | The step they are actually stuck on | `user.no_form_created`, `form.no_responses`, `form.never_shared` |
+| 3 — education | Useful, not urgent | — |
+| 4 — promotion | Ours to want, not theirs to need | everything else |
+
+Three things this ranking deliberately is not:
+
+- **It is not preemption.** A message already handed to the mailer stays sent.
+  By the time a higher-ranked journey becomes eligible the lower-ranked one has
+  usually already been delivered, so ordering is the only lever that actually
+  changes an outcome.
+- **It does not read the template's category.** Category answers a consent
+  question, and two messages in the same category can be an account blocker and
+  a newsletter. What a message unblocks is a property of *why it fired*, so the
+  trigger is what ranks it.
+- **It does not rank reactive or requested mail.** Neither takes a slot, so
+  neither is ever in the competition. This is why `subscription.past_due` is
+  not in the blocker tier despite obviously being one. Billing events are
+  reactive, and listing a reactive trigger here would be a promise made in a
+  place that cannot keep it — worse, it would read as proof the dunning notice
+  is governed, which is the belief that let it be suppressed to begin with.
+
+An unlisted trigger ranks last, mirroring the rule that an unrecognised trigger
+counts as proactive: precedence is granted on purpose or not at all.
+
+<Warning>
+Losing is normal; losing forever is not. A proactive run still deferred
+`FORMY_EMAIL_CONTACT_MAX_DEFERRAL_DAYS` (default `7`) after it was enrolled
+stops asking and exits with `stale_after_deferral`. Deferral with no end is how
+a nudge about an unfinished draft arrives three weeks after the person finished
+it. The clock runs from enrolment, not from the first deferral, because
+enrolment is when the thing the message is about was true.
+
+Recovery journeys are exempt: they are cohort-bounded and their own gate
+decides when a stage has passed, so a second expiry here would only pre-empt
+it.
+</Warning>
+
+### What a recipient can change themselves
+
+Optional mail renders two human-facing footer links on the front-end host:
+`/email/unsubscribe?...` and `/email/preferences?...`. They carry signatures
+for the Laravel routes at the same root paths, and the Nuxt pages replay the
+signed query to the API from the browser. That keeps people out of raw JSON,
+keeps link-preview scanners from firing the unsubscribe route during SSR, and
+keeps the signature on the URL Laravel actually validates after `/api` is
+stripped by the production proxy.
+
+The page is reachable two ways, and both land on the same endpoint:
+
+| Route | Auth | For |
+| --- | --- | --- |
+| `GET`/`POST email/preferences` | `signed.canonical` | A reader in a mail client, months later, carrying no cookies |
+| `GET`/`POST email/my-preferences` | `auth:api` | The same settings page reached from inside the product |
+
+One URI serves both verbs on the signed route because the signature covers the
+URL, not the method — so the single query string in the footer can load the
+page's state and then save a change. The `/email/preferences` Nuxt route
+redirects to `/settings/notifications` with that query intact because the
+signature is computed over all of it. `signed.canonical` is Laravel's `signed`
+check that also accepts the same query re-escaped on the way (Vue Router writes
+`%40` back as `@`); a changed name, value or order still fails.
+
+The visible unsubscribe footer link also lands on a Nuxt page first. That page
+`POST`s the signed query to `email/unsubscribe` after mount, shows the Hebrew
+confirmation returned by the API, and uses the separate signed
+`resubscribe_url` only as an API call when the reader presses Undo. The
+response also carries a signed `preferences_url`, so "manage email
+preferences" reaches the reader's settings without a sign-in.
+
+A `GET` on `email/unsubscribe` never unsubscribes. It redirects to that page
+with the query passed on unchanged. Anti-spam filters fetch the
+`List-Unsubscribe` address by themselves (RFC 8058 §1), and a `GET` that acted
+took readers off our mail whenever a scanner looked at a message.
+
+The RFC 8058 one-click header points at `/api/email/unsubscribe?...` so Gmail
+and Outlook POST to the API origin path. Nginx strips `/api` before Laravel
+validates the absolute signature, so the signed URL stays valid. A mail
+client's POST carries `List-Unsubscribe=One-Click` and gets an empty `204`; the
+landing page's POST gets the JSON. Mail sent before 2026-09-29 carries the
+page's own address in the header instead; a Nitro route
+(`client/server/routes/email/unsubscribe.post.js`) forwards those POSTs to the
+API, so the native control works on older mail too.
+
+Coded Laravel mail in an optional category (the trial and gift emails, the
+missing-files alert) carries the same footer link and header pair, added by
+`OpenFormMail` for a single recipient. Transactional mail carries neither.
+
+The signed pages are credential routes for privacy purposes: a URL with a
+`signature=` query loads no ad pixel, tag manager, chat widget or product
+analytics, because those copy the page URL, address and signature included.
+
+The signed route is the only one that reads `?email=`. The session route
+deliberately does not: it isn't signed, so trusting a query parameter there
+would let any logged-in person read and rewrite anybody else's settings.
+
+The page offers two topics — tips and guidance, news and offers — plus one
+"stop everything optional" control kept in its own section at the bottom, away
+from the per-topic switches. Transactional mail is shown as a sentence with a
+lock, not as a disabled toggle: a disabled control says "you may do this, but
+not yet" and sends the reader hunting for whatever unlocks it.
+
+Two states are reported separately because only one of them is reversible from
+the page. `stopped_all` is the reader's own unsubscribe, and the Resume button
+lifts it while leaving their earlier per-topic choices intact. `blocked` is a
+bounce, a complaint, or an operator's row — nothing the page can undo, so it
+says so rather than showing two cheerful switches to an address we are not
+delivering to.
+
+### What the account-blocker path looks like now
+
+Verification used to be nudged on a clock: `formy:send-activation-webhooks`
+fired a second "verify your address" one hour after the verification mail
+itself. That branch is gone.
+
+The argument against it is that it cannot work. To read the reminder you have
+to open the inbox, and if you had opened the inbox you would have found the
+link sitting there from an hour earlier — so the only case it could help is the
+first mail not arriving, and a second mail from the same sender to the same
+inbox is the worst available remedy for that. It was also, in practice, one of
+the four messages a single new account received inside an hour.
+
+What replaces it is the surface the person is actually looking at:
+
+| Where | When | What it offers |
+| --- | --- | --- |
+| Publish gate | They try to publish (editor or form page) | A six-digit code mailed as the dialog opens and typed in place; the form publishes as soon as it is accepted. The draft is saved first. A code verification is recorded as `verification_succeeded`, source `publish_gate`, metadata `method: code` |
+| Dashboard banner | Persistently, while unverified | The address we are mailing, a resend, and a way to change it |
+| Recovery journey | Proactively, for people who never come back | One reminder, presence-checked and counted |
+| 1d sweep | ~24h later, if still unverified | The same reminder, as a backstop |
+
+The last row is there because the row above it is conditional. Recovery ships
+disabled, and a reminder that only exists once an operator turns something on
+is not a backstop — with recovery off, removing the hourly nudge would have
+meant an account that never opened the first mail is never written to again,
+while being permanently unable to publish. So the one-day window sends it
+instead. A day is far enough to be a second attempt rather than an echo, and a
+day of being blocked from publishing is the evidence the first mail did not
+land.
+
+That check runs before the window's other branch and returns immediately after
+it, which is not tidiness. `user.activated` is an exit event on the
+verification journeys, so announcing both in one pass would close the journey
+about confirming the address in the same tick that opened it — the exact
+failure described below, reintroduced from the other side.
+
+The banner prints the address. That is the point of it: the commonest reason
+somebody never verifies is a typo they cannot see, and a resend button on its
+own will cheerfully mail a stranger forever. Changing the address is offered
+next to the resend but deliberately subordinate to it, because resending is the
+right answer far more often, and the change path re-authenticates before it
+moves anything.
+
+Both remaining windows in the legacy sweep now also defer while somebody is at
+the keyboard, and leave the window unclaimed when they do, so being busy delays
+a nudge instead of cancelling it. The lookback bounds turn that into a bounded
+wait: somebody who is busy every time we look never needed the nudge.
+
+### One journey per person, not three
+
+The 1h window handed over to recovery for the cohort it owns; the 1d window did
+not, which left the two systems both talking to the same people for their first
+fourteen days. Now both hand over, so for every account registered since
+recovery was switched on the legacy sweep decides nothing at all. It drains the
+pre-cohort population and stops. Nothing is retired out from under anybody:
+runs already open finish normally, and accounts outside the cohort keep exactly
+the behaviour they have today.
+
+The overlap was not only duplication. `formy:send-activation-webhooks` is the
+only thing in the product that announces `user.activated`, and what that event
+means is "the 1d sweep found a form on this account" — not activation in the
+sense used everywhere else, which is a published form that has received a
+genuine response. Four journeys list it as a reason to exit, written against
+the second meaning and fired with the first.
+
+The verification journeys paid for it. Creating a draft is enough to trip the
+event, and publishing is gated on a verified address, so somebody who built
+something on their first day and had not yet confirmed their address lost the
+journey about confirming it on their second — for having done the thing they
+were still blocked from finishing.
+
+<Note>
+Only **user-scoped** journeys were ever reachable by that exit. `applyExits()`
+matches a run's subject, and this event carries a `User`, so form-scoped
+journeys such as `recovery.first-response` were never closed by it despite
+listing it. Worth knowing before anybody "corrects" the event to carry a form.
+</Note>
+
+Recovery says something more useful here in any case. The 1d window
+congratulates on a schedule; recovery checks whether the form is a draft or
+published-with-no-responses and offers the step that matches. A fixed-schedule
+celebration is exactly the kind of mail that should lose to a state-aware one.
+
+### Reaching people who signed up before all this
+
+`formy:send-activation-webhooks` only considers accounts registered in the last
+two days, deliberately, so that a scheduler outage can never become a
+retroactive flood of stale onboarding mail. The consequence is that everybody
+who registered before the ladders existed is permanently unreachable by the
+automatic path — including the accounts that most need reaching.
+
+Reaching them is a decision, not a side effect, so it is a command rather than
+a window that quietly moves:
+
+```bash
+# Report only. Shows exactly who the committing run would enrol.
+php artisan formy:email:backfill-onboarding
+
+# Enrol a throttled batch, newest registrations first.
+php artisan formy:email:backfill-onboarding --cohort=unverified --limit=25 --commit
+```
+
+| Option | Default | Meaning |
+| --- | --- | --- |
+| `--cohort` | `all` | `unverified`, `no-forms`, or `all` |
+| `--limit` | 50 | How many people this run may enrol |
+| `--registered-within-days` | 365 | Ignore accounts older than this |
+| `--commit` | off | Without it the command only reports |
+
+Run a small batch a day rather than one sweep. A backlog delivered slowly is
+indistinguishable from normal volume to a mailbox provider; the same backlog
+delivered at once is what a spam filter is for.
+
+Newest registrations go first, because somebody who signed up last week has a
+live memory of doing so and somebody who signed up a year ago is likelier to
+read the same message as mail they never asked for — and to say so to their
+provider.
+
+Somebody who is both unverified and form-less belongs to the verification
+cohort only. They cannot usefully build a form while their account is unusable.
+
+The command enrols; it never sends. The ladder's own conditions are re-checked
+before each message, the send window still applies, and the ceiling still holds
+anybody who is already hearing from us. It refuses outright if any template the
+ladder sends is not active — an import lands new templates as drafts, and the
+engine fails a run that reaches a draft, so the alternative is a hundred dead
+runs and a journey nobody trusts afterwards:
+
+```bash
+php artisan email:templates:import --activate
+```
+
+### Shadow mode
+
+Imported automations arrive as `shadow`: they enrol, they record what they would
+have sent, and they send nothing. Compare a week of shadow runs against the
+ledger before promoting one to `active` in the admin panel.
+
+The run remembers whether it enrolled in shadow. Promoting the automation does
+not turn a simulation already waiting on a step into a live send; only new
+enrolments use the new mode.
+
+The first upgrade cannot recover an enrollment mode the old schema never
+stored. Legacy runs with shadow history or no confirmed send are therefore
+treated as simulations, including runs belonging to paused journeys. A
+confirmed live run without shadow history keeps its live mode.
+
+### Approved full rollout
+
+For an explicitly approved activation of all ten shipped journeys:
+
+```bash
+php artisan email:bootstrap --status
+php artisan email:bootstrap --activate
+```
+
+Configure `FORMY_EMAIL_SENDER_NAME`, `FORMY_EMAIL_SENDER_ADDRESS` and
+`FORMY_EMAIL_SENDER_CONTACT` first. The address is a postal address: use a
+business street address or a P.O. box, not an email address. The contact must
+be a monitored email inbox.
+
+The bootstrap installs missing definitions, validates the current templates,
+and promotes eligible shipped journeys in one database transaction. Existing
+content and step IDs stay intact. Paused, customized or deleted journeys and
+archived/deleted templates are preserved and reported rather than overwritten.
+If a missing dependency prevents import, the activation fails and rolls back.
+Pending shadow runs are closed with `activation_without_replay`. It does not
+replay historical events, reset sweep markers, retry failed runs, or send draft
+campaigns. Normal scheduled eligibility checks continue to operate.
+
+A database activation record makes later calls a no-op, including after a
+cache clear or when two API replicas start together. Future admin edits and
+pauses therefore survive deploys. A new journey added to source later still
+needs an explicit import and activation; bootstrap is not a recurring sync.
+
+On the managed deployment, set these **GitHub Actions repository variables**:
+
+| Variable | Value |
+| --- | --- |
+| `FORMY_EMAIL_SENDER_NAME` | Public advertiser name |
+| `FORMY_EMAIL_SENDER_ADDRESS` | Public postal address |
+| `FORMY_EMAIL_SENDER_CONTACT` | Monitored support inbox |
+| `FORMY_EMAIL_BOOTSTRAP_ENABLED` | `true` |
+| `FORMY_EMAIL_AUTOMATIONS_ENABLED` | `true` |
+| `FORMY_EMAIL_BROADCASTS_ENABLED` | `true` |
+| `FORMY_EMAIL_ADVERTISING_CATEGORIES` | `marketing` (other categories are ignored) |
+
+The production workflow passes these through Terraform to every Laravel task.
+API startup applies migrations; workers and the scheduler wait until no
+migrations remain pending. Each then runs the locked bootstrap when enabled.
+An unsuccessful initialization prevents that task from starting. Keep the address in
+deployment configuration rather than committing it to the public source archive.
+Setting variables or pushing code alone does not establish activation: inspect
+`email:bootstrap --status` on the deployed version.
+
+The PostgreSQL CI job also exercises startup and email reporting with a populated
+ledger. This catches database-specific aggregate failures that an empty ledger or
+the SQLite test suite can miss, without disabling the deliverability guard.
+
+The PostgreSQL CI job runs the email and email-admin suites, including bootstrap
+against existing delivery rows, repeated provider feedback, and audience previews.
+Its disposable database is separate from production;
+`scripts/test-email-postgres.sh` runs destructive database tests and must only
+be used with a disposable local PostgreSQL instance.
+The runner explicitly pins PostgreSQL, requires the database name
+`formy_email_test` on a loopback host, and preserves the normal SQLite-only
+test default and rejection of production database connections.
+
+## Reaching one person who is stuck
+
+Most journeys speak to whoever matches a rule. Recovery is the opposite: it is
+built around one person and the single thing standing between them and a form
+that works. Three situations account for nearly everyone who signs up and then
+stops.
+
+| Stage | What is true | What we say |
+| --- | --- | --- |
+| `unverified` | Signed up, never confirmed the address | Confirm and carry on |
+| `no_form` | Confirmed, no form yet | Start the first one |
+| `draft_form` | A form exists but was never published | Finish and publish it |
+| `published_no_responses` | Published, nobody has answered | Share it, here is how |
+
+A person is in exactly one stage. Verification outranks everything — somebody
+who built a form but never confirmed their address is asked to confirm, because
+nothing else we send them will arrive. The empty-account clock runs from
+**verification**, not signup, so the two messages never overlap. Somebody who
+arrives already verified through Google starts that clock immediately.
+Reaching `activated` — one completed response on one of their own forms —
+ends recovery permanently.
+
+### Timing
+
+Defaults, all overridable:
+
+| Setting | Default | Measured from |
+| --- | --- | --- |
+| `FORMY_EMAIL_RECOVERY_VERIFY_DELAY` | 5 minutes | Signup |
+| `FORMY_EMAIL_RECOVERY_FORM_DELAY` | 3 minutes | Email verification |
+| `FORMY_EMAIL_RECOVERY_DRAFT_DELAY` | 24 hours | Last edit to the draft |
+| `FORMY_EMAIL_RECOVERY_RESPONSES_DELAY` | 48 hours | Publication |
+| `FORMY_EMAIL_RECOVERY_WINDOW_DAYS` | 14 days | Signup — after this, nothing |
+
+The first two are short on purpose: somebody who abandons a signup does so in
+the first few minutes, and an hour later they have forgotten us. The delay is
+only a floor. A due message still has to pass the gate below, so in practice a
+person who is mid-session hears from us once they stop, not while they are
+typing. Values are clamped on read — a delay under five minutes becomes five —
+so a mistaken zero cannot produce an email that arrives during signup.
+
+### How much mail one person can get
+
+| Ceiling | Default | Meaning |
+| --- | --- | --- |
+| `FORMY_EMAIL_RECOVERY_PER_PURPOSE` | 2 | Messages per stage, ever |
+| `FORMY_EMAIL_RECOVERY_MAX_PER_DAY` | 1 | Recovery emails per day, all stages |
+| `FORMY_EMAIL_RECOVERY_MAX_PER_WEEK` | 3 | Recovery emails per week, all stages |
+| `FORMY_EMAIL_RECOVERY_MANUAL_HOLD_HOURS` | 24 | Quiet period after a human writes |
+| `FORMY_EMAIL_RECOVERY_VERIFY_RESEND_GRACE` | 30 min | Quiet period after they request a link |
+
+Two messages per stage is the whole budget. Someone who stays stuck the entire
+way can receive at most six recovery emails in their lifetime — the budget is
+per *purpose*, and the two form stages below share one — spread over at most
+fourteen days, never more than one a day. Manual and automatic sends spend the
+**same** budget, so an admin writing by hand is not extra mail on top of the
+sequence — it replaces the next message in that stage. Every other recovery
+email then waits a day.
+
+`draft_form` and `published_no_responses` share one budget. Publishing a form
+mid-sequence changes what we say, not how many more times we may say it.
+
+### Seeing what somebody has received
+
+`/admin/users` carries a **דיוור** column: how many emails that account has
+been sent, and how many of those were opened. Both are all-time and both count
+only mail that reached a transport, so a message the consent gate blocked is
+not counted as something we sent. Clicking the figure opens the person's email
+panel in the detail modal — the same ledger rows the log would show, newest
+first, each linking to the message itself.
+
+Opens are reported as opens and never as *read*. Apple's Mail Privacy
+Protection fetches tracking images for recipients who never looked, which
+inflates the figure by an amount nobody can measure, and a recipient who blocks
+images reads without ever registering one. The column is there to answer "have
+we already written to this person, and how much" before you write again — a
+question it answers exactly. It is not there to score how interested they are,
+and a zero is not evidence of disinterest.
+
+### Sending one by hand
+
+From `/admin/users`, the row menu on any person offers **שליחת מייל**. The
+dialog names the message they are actually next in line for, shows the rendered
+subject and body, and explains anything preventing a send rather than simply
+disabling the button. Blocked reasons include an unavailable template, a person
+who has unsubscribed, an account that should not be contacted at all, a
+form-shaped template with no form selected, and a form belonging to somebody
+else.
+
+Three things the dialog will not do. It will not preview a live verification
+link — the preview shows a placeholder, and a real single-use token is minted
+only when the message is actually sent. It will not offer a subscription
+template, because there is no way to fill in an amount or a renewal date here
+that is both truthful and available. And it will not send twice: the dialog
+mints a request key when it opens, so a double-click, a retried request or a
+refreshed tab produces the first send's result, not a second email.
+
+Two admins writing to the same person at the same time each get their own
+message from the budget rather than the same one twice. A send that collides
+with one already in flight is refused and says so.
+
+### Why an email was not sent
+
+Recovery answers that question, which is most of why it exists. Open **מסלול
+המיילים** from the same row menu, or open it directly at
+`/admin/emails?user_id=<id>&view=journey`. It shows what has happened to the
+account, every decision taken about it, and every message that actually went
+out, in one order.
+
+The timeline is not limited to recovery. Every journey that gets held by the
+cross-journey ceiling is recorded there, whether or not recovery is involved,
+and so is every message the ceiling eventually caused us to cancel outright.
+Without that, an operator asked why somebody got four emails on Tuesday and
+none on Wednesday would find a full Tuesday and a blank Wednesday — and a
+blank is indistinguishable from a bug. Each hold names the trigger and the
+template that lost, so an arbitration loss reads differently from a closed
+send window. A journey outside recovery has no purpose or stage, and the row
+says so rather than inventing one.
+
+A decision is one of four things. **Postponed** — due, but not now, and it
+will be reconsidered. **Skipped** — this particular message will not be sent,
+but the person stays in recovery. **Stopped** — recovery is over for them.
+**Needs a look** — the outcome is genuinely unknown and no rule can settle it,
+so the row is marked for a human rather than filed away. Common reasons:
+
+| Reason | Kind | Meaning |
+| --- | --- | --- |
+| `not_due` | Postponed | The delay has not elapsed |
+| `user_active` | Postponed | They are using Formy right now |
+| `send_window` | Postponed | Night, Shabbat or a holiday |
+| `manual_hold` | Postponed | A human wrote to them recently |
+| `contact_limit` | Skipped | Recovery's own daily or weekly ceiling reached |
+| `replaced_by_manual` | Skipped | An admin sent this stage's message instead |
+| `already_in_flight` | Skipped | Another send holds the slot |
+| `stage_advanced` | Stopped | They moved on before we sent |
+| `stage_complete` | Stopped | Someone answered their form |
+| `allowance_exhausted` | Stopped | Both messages for the stage are spent |
+| `window_expired` | Stopped | Past the onboarding window |
+| `stale_after_deferral` | Stopped | Outranked every day for longer than the message stayed true, so it was cancelled |
+| `already_notified` | Stopped | The form's own email notification already told the owner about the first response |
+| `superseded_by_responses` | Stopped | Held, and more responses arrived meanwhile, so "your first response" was no longer news |
+| `user_paused` | Stopped | Recovery paused for this person |
+| `outside_cohort` | Stopped | Registered before the cutover |
+
+The rest appear rarely, and each means something specific:
+
+| Reason | Kind | Meaning |
+| --- | --- | --- |
+| `presence_unknown` | Postponed | We cannot tell whether they are mid-session |
+| `deliverability_paused` | Skipped | The reputation circuit breaker is open |
+| `recent_verification_resend` | Postponed | They asked for a verification link themselves |
+| `global_contact_ceiling` | Postponed | The cross-journey ceiling is full; reopens exactly when it clears |
+| `recovery_disabled` | Stopped | Recovery is switched off entirely |
+| `consent_blocked` | Stopped | Unsubscribed or suppressed |
+| `account_ineligible` | Stopped | Deleted, blocked, or otherwise not to be written to |
+| `form_unavailable` | Skipped | The form the message is about is gone |
+| `form_deleted` | Stopped | A journey's form was deleted before its step sent |
+| `condition_failed` | Stopped | A step condition no longer held, and no more specific reason applies |
+| `goal_reached_variant` | Sent | They had already reached the journey's goal, so the adapted version went out |
+| `template_unavailable` | Skipped | The template was archived or deactivated |
+| `context_missing` | Skipped | A merge tag could not be filled truthfully |
+| `handoff_uncertain` | Needs a look | The mailer accepted it but confirmed nothing |
+| `delivery_failed` | Skipped | The provider refused it |
+
+`handoff_uncertain` is the one worth understanding. The slot stays claimed
+rather than being handed back, because the alternative — assuming nothing was
+sent — risks a second copy of an email the person may already have. An
+uncertain send is reconciled later, not retried blindly. It is the only verdict
+the journey draws in amber, and it is never folded away behind the waits
+toggle: it is the one row on the page that is asking someone to decide.
+
+Routine postponements — `not_due`, `user_active`, `presence_unknown`,
+`send_window` — fold behind a toggle, because a person evaluated every ten
+minutes for two days generates a great deal of "not yet" and it buries
+everything worth reading. They are never discarded, and the same reason as a
+skip or a stop is never quiet. Repeated identical decisions collapse into one
+row with a count and a last-seen time.
+
+An empty timeline is never left ambiguous. It says which of these it is:
+recovery is off, the person predates the cohort, their recovery is paused, they
+have already finished the stage, or they are eligible and their first message
+has not come due yet.
+
+Reading a journey never writes to it. The panel and the send dialog both use a
+preview path that records nothing, so opening a person's history cannot change
+what they receive.
+
+<Warning>
+Presence is inferred from recorded activity, not a live signal. A person who
+left the tab open looks active; one working in another window may not. It
+delays a message; it never sends one.
+</Warning>
+
+### Pausing one person
+
+An admin can pause proactive recovery mail for a single person without touching
+anybody else and without affecting essential mail. Password resets, verification
+they requested themselves, and anything else transactional continue to arrive.
+A pause stops the automatic sequence only. An admin can still write to a paused
+person deliberately from the dialog — the pause is about what happens without a
+human deciding.
+
+### Turning it on
+
+Recovery ships **off**, held by three independent locks: its journeys import
+paused, `FORMY_EMAIL_RECOVERY_ENABLED` defaults to false, and no cohort line
+exists. No deploy, import, bootstrap or restart turns any of it on.
+
+```bash
+php artisan formy:email:recovery              # report only
+php artisan formy:email:recovery --activate
+php artisan formy:email:recovery --disable
+```
+
+The report is the interesting one: it names each recovery journey and its
+state, each overlapping legacy journey, whether a cohort line exists, and what
+activating would change. Run it before and after.
+
+Activation writes today's timestamp as the cohort line and applies only to
+people who register **after** it. This is deliberate. Every existing account
+would otherwise become eligible at once, and thousands of people who signed up
+months ago would receive a message about a form they abandoned and no longer
+remember. The line is written once and never moves backward, so re-running
+`--activate` cannot retroactively widen the audience.
+
+`--disable` stops enrolment and pauses the journeys but leaves the cohort line
+and the whole history intact, so re-enabling resumes rather than restarts.
+
+Three older journeys overlap recovery: `onboarding.verify-nudge`,
+`onboarding.no-form-nudge` and `engagement.form-no-responses`. They keep
+running — they still serve everyone outside the cohort — and recovery claims
+each migrated account so nobody receives both.
+
+### Keeping it honest
+
+```bash
+php artisan formy:email:reconcile-recovery --limit=200
+```
+
+Runs on the schedule. It enrols people who became stuck without emitting an
+event, moves anybody whose situation changed to the right stage, and reclaims
+slots held by a send that never came home. A claim whose sender died is
+released; a fresh one is left alone. Safe to run repeatedly.
+
+## Measuring whether a journey works
+
+A send count is not an answer. `goal_event` names the thing the journey exists
+to cause, and `goal_window_hours` says how long it has to happen in:
+
+```json
+{
+  "key": "engagement.form-no-responses",
+  "trigger_event": "form.no_responses",
+  "goal_event": "form.first_submission",
+  "goal_window_hours": 168
+}
+```
+
+A goal must be an event the bus already emits — the same list as triggers — so
+the importer rejects one that could never be observed. Leave it out and the
+journey is measured on sends alone.
+
+Attribution follows four deliberately narrow rules:
+
+1. **The goal is declared in advance.** Nothing is attributed retroactively.
+2. **The run must have actually sent something.** A run enrolled but skipped by
+   a condition, a suppression or the send window is never credited. This is the
+   control-group rule: without it, "conversion rate" would only measure how
+   often the goal happens anyway.
+3. **The goal must land inside the window**, measured from the *last* email the
+   journey sent, not from enrolment.
+4. **A run converts once.** A customer who submits five forms converts one run.
+
+Credit is stamped on both the run and the specific email that preceded it, so
+the funnel can name the step that worked rather than only the journey.
+Form milestones use their recorded occurrence time and owner, not the time a
+queued listener happened to run. Mail sent after that milestone cannot receive
+credit for it.
+
+### Reading the funnel
+
+`GET /admin/email-automations/{uuid}` returns `meta.funnel` per step
+and `meta.conversion` for the journey. Reach is cumulative, so the drop between
+two rows is what a step turned away.
+
+| Column | Means |
+| --- | --- |
+| `reached` | Runs that got to this step |
+| `sent` | Emails actually sent here (`null` for wait and condition steps) |
+| `not_sent` | **`reached − sent`** — everyone this step reached and chose not to email |
+| `stopped_here` | Runs that exited or failed while sitting on this step |
+| `open_rate` / `click_rate` | Of what was *sent*, not of what was reached |
+| `converted` | Emails from this step credited with the goal |
+
+`not_sent` is the most diagnostic number in the report and nothing else in the
+panel surfaces it. A step with high reach and near-zero sends is a condition
+that never passes — the failure mode that hides longest, because the journey
+looks busy and the ledger stays empty.
+
+Every rate is `null`, never `0`, when the denominator is zero. A journey that
+has not run yet has no conversion rate, and rendering it as 0% invites somebody
+to "fix" a journey that is merely new.
+
+### The number attribution cannot give you
+
+Everything above measures attribution: of the people who received this, how
+many did the thing. That is a useful diagnostic and a bad answer to "is the
+journey working", because the people most likely to activate are also the
+people most likely to read their mail. A journey that sent nothing at all
+would still show a conversion rate.
+
+Opens are worse. Apple's Mail Privacy Protection fetches remote images whether
+or not anybody looked, so an open is evidence that a proxy exists. Never build
+a trigger on one — "didn't open, so resend" is not a statement about the
+recipient.
+
+The holdout is the one measurement without that confound. Switch it on and a
+randomly chosen share of workspaces receive **none of the optional onboarding
+mail**, while their essential mail — verification, password resets, billing
+failures, responses to their own forms — is byte-identical to everybody
+else's. Compare activation across all assigned accounts and the difference is
+caused by the journey, because nothing else differs.
+
+```bash
+FORMY_EMAIL_HOLDOUT_ENABLED=true
+FORMY_EMAIL_HOLDOUT_KEY=onboarding-2026
+FORMY_EMAIL_HOLDOUT_FRACTION=0.1
+```
+
+Off by default, deliberately: a switch that stops onboarding mail for a share
+of real signups should be thrown by somebody who has decided to run an
+experiment and knows when it ends.
+
+Four properties worth knowing before you use it:
+
+- **Randomised by workspace, not by user.** Teammates share forms, share the
+  outcome, and talk to each other. Splitting two colleagues across arms
+  contaminates both.
+- **Assigned once, at enrolment, and stored.** Changing `FRACTION` mid-flight
+  moves nobody. A hash recomputed against a new percentage would silently swap
+  a share of accounts between arms, carrying their accrued outcomes with them,
+  and report a difference nobody caused. Change `KEY` to start a genuinely
+  fresh draw.
+- **Capped at 50% in code.** Above that it is not an experiment.
+- **Nothing is lost.** A withheld message is still recorded, as an
+  `EmailMessage` with status `shadow` and `metadata.shadow_reason` of
+  `holdout`, so you can see exactly what the holdout arm would have received.
+  A journey an operator is merely trialling records `automation_shadow`
+  instead — the two must not be counted together.
+
+Accounts with no workspace are left out of the experiment entirely rather than
+assigned to a default arm, and still receive their mail. Size the fraction from
+real signup volume and the baseline activation rate; a round number picked for
+tidiness will either never reach significance or cost customers more than the
+answer is worth.
+
+`EmailConversionTracker` stays exactly as it is. Keep reading it as a
+diagnostic; do not report it as incremental revenue.
+
+### Reading the result
+
+```bash
+php artisan formy:email:holdout-report
+php artisan formy:email:holdout-report --json --key=onboarding-2026
+```
+
+Activation is a **published** form within 7 days of assignment, not a draft.
+`user.activated` fires when somebody creates one, which makes a fine automation
+trigger and a poor definition of success: a form nobody can answer has not done
+the job Formy exists to do. Paid conversion is a subscription within 30 days.
+Both are measured from assignment rather than registration, because the journey
+cannot have caused something that had already happened.
+
+The report refuses to be more confident than the data allows:
+
+- Rates are `null`, never `0`, when nothing was measured.
+- A lift below 100 accounts per arm is printed and explicitly **not** called a
+  result.
+- Above that floor it carries a two-proportion z-test at 95%, so a difference
+  that is consistent with chance says so.
+- Revenue per assigned account reports itself as **unavailable**. Subscription
+  prices are held at Paddle, not locally, and a plausible invented number is
+  the exact failure this whole section exists to avoid.
+
+**The guardrails are release-blocking.** The command exits non-zero when the
+complaint or unsubscribe rate on the treatment arm goes over the line:
+
+| Variable | Default | Means |
+| --- | --- | --- |
+| `FORMY_EMAIL_HOLDOUT_MAX_COMPLAINT_RATE` | `0.08` | Percent of sent optional mail marked as spam |
+| `FORMY_EMAIL_HOLDOUT_MAX_UNSUBSCRIBE_RATE` | `0.5` | Percent opting out since the experiment began |
+
+Complaints are held well under the 0.1% Google and Yahoo treat as the line
+between a sender and a problem. Unsubscribes are allowed to run higher, because
+an unsubscribe is a working opt-out doing its job rather than a reputation
+event — but a programme people are fleeing is still a programme to stop.
+
+A guardrail with no data reports `breached: null` — **unchecked**, not passed.
+Treating it as a pass would let a release through on a measurement nobody made.
+Rates are measured on the treatment arm only: a holdout account contributes
+nothing to the denominator, since its messages were never sent, but can still
+contribute to the numerator, and counting it would inflate the rate in the
+direction that stops a journey doing no harm.
+
+Run it on a schedule and wire the non-zero exit to whatever already wakes
+somebody up. `--ignore-guardrails` exists for the case where a human has looked
+and decided; it says so in the output rather than passing silently.
+
+## The panel
+
+`/admin/emails` is six screens sharing one navigation row: the send log,
+templates, journeys, campaigns, saved audiences and suppressions.
+
+**Editing safely.** Template, journey, campaign and audience editors keep an
+independent draft. Background refreshes update monitoring data without replacing
+unsaved edits, and leaving an edited page asks for confirmation. Save before
+testing, activating or scheduling: these actions use the stored version, not
+the unsaved text on screen. Pausing or stopping a campaign remains available.
+An audience preview is cleared as soon as its filter or saved audience changes;
+a late response for the previous audience cannot replace the current count.
+Saving campaign metadata in the panel preserves additional context supplied
+through the API. An explicit API `context` value still replaces or clears it.
+
+List and message-history timestamps use `Asia/Jerusalem`, like the rest of the
+admin console. The campaign schedule input uses the device's local time and
+submits an absolute timestamp; the dispatcher still respects the permitted
+sending window. On narrow screens, list metadata sits below the name rather
+than squeezing it underneath status badges.
+
+**Template preview.** Preview HTML stays in an opaque, script-disabled iframe.
+The light/dark control simulates the email's color-scheme CSS conditions while
+preserving its responsive media conditions. This is a browser preview, not a
+guarantee of identical rendering in every mail client.
+
+**Send log.** Every message, with the provider's timeline for each one. A row
+links back to the journey, campaign or template that produced it, so "why did
+this person get this" is a click rather than an investigation.
+
+Any templated message that was actually sent can be **sent again** from the
+drawer. A resend creates a *new* message rather than reviving the old row —
+the original keeps the delivery history that motivated the resend. It refuses,
+with the reason on screen, when the template is gone or inactive, when the
+recipient has since opted out, when the message never sent in the first place,
+when the per-message cap (`FORMY_EMAIL_MAX_RESENDS`, 3) is reached, and when
+the variables the original rendered are no longer resolvable — a resend that
+would arrive reading "your invoice for  is overdue" is worse than no resend.
+
+**Journeys.** A shipped journey that has been edited in the panel is badged as
+such, because the next `email:automations:import` would otherwise revert it
+without saying so. The badge comes with a **restore shipped version** action,
+and the importer skips customised journeys unless given `--force`.
+
+The ten most recent runs refresh automatically while the page is visible.
+Known stop and failure reasons are explained in Hebrew, with unrecognized
+diagnostic text preserved. A failed history request shows a retry action, not
+an empty-history message.
+
+Each journey also reports its own health: a send step pointing at a missing,
+draft or archived template is named before anybody is enrolled, and a failed
+run can be retried from the step it died on rather than from the beginning.
+
+Step definitions cannot change while active or retryable failed runs exist:
+pausing does not end those runs. Let them finish, retry failures, or create a new
+journey instead. Metadata and unchanged steps can still be saved. Forced imports
+and restoring a shipped definition respect the same protection.
+
+**Campaign recipients.** Status filters remain available when no recipients
+match. The list refreshes while the page is open and is paginated, rather than
+showing only the first 50 recipients. A failed request is shown separately from
+an empty result and can be retried. Known stop and skip reasons have Hebrew
+labels; custom operator notes are preserved verbatim.
+
+**Saved audiences.** A named filter, reusable across campaigns. The editor
+previews the draft filter — a count *and* a handful of real names, because a
+count alone does not catch a filter that is valid and entirely wrong. Cached
+sizes are stamped with when they were taken; an unstamped number gets read as
+current, and a week-old audience size is how a campaign reaches the wrong
+number of people.
+
+### Local browser coverage
+
+The authenticated regression suite uses the actual Nuxt UI controls and a
+seeded, loopback-only worktree stack. Keep its mailer on `log`, and import the
+shipped template and shadow automation definitions into that isolated database.
+It must never run against production.
+
+The suite also checks successful API responses, draft preservation on real
+polling, all audience input types, saved/ad-hoc audience switching, and
+non-overlapping Hebrew row layouts at desktop and mobile widths. It exercises
+exact suppression scopes and a completed local campaign's empty-filter and
+failed-request recovery using the log mailer.
+
+From `client/`, with the worktree's printed UI and API URLs:
+
+```bash
+PLAYWRIGHT_NO_WEB_SERVER=1 PLAYWRIGHT_DEV_SERVER=1 \
+PLAYWRIGHT_BASE_URL=http://127.0.0.1:<ui-port> \
+PLAYWRIGHT_API_BASE_URL=http://127.0.0.1:<api-port> \
+npx playwright test test/e2e/email-admin.spec.ts
+```
+
+## Console surface
+
+These commands are the interface for working on email without a browser — for
+you or for an agent. Everything the panel does, a command does too, and every
+command takes `--json`.
+
+<CodeGroup>
+
+```bash Catalogue
+# What can I trigger on, filter by, or check?
+php artisan email:catalog                    # everything
+php artisan email:catalog triggers
+php artisan email:catalog conditions
+php artisan email:catalog filters            # broadcast audience dimensions
+php artisan email:catalog categories
+php artisan email:catalog --trigger=form.no_responses --json
+```
+
+```bash Templates
+php artisan email:templates:export --key=lifecycle.user-registered
+php artisan email:templates:import --dry-run
+php artisan email:templates:import
+php artisan email:templates:import --activate      # new templates arrive as drafts
+```
+
+```bash Automations
+php artisan email:automations:export
+php artisan email:automations:import --dry-run
+php artisan email:automations:import              # arrives as shadow
+php artisan email:automations:import --activate
+php artisan email:automations:import --force      # overwrite hand-edited journeys
+php artisan email:automations:dry-run engagement.form-no-responses --user=someone@example.com
+```
+
+```bash Campaigns
+php artisan email:broadcasts list --json
+php artisan email:broadcasts show <uuid> --json   # includes every reason a send would fail
+php artisan email:broadcasts preview <segment-key>
+php artisan email:broadcasts create campaign.json # always lands as a draft
+php artisan email:broadcasts send <uuid> --confirm
+php artisan email:broadcasts pause <uuid>
+php artisan email:broadcasts stop <uuid>
+```
+
+```bash Health
+php artisan formy:email:check-deliverability      # trips the breaker if rates are bad
+php artisan formy:email:holdout-report           # compares the arms; exits non-zero on a breached guardrail
+php artisan formy:email:check-automations         # stuck runs, broken steps, recent failures
+```
+
+```bash Backfill
+php artisan formy:email:backfill-onboarding                       # reports, sends nothing
+php artisan formy:email:backfill-onboarding --cohort=unverified --limit=25 --commit
+```
+
+```bash Preview and test
+php artisan email:render lifecycle.user-registered --html
+php artisan email:render lifecycle.user-registered --user=someone@example.com --out=/tmp/preview.html
+php artisan email:test-send lifecycle.user-registered --to=me@example.com
+```
+
+</CodeGroup>
+
+### `email:render`
+
+The one to reach for first. Liquid renders an unknown variable as an empty
+string, so a template referencing `{{ form.title }}` when the trigger supplies
+`{{ form.name }}` produces a plausible-looking email with a hole in it and no
+error anywhere. Rendering it and looking is the only way to find that.
+
+It also reports whether the mail *would* be delivered, because a template that
+renders perfectly and is blocked by a suppression still never arrives.
+
+### `email:automations:dry-run`
+
+Walks a journey against a real account and reports, step by step, what would
+happen: which conditions pass, which template each step resolves to, and why a
+step would be skipped. It writes nothing, enrols nobody and sends nothing.
+
+The failure it exists to catch is the journey that looks correct and sends
+silence — a condition that never holds by the time the wait elapses, a step
+pointing at a template that was renamed, a category the recipient opted out of.
+All three look identical in production.
+
+### `email:test-send`
+
+Sends one real email to one chosen address, and records it in the ledger with a
+`[TEST]` subject prefix.
+
+There is deliberately no `--force`. Consent has no bypass anywhere else in this
+system, and a flag that mails somebody who opted out would be the one exception
+that makes the guarantee untrue. To see a template you have unsubscribed from,
+use `email:render --html`, which needs no recipient at all.
+
+## Broadcasts
+
+A one-off send to an audience built from filters. The filter catalogue is
+server-side (`email:catalog filters`) and the composer renders its inputs from
+it, so a new audience dimension needs no frontend change.
+
+Two properties worth knowing:
+
+- **The audience is materialised once, at send time.** Otherwise new signups get
+  swept into a campaign that is already running and the progress denominator
+  moves under you.
+- **An unknown filter resolves to nobody.** Everything else in this system fails
+  closed by not sending; an audience that failed open would mail the entire user
+  table. Malformed clauses and unsupported values are rejected rather than
+  partially applied. `{"all":[]}` is the explicit everyone audience.
+
+A campaign becomes immutable once it starts sending. Pause and stop stay
+available.
+
+A saved audience referenced by an unmaterialized campaign cannot be deleted.
+Change or remove that campaign first. Once recipients are materialized, deleting
+the saved audience does not alter the frozen recipient list.
+
+### Founder check-in for paying customers
+
+`lifecycle.founder-check-in` is a reusable Hebrew note from Tomer, inviting
+feedback and offering help. It uses `תומר מ-Formy <tomer@formy.co.il>` as the
+sender and `tomer@formy.co.il` as Reply-To. The greeting is `היי,`; no account
+name or form data is required. Replying is the main action, rather than a survey
+or promotional button.
+
+After deploying the template file, run this targeted import from `api/` in the
+intended environment:
+
+```bash
+php artisan email:templates:import --path=database/email-templates/lifecycle.founder-check-in.json --missing-only --dry-run
+php artisan email:templates:import --path=database/email-templates/lifecycle.founder-check-in.json --missing-only
+php artisan email:render lifecycle.founder-check-in --locale=he --html
+```
+
+A new import creates an **unsent draft** named **בדיקת חוויה אישית מתומר** in
+`/admin/emails/templates`. It does not create a campaign, schedule a send, or
+attach an automation. `--missing-only` preserves existing templates, including
+administrator edits and deletions. Rendering does not send mail.
+
+The admin panel reads templates from the database; deploying the JSON alone
+does not add it to an already-initialized installation. Do not run a broad
+activating import or repeat `email:bootstrap --activate` for this task. A
+separately authorized first bootstrap can activate shipped templates, but this
+template has no event trigger or automated journey. In production, which has no
+shell, paste `lifecycle.founder-check-in.json` into **ייבוא מ-JSON** on
+`/admin/emails/templates/new` instead (see "Importing a template file in the
+panel"). Saving creates a draft with the same content.
+
+1. Open the draft and review its subject, copy, and preview.
+2. Confirm that Tomer's inbox receives replies and the mail provider authorizes the From address or domain.
+3. Publish the template when ready. Only active templates appear in the broadcast selector.
+4. Create a one-off broadcast in `/admin/emails/broadcasts`, select this template, and explicitly choose and preview the paying-customer audience before sending.
+
+<Warning>
+A paid-plan filter is not proof of payment: it can include administrative plan
+grants, trialing subscriptions, and past-due subscriptions. Adding an `active`
+status filter does not exclude grants. For strictly paying customers, use
+reviewed customer IDs with the existing **Specific users** filter. The template
+itself does not restrict recipients.
+</Warning>
+
+This is optional `lifecycle` mail. Consent, unsubscribe links, suppression,
+send windows still apply. As lifecycle mail it never carries the "פרסומת" label. Replies
+arrive in Tomer's mailbox, not as conversations inside `/admin/emails`.
+
+### Legal notice: privacy policy and terms update, October 2026
+
+`transactional.legal-update-2026-10` tells every account holder about the
+October 2026 update to `/privacy-policy` and `/terms-conditions`:
+- what is in force from 18 October 2026;
+- what takes effect on 1 December 2026.
+
+It is `transactional` with no trigger. It therefore reaches users who
+unsubscribed from optional mail and ignores the send window. Hard bounces stay
+suppressed. It carries no unsubscribe copy. Reply-To is `privacy@formy.co.il`.
+
+It goes out once, as a campaign to every account, by 31 October 2026. The steps
+are in `docs/legal/drafts-2026-10/README.md` §4.4:
+- a read-only dry-run count (`infra/prod-readonly/snippets/legal-notice-audience.php`);
+- the template created from its file with **ייבוא מ-JSON**, then checked
+  read-only against the file (`infra/prod-readonly/snippets/email-template-matches-shipped.php`);
+- the campaign in the panel, 30 recipients per sending cycle;
+- the CLI equivalents where a shell exists.
+
+## Deliverability
+
+Bounce and complaint rates are the two numbers that decide whether your domain
+keeps reaching inboxes, and both are on every broadcast's engagement panel and
+across the ledger.
+
+Both create a suppression automatically, but at different scopes, and the
+difference is deliberate:
+
+- A **hard bounce** suppresses at `all` scope. The address is never mailed again
+  by any part of the system, transactional included — a mailbox that does not
+  exist cannot receive a password reset either, and continuing to try is what
+  damages the domain.
+- A **complaint** suppresses at `optional` scope, which blocks lifecycle and
+  marketing and leaves transactional alone. Somebody who marks a marketing
+  email as spam has told you to stop marketing to them; they have not told you
+  to break their password reset.
+
+A user-initiated unsubscribe is recorded at `optional` scope too.
+
+Resubscribing clears voluntary unsubscribe records only. It does not override
+a manual block, spam complaint or hard bounce; an administrator must explicitly
+review and remove those in the suppressions panel. A later unsubscribe cannot
+replace an independent block with a self-service-reversible reason.
+
+For mail with multiple recipients, SES feedback suppresses the addresses named
+in the feedback, not whichever address happens to appear first in the ledger.
+The transport consent gate checks every To/Cc/Bcc recipient before handing the
+envelope to the provider.
+
+### Opens, clicks and replies
+
+Template-driven lifecycle and marketing mail use a separate SES configuration
+set, `SES_ENGAGEMENT_CONFIGURATION_SET`, which publishes open and click events
+alongside delivery, bounce and complaint events to the existing SNS/SQS pipeline.
+The ordinary `SES_CONFIGURATION_SET` remains untracked: password-reset,
+verification and signing links are not rewritten to collect engagement.
+
+The separate mailer is selected only when the default transport is SES and the
+engagement set is configured. SMTP, local array/log transports and self-hosted
+installations without that set keep their configured mailer. Opens are an
+approximation, affected by image blocking and mail-client privacy proxies.
+
+### Support-friendly senders and replies
+
+Managed Formy account, onboarding, billing and product emails use
+`Formy <support@formy.co.il>` as their default sender. `MAIL_FROM_ADDRESS` and
+`MAIL_FROM_NAME` remain configurable; use an address on your verified sending
+domain and monitor its inbox. SES authentication, tracking, consent and
+unsubscribe rules are unchanged.
+
+Customer-authored form notifications use the separate `MAIL_FORM_FROM_ADDRESS`
+(`notifications@formy.co.il` in the managed deployment). This keeps arbitrary
+customer content distinct from official support messages. When this setting is
+unset, the existing `MAIL_FROM_ADDRESS` fallback remains. Workspace SMTP
+identities, custom branding and the form's configured Reply-To still take
+precedence.
+
+The email support contact is a valid `FORMY_EMAIL_SENDER_CONTACT`, falling back
+to a valid `FORMY_SUPPORT_EMAIL`. Set these to your own monitored inbox when
+self-hosting. `app.support_email`, the shared help footer and the default
+Reply-To for stored templates use this same contact. An explicit template
+Reply-To is preserved. No global Reply-To is added: it would append support to
+owner-directed replies, potentially exposing private conversations.
+
+First-party Markdown emails include a short Hebrew/English help footer in both
+HTML and plain text. They invite readers to reply only when the effective reply
+destination is support alone. Otherwise, the footer provides a separate
+technical-support mail link. Signing and bulk-fill invitations keep replies
+directed to the document or form sender and explain that distinction. Code
+emails remind readers not to share their code or password in a reply.
+Technical panels wrap long URLs on small screens without altering the link or
+its verification token.
+
+The footer is not added to customer-authored form notifications, unbranded
+messages or internal operational alerts. Block-based admin templates include it
+unless their body already names the support contact; raw-HTML templates keep
+their author-controlled document unchanged. The editor sends the unsaved
+`reply_to` and category to preview the same footer as a real send. Existing
+administrator-authored content is not overwritten or reimported.
+
+Replies arrive in the support mailbox or the configured owner inbox. They do
+not automatically become conversations in `/admin/emails`.
+
+### The circuit breaker
+
+Rates are checked hourly by `formy:email:check-deliverability`. If the bounce
+rate crosses 5% or the complaint rate crosses 0.1% over a rolling seven days,
+bulk sending stops on its own and the panel says so at the top of the ledger.
+
+Three details matter:
+
+- **Transactional and operational mail is never held.** A reputation problem
+  caused by marketing is not a reason to stop a password reset, and a held
+  password reset creates a support load that dwarfs the original problem.
+- **There is a minimum volume floor** (`FORMY_EMAIL_DELIVERABILITY_MIN_VOLUME`,
+  100 by default). Two bounces out of ten is 20% and means nothing.
+- **Resuming is manual.** The rates that tripped it will still look bad for
+  days afterwards, so an automatic resume would flap. Somebody has to look at
+  the cause and press the button.
+
+An operator can also pause by hand from the same banner, which is the right
+move when you know a bad send is going out before the numbers do.
+
+### Authenticating the domain
+
+None of the above helps if the receiving side cannot tell the mail is really
+yours. Publish all three records for the sending domain before the first
+broadcast, not after the first deliverability problem:
+
+- **SPF** — one TXT record listing the sending service, e.g.
+  `v=spf1 include:amazonses.com -all`. One SPF record per domain; a second one
+  invalidates both.
+- **DKIM** — the CNAMEs your provider issues (SES gives three). This is the
+  signature that survives forwarding, so it matters more than SPF.
+- **DMARC** — a TXT record at `_dmarc.<domain>`. Start at
+  `v=DMARC1; p=none; rua=mailto:dmarc@<domain>` to collect reports, then move to
+  `p=quarantine` once the reports are clean. Gmail and Yahoo require a DMARC
+  record from any sender doing bulk mail.
+
+Use a subdomain for bulk mail (`mail.example.com`) and keep the corporate domain
+for person-to-person mail. A complaint spike on a campaign then cannot take your
+invoices and password resets down with it.
+
+### Hebrew content and spam scoring
+
+Hebrew-language mail scores differently from English, and two habits cause most
+of the trouble:
+
+- **Content filters are trained mostly on English.** A Hebrew body has less
+  signal for the classifier, so the structural signals count for more: a plain
+  text alternative, a real `List-Unsubscribe` header, a stable From address, and
+  a link domain that matches the sending domain. The system sets all four.
+- **Mixed-direction subject lines** are a common spam pattern. A Hebrew subject
+  with a Latin brand name or a number is fine; a subject that is mostly Latin
+  with a Hebrew word bolted on reads as machine-generated.
+
+Warm a new domain up. A cold domain sending 5,000 messages in one hour is the
+single most reliable way to land in spam, regardless of language. Raise
+`FORMY_EMAIL_BROADCAST_THROTTLE` gradually over the first few campaigns.
+
+## Configuration
+
+```bash
+# Ledger
+FORMY_EMAIL_LEDGER_ENABLED=true
+FORMY_EMAIL_LEDGER_RETENTION_DAYS=400
+# Keep the rendered contents of each message, so support can answer "what did
+# we send her?" from the admin inspector instead of from the source code.
+FORMY_EMAIL_LEDGER_STORE_BODIES=true
+FORMY_EMAIL_LEDGER_BODY_MAX_BYTES=262144
+
+# Consent and suppression
+FORMY_EMAIL_CONSENT_ENABLED=true
+
+# Automations — turns off enrolment without touching the journeys themselves,
+# so a bad automation stops in seconds and in-flight runs stay readable.
+FORMY_EMAIL_AUTOMATIONS_ENABLED=true
+FORMY_EMAIL_AUTOMATIONS_BATCH=500
+# Opt-in one-time initialization after migrations; safe to leave on afterwards.
+FORMY_EMAIL_BOOTSTRAP_ENABLED=false
+
+# Cross-journey contact ceiling. Bounds how often one person receives
+# unsolicited mail from all journeys and broadcasts combined. Transactional
+# mail, and mail a person's own action just earned, are exempt and uncounted.
+# Windows roll; 0 switches one off rather than silencing anybody.
+FORMY_EMAIL_CONTACT_CEILING_ENABLED=true
+FORMY_EMAIL_CONTACT_COOLDOWN_HOURS=24
+FORMY_EMAIL_CONTACT_MAX_PER_WEEK=3
+FORMY_EMAIL_CONTACT_MAX_PER_MONTH=6
+
+# How long a proactive journey keeps waiting for a slot it keeps losing before
+# it gives up. Measured from enrolment. Recovery journeys are exempt.
+FORMY_EMAIL_CONTACT_MAX_DEFERRAL_DAYS=7
+
+# SES only. The first set has delivery feedback without open/click tracking;
+# the second also publishes OPEN and CLICK for optional template-driven mail.
+SES_CONFIGURATION_SET=formy-transactional
+SES_ENGAGEMENT_CONFIGURATION_SET=formy-engagement
+
+# Broadcasts
+FORMY_EMAIL_BROADCASTS_ENABLED=true
+FORMY_EMAIL_BROADCAST_THROTTLE=60
+FORMY_EMAIL_BROADCAST_RECLAIM_MINUTES=15
+
+# Reputation circuit breaker. Trips on a rolling 7-day window, and only once
+# there is enough volume for a rate to mean anything. Transactional and
+# operational mail is never held. Resuming is always manual.
+FORMY_EMAIL_DELIVERABILITY_GUARD=true
+FORMY_EMAIL_DELIVERABILITY_WINDOW_DAYS=7
+FORMY_EMAIL_DELIVERABILITY_MIN_VOLUME=100
+# Percentages, matching how AWS states its own thresholds.
+FORMY_EMAIL_DELIVERABILITY_BOUNCE_RATE=5.0
+FORMY_EMAIL_DELIVERABILITY_COMPLAINT_RATE=0.1
+
+# How many times one logged message may be sent again from the panel. Counted
+# on the original, so resending a resend cannot walk past the limit.
+FORMY_EMAIL_MAX_RESENDS=3
+
+# Recovery. Off by default, and staying off is the safe state: enrolment needs
+# both this flag and a cohort line, which only `formy:email:recovery --activate`
+# writes. Delays are floored at 5 minutes on read, so a mistaken 0 cannot mail
+# somebody mid-signup. Nothing here applies retroactively.
+FORMY_EMAIL_RECOVERY_ENABLED=false
+FORMY_EMAIL_RECOVERY_VERIFY_DELAY=5
+FORMY_EMAIL_RECOVERY_FORM_DELAY=3
+FORMY_EMAIL_RECOVERY_DRAFT_DELAY=1440
+FORMY_EMAIL_RECOVERY_RESPONSES_DELAY=2880
+# Messages per stage, then ceilings across every stage. Manual sends spend the
+# same budget, so writing by hand replaces the next message rather than adding
+# to it.
+FORMY_EMAIL_RECOVERY_PER_PURPOSE=2
+FORMY_EMAIL_RECOVERY_MAX_PER_DAY=1
+FORMY_EMAIL_RECOVERY_MAX_PER_WEEK=3
+FORMY_EMAIL_RECOVERY_MANUAL_HOLD_HOURS=24
+# Quiet period after the person asks for a fresh verification link in the app.
+# The automatic link at signup is excluded, or it would postpone every first
+# reminder by this much.
+FORMY_EMAIL_RECOVERY_VERIFY_RESEND_GRACE=30
+FORMY_EMAIL_RECOVERY_WINDOW_DAYS=14
+# Written by the activation command. Setting it by hand decides who is in the
+# audience, so prefer the command, which refuses to move the line backward.
+FORMY_EMAIL_RECOVERY_COHORT_START=
+
+# Holdout. The only measurement that can say whether the journey causes
+# activation rather than merely accompanying it. Off by default: this
+# withholds real onboarding mail from real signups, and the essential mail
+# (verification, resets, billing, form responses) stays identical for both
+# arms. Randomised by workspace. Assignments are stored, so raising the
+# fraction mid-experiment moves nobody — change the key for a fresh draw.
+# Clamped to 0.5 in code; above that it is not an experiment.
+FORMY_EMAIL_HOLDOUT_ENABLED=false
+FORMY_EMAIL_HOLDOUT_KEY=onboarding-2026
+FORMY_EMAIL_HOLDOUT_FRACTION=0.1
+# Release-blocking. `formy:email:holdout-report` exits non-zero when either is
+# breached, so a pipeline notices rather than a person eventually. A guardrail
+# with no data is reported as unchecked, never as passed.
+FORMY_EMAIL_HOLDOUT_MAX_COMPLAINT_RATE=0.08
+FORMY_EMAIL_HOLDOUT_MAX_UNSUBSCRIBE_RATE=0.5
+
+# Send window
+FORMY_EMAIL_TIMEZONE=Asia/Jerusalem
+FORMY_EMAIL_RESPECT_SHABBAT=true
+FORMY_EMAIL_RESPECT_HOLIDAYS=true
+# A reactive journey (welcome, first response) that reaches its send within
+# this many minutes of enrolment skips quiet hours, not Shabbat or festivals.
+# 0 turns it off.
+FORMY_EMAIL_REACTIVE_FRESH_MINUTES=30
+# Minutes before sunset that Shabbat is treated as having started. 18 is the
+# widespread minhag; Jerusalem keeps 40. Clamped to 0–120, and a 0 falls back
+# to 18 rather than sending right up to sunset.
+FORMY_EMAIL_CANDLE_LIGHTING_MINUTES=18
+
+# Sender identity. Israeli law (תיקון 40 לחוק התקשורת) requires a commercial
+# message to identify its sender and give a contact route. Set these and every
+# email footer carries them; leave the address empty and the line is omitted.
+FORMY_EMAIL_SENDER_NAME="Formy"
+FORMY_EMAIL_SENDER_ADDRESS="רחוב הדוגמה 1, תל אביב"
+FORMY_EMAIL_SENDER_CONTACT="support@formy.co.il"
+
+# Advertising label. Marketing subjects are prefixed with the label, which the
+# same law requires of a דבר פרסומת. Only `marketing` can be labelled;
+# transactional, lifecycle and operational mail never are. Labelling does not
+# itself establish consent or settle the legal classification of a message.
+FORMY_EMAIL_ADVERTISING_LABEL="פרסומת"
+FORMY_EMAIL_ADVERTISING_CATEGORIES=marketing
+```
+
+Two scheduled commands drive the engine. Both are registered already and need a
+running scheduler:
+
+```bash
+php artisan formy:email:run-automations   # every minute
+php artisan formy:email:run-broadcasts    # every minute
+```
+
+## Migrating from Make.com
+
+The ten scenarios Make.com ran are shipped as automations in
+`api/database/email-automations/`. For an approved full rollout, use
+`email:bootstrap --activate` above after disabling any corresponding external
+sends. For a staged rollout:
+
+<Steps>
+    <Step title="Import templates and automations">
+        ```bash
+        php artisan email:templates:import --activate
+        php artisan email:automations:import
+        ```
+        Templates validate as active so shadow runs can render them. Automations
+        arrive in shadow and do not send.
+    </Step>
+    <Step title="Run both side by side">
+        Shadow runs record what Formy *would* have sent. Compare these with the
+        old scenario logs or another environment still running those scenarios.
+        This codebase no longer emits Make.com webhooks.
+    </Step>
+    <Step title="Compare">
+        Look for journeys that enrolled nobody — usually a trigger filter that
+        does not match — and for ones that enrolled far more people than
+        Make.com sent to, usually a missing condition.
+    </Step>
+    <Step title="Promote one at a time">
+        Disable the matching external send before switching an automation to
+        active in the admin panel, so the same event cannot send from both
+        systems. One at a time limits the scope of a mistake.
+    </Step>
+    <Step title="Remove the webhooks">
+        Once every scenario is off, delete them. The `MAKE_*` environment
+        variables are already gone from the codebase.
+    </Step>
+</Steps>

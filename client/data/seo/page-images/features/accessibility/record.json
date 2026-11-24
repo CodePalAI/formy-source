@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/features/accessibility",
+  "inputs": {
+    "content": "51b09410be24",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/features/accessibility.d94654545522.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 65878,
+    "sourceType": "composite",
+    "alt": "נגישות בטפסים: מה מובנה ומה בודקים. יכולת של Formy, עם צילום מסך של טופס בקשה לתור, עם הודעת שגיאה בטקסט מתחת לכל שדה חובה שנשאר ריק."
+  },
+  "figures": []
+}

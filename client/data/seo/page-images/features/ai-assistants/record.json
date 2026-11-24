@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/features/ai-assistants",
+  "inputs": {
+    "content": "9729d632ba93",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/features/ai-assistants.098bd7e45db1.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 63255,
+    "sourceType": "composite",
+    "alt": "חיבור ChatGPT ו-Claude לטפסים ולתגובות. יכולת של Formy, עם צילום מסך של מסך אישור החיבור, שבו בוחרים מה עוזר ה-AI יוכל לראות ובאילו טפסים."
+  },
+  "figures": []
+}

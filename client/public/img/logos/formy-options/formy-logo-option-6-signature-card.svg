@@ -1,0 +1,15 @@
+<svg width="920" height="240" viewBox="0 0 920 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="920" height="240" fill="white"/>
+  <g transform="translate(24 24)">
+    <circle cx="72" cy="72" r="72" fill="#ECFEFF"/>
+    <rect x="26" y="28" width="92" height="88" rx="14" fill="white" stroke="#0F766E" stroke-width="4"/>
+    <rect x="40" y="44" width="10" height="10" rx="3" fill="#14B8A6"/>
+    <path d="M57 49H101" stroke="#99F6E4" stroke-width="4" stroke-linecap="round"/>
+    <rect x="40" y="61" width="10" height="10" rx="3" fill="#14B8A6"/>
+    <path d="M57 66H101" stroke="#99F6E4" stroke-width="4" stroke-linecap="round"/>
+    <path d="M41 95C50 87 58 102 67 95C72 91 76 92 81 97C86 103 93 102 103 94" stroke="#0F766E" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M102 83L116 69" stroke="#0F766E" stroke-width="4" stroke-linecap="round"/>
+    <path d="M112 64L120 72L112 80" stroke="#0F766E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="194" y="114" fill="#0F172A" font-family="'Manrope', 'Avenir Next', 'Segoe UI', sans-serif" font-size="88" font-weight="700" letter-spacing="-2">formy</text>
+</svg>

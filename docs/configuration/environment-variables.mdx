@@ -1,0 +1,646 @@
+---
+title: Environment Variables
+description: Detailed guide on configuring environment variables for Formy
+---
+
+Formy uses two `.env` files for configuration: one for the Laravel backend located in the `api` directory, and one for the Nuxt front-end located in the `client` directory.
+
+## Backend Environment Variables
+
+The following environment variables are used to [configure the Laravel](https://laravel.com/docs/11.x/configuration) application (Formy's API).
+
+### Dedicated guides
+
+There are dedicated configuration pages available for more detailed setup instructions on specific topics:
+
+-   [OAuth Integration Setup](../configuration/oauth-setup)
+-   [Enterprise SSO Roadmap](../configuration/oidc-sso)
+-   [File Storage (S3)](../configuration/aws-s3)
+-   [Email Configuration (SMTP)](../configuration/email-setup)
+-   [Custom Domain](../configuration/custom-domain)
+-   [Subdomain Redirect Configuration](../configuration/subdomain-redirect)
+
+### Configuration Environment Variables
+
+| Variable Name                    | Description                                                                                                                                                                               |
+| -------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `H_CAPTCHA_SITE_KEY`             | Site key for hCaptcha integration. Required whenever `H_CAPTCHA_SECRET_KEY` is set: it is served to form respondents and to the sign-up page so the widget can render. Falls back to `NUXT_PUBLIC_H_CAPTCHA_SITE_KEY`.                                                                                                                                                        |
+| `H_CAPTCHA_SECRET_KEY`           | Secret key for hCaptcha integration.                                                                                                                                                      |
+| `RE_CAPTCHA_SITE_KEY`            | Site key for reCAPTCHA integration. Required whenever `RE_CAPTCHA_SECRET_KEY` is set: it is served to form respondents and to the sign-up page so the widget can render. Falls back to `NUXT_PUBLIC_RE_CAPTCHA_SITE_KEY`. The sign-up page draws the widget once a visitor starts the email path (Google, Facebook and Apple sign-up never show it); the API still rejects every email sign-up without a valid token.                                                                                                                                                       |
+| `RE_CAPTCHA_SECRET_KEY`          | Secret key for reCAPTCHA integration.                                                                                                                                                     |
+| `OPEN_AI_API_KEY`                | API key for accessing OpenAI services. Every authoring feature (building a form, the chat editor, adding fields, logic and formulas, reading uploaded documents) runs on `gpt-6.1-sol` at the Standard processing tier; spam checks run on `gpt-5.4-nano`. When OpenAI refuses a request for a reason on the account (no credit left, a spend or usage limit, a revoked key), the request fails at once with a message saying the AI is unavailable, is refunded, and hands its attachments back for a retry; new AI requests are refused at once for ten minutes, renewed by the provider probe while it lasts and lifted as soon as a request or the probe succeeds, and `AiProviderUnavailable` is logged at critical level (and so reaches Sentry) once an hour while it lasts (hosted production raises the `formy-ai-provider-unavailable` alarm from it). Keep auto-recharge on for the OpenAI account. |
+| `OPEN_AI_PROVIDER_PROBE`         | Default `true`. With an `OPEN_AI_API_KEY` set, the scheduler runs `ai:probe-provider` every five minutes: one tiny request to the authoring model, so an account OpenAI stops serving, or a retired authoring model, raises `AiProviderUnavailable` before an author meets it, and the unavailable answer is lifted within five minutes of the account working again. The latest result shows under AI health in `/admin/analytics`. Set `false` to stop it. |
+| `OPEN_AI_DOCUMENT_MODEL`         | Model that reads uploaded documents and attachments, when it should differ from the authoring model (default: unset, which reads on `gpt-6.1-sol`). Must accept image and PDF input. |
+| `AI_DOCUMENT_MAX_PAGES`          | Most pages of attached documents read per AI request (default `40`). Pages past it are reported to the author as not imported, never dropped silently.                                   |
+| `AI_DOCUMENT_MAX_PARTS`          | Most reading calls one long document is split into (default `20`). A document of up to this many pages is read a page per call; a longer one, a page or two per call. A part whose answer runs out of tokens is read on from where it stopped, and one that still cannot be read is named to the author, page by page. |
+| `AI_DOCUMENT_MAX_CONCURRENT`     | Most of those calls in flight at once for one document (default `10`); the rest start as earlier ones finish. Every AI feature shares one OpenAI account, so lower it if your rate limit is tight. |
+| `AI_QPDF_BINARY`                 | Path or name of the `qpdf` binary used to cut long PDFs into parts (default `qpdf`, installed in the Docker image). Without it each part is sent the whole PDF, which works but costs more. |
+| `AI_ATTACHMENT_RETENTION_DAYS`   | Support access window in days (default `30`; `0` deletes the original after processing). A request that fails keeps nothing here: its files go back to the author's staging area, which expires after 24 hours, so a retry can name them again. After expiry, `forms:ai-attachments-cleanup` deletes files on its next hourly run. Failed deletions remain eligible for retry. Hosted production also has a 30-day S3 lifecycle backstop limited to `ai-attachments/`. |
+| `AI_USAGE_LOGGING`               | Default `true`. Every request sent to the AI provider (each attempt, each part of a long document, the logic pass, spam checks, the provider probe) leaves one row in `ai_usage_events`: prompt, cached, cache-write, output and reasoning tokens, the model and service tier it ran on, its outcome, its latency, its cost in USD millionths, and the completion, account, workspace and plan it was for. It never holds a prompt, an answer, a file name or anything read from a file. Prices come from `api/config/ai_usage.php`, copied from OpenAI's pricing page with the date it was read; a model, tier or context length without a listed price is recorded as unpriced, not estimated. `formy:ai-usage-report` and `GET /admin/analytics/ai-usage` report cost per operation, step, model, plan, day, document size or outcome. Set `false` to stop recording. |
+| `AI_USAGE_RETENTION_DAYS`        | How long usage rows are kept (default `395`, about thirteen months). `formy:ai-usage-prune` deletes older rows every night at 03:25 (UTC). Deleting an account or a workspace removes its id from the rows, not their counts. |
+| `AI_USAGE_REPORT_TIMEZONE`       | The day boundary the usage report groups by and reads bare dates in (default `Asia/Jerusalem`). |
+| `FORMY_GUEST_AI_ENABLED`         | Default `false`. Deployment intent for the converter that turns one PDF, JPG or PNG into a form without an account (`POST /forms/ai-guest/generate`, read back from `GET /forms/ai-guest/completion` with the `X-Formy-Guest-Capability` token it returns; `GET /forms/ai-guest/status` says whether it is open). Insufficient on its own: the converter also needs `OPEN_AI_API_KEY`, a reCAPTCHA the API can verify and the browser can draw (`RE_CAPTCHA_SECRET_KEY` and `RE_CAPTCHA_SITE_KEY`), and the code-level `GuestAiAvailability::CAPABILITY_HANDOFF_READY`, true since the go-live. Until all hold, the routes answer 404. Results are read only with the token, never by IP, and `POST /forms/ai-guest/claim` (signed in, same token) moves one into the account within the claim window; a guest's upload is deleted as soon as it has been read, and a result nobody claims is wiped when its claim window closes (`formy:guest-ai-maintain`, every five minutes). Guest jobs run on the `FORMY_GUEST_AI_QUEUE` queue (default `ai-guest`), which the worker must list after `default`. Pause and resume without a deploy with `formy:guest-ai pause --reason=...` / `formy:guest-ai resume`, or `POST /admin/guest-ai/pause` and `/resume`. |
+| `FORMY_GUEST_AI_MODEL`, `FORMY_GUEST_AI_LOGIC_PASS` | The model guests convert on (default: unset, the authoring model) and whether they get the conditional-logic pass (default `true`). |
+| `FORMY_GUEST_AI_PREVIEW_MINUTES`, `FORMY_GUEST_AI_CLAIM_MINUTES` | How long the guest can read the result (default `30`), and how long after the upload it can be claimed into an account (default `60`). |
+| `FORMY_GUEST_AI_RECORD_RETENTION_DAYS` | Days the contentless record of an unclaimed guest conversion (that it happened, how it ended, its timings) is kept before `formy:guest-ai-maintain` deletes it. Defaults to `AI_USAGE_RETENTION_DAYS`, else `395`. |
+| `FORMY_GUEST_AI_MAX_KB`, `FORMY_GUEST_AI_MAX_PAGES` | Size (default `5120`) and pages (default `3`; a tall image counts the slices it is read in) of the one file a guest may upload. A longer document is refused, not read in part. |
+| `FORMY_GUEST_AI_PER_DEVICE_DAILY`, `FORMY_GUEST_AI_PER_IP_DAILY`, `FORMY_GUEST_AI_PER_IP_BURST`, `FORMY_GUEST_AI_BURST_MINUTES` | Accepted conversions per browser (default `2`) and per IP address (default `10`; IPv6 counted by /64) per Israel day, and upload attempts per IP in `BURST_MINUTES` (default `3` in `10`). Addresses and device ids are kept only as keyed hashes. A conversion that fails on our side gives the daily slot back. |
+| `FORMY_GUEST_AI_DAILY_CONVERSIONS`, `FORMY_GUEST_AI_DAILY_BUDGET_USD`, `FORMY_GUEST_AI_RESERVE_USD` | What all guests together may use per Israel day: conversions (default `100`) and dollars (default `15`, read from the AI usage log, holding `RESERVE_USD`, default `0.30`, for each conversion still running). Reaching either closes the converter until midnight and logs `GuestAiBudgetExhausted` at critical level once a day. |
+| `FORMY_GUEST_AI_MAX_PENDING`, `FORMY_GUEST_AI_CONCURRENCY` | Waiting guest conversions past which new ones are refused as busy (default `10`), and how many run at once (default `1`). |
+| `FORMY_GUEST_AI_CONSENT_VERSION`, `FORMY_GUEST_AI_CAPTCHA_HOSTNAMES` | The consent wording a request must name (default `2026-10-17`), and the hostnames a guest's reCAPTCHA must have been solved on (default: the host of `FRONT_URL`). |
+| `QUEUE_RETRY_AFTER`              | Seconds before a reserved job can be retried on Redis, database, or Beanstalkd (default and minimum `3660`). AI imports allow 900 seconds; PDF archives and submission purges allow 3600. Invalid or shorter values fail configuration. Production pins `3660` for API, queue, and scheduler. SQS deployments must set their queue's visibility timeout separately. |
+| `UNSPLASH_ACCESS_KEY`            | Access key for Unsplash API.                                                                                                                                                              |
+| `UNSPLASH_SECRET_KEY`            | Secret key for Unsplash API.                                                                                                                                                              |
+| `FRONT_URL`                      | Public facing URL of the front-end.                                                                                                                                                       |
+| `FRONT_API_SECRET`               | Shared secret with the front-end.                                                                                                                                                         |
+| `JWT_TTL`                        | Time to live for JSON Web Tokens (JWT).                                                                                                                                                   |
+| `JWT_SECRET`                     | Secret key used to sign JWTs.                                                                                                                                                             |
+| `JWT_SKIP_IP_UA_VALIDATION`      | Set to `true` to disable JWT IP and User Agent validation (defaults to `false`). Useful for dynamic IPs. With validation on (the default), a request whose browser does not match its token's fingerprint is refused with 401 and `"code": "invalid_origin_user_agent"`; the token stays valid, so the client keeps its session. Every other 401 (an expired, invalid or missing token) has no `code`. |
+| `FORMY_EDGE_PROXY_CIDRS`         | Comma-separated CIDR ranges of a CDN in front of the load balancer (default: empty). Used with `FORMY_EDGE_PROXY_SECRET`: the right-most `X-Forwarded-For` entry is trusted as the CDN's hop only when it falls inside these ranges, so a visitor coming through the CDN keeps their own address for rate limits, ipinfo, reCAPTCHA and signing evidence. Hosted production sets CloudFront's origin-facing ranges while the site distribution exists (`infra/README.md`, "Site CDN"). Leave empty when clients reach the load balancer directly. |
+| `FORMY_EDGE_PROXY_SECRET`        | Shared secret the CDN sends to the origin in the `X-Formy-Edge-Secret` header (default: empty). Without a matching header the CDN hop is not trusted, because anyone can put their own CDN in front of the load balancer and rewrite `X-Forwarded-For`. The API strips the header before anything can log it. |
+| `CUSTOM_CODE_ENABLE_SELF_HOSTED` | Enables execution of user-provided custom code on self-hosted deployments. Defaults to `false` for safety reasons (XSS etc.).                                                             |
+
+### AI import runtime and retention
+
+Rebuild the API image when changing document-processing dependencies. It
+includes qpdf, GD with JPEG/WebP/PNG support, and PCNTL so Laravel can enforce
+job timeouts. Setting a safe queue retry interval does not enforce a job
+timeout by itself. API, queue, and scheduler must use the same image and
+queue configuration.
+
+The hourly attachment cleanup reports failures and leaves failed deletions
+eligible for retry. Hosted storage additionally expires objects under
+`ai-attachments/` after 30 days; this backstop does not apply to ordinary form
+uploads. S3 lifecycle deletion is asynchronous and does not replace the
+application's access-expiry checks.
+
+<Warning>
+Changing retention settings does not publish a privacy notice or obtain
+consent. Formy's existing policy promises at least 14 days' advance notice
+for material changes; account for that promise when scheduling an extension
+of retention, and apply it prospectively. The policy review does not verify
+processor contracts, account-specific OpenAI data controls, or supply legal
+certification.
+</Warning>
+
+### OAuth Integration Environment Variables
+
+OAuth integrations enable user authentication and third-party service connections. Formy automatically handles OAuth redirect URLs - you don't need to manually configure redirect URIs in your OAuth applications.
+
+<Info>
+    For detailed setup instructions for each OAuth provider, see the [OAuth
+    Integration Setup](../configuration/oauth-setup) guide.
+</Info>
+
+| Variable Name          | Description                                                                                   |
+| ---------------------- | --------------------------------------------------------------------------------------------- |
+| `GOOGLE_CLIENT_ID`     | Client ID for Google OAuth authentication and Google Sheets integration.                      |
+| `GOOGLE_CLIENT_SECRET` | Client secret for Google OAuth authentication and Google Sheets integration.                  |
+| `GOOGLE_FONTS_API_KEY` | API key for accessing Google Fonts (optional).                                                |
+| `FACEBOOK_CLIENT_ID`   | App ID for Facebook (Meta) sign-in. Both this and the secret are required before the button renders. |
+| `FACEBOOK_CLIENT_SECRET` | App Secret for Facebook sign-in.                                                            |
+| `FACEBOOK_REDIRECT_URL` | Overrides the OAuth callback URL. Defaults to `FRONT_URL` + `/oauth/facebook/callback` (optional). |
+| `FACEBOOK_TRUST_EMAIL` | Whether an address returned by Facebook counts as proof of inbox control. Defaults to `false`, which refuses a Facebook sign-in for an address that already has an account under another sign-in method; set `true` to let Facebook link to, or claim, that account as Google does (optional). |
+| `APPLE_CLIENT_ID`      | The Services ID for Sign in with Apple (not the App ID). All four `APPLE_*` values below are required before the button renders. |
+| `APPLE_TEAM_ID`        | The Apple Developer team ID that owns the Services ID and the key.                          |
+| `APPLE_KEY_ID`         | The key ID of the Sign in with Apple key (`.p8`).                                            |
+| `APPLE_PRIVATE_KEY`    | The `.p8` key: its contents (multi-line or with `\n` escapes), the contents base64-encoded, or a path to the file. Formy signs Apple's short-lived client secret from it on demand, so there is no `APPLE_CLIENT_SECRET`. |
+| `APPLE_REDIRECT_URL`   | Overrides the Return URL Apple posts to. Defaults to `APP_URL` + `/api/oauth/apple/bridge`, which must also be registered on the Services ID (optional). |
+| `STRIPE_CLIENT_ID`     | Client ID for Stripe Connect OAuth integration for payment processing.                        |
+| `STRIPE_CLIENT_SECRET` | Client secret for Stripe Connect OAuth integration.                                           |
+| `TELEGRAM_BOT_TOKEN`   | Authentication token for your Telegram bot notifications (bot ID is extracted automatically). |
+
+### User Options Environment Variables
+
+| Variable Name             | Description                                                                                     |
+| ------------------------- | ----------------------------------------------------------------------------------------------- |
+| `ADMIN_EMAILS`            | Comma-separated list of admin email addresses. An account on a listed address is an admin only once that address is verified. Also the fallback recipient for moderation alerts. |
+| `TEMPLATE_EDITOR_EMAILS`  | Comma-separated list of template editor emails. Verified addresses only, as for `ADMIN_EMAILS`. |
+| `EXTRA_PRO_USERS_EMAILS`  | Comma-separated list of extra pro user emails.                                                  |
+| `MODERATOR_EMAILS`        | Comma-separated list of moderator email addresses. Verified addresses only, as for `ADMIN_EMAILS`. |
+| `FORMY_MODERATION_EMAIL`  | Mailbox for abuse reports and [moderation alerts](/configuration/moderation-alerts). Falls back to `ADMIN_EMAILS`. |
+| `FORMY_INTEGRATION_REQUESTS_EMAIL` | Mailbox for in-app integration requests sent from the integration catalogue. Defaults to `tomer@formy.co.il`; an explicitly empty value falls back to `ADMIN_EMAILS`. |
+| `FORMY_SALES_EMAIL`       | Sales mailbox (comma-separated list allowed) for the homepage contact form, the [daily sales digest and the unfinished-checkout alert](/deployment/plan-wall-alerts-and-sales-digest). Falls back to `ADMIN_EMAILS`. |
+| `FORMY_ABANDONED_CHECKOUT_ALERT_ENABLED` | Internal email to the sales mailbox about an hour after a non-paying account opens checkout, or fails to pay, and leaves. The customer is never emailed. Defaults to `true`; `false` also removes the job from the schedule. |
+| `FORMY_ABANDONED_CHECKOUT_ALERT_DELAY_MINUTES` | Minutes of checkout inactivity before that alert is sent, counted from the account's last checkout activity. Defaults to `60`; the job runs every five minutes. |
+| `SPAM_DETECTION_ENABLED`  | Master switch for automated abuse detection (defaults to `true`). Detection raises alerts; it never blocks accounts. |
+| `SHOW_OFFICIAL_TEMPLATES` | Set to `false` to hide official templates from Formy's template gallery (defaults to `true`). |
+
+### PHP Configuration Environment Variables
+
+| Variable Name             | Description                                         |
+| ------------------------- | --------------------------------------------------- |
+| `PHP_MEMORY_LIMIT`        | Maximum amount of memory a script may consume.      |
+| `PHP_MAX_EXECUTION_TIME`  | Maximum time in seconds a script is allowed to run. |
+| `PHP_UPLOAD_MAX_FILESIZE` | Maximum size of an uploaded file.                   |
+| `PHP_POST_MAX_SIZE`       | Maximum size of POST data that PHP will accept.     |
+
+These PHP configuration variables are particularly important when handling file uploads and processing large amounts of data. If any of these variables are not set, PHP will use its default values from the php.ini configuration. When using Docker, these values are set in the docker-compose.yml file. For non-Docker installations, you'll need to configure these values in your PHP configuration (php.ini) file.
+
+### Database Configuration Environment Variables
+
+These variables are essential for connecting the Laravel backend to your database.
+
+| Variable Name   | Description                                   |
+| --------------- | --------------------------------------------- |
+| `DB_CONNECTION` | The database driver (e.g., `mysql`, `pgsql`). |
+| `DB_HOST`       | The database server host (e.g., `127.0.0.1`). |
+| `DB_PORT`       | The database server port (e.g., `3306`).      |
+| `DB_DATABASE`   | The name of the database.                     |
+| `DB_USERNAME`   | The username for connecting to the database.  |
+| `DB_PASSWORD`   | The password for the database user.           |
+
+### Per-user website journeys
+
+This first-party operational feature is separate from consented third-party
+analytics. Admins can inspect observed pages, active time and safe click types
+in the user directory's **Website journey** tab. It includes eligible pre-login
+browser history after authenticated association; it does not backfill legacy
+audit records.
+
+| Variable | Default | Purpose |
+| --- | --- | --- |
+| `JOURNEY_ENABLED` | `true` | API collection switch. Disabled/expired contexts receive explicit rejection, without changing product requests. |
+| `JOURNEY_PUBLIC_ENABLED` | `false` | Permit minimal public-form/signing-page navigation after authorized loading. Protected questionnaires and embeds remain excluded. No respondent contents or live signing URLs. |
+| `JOURNEY_REPLAY_ENABLED` | `false` | Permit masked, schematic marketing-page replay uploads. Never enables recording of the editor, private dashboard, public form contents or signing documents. |
+| `JOURNEY_STORAGE_DRIVER` | `local` | Private replay storage: `local` uses `api/storage/journey-private`; use `s3` for multiple API instances. |
+| `JOURNEY_AWS_BUCKET` | `AWS_BUCKET` | Private S3 bucket for replay, using existing AWS region/credentials/endpoint settings. Never use a public bucket or CDN. |
+| `NUXT_PUBLIC_JOURNEY_ENABLED` | `true` | Client collection switch. Set in the Nuxt environment, independently of API configuration. |
+| `NUXT_PUBLIC_JOURNEY_REPLAY` | `false` | Client recording switch; both this and the API replay switch must be on. Suppresses other DOM recorders while preserving product analytics and error reporting. |
+
+Detailed data is retained for 90 days. The Laravel scheduler runs `journey:prune`
+daily and retries private blob deletions. Run `php artisan journey:prune --dry-run`
+to inspect eligible counts without changing data. Account/form erasure and
+protected-questionnaire/password transitions also irreversibly revoke applicable
+history through a server-only form version, even if protection is reversed before pruning.
+
+Deploy the journey migrations and API before enabling collection in a new
+environment. Verify the scheduler and private storage before enabling replay.
+Context capabilities last seven days and refresh deployment policy when resumed.
+Page proofs expire after 30 minutes for new entries; already-admitted visits
+continue only while current access, privacy and the form's revocation version still match.
+Client batches
+contain at most 50 events, with separate telemetry throttles and no product
+presence updates. Active time pauses on blur/hidden state and after 60 seconds
+of inactivity; sessions split at 30 minutes. These are observed intervals, not
+proof of human attention.
+
+**UX-first rollout:** public-form/signing collection and replay ship off. Enable
+them only after environment-specific privacy, input/submission/signing and
+optimized off/on performance checks. The recorder starts/checkpoints only during
+idle time, retains a fresh masked snapshot in every segment, and stops under DOM,
+frame-time, network or storage pressure. Gaps are intentional; never interpret
+missing recording as inactivity or promise zero overhead.
+
+For rollback, turn off the API/client collection switches (or only both replay
+switches). Keep the migrations, private storage and scheduler in place so
+retained history remains readable and expires correctly. These are application
+environment variables; they are not automatically wired to repository Actions
+variables.
+
+### Google Drive Integration
+
+The Drive integration writes files into a customer's own Google Drive, which is
+a side effect nobody can undo from Formy — so it ships behind a switch that
+fails closed.
+
+| Variable Name                       | Description                                                                                                                                                                                                                                                              |
+| ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `GOOGLE_DRIVE_INTEGRATION_ENABLED`  | Master kill switch, **`false` by default**. When off the integration is not offered at all, and one already configured stops running, while its settings stay stored and readable. This is the supported rollback, and it is deliberately separate from the Google OAuth credentials — turning it off leaves Google Sheets and Google sign-in untouched. |
+
+<Note>
+  On Formy Cloud this is not edited by hand. Set the repository variable
+  `GOOGLE_DRIVE_INTEGRATION_ENABLED` to `true`
+  (**Settings → Secrets and variables → Actions → Variables**) and re-run the
+  **Deploy to Production** workflow — Terraform reads it as
+  `TF_VAR_google_drive_integration_enabled` and puts it on the API and queue
+  tasks. The queue worker is what actually uploads, so the deploy has to finish
+  before the switch takes effect.
+</Note>
+
+### Annual Report Remote Signing
+
+Representatives send a client's annual report for remote signing
+([Annual report remote signing](/features/annual-report-signing)). The mode is
+dark-launched: staff and an allowlist can send until the customer switch is on.
+
+| Variable Name | Description |
+| --- | --- |
+| `ANNUAL_REPORT_SIGNING_ENABLED` | Kill switch, `true` by default. Off, nothing new can be sent and signing links answer as unavailable; stored requests and responses stay readable. |
+| `ANNUAL_REPORT_SIGNING_CUSTOMERS_ENABLED` | `false` by default. When `true`, every workspace member with write access can send. When `false`, only admins, moderators and `ANNUAL_REPORT_SIGNING_USER_IDS` can. |
+| `ANNUAL_REPORT_SIGNING_USER_IDS` | Comma-separated user ids who may send while the customer switch is off. |
+| `ANNUAL_REPORT_LINK_TTL_DAYS` | Days a signing link stays valid, `30` by default. A resend issues a new link. |
+| `ANNUAL_REPORT_ACCESS_TTL_SECONDS` | How long a verified signing session lasts in the client's browser, `3600` by default. |
+| `ANNUAL_REPORT_ATTACHMENT_MAX_BYTES` | Largest signed PDF attached to the copy emails, `7340032` by default. Larger copies are offered as a download. |
+
+<Note>
+  On Formy Cloud the customer switch and the allowlist are the repository
+  variables `ANNUAL_REPORT_SIGNING_CUSTOMERS_ENABLED` and
+  `ANNUAL_REPORT_SIGNING_USER_IDS`; the deploy passes them to Terraform as
+  `TF_VAR_annual_report_signing_customers_enabled` and
+  `TF_VAR_annual_report_signing_user_ids`.
+</Note>
+
+### Morning (חשבונית ירוקה) Integration
+
+The Morning integration issues real fiscal documents, which cannot be edited or
+deleted once created. Both switches below fail closed, and neither is available
+on self-hosted installs.
+
+| Variable Name                 | Description                                                                                                                                                                                                                                                                                                                    |
+| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `MORNING_INTEGRATION_ENABLED` | Master kill switch, **`false` by default**. When off, no Morning document is created by any path, while stored connections, form configuration and issuance history stay readable and reconcilable. This is the supported rollback. It is also what keeps the integration off installs where `pricing_enabled()` is false, since those resolve every workspace to the Unlimited tier. |
+| `MORNING_WORKSPACE_ALLOWLIST` | Comma-separated workspace ids. Empty (the default) means every workspace that passes the plan gate. Used to keep the integration limited to the pilot customer, or to contain an incident to a single workspace without disabling it globally.                                                                                    |
+| `MORNING_PARTNER_AUTH_CODE_SANDBOX` | Formy's partner Authorization Code for Morning's sandbox, exactly as Morning sent it. A secret. Without it, the sandbox is not offered for connecting by approval. |
+| `MORNING_PARTNER_AUTH_CODE_PRODUCTION` | The same for Morning's production environment. A secret. Without it, nobody can connect a real Morning account. |
+| `MORNING_PARTNER_CUSTOMERS_ENABLED` | `false` by default. When `true` and the production code is set, customers can connect Morning by approval. When `false`, customers see a request-help state and only staff can connect. |
+| `MORNING_PARTNER_SANDBOX_USER_IDS` | Comma-separated user ids who may connect the sandbox besides admins and moderators. |
+| `MORNING_PARTNER_CALLBACK_BASE_URL` | Where Morning sends approvals. Defaults to `APP_URL` + `/api`; must be public HTTPS. |
+
+<Note>
+  On Formy Cloud neither of these is edited by hand. Set the repository
+  variables `MORNING_INTEGRATION_ENABLED` and `MORNING_WORKSPACE_ALLOWLIST`
+  (**Settings → Secrets and variables → Actions → Variables**) and re-run the
+  **Deploy to Production** workflow — Terraform reads them as
+  `TF_VAR_morning_integration_enabled` and `TF_VAR_morning_workspace_allowlist`
+  and puts them on the API, queue and scheduler tasks.
+
+  Set the allowlist **in the same deploy** that turns the switch on, not after
+  it. Issuance runs on the queue worker, which reads the same block, so a
+  deploy that enables the switch with an empty allowlist opens the writer to
+  every workspace on a qualifying plan — and a Morning document, once issued,
+  cannot be withdrawn.
+</Note>
+
+<Warning>
+  A `morning_integration` [account feature flag](#account-feature-flags) beats
+  all three Morning gates — the kill switch, the allowlist, and the plan — for
+  the account it is granted to. Turning `MORNING_INTEGRATION_ENABLED` off
+  therefore does **not** stop a flagged customer on its own. To close the
+  integration for everyone, also set `FEATURE_FLAGS_ENABLED=false`.
+</Warning>
+
+Turning the kill switch off never deletes anything. See the
+[Morning integration runbook](https://github.com/CodePalAI/formy/blob/main/docs/morning-integration-runbook.md)
+for incident handling.
+
+### CashCow (קאש קאו) App Market
+
+The CashCow app opens Formy inside a CashCow store's admin, shows Formy forms
+on the storefront, and sends paying customers a prefilled form or document to
+sign. It fails closed: without the switch **and** the app token, every launch is
+refused and the storefront script gets an empty configuration.
+
+| Variable Name | Description |
+| --- | --- |
+| `CASHCOW_INTEGRATION_ENABLED` | Master kill switch, **`false` by default**. Off, launches are refused, the storefront shows nothing, polling and events stop, and queued sends are skipped. Links, rules and history are kept, and disconnecting still works. |
+| `CASHCOW_STORE_ALLOWLIST` | Comma-separated CashCow store ids. Empty (the default) means every store; only ever narrows. |
+| `CASHCOW_APP_ID` | The app id CashCow assigned at registration. When set, a launch signed for another app is refused. |
+| `CASHCOW_APP_TOKEN` | The app token from CashCow's developer page. A secret: it decrypts every `signed_request`. |
+| `CASHCOW_EVENT_SECRET` | The random path segment of the event URL registered at CashCow (16-128 characters of `A-Z a-z 0-9 _ -`). A secret. Without it the event URL answers 404 and orders are found by polling alone. |
+| `CASHCOW_DRIVER` | `http` (default). `fake` serves a pretend store for local development and is refused in production. |
+| `CASHCOW_SESSION_SECRET` | Optional. Signs the store sessions the settings page uses; derived from `APP_KEY` when empty. Changing it signs every open settings page out. |
+| `CASHCOW_SIGNED_REQUEST_MAX_AGE` | How old a `signed_request` may be, in seconds. Default `900`. |
+
+<Note>
+  On Formy Cloud, set the repository variables `CASHCOW_INTEGRATION_ENABLED`,
+  `CASHCOW_STORE_ALLOWLIST` and `CASHCOW_APP_ID`, and put `CASHCOW_APP_TOKEN`
+  and `CASHCOW_EVENT_SECRET` in `formy/prod/app` with
+  `scripts/secrets/app_secret.py set`. The next **Deploy to Production** wires
+  whichever secrets the bundle holds. The
+  [CashCow runbook](https://github.com/CodePalAI/formy/blob/main/docs/cashcow-integration-runbook.md)
+  has the values to register at CashCow and the incident steps.
+</Note>
+
+### Batch Fill
+
+Batch fill (מילוי מרוכז) creates responses from a saved list on the owner's
+behalf (see `docs/features/batch-fill.mdx`). It is on by default and gated by
+plan with bulk send (its `bulk_send` feature, Lite and above, withheld on trials).
+
+| Variable Name                                | Description |
+| -------------------------------------------- | ----------- |
+| `FORMY_BATCH_FILL_ENABLED`                   | Kill switch, **`true` by default**. Off hides the tab and refuses the API with the `feature_unavailable` reason, which the client never answers with a checkout. Lists and runs stay stored. |
+| `FORMY_BATCH_FILL_MAX_LIST_ROWS`             | Most rows a form's list may hold. Defaults to `1000`. |
+| `FORMY_BATCH_FILL_MAX_RUN_ROWS`              | Most responses one round creates. Defaults to `500`, the PDF archive export's cap, so "download all PDFs" covers the whole round. |
+| `FORMY_BATCH_FILL_SLICE_ROWS`                | Rows one queue job creates before handing the rest to a new job. Defaults to `25`. |
+| `FORMY_BATCH_FILL_SLICE_SECONDS`             | Time budget of one slice, kept well inside the worker's 60-second timeout. Defaults to `40`. |
+| `FORMY_BATCH_FILL_STALE_AFTER_MINUTES`       | How long a run may show no progress before `formy:batch-fill-sweep` hands it to a new slice. Defaults to `10`. |
+| `FORMY_BATCH_FILL_FAILED_ROW_RETENTION_DAYS` | Days the values of rows that never became a response are kept after a run ends, for a retry. Defaults to `30`. |
+| `FORMY_BATCH_FILL_RUN_RETENTION_DAYS`        | Days a run, which records each row's last response, is kept. Defaults to `400`. |
+
+### Account Feature Flags
+
+Per-user grants, written from the admin panel, that open a capability the
+customer's plan — or this deployment — does not otherwise sell. The registry of
+what can be granted lives in `api/config/feature-flags.php`; the grants
+themselves live in the `user_feature_flags` table.
+
+A flag granted to a user applies to every workspace where that user is an
+admin owner, which mirrors how plan entitlement is already resolved.
+
+| Variable Name             | Description                                                                                                                                                                                                          |
+| ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `FEATURE_FLAGS_ENABLED`   | Master switch for the whole override layer, **`true` by default**. Setting it to `false` stops every stored grant from having any effect, returning the install to plan and config entitlement, without deleting anything. This is the one lever that withdraws all overrides at once. |
+| `FEATURE_FLAGS_CACHE_TTL` | How long, in seconds, a resolved flag lookup is cached. Defaults to `300`. Writes from the admin panel invalidate the cache immediately, so this only bounds staleness after a direct database change.                 |
+
+Turning the master switch back on restores every grant exactly as it was.
+
+### No-Card Plan Trial
+
+A Free account that has built a form can try a paid plan for a short time,
+started by the owner with one click. It then drops back to Free on its own.
+There is no card and nothing to cancel. The offer is made unasked only to an
+account with a public form that collects signatures (it publishes one, or adds
+a signature field or signing flow to a form that is already public). Every
+other account meets it only at a plan wall it ran into itself. (`FORMY_PLAN_TRIAL_START=auto`
+restores the earlier behaviour, where publishing a signature form started the
+trial by itself.)
+
+- **Who qualifies:** the workspace's quota owner, once per account ever. The
+  account must be on Free and never have held a subscription of any kind
+  (paid, cancelled or a staff grant). Staff accounts never qualify.
+- **How it starts:** the `/user` payload carries `plan_trial_offer` (the tier,
+  its length, what it improves over Free read from `config/plans.php`, what it
+  withholds, whether a public signature form exists (`has_signature_form`),
+  whether the account has built any form (`has_form`, drafts included), and
+  whether the owner said "not now") for an eligible Free account, and null for
+  everyone else. A new form refreshes the cached offer, so `has_form` turns on
+  at once.
+  - **Unasked**, for signature forms only: the share page of a public signature
+    form offers it, and the sidebar keeps a quiet way back to it after "not now".
+    The signer-blocked and quota-warning emails offer it again when the monthly
+    allowance runs low.
+  - **At a plan wall**, for any account with a form: the upgrade dialog every
+    plan wall opens shows a quiet row under the paid plans (surface
+    `plan_gate`), only when the trial's plan lifts that wall. Walls the trial
+    holds back (bulk send, SMS, teammates), account limits (workspaces), and
+    plans above the trial's get no row. The question-cap dialog offers to
+    publish a long draft on the trial (surface `field_cap`), then publishes it.
+    The dashboard's quota banner offers it beside the upgrade when signed
+    documents or storage run low and the trial's plan has more. "Not now" does
+    not hide these, because the person asked for the plan just then.
+  - `POST /plan-trial/start` starts it for the signed-in account (idempotent; it
+    needs a form in a workspace the account administers), and
+    `POST /plan-trial/offer/dismiss` records "not now". The email links land on
+    `/plan-trial`. In `auto` mode a `FormSaved` listener dispatches
+    `StartPlanTrial`, a queued job that runs only after the save commits, instead.
+- **How it runs:** the start creates a manual grant with
+  an already-accepted offer marked `source = trial` in `pro_grant_offers`. The hourly
+  `subscriptions:process-pro-grants` command runs the trial's emails, each
+  sent once: a check-in at the halfway point (what the trial has been used for
+  so far and the date it ends; skipped once the trial is inside the reminder's
+  three days), the reminder three days before the end, a last reminder in the
+  final 24 hours (not within 12 hours of the earlier reminder, and alone when
+  that one never went), and the ended email after it ends the grant within the
+  hour its access ends. A confirmation email goes out when the trial starts.
+  Every trial email that talks about the end says what Free means for a
+  signature form: its monthly allowance of signed documents, and that once it
+  is used, signers are turned away until the next month. The check-in, both
+  reminders and the ended email keep the email send window (no nights, Shabbat
+  or festivals): the grant still ends on the hour, and an email due while the
+  window is closed waits for the next opening (`midpoint_held_until` /
+  `reminder_held_until` / `last_day_held_until` / `ended_email_held_until` on
+  the offer), is sent once, and leaves one `send_window` event in the user's
+  email journey. A check-in or reminder still held when its moment has passed
+  is not sent. Staff gifts get only the reminder and the ended email. The
+  confirmation email answers the owner's own click and is never held.
+- **What it does not unlock:** bulk send and SMS/WhatsApp delivery (and
+  their messaging credits) wait for a payment, because a trial needs no card
+  and those spend money per use or reach people who never asked to hear from
+  the account (`PlanPolicy::TRIAL_WITHHELD_FEATURES`). So do team invites:
+  Free has none, so teammates added during a trial would be removed, without
+  notice, the hour it ended. Those features follow the
+  plan the workspace would have without the trial: Free, or the plan of another
+  admin who pays for one. They open the moment the trial holder pays or is given
+  a plan by staff, and an account feature flag granted from the admin panel
+  lifts them too. The workspace resource lists what is held back in
+  `plan_trial_withheld_features`, so the app can say "after the trial" rather
+  than name a lower plan. New-account spam screening, including the AI spam
+  check, also treats a trial as unpaid.
+- **When it ends:** the account is back on Free, and Free's monthly count of
+  signed documents starts at the trial's end, so the documents signed on the
+  trial do not turn signers away for the rest of the month. The check-in, both
+  reminders and the ended email show what the trial was used for (forms that
+  received responses, signed documents, responses) and link to checkout for the
+  smallest plan that covers a month of it (one with team invites if the account
+  has teammates). None goes out when something else now supplies the plan.
+- **Where users see it:** the dashboard banner and the sidebar card name the
+  trial and offer to keep the plan, and the plan badge reads "Basic · ניסיון".
+  In the reminder window (the same three days as the email) `active_plan_grant`
+  carries `ending_soon` and the trial's usage, and the dashboard and every form
+  page show what Free will mean for the account, with checkout for the plan that
+  fits. A trial's `active_plan_grant` and `plan_trial_ended` also carry
+  `collects_signatures` (whether the account has a public signature form),
+  `free_fields` (Free's question cap) and, from the reminder window on,
+  `long_forms` (published forms over that cap): Free's signing allowance is
+  mentioned only to an account that collects signatures, and long forms are
+  named with what Free means for them (they stay public, but saving edits needs
+  a plan or a shorter form). For 14 days after it ends, `plan_trial_ended` drives a one-time "you are
+  back on Free" notice, closed with `POST /plan-trial/ended-notice/dismiss`.
+- **On the pricing page:** in `offer` mode the public plan matrix carries
+  `plan_trial` (`{tier, days}`, null otherwise), and `/pricing` promises it to a
+  guest under the H1 and answers "is there a trial?" in its FAQ, unless a
+  checkout free trial (below) is configured for the cycle on screen: that one is
+  attached to the paid buttons, so it is the one promised.
+- **Measuring it:** each start writes a `plan.trial_started` audit event (with
+  `trigger` and, for an accepted offer, the `surface`), and each "not now" a
+  `plan.trial_offer_dismissed` event. The emails' checkout links carry their own
+  gates (`trial_midpoint_email`, `trial_email`, `trial_last_day_email`).
+  `infra/prod-readonly/snippets/trial-lifecycle.php` reports every trial's
+  outcome (active, converted, lapsed), which lifecycle emails it got, how much
+  it was used and the trial checkouts, in aggregate.
+- **Under test:** it is off in `phpunit.xml` and in the isolated Postgres
+  runners, because any fixture that publishes a signature form would otherwise
+  move its owner onto the trial plan. `tests/Feature/Billing/PlanTrialTest.php`
+  turns it on.
+
+| Variable Name              | Description                                                                                                  |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| `FORMY_PLAN_TRIAL_ENABLED` | Starts trials for new qualifying accounts. **`true` by default**, and inert unless pricing is enabled. Turning it off stops new trials; running ones continue to their end date. |
+| `FORMY_PLAN_TRIAL_TIER`    | The plan tried. Defaults to `basic`. Must be a grantable tier (`lite`, `basic`, `pro`, `enterprise`).          |
+| `FORMY_PLAN_TRIAL_DAYS`    | Length of the trial in days. Defaults to `14`.                                                               |
+| `FORMY_PLAN_TRIAL_START`   | `offer` (default): the owner starts the trial from the offer. `auto`: publishing a signature form starts it. Any other value means `offer`. |
+
+### Checkout Free Trial
+
+A first-time buyer's Paddle checkout can open on a free trial: the card is
+taken, nothing is charged for the trial's days, and Paddle charges the plan
+price when it ends unless the subscription was cancelled first. Paddle runs the
+whole thing; Formy only chooses which price the checkout opens with.
+
+- **The prices:** Paddle attaches a trial to a *price*, so each plan price has a
+  trial twin: same product, amount and cycle, plus `trial_period`.
+  `scripts/paddle/create-trial-prices.py` creates the six twins (dry run by
+  default, `--apply` to create, safe to run twice) and prints their ids; run it
+  with `--help-key` for the API key it needs. `php artisan
+  plans:verify-paddle-prices` checks each configured twin against its plan and
+  against `PADDLE_TRIAL_DAYS`.
+- **Who gets it:** the same rule as the no-card plan trial, which it shares
+  (`PlanTrialService::eligible`): once per account, and never after any
+  subscription, grant or trial. Everyone else is sold the plan price.
+- **When it is on:** per price. A plan and cycle with no trial id configured
+  sells exactly as before, so with none configured the offer does not exist.
+  The plan matrix publishes which plans have one (`trial`), and the user
+  resource says whether this account still qualifies (`checkout_trial_eligible`).
+  While none is configured, `/pricing` promises no card trial: its hero and FAQ
+  fall back to the no-card plan trial, or to the Free plan.
+- **Turning it off:** set `PADDLE_TRIAL_OFFER_ENABLED=false`. Do not remove a
+  trial id that has been sold: a subscription keeps its price id for life, and
+  the app recognises plans (billing screen, revenue, plan changes, the yearly
+  quota) by these ids.
+- **Why it is not in `pricing.production`:** the native entitlement manifest
+  fingerprints that block, so a trial id there would invalidate the sealed
+  entitlement epoch on deploy, and again each time an id was set. The ids
+  live in `pricing.trial_prices`.
+- **Who else is refused:** a new admin of a workspace that has already had a
+  subscription, a grant or a trial, since a workspace takes its best admin's
+  plan. An abandoned trial checkout resumes as a trial only while the account
+  still qualifies.
+- **Marketing:** a trial checkout captures nothing, so it is reported to Meta
+  as `StartTrial` (value 0, the plan's price as `predicted_ltv`), never as a
+  `Purchase`.
+- **While it runs:** the subscription is `trialing`, which the app treats as
+  paid access. Plan and seat changes during it are sent with `do_not_bill`,
+  the only mode Paddle accepts for a trialing subscription; they take effect
+  at once and are billed from the first charge. Paddle emails the customer
+  before the trial ends.
+
+| Variable Name                          | Description                                                                 |
+| -------------------------------------- | --------------------------------------------------------------------------- |
+| `PADDLE_PROD_{PLAN}_PRICE_{CYCLE}_TRIAL` | Trial twin of each live plan price, e.g. `PADDLE_PROD_LITE_PRICE_MONTHLY_TRIAL`. Empty means that plan and cycle sell without a trial. |
+| `PADDLE_TEST_{PLAN}_PRICE_{CYCLE}_TRIAL` | The same, for the sandbox catalog used outside production.                |
+| `PADDLE_TRIAL_DAYS`                    | The trial length the app promises in copy. Defaults to `14`; must match the prices' trial period. |
+| `PADDLE_TRIAL_OFFER_ENABLED`           | `false` stops offering the trial while still recognising subscriptions that started on it. Defaults to `true`. |
+
+### Nonprofit / Student Paddle Discount
+
+Registered nonprofits and students ask for the 50% discount in the app, with a
+proof document, before they pay (`/discount-request`, or the dialog on the
+pricing and checkout pages). A moderator approves or rejects it in the
+backoffice (**Discount requests** tab, or the user lookup). From the approval
+on, the server creates that user's checkout transaction with `PADDLE_DISCOUNT_ID`
+already applied, so the discount counts from the first charge (from the first
+charge after the trial on a trial price); the discount id is never sent to the
+browser. If the user already has an active or trialing subscription, approval
+applies the discount to it from the next billing period with no immediate
+charge or credit, the same as the lookup's **Apply 50% discount** action.
+See [Paddle catalogue](/configuration/paddle-catalogue#nonprofit-student-discount)
+for what the Paddle discount must look like.
+
+| Variable Name        | Description                                                                 |
+| -------------------- | --------------------------------------------------------------------------- |
+| `PADDLE_DISCOUNT_ID` | Paddle discount id (`dsc_...`) for the recurring 50% nonprofit/student discount. Used on approved users' checkout transactions and by the admin lookup's apply action. Empty turns the whole feature off: no requests, no checkout discount. |
+| `FORMY_DISCOUNT_PROOF_RETENTION_DAYS` | Days a proof document is kept after the decision before `billing:purge-discount-proofs` deletes it. Defaults to `30`. |
+| `FORMY_DISCOUNT_PENDING_EXPIRY_DAYS` | Days an undecided request stays open before it lapses and its proof is deleted. Defaults to `60`. |
+| `FORMY_DISCOUNT_MAX_PROOF_KB` | Largest proof upload, in KB. Defaults to `10240` (10 MB). |
+
+New requests are announced to `FORMY_SALES_EMAIL` (falling back to
+`ADMIN_EMAILS`) without the document, and appear in the daily sales digest
+until they are decided.
+
+### Email Verification Code
+
+Publishing a form requires a verified email address. The signed link sent at
+registration is still the primary way to verify, but it is the wrong shape at
+the moment of publishing: the author is looking at Formy, and the link asks them
+to leave, find a mail client, and come back. That round trip is where first
+forms were lost — the form stayed a draft, the link the author shared was dead,
+and they blamed the product rather than the step they missed.
+
+So the publish dialog offers a short code instead, which the author retypes
+without leaving the page. Both paths end in the same place, so somebody who
+ignores the code and clicks the link later is simply verified.
+
+The code is only safe because of the guards below: without the attempt counter
+a six-digit number is walkable, and the cooldown is what stops the endpoint
+being used to bomb an inbox.
+
+| Variable Name                                            | Description                                                                                                    |
+| -------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| `FORMY_EMAIL_VERIFICATION_CODE_LENGTH`                   | Digits in the code. Defaults to `6`.                                                                           |
+| `FORMY_EMAIL_VERIFICATION_CODE_TTL_SECONDS`              | How long a code stays valid. Defaults to `900` (15 minutes). Pinned at issue, so a wrong guess cannot extend it. |
+| `FORMY_EMAIL_VERIFICATION_CODE_MAX_ATTEMPTS`             | Wrong guesses before the code is destroyed. Defaults to `5`.                                                   |
+| `FORMY_EMAIL_VERIFICATION_CODE_RESEND_COOLDOWN_SECONDS`  | Minimum gap between code requests for one address. Defaults to `30`.                                            |
+
+### Mobile Number at Sign-up
+
+Whether a new account gives a mobile number, read through
+`RegistrationPolicy::phoneMode()` and published to the client as
+`auth.registration_phone`. An instance that does not sign up the public (a
+closed self-hosted install) is always `off`, whatever this says.
+
+| Variable Name              | Description |
+| -------------------------- | ----------- |
+| `FORMY_REGISTRATION_PHONE` | `off` (default): no number is asked for or stored. `optional`: the register form offers the field. `required`: every new account needs a mobile number; Google, One Tap, Facebook and Apple sign-ups are held at the phone step until they give one, while accounts created earlier are never held. Setting it back to `optional` releases everyone at once. Production reads the `FORMY_REGISTRATION_PHONE` repository variable. |
+
+The WhatsApp welcome that follows a new number is configured separately; see
+[Direct Meta WhatsApp onboarding](/configuration/direct-meta-whatsapp-onboarding).
+
+### Internal Email Engine
+
+These drive the engine that replaced Make.com — the ledger, consent, automations
+and broadcasts. See [Email System](/configuration/email-system) for what each
+part does.
+
+| Variable Name                            | Description                                                                                                                                                                              |
+| ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `FORMY_EMAIL_LEDGER_ENABLED`             | Record every outgoing email. Defaults to `true`. Disabling it does not stop mail, it stops the record of it, so the only reason to touch this is a broken table.                          |
+| `FORMY_EMAIL_LEDGER_RETENTION_DAYS`      | How long ledger rows are kept. Defaults to `400` — long enough to answer "did this customer ever get that email?" more than a year later, which is the question that actually gets asked. |
+| `FORMY_EMAIL_LEDGER_STORE_BODIES`        | Keep what each message said, not just that it was sent. Defaults to `true`. The contents are shown only in the admin message inspector, and are removed with the ledger row they belong to. |
+| `FORMY_EMAIL_LEDGER_BODY_MAX_BYTES`      | Ceiling on a single stored body. Defaults to `262144` (256 KB). Longer messages are cut and flagged, so the inspector says so rather than showing one that appears to end mid-sentence.   |
+| `FORMY_EMAIL_CONSENT_ENABLED`            | Honour unsubscribes and suppressions before sending. Defaults to `true`. Turning it off mails people who asked you not to; it exists for local development only.                          |
+| `FORMY_EMAIL_AUTOMATIONS_ENABLED`        | Master switch for journey enrolment. Defaults to `true`. Turning it off stops enrolment without touching the automations themselves, so a bad journey stops in seconds and in-flight runs stay readable. |
+| `FORMY_EMAIL_AUTOMATIONS_BATCH`          | Runs advanced in one scheduler tick. Defaults to `500`.                                                                                                                                  |
+| `FORMY_EMAIL_BROADCASTS_ENABLED`         | Master switch for admin broadcasts. Defaults to `true`.                                                                                                                                  |
+| `FORMY_EMAIL_BROADCAST_THROTTLE`         | Recipients per minute for a campaign that does not set its own. Defaults to `60`. The scheduler ticks once a minute, so this is literally one tick's allowance.                           |
+| `FORMY_EMAIL_BROADCAST_RECLAIM_MINUTES`  | How long a claimed recipient may sit unsent before another worker retries it. Defaults to `15`. Guards against a worker dying mid-batch and stranding those recipients.                   |
+| `FORMY_EMAIL_TIMEZONE`                   | Timezone the send window is evaluated in. Defaults to `Asia/Jerusalem`.                                                                                                                  |
+| `FORMY_EMAIL_RESPECT_SHABBAT`            | Hold non-transactional mail from Friday candle-lighting to Saturday nightfall. Defaults to `true`.                                                                                       |
+| `FORMY_EMAIL_RESPECT_HOLIDAYS`           | Hold non-transactional mail over the biblical festivals. Defaults to `true`.                                                                                                            |
+| `FORMY_EMAIL_REACTIVE_FRESH_MINUTES`     | A reactive journey, such as the welcome or "first response arrived", that reaches its send within this many minutes of enrolment skips quiet hours. Shabbat and the festivals still hold it. Defaults to `30`; `0` turns it off. |
+
+Held mail is not dropped — it is delivered at the next opening. Transactional
+mail ignores the window entirely.
+
+## Front-end Environment Variables
+
+| Variable Name                     | Description                                                                                                                                                                                                                                                                                                                                      |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `NUXT_PUBLIC_APP_URL`             | Public facing URL of the Nuxt application.                                                                                                                                                                                                                                                                                                       |
+| `NUXT_PUBLIC_API_BASE`            | Base URL for the Laravel API.                                                                                                                                                                                                                                                                                                                    |
+| `NUXT_PUBLIC_H_CAPTCHA_SITE_KEY` | Optional front-end fallback for the hCaptcha site key. Prefer `H_CAPTCHA_SITE_KEY` on the API: it serves the key to both public forms and the registration page, so the widget can never drift out of sync with the secret the API verifies against. |
+| `NUXT_PUBLIC_RE_CAPTCHA_SITE_KEY` | Optional front-end fallback for the reCAPTCHA site key. Prefer `RE_CAPTCHA_SITE_KEY` on the API: it serves the key to both public forms and the registration page, so the widget can never drift out of sync with the secret the API verifies against. |
+| `NUXT_API_SECRET`                 | Shared secret key between Nuxt and Laravel backend.                                                                                                                                                                                                                                                                                              |
+| `NUXT_CASHCOW_FRAME_ANCESTORS`    | Origins allowed to frame the CashCow settings page (`/cashcow/app`), space- or comma-separated HTTPS origins. Defaults to `https://app.cashcow.co.il https://*.cashcow.co.il`. Server-only; no other page is affected, and the connect popup can never be framed. |
+| `NUXT_PUBLIC_ROOT_REDIRECT_URL`   | Permanently redirects users visiting the root path (/), /integrations, or any non-existent (404) page to the specified URL. This effectively "hides" Formy's public pages while keeping forms and admin functionality accessible. See [Subdomain Redirect Configuration](../configuration/subdomain-redirect) for detailed setup and examples. |
+
+import CloudVersion from "/snippets/cloud-version.mdx";
+
+<CloudVersion />
+
+## Docker Environment Variables
+
+When running Formy with Docker, there are some important considerations for handling environment variables:
+
+### Updating Environment Variables
+
+When changing environment variables in your `.env` files, you need to recreate the containers for the changes to take effect. Simply restarting the containers is not sufficient as Docker only loads environment variables when containers are created.
+
+To apply new environment variable changes:
+
+```bash
+# For a specific service (e.g., ui)
+docker compose down ui
+docker compose up -d ui
+
+# For all services
+docker compose down
+docker compose up -d
+```
+
+<Warning>
+    A simple `docker compose restart` will not reload environment variables from
+    your `.env` files. You must use `down` and `up` commands to recreate the
+    containers.
+</Warning>

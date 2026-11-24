@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "path": "/templates/survey-templates",
+  "inputs": {
+    "content": "58aca63e64ab",
+    "renderer": "f1e1d5e72ee9",
+    "fan": "d5c8a019b68c"
+  },
+  "card": {
+    "src": "/img/og/templates/survey-templates.ec6ae6758eb7.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 85291,
+    "sourceType": "composite",
+    "alt": "דוגמאות לסקרים, מסודרות לפי מטרה. אוסף תבניות של Formy, עם שלוש תבניות בטלפון: \"טופס משוב לקוחות וסקר שביעות רצון\", \"סקר שביעות רצון ומשוב עובדים\" ו\"סקר הערכת קורס\".",
+    "previous": [
+      {
+        "src": "/img/og/templates/survey-templates.afc5cc9d5772.jpg",
+        "bytes": 86006,
+        "until": "2027-05-11"
+      }
+    ]
+  },
+  "figures": []
+}

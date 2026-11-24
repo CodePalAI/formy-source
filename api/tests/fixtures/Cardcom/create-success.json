@@ -1,0 +1,8 @@
+{
+  "ResponseCode": 0,
+  "Description": "OK",
+  "LowProfileId": "2c61a9b2-d432-45f0-b7ac-cbae4fc0a29c",
+  "Url": "https://secure.cardcom.solutions/External/lowProfileClearing/1000.aspx?LowProfileCode=2c61a9b2-d432-45f0-b7ac-cbae4fc0a29c",
+  "UrlToPayPal": "https://secure.cardcom.solutions/External/LowProfileRedirectToPayPal.aspx?TerminalNumber=1000&LowProfileCode=2c61a9b2-d432-45f0-b7ac-cbae4fc0a29c",
+  "UrlToBit": "https://secure.cardcom.solutions/api/LPC5/Bit?TerminalNumber=1000&LowProfileCode=2c61a9b2-d432-45f0-b7ac-cbae4fc0a29c&e=0"
+}

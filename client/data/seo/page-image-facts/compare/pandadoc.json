@@ -1,0 +1,26 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/compare/pandadoc",
+    "cover": false,
+    "entry": {
+      "kicker": "השוואה",
+      "headline": "Formy מול PandaDoc",
+      "sub": "הצעות מחיר וחוזים לחתימה, תמחור, ומתי PandaDoc מתאימה יותר"
+    },
+    "names": []
+  },
+  "drawn": {
+    "kicker": "השוואה",
+    "headline": "Formy מול PandaDoc",
+    "sub": "הצעות מחיר וחוזים לחתימה, תמחור, ומתי PandaDoc מתאימה יותר"
+  },
+  "lines": {
+    "headline": [
+      "Formy מול PandaDoc"
+    ],
+    "sub": [
+      "הצעות מחיר וחוזים לחתימה, תמחור, ומתי PandaDoc מתאימה יותר"
+    ]
+  }
+}

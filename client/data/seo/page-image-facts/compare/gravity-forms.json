@@ -1,0 +1,27 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/compare/gravity-forms",
+    "cover": false,
+    "entry": {
+      "kicker": "השוואה",
+      "headline": "Formy מול Gravity Forms",
+      "sub": "תוסף ל-WordPress מול שירות מתארח, ומתי Gravity Forms מתאים יותר"
+    },
+    "names": []
+  },
+  "drawn": {
+    "kicker": "השוואה",
+    "headline": "Formy מול Gravity Forms",
+    "sub": "תוסף ל-WordPress מול שירות מתארח, ומתי Gravity Forms מתאים יותר"
+  },
+  "lines": {
+    "headline": [
+      "Formy מול Gravity Forms"
+    ],
+    "sub": [
+      "תוסף ל-WordPress מול שירות מתארח,",
+      "ומתי Gravity Forms מתאים יותר"
+    ]
+  }
+}

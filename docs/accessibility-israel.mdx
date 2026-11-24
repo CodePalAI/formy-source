@@ -1,0 +1,356 @@
+---
+title: "Israeli accessibility engineering"
+description: "Run Copilot's Hebrew/RTL accessibility workflow, gather repeatable evidence, and distinguish automated checks from Israeli legal sign-off."
+---
+
+## Status and scope
+
+Formy's engineering target is **WCAG 2.1 Level AA**, together with applicable
+Israeli requirements and national additions to IS 5568. This is a target, not a
+certification. Automated checks do not establish complete accessibility or legal
+compliance. Customer-authored content, generated documents and complete user
+processes need separate review.
+
+The reusable deliverables are:
+
+| Surface | Implementation |
+| --- | --- |
+| Copilot app/CLI/cloud-agent skill | `.github/skills/a11y-israel/SKILL.md` |
+| VS Code prompt | `.github/prompts/a11y-israel.prompt.md` |
+| Portable local audit | `client/scripts/a11y-check.mjs` |
+| Skip links | `client/components/accessibility/SkipLink.vue` |
+| Connected text field | `client/components/accessibility/AccessibleField.vue` |
+| Modal dialog | `client/components/accessibility/ModalDialog.vue` |
+| Public Hebrew statement | `client/pages/accessibility-statement.vue`, served at `/accessibility-statement` |
+
+Ask Copilot: **"Use the a11y-israel skill to audit and remediate these routes..."**.
+In clients supporting repository prompt files, select `/a11y-israel`. This does
+not depend on Claude Code; script commands also work without an agent.
+
+## Run the audit
+
+Use the supported Node runtime and normal frontend dependencies. Browser audits
+also need the selected Playwright engine; if missing, install it locally with
+`npx playwright install chromium` from `client/`.
+
+```bash
+cd client
+
+# Source candidates and document inventory only; never a runtime pass.
+npm run a11y:check -- --source-only
+
+# Verify the worktree URL printed by the isolated environment first.
+# Replace PORT with that environment's UI port.
+npm run a11y:check -- --base-url http://127.0.0.1:PORT \
+  --route / --route /login --route /accessibility-statement
+
+# Repeat for real authenticated routes using locally saved Playwright state.
+npm run a11y:check -- --base-url http://127.0.0.1:PORT \
+  --route /home --storage-state ../.playwright/a11y/auth.json
+
+# Select other installed engines/themes explicitly.
+npm run a11y:check -- --base-url http://127.0.0.1:PORT \
+  --route /accessibility-statement --browser firefox --color-scheme dark
+```
+
+Run `npm run a11y:check -- --help` for all options. For public forms in another
+language, set `--lang` and `--dir` to that content's actual language/direction.
+Use `--ready-selector` to identify loaded form/editor content rather than an empty
+shell. Save each run with `--output` when comparing routes, engines or themes.
+`--color-scheme` emulates an OS preference, not an application theme override.
+Check the reported root color scheme/theme classes; use the app's own theme
+control or authenticated state to audit a theme that overrides the OS preference.
+
+Run the Nuxt/Vitest component suite before starting the preview server: both
+regenerate `.nuxt` artifacts. Confirm that rendered HTML reflects your latest
+changes; local Nitro SWR entries can survive a server restart. Invalidate only
+the identified generated route-cache files in your own worktree, never a shared
+or production cache. A frontend-only preview does not verify backend delivery.
+
+The audit has **no production default** and does not submit forms, upload
+documents or send messages. Do not target production/private data without
+authorization. Keep reports, screenshots and storage state private and out of git;
+reports can contain rendered DOM and document URLs.
+
+### What the report means
+
+The default output is `.playwright/a11y/report.json` at the repository root.
+
+- **Source inventory:** scans the listed source roots recursively, including Vue,
+  HTML, JSX/TSX, CSS/SCSS and document references. It reports exact file/line
+  candidates and the excluded directories. Comments, examples and dynamic bindings
+  can produce false positives; runtime-generated content and URLs need additional
+  inspection. No regex match is automatically rewritten.
+- **Browser audit:** runs axe WCAG 2 A/AA and 2.1 A/AA rules on explicitly selected
+  routes at 1280 and 320 CSS pixels, plus language/direction, duplicate-ID,
+  main-landmark and keyboard-reachable skip-link checks. It waits for Nuxt
+  hydration to finish before locating ready content, and rejects server or
+  client-side redirects away from the requested route. It preserves violations and **incomplete**
+  results instead of disabling failing rules.
+- **Contrast axe could not rate:** axe parses colours with colorjs.io, which
+  rejects some colours browsers render, such as Tailwind v4's neutral greys
+  (`oklch(0.556 0 none)`). That text lands in `incomplete` as "Could not parse
+  color string". `manualContrastChecks` lists each such element once per route
+  and colour, with its selector, markup and the viewports it appeared at, and the
+  run prints the first ten. Measure each by hand against its actual background.
+- **Document inventory:** lists local PDF/DOCX/XLSX files, source references and
+  rendered download links (including extensionless links with a document download
+  filename). Every item starts **manual-review-required**. No binary document
+  checker is bundled, and no HTML equivalent is assumed.
+- **Coverage:** lists actual URL, viewport, selected engine/color preference, axe version,
+  browser version, rules and failed/unaudited targets. It does not exercise every interaction.
+
+Exit **0** means either an explicitly requested inventory completed or selected
+automated checks passed; inspect `status` to distinguish them. Exit **1** means
+violations, custom-check failures or unaudited routes. Exit **2** means invalid
+arguments or an infrastructure failure, such as a missing browser. None means
+"legally compliant." Manual-review candidates and axe incomplete results remain
+open even when automation exits successfully.
+
+## Exercise real product journeys
+
+The separate Playwright accessibility configuration leaves ordinary E2E runs
+unchanged. It supports Chromium, Firefox and WebKit; select an installed engine.
+Use an isolated, seeded worktree API with `MAIL_MAILER=log`, never a production
+account or mail transport.
+
+```bash
+cd client
+PLAYWRIGHT_NO_WEB_SERVER=1 \
+PLAYWRIGHT_BASE_URL=http://127.0.0.1:UI_PORT \
+PLAYWRIGHT_API_BASE_URL=http://127.0.0.1:API_PORT \
+npm run test:a11y -- --project=firefox
+```
+
+Replace both ports with the verified worktree ports. The suite creates
+UUID-named owned fixtures and verifies their identity before removing them.
+It exercises real Classic-form validation and submission in light/dark modes,
+Focused keyboard progression, authenticated dashboard/creator/editor/contact
+routes, mobile modal navigation, reporting validation and a local mail-log
+receipt, 320px reflow and text spacing. Axe results, including incomplete
+rules, are attached to the Playwright report.
+
+The doubled-text stress scenario overrides measured text sizes in the browser.
+It is useful regression coverage, **not a substitute for native browser
+text-only zoom or human screen-reader testing**. A failed engine launch or an
+unexpected redirect is a blocked check, not permission to audit another page.
+
+### Pinned toast accessibility patch
+
+Nuxt UI currently pins Reka 2.6.0. `client/patches/reka-ui+2.6.0.patch` preserves
+native toast-list semantics, makes keyboard focus proxies available to assistive
+technology instead of marking them `aria-hidden`, and joins announcement fragments
+as plain text instead of announcing JSON brackets and quotes. The existing hidden
+live region still announces notifications; field-error details remain excluded
+from duplicate toast announcements. F8, Tab and Escape behavior has explicit
+journey coverage. Source, ESM and CommonJS changes are kept in the same versioned
+patch, applied by the normal install/Docker pipeline.
+
+Do not replace this with a disabled axe rule. On dependency upgrades, review the
+patch and run the toast component and journey tests before removing it.
+
+## Reuse the Vue components
+
+Keep the current design system and existing form/overlay implementations.
+These are small adapters, not a parallel component library.
+
+`SkipLink` is mounted before app content. Each layout owns one
+`<main id="main" tabindex="-1">`; the homepage owns that landmark instead of its
+layout. A navigation bypass appears only when `#primary-navigation` is visible.
+Targets remain native fragment links and work with keyboard activation.
+Do not duplicate IDs or add another nested main landmark.
+
+```vue
+<template>
+  <VForm :form="form" @submit.prevent="onSubmit">
+    <AccessibleField
+      name="email"
+      :label="t('support.email')"
+      :help="t('support.email_hint')"
+      native-type="email"
+      autocomplete="email"
+      inputmode="email"
+      dir="ltr"
+      required
+    />
+  </VForm>
+</template>
+
+<script setup>
+import AccessibleField from '~/components/accessibility/AccessibleField.vue'
+
+const emit = defineEmits(['submit'])
+const { t } = useI18n()
+const form = useForm({ email: '' })
+function onSubmit() {
+  emit('submit', form)
+}
+</script>
+```
+
+`AccessibleField` generates a stable, instance-specific ID when omitted and
+delegates labels, help/error associations, invalid state, themes and validation to
+`TextInput`/`useFormInput`. Pass a unique explicit ID when external code focuses
+the field. Use the existing textarea, select and other field implementations for
+non-text controls. Server errors still come from `useForm`; do not invent a second
+validation engine.
+
+```vue
+<template>
+  <button type="button" @click="open = true">פרטי הפעולה</button>
+  <ModalDialog
+    v-model:open="open"
+    title="פרטי הפעולה"
+    description="אפשר לעיין בפרטים ולסגור בלי לשנות נתונים."
+  >
+    <template #body>
+      <p>לא יישלח מידע בעקבות פתיחת החלון.</p>
+      <button type="button" @click="open = false">סגירה</button>
+    </template>
+  </ModalDialog>
+</template>
+
+<script setup>
+import ModalDialog from '~/components/accessibility/ModalDialog.vue'
+const open = ref(false)
+</script>
+```
+
+The modal reuses `UModal`/Reka's focus trap, Escape handling, background isolation
+and title/description IDs. It restores focus for externally opened dialogs.
+Preserve existing unsaved-change/dismissal guards. Do not apply modal traps to
+ordinary menus, breadcrumbs or nonmodal popovers.
+
+On phones, the shared sidebar becomes a modal and keeps its existing contents
+mounted so workspace and settings drafts survive. Its content moves before
+dialog isolation runs; the background main region is inert and hidden to
+assistive technology until dismissal, with prior attributes restored afterward.
+Desktop navigation remains modeless.
+
+`SegmentedControl` represents a single-choice setting or view as a radio group,
+with roving focus, RTL arrows and disabled-item skipping. Do not give it tab
+semantics without associated tabpanels. Single-character navigation shortcuts
+only work while their navigation list has focus; ordinary links retain native
+Enter and modified-click behavior.
+
+The shared focus token is opaque, with a two-pixel outline and white separation
+ring, plus a forced-colors outline. Recheck actual adjacent-color contrast and
+clipping on customized forms; the default cannot certify every user theme.
+Shared validation errors use dark red on light surfaces and light red in dark
+mode rather than the previous low-contrast red text.
+Custom help slots retain one addressable helper element. Per-item server errors
+such as `files.0` mark the containing field invalid, associate its error text and
+clear when that field changes; exact-only `Errors` callers retain their existing
+behavior. Default placeholder/help colors, RTL choice-key handling, disabled
+choices, masked required fields, signature-upload controls and CAPTCHA recovery
+have separate component-level regression coverage. Provider SDK stand-ins do
+not verify real CAPTCHA alternatives or a complete signing process.
+
+## Complete the manual matrix
+
+For **every applicable WCAG 2.1 A/AA criterion and Israeli addition**, record
+pass, fail, not applicable (with reason), or not tested. A short sample of pages
+cannot establish conformance for a complete application.
+
+| Area | Evidence needed |
+| --- | --- |
+| Processes | Marketing/auth, dashboard/editor, Classic/Focused forms, embeds, signing, submit/error/success, uploads and downloads; include conditional and modal states |
+| Keyboard | Tab/Shift+Tab, Enter/Space, visible and unclipped focus, no traps, Escape/return focus, composite RTL arrows and Home/End; breadcrumbs retain normal Tab behavior |
+| Visual | Measured 4.5:1 text contrast; 3:1 large text and essential UI/graphics where applicable; dark/light and customer themes; color-independent meaning |
+| Resizing | Actual 200% **text** resize, text spacing, and 320 CSS-pixel reflow without loss; viewport emulation alone does not establish zoom behavior |
+| Assistive tech | Browser, OS and reader versions, date, tester and task results for Chrome/Firefox with NVDA, Edge with JAWS, Safari/macOS and iOS with VoiceOver |
+| Content | Language/reading order, meaningful alt text, headings, captions/transcripts/audio description, accessible CAPTCHA alternatives, timing and motion |
+| Documents | Owner/version, applicability, tags, language, headings, reading order, tables, controls and manual reader checks; equivalent HTML must preserve content and functionality |
+
+Large-text thresholds are 24 CSS pixels regular or approximately 18.66 CSS pixels
+bold. Do not flag every pixel-valued property as a resize failure. A media element,
+CAPTCHA or download requires context, not automatic removal. Dynamic notifications
+need appropriate live-region semantics without duplicate or per-keystroke noise.
+
+The browser engines Chromium and WebKit are **not** proof of testing installed
+Google Chrome, Microsoft Edge, Safari or their screen-reader integrations.
+
+### Document evidence from the applied audit
+
+The generated PDF path uses semantically structured HTML and Browsershot/Chromium.
+The source includes document language/title, headings, tables, alternatives and
+bidirectional isolation, with existing preview/export parity tests. That is not
+proof of the final PDF's tags or reading order. The signing/submission readers
+and PDF.js extracted-text disclosure are useful review surfaces, but equivalent
+content and functionality must still be checked for each document.
+
+Direct inspection of the two tracked static PDF files on 23 September 2026 found:
+
+| Artifact | Observed binary metadata | Remaining requirement |
+| --- | --- | --- |
+| `client/public/files/rental-extension-appendix.pdf` | Hebrew title, `Lang=he`, structure tree and `Marked=true` | Verify tag semantics, reading order and actual assistive-technology use; metadata is not certification |
+| `client/public/files/work-log-blank.pdf` | Hebrew title; no document language or structure tree | Review/remediate the printable document or provide a verified equivalent; do not label it accessible merely because it can be downloaded |
+
+No signed or archived PDF bytes were rewritten. External official PDFs,
+customer uploads, generated exports and spreadsheets remain separate review
+items; a missing explicit tagging option in source does not prove that Chromium
+produces untagged output.
+
+## Statement and operator sign-off
+
+The existing Hebrew statement separates the engineering target from verified
+status, marks the screen-reader matrix pending, explains document limitations and
+links to working product support UI plus existing email/WhatsApp destinations.
+The reporting button opens the shared support form with an accessibility-specific
+message. It does not send anything until the user submits, and it preserves an
+existing draft. The backend's receipt/error/retry flow is unchanged.
+
+Before legal sign-off/publication as a complete statement, the operator must
+confirm:
+
+- Legal entity, service applicability and employee count; if required, an actual
+  appointed coordinator's name, phone, email and accessible text alternatives.
+- Actual reception/branch locations and physical/service arrangements, parking,
+  entrances, toilets, hearing assistance and available alternatives. Do not infer
+  "no physical premises" from a SaaS business model.
+- Monitored contact destinations, a real accessibility intake owner, receipt date,
+  prompt alternative access, reasonable-time remediation and escalation records.
+- Document/content exemptions, if any, with their lawful basis and alternatives;
+  no blanket exemption for old content, third parties or user-generated forms.
+- Actual tested environments, versioned scope, unresolved limitations, review date
+  and approved public wording. Never replace a pending matrix with invented passes.
+
+The public page explicitly identifies missing coordinator/physical-arrangement
+details rather than inventing them. Completing those facts and the manual review
+is still required; the engineering workflow does not supply legal approval.
+
+## Israeli references and corrections
+
+Source review: **23 September 2026**. Recheck for amendments before relying on it.
+This is engineering documentation, not legal advice.
+
+| Topic | Verified distinction |
+| --- | --- |
+| IS 5568-1 | September 2023 edition, based on WCAG **2.0** with national changes; Israeli additions include section headings (2.4.10) at AA |
+| IS 5568-2 | September 2023 edition for downloadable digital documents; interactive documents/forms are outside Part 2 and fall under Part 1 |
+| Regulation 34 | Publish actual accessibility arrangements in the service and applicable physical locations |
+| Regulation 35ה | Prominent accessibility statement, implemented adjustments and contact details, including coordinator details where required |
+| Regulation 35א(ד) | Reasonable-time correction, no later than 60 days from receipt, within the provision's scope/conditions; alternative access as soon as possible |
+| Section 19מב | Relevant public service provider with **at least 25** employees appoints a coordinator; not section 19נ |
+
+The 60-day provision is **not blanket immunity**, an automatic waiting period,
+a waiver of user rights or a replacement for immediate alternative access.
+Applicability and exceptions require legal review. Do not put a "60-day damages
+shield" in the public statement.
+
+Official sources retrieved:
+
+- [Standards Institute: Part 1 catalogue](https://www.sii.org.il/lobby/standardization/standard-page/?id=6751&atch=10407)
+- [Standards Institute: Part 2 catalogue](https://www.sii.org.il/lobby/standardization/standard-page/?id=6753&atch=10408)
+- [Standards Institute public standards and current texts](https://www.sii.org.il/he/puublic-standards)
+- [W3C WCAG 2.1](https://www.w3.org/TR/WCAG21/)
+- [W3C: limits of evaluation tools](https://www.w3.org/WAI/test-evaluate/tools/selecting/)
+- [W3C: developing an accessibility statement](https://www.w3.org/WAI/planning/statements/)
+
+The [government law page](https://www.gov.il/he/departments/legalInfo/equal_rights_persons_disabilities_law)
+and Commission document endpoints could not be independently retrieved during
+this review. Statutory numbering/text was cross-checked using **Nevo's consolidated
+reproduction**, not a functioning official government copy:
+[service accessibility regulations](https://www.nevo.co.il/law_html/law01/500_865.htm)
+and [Equal Rights Law](https://www.nevo.co.il/law_html/law01/p214m2_001.htm).
+Obtain current authoritative legal confirmation before sign-off.

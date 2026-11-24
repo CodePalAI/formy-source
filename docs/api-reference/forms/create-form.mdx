@@ -1,0 +1,114 @@
+---
+openapi: post /open/forms
+---
+
+# Create Form
+
+Create a new form within a workspace.
+
+Creation needs no revision precondition. Use the returned persisted revision
+and ETag for the first subsequent save; an unsaved template or generated preview
+does not yet have a revision.
+
+## Authentication & Scope
+
+Requires a Personal Access Token with the `forms-write` ability.
+
+## Request
+
+```http
+POST /open/forms HTTP/1.1
+Host: formy.co.il
+Content-Type: application/json
+Authorization: Bearer <token>
+```
+
+### Body Parameters
+
+| Field          | Type    | Required | Description                                              |
+| -------------- | ------- | -------- | -------------------------------------------------------- |
+| workspace_id   | number  | Yes      | ID of the workspace that will own the form.             |
+| title          | string  | Yes      | Human-readable title shown in the dashboard.            |
+| visibility     | string  | Yes      | One of `public`, `draft`, or `closed`.                  |
+| language       | string  | Yes      | Two-letter ISO language code (e.g. `en`).               |
+| properties     | array   | Yes      | Array of form blocks (see `FormProperty` schema).       |
+| appearance fields | mixed | Yes | Include the required theme, layout, size, color, and boolean settings shown below. |
+| …other fields  | mixed   | No       | See the `Form` schema for the full list of attributes.  |
+
+Example request:
+
+```json
+{
+  "workspace_id": 1,
+  "title": "Event Registration",
+  "visibility": "public",
+  "language": "en",
+  "theme": "default",
+  "presentation_style": "classic",
+  "width": "centered",
+  "size": "md",
+  "border_radius": "small",
+  "dark_mode": "auto",
+  "color": "#3b82f6",
+  "uppercase_labels": false,
+  "no_branding": false,
+  "transparent_background": false,
+  "properties": [
+    {
+      "id": "field-1",
+      "type": "text",
+      "name": "First name",
+      "required": true
+    }
+  ]
+}
+```
+
+## Response
+
+`200 OK` – Returns a response envelope with the canonical `form`,
+`definition_revision: 1`, and `etag`. The response also includes an `ETag` header.
+Read any plan/publication warnings: the canonical saved values can differ from
+the submitted values without relaxing the existing plan limits.
+
+```json
+{
+  "definition_revision": 1,
+  "etag": "\"form-99-v1\"",
+  "form": {
+    "id": 99,
+    "slug": "event-registration",
+    "title": "Event Registration",
+    "visibility": "public",
+    "definition_revision": 1,
+    "etag": "\"form-99-v1\""
+  }
+}
+```
+
+When the new form is public and collects signatures (a `signature` field or a
+signing flow) on a plan with a signed-document allowance, the envelope also
+carries `signed_allowance`. It describes the account's balance and never blocks
+the request:
+
+```json
+{
+  "signed_allowance": {
+    "limit": 25,
+    "used": 20,
+    "remaining": 5,
+    "percent": 80,
+    "window": "period",
+    "resets_at": "2026-11-03T08:00:00+00:00",
+    "state": "low",
+    "target_plan": "basic"
+  }
+}
+```
+
+`state` is `ok`, `low` (from the first balance alert, 80%) or `exhausted`.
+`target_plan` is the cheapest plan that lifts the limit; it is `enterprise`
+(Unlimited, sold by contacting us) from Pro. The key is absent on unlimited
+plans and for forms nobody signs.
+
+`403 Forbidden` – The token does not include the `forms-write` ability.

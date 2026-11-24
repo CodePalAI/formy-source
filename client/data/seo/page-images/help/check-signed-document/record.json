@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "path": "/help/check-signed-document",
+  "inputs": {
+    "content": "80917b5d1fb5",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/help/check-signed-document.150a1dd5882d.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 58409,
+    "sourceType": "composite",
+    "alt": "איך בודקים מסמך שנחתם ב-Formy. מאמר במרכז העזרה של Formy, עם צילום מסך של בדיקת מסמך חתום מול קובץ ה-PDF שלו: גיבובי התוכן ויומן הפעולות תואמים, וארבע בדיקות שאומתו.",
+    "previous": [
+      {
+        "src": "/img/og/help/check-signed-document.ae4695da138e.jpg",
+        "bytes": 52224,
+        "until": "2027-05-13"
+      }
+    ]
+  },
+  "figures": []
+}
