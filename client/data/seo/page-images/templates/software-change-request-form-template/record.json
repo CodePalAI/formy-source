@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "path": "/templates/software-change-request-form-template",
+  "inputs": {
+    "content": "4a3bb95c008b",
+    "page": "049ee8580d4f",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/templates/software-change-request-form-template.9f3e54554a61.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 80453,
+    "sourceType": "composite",
+    "alt": "טופס בקשת שינוי במערכת או בתוכנה. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון.",
+    "previous": [
+      {
+        "src": "/img/og/templates/software-change-request-form-template.52958833330a.jpg",
+        "bytes": 80751,
+        "until": "2027-05-08"
+      }
+    ]
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "טופס בקשת שינוי במערכת או בתוכנה, עם השדות מזהה או כותרת לבקשה, סוג השינוי המבוקש ועוד",
+      "caption": "כך נראה \"טופס בקשת שינוי במערכת או בתוכנה\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/software-change-request-form-template-phone-390.2b7e2783213b.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 27088
+        },
+        {
+          "src": "/img/figures/templates/software-change-request-form-template-phone-390.1d92602858da.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 41518
+        },
+        {
+          "src": "/img/figures/templates/software-change-request-form-template-phone-780.6c7a8b15d699.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 38825
+        },
+        {
+          "src": "/img/figures/templates/software-change-request-form-template-phone-780.bdebbdc3e6e3.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 86942
+        }
+      ]
+    }
+  ]
+}

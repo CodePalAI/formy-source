@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "path": "/templates/donation-form-template",
+  "inputs": {
+    "content": "f2da95d3cd92",
+    "page": "c4ec4dde06b1",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/templates/donation-form-template.80c37738a071.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 56398,
+    "sourceType": "composite",
+    "alt": "טופס תרומה. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון.",
+    "previous": [
+      {
+        "src": "/img/og/templates/donation-form-template.5f014d16fc12.jpg",
+        "bytes": 56367,
+        "until": "2027-05-08"
+      }
+    ]
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "טופס תרומה, עם השדות סוג התרומה, סכום התרומה, סכום אחר, מטרת התרומה ועוד",
+      "caption": "כך נראה \"טופס תרומה\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/donation-form-template-phone-390.d794c352c7bc.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 13342
+        },
+        {
+          "src": "/img/figures/templates/donation-form-template-phone-390.a01748a2836e.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 19448
+        },
+        {
+          "src": "/img/figures/templates/donation-form-template-phone-780.5fc650004860.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 20865
+        },
+        {
+          "src": "/img/figures/templates/donation-form-template-phone-780.ee457ec9e520.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 39798
+        }
+      ]
+    }
+  ]
+}

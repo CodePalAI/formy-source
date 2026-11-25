@@ -1,0 +1,32 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/features/email-notifications",
+    "cover": false,
+    "entry": {
+      "kicker": "התראות במייל",
+      "headline": "התראה במייל על כל תגובה חדשה",
+      "visual": {
+        "shot": "/img/product/feature-email-notifications-he.jpg",
+        "alt": "הגדרת התראת אימייל פעילה, עם כתובת נמען אחת בשדה שליחה אל",
+        "crop": [
+          480,
+          15,
+          680,
+          385
+        ]
+      }
+    },
+    "names": []
+  },
+  "drawn": {
+    "kicker": "התראות במייל",
+    "headline": "התראה במייל על כל תגובה חדשה"
+  },
+  "lines": {
+    "headline": [
+      "התראה במייל",
+      "על כל תגובה חדשה"
+    ]
+  }
+}

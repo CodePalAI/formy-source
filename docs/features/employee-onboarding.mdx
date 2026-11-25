@@ -1,0 +1,309 @@
+---
+title: "Employee onboarding"
+description: "A private pilot: each new hire gets a personal link to an employee file of index-numbered documents, smart filing of uploaded pages, review, and a one-page summary."
+---
+
+**קליטת עובדים** (*employee onboarding*) turns hiring paperwork into an
+employee file. HR picks the hire's contract type and sends a personal link. On
+their phone, the hire reads the contract with their own values filled in,
+fills the short declaration forms, photographs their ID and uploads the rest.
+Each document is filed separately under a fixed **index number** (מספר מפתוח).
+HR reviews each item, downloads just the one it needs, as a PDF named after the
+hire, and gets a one-page **summary** (סיכום קליטה) online and as a PDF.
+
+It is a private pilot built for a large education employer: about 2,500
+workers, hired in seasonal waves of hundreds, on 20–30 contract types.
+
+Three rules hold everywhere:
+
+- **No certified e-signature.** Each document type has a signature mode: none,
+  a read-and-confirm checkbox, or a simple drawn signature, as on paper. Formy
+  makes no claim about the legal standing of either. The protected signing and
+  evidence machinery (`signing`, the evidence plane) is not involved.
+- **Form 101 is an upload.** The hire completes Form 101 through the employer's
+  official route and uploads the result. Formy is not, and never says it is, an
+  approved Form 101 system.
+- **Nothing blocks on AI.** Smart filing proposes; people decide. With no model
+  available, or with a model that is unsure, pages simply wait to be filed by
+  hand.
+
+## Internal key, routes and code
+
+| | |
+| --- | --- |
+| Account flag | `employee_onboarding` ("קליטת עובדים"), `api/config/feature-flags.php`. A plan feature that is `false` on every tier in `api/config/plans.php`, like `document_studio`. |
+| Workspace features | `features.employee_onboarding` on the workspace resource. |
+| Console | `/employees` (overview), `/employees/new`, `/employees/{id}`, `/employees/{id}/summary`, `/employees/review`, `/employees/settings`. `/onboarding` is the unrelated sign-up flow. |
+| Hire portal | `/k/{token}`, public, no account. |
+| API | `api/routes/api.php`: `employees/{workspace}/…` (console), `employee-portal/{token}/…` (portal), `employee-files?path=…` (signed file links when storage cannot presign; production presigns S3 URLs). |
+| Server gate | `App\Http\Middleware\EnsureEmployeeOnboardingAccess` (`employees.access[:ability]`) on every console route; `App\Service\Employees\PortalLinks::resolve()` on every portal route. |
+| Client gate | `client/composables/employees/useEmployeesGate.js`, the sidebar item in `client/components/layouts/AppSidebar.vue` and the home card `client/components/employees/EmployeesHomeEntry.vue`. |
+| Code | `api/app/Service/Employees`, `api/app/Http/Controllers/Employees`, `api/app/Models/Employees`, `client/pages/employees`, `client/pages/k/[token].vue`, `client/components/employees`. |
+| Tuning | `api/config/employees.php`: storage disk, link lifetimes, portal rate limits, upload limits, AI model, attention thresholds, the pension due day and fund list. |
+| MCP | Excluded as a whole (`excluded.employee_onboarding` in `api/resources/mcp/operations/excluded.php`): an assistant must not read hires' identity documents. |
+
+## Who can open it
+
+The product opens in a workspace when **an administrator of that workspace
+holds the `employee_onboarding` flag**. That is the only way in. There is no
+allowlist, enterprise route or staff bypass: a Formy admin who is a member of a
+workspace sees nothing unless the flag is on.
+
+With the flag off, every console endpoint answers 404, the portal answers 404
+for every link (even a valid one), and the sidebar item and home card are
+hidden. The one exception is `GET employees/{workspace}/access`, which answers
+`{"enabled": false}` so the client can hide the entry. Turning the flag off
+hides the product and stops every link; it deletes nothing.
+
+### Enabling it
+
+In the admin panel, open the account → feature flags → "קליטת עובדים". The
+panel refuses flags on Formy admin accounts, so for a staff account that owns a
+demo workspace (or any account, from the command line) use the console command.
+It is audited (`user.feature_flag`), and a second run changes nothing:
+
+```bash
+php artisan employees:grant-flag --user=owner@example.com            # grant
+php artisan employees:grant-flag --user=owner@example.com --dry-run  # say what would change
+php artisan employees:grant-flag --user=owner@example.com --revoke   # take it back; deletes nothing
+```
+
+In production, run it as a one-off task from the api's task definition, in
+the api's network, exactly as `docs/studio-power-runbook.md` runs
+`studio:power`, with
+`COMMAND='["php","artisan","employees:grant-flag","--user=<email>"]'`.
+
+### Roles
+
+Every workspace member who can open the product gets a product role. The
+default follows the workspace role; a manager can change it per member in
+settings.
+
+| Role | Default for | Can |
+| --- | --- | --- |
+| מנהל/ת קליטה (manager) | workspace admins | everything, including settings, roles and the sample set |
+| רכז/ת (coordinator) | editors | create hires, send and remind, open files, download |
+| בודק/ת (reviewer) | — | open files, approve and reject, download |
+| צפייה (viewer) | read-only members | the overview and summaries; no identity documents, no downloads |
+
+The abilities are `view`, `files`, `create`, `send`, `review` and `manage`
+(`App\Service\Employees\EmployeesAccess`). Each route names the one it needs.
+
+## The objects
+
+- **Document catalog** (סוגי מסמכים). Each type has a name, a unique index
+  number that HR may edit, a kind (`fill` digital sub-form, `upload`,
+  `pension` choice, or `contract`), a signature mode, whether it needs
+  review, who must hand it in (everyone, or specific contract types),
+  instructions for the hire and, for uploads, named parts (for example the ID
+  card's front and appendix). A workspace gets the catalog the first time it
+  opens the product:
+
+  | Index | Document | Kind | Signature |
+  | --- | --- | --- | --- |
+  | 100 | חוזה העסקה | contract | read and confirm |
+  | 110 | טופס 101 | upload | — |
+  | 120 | הצהרה על קרובי משפחה | fill | drawn |
+  | 130 | שמירת סודיות | fill | drawn |
+  | 140 | הצהרה על ניגוד עניינים | fill | drawn |
+  | 150 | אישור משטרה | upload (consent + certificate) | drawn |
+  | 160 | טופס פנסיה | pension | — |
+  | 170 | צילום ת"ז כולל ספח | upload (front + appendix) | — |
+  | 180 | אישור ניהול חשבון בנק | upload | — |
+  | 190 | טופס צהרונים | fill, only for "חונכות צמודות צהרונים" | drawn |
+
+- **Contract types** (סוגי חוזים). Name, role, default hourly rate, the
+  organisation's own contract file (PDF, DOC or DOCX), the fill-in spots HR
+  mapped on it (name, ID number, role, rate, start date, site …), extra
+  required documents, and up to two extra fields for the summary. HR can drop
+  many contract files at once; Formy reads each one and proposes a name, role
+  and rate that HR confirms.
+- **Employee file** (תיק עובד), one per hire: name, Israeli ID number (check
+  digit validated), phone, email, contract type, role, rate (prefilled,
+  overridable), start date, site, owner, status, the documents, and the
+  activity log. HR creates one, or many at once from a pasted or uploaded
+  spreadsheet.
+- **Personal link**: unguessable, scoped to one employee file, expiring
+  (30 days by default, `employees.portal.link_ttl_days`) and rate limited.
+  Sending or reminding issues a new link and revokes the older ones.
+
+## Statuses
+
+A document is חסר (missing), הוגש (handed in), ממתין לבדיקה (waiting for
+review), אושר (approved) or נדחה (rejected, with a reason). A rejection sends
+the hire a link that opens straight on that one item. A returned document
+starts fresh: the pages HR sent back are no longer shown to the hire or counted,
+so the item is handed in again only with something new, and the old pages are
+set aside (kept, marked ignored) when it is.
+
+The file's status follows its documents (`App\Service\Employees\CaseStatus`):
+טיוטה (draft, never sent) → נשלח (sent, not opened) → קליטה בתהליך (the hire is
+working) → ממתין למסמכים או לחתימות (opened, items still missing) → ממתין לבדיקה
+ואישור (everything handed in, some waiting for review) → קליטה הושלמה
+(everything approved). A rejected item makes it הוחזר לתיקון (returned for
+correction) until the hire hands it in again. HR can archive a file; archiving
+stops its link and deletes nothing.
+
+### Pension
+
+A hire with an active fund uploads its existing form. A hire without one picks
+a comprehensive pension fund from the list, or types a name. The list is the
+Capital Market Authority's comprehensive new pension funds as published in
+Pensia-Net (data.gov.il, report period 2026-09); `employees.pension.funds`
+holds it and names the source.
+
+The form is due on the 28th of the month (`App\Service\Employees\PensionDeadline`):
+the 28th of the start month, or of the next month when work starts after the
+28th; without a start date, the next 28th. The file shows the days left or
+overdue, and the overview's "needs attention" lists pension forms due within
+five days or overdue.
+
+## The console
+
+- **Overview.** The pipeline by status with counts; "needs attention": waiting
+  for review, pension due soon or overdue, rejected and not handed in again,
+  and stalled (no activity from the hire for five days); search by name or ID
+  number; filters by status, contract type and site; reminders to many hires
+  at once. Every row shows the hire's route: one station per document.
+- **New hire.** Pick a contract type; role and rate are prefilled; send by
+  SMS, WhatsApp or email, or copy the link. Or paste or upload a spreadsheet
+  for a whole wave.
+- **Employee file.** The documents by index number and state; each one's
+  pages, the data read from them (name, ID number, bank account, fund name,
+  issue date) and warnings (an ID number that is not the hire's). Approve, or
+  reject with a reason. Download one document as a PDF, or everything as a ZIP
+  with a folder per document. The unfiled tray holds pages Formy could not
+  place; HR files each with one click. The activity log lists every view,
+  download and decision.
+- **Review queue.** Every item waiting for review across all files, keyboard
+  first: `A` approves, `R` rejects, `J`/`K` or the arrows move, `O` opens the
+  file and `?` lists the keys. They follow the physical key, so they work with
+  the Hebrew layout on.
+- **Summary.** Name, ID number, role, contract type, hourly rate, start date,
+  the organisation's chosen extra fields, the pension details and the document
+  checklist with index numbers and states. Online, and as a typeset Hebrew PDF.
+- **Settings.** Organisation name and logo for the generated documents,
+  contract types, the document catalog, product roles, message texts and the
+  sample set.
+
+## The hire's portal
+
+`/k/{token}` is built for a modest Android phone. It opens on a checklist of
+everything this hire must hand in for their contract type, and the next item
+to do. Each item is one step: read the contract and confirm; fill a short form,
+and sign it if the document asks for a signature; photograph or upload a file
+(the ID card asks for the front and the appendix separately); choose the
+pension route. Drafts save as the hire types, so they can stop and continue
+from the same link. Every item is handed in and filed on its own. The hire's
+progress counts what they handed in ("4 מתוך 9 הוגשו"); whether HR has approved
+it yet is HR's side of the file.
+
+A hire who already has everything scanned in one file can use "יש לי הכול
+בקובץ אחד": Formy splits the file into pages, files each page under its
+document, and shows the result for the hire to confirm before anything is
+handed in.
+
+The portal sends no analytics, shows no cookie banner or support launcher,
+and is excluded from search engines and referrers (`client/nuxt.config.ts`
+route rules for `/k/**`).
+
+## Smart filing
+
+Any uploaded PDF, DOC, DOCX or image, from the hire or from HR (for example
+the single scanned bundle HR has today), is split into pages. The browser
+renders PDF pages to images and reads their text (`client/lib/employees/file-prep.js`),
+so the server never runs a PDF renderer on an upload; it makes the page for a
+photo itself and reads a Word file's text (`App\Service\Employees\Files\FileIngestor`).
+Each page is then:
+
+1. classified into a catalog document: first by Hebrew keyword rules on the
+   page's text, then, when an OpenAI key is configured, by a vision model
+   (`employees.ai.model`, at least `employees.ai.min_confidence`);
+2. read for key data: name, ID number, bank, branch and account, fund name,
+   issue date;
+3. checked against the file: a different ID number or name is a warning on the
+   page, never a refusal.
+
+Pages are filed under their document; HR (or the hire, for a bundle) can move a
+page to another document or leave it unfiled. A bundle's filing is a proposal
+until confirmed. Model calls are metered and attributed like every other AI
+call in Formy. With no key, or when the model is unsure, the page stays in the
+unfiled tray; nothing is lost and nothing waits.
+
+## Downloads
+
+Every download goes through the API, is checked against the member's role,
+recorded in the file's activity log (`item.downloaded`, `page.downloaded`,
+`summary.downloaded`, `archive.downloaded`), and served from a signed link that
+expires in ten minutes (`employees.link_ttl_minutes`).
+
+- **One document** as a PDF named `{index}_{document}_{hire name}_{ID number}.pdf`,
+  for example `170_צילום ת״ז כולל ספח_נועה לוי_000000018.pdf` (characters a
+  file system refuses are dropped; the quote of ת"ז becomes ״). Photos
+  are converted to PDF pages; a filled sub-form is rendered with its answers
+  and signature.
+- **Everything** as a ZIP with a folder per document (`170 צילום ת״ז כולל
+  ספח/…`), unfiled pages in their own folder, and the summary at the root.
+- **The summary** as a PDF.
+
+PDFs are rendered by the same Chromium driver as submission PDFs
+(`App\Services\Pdf\PdfDriver`). When it cannot produce a real PDF, a single
+document or summary download says so (503, `pdf_unavailable`) rather than
+serving an empty file, and the ZIP carries the original uploads with a
+`קרא_אותי.txt` naming what it left out.
+
+## Organisation forms as sub-forms
+
+HR can upload its own form (for example its conflict-of-interest DOCX) to a
+`fill` document type. Formy reads it through the same document import that
+turns uploaded files into forms ("ייבוא מסמכים") and proposes the fields; HR
+edits them in the catalog.
+
+Sub-forms are **not** Formy forms. A Formy form brings a public answer
+endpoint, submission quotas, a place in the forms list, integrations and
+notifications, none of which belong to a hire's identity paperwork, and each
+would have to be fenced off one by one. The sub-form's fields live on its
+document type, in a subset of Formy's field types (text, number, date, email,
+phone, select, checkbox, static text, repeater) with simple show-when rules,
+and its answers live on the employee file.
+
+## The sample set
+
+The first-run screen offers "start from a sample set": six contract types with
+rates and generated contract PDFs (גננת ₪40, סייעת גן ₪30, מדריכת צהרון ₪35,
+חונכות צמודות צהרונים ₪38, מורה מחליפה ₪45, רכזת חוגים ₪42) and ten sample
+hires in every status, with synthetic documents. Everything sample is labelled
+"דוגמה", uses synthetic ID numbers (`000000018`, `000000026` …), phones and
+`example.test` addresses, and is removed in one click from settings, with its
+files. Samples never send a message. `php artisan employees:build-samples`
+regenerates the committed sample files under `api/resources/employees/samples`.
+
+## Privacy and audit
+
+Files are kept on the private employee disk (`employees.disk`, the default
+private disk in production), under a per-workspace, per-file prefix. Every
+view, download, approval, rejection, send and settings change is recorded in
+the employee file's activity log (`employee_events`, written by
+`App\Service\Employees\EmployeeAudit`), with the acting member, a hashed IP
+and, under impersonation, the real staff account. Entries carry ids, document
+names and index numbers, states, counts and channels, never the hire's ID
+number, phone, email, answers or extracted data. Granting the flag goes to the
+admin audit log (`user.feature_flag`). Messages to the hire carry only their
+first name, the organisation's name and the link. See
+`docs/security/respondent-data-privacy.md`, "Employee files".
+
+## Limitations
+
+- **WhatsApp** opens WhatsApp with the message ready (`wa.me`); HR presses
+  send. SMS needs the workspace's SMS sending; email always works.
+- **DOC and DOCX contracts** cannot be shown as page images, so the hire reads
+  the contract's text with their values filled in; a PDF contract shows the
+  real pages with the values placed on HR's spots.
+- **Form 101** is an upload only (above).
+- **Deletion** is archiving: a file and its documents stay until the workspace
+  is deleted or Formy deletes them on request.
+- **Scale.** Built and tested for a few thousand files per workspace and
+  waves of hundreds of hires; bulk creation takes up to 500 rows at a time.
+- **Release.** The flag and its plan key change the native entitlement
+  manifest, so the deploy that introduces them must reseal the entitlements
+  (`scripts/native-entitlement-seal.sh`).

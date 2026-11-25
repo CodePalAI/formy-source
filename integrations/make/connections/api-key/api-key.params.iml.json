@@ -1,0 +1,10 @@
+[
+    {
+        "name": "apiKey",
+        "label": "API token",
+        "type": "password",
+        "required": true,
+        "editable": true,
+        "help": "Create one in Formy under **Settings › Access tokens**. Give it the `workspaces-read`, `forms-read`, `forms-write` and `manage-integrations` abilities — the trigger cannot register itself without `manage-integrations`."
+    }
+]

@@ -1,0 +1,26 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/blog/how-to-sign-a-pdf",
+    "cover": true,
+    "entry": {
+      "kicker": "חתימה דיגיטלית",
+      "headline": "איך חותמים על PDF במחשב ובטלפון",
+      "visual": {
+        "shot": "/img/product/original-pdf-respondent-phone-he.jpg",
+        "alt": "המסמך המקורי בטלפון: הסכם מתן שירותים לדוגמה וקישור להורדת ה-PDF המקורי"
+      }
+    },
+    "names": []
+  },
+  "drawn": {
+    "kicker": "חתימה דיגיטלית",
+    "headline": "איך חותמים על PDF במחשב ובטלפון"
+  },
+  "lines": {
+    "headline": [
+      "איך חותמים על PDF",
+      "במחשב ובטלפון"
+    ]
+  }
+}

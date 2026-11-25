@@ -1,0 +1,16 @@
+{
+    "name": "הודעה משפטית: עדכון מדיניות ותנאים 18.10.2026",
+    "description": "Notice of the October 2026 privacy policy and terms update to every account holder. Part B takes effect on 1 December 2026; send by 31 October 2026. docs/legal/drafts-2026-10/README.md section 4.",
+    "template_key": "transactional.legal-update-2026-10",
+    "audience_filter": {
+        "all": [
+            {
+                "key": "registered_days_ago",
+                "value": {
+                    "min": 0
+                }
+            }
+        ]
+    },
+    "throttle_per_minute": 30
+}

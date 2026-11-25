@@ -1,0 +1,224 @@
+{
+  "_contract": "Shared by api/tests/Feature/Payments/PaymentAmountParityTest.php (PaymentAmountResolver, which charges) and client/test/unit/payment-amount-parity.test.ts (resolvePaymentAmount.js, which only displays). Each case puts `block` into the form as its payment block (id `pay`, type `payment`, provider `cardcom`) after `properties`, resolves `answers`, and expects `outcome` (owed, nothing, refused), `amount_minor` (agorot, or null) and `reason` (null when owed). The client passes `bounds` as the server's configured limits: min 1.00, max 50,000.00.",
+  "bounds": { "min_minor": 100, "max_minor": 5000000 },
+  "properties": [
+    {
+      "id": "workshop",
+      "name": "סדנה",
+      "type": "select",
+      "select": {
+        "options": [
+          { "id": "w-clay", "name": "קרמיקה" },
+          { "id": "w-wheel", "name": "אובניים" },
+          { "id": "w-intro", "name": "שיעור היכרות" }
+        ]
+      }
+    },
+    {
+      "id": "extras",
+      "name": "תוספות",
+      "type": "multi_select",
+      "hidden": false,
+      "multi_select": {
+        "options": [
+          { "id": "e-apron", "name": "סינר" },
+          { "id": "e-kit", "name": "ערכת כלים" }
+        ]
+      },
+      "logic": {
+        "conditions": {
+          "operatorIdentifier": "and",
+          "children": [
+            { "identifier": "workshop", "value": { "operator": "equals", "property_meta": { "id": "workshop", "type": "select" }, "value": "שיעור היכרות" } }
+          ]
+        },
+        "actions": ["hide-block"]
+      }
+    },
+    { "id": "people", "name": "משתתפים", "type": "number" },
+    { "id": "total", "name": "סך הכול", "type": "computed", "formula": "{people} * 95.5" },
+    { "id": "fine_total", "name": "סכום מדויק", "type": "computed", "formula": "{people} * 1.005" }
+  ],
+  "cases": [
+    {
+      "name": "a fixed amount",
+      "block": { "amount_source": "fixed", "amount": "180" },
+      "answers": {},
+      "outcome": "owed", "amount_minor": 18000, "reason": null
+    },
+    {
+      "name": "a fixed amount with agorot",
+      "block": { "amount_source": "fixed", "amount": "180.5" },
+      "answers": {},
+      "outcome": "owed", "amount_minor": 18050, "reason": null
+    },
+    {
+      "name": "a fixed amount typed as a number",
+      "block": { "amount_source": "fixed", "amount": 95.5 },
+      "answers": {},
+      "outcome": "owed", "amount_minor": 9550, "reason": null
+    },
+    {
+      "name": "a fixed amount of nothing",
+      "block": { "amount_source": "fixed", "amount": "0" },
+      "answers": {},
+      "outcome": "nothing", "amount_minor": null, "reason": "zero"
+    },
+    {
+      "name": "a fixed amount nobody can read",
+      "block": { "amount_source": "fixed", "amount": "מאה" },
+      "answers": {},
+      "outcome": "refused", "amount_minor": null, "reason": "invalid_configuration"
+    },
+    {
+      "name": "a fixed amount with three decimals",
+      "block": { "amount_source": "fixed", "amount": "1.005" },
+      "answers": {},
+      "outcome": "refused", "amount_minor": null, "reason": "invalid_configuration"
+    },
+    {
+      "name": "a fixed amount under the minimum",
+      "block": { "amount_source": "fixed", "amount": "0.5" },
+      "answers": {},
+      "outcome": "refused", "amount_minor": 50, "reason": "below_minimum"
+    },
+    {
+      "name": "a fixed amount over the maximum",
+      "block": { "amount_source": "fixed", "amount": "60000" },
+      "answers": {},
+      "outcome": "refused", "amount_minor": 6000000, "reason": "above_maximum"
+    },
+    {
+      "name": "no source chosen",
+      "block": { "amount": "180" },
+      "answers": {},
+      "outcome": "refused", "amount_minor": null, "reason": "invalid_configuration"
+    },
+    {
+      "name": "the price of the option, chosen by id",
+      "block": { "amount_source": "option_prices", "amount_field_id": "workshop", "option_prices": { "w-clay": "180", "w-wheel": "240.50" } },
+      "answers": { "workshop": "w-wheel" },
+      "outcome": "owed", "amount_minor": 24050, "reason": null
+    },
+    {
+      "name": "the price of the option, chosen by name",
+      "block": { "amount_source": "option_prices", "amount_field_id": "workshop", "option_prices": { "w-clay": "180", "w-wheel": "240.50" } },
+      "answers": { "workshop": "קרמיקה" },
+      "outcome": "owed", "amount_minor": 18000, "reason": null
+    },
+    {
+      "name": "an option without a price",
+      "block": { "amount_source": "option_prices", "amount_field_id": "workshop", "option_prices": { "w-clay": "180", "w-wheel": "240.50", "w-intro": null } },
+      "answers": { "workshop": "w-intro" },
+      "outcome": "nothing", "amount_minor": null, "reason": "zero"
+    },
+    {
+      "name": "no option chosen",
+      "block": { "amount_source": "option_prices", "amount_field_id": "workshop", "option_prices": { "w-clay": "180" } },
+      "answers": {},
+      "outcome": "nothing", "amount_minor": null, "reason": "zero"
+    },
+    {
+      "name": "the sum of the chosen options",
+      "block": { "amount_source": "option_prices", "amount_field_id": "extras", "option_prices": { "e-apron": "25", "e-kit": "60" } },
+      "answers": { "workshop": "w-clay", "extras": ["e-apron", "e-kit"] },
+      "outcome": "owed", "amount_minor": 8500, "reason": null
+    },
+    {
+      "name": "an option named twice is paid once",
+      "block": { "amount_source": "option_prices", "amount_field_id": "extras", "option_prices": { "e-apron": "25", "e-kit": "60" } },
+      "answers": { "workshop": "w-clay", "extras": ["e-apron", "סינר"] },
+      "outcome": "owed", "amount_minor": 2500, "reason": null
+    },
+    {
+      "name": "an answer that is no option costs nothing",
+      "block": { "amount_source": "option_prices", "amount_field_id": "extras", "option_prices": { "e-apron": "25", "e-kit": "60" } },
+      "answers": { "workshop": "w-clay", "extras": ["e-kit", "משהו אחר"] },
+      "outcome": "owed", "amount_minor": 6000, "reason": null
+    },
+    {
+      "name": "options the respondent's rule hid are not paid for",
+      "block": { "amount_source": "option_prices", "amount_field_id": "extras", "option_prices": { "e-apron": "25", "e-kit": "60" } },
+      "answers": { "workshop": "w-intro", "extras": ["e-kit"] },
+      "outcome": "nothing", "amount_minor": null, "reason": "zero"
+    },
+    {
+      "name": "a price nobody can read",
+      "block": { "amount_source": "option_prices", "amount_field_id": "workshop", "option_prices": { "w-clay": "בחינם" } },
+      "answers": { "workshop": "w-clay" },
+      "outcome": "refused", "amount_minor": null, "reason": "invalid_configuration"
+    },
+    {
+      "name": "prices read from a question that has no options",
+      "block": { "amount_source": "option_prices", "amount_field_id": "people", "option_prices": {} },
+      "answers": { "people": 2 },
+      "outcome": "refused", "amount_minor": null, "reason": "invalid_configuration"
+    },
+    {
+      "name": "a computed total",
+      "block": { "amount_source": "computed", "amount_field_id": "total" },
+      "answers": { "people": 3 },
+      "outcome": "owed", "amount_minor": 28650, "reason": null
+    },
+    {
+      "name": "a computed total ignores the total the browser sent",
+      "block": { "amount_source": "computed", "amount_field_id": "total" },
+      "answers": { "people": 2, "total": 1 },
+      "outcome": "owed", "amount_minor": 19100, "reason": null
+    },
+    {
+      "name": "a computed total rounded half up to agorot",
+      "block": { "amount_source": "computed", "amount_field_id": "fine_total" },
+      "answers": { "people": 1 },
+      "outcome": "owed", "amount_minor": 101, "reason": null
+    },
+    {
+      "name": "a computed total of nothing",
+      "block": { "amount_source": "computed", "amount_field_id": "total" },
+      "answers": { "people": 0 },
+      "outcome": "nothing", "amount_minor": null, "reason": "zero"
+    },
+    {
+      "name": "a computed total read from a question that is no total",
+      "block": { "amount_source": "computed", "amount_field_id": "workshop" },
+      "answers": { "workshop": "w-clay" },
+      "outcome": "refused", "amount_minor": null, "reason": "amount_unresolved"
+    },
+    {
+      "name": "a payment its own rule hid",
+      "block": {
+        "amount_source": "fixed",
+        "amount": "180",
+        "logic": {
+          "conditions": {
+            "operatorIdentifier": "and",
+            "children": [
+              { "identifier": "workshop", "value": { "operator": "equals", "property_meta": { "id": "workshop", "type": "select" }, "value": "שיעור היכרות" } }
+            ]
+          },
+          "actions": ["hide-block"]
+        }
+      },
+      "answers": { "workshop": "w-intro" },
+      "outcome": "nothing", "amount_minor": null, "reason": "hidden"
+    },
+    {
+      "name": "a payment its own rule shows",
+      "block": {
+        "amount_source": "fixed",
+        "amount": "180",
+        "logic": {
+          "conditions": {
+            "operatorIdentifier": "and",
+            "children": [
+              { "identifier": "workshop", "value": { "operator": "equals", "property_meta": { "id": "workshop", "type": "select" }, "value": "שיעור היכרות" } }
+            ]
+          },
+          "actions": ["hide-block"]
+        }
+      },
+      "answers": { "workshop": "w-clay" },
+      "outcome": "owed", "amount_minor": 18000, "reason": null
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "path": "/blog/digital-signature-hidden-costs",
+  "inputs": {
+    "content": "1f45d966d7ef",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/blog/digital-signature-hidden-costs.083e27e74b76.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 41725,
+    "sourceType": "digitalCreation",
+    "alt": "העלויות הנסתרות במערכות חתימה. תבניות, אנשי קשר, משתמשים, תוספות, מע״מ ותנאי החיוב. מדריך בבלוג של Formy."
+  },
+  "figures": [
+    {
+      "id": "cover",
+      "alt": "העלויות הנסתרות במערכות חתימה. תבניות, אנשי קשר, משתמשים, תוספות, מע״מ ותנאי החיוב. מדריך בבלוג של Formy.",
+      "width": 1200,
+      "height": 630,
+      "sourceType": "digitalCreation",
+      "files": [
+        {
+          "src": "/img/figures/blog/digital-signature-hidden-costs-cover-480.ae0184cbb35d.avif",
+          "type": "image/avif",
+          "width": 480,
+          "height": 252,
+          "bytes": 5588
+        },
+        {
+          "src": "/img/figures/blog/digital-signature-hidden-costs-cover-480.c17f9e646136.webp",
+          "type": "image/webp",
+          "width": 480,
+          "height": 252,
+          "bytes": 9536
+        },
+        {
+          "src": "/img/figures/blog/digital-signature-hidden-costs-cover-800.5aff83a66d4d.avif",
+          "type": "image/avif",
+          "width": 800,
+          "height": 420,
+          "bytes": 9312
+        },
+        {
+          "src": "/img/figures/blog/digital-signature-hidden-costs-cover-800.ce5a3536360b.webp",
+          "type": "image/webp",
+          "width": 800,
+          "height": 420,
+          "bytes": 16338
+        },
+        {
+          "src": "/img/figures/blog/digital-signature-hidden-costs-cover-1200.6534b47d5bc6.avif",
+          "type": "image/avif",
+          "width": 1200,
+          "height": 630,
+          "bytes": 10604
+        },
+        {
+          "src": "/img/figures/blog/digital-signature-hidden-costs-cover-1200.87e0c9336fe6.webp",
+          "type": "image/webp",
+          "width": 1200,
+          "height": 630,
+          "bytes": 25280
+        }
+      ]
+    }
+  ]
+}

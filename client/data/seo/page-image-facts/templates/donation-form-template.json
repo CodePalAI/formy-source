@@ -1,0 +1,32 @@
+{
+  "facts": {
+    "name": "תבנית לטופס תרומה",
+    "government": false,
+    "withShot": true,
+    "form": {
+      "title": "טופס תרומה",
+      "formTitle": "טופס תרומה",
+      "labels": [
+        "שם מלא",
+        "כתובת אימייל",
+        "סוג התרומה",
+        "סכום התרומה",
+        "סכום אחר",
+        "מטרת התרומה"
+      ],
+      "titleBelowField": false,
+      "introShare": 0.08,
+      "fieldCount": 4,
+      "multiPage": false
+    }
+  },
+  "drawn": {
+    "kicker": "תבנית טופס",
+    "headline": "טופס תרומה"
+  },
+  "lines": {
+    "headline": [
+      "טופס תרומה"
+    ]
+  }
+}

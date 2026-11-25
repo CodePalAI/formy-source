@@ -1,0 +1,104 @@
+{
+  "schema": 1,
+  "slug": "form-116",
+  "version": "b03be396",
+  "recordedAt": "2026-10-19T11:22:17.426Z",
+  "uploadDate": "2026-10-16",
+  "title": "טופס 116 ותיאום מס: איסוף התלושים והפרטים מהלקוח בטופס אחד",
+  "description": "סרטון קצר על תבנית טופס 116 ותיאום מס של Formy: מה זה טופס 116 ולמי התבנית מיועדת, מה יש בה, איך הלקוח ממלא מהנייד ומצרף תלוש מכל מעסיק (ממסלול לייט), ומה מקבלים: תשובה מסודרת עם הקבצים ו-PDF.",
+  "duration": 46.7,
+  "width": 1280,
+  "height": 720,
+  "media": {
+    "video": "form-116.b03be396.mp4",
+    "poster": {
+      "jpg": "form-116.b03be396.jpg",
+      "webp": "form-116.b03be396.webp",
+      "avif": "form-116.b03be396.avif"
+    },
+    "captions": "form-116.b03be396.he.vtt",
+    "bytes": {
+      "video": 4115614,
+      "jpg": 67949,
+      "webp": 27452,
+      "avif": 18066,
+      "captions": 985
+    }
+  },
+  "portrait": null,
+  "chapters": [
+    {
+      "start": 0,
+      "title": "מה זה טופס 116"
+    },
+    {
+      "start": 18.7,
+      "title": "מילוי מהנייד"
+    },
+    {
+      "start": 29.37,
+      "title": "מה מקבלים"
+    }
+  ],
+  "cues": [
+    {
+      "start": 1.67,
+      "end": 5.07,
+      "text": "טופס 116 הוא הבקשה לתיאום מס."
+    },
+    {
+      "start": 5.47,
+      "end": 10.8,
+      "text": "לרואי חשבון ויועצי מס: התבנית אוספת מהלקוח את הפרטים והמסמכים."
+    },
+    {
+      "start": 11.2,
+      "end": 17.9,
+      "text": "בפנים: סיבת התיאום, מקורות ההכנסה וההכנסה החודשית, נקודות זיכוי ומסמכים."
+    },
+    {
+      "start": 19.17,
+      "end": 21.1,
+      "text": "הלקוח ממלא מהנייד,"
+    },
+    {
+      "start": 21.5,
+      "end": 24.5,
+      "text": "ומצרף את התלוש האחרון מכל מעסיק."
+    },
+    {
+      "start": 25.5,
+      "end": 28.23,
+      "text": "מאשר בשם מלא, ושומר."
+    },
+    {
+      "start": 29.83,
+      "end": 32.67,
+      "text": "כל לקוח מגיע אליכם כתשובה מסודרת."
+    },
+    {
+      "start": 33.07,
+      "end": 38.63,
+      "text": "לוחצים על ייצוא, ומקבלים קובץ PDF עם כל הפרטים ותמונות התלושים."
+    },
+    {
+      "start": 39.6,
+      "end": 43.07,
+      "text": "את בקשת התיאום עצמה מגישים כרגיל לרשות המסים."
+    }
+  ],
+  "placement": "after-preview",
+  "youtubeId": "ssENUUjc47E",
+  "placements": [
+    {
+      "where": "/templates/form-116 (TemplateVideo, placement after-preview)",
+      "status": "added",
+      "format": "16:9 on every viewport (the version in this data file). The 9:16 cut stays out of the repo per BIBLE §11 PORTRAIT (portrait: null); its files are in renders/web/form-116-portrait.* for social use and the user's look.",
+      "owner": "worker (data file)",
+      "local_only": true,
+      "commit": "70075d839",
+      "reason": "Download-first page: GSC top queries are 'טופס 116 להורדה' (2,549 impr.) and 'טופס 116' (2,377). After the preview, the video introduces the accountant's digital collection flow to visitors who scroll on, while the official-PDF CTA stays first above the fold; 'hero' would compete with the PDF hand-over this traffic comes for. First embedded in 70075d839, then re-packaged after each kit wave (the data file's version names the current cut and poster); the shared preview's SSR serves that version with one VideoObject. Local until the user approves the pilot look."
+    }
+  ],
+  "screenOnly": true
+}

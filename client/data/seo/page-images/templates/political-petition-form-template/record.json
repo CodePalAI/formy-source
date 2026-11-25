@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "path": "/templates/political-petition-form-template",
+  "inputs": {
+    "content": "43b18c6e5de2",
+    "page": "0bc7b3b315ef",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/templates/political-petition-form-template.ffef1fcec3f3.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 64670,
+    "sourceType": "composite",
+    "alt": "טופס עצומה פוליטית. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון."
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "טופס עצומה פוליטית, עם השדות שם מלא, כתובת מגורים, הנושא המרכזי שחשוב לכם לקדם ועוד",
+      "caption": "כך נראה \"טופס עצומה פוליטית\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/political-petition-form-template-phone-390.d4fb26c3db9d.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 17427
+        },
+        {
+          "src": "/img/figures/templates/political-petition-form-template-phone-390.675086322da9.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 26480
+        },
+        {
+          "src": "/img/figures/templates/political-petition-form-template-phone-780.283ac7b54564.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 28584
+        },
+        {
+          "src": "/img/figures/templates/political-petition-form-template-phone-780.f130ccd46913.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 53958
+        }
+      ]
+    }
+  ]
+}

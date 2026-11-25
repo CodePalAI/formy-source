@@ -1,0 +1,303 @@
+{
+  "$schema": "https://mintlify.com/docs.json",
+  "theme": "mint",
+  "name": "Formy Technical Docs",
+  "colors": {
+    "primary": "#3b82f6",
+    "light": "#60a5fa",
+    "dark": "#2563eb"
+  },
+  "favicon": "/favicon.ico",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "tech-stack",
+              "accessibility-israel"
+            ]
+          },
+          {
+            "group": "Features",
+            "pages": [
+              "features/creating-forms",
+              "features/brand-and-letterhead",
+              "features/document-signing",
+              "features/signature-stamp",
+              "features/editable-submissions",
+              "features/save-and-continue",
+              "features/annual-report-signing",
+              "features/batch-fill",
+              "features/bulk-send",
+              "features/document-studio",
+              "features/proposal-review",
+              "features/employee-onboarding",
+              "features/ai-form-editor",
+              "development/google-ai-publishing",
+              "features/connect-ai-assistants",
+              "features/choice-fields",
+              "features/computed-variables",
+              "features/running-numbers",
+              "features/response-summary",
+              "features/conditional-logic",
+              "features/form-privacy",
+              "features/google-drive",
+              "features/home-screen-shortcut",
+              "features/prefill-and-field-ids",
+              "features/repeatable-groups"
+            ]
+          },
+          {
+            "group": "Deployment",
+            "pages": [
+              "deployment/docker",
+              "deployment/agpl-compliance",
+              "deployment/docker-development",
+              "deployment/local-deployment",
+              "deployment/cloud-vs-self-hosting",
+              "deployment/scheduled-send-otp-and-quota-alerts",
+              "deployment/plan-wall-alerts-and-sales-digest"
+            ]
+          },
+          {
+            "group": "Configuration",
+            "pages": [
+              "configuration/environment-variables",
+              "configuration/integrations-setup",
+              "configuration/oauth-setup",
+              "configuration/aws-s3",
+              "configuration/external-file-links",
+              "configuration/mcp-http-boundaries",
+              "configuration/email-setup",
+              "configuration/email-system",
+              "configuration/whatsapp-sms-setup",
+              "configuration/direct-meta-whatsapp-onboarding",
+              "configuration/sms-notifications",
+              "configuration/paddle-catalogue",
+              "configuration/custom-domain",
+              "configuration/subdomain-redirect",
+              "configuration/oidc-sso",
+              "configuration/disable-2fa",
+              "configuration/moderation-alerts"
+            ]
+          },
+          {
+            "group": "Embedding",
+            "pages": [
+              "embedding/javascript-sdk",
+              "embedding/editor-embed"
+            ]
+          },
+          {
+            "group": "Integrations",
+            "pages": [
+              "integrations/cashcow"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "API Reference",
+        "groups": [
+          {
+            "group": "Overview",
+            "pages": [
+              "api-reference/introduction",
+              "api-reference/api-keys",
+              "api-reference/changelog"
+            ]
+          },
+          {
+            "group": "Workspaces",
+            "pages": [
+              "api-reference/workspaces/list-workspaces",
+              "api-reference/workspaces/create-workspace",
+              "api-reference/workspaces/update-workspace",
+              "api-reference/workspaces/delete-workspace"
+            ]
+          },
+          {
+            "group": "Forms",
+            "pages": [
+              "api-reference/forms/list-workspace-forms",
+              "api-reference/forms/create-form",
+              "api-reference/forms/get-form",
+              "api-reference/forms/update-form",
+              "api-reference/forms/delete-form"
+            ]
+          },
+          {
+            "group": "Submissions",
+            "pages": [
+              "api-reference/submissions/list-submissions",
+              "api-reference/submissions/create-submission",
+              "api-reference/submissions/get-submission",
+              "api-reference/submissions/export-submissions-csv",
+              "api-reference/submissions/export-status",
+              "api-reference/submissions/update-submission",
+              "api-reference/submissions/delete-submission"
+            ]
+          },
+          {
+            "group": "Signing",
+            "pages": [
+              "api-reference/signing/create-signing-request"
+            ]
+          },
+          {
+            "group": "Integrations",
+            "pages": [
+              "api-reference/integrations/list-form-integrations",
+              "api-reference/integrations/create-webhook-integration",
+              "api-reference/integrations/update-webhook-integration",
+              "api-reference/integrations/delete-webhook-integration",
+              "api-reference/integrations/list-webhook-events",
+              "api-reference/integrations/webhook-security"
+            ]
+          },
+          {
+            "group": "Workspace Users",
+            "pages": [
+              "api-reference/workspace-users/list-workspace-users",
+              "api-reference/workspace-users/list-workspace-invites",
+              "api-reference/workspace-users/add-workspace-user",
+              "api-reference/workspace-users/remove-workspace-user",
+              "api-reference/workspace-users/update-workspace-user-role",
+              "api-reference/workspace-users/leave-workspace",
+              "api-reference/workspace-users/resend-workspace-invite",
+              "api-reference/workspace-users/cancel-workspace-invite"
+            ]
+          },
+          {
+            "group": "Automation",
+            "pages": [
+              "api-reference/automation/validate-api-key",
+              "api-reference/automation/list-workspaces",
+              "api-reference/automation/list-forms",
+              "api-reference/automation/list-form-fields",
+              "api-reference/automation/subscribe-make-webhook",
+              "api-reference/automation/unsubscribe-make-webhook",
+              "api-reference/automation/sample-submission",
+              "api-reference/automation/subscribe-n8n-webhook",
+              "api-reference/automation/unsubscribe-n8n-webhook",
+              "api-reference/automation/n8n-sample-submission",
+              "api-reference/automation/subscribe-activepieces-webhook",
+              "api-reference/automation/unsubscribe-activepieces-webhook",
+              "api-reference/automation/activepieces-sample-submission"
+            ]
+          },
+          {
+            "group": "Zapier",
+            "pages": [
+              "api-reference/zapier/validate-api-key",
+              "api-reference/zapier/list-forms",
+              "api-reference/zapier/new-submission-trigger",
+              "api-reference/zapier/unsubscribe-webhook",
+              "api-reference/zapier/sample-submission-polling"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Contributing",
+        "groups": [
+          {
+            "group": "Contributing",
+            "pages": [
+              "contributing/getting-started",
+              "contributing/new-form-block",
+              "contributing/new-integration",
+              "development/mcp-operation-contracts",
+              "development/mcp-safe-contracts",
+              "development/mcp-oauth-foundation",
+              "development/mcp-client-registration",
+              "development/mcp-production-operations",
+              "development/mcp-chatgpt-directory-readiness",
+              "development/mcp-consumer-qualification",
+              "development/mcp-inspector-qualification",
+              "development/mcp-read-runtime",
+              "development/mcp-submission-reads",
+              "development/mcp-submission-exports",
+              "development/mcp-durable-operations",
+              "development/mcp-generation-one-activation",
+              "development/mcp-cancellation",
+              "development/mcp-operation-records",
+              "development/mcp-form-authoring",
+              "development/mcp-native-safety",
+              "development/mcp-form-lifecycle",
+              "development/mcp-blank-creation",
+              "development/form-definition-revisions",
+              "development/submission-revisions",
+              "development/native-submission-files"
+            ]
+          },
+          {
+            "group": "Front-end",
+            "pages": [
+              "front-end/data-fetching",
+              "front-end/guided-tours",
+              "front-end/forms",
+              "front-end/javascript-sdk",
+              "development/mcp-approval-ui"
+            ]
+          }
+        ]
+      }
+    ],
+    "global": {
+      "anchors": [
+        {
+          "anchor": "Product Documentation",
+          "href": "https://formy.co.il",
+          "icon": "book-open-cover"
+        },
+        {
+          "anchor": "Community",
+          "href": "https://discord.gg/YTSjU2a9TS",
+          "icon": "discord"
+        },
+        {
+          "anchor": "Changelog",
+          "href": "https://formy.co.il",
+          "icon": "sparkles"
+        },
+        {
+          "anchor": "Roadmap",
+          "href": "https://formy.co.il",
+          "icon": "road"
+        }
+      ]
+    }
+  },
+  "logo": {
+    "light": "/logo.png",
+    "dark": "/logo.png"
+  },
+  "navbar": {
+    "links": [
+      {
+        "label": "Formy",
+        "href": "https://formy.co.il?utm_source=docs&utm_medium=topbar&utm_campaign=technical_docs"
+      },
+      {
+        "label": "GitHub",
+        "href": "https://github.com/CodePalAI/formy"
+      }
+    ],
+    "primary": {
+      "type": "button",
+      "label": "Dashboard",
+      "href": "https://formy.co.il"
+    }
+  },
+  "footer": {
+    "socials": {
+      "twitter": "https://formy.co.il",
+      "github": "https://github.com/CodePalAI/formy"
+    }
+  }
+}
