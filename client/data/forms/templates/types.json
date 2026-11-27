@@ -1,0 +1,595 @@
+{
+  "order_forms": {
+    "name": "Order Forms",
+    "slug": "order_forms",
+    "meta_title": "Supercharge Your Order Management with Formy's Order Form Templates",
+    "meta_description": "Discover how Formy's Order Form Templates can streamline your order management process. Create customized order forms with ease, receive email notifications, integrate with popular tools, and more. Start simplifying your ordering process today!",
+    "description": "Looking to streamline your order management process? Formy's Order Form Templates are designed to simplify the collection of order details. With Formy, you can easily create customized order forms that fit your business needs. Take advantage of features like email notifications, form branding, custom domains, and integrations with popular tools like Slack and Discord. Whether you're running an online store or managing orders for a restaurant, Formy's Order Form Templates can help optimize your workflow and upgrade your ordering process."
+  },
+  "registration_forms": {
+    "name": "Registration Forms",
+    "slug": "registration_forms",
+    "meta_title": "Streamline Your Registration Process with Formy's Registration Form Templates",
+    "meta_description": "Looking for an easy way to collect attendee details for your event or workshop? Discover how Formy's open-source form builder and Registration Form Templates can simplify your registration process. Fully customizable forms, email notifications, integration options, and more!",
+    "description": "Are you organizing an event or workshop and need to collect attendee details? Formy's Registration Form Templates can help streamline your registration process! With our easy-to-use form builder, you can create customized registration forms to suit your specific needs. Formy's open-source platform allows you to fully customize and brand your forms, ensuring a seamless experience for your attendees. Additionally, our form builder provides features such as email notifications, integration with popular tools like Slack and Discord, password protection, captcha options, and the ability to add custom code. You can even pre-fill forms via URL parameters and set closing dates or submission limits. Simplify your registration process and make it a breeze with Formy and our Registration Form Templates!"
+  },
+  "warranty_forms": {
+    "name": "Warranty Forms",
+    "slug": "warranty_forms",
+    "meta_title": "Collect Coverage Details Faster with Formy's Warranty Form Templates",
+    "meta_description": "Use Formy's Warranty Form Templates to collect product details, serial numbers, proof of purchase, and customer information in one organized workflow.",
+    "description": "Formy's Warranty Form Templates help brands, retailers, and service teams collect warranty registrations, product details, proof of purchase, and customer information in a structured online flow. Duplicate a template, adapt it to your after-sales process, and connect every submission to your support or operations workflow without starting from scratch."
+  },
+  "event_registration_forms": {
+    "name": "Event Registration Forms",
+    "slug": "event_registration_forms",
+    "meta_title": "Streamline Event Registrations with Formy's Templates",
+    "meta_description": "Easily manage event registrations using Formy's Event Registration Form Templates. Customize and embed these forms on your website, streamline your registration process, and benefit from Formy's powerful features like email notifications, custom branding, and integrations with popular tools. Upgrade your event management with Formy!",
+    "description": "Planning an event and need to manage registrations? Formy offers Event Registration Form Templates that can simplify your work! With these templates, you can easily collect attendee information, streamline your registration process, and benefit from Formy's powerful features. Customize the form to match your event's branding, embed it on your website, and use Formy's integrations with tools like Slack and Discord for seamless event management. Upgrade your event registration process with Formy!"
+  },
+  "payment_forms": {
+    "name": "Payment Forms",
+    "slug": "payment_forms",
+    "meta_title": "Accept Payments Online with Formy's Payment Form Templates",
+    "meta_description": "Formy's Payment Form Templates make it simple for businesses and organizations to collect payments and donations. Discover how you can easily create secure and customizable payment forms, integrate with payment gateways, and accept payments online using Formy's open-source form builder and templates.",
+    "description": "Looking to collect payments online? Formy offers Payment Form Templates that can make it easy for you to accept payments and donations! With Formy, you can create secure and customizable payment forms, allowing you to sell products, collect membership fees, receive event registrations, and more. Benefit from features like email notifications, custom branding, integration with payment gateways, and the ability to embed forms on your website. Start accepting payments effortlessly with Formy's Payment Form Templates!"
+  },
+  "expense_reimbursement_forms": {
+    "name": "Expense Reimbursement Forms",
+    "slug": "expense_reimbursement_forms",
+    "meta_title": "Manage Expense Claims with Formy's Expense Reimbursement Form Templates",
+    "meta_description": "Use Formy's Expense Reimbursement Form Templates to collect reimbursement amounts, expense categories, dates, receipts, and approval context in one clear workflow.",
+    "description": "Formy's Expense Reimbursement Form Templates help finance, operations, and people teams collect employee or contractor expense claims in a structured digital flow. Duplicate a template, adapt the categories and approval fields to your reimbursement policy, and keep every request organized with receipt uploads, notifications, and integrations."
+  },
+  "purchase_order_forms": {
+    "name": "Purchase Order Forms",
+    "slug": "purchase_order_forms",
+    "meta_title": "Streamline Procurement with Formy's Purchase Order Form Templates",
+    "meta_description": "Use Formy's Purchase Order Form Templates to collect supplier details, item quantities, pricing, and purchase request notes in one organized workflow.",
+    "description": "Need a cleaner way to manage purchase orders? Formy's Purchase Order Form Templates help teams collect supplier details, products or services, quantities, pricing, and notes in a consistent format. Duplicate a template, customize it for your procurement process, and keep purchase requests organized with notifications, branding, and integrations."
+  },
+  "authorization_forms": {
+    "name": "Authorization Forms",
+    "slug": "authorization_forms",
+    "meta_title": "Collect Written Approvals with Formy's Authorization Form Templates",
+    "meta_description": "Use Formy's Authorization Form Templates to capture payment approvals, account permissions, and other written authorizations with clear, customizable online forms.",
+    "description": "Need a reliable way to collect written approvals or payment permissions? Formy's Authorization Form Templates help businesses gather authorization details in a structured, professional format. Build branded forms for payment approvals, billing permissions, acknowledgments, and other consent-driven workflows. With Formy's open-source form builder, you can customize every field, embed forms on your site, receive email notifications, and connect submissions to the rest of your workflow with webhooks or Zapier."
+  },
+  "customer_information_forms": {
+    "name": "Customer Information Forms",
+    "slug": "customer_information_forms",
+    "meta_title": "Keep Customer Records Accurate with Formy's Customer Information Form Templates",
+    "meta_description": "Use Formy's Customer Information Form Templates to collect profile updates, contact details, address changes, and verification files in one structured workflow.",
+    "description": "Formy's Customer Information Form Templates help support, operations, finance, and customer success teams collect updated customer details in a clear digital flow. Duplicate a template, adapt the fields to your verification or service process, and keep customer records accurate with structured submissions, file uploads, notifications, and integrations."
+  },
+  "alumni_forms": {
+    "name": "Alumni Forms",
+    "slug": "alumni_forms",
+    "meta_title": "Strengthen Alumni Engagement with Formy's Alumni Form Templates",
+    "meta_description": "Use Formy's Alumni Form Templates to collect alumni updates, career details, registrations, and community feedback in one organized workflow.",
+    "description": "Formy's Alumni Form Templates help schools, universities, alumni associations, and community teams collect structured alumni information such as contact updates, career progress, event registrations, mentoring interest, and open feedback. Duplicate a template, adapt it to your alumni journey, and publish a polished form experience without starting from scratch."
+  },
+  "research_forms": {
+    "name": "Research Forms",
+    "slug": "research_forms"
+  },
+  "proposal_forms": {
+    "name": "Proposal Forms",
+    "slug": "proposal_forms"
+  },
+  "collaboration_forms": {
+    "name": "Collaboration Forms",
+    "slug": "collaboration_forms"
+  },
+  "application_forms": {
+    "name": "Application Forms",
+    "slug": "application_forms",
+    "meta_title": "Simplify Your Application Process with Formy's Application Form Templates",
+    "meta_description": "Discover how Formy's Application Form Templates can help you collect and manage applications more efficiently. With our open-source form builder, you can easily create and customize application forms for job applications, scholarship applications, or membership applications. Streamline your process, receive email notifications, and integrate with tools like Slack and Discord. Start using Formy and our convenient application form templates today!",
+    "description": "Need to streamline your application process? Formy's Application Form Templates are designed to simplify the way you collect and manage applications. Whether you're accepting job applications, scholarship applications, or membership applications, Formy has you covered. With our open-source form builder, you can easily create and customize application forms to fit your specific needs. Benefit from our email notifications, branding options, embedding capabilities, and integrations with tools like Slack and Discord. Upgrade your application process today with Formy and our convenient application form templates!"
+  },
+  "business_partnership_proposal_forms": {
+    "name": "Business Partnership Proposal Forms",
+    "slug": "business_partnership_proposal_forms",
+    "meta_title": "Business Partnership Proposal Form Templates for Strategic Collaboration | Formy",
+    "meta_description": "Use Formy's business partnership proposal form templates to collect company details, partnership goals, expected value, and supporting files in one clear workflow.",
+    "description": "Formy's Business Partnership Proposal Form Templates help partnerships, business development, marketing, and leadership teams collect structured partnership proposals with company background, collaboration goals, expectations, and supporting materials. Duplicate a template, tailor it to your intake process, and turn inbound partnership ideas into a more consistent review workflow."
+  },
+  "loan_application_forms": {
+    "name": "Loan Application Forms",
+    "slug": "loan_application_forms",
+    "meta_title": "Streamline Lending Intake with Loan Application Form Templates",
+    "meta_description": "Collect borrower details, requested amounts, loan purposes, employment status, and supporting financial context with customizable loan application form templates.",
+    "description": "Formy's Loan Application Form Templates help banks, lenders, brokers, and finance teams collect borrower information, requested loan amounts, employment details, and supporting context in one structured workflow. Customize each template for your lending process, publish it online, and connect submissions to your review and approval flow."
+  },
+  "file_upload_forms": {
+    "name": "File Upload Forms",
+    "slug": "file_upload_forms",
+    "meta_title": "Simplify File Uploads with Formy",
+    "meta_description": "Formy's File Upload Form Templates make it simple to collect files from your users. Create fully branded forms, receive email notifications, and integrate with Zapier or webhooks for seamless file management. Explore Formy's open-source form builder now!",
+    "description": "Need to collect files from your users? Formy's File Upload Form Templates make it easy! Whether you're running a photography contest, accepting job applications, or gathering design submissions, Formy has you covered. With Formy's open-source form builder, you can create custom file upload forms, fully branded with your own style. Allow your users to easily upload files, while you receive email notifications with the submissions. Use Formy's integration with Zapier or webhooks to automatically send the files to your preferred storage solution. Plus, with Formy's advanced features like password protection, custom code integration, and form pre-filling, you can create a secure and personalized experience for your users."
+  },
+  "booking_forms": {
+    "name": "Booking Forms",
+    "slug": "booking_forms",
+    "meta_title": "Streamline Your Booking Process with Formy's Booking Form Templates",
+    "meta_description": "Are you in need of a convenient and efficient way to handle bookings? Look no further! Formy's Booking Form Templates are the perfect solution. With Formy, you can easily create customized booking forms, integrate them with various tools, and simplify your booking process. Explore our templates today and see how Formy can revolutionize your booking experience!",
+    "description": "Planning an event or managing appointments? Formy's Booking Form Templates are designed to simplify the booking process. Whether you're a small business owner, a service provider, or an event organizer, our templates make it easy for you to collect booking details, streamline your workflow, and enhance your overall booking experience. With Formy, you can fully customize and brand your booking forms, integrate them with your favorite tools like Slack and Discord, and even protect them with passwords and captchas. Whether you need to schedule appointments, reserve tables, or organize events, Formy is here to help you make booking a breeze."
+  },
+  "cancellation_forms": {
+    "name": "Cancellation Forms",
+    "slug": "cancellation_forms"
+  },
+  "benefits_forms": {
+    "name": "Employee Benefits Forms",
+    "slug": "benefits_forms",
+    "meta_title": "Simplify Benefits Enrollment with Formy's Employee Benefits Form Templates",
+    "meta_description": "Use Formy's Employee Benefits Form Templates to collect benefits selections, coverage acknowledgments, and enrollment details in one clear digital workflow.",
+    "description": "Need a cleaner way to manage employee benefits enrollment? Formy's Employee Benefits Form Templates help HR teams collect coverage selections, enrollment acknowledgments, and supporting employee details in one organized process. Duplicate a template, adapt it to your plans and policies, and streamline onboarding or annual enrollment with a branded online form."
+  },
+  "beneficiary_assistance_forms": {
+    "name": "Beneficiary Assistance Forms",
+    "slug": "beneficiary_assistance_forms",
+    "meta_title": "Manage Aid Requests with Formy's Beneficiary Assistance Form Templates",
+    "meta_description": "Use Formy's Beneficiary Assistance Form Templates to collect applicant details, support needs, eligibility context, and follow-up information in one organized workflow.",
+    "description": "Formy's Beneficiary Assistance Form Templates help nonprofits, care teams, insurers, and support organizations collect structured assistance requests with applicant details, support context, emergency contacts, and follow-up notes. Duplicate a template, adapt it to your eligibility process, and keep every request organized from intake to review."
+  },
+  "survey_templates": {
+    "name": "Survey Templates",
+    "slug": "survey_templates",
+    "meta_title": "Create Engaging Surveys with Formy's Survey Template Collection",
+    "meta_description": "Formy's Survey Form Templates are built to simplify your survey creation process. Whether you are conducting customer satisfaction surveys, employee feedback surveys, or market research surveys, Formy provides an intuitive and customizable platform. Discover how Formy's open-source form builder, email notifications, custom branding, and integrations can enhance your survey experience.",
+    "description": "Looking to collect valuable feedback and insights? Formy's Survey Form Templates are designed to help you easily create and distribute surveys. Whether you need to conduct customer satisfaction surveys, employee feedback surveys, or market research surveys, Formy has got you covered. With our intuitive and customizable survey templates, you can streamline your data collection process, analyze responses effectively, and gain actionable insights. Take advantage of Formy's open-source form builder and leverage features like email notifications, custom branding, integrations with popular tools, and more to create impactful surveys."
+  },
+  "training_forms": {
+    "name": "Training Forms",
+    "slug": "training_forms",
+    "meta_title": "Plan Better Training Programs with Formy's Training Form Templates",
+    "meta_description": "Use Formy's Training Form Templates to collect learning needs, session registrations, feedback, and development priorities in clear digital workflows.",
+    "description": "Formy's Training Form Templates help HR teams, learning and development leads, trainers, and managers collect training requests, learning needs, registrations, and feedback in one organized place. Customize each template to fit your internal process, publish it online, and connect submissions to reviews, approvals, and follow-up actions."
+  },
+  "workshop_forms": {
+    "name": "Workshop Forms",
+    "slug": "workshop_forms"
+  },
+  "financial_education_forms": {
+    "name": "Financial Education Forms",
+    "slug": "financial_education_forms"
+  },
+  "consent_forms": {
+    "name": "Consent Forms",
+    "slug": "consent_forms",
+    "meta_title": "Simplify Consent Forms with Formy",
+    "meta_description": "Discover how Formy's open-source form builder and Consent Form Templates can streamline your consent form process. Benefit from features like email notifications, customization options, form hosting on your custom domain, integrations with Slack and Discord, and more.",
+    "description": "Need consent forms for your business or organization? Formy provides a range of Consent Form Templates to simplify the process. With Formy's open-source form builder, you can easily create customized consent forms tailored to your specific needs. Benefit from features such as email notifications for both the form owner and submitter, full customization and branding options, the ability to host forms on your own custom domain, and easy integration with other tools like Slack and Discord via Zapier or webhooks. You can also add password protection, captcha, custom code, and pre-fill forms using URL parameters. Additionally, Formy allows you to set form expiration dates or submission limits, and even enables respondents to edit their own submissions. Streamline your consent form process with Formy today!"
+  },
+  "appointment_forms": {
+    "name": "Appointment Forms",
+    "slug": "appointment_forms",
+    "meta_title": "Simplify Your Appointment Scheduling with Formy",
+    "meta_description": "Looking for a convenient way to collect appointment requests? Discover Formy's Appointment Form Templates and streamline your scheduling process. With Formy's open-source form builder, you can easily create customizable appointment forms, receive email notifications, integrate with tools like Slack and Discord, and more. Try Formy today and upgrade your appointment scheduling experience.",
+    "description": "Need to schedule appointments? Formy offers Appointment Form Templates that can simplify your scheduling process! These templates are targeted at businesses, professionals, and service providers who need to collect appointment requests from clients. With Formy, you can easily create customizable appointment forms, streamline your scheduling process, and benefit from features like email notifications, form customization, form embedding, and integrations with tools like Slack and Discord via Zapier or webhooks. Use an appointment form template below, customize it to fit your needs, and see how Formy can upgrade your appointment scheduling process."
+  },
+  "contact_forms": {
+    "name": "Contact Forms",
+    "slug": "contact_forms",
+    "meta_title": "Supercharge Your Communication with Formy Contact Form Templates",
+    "meta_description": "Need a reliable way to collect inquiries from your website? Check out Formy's Contact Form Templates. Easily create and customize a contact form that matches your brand. Receive email notifications, integrate with Slack or Discord, and streamline your communication process with Formy.",
+    "description": "Looking to improve communication with your clients? Formy's Contact Form Templates are designed to help you effortlessly collect and manage inquiries from your website. With Formy, you can easily create and customize a contact form that matches your brand. Receive email notifications for every form submission, ensuring you never miss a message. Seamlessly integrate your contact form with tools like Slack or Discord using Zapier or webhooks. Whether you're a small business owner or a blogger, Formy's Contact Form Templates empower you to engage with your audience and streamline your communication process."
+  },
+  "escalation_forms": {
+    "name": "Escalation Forms",
+    "slug": "escalation_forms",
+    "meta_title": "Escalation Form Templates for Complaint Handling and Sensitive Cases",
+    "meta_description": "Use Formy escalation form templates to collect serious complaints, escalation context, supporting files, and follow-up details in one organized workflow.",
+    "description": "Formy's Escalation Form Templates help support, success, and operations teams route sensitive issues with the right context. Use them to capture customer details, case summaries, supporting evidence, and follow-up actions in a structured escalation workflow."
+  },
+  "dispute_resolution_forms": {
+    "name": "Dispute Resolution Forms",
+    "slug": "dispute_resolution_forms",
+    "meta_title": "Dispute Resolution Form Templates for Transaction Issues and Billing Cases",
+    "meta_description": "Use dispute resolution form templates to collect transaction issues, billing disputes, unauthorized charges, and supporting documents in one clear workflow.",
+    "description": "Formy's Dispute Resolution Form Templates help banks, insurers, support teams, and finance operations collect transaction disputes, billing issues, supporting files, and follow-up context in one organized workflow. Customize the form for your review process, publish it online, and connect each submission to investigation and resolution steps."
+  },
+  "technical_support_forms": {
+    "name": "Technical Support Forms",
+    "slug": "technical_support_forms",
+    "meta_title": "Manage Support Requests Faster with Formy's Technical Support Form Templates",
+    "meta_description": "Use Formy's Technical Support Form Templates to collect issue details, contact information, attachments, and troubleshooting context in one organized workflow.",
+    "description": "Need a better way to collect technical support requests? Formy's Technical Support Form Templates help teams capture issue details, contact information, supporting files, and troubleshooting context in a consistent format. Duplicate a template, customize the fields for your product or service, and streamline support intake with branding, notifications, and integrations."
+  },
+  "IT_helpdesk_forms": {
+    "name": "IT Helpdesk Forms",
+    "slug": "IT_helpdesk_forms",
+    "meta_title": "IT Helpdesk Form Templates for Internal Support Requests",
+    "meta_description": "Use Formy IT helpdesk form templates to collect issue details, departments, attachments, and troubleshooting context in one clear workflow.",
+    "description": "Formy's IT Helpdesk Form Templates help internal IT teams collect support tickets, issue types, department details, attachments, and troubleshooting context in a structured intake flow. Duplicate a template, adapt the fields to your service desk process, and keep requests organized from the first submission."
+  },
+  "questionnaire_templates": {
+    "name": "Questionnaire Templates",
+    "slug": "questionnaire_templates",
+    "meta_title": "Create Powerful Questionnaires with Formy",
+    "meta_description": "Discover how Formy's Questionnaire Templates can simplify your data collection process. Customize and analyze your questionnaires, receive email notifications, and integrate with other tools. Start creating powerful questionnaires with Formy today!",
+    "description": "Looking to create a comprehensive questionnaire? Formy's Questionnaire Templates are designed to make the process simple and efficient. Whether you need to conduct surveys, gather feedback, or collect data, Formy provides all the necessary features to create and analyze your questionnaires. With Formy, you can easily customize and brand your forms, receive email notifications for both form owners and respondents, and even integrate with other tools like Slack or Discord. Take advantage of Formy's open-source form builder to create powerful questionnaires and streamline your data collection process."
+  },
+  "software_license_forms": {
+    "name": "Software License Forms",
+    "slug": "software_license_forms",
+    "meta_title": "Manage Software License Requests with Formy's Templates",
+    "meta_description": "Use Formy's Software License Form Templates to collect software names, license types, request reasons, and approval context in one organized workflow.",
+    "description": "Formy's Software License Form Templates help IT, procurement, and operations teams collect structured requests for new software licenses, renewals, or additional seats. Duplicate a template, adapt it to your approval flow, and keep every request clear, trackable, and easy to process."
+  },
+  "abstract_forms": {
+    "name": "Abstract Forms",
+    "slug": "abstract_forms",
+    "meta_title": "Create and Manage Abstract Forms with Formy",
+    "meta_description": "Discover how Formy, an open-source form builder, simplifies the creation and management of abstract forms. Collect abstract data effortlessly, streamline your process, and benefit from Formy's extensive features. Start building your abstract forms with Formy's customizable templates today!",
+    "description": "Looking for a versatile form builder for your abstract forms? Formy has got you covered! With Formy's open-source form builder, you can easily create and customize abstract forms tailored to your needs. Collect abstract data effortlessly, streamline your abstract form process, and benefit from Formy's extensive features. With email notifications, custom branding, embeddable forms, and integrations with popular tools like Slack and Discord, Formy empowers you to create, manage, and analyze abstract form submissions efficiently."
+  },
+  "audit_forms": {
+    "name": "Audit Forms",
+    "slug": "audit_forms",
+    "meta_title": "Simplify Your Audits with Formy's Audit Form Templates",
+    "meta_description": "Looking for a hassle-free way to perform audits? Discover Formy's Audit Form Templates and streamline your audit process. With Formy's open-source form builder, you can easily create customized audit forms, receive email notifications, integrate with other tools, and embed forms on any website. Start simplifying your audits today!",
+    "description": "Need to perform audits for your business? Formy's Audit Form Templates are designed to help you simplify the audit process. With Formy, you can easily create custom audit forms tailored to your specific needs. Use our templates as a starting point, customize them with your own questions and sections, and streamline your audit workflow. With features like email notifications, form customization, integration with other tools, and the ability to embed forms on any website, Formy is the perfect tool for conducting audits efficiently and effectively."
+  },
+  "incident_report_forms": {
+    "name": "Incident Report Forms",
+    "slug": "incident_report_forms"
+  },
+  "award_forms": {
+    "name": "Award Forms",
+    "slug": "award_forms",
+    "meta_title": "Simplify Your Award Process with Formy's Award Form Templates",
+    "meta_description": "Looking for a way to streamline your award process? Formy's Award Form Templates are designed to help you gather nominations, track submissions, and simplify the selection process. With Formy, you can fully customize and brand your award forms, receive email notifications, integrate with other tools, and more. Discover how Formy can enhance your award process today!",
+    "description": "Recognizing excellence in your organization? Formy offers Award Form Templates that can simplify the process! These form templates are designed to help you gather nominations, track submissions, and streamline the award selection process. With Formy's open-source form builder, you can fully customize and brand your award forms to match your organization's identity. You can also take advantage of features like email notifications, custom domains, form embedding, and integration with tools like Slack and Discord. Explore our award form templates below, customize them to fit your requirements, and see how Formy can enhance your award process."
+  },
+  "calculation_forms": {
+    "name": "Calculation Forms",
+    "slug": "calculation_forms",
+    "meta_title": "Streamline Your Calculations with Formy's Calculation Form Templates",
+    "meta_description": "Discover the power of Formy's Calculation Form Templates to simplify your data analysis and advanced calculations. Customize, integrate, and optimize your calculation forms with our open-source form builder. Explore the features of Formy, including email notifications, custom branding, form embedding, and integration with various tools. Upgrade your calculation process with Formy today!",
+    "description": "Are you in need of advanced calculation forms? Look no further than Formy! Our Calculation Form Templates are designed for businesses and individuals who require complex calculations and data analysis. With Formy, you can easily create and customize calculation forms to suit your needs. Benefit from our open-source form builder, which allows you to fully customize and brand your forms. You can also integrate your calculation forms with various tools, such as Slack and Discord, via Zapier or webhooks. With features like email notifications, custom domain hosting, password protection, and form pre-filling, Formy provides a complete solution for all your calculation form needs."
+  },
+  "checklist_forms": {
+    "name": "Checklist Forms",
+    "slug": "checklist_forms",
+    "meta_title": "Efficient Task Management with Formy's Checklist Form Templates",
+    "meta_description": "Utilize Formy's Checklist Form Templates to streamline your task management process. With Formy, easily create, customize, and track your to-do lists or task checklists. Benefit from features like email notifications, custom branding, form embedding, and integrations with tools like Slack and Discord. Secure your forms with passwords and captchas. Explore our checklist form templates and discover how Formy can enhance your task organization and efficiency.",
+    "description": "Managing a to-do list or organizing tasks? Formy's Checklist Form Templates are designed to help you stay organized and streamline your workflow. With Formy, you can easily create and customize checklist forms, enabling you to track and manage tasks efficiently. Take advantage of Formy's email notifications, custom branding, and form embedding capabilities. Integrate your checklist forms with tools like Slack and Discord using Zapier or webhooks. Protect your forms with a password and add a captcha for enhanced security. With Formy, you can pre-fill form fields via URL parameters, set deadlines for form submissions, and even allow respondents to edit their own submissions. Explore our checklist form templates below and experience the power of Formy in simplifying your task management process."
+  },
+  "content_forms": {
+    "name": "Content Forms",
+    "slug": "content_forms",
+    "meta_title": "Boost Your Content Creation with Formy's Content Form Templates",
+    "meta_description": "Discover how Formy's Content Form Templates can revolutionize your content creation process. Whether you're running a blog, managing a website, or creating online content, Formy provides you with the tools to engage your audience, capture valuable feedback, and gather user-generated content. Start using Formy's open-source form builder and templates today!",
+    "description": "Looking to create engaging and interactive content? Formy's Content Form Templates are designed for content creators, bloggers, and website owners who want to gather valuable feedback, opinions, and user-generated content. With Formy, you can easily create stunning forms that capture user responses, embed them on your website, and benefit from advanced customization options. Harness the power of Formy's open-source form builder to collect data, interact with your audience, and enhance your content creation process."
+  },
+  "career_development_forms": {
+    "name": "Career Development Forms",
+    "slug": "career_development_forms",
+    "meta_title": "Track Career Growth with Formy's Career Development Form Templates",
+    "meta_description": "Use Formy's Career Development Form Templates to collect role updates, satisfaction signals, professional goals, and supporting career information in one streamlined workflow.",
+    "description": "Formy's Career Development Form Templates help educational institutions, career centers, alumni teams, and people operations teams gather structured career data such as current roles, employers, industries, satisfaction levels, supporting files, and open comments. Customize the fields to your follow-up process and publish a clear digital form that is easy to complete and easy to analyze."
+  },
+  "donation_forms": {
+    "name": "Donation Forms",
+    "slug": "donation_forms",
+    "meta_title": "Collect Donations Easily with Formy's Donation Form Templates",
+    "meta_description": "Looking for a simple and efficient way to collect donations online? Explore Formy's Donation Form Templates and discover how you can leverage our open-source form builder to create personalized donation forms, customize them to match your branding, and streamline your fundraising efforts. With features like email notifications, custom domain hosting, and integrations with popular tools like Slack and Zapier, Formy is the perfect solution for non-profit organizations seeking to collect donations online.",
+    "description": "Want to collect donations for your non-profit organization? Formy offers Donation Form Templates that make it easy to gather donations online. With Formy, you can create personalized donation forms, customize them to match your organization's branding, and collect donations securely. Take advantage of Formy's email notifications, custom domain hosting, and integrations with popular tools like Slack and Zapier to streamline your donation collection process. Start using one of our donation form templates below, and see how Formy can simplify your fundraising efforts."
+  },
+  "fundraising_forms": {
+    "name": "Fundraising Forms",
+    "slug": "fundraising_forms",
+    "meta_title": "Fundraising Form Templates for Donation Campaigns and Donor Outreach",
+    "meta_description": "Use fundraising form templates to collect donor details, contribution intent, campaign preferences, and follow-up context in one organized workflow.",
+    "description": "Formy's Fundraising Form Templates help nonprofits, alumni teams, schools, and campaign operators collect donor details, contribution intent, campaign preferences, and follow-up information in one structured flow. Duplicate a template, tailor the messaging to your fundraising program, and connect each submission to donor stewardship and follow-up without starting from scratch."
+  },
+  "fundraising_campaign_sign_up_forms": {
+    "name": "Fundraising Campaign Sign-Up Forms",
+    "slug": "fundraising_campaign_sign_up_forms",
+    "meta_title": "Fundraising Campaign Sign-Up Form Templates for Donor and Supporter Campaigns",
+    "meta_description": "Use fundraising campaign sign-up form templates to collect supporter details, preferred donation amounts, payment preferences, and campaign follow-up information in one structured workflow.",
+    "description": "Formy's Fundraising Campaign Sign-Up Form Templates help nonprofits, community groups, and campaign teams collect supporter contact details, preferred donation amounts, payment preferences, and supporting context in one organized flow. Duplicate a template, adapt the messaging to your campaign, and route every sign-up into your donor follow-up and automation workflow."
+  },
+  "employment_forms": {
+    "name": "Employment Forms",
+    "slug": "employment_forms",
+    "meta_title": "Simplify Your Hiring Process with Formy's Employment Form Templates",
+    "meta_description": "Formy's Employment Form Templates are designed to help businesses and organizations streamline their hiring process. With features like email notifications, custom branding, and integrations with popular tools, Formy makes it easy to collect employment information and find the right candidates for your team.",
+    "description": "Looking to streamline your hiring process? Formy's Employment Form Templates are designed to make it easy for businesses and organizations to collect employment information. With Formy's open-source form builder, you can customize and brand your employment forms to match your company's identity. Our templates offer features such as email notifications for both the form owner and the applicant, integration with popular tools like Slack and Discord, and the ability to embed forms on any website. Use Formy's Employment Form Templates to simplify your hiring process and find the right candidates for your team."
+  },
+  "employee_feedback_forms": {
+    "name": "Employee Feedback Forms",
+    "slug": "employee_feedback_forms",
+    "meta_title": "Employee Feedback Form Templates for Satisfaction Surveys and Workplace Input",
+    "meta_description": "Use Formy's Employee Feedback Form Templates to collect satisfaction ratings, workplace feedback, and improvement ideas in a clear digital workflow.",
+    "description": "Formy's Employee Feedback Form Templates help HR teams, managers, and people operations collect structured employee sentiment, workplace feedback, and development insights in one organized flow. Duplicate a template, tailor the questions to your culture and review process, and connect every response to follow-up actions, reporting, and internal improvements."
+  },
+  "absence_reporting_forms": {
+    "name": "Absence Reporting Forms",
+    "slug": "absence_reporting_forms",
+    "meta_title": "Track Absences Clearly with Formy's Absence Reporting Form Templates",
+    "meta_description": "Use Formy's Absence Reporting Form Templates to collect absence dates, reasons, and follow-up details in one organized workflow. Customize the form, share it online, and streamline attendance tracking.",
+    "description": "Need a better way to collect absence reports? Formy's Absence Reporting Form Templates help schools and organizations capture absence dates, reasons, and supporting notes in a clear, consistent format. Customize the form to match your process, share it with a direct link, and route submissions to the right people with notifications and integrations."
+  },
+  "enrollment_forms": {
+    "name": "Enrollment Forms",
+    "slug": "enrollment_forms",
+    "meta_title": "Streamline Your Enrollment Process with Formy's Enrollment Form Templates",
+    "meta_description": "Discover how Formy's Enrollment Form Templates can simplify the enrollment process for educational institutions and training programs. Capture student or participant information easily, customize the forms to fit your needs, and benefit from Formy's advanced features like email notifications, branding options, and integrations. Start using Formy today and revolutionize your enrollment management!",
+    "description": "Are you running an educational institution or organizing a training program? Formy offers Enrollment Form Templates specifically designed for capturing student or participant information. With Formy, you can easily create and customize enrollment forms, streamline the enrollment process, and benefit from our various features. Collect all the necessary details, such as personal information, educational background, and program preferences, using our user-friendly templates. Utilize Formy's email notifications, branding options, and integration capabilities to enhance your enrollment management. Start using our Enrollment Form Templates now and enjoy a seamless enrollment experience!"
+  },
+  "account_statement_request_forms": {
+    "name": "Account Statement Request Forms",
+    "slug": "account_statement_request_forms"
+  },
+  "evaluation_forms": {
+    "name": "Evaluation Forms",
+    "slug": "evaluation_forms",
+    "meta_title": "Revolutionize Performance Evaluation and Feedback Collection with Formy",
+    "meta_description": "Looking for an efficient and user-friendly way to conduct performance evaluations and gather feedback? Discover Formy's Evaluation Form Templates! With Formy, you can easily create customized and branded evaluation forms, streamline the evaluation process, and benefit from integrations with tools like Slack. Join thousands of satisfied users who have upgraded their performance evaluation and feedback collection processes with Formy!",
+    "description": "Struggling with evaluating employee performance or gathering feedback from customers? Formy's Evaluation Form Templates are here to help! Whether you need to conduct performance reviews, collect customer satisfaction surveys, or gather feedback from event attendees, our templates provide the perfect foundation. With Formy, you can easily customize and brand your evaluation forms, ensuring they align with your company's identity. Take advantage of our intuitive form builder, email notifications, and integrations with Slack and other tools to streamline the evaluation process. Start using Formy's Evaluation Form Templates today and revolutionize how you assess performance and gather feedback!"
+  },
+  "feedback_forms": {
+    "name": "Feedback Forms",
+    "slug": "feedback_forms",
+    "meta_title": "Collect Valuable Feedback with Formy's Feedback Form Templates",
+    "meta_description": "Discover how Formy's Feedback Form Templates can help you gather valuable feedback from your customers or website visitors. Create customizable feedback forms with Formy's open-source form builder. Embed them on your website or share them via a unique link. Take advantage of features like email notifications, form customization, integrations, and more. Start collecting feedback today!",
+    "description": "Want to gather feedback from your customers or website visitors? Formy's Feedback Form Templates are designed to make feedback collection easy! With Formy, you can create custom feedback forms that can be embedded on your website or shared via a unique link. Collect valuable feedback, opinions, and suggestions, and improve your products or services. Formy's open-source form builder allows you to fully customize your feedback forms and brand them to match your business. You can also take advantage of features like email notifications, form customization, integrations with tools like Slack and Discord, password protection, captcha, custom code, pre-filling forms via URL parameters, form submission editing, and multi-page forms. Start gathering valuable feedback today with Formy's Feedback Form Templates!"
+  },
+  "customer_feedback_forms": {
+    "name": "Customer Feedback Forms",
+    "slug": "customer_feedback_forms",
+    "meta_title": "Collect Customer Feedback with Formy's Customer Feedback Form Templates",
+    "meta_description": "Use Formy's Customer Feedback Form Templates to gather satisfaction ratings, customer comments, and follow-up insights in one clear workflow.",
+    "description": "Formy's Customer Feedback Form Templates help businesses collect structured customer opinions, satisfaction scores, open comments, and improvement ideas in a polished digital flow. Duplicate a template, adapt the questions to your customer journey, and connect every response to the teams and workflows that act on feedback."
+  },
+  "inspection_forms": {
+    "name": "Inspection Forms",
+    "slug": "inspection_forms",
+    "meta_title": "Simplify Your Inspections with Formy's Inspection Form Templates",
+    "meta_description": "Formy offers a range of Inspection Form Templates that can help you streamline your inspection process. Create customized inspection forms with ease and collect all the necessary data. Discover the benefits of Formy's features like email notifications, form customization, and integrations with tools like Slack and Discord. Use Formy and its inspection form templates to enhance your inspection workflow.",
+    "description": "Are you in the business of conducting inspections? Formy provides Inspection Form Templates that can simplify the process for you! With Formy, you can easily create and customize inspection forms to collect relevant data. Whether you need to conduct safety inspections, property inspections, or any other type of inspection, Formy has got you covered. Benefit from features like email notifications, form customization, form embedding, and integrations with tools like Slack and Discord. Explore our inspection form templates below, customize them to fit your specific requirements, and witness how Formy streamlines your inspection process."
+  },
+  "interview_forms": {
+    "name": "Interview Forms",
+    "slug": "interview_forms",
+    "meta_title": "Simplify Your Hiring Process with Formy's Interview Form Templates",
+    "meta_description": "Discover how Formy's Interview Form Templates can help you streamline your hiring process. Collect information from job applicants easily and efficiently with our open-source form builder. Customize your forms, integrate with communication tools, and simplify your workflow. Upgrade your interview process with Formy's Interview Form Templates now!",
+    "description": "Looking to streamline your hiring process? Formy offers Interview Form Templates that can help you efficiently collect information from job applicants. With Formy's open-source form builder, you can easily create customized interview forms that match your company's unique requirements. Take advantage of features like email notifications, form customization, custom domains, and form embedding to simplify the interview process. Plus, integrate with popular communication tools like Slack and Discord using Zapier or webhooks. Enhance your hiring process with Formy's Interview Form Templates today!"
+  },
+  "lead_generation_forms": {
+    "name": "Lead Generation Forms",
+    "slug": "lead_generation_forms",
+    "meta_title": "Supercharge Your Lead Generation with Formy's Form Templates",
+    "meta_description": "Discover how Formy's Lead Generation Form Templates can help you capture high-quality leads for your business. Create custom forms, host them on your own domain, and receive email notifications for every new lead. Integrate with popular tools and streamline your lead management process. Try Formy today for better lead generation!",
+    "description": "Looking to generate leads for your business? Formy's Lead Generation Form Templates are designed to help you do just that! Whether you're a small startup or a large corporation, these templates provide an efficient way to collect valuable information from potential customers. With Formy, you can easily create customized lead generation forms, brand them to match your company's identity, and host them on your own domain. Capture leads effortlessly and receive email notifications for every new submission. Take advantage of our integrations with popular tools like Slack and Discord to streamline your lead management process. Enhance your lead generation efforts with Formy and start converting more prospects into customers today!"
+  },
+  "maintenance_forms": {
+    "name": "Maintenance Forms",
+    "slug": "maintenance_forms",
+    "meta_title": "Streamline Repair Intake with Formy's Maintenance Form Templates",
+    "meta_description": "Use Formy's Maintenance Form Templates to collect equipment issues, urgency levels, asset IDs, and supporting files in one organized maintenance request workflow.",
+    "description": "Formy's Maintenance Form Templates help operations teams, facilities teams, service teams, and internal support teams collect maintenance requests in a consistent format. Capture equipment names, asset IDs, issue details, urgency, and supporting files, then route every request into a clearer repair and follow-up process without starting from scratch."
+  },
+  "medical_forms": {
+    "name": "Medical Forms",
+    "slug": "medical_forms"
+  },
+  "medical_release_forms": {
+    "name": "Medical Release Forms",
+    "slug": "medical_release_forms",
+    "meta_title": "Collect Medical Release Authorizations with Formy Medical Release Form Templates",
+    "meta_description": "Use Formy medical release form templates to collect patient consent, provider details, signatures, and authorization dates in one organized workflow.",
+    "description": "Formy Medical Release Form Templates help teams collect written authorization to share medical information in a clear, structured workflow. Customize fields for patient details, provider information, signatures, and authorization dates, then publish or embed the form to streamline intake and internal review."
+  },
+  "sales_lead_capture_forms": {
+    "name": "Sales Lead Capture Forms",
+    "slug": "sales_lead_capture_forms",
+    "meta_title": "Capture More Qualified Pipeline with Formy Sales Lead Capture Form Templates",
+    "meta_description": "Use Formy sales lead capture form templates to collect contact details, company information, budgets, and lead sources in one polished flow. Customize, embed, and connect your forms fast.",
+    "description": "Looking for a better way to capture sales leads? Formy's Sales Lead Capture Form Templates help teams collect the details they need to qualify inbound prospects faster, including contact information, company details, budget, lead source, and next-step context. Duplicate a template, tailor the fields to your funnel, and connect submissions to your CRM, automations, or notifications without starting from scratch."
+  },
+  "network_access_forms": {
+    "name": "Network Access Forms",
+    "slug": "network_access_forms",
+    "meta_title": "Manage Access Requests with Formy Network Access Form Templates",
+    "meta_description": "Collect network access requests, permission levels, and approval details in one organized workflow with Formy's Network Access Form Templates.",
+    "description": "Formy's Network Access Form Templates help IT teams and operations teams collect structured requests for internal systems, shared resources, and permission-based access. Customize fields for departments, access levels, business justification, and attachments, then route every request into your review and approval flow."
+  },
+  "non-disclosure_forms": {
+    "name": "Non-Disclosure Forms",
+    "slug": "non-disclosure_forms",
+    "meta_title": "Non-Disclosure Form Templates for NDA Requests and Confidential Workflows",
+    "meta_description": "Use non-disclosure form templates to collect NDA requests, party details, confidentiality context, and requested dates in one structured workflow.",
+    "description": "Formy's Non-Disclosure Form Templates help legal, business development, sales, and partnerships teams collect structured NDA requests, party details, confidentiality context, and requested dates before sharing sensitive information. Customize the form to fit your legal workflow, publish it anywhere, and route every request into review, drafting, and follow-up."
+  },
+  "legal_forms": {
+    "name": "Legal Forms",
+    "slug": "legal_forms",
+    "meta_title": "Simplify Your Legal Processes with Formy's Legal Form Templates",
+    "meta_description": "Need legal forms? Formy's open-source form builder and customizable legal form templates can streamline your legal processes. Benefit from features like email notifications, customization options, form embedding, tool integration, and more. Start simplifying your legal document workflow today!",
+    "description": "Need legal forms? Formy provides a range of Legal Form Templates to simplify your legal processes! Whether you need a simple contract, a rental agreement, or a non-disclosure agreement, Formy has got you covered. With Formy's open-source form builder and our customizable legal form templates, you can easily create and manage legal documents. Benefit from features like email notifications for both form owner and submitter, full customization and branding options, custom domain hosting, form embedding, integration with tools like Slack and Discord, password protection, captchas, custom code, pre-filling via URL parameters, form closure options, the ability for respondents to edit submissions, and support for multiple pages. Discover how Formy can revolutionize your legal document workflow!"
+  },
+  "membership_forms": {
+    "name": "Membership Forms",
+    "slug": "membership_forms",
+    "meta_title": "Simplify Membership Management with Formy Membership Form Templates",
+    "meta_description": "Streamline your membership management process with Formy's Membership Form Templates. Create customized forms, collect member details, and benefit from features like email notifications, form customization, and integrations with other tools. Try Formy today!",
+    "description": "Looking to build a membership form? Formy offers Membership Form Templates that can simplify the process of collecting membership details. Whether you run a club, an organization, or any other type of membership-based entity, Formy has you covered. With our templates, you can easily create customized membership forms that align with your branding and collect all the necessary information from your members. Formy's open-source form builder allows you to fully customize and brand your forms, ensuring a seamless membership form experience. Additionally, you can benefit from features such as email notifications for both the form owner and the submitter, integration with various tools via Zapier or webhooks, and the option to protect your forms with a password. Start building your membership form today and see how Formy can elevate your membership management process!"
+  },
+  "newsletter_subscription_forms": {
+    "name": "Newsletter Subscription Forms",
+    "slug": "newsletter_subscription_forms",
+    "meta_title": "Grow Your Email List with Formy's Newsletter Subscription Form Templates",
+    "meta_description": "Use Formy's Newsletter Subscription Form Templates to collect email signups, interest preferences, and consent details in one clear workflow.",
+    "description": "Formy's Newsletter Subscription Form Templates help nonprofits, brands, publishers, and community teams collect structured newsletter signups with contact details, interest preferences, and optional consent fields. Duplicate a template, adapt it to your audience, and publish a polished subscription experience without starting from scratch."
+  },
+  "petition_forms": {
+    "name": "Petition Forms",
+    "slug": "petition_forms",
+    "meta_title": "Powerful Petition Form Templates for Your Cause",
+    "meta_description": "Create impactful petition forms with Formy's Petition Form Templates. Customize the design, protect the form, and integrate with tools like Slack or Discord. Gather signatures and support for your cause easily with Formy.",
+    "description": "Are you trying to make a difference and rally support for a cause? Formy's Petition Form Templates are designed to help you gather signatures and support for your petition. By using our easy-to-use form builder, you can create impactful and professional petition forms in minutes. Customize the design and branding, protect the form with a password, and integrate it with tools like Slack or Discord. With Formy, you can amplify your message and gain momentum for your cause."
+  },
+  "polls": {
+    "name": "Polls",
+    "slug": "polls",
+    "meta_title": "Discover the Power of Poll Form Templates with Formy",
+    "meta_description": "Looking to gather opinions or insights from your audience? Learn how Formy's Poll Form Templates can help you create engaging polls, customize them to match your brand, and gain valuable insights. Harness the power of Formy's open-source form builder and start creating interactive polls today!",
+    "description": "Running a blog or website and want to engage your audience? Formy offers Poll Form Templates that make it easy for you to create interactive polls and gather valuable insights. With Formy, you can customize your poll forms to match your brand, embed them on your site, and leverage features such as multiple pages and custom code integration. Engage your readers, collect valuable data, and enhance your content strategy with Formy's Poll Form Templates!"
+  },
+  "product_inquiry_forms": {
+    "name": "Product Inquiry Forms",
+    "slug": "product_inquiry_forms",
+    "meta_title": "Collect Product Inquiries and Quote Requests with Formy",
+    "meta_description": "Use Formy's Product Inquiry Form Templates to gather product questions, quantities, and quote requests in one customizable workflow.",
+    "description": "Formy's Product Inquiry Form Templates help businesses collect structured product questions and quote requests without back-and-forth emails. Capture contact details, product names, requested quantities, and special requirements, then customize the form to match your sales process, brand, and follow-up workflow."
+  },
+  "purchase_forms": {
+    "name": "Purchase Forms",
+    "slug": "purchase_forms",
+    "meta_title": "Manage Purchase Requests with Formy's Purchase Form Templates",
+    "meta_description": "Use Formy's Purchase Form Templates to collect requests for hardware, software, equipment, licenses, and supporting procurement details in one organized workflow.",
+    "description": "Formy's Purchase Form Templates help IT, procurement, finance, and operations teams collect structured requests for hardware, software, equipment, and licenses. Duplicate a template, tailor it to your approval flow, and keep every request clear, trackable, and easy to process."
+  },
+  "product_review_forms": {
+    "name": "Product Review Forms",
+    "slug": "product_review_forms",
+    "meta_title": "Collect Ratings and Product Feedback with Formy's Product Review Form Templates",
+    "meta_description": "Use Formy's Product Review Form Templates to collect ratings, written reviews, and product photos in one structured customer-feedback workflow.",
+    "description": "Formy's Product Review Form Templates help ecommerce teams, brands, product managers, and marketers collect structured product ratings, written reviews, and supporting photos in a polished digital flow. Duplicate a template, tailor the questions to your product catalog, and connect every review to the teams and systems that improve customer experience."
+  },
+  "quiz_forms": {
+    "name": "Quiz Forms",
+    "slug": "quiz_forms",
+    "meta_title": "Create Engaging Quizzes with Formy's Quiz Form Templates",
+    "meta_description": "Looking for a user-friendly and customizable solution to create quizzes? Formy's Quiz Form Templates offer educators, trainers, and businesses the perfect tool. With email notifications, easy embedding, and integration options, Formy and our templates simplify the quiz creation process. Discover how you can streamline your assessments with Formy!",
+    "description": "Need to create engaging quizzes? Formy offers Quiz Form Templates that are perfect for educators, trainers, and businesses looking to assess knowledge and gather data. With Formy's open-source form builder, you can easily create interactive quiz forms, customize them to fit your branding, and harness powerful features to enhance your quiz-taking experience. Enjoy email notifications, seamless form embedding, integration with various tools, and the ability to protect your quizzes with passwords. Take your quizzes to the next level with Formy!"
+  },
+  "quote_forms": {
+    "name": "Quote Forms",
+    "slug": "quote_forms",
+    "meta_title": "Streamline Your Quote Collection Process with Formy",
+    "meta_description": "Formy is an open-source form builder that offers Quote Form Templates to simplify the process of gathering quotes. With features like email notifications, full customization options, and integrations with popular tools, Formy makes it easy to streamline your quote collection process. Try Formy and our templates today!",
+    "description": "Are you in need of a quick and easy way to gather quotes? Formy provides Quote Form Templates that can simplify the process for you! Whether you're a business owner looking to get quotes from potential vendors or a contractor gathering quotes from clients, Formy has got you covered. With our open-source form builder, you can easily create and customize quote forms to suit your specific needs. Benefit from features like email notifications, full customization options, embedding forms on any website, and integrations with popular tools like Slack and Discord. Start streamlining your quote collection process today!"
+  },
+  "recommendation_forms": {
+    "name": "Recommendation Forms",
+    "slug": "recommendation_forms",
+    "meta_title": "Effortless Recommendation Forms with Formy",
+    "meta_description": "Discover how Formy can simplify the process of collecting recommendations. With a wide range of customizable Recommendation Form Templates, Formy offers an open-source form builder with features like email notifications, branding options, integration with popular tools, and more. Start using Formy to streamline your recommendation process today!",
+    "description": "Looking for a reliable recommendation form solution? Formy offers a range of Recommendation Form Templates designed to make your recommendation process seamless. Whether you need to collect recommendations for products, services, or professionals, Formy has you covered. With Formy's open-source form builder, you can easily create and customize recommendation forms to suit your needs. Benefit from features like email notifications, fully customizable branding, and the ability to embed forms on any website. Integrate with popular tools like Slack or Discord through Zapier or webhooks. Ensure the security of your recommendation forms with password protection and captcha. Use Formy's custom code feature to enhance your forms further. Pre-fill forms via URL parameters, set form closing dates, or limit submissions as needed. Respondents can even edit their own submissions with Formy's multiple page functionality."
+  },
+  "testimonial_forms": {
+    "name": "Testimonial Forms",
+    "slug": "testimonial_forms"
+  },
+  "report_forms": {
+    "name": "Report Forms",
+    "slug": "report_forms",
+    "meta_title": "Simplify Your Reporting with Formy's Report Form Templates",
+    "meta_description": "Discover how Formy and our Report Form Templates can revolutionize your reporting process. Customize and brand your report forms, receive instant email notifications, and streamline your workflow. Find the perfect template for your needs and start reporting with ease today!",
+    "description": "Are you in need of a simple and efficient way to collect reports? Formy's Report Form Templates are here to help! Whether you're a manager, supervisor, or team leader, these templates are designed to streamline the reporting process. With Formy, you can easily customize and brand your forms, receive instant email notifications for every submission, and even integrate the forms with tools like Slack or Discord. Simply choose a report form template below, customize it to fit your needs, and experience the convenience of Formy for all your reporting needs."
+  },
+  "request_forms": {
+    "name": "Request Forms",
+    "slug": "request_forms",
+    "meta_title": "Efficiently Manage Requests with Formy's Request Form Templates",
+    "meta_description": "Discover how Formy's Request Form Templates can simplify your process of collecting requests. Customize the templates to fit your needs, receive email notifications, integrate with other tools, and streamline your request management with Formy.",
+    "description": "Need to collect requests and gather information efficiently? Formy offers Request Form Templates that can streamline the process! These templates are designed for individuals, businesses, and organizations looking to manage incoming requests. With Formy, you can easily customize these templates, collect data securely, and benefit from various features like email notifications, form customization, integrations with Slack and other tools, and much more. Start using Formy's Request Form Templates today and simplify the way you handle requests!"
+  },
+  "leave_forms": {
+    "name": "Leave Forms",
+    "slug": "leave_forms",
+    "meta_title": "Manage Time-Off Requests with Formy's Leave Form Templates",
+    "meta_description": "Use Formy's Leave Form Templates to collect leave type, dates, and reason details in one clear workflow for managers and HR teams.",
+    "description": "Formy's Leave Form Templates help organizations collect vacation, sick leave, and personal leave requests in a structured digital flow. Duplicate a template, adapt the fields to your policy, and keep every request documented for faster approvals and better workforce planning."
+  },
+  "reservation_forms": {
+    "name": "Reservation Forms",
+    "slug": "reservation_forms",
+    "meta_title": "Simplify Your Reservation Management with Formy",
+    "meta_description": "Looking for an easy way to manage reservations? Discover how Formy's Reservation Form Templates can streamline your booking process. Customize your form, collect reservation details, and leverage powerful features like email notifications, embeddable forms, and integrations with popular tools. Upgrade your reservation management with Formy now!",
+    "description": "Planning an event or managing bookings? Formy offers Reservation Form Templates to simplify the process! Whether you run a hotel, a restaurant, or any other business that requires reservations, Formy has got you covered. With our templates, you can easily collect reservation details, streamline your booking process, and benefit from Formy's powerful features. Customize your reservation form to match your branding, embed it on your website, and leverage our integrations with tools like Slack and Discord via Zapier or webhooks. Take advantage of features like email notifications, form customization, password protection, and more. Upgrade your reservation management with Formy today!"
+  },
+  "sponsorship_forms": {
+    "name": "Sponsorship Forms",
+    "slug": "sponsorship_forms",
+    "meta_title": "Simplify Sponsorship Management with Formy's Templates",
+    "meta_description": "Formy's Sponsorship Form Templates are the ultimate solution for event organizers, non-profits, and businesses seeking sponsorships. Create customized forms, streamline the application process, and leverage Formy's features such as branding, email notifications, integrations, and more. Explore the power of Formy today!",
+    "description": "Looking for a hassle-free way to manage sponsorships? Formy's Sponsorship Form Templates are designed to simplify the process! These templates are targeted at event organizers, non-profit organizations, and businesses seeking sponsorships. With Formy, you can easily create custom sponsorship forms tailored to your needs. Collect important information from potential sponsors, streamline your sponsorship application process, and enjoy the benefits of Formy's powerful features. Customize your form's branding, protect it with a password, and even embed it on your website. With email notifications, you'll stay updated on new submissions, while respondents receive confirmation emails. Formy also offers integrations with popular tools like Slack, Discord, and more, enabling seamless communication and automation. Discover the possibilities of Formy's Sponsorship Form Templates today!"
+  },
+  "subscription_forms": {
+    "name": "Subscription Forms",
+    "slug": "subscription_forms",
+    "meta_title": "Supercharge Your Subscriptions with Formy",
+    "meta_description": "Streamline your subscription process with Formy's Subscription Form Templates. Collect subscription information easily, customize your forms, and benefit from Formy's integrations. Choose a template, make it your own, and see how Formy can simplify your subscription management.",
+    "description": "Looking to gather subscriptions? Formy's Subscription Form Templates are perfect for anyone who needs to collect subscription information easily and efficiently. Whether you're running a newsletter, membership site, or online service, Formy has the tools you need. With features like email notifications, custom branding, and integrations with popular tools, Formy can help you streamline your subscription process. Choose a template below, customize it to your needs, and see how Formy can simplify your subscription management."
+  },
+  "telecommuting_forms": {
+    "name": "Telecommuting Forms",
+    "slug": "telecommuting_forms",
+    "meta_title": "Streamline Telecommuting with Formy's Templates",
+    "meta_description": "Transitioning to telecommuting? Discover Formy's Telecommuting Form Templates and simplify the process. Customize your forms, collect vital information, and streamline communication. Benefit from Formy's features like email notifications, form branding, and integration with collaboration tools such as Slack and Discord. Upgrade your telecommuting experience with Formy!",
+    "description": "Are you transitioning your workforce to telecommuting? Formy offers Telecommuting Form Templates that can simplify the process! With these form templates, you can easily collect information from your employees, streamline communication, and ensure a smooth transition to remote work. Formy, an open-source form builder, provides features such as customizable forms, email notifications, form branding, and integration with collaboration tools like Slack and Discord. Use our Telecommuting Form Templates to gather essential information, communicate effectively, and leverage Formy's powerful features to facilitate seamless telecommuting."
+  },
+  "tracking_forms": {
+    "name": "Tracking Forms",
+    "slug": "tracking_forms",
+    "meta_title": "Simplify Tracking with Formy's Tracking Form Templates",
+    "meta_description": "Looking for a simple and efficient way to track shipments and packages? Discover Formy's Tracking Form Templates and see how you can leverage our open-source form builder and customizable templates to streamline your tracking process.",
+    "description": "Need to track shipments or packages? Formy offers Tracking Form Templates that make it easy to monitor and manage your tracking information. With Formy, you can create customized forms to collect tracking details, streamline your tracking process, and benefit from our integration capabilities. Use a tracking form template below, tailor it to your specific needs, and discover how Formy can enhance your tracking workflow."
+  },
+  "voting_forms": {
+    "name": "Voting Forms",
+    "slug": "voting_forms",
+    "meta_title": "Streamline Your Voting Process with Formy's Voting Form Templates",
+    "meta_description": "Find the perfect solution for your voting needs with Formy's Voting Form Templates. Create customizable forms to collect votes, opinions, and feedback easily. Discover the power of Formy's open-source form builder, email notifications, form embedding, custom domains, integrations, security features, and more!",
+    "description": "Looking to collect votes and opinions? Formy's Voting Form Templates are here to help! Whether you're running an election, conducting a survey, or seeking feedback, Formy provides user-friendly templates that simplify the voting process. With Formy's open-source form builder, you can fully customize and brand your voting forms. Take advantage of features like email notifications, form embedding, custom domains, and integrations with popular tools like Slack and Discord via Zapier or webhooks. Ensure the security of your voting forms with password protection and captchas. Plus, you can pre-fill forms, set submission limits, allow respondents to edit their submissions, and even create multi-page forms. Discover how Formy can enhance your voting experience today!"
+  },
+  "wedding_forms": {
+    "name": "Wedding Forms",
+    "slug": "wedding_forms",
+    "meta_title": "Simplify Your Wedding Planning with Formy's Wedding Form Templates",
+    "meta_description": "Formy's Wedding Form Templates make wedding planning a breeze! Collect RSVPs, manage guest details, and send out wedding invitations effortlessly. Customize your forms, protect them with passwords, and embed them on your wedding website. Get started with Formy and make your wedding planning experience a memorable one.",
+    "description": "Planning a wedding has never been easier! Formy's Wedding Form Templates are designed specifically for those organizing their special day. With Formy, you can effortlessly collect RSVPs, manage guest details, and send out wedding invitations. Our form builder offers a range of features to enhance your wedding planning experience. Customize your forms to match your wedding theme, protect them with passwords, and embed them on your wedding website. Plus, with Formy's email notifications, you'll never miss a response. Start simplifying your wedding planning process with Formy's Wedding Form Templates today!"
+  },
+  "volunteer_forms": {
+    "name": "Volunteer Forms",
+    "slug": "volunteer_forms",
+    "meta_title": "Simplify Volunteer Recruitment with Formy's Volunteer Form Templates",
+    "meta_description": "Formy's Volunteer Form Templates are the perfect solution for organizations seeking to simplify their volunteer recruitment process. With Formy's open-source form builder, you can easily create personalized volunteer forms, customize and brand them to match your organization's identity, and benefit from powerful features like email notifications, integration with popular tools, form protection, and more. Discover how Formy can help you streamline your volunteer recruitment today!",
+    "description": "Looking to recruit volunteers? Formy offers Volunteer Form Templates that can make the process easier for you! These form templates are designed to help you gather information from potential volunteers, streamline your volunteer recruitment process, and benefit from Formy's powerful features. Customize and brand your forms, receive email notifications for new volunteer submissions, integrate with tools like Slack and Discord, and even protect your forms with a password. With Formy, you can create engaging and user-friendly volunteer forms that will make it simple for candidates to apply and for you to manage applications."
+  },
+  "vendor_registration_forms": {
+    "name": "Vendor Registration Forms",
+    "slug": "vendor_registration_forms",
+    "meta_title": "Vendor Registration Form Templates for Supplier Onboarding",
+    "meta_description": "Collect supplier details, contact information, business types, and supporting documents with customizable vendor registration form templates from Formy.",
+    "description": "Formy's Vendor Registration Form Templates help procurement, finance, and operations teams collect company details, supplier contacts, business types, websites, licenses, and supporting files in one structured intake workflow. Duplicate a template, tailor the fields to your supplier onboarding process, and connect every submission to approvals, notifications, and internal review steps."
+  },
+  "permission_forms": {
+    "name": "Permission Forms",
+    "slug": "permission_forms",
+    "meta_title": "Permission Form Templates for Parent and Guardian Approvals",
+    "meta_description": "Use Formy permission form templates to collect parent approvals, guardian authorizations, participation consent, and sign-offs in a clear digital workflow.",
+    "description": "Formy's Permission Form Templates help schools, camps, programs, and service teams collect structured approvals from parents, guardians, or participants. Duplicate a template, adapt the consent details to your process, and keep every authorization organized with clear fields, signatures, and follow-up context."
+  },
+  "field_trip_forms": {
+    "name": "Field Trip Forms",
+    "slug": "field_trip_forms",
+    "meta_title": "Field Trip Form Templates for School Trips and Youth Programs",
+    "meta_description": "Use Formy field trip form templates to collect participation approvals, emergency contacts, medical notes, and trip details in one organized flow.",
+    "description": "Formy's Field Trip Form Templates help schools, camps, and youth programs collect field trip approvals, emergency contacts, medical notes, and participation details in one clear digital workflow. Duplicate a template, customize it for your trip logistics, and publish a polished parent-facing form without starting from scratch."
+  },
+  "field_report_forms": {
+    "name": "Field Report Forms",
+    "slug": "field_report_forms",
+    "meta_title": "Field Report Form Templates for Real-Time Reporting from the Field",
+    "meta_description": "Use Formy field report form templates to capture work logs, inspections, incidents, and faults from any phone, attach photos, and send the office a structured report in minutes.",
+    "description": "Formy's Field Report Form Templates help technicians, contractors, maintenance crews, and inspectors replace paper notebooks with mobile reports they fill from the field. Duplicate a template, adapt the fields to your trade, attach photos and signatures, and route every report to your spreadsheet, CRM, or automation the moment it is filed."
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "route": "/features/multi-step-forms",
+  "capability": "form-styles-and-pages",
+  "templates": [
+    "disc-survey-form-template",
+    "employment-agreement-form-template",
+    "form-5329",
+    "form-6101",
+    "graduation-rsvp-guest-registration-template",
+    "newsletter-subscription-and-updates-preferences-template",
+    "scholarship-application-form-template",
+    "subcontractor-agreement-form-template",
+    "transaction-dispute-resolution-form-template"
+  ]
+}

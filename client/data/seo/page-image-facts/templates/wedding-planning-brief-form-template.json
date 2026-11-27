@@ -1,0 +1,34 @@
+{
+  "facts": {
+    "name": "בריף תכנון חתונה",
+    "government": false,
+    "withShot": true,
+    "form": {
+      "title": null,
+      "formTitle": "בריף תכנון חתונה",
+      "labels": [
+        "מזהה הבריף",
+        "שם מלא של ממלא/ת הטופס",
+        "שם מלא של בן/בת הזוג",
+        "אימייל ליצירת קשר",
+        "טלפון ליצירת קשר",
+        "ערוץ הקשר המועדף",
+        "שעות נוחות ליצירת קשר",
+        "מי עוד שותף/ה להחלטות"
+      ],
+      "titleBelowField": false,
+      "introShare": 0,
+      "fieldCount": 8,
+      "multiPage": false
+    }
+  },
+  "drawn": {
+    "kicker": "תבנית טופס",
+    "headline": "בריף תכנון חתונה"
+  },
+  "lines": {
+    "headline": [
+      "בריף תכנון חתונה"
+    ]
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "route": "/features/anti-spam-captcha",
+  "capability": "bot-protection",
+  "templates": [
+    "political-petition-form-template",
+    "vendor-registration-form-template"
+  ]
+}

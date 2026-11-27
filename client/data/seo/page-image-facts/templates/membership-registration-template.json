@@ -1,0 +1,33 @@
+{
+  "facts": {
+    "name": "תבנית לטופס הרשמה לחברות",
+    "government": false,
+    "withShot": true,
+    "form": {
+      "title": "טופס הרשמה לחברות",
+      "formTitle": "טופס הרשמה לחברות",
+      "labels": [
+        "שם מלא",
+        "אימייל",
+        "מספר טלפון",
+        "שנת סיום",
+        "סוג החברות",
+        "כתובת",
+        "עיר"
+      ],
+      "titleBelowField": false,
+      "introShare": 0.11,
+      "fieldCount": 7,
+      "multiPage": false
+    }
+  },
+  "drawn": {
+    "kicker": "תבנית טופס",
+    "headline": "טופס הרשמה לחברות"
+  },
+  "lines": {
+    "headline": [
+      "טופס הרשמה לחברות"
+    ]
+  }
+}

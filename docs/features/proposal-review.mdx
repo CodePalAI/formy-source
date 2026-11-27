@@ -1,0 +1,295 @@
+---
+title: "Proposal review (עין שנייה)"
+description: "Drop a signed insurance proposal PDF and get a verdict in about a minute: every problem pinned on its page, a plain-Hebrew summary and a message ready for the agent."
+---
+
+**עין שנייה** (*Second Eye*, internal key `proposal_review`, route `/review`)
+checks signed insurance proposals (הצעות ביטוח) before an agency sends them to
+the insurer. Back-office staff drop one PDF or forty; for each, about a minute
+later, they get:
+
+- a **verdict**: `לא להגשה` (do not submit), `לבדיקה לפני הגשה` (review before
+  submitting) or `מוכן להגשה` (ready to submit), with notes counted beside it
+  when there are any (`מוכן להגשה · 2 הערות`);
+- **every problem pinned on its page**: a numbered reticle on the exact spot,
+  with what is wrong, how to fix it, who fixes it (agent, client or office)
+  and a zoomed evidence crop;
+- a two-to-three sentence **summary** in plain Hebrew and an editable
+  **message for the agent**, page by page, to copy or send by WhatsApp or mail;
+- the **checklist of what passed**, so a quiet page reads as checked, not
+  skipped.
+
+It is built for any Israeli insurer and any product (health, critical illness,
+life, mortgage life, disability, accident, long-term care), 2–40 pages. The
+first customer's sample forms are examples, not templates: nothing in the
+engine or the screens assumes a page map.
+
+## Who can open it
+
+The screens open for members of a workspace on the review allowlist
+(`review_workspace_access`), and for Formy staff (moderators) in their own
+workspaces, for demos.
+
+**From the admin panel:** Admin → Lookup, find the customer's account, and
+switch on **עין שנייה — בדיקת הצעות ביטוח** in the "עין שנייה" panel next to
+the feature flags. It opens every workspace that account administers, asks for
+a reason (kept on each workspace's grant and in the audit log as
+`user.review_access`), and lists the workspaces with their state. Switching it
+off closes them all at once.
+
+**From the console**, the same allowlist:
+
+```bash
+php artisan review:access --user=owner@example.com --enable   # every workspace that account administers
+php artisan review:access 42 --enable --note="pilot"           # one workspace by id
+php artisan review:access 42 --disable
+php artisan review:access --list
+```
+
+It is deliberately not an account feature flag or a plan feature: both are
+inputs to the native entitlement seal, and opening a pilot for one customer
+must not need a re-seal. Read-only members can look but cannot drop files,
+edit the message or decide on findings. Closing access hides the screens and
+stops new checks; it deletes nothing.
+
+<Warning>
+A check sends the proposal's page images to the AI provider (OpenAI). Open a
+workspace only after the customer's data-processing agreement covers that.
+</Warning>
+
+## How a check works
+
+A drop becomes one queued job per file (`App\Jobs\Review\RunProposalReview`, on
+the `default` queue). The job moves through six stages, each reported to the
+screen as it happens:
+
+| Stage | What happens |
+| --- | --- |
+| `reading` | The docs engine opens the PDF (`POST /v1/review/prepare`): page sizes, thumbnails, the text layer as words and lines, and each page rendered at 150 dpi, trimmed to its content. A proposal longer than 12 pages is not checked ("ניתן לבדוק כרגע עד 12 עמודים"). |
+| `identifying` | One call identifies the form from the first pages: insurer, product, form code and version, the people in it and the agent. |
+| `checking` | Every page is read by the vision model in parallel: facts (people, plans, signatures, payment), the form's own printed instructions, and candidate issues with boxes. |
+| `reasoning` | One call over the whole document keeps, drops or adds issues: who is insured on which plan, which questionnaire a "yes" answer requires, which payment method was chosen. |
+| `verifying` | Every "missing", "unanswered", "unsigned" or "unticked" claim is checked again on a zoomed crop (`POST /v1/review/crop`), which confirms it, disproves it or moves its box onto the exact spot. Names, ID numbers, the agent's name and signing dates that the page readers read differently on different pages are read again, letter by letter, in each place (beside the reasoning, so it adds no wait). |
+| `summarizing` | Code assembles the answer: severities, numbering in reading order, the checklist, the summary and the agent message. |
+
+The engine is **vision-first**. Filled values are often not in a PDF's text
+layer (they are vector outlines, or the text layer belongs to a template), so
+values are read from the rendered pages. The text layer is used only to
+recognise the form and anchor its printed labels.
+
+### What decides a finding
+
+- **The rulebook** (`api/resources/review/rulebooks/general.php`): 23 rules
+  every proposal answers — identity fields, Israeli ID numbers, dates,
+  plans and HMO/supplementary insurance, the health declaration and its
+  follow-up questionnaires, signatures by the right person, the agent's
+  declaration, payment details, the needs assessment.
+- **The form's own instructions**: what a form prints about itself ("חובה",
+  "בעת תשובה חיובית יש למלא שאלון…") is harvested from each page and checked
+  as `form:` rules. A form instruction blocks only when the form calls it
+  mandatory.
+- **Optional per-form overlays** (`api/resources/review/rulebooks/overlays/`)
+  add hints for a known form; a form without one is checked by the general
+  rules and its own instructions, and an unknown form says so:
+  `טופס לא מוכר — נבדק לפי הכללים הכלליים`.
+- **Code, not the model, for what code can decide** (`ReviewValidators`,
+  `ReviewAssembler`, `ReviewTranscriptions`): ID length and check digit (a
+  wrong check digit is a note, fewer than nine digits or none blocks), dates
+  and ages at signing, Israeli mobiles, questions that cannot apply to a young
+  child, and whether a detail really differs between pages.
+
+### Three tiers
+
+Every finding lands in one of three tiers, decided by code (`ReviewAssembler::TIERS`,
+calibrated on 2026-10-20 so that proposals the customer itself marks valid read
+`מוכן להגשה`):
+
+| Tier | What it holds | Verdict |
+| --- | --- | --- |
+| `blocking` (חוסם) | What the rules say the insurer will return the proposal for: an empty identity field in a person's details section, a missing or short ID number, a blank health answer or follow-up question, a "yes" with no details and no questionnaire, a missing signature, an empty field of the chosen payment method, and the rest of the general rules. | `לא להגשה` |
+| `review` (לבדיקה) | What a person must settle before submitting: the extended health declaration a form requires above its printed age limit, an instruction of the form the PDF cannot show fulfilled, and a page or the cross-check that did not complete. | `לבדיקה לפני הגשה` |
+| `note` (הערה) | Worth knowing, never in the way: an ID whose nine digits fail only the check digit; a name or ID that differs between pages, even when a zoomed reading confirms it; a document the proposal refers to and the file lacks once its triggering answer is answered or detailed (נספח ג׳, a numbered questionnaire, a payer declaration, a recording — "לוודא שצורף או נשלח בנפרד"); which payment method applies beside a chosen, complete one; a name left blank where a health declaration repeats it, for a person named on another page; address details, dates that differ, format and cosmetic observations. | never changes it |
+
+A detail said to differ between pages is settled by the zoomed, letter-by-letter
+reading: the same in every place, or different by one letter Hebrew readers
+commonly confuse (ד/ז/ר, ו/ן/י, ה/ח/ת, ס/ם, ע/א, ב/כ, or a ו or י written or
+left out), and the finding goes — unless every crop was legible enough to be
+sure. A confirmed difference stays, marked "אומת בהגדלה".
+
+Review points and notes of the same rule and fix are one finding with several
+places (three ID numbers failing their check digit: one finding, three marks,
+one number). Blocking findings stay one per place: each is a separate thing
+to fix.
+
+A verdict is `blocked` when any open finding blocks, `review` when a review
+point remains, and `ready` when only notes (or nothing) remain and every page
+was read. Notes stay out of the agent message. A page that could not be read,
+or reasoning that failed, never reads as a clean pass: the check is marked
+partial and nothing is listed as passed.
+
+## The screens
+
+**The queue** (`/review`): a drop zone over the list of checks. One file opens
+its review at once, so you watch it being read; several stay in the queue,
+each row showing its real stage until it answers. Rows show a strip of the
+proposal's pages with red and amber dots, the form, the people, the agent and
+the verdict. Filter by verdict or state; search by name, ID number or agent
+(an ID is searched by a keyed hash and never stored in clear).
+
+**A review** (`/review/{id}`) is a *light table*:
+
+- the **verdict strip** on top: the form as identified, the people (IDs
+  masked), the verdict as a sentence with its counts, and the actions;
+- the **course card** at the start edge: the numbered findings by page, the
+  notes folded under them (opening them marks them on the pages too), the
+  summary, the agent message and what passed;
+- the proposal's **pages** drawn crisp by pdf.js, every finding a reticle on
+  its spot; runs of clean pages fold into a slim stack. Hovering a finding
+  highlights its reticle and the other way round.
+
+Click a page or a finding and the page **lifts** into a reading view framed on
+the finding at about twice its size, with the finding's card docked beside it.
+`↓`/`j` and `↑`/`k` move between findings, `x` marks one handled, `Esc` drops
+the page back on the table. **Not a problem** asks for a reason, keeps it, and
+updates the verdict, the summary and the agent message (unless you already
+edited the message: then it is yours).
+
+**Re-check** takes a corrected file and compares it with the version it
+replaces: `5 מתוך 7 תוקנו`, what is still open, what is new.
+
+While a check runs the same screen shows it happening: pages appear as they
+are drawn, a scan line passes over the pages being read, the first marks drop
+on as they are found, and the strip shows the real stage before it resolves
+into the verdict. Nothing is animated that is not happening.
+
+On a phone, the findings come first, each with its evidence crop; a tap opens
+the page full screen with the finding in a bottom sheet.
+
+## Privacy and retention
+
+- **Retention**: the PDF, its page thumbnails and its findings are erased
+  after `FORMY_REVIEW_RETENTION_DAYS` (default 30) by `review:purge`, hourly.
+  **מחיקה עכשיו** erases them at once.
+- **Card numbers are never transcribed**: the prompts forbid copying them, and
+  every model answer passes a redactor before it is stored or shown.
+- **IDs are masked** in lists (`••••6146`) and searched by a keyed hash.
+- **No personal data in logs**: logs carry document ids, counts, timings and
+  costs only. Each model call also leaves a row in the AI usage log
+  (`ai_usage_events`) under `proposal_review`, named by its stage
+  (`proposal_review.read`, `proposal_review.reason` and so on): its tokens,
+  service tier, cost and duration, never anything the proposal says.
+- Files sit on the private disk (`FORMY_REVIEW_DISK`, default disk otherwise)
+  and are served through short-lived signed links.
+
+## API
+
+All routes are under `/review/{workspace}` and need the `review.access`
+middleware (except `access`); writes need write access to the workspace.
+
+| Method and path | What it does |
+| --- | --- |
+| `GET access` | `{ enabled, can_write, paused, retention_days, max_pages, max_files, max_file_mb }` |
+| `GET documents` | The queue: `{ data, meta, counts }`. Filters: `status` (`processing`, `done`, `failed`), `verdict` (`blocked`, `review`, `ready`), `q`, `page`. |
+| `POST documents` | `files[]` (PDF, up to 40 per drop, 25 MB each): `{ accepted: [{ document, duplicate }], rejected: [{ filename, message }] }`. A file already checked (same SHA-256) returns the existing check. |
+| `GET documents/{id}` | One review in full: progress, pages with thumbnail links, findings, checks, summary, agent message, comparison, a signed link to the PDF. Each finding has a `severity` (`blocking`, `review` or `note`), its `page` and `bbox`, and `locations` (`[{page, bbox, label_he}]`) when it applies to several places; `counts` has `blocking`, `review`, `note`, `passed` and `dismissed`. |
+| `PATCH documents/{id}` | `{ agent_message_he }`: the message as staff edited it. |
+| `DELETE documents/{id}` | Erases the PDF, thumbnails and findings now. |
+| `POST documents/{id}/recheck` | `files[]` with one corrected PDF: a new version, compared with this one. |
+| `POST documents/{id}/retry` | Runs a failed check again. |
+| `PATCH findings/{id}` | `{ status: 'dismissed', reason }`, `{ status: 'open' }` or `{ seen: true \| false }`. Returns the finding and the document. |
+
+While Document Studio's power switch is `off` (`docs/studio-power-runbook.md`),
+a customer cannot start a check, because every check needs the docs engine
+that `off` keeps asleep. `POST documents`, `recheck` and `retry` answer 403
+`{ message, code: 'review_paused' }` and store and queue nothing, and `GET
+access` says `paused: true`. These routes are listed in
+`EnsureProposalReviewAccess::CHECKS`. A test reads the source and fails if
+any other route can queue a check: directly, through a method of its own
+class, or through a class it names, takes as a parameter or holds in a typed
+property. Events, listeners and services bound to an interface are not
+followed. The screens keep the queue and every review open, show that new
+checks are paused, and turn off the drop zone, recheck and retry.
+Reading, the message edit, decisions on findings and delete stay open. Formy
+staff (moderators) and the `review:eval` and `review:mutate` CLIs check as
+usual, and checks queued before the switch still run. Where the switch manages
+nothing (local, CI, self-hosted), nothing is paused.
+
+The review is excluded from the MCP server (`excluded.proposal_review`): an
+agent must not upload, read, delete or decide on a customer's signed health
+declarations.
+
+## Configuration
+
+`api/config/review.php`:
+
+| Variable | Default | Meaning |
+| --- | --- | --- |
+| `FORMY_REVIEW_QUEUE` | `default` | The queue the job runs on. |
+| `FORMY_REVIEW_RETENTION_DAYS` | `30` | Days before a check is erased. |
+| `FORMY_REVIEW_MAX_FILE_MB` / `FORMY_REVIEW_MAX_PAGES` | `25` / `12` | Upload limits; pages never above 12, the engine's cap. |
+| `FORMY_REVIEW_DAILY_DOCUMENTS` | `400` | Checks per workspace per day. |
+| `OPEN_AI_REVIEW_MODEL` | the authoring model | The vision model. |
+| `FORMY_REVIEW_TIER_*` | `priority` for identify and reason, `default` for reads and verification | OpenAI service tier per stage. |
+| `FORMY_REVIEW_CONCURRENCY` | `16` | Parallel model calls per check. |
+| `FORMY_REVIEW_DPI` | `150` | Render resolution for reading; never above 150, the engine's cap. |
+| `FORMY_REVIEW_ENGINE_WAIT` | `45` | Seconds a check waits for its turn at the docs engine before it fails with a retry. |
+| `FORMY_REVIEW_VERIFY` / `FORMY_REVIEW_VERIFY_MAX` | on / `10` | Zoomed verification and its cap per check. |
+| `FORMY_REVIEW_COMPARE` / `FORMY_REVIEW_COMPARE_MAX` | on / `8` | Letter-by-letter re-reading of details that differ between pages, and its cap per check. |
+| `FORMY_REVIEW_TIER_COMPARE` | `priority` | Service tier of the re-reading that runs after the reasoning (the early ones use the verification tier). |
+| `FORMY_REVIEW_OVERLAYS` | on | Per-form overlays. |
+| `FORMY_REVIEW_STALE_MINUTES` | `8` | When `review:watchdog` fails a check that stopped moving. |
+
+It needs `OPEN_AI_API_KEY` and the docs engine (`FORMY_DOCS_ENGINE_URL`,
+docs-engine 0.5.3.5 or later for the `/v1/review/*` endpoints).
+
+The engine's workers are shared with Document Studio, so a review is held
+small on both sides:
+
+- **One engine call at a time.** Every review engine call holds a cache lock
+  (`proposal-review:engine`, Redis in production) across all workers. A check
+  waits for its turn at most `FORMY_REVIEW_ENGINE_WAIT` seconds, then fails
+  with "שירות הקריאה של המסמכים עמוס כרגע" and a retry button; it never hangs.
+- **Caps.** Pages are drawn at no more than 150 dpi and crops at no more than
+  300 dpi; a proposal has at most 12 pages; each call has 30 seconds (the
+  HTTP timeout and the engine's own deadline). The client never asks for more,
+  and the engine refuses more with `review_limit` or `review_too_many_pages`
+  (422).
+
+## Operations
+
+- **Worker**: in production the shared formy-queue workers
+  (`infra/terraform/service_queue.tf`, `--queue=mcp-effects,default`) take the
+  `default` queue, which never holds Document Studio's work, so a check never
+  runs ahead of the studio. The job sets its own timeout (280 s) and is never
+  retried by the queue. Each worker process checks one proposal at a time;
+  add workers (or a dedicated queue and worker, through `FORMY_REVIEW_QUEUE`)
+  before an agency drops batches.
+- **Watchdog**: `review:watchdog` (every minute) fails a check that stopped
+  moving, out loud, so it never looks like it is still working.
+- **Purge**: `review:purge` (hourly) erases what passed its retention.
+
+## Evaluating
+
+Two commands measure the engine against a folder of sample proposals. They
+call the model unless answers are replayed, and they print no personal data.
+
+```bash
+# Golden expectations: recall on required findings, box hits, silence on valid
+# proposals, verdicts, cost and latency per document.
+php artisan review:eval <dir> --expect=<dir>/expectations.json --record --parallel=4
+php artisan review:eval <dir> --replay              # code changes only: answers from the recordings
+php artisan review:eval <dir> --replay --generic    # without per-form overlays
+
+# Mutations: white out one thing at a time on valid proposals (a signature, a
+# date, a tick, an answer) and check it is caught, and nothing else is flagged.
+php artisan review:mutate <dir> --parallel=4
+```
+
+Recordings live next to the samples (`<dir>/.review-cassettes/`); a prompt
+change invalidates them, and `--record` asks the model once per run for each
+distinct call. A mutant counts as caught when a blocking or review finding
+marks the erased spot (a note does not change the verdict, so it does not
+count); a mark on the printed label beside an erased value or signature
+counts too, as in the golden set, and the strict count (the erased spot only)
+is printed beside it. Keep the samples and their recordings outside the
+repository: they are a customer's documents.

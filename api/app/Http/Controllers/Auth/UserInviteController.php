@@ -1,0 +1,58 @@
+<?php
+
+namespace App\Http\Controllers\Auth;
+
+use App\Models\UserInvite;
+use App\Models\Workspace;
+use App\Service\WorkspaceHelper;
+use Illuminate\Http\Request;
+use App\Http\Controllers\Controller;
+
+class UserInviteController extends Controller
+{
+    public function __construct()
+    {
+        $this->middleware('auth');
+    }
+
+    public function listInvites(Request $request, Workspace $workspace)
+    {
+        $this->authorize('adminAction', $workspace);
+
+        return (new WorkspaceHelper($workspace))->getAllInvites();
+    }
+
+    public function resendInvite(Workspace $workspace, $inviteId)
+    {
+        $this->authorize('adminAction', $workspace);
+        $userInvite = $workspace->invites()->find($inviteId);
+        if (!$userInvite) {
+            return $this->error(['success' => false, 'message' => trans('messages.user_invite.not_found')]);
+        }
+
+        if ($userInvite->status === UserInvite::ACCEPTED_STATUS) {
+            return $this->error(['success' => false, 'message' => trans('messages.user_invite.already_accepted')]);
+        }
+
+        $userInvite->renew()->sendEmail();
+
+        return $this->success(['message' => trans('messages.user_invite.resent')]);
+    }
+
+    public function cancelInvite(Workspace $workspace, $inviteId)
+    {
+        $this->authorize('adminAction', $workspace);
+        $userInvite = $workspace->invites()->find($inviteId);
+        if (!$userInvite) {
+            return $this->error(['success' => false, 'message' => trans('messages.user_invite.not_found')]);
+        }
+
+        if ($userInvite->status == UserInvite::ACCEPTED_STATUS) {
+            return $this->error(['success' => false, 'message' => trans('messages.user_invite.already_accepted')]);
+        }
+
+        $userInvite->delete();
+
+        return $this->success(['message' => trans('messages.user_invite.deleted')]);
+    }
+}

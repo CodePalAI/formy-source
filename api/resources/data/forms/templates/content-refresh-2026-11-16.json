@@ -1,0 +1,2678 @@
+{
+  "description": "Reviewed template copy for 9 system templates whose production rows (read on 2026-11-15, after B8.2) still held copy their pages no longer show, or copy their content files no longer have (B8.2's D6). Two English rows, appointment-request and graduation-rsvp-guest-registration, offered Formy's own Zapier integration (\"through our webhook or Zapier integration\"), while Formy's Zapier app is off outside a short pilot list: only that phrase changes, to \"through our webhook integration\", as on the upstream records the API serves; the rest stays English. personal-trainer-agreement's row said a form can also take the payment (\"Formy גם מאפשרת להוסיף שדה תשלום\"); its page has said since 2026-10-16 that in-form payment isn't available. work-log's form hedged its photos on the plan (\"בהתאם למסלול\") and now names Lite; political-petition's description loses a stray dash. freelance-service-agreement's page shows its row's description, which lacks the link to the subcontractor agreement that its content file gained on 2026-11-10. rental-extension-addendum's row and fallback drifted from its page; gym-health-declaration's and mortgage-pre-approval-application's forms drifted from their content files, and take the files' forms with their English prose kept. The entries for personal-trainer-agreement, political-petition, work-log, rental-extension-addendum and freelance-service-agreement are the page render of /templates/<slug> (the client merge path: API row, content file, Hebrew localization, page override) as this change ships it: the commit below plus this change's own edits, with the empty rows/columns/options arrays the renderer adds left out. freelance-service-agreement's description, which its page shows straight from the row, takes the content file's.",
+  "source_commit": "bc4df250b695b8a73c18f5be1737fedf18a676ed",
+  "templates": [
+    {
+      "slug": "personal-trainer-agreement-form-template",
+      "columns": {
+        "name": "תבנית להסכם אימון אישי",
+        "short_description": "הסכם אימון אישי דיגיטלי בעברית: פרטי המאמן והמתאמן, חבילת האימונים, התשלום, מדיניות הביטול וחתימה דיגיטלית של שני הצדדים - הכל בטופס אחד שממלאים וחותמים מהנייד.",
+        "description": "<p>התבנית הזו הופכת את חוזה האימון האישי שמודפס ונחתם על הדלפק לטופס דיגיטלי אחד שהמתאמן/ת ממלא/ת וחותם/ת עליו מהנייד. במקום דף שנחתם בחיפזון לפני האימון הראשון, נדחס לקלסר ולא נמצא כשצריך לברר מה בדיוק סוכם, כל מתאמן/ת מקבל/ת קישור, ממלא/ת את הפרטים, מאשר/ת את מדיניות הביטול וחותם/ת דיגיטלית - והמאמן/ת מקבל/ת הסכם חתום, מתוארך ושמור לכל לקוח.</p><h2 id=\"personal-trainer-agreement-includes\">מה כולל הסכם אימון אישי</h2><p>הסכם אימון אישי מסדיר את ההתקשרות בין המאמן/ת למתאמן/ת ומגדיר בדיוק מה נרכש. הוא כולל את פרטי שני הצדדים, את סוג האימון ומיקומו, את מספר האימונים בחבילה ואת משך כל מפגש, את תקופת ההסכם, את הסכום הכולל ואמצעי התשלום, ואת מדיניות הביטול וההקפאה. ככל שהסעיפים האלה ברורים וחתומים מראש, כך פוחת הסיכוי לוויכוח על אימון שבוטל, על חבילה שפגה או על מחיר שסוכם בעל פה.</p><h2 id=\"personal-trainer-agreement-cancellation\">מדיניות ביטול - הסעיף שהכי כדאי לחדד</h2><p>רוב אי-ההסכמות בין מאמנים למתאמנים מתחילות באימון שבוטל ברגע האחרון. לכן כדאי לקבוע מראש כמה שעות מראש צריך להודיע על ביטול, מה קורה כשמבטלים באיחור, והאם אפשר להקפיא חבילה במקרה של מחלה, פציעה או מילואים. בתבנית יש שדות ייעודיים לכל אחת מההחלטות האלה, כך שהן מתועדות בהסכם החתום ולא נשארות בגדר הבנה כללית.</p><p>מדיניות הביטול שכותבים בהסכם לא גוברת על חוק הגנת הצרכן, שהוראותיו חלות \"על אף כל ויתור או הסכם נוגד\" (סעיף 36). לכן למתאמן/ת שהוא צרכן יש זכויות ביטול לפי החוק, ושתיים מהן נוגעות ישירות למאמנים:</p><ul><li><strong>הסכם שנעשה בלי פגישה</strong>, למשל בקישור ששלחתם בוואטסאפ אחרי שיחת טלפון או פנייה ברשת. זו יכולה להיות \"עסקת מכר מרחוק\", ובשירות הצרכן רשאי לבטל אותה בתוך 14 ימים מיום העסקה או מיום שקיבל את המסמך עם פרטי העסקה, לפי המאוחר. בעסקה מתמשכת זה חל גם אם האימונים כבר התחילו, ובעסקה אחרת רק עד יומיים שאינם ימי מנוחה לפני מועד השירות. דמי הביטול מוגבלים ל-5% מהמחיר או ל-100 שקלים, לפי הנמוך (סעיפים 14ג(ג) ו-14ה(ב) לחוק). אדם עם מוגבלות, אזרח ותיק ועולה חדש רשאים לבטל עד ארבעה חודשים, כשההתקשרות כללה שיחה (סעיף 14ג1(ג)).</li><li><strong>מנוי לתקופה קצובה במכון כושר</strong>, שלעניין זה כולל גם מקום שניתנים בו שירותי ספורט, לרבות תרגילי התעמלות ועיצוב הגוף. הצרכן רשאי לבטל בכל עת בהודעה בכתב, והביטול נכנס לתוקף חודש אחרי ההודעה. העוסק רשאי לגבות רק את החלק היחסי עד אז, ודמי ביטול רק בתנאים ובתקרה שהחוק קובע (סעיף 13א1 והתוספת הרביעית לחוק).</li></ul><p>אילו מהזכויות האלה חלות על ההסכם שלכם תלוי באופן ההתקשרות ובסוג השירות, ולכן כדאי לבדוק את הנוסח עם עורך/ת דין. בדקנו את הסעיפים ב<a href=\"https://www.nevo.co.il/law_html/law00/70305.htm\" target=\"_blank\" rel=\"noopener\">חוק הגנת הצרכן, התשמ\"א-1981, בנבו</a> (נוסח עדכני ל-30.9.2026) ב-5.11.2026.</p><h2 id=\"personal-trainer-agreement-who\">למי התבנית מתאימה</h2><p>התבנית מתאימה למאמנים אישיים עצמאיים, לסטודיו לאימוני כושר, למאמני כושר בחדרי כושר, למאמני פילאטיס ויוגה, למאמני ריצה וטריאתלון, לפיזיותרפיסטים ומאמני שיקום ולמלווים תזונתיים שמוכרים חבילות ליווי. היא שימושית במיוחד כשמוכרים חבילה של כמה אימונים מראש, או כשמחדשים התקשרות אחת לתקופה מול אותם לקוחות.</p><h2 id=\"personal-trainer-agreement-renewal\">החתמה אחת לתקופה, בלי לרדוף אחרי טפסים</h2><p>מאמן/ת שמחדש/ת חבילות אחת לחודש או אחת לרבעון מחתים/ה שוב ושוב את אותם לקוחות. עם טופס דיגיטלי אפשר לשמור קישור אחד קבוע ולשלוח אותו בוואטסאפ בכל תחילת תקופה, במקום להדפיס מחדש. כל חתימה נשמרת בנפרד עם תאריך, כך שאפשר לראות בדיוק מי חתם על איזו תקופה ומה סוכם בה.</p><h2 id=\"personal-trainer-agreement-health\">הצהרת בריאות לצד ההסכם</h2><p>הסכם אימון עוסק בתנאים המסחריים, ולא מחליף בירור בריאותי. נהוג להחתים מתאמן/ת חדש/ה גם על <a href=\"/templates/gym-health-declaration-form-template\">הצהרת בריאות למתאמן</a> הכוללת שאלון PAR-Q ואיש קשר לחירום, ולהפנות לאישור רופא כשצריך. אפשר לשלוח את שני הטפסים באותו רגע ולשמור את שניהם תחת אותו לקוח.</p><h2 id=\"personal-trainer-agreement-formy\">למה כדאי לבנות את ההסכם ב-Formy</h2><p>אפשר להוסיף <a href=\"/features/digital-signature\">שדה חתימה דיגיטלית</a>, להפעיל <a href=\"/features/send-for-signature\">סבב חתימות</a> כך שגם המאמן/ת חותם/ת אחרי הלקוח, ולהוריד את ההסכם החתום כ-<a href=\"/features/pdf-export\">PDF</a> מעמוד התודה, מיד אחרי השמירה. ההסכם נשמר גם בתגובות הטופס בחשבון שלכם. לעומק הנושא ראו את <a href=\"/solutions/fitness-forms\">פתרון הטפסים לעולם הכושר</a> ואת <a href=\"/features/digital-signature\">פתרון החתימה הדיגיטלית</a>.</p><h2 id=\"personal-trainer-agreement-note\">חשוב לדעת</h2><p>Formy מספקת כלי ליצירת טפסים, וההסכם הזה הוא תבנית לדוגמה בלבד ואינו ייעוץ משפטי. לפני שימוש תפעולי יש לוודא שהסעיפים, מדיניות הביטול ותנאי התשלום תואמים את הדין החל ואת אופי ההתקשרות שלכם, ובמקרה הצורך להיוועץ בעורך/ת דין.</p>",
+        "questions": [
+          {
+            "question": "מה צריך לכלול הסכם אימון אישי?",
+            "answer": "הסכם אימון אישי כולל את פרטי המאמן/ת והמתאמן/ת, את סוג האימון ומיקומו, את מספר האימונים בחבילה ומשך כל מפגש, את תקופת ההסכם, את הסכום הכולל ואמצעי התשלום, את מדיניות הביטול וההקפאה ואת חתימות שני הצדדים. התבנית כוללת שדה לכל אחד מהסעיפים האלה, כך שאפשר להתחיל ממנה ולהתאים אותה לתנאים שלכם."
+          },
+          {
+            "question": "האם חובה להחתים מתאמן על הסכם בכתב?",
+            "answer": "הסכם בכתב אינו רק פורמליות: הוא מה שמאפשר להוכיח מה סוכם על מספר האימונים, המחיר ומדיניות הביטול. כשמוכרים חבילה מראש או גובים תשלום לתקופה, הסכם חתום מגן על שני הצדדים. התבנית נועדה להפוך את ההחתמה לפשוטה, אך אינה תחליף לבדיקת הדרישות החלות על העסק שלכם מול איש מקצוע."
+          },
+          {
+            "question": "איך קובעים מדיניות ביטול אימון?",
+            "answer": "נהוג לקבוע חלון הודעה מראש - לרוב 12 או 24 שעות - ולהגדיר מה קורה כשמבטלים אחריו, למשל שהאימון נחשב כנוצל. כדאי להתייחס גם להקפאת חבילה במקרה של מחלה, פציעה או מילואים. בתבנית יש שדה ייעודי לזמן ההודעה מראש ושדה פתוח לתנאים נוספים, כך שההסכמות האלה מתועדות בהסכם החתום. המדיניות לא גוברת על זכויות הביטול שבחוק הגנת הצרכן, ובסעיף על מדיניות הביטול למעלה מפורט מתי הן חלות."
+          },
+          {
+            "question": "אפשר להחתים את המתאמן דיגיטלית מהנייד?",
+            "answer": "כן. הטופס נפתח בדפדפן של הנייד, והמתאמן/ת חותם/ת באצבע ישירות על המסך. בתבנית יש גם שדה חתימה למאמן/ת, כך ששניכם יכולים לחתום באותו טלפון, למשל באימון הראשון. אם המאמן/ת צריך/ה לחתום בנפרד אחרי הלקוח, מוסיפים לעותק שלכם שלב בהגדרות סבב החתימות. מיד אחרי השמירה מופיע כפתור \"הורדת התגובה כ-PDF\" עם שתי החתימות, וההסכם נשמר גם בתגובות הטופס בחשבון שלכם. אין צורך להתקין אפליקציה, לא אצלכם ולא אצל הלקוח."
+          },
+          {
+            "question": "מה ההבדל בין הסכם אימון להצהרת בריאות?",
+            "answer": "הסכם האימון מסדיר את התנאים המסחריים - כמה אימונים, באיזה מחיר, ומה מדיניות הביטול. הצהרת הבריאות עוסקת במצב הרפואי של המתאמן/ת וכוללת שאלון PAR-Q ואיש קשר לחירום. אלה שני מסמכים שונים שנהוג להחתים יחד בקליטת לקוח חדש, ויש ל-Formy תבנית לכל אחד מהם."
+          },
+          {
+            "question": "איך מחדשים הסכם אחת לתקופה?",
+            "answer": "שומרים קישור אחד קבוע לטופס ושולחים אותו שוב בכל תחילת תקופה - בוואטסאפ, במייל או בהודעה. כל חתימה נשמרת כהגשה נפרדת עם תאריך משלה, כך שאפשר לראות בדיוק על איזו תקופה כל לקוח חתם ומה סוכם בה, בלי להדפיס מחדש ובלי לנהל קלסר."
+          },
+          {
+            "question": "אפשר לגבות תשלום דרך הטופס?",
+            "answer": "גבייה בתוך הטופס אינה זמינה כרגע ב-Formy. הטופס מתעד את הסכום שסוכם, את אמצעי התשלום ואת מועדי התשלום כחלק מההסכם, ואת התשלום עצמו גובים מחוץ לטופס: אפשר להוסיף להודעת התודה קישור לעמוד התשלום שלכם, וממסלול לייט אפשר גם להעביר את המתאמן/ת לעמוד התשלום אוטומטית אחרי השמירה."
+          },
+          {
+            "question": "איזו חתימה דיגיטלית יש בטופס?",
+            "answer": "החתימה בטופס היא חתימה אלקטרונית רגילה: חותמים באצבע בטלפון או בעכבר במחשב. לצד כל חתימה נשמרים מועד החתימה, כתובת ה-IP והדפדפן, וטביעה של התשובות שמראה אם שונו אחרי החתימה. אפשר גם להפעיל בהגדרות הטופס אימות אימייל בקוד חד-פעמי. הוא מראה שלחותם/ת יש גישה לתיבת המייל, אבל לא מוכיח מי הוא/היא. לפי <a href=\"https://www.nevo.co.il/law_html/law00/72042.htm\" target=\"_blank\" rel=\"noopener\">סעיף 3א לחוק חתימה אלקטרונית</a>, צד לחוזה שיש לו עדיפות בעיצוב אופן החתימה האלקטרונית (\"גורם מעצב\") ומבקש להסתמך על חתימת הצד השני, הוא שצריך להוכיח שהצד השני חתם, וזה חל גם אם בחוזה כתוב אחרת. כשהמאמן/ת שולח/ת את הטופס, בדרך כלל הוא/היא הגורם המעצב, ולכן כדאי לחתום יחד או לוודא בדרך אחרת מי חתם. הסעיף לא חל על חתימה אלקטרונית מאושרת, שמנפיק רק גורם מאשר מורשה, ו-Formy לא מספקת אותה. בדקנו את הסעיף בנבו (נוסח עדכני ל-30.9.2026) ב-5.11.2026. התבנית אינה ייעוץ משפטי."
+          },
+          {
+            "question": "באיזה מסלול אפשר להשתמש בתבנית?",
+            "answer": "בסעיף \"מה כבר בנוי בטופס\" שבעמוד הזה רואים כמה שאלות יש בתבנית, כמה שאלות אפשר לפרסם במסלול החינמי, ואילו יכולות שבה דורשות מסלול בתשלום, ובהן העלאת קבצים. כדי להשתמש בתבנית במסלול החינמי, מסירים מהעותק שלכם את שדה המסמכים המצורפים ועוד שאלות עד המגבלה. את מכסת המסמכים החתומים של המסלול החינמי רואים מתחת לכפתור, ותשובות בלי חתימה לא מוגבלות."
+          }
+        ],
+        "structure": {
+          "color": "#0f766e",
+          "layout_rtl": true,
+          "properties": [
+            {
+              "id": "personal-trainer-agreement-header",
+              "type": "nf-text",
+              "align": "right",
+              "width": "full",
+              "hidden": false,
+              "required": false,
+              "help": "",
+              "name": "פתיח הטופס",
+              "content": "<h1>הסכם אימון אישי</h1><p>טופס זה מרכז את תנאי ההתקשרות בין המאמן/ת למתאמן/ת: פרטי הצדדים, חבילת האימונים, התשלום ומדיניות הביטול. בסיום שני הצדדים חותמים דיגיטלית, ואפשר להוריד עותק חתום כקובץ PDF.</p>",
+              "placeholder": ""
+            },
+            {
+              "id": "personal-trainer-agreement-trainer-section",
+              "type": "nf-text",
+              "align": "right",
+              "width": "full",
+              "hidden": false,
+              "required": false,
+              "help": "",
+              "name": "כותרת פרטי המאמן",
+              "content": "<h2>פרטי המאמן/ת</h2>",
+              "placeholder": ""
+            },
+            {
+              "id": "personal-trainer-agreement-trainer-name",
+              "type": "text",
+              "width": "1/2",
+              "hidden": false,
+              "required": true,
+              "multi_lines": false,
+              "generates_uuid": false,
+              "max_char_limit": 250,
+              "hide_field_name": false,
+              "show_char_limit": false,
+              "help": "",
+              "name": "שם המאמן/ת",
+              "placeholder": "שם פרטי ומשפחה או שם העסק"
+            },
+            {
+              "id": "personal-trainer-agreement-trainer-id",
+              "type": "text",
+              "width": "1/2",
+              "hidden": false,
+              "required": true,
+              "multi_lines": false,
+              "generates_uuid": false,
+              "max_char_limit": 250,
+              "hide_field_name": false,
+              "show_char_limit": false,
+              "help": "",
+              "name": "מספר זהות / עוסק מורשה",
+              "placeholder": "לדוגמה: 012345678"
+            },
+            {
+              "id": "personal-trainer-agreement-trainer-phone",
+              "type": "phone_number",
+              "width": "1/2",
+              "hidden": false,
+              "required": false,
+              "help": "",
+              "name": "טלפון המאמן/ת",
+              "placeholder": "050-123-4567"
+            },
+            {
+              "id": "personal-trainer-agreement-trainer-email",
+              "type": "email",
+              "width": "1/2",
+              "hidden": false,
+              "required": false,
+              "help": "",
+              "name": "אימייל המאמן/ת",
+              "placeholder": "coach@example.co.il"
+            },
+            {
+              "id": "personal-trainer-agreement-client-section",
+              "type": "nf-text",
+              "align": "right",
+              "width": "full",
+              "hidden": false,
+              "required": false,
+              "help": "",
+              "name": "כותרת פרטי המתאמן",
+              "content": "<h2>פרטי המתאמן/ת</h2>",
+              "placeholder": ""
+            },
+            {
+              "id": "personal-trainer-agreement-client-name",
+              "type": "text",
+              "width": "1/2",
+              "hidden": false,
+              "required": true,
+              "multi_lines": false,
+              "generates_uuid": false,
+              "max_char_limit": 250,
+              "hide_field_name": false,
+              "show_char_limit": false,
+              "help": "",
+              "name": "שם המתאמן/ת",
+              "placeholder": "שם פרטי ומשפחה"
+            },
+            {
+              "id": "personal-trainer-agreement-client-id",
+              "type": "text",
+              "width": "1/2",
+              "hidden": false,
+              "required": true,
+              "multi_lines": false,
+              "generates_uuid": false,
+              "max_char_limit": 250,
+              "hide_field_name": false,
+              "show_char_limit": false,
+              "help": "",
+              "name": "מספר תעודת זהות",
+              "placeholder": "לדוגמה: 012345678"
+            },
+            {
+              "id": "personal-trainer-agreement-client-phone",
+              "type": "phone_number",
+              "width": "1/2",
+              "hidden": false,
+              "required": true,
+              "help": "",
+              "name": "טלפון המתאמן/ת",
+              "placeholder": "050-765-4321"
+            },
+            {
+              "id": "personal-trainer-agreement-client-email",
+              "type": "email",
+              "width": "1/2",
+              "hidden": false,
+              "required": true,
+              "help": "כתובת ליצירת קשר בנוגע לאימונים ולהסכם.",
+              "name": "אימייל המתאמן/ת",
+              "placeholder": "yael@example.co.il"
+            },
+            {
+              "id": "personal-trainer-agreement-client-dob",
+              "type": "date",
+              "width": "1/2",
+              "hidden": false,
+              "required": false,
+              "with_time": false,
+              "help": "",
+              "name": "תאריך לידה",
+              "placeholder": ""
+            },
+            {
+              "id": "personal-trainer-agreement-client-address",
+              "type": "text",
+              "width": "1/2",
+              "hidden": false,
+              "required": false,
+              "multi_lines": false,
+              "generates_uuid": false,
+              "max_char_limit": 250,
+              "hide_field_name": false,
+              "show_char_limit": false,
+              "help": "",
+              "name": "כתובת המתאמן/ת",
+              "placeholder": "רחוב, מספר ועיר"
+            },
+            {
+              "id": "personal-trainer-agreement-emergency-name",
+              "type": "text",
+              "width": "1/2",
+              "hidden": false,
+              "required": false,
+              "multi_lines": false,
+              "generates_uuid": false,
+              "max_char_limit": 250,
+              "hide_field_name": false,
+              "show_char_limit": false,
+              "help": "",
+              "name": "שם איש קשר לחירום",
+              "placeholder": "שם מלא של בן משפחה או מכר"
+            },
+            {
+              "id": "personal-trainer-agreement-emergency-phone",
+              "type": "phone_number",
+              "width": "1/2",
+              "hidden": false,
+              "required": false,
+              "help": "מספר שאפשר להתקשר אליו במקרה חירום במהלך אימון.",
+              "name": "טלפון איש קשר לחירום",
+              "placeholder": "050-111-2222"
+            },
+            {
+              "id": "personal-trainer-agreement-program-section",
+              "type": "nf-text",
+              "align": "right",
+              "width": "full",
+              "hidden": false,
+              "required": false,
+              "help": "",
+              "name": "כותרת חבילת האימונים",
+              "content": "<h2>חבילת האימונים</h2>",
+              "placeholder": ""
+            },
+            {
+              "id": "personal-trainer-agreement-training-type",
+              "type": "select",
+              "width": "1/2",
+              "hidden": false,
+              "select": {
+                "options": [
+                  {
+                    "id": "personal",
+                    "name": "אימון אישי"
+                  },
+                  {
+                    "id": "duo",
+                    "name": "אימון זוגי"
+                  },
+                  {
+                    "id": "small-group",
+                    "name": "אימון קבוצתי קטן"
+                  },
+                  {
+                    "id": "online",
+                    "name": "אימון אונליין"
+                  },
+                  {
+                    "id": "functional",
+                    "name": "אימון פונקציונלי"
+                  },
+                  {
+                    "id": "rehab",
+                    "name": "אימון שיקומי"
+                  },
+                  {
+                    "id": "nutrition",
+                    "name": "ליווי תזונתי ואימון"
+                  }
+                ]
+              },
+              "required": true,
+              "without_dropdown": false,
+              "help": "",
+              "name": "סוג האימון",
+              "placeholder": ""
+            },
+            {
+              "id": "personal-trainer-agreement-training-location",
+              "type": "text",
+              "width": "1/2",
+              "hidden": false,
+              "required": false,
+              "multi_lines": false,
+              "generates_uuid": false,
+              "max_char_limit": 250,
+              "hide_field_name": false,
+              "show_char_limit": false,
+              "help": "",
+              "name": "מיקום האימונים",
+              "placeholder": "סטודיו, חדר כושר, בית הלקוח או פארק"
+            },
+            {
+              "id": "personal-trainer-agreement-sessions-count",
+              "type": "number",
+              "width": "1/2",
+              "hidden": false,
+              "required": true,
+              "help": "מספר המפגשים שנכללים בהסכם זה.",
+              "name": "מספר האימונים בחבילה",
+              "placeholder": "למשל: 12"
+            },
+            {
+              "id": "personal-trainer-agreement-session-duration",
+              "type": "select",
+              "width": "1/2",
+              "hidden": false,
+              "select": {
+                "options": [
+                  {
+                    "id": "30",
+                    "name": "30 דקות"
+                  },
+                  {
+                    "id": "45",
+                    "name": "45 דקות"
+                  },
+                  {
+                    "id": "60",
+                    "name": "60 דקות"
+                  },
+                  {
+                    "id": "90",
+                    "name": "90 דקות"
+                  }
+                ]
+              },
+              "required": true,
+              "without_dropdown": false,
+              "help": "",
+              "name": "משך האימון",
+              "placeholder": ""
+            },
+            {
+              "id": "personal-trainer-agreement-sessions-per-week",
+              "type": "number",
+              "width": "1/2",
+              "hidden": false,
+              "required": false,
+              "help": "כמה אימונים בשבוע סוכמו.",
+              "name": "תדירות שבועית",
+              "placeholder": "למשל: 2"
+            },
+            {
+              "id": "personal-trainer-agreement-start-date",
+              "type": "date",
+              "width": "1/2",
+              "hidden": false,
+              "required": true,
+              "with_time": false,
+              "help": "",
+              "name": "תאריך תחילת התקופה",
+              "placeholder": ""
+            },
+            {
+              "id": "personal-trainer-agreement-end-date",
+              "type": "date",
+              "width": "1/2",
+              "hidden": false,
+              "required": false,
+              "with_time": false,
+              "help": "סוף התקופה שההסכם הזה מכסה. בסיומה מחתימים על הסכם חדש.",
+              "name": "תאריך סיום התקופה",
+              "placeholder": ""
+            },
+            {
+              "id": "personal-trainer-agreement-payment-section",
+              "type": "nf-text",
+              "align": "right",
+              "width": "full",
+              "hidden": false,
+              "required": false,
+              "help": "",
+              "name": "כותרת תשלום",
+              "content": "<h2>תשלום</h2>",
+              "placeholder": ""
+            },
+            {
+              "id": "personal-trainer-agreement-total-price",
+              "type": "number",
+              "width": "1/2",
+              "hidden": false,
+              "required": true,
+              "help": "",
+              "name": "סכום כולל לתקופה (₪)",
+              "placeholder": "למשל: 1800"
+            },
+            {
+              "id": "personal-trainer-agreement-price-per-session",
+              "type": "number",
+              "width": "1/2",
+              "hidden": false,
+              "required": false,
+              "help": "רלוונטי גם לחישוב אימון שנרכש מחוץ לחבילה.",
+              "name": "מחיר לאימון בודד (₪)",
+              "placeholder": "למשל: 150"
+            },
+            {
+              "id": "personal-trainer-agreement-payment-method",
+              "type": "select",
+              "width": "1/2",
+              "hidden": false,
+              "select": {
+                "options": [
+                  {
+                    "id": "bank-transfer",
+                    "name": "העברה בנקאית"
+                  },
+                  {
+                    "id": "bit",
+                    "name": "ביט / פייבוקס"
+                  },
+                  {
+                    "id": "credit-card",
+                    "name": "כרטיס אשראי"
+                  },
+                  {
+                    "id": "standing-order",
+                    "name": "הוראת קבע"
+                  },
+                  {
+                    "id": "cash",
+                    "name": "מזומן"
+                  },
+                  {
+                    "id": "check",
+                    "name": "המחאה"
+                  }
+                ]
+              },
+              "required": true,
+              "without_dropdown": false,
+              "help": "",
+              "name": "אמצעי תשלום",
+              "placeholder": ""
+            },
+            {
+              "id": "personal-trainer-agreement-payment-schedule",
+              "type": "select",
+              "width": "1/2",
+              "hidden": false,
+              "select": {
+                "options": [
+                  {
+                    "id": "upfront",
+                    "name": "תשלום מראש לכל התקופה"
+                  },
+                  {
+                    "id": "monthly",
+                    "name": "תשלום חודשי"
+                  },
+                  {
+                    "id": "per-session",
+                    "name": "תשלום לפי מפגש"
+                  },
+                  {
+                    "id": "installments",
+                    "name": "פריסה לתשלומים"
+                  }
+                ]
+              },
+              "required": true,
+              "without_dropdown": false,
+              "help": "",
+              "name": "מועדי תשלום",
+              "placeholder": ""
+            },
+            {
+              "id": "personal-trainer-agreement-terms-section",
+              "type": "nf-text",
+              "align": "right",
+              "width": "full",
+              "hidden": false,
+              "required": false,
+              "help": "",
+              "name": "כותרת תנאים ומדיניות ביטול",
+              "content": "<h2>תנאים ומדיניות ביטול</h2><p>סעיפי ההתקשרות שסוכמו בין הצדדים. מומלץ לעבור עליהם יחד לפני החתימה.</p>",
+              "placeholder": ""
+            },
+            {
+              "id": "personal-trainer-agreement-cancellation-notice",
+              "type": "select",
+              "width": "1/2",
+              "hidden": false,
+              "select": {
+                "options": [
+                  {
+                    "id": "12h",
+                    "name": "12 שעות מראש"
+                  },
+                  {
+                    "id": "24h",
+                    "name": "24 שעות מראש"
+                  },
+                  {
+                    "id": "48h",
+                    "name": "48 שעות מראש"
+                  },
+                  {
+                    "id": "none",
+                    "name": "ללא דרישת הודעה מראש"
+                  }
+                ]
+              },
+              "required": false,
+              "without_dropdown": false,
+              "help": "אימון שבוטל באיחור עשוי להיחשב כאימון שנוצל, לפי המוסכם.",
+              "name": "זמן הודעה מראש לביטול אימון",
+              "placeholder": ""
+            },
+            {
+              "id": "personal-trainer-agreement-expiry-policy",
+              "type": "select",
+              "width": "1/2",
+              "hidden": false,
+              "select": {
+                "options": [
+                  {
+                    "id": "period",
+                    "name": "עד תום התקופה שצוינה"
+                  },
+                  {
+                    "id": "3m",
+                    "name": "שלושה חודשים מיום הרכישה"
+                  },
+                  {
+                    "id": "6m",
+                    "name": "שישה חודשים מיום הרכישה"
+                  },
+                  {
+                    "id": "12m",
+                    "name": "שנה מיום הרכישה"
+                  },
+                  {
+                    "id": "no-expiry",
+                    "name": "ללא הגבלת זמן"
+                  }
+                ]
+              },
+              "required": false,
+              "without_dropdown": false,
+              "help": "",
+              "name": "תוקף החבילה",
+              "placeholder": ""
+            },
+            {
+              "id": "personal-trainer-agreement-additional-terms",
+              "type": "text",
+              "width": "full",
+              "hidden": false,
+              "required": false,
+              "multi_lines": true,
+              "generates_uuid": false,
+              "max_char_limit": 2000,
+              "hide_field_name": false,
+              "show_char_limit": false,
+              "help": "למשל: הקפאת חבילה בעת מילואים או מחלה, השלמת אימונים שבוטלו, שינוי מחיר בתקופה הבאה.",
+              "name": "תנאים נוספים שסוכמו",
+              "placeholder": "פרטו כל הסכמה נוספת בין הצדדים"
+            },
+            {
+              "id": "personal-trainer-agreement-consent-terms",
+              "type": "checkbox",
+              "width": "full",
+              "hidden": false,
+              "required": true,
+              "help": "",
+              "name": "קראתי את תנאי ההסכם ומדיניות הביטול ואני מסכים/ה להם",
+              "placeholder": ""
+            },
+            {
+              "id": "personal-trainer-agreement-consent-health",
+              "type": "checkbox",
+              "width": "full",
+              "hidden": false,
+              "required": true,
+              "help": "מומלץ להחתים בנוסף על טופס הצהרת בריאות ייעודי.",
+              "name": "אני מצהיר/ה שמילאתי הצהרת בריאות ושאין מניעה רפואית הידועה לי לביצוע אימון גופני",
+              "placeholder": ""
+            },
+            {
+              "id": "personal-trainer-agreement-consent-media",
+              "type": "checkbox",
+              "width": "full",
+              "hidden": false,
+              "required": false,
+              "help": "לא חובה. סמנו רק אם המתאמן/ת הסכים/ה במפורש.",
+              "name": "אני מאשר/ת שימוש בתמונות ובסרטונים מהאימונים לצרכי שיווק",
+              "placeholder": ""
+            },
+            {
+              "id": "personal-trainer-agreement-attachments",
+              "type": "files",
+              "width": "full",
+              "hidden": false,
+              "required": false,
+              "help": "אפשר לצרף הצהרת בריאות, אישור רופא או נספח שסוכם.",
+              "name": "מסמכים מצורפים",
+              "placeholder": null
+            },
+            {
+              "id": "personal-trainer-agreement-signature-section",
+              "type": "nf-text",
+              "align": "right",
+              "width": "full",
+              "hidden": false,
+              "required": false,
+              "help": "",
+              "name": "כותרת חתימות",
+              "content": "<h2>חתימות הצדדים</h2><p>החתימה מאשרת את כל תנאי ההסכם שפורטו לעיל.</p>",
+              "placeholder": ""
+            },
+            {
+              "id": "personal-trainer-agreement-client-signature",
+              "type": "signature",
+              "width": "1/2",
+              "hidden": false,
+              "required": true,
+              "help": "חתימה דיגיטלית של המתאמן/ת כאישור לתנאי ההסכם.",
+              "name": "חתימת המתאמן/ת",
+              "placeholder": null
+            },
+            {
+              "id": "personal-trainer-agreement-trainer-signature",
+              "type": "signature",
+              "width": "1/2",
+              "hidden": false,
+              "required": false,
+              "help": "חתימת המאמן/ת כצד להסכם.",
+              "name": "חתימת המאמן/ת",
+              "placeholder": null
+            },
+            {
+              "id": "personal-trainer-agreement-signature-date",
+              "type": "date",
+              "width": "1/2",
+              "hidden": false,
+              "required": true,
+              "with_time": false,
+              "help": "",
+              "name": "תאריך החתימה",
+              "placeholder": ""
+            }
+          ],
+          "re_fillable": false,
+          "use_captcha": false,
+          "redirect_url": null,
+          "uppercase_labels": false,
+          "title": "הסכם אימון אישי",
+          "description": "<p>מלאו את פרטי המאמן/ת והמתאמן/ת, את חבילת האימונים ואת תנאי התשלום. בסיום אפשר לחתום דיגיטלית ולשמור עותק חתום לשני הצדדים.</p>",
+          "submitted_text": "<p>תודה, הסכם האימון האישי נשמר. אפשר להוריד עותק חתום שלו כקובץ PDF.</p>",
+          "submit_button_text": "שמירת ההסכם וחתימה",
+          "re_fill_button_text": "מילוי הסכם נוסף",
+          "pdf_settings": {
+            "enabled": true,
+            "show_on_thank_you": true
+          },
+          "language": "he"
+        }
+      }
+    },
+    {
+      "slug": "political-petition-form-template",
+      "columns": {
+        "name": "תבנית לטופס עצומה פוליטית",
+        "short_description": "אספו חתימות, פרטי קשר והנושא הציבורי שמניע את הקמפיין בטופס שמסייע לרכז תמיכה, לעדכן תומכים ולהניע לפעולה.",
+        "description": "<h1>טופס עצומה פוליטית</h1><p>עצומה פוליטית היא אחד הכלים הפשוטים והמשפיעים ביותר להפוך תמיכה ציבורית לכוח מול מקבלי החלטות. תבנית טופס העצומה של Formy מרכזת חתימות, פרטי קשר ואת הנושא הציבורי שמניע את הקמפיין במקום אחד, בעיצוב מותאם למובייל וללא צורך בקוד. במקום לרדוף אחרי חתימות בין הודעות, תגובות ברשתות וגיליונות מפוזרים, מקבלים רשימת תומכים מסודרת, מדידה ושלכם לחלוטין.</p><h2 id=\"petition-what-is\">מה זה טופס עצומה פוליטית</h2><p>טופס עצומה פוליטית הוא מסמך דיגיטלי שבו אנשים רבים חותמים על דרישה או עמדה משותפת ומפנים אותה לנבחר ציבור, לרשות או לגוף ציבורי. הזכות לפנות לרשויות ולהביע עמדה היא חלק יסודי מהשיח הדמוקרטי, ועצומה מסודרת הופכת קולות בודדים לקול קולקטיבי ברור. בטופס דיגיטלי כל חתימה נשמרת עם אותם שדות, מה שמקל על ספירה, פילוח והמשך קשר — בניגוד לאיסוף ידני שמתפזר בין ערוצים.</p><h2 id=\"petition-vs-legal\">עצומה, עתירה לבג״ץ והצעת חוק — מה ההבדל</h2><p>חשוב לא להתבלבל בין שלושה מסלולים שונים. <strong>עצומה</strong> היא כלי של לחץ ציבורי ומוסרי שמדגים גודל תמיכה ומעלה נושא לסדר היום, אך אינה יוצרת חובה חוקית. <strong>עתירה לבג״ץ</strong> היא הליך משפטי פורמלי שמוגש לבית המשפט הגבוה לצדק, לרוב באמצעות עורך דין. <strong>הצעת חוק</strong> היא מהלך חקיקה שעובר בכנסת. עצומה חזקה יכולה לתמוך בכל אחד מהמסלולים האחרים — להפעיל לחץ ציבורי שמלווה עתירה, קמפיין תקשורתי או יוזמת חקיקה — אבל היא עצמה אמצעי השפעה ולא פסק דין.</p><h2 id=\"petition-when\">מתי ולמה כדאי להשתמש בטופס עצומה</h2><p>כדאי לפתוח עצומה כשרוצים לקדם שינוי מדיניות, לעצור מהלך שפוגע בקהילה, לפנות לנבחרי ציבור או להראות תמיכה רחבה ביוזמה אזרחית. טופס דיגיטלי מתאים גם למאבקים ארציים וגם למאבקים מקומיים — מהתנגדות לתוכנית בנייה ועד דרישה לתקצוב גן ילדים. הוא עוזר לאסוף חתימות ופרטי קשר באותה זרימה, לשמור על נתונים עקביים וליצור בסיס אמין להמשך עדכון, ניתוח והנעה לפעולה.</p><h2 id=\"petition-fields\">אילו פרטים כדאי לאסוף בעצומה דיגיטלית</h2><p>עצומה אפקטיבית מאזנת בין מספיק פרטים כדי להיות אמינה לבין טופס קצר שקל למלא במובייל. השדות המומלצים:</p><ul><li><strong>שם מלא</strong> — מחזק את אמינות החתימה ואת המשקל הציבורי.</li><li><strong>אימייל וטלפון</strong> — לעדכוני המשך, אימות וקמפיין המשך.</li><li><strong>יישוב או כתובת</strong> — מאפשר פילוח גאוגרפי ולחץ על נבחרים מקומיים.</li><li><strong>הנושא המרכזי</strong> — ממקד את העצומה ומאפשר ניתוח לפי תחום.</li><li><strong>מסר אישי לנבחר הציבור</strong> — מוסיף עוצמה אנושית מעבר למספרים.</li><li><strong>הסכמה לקבלת עדכונים</strong> — בונה רשימה לגיטימית לקמפיין ההמשך.</li></ul><p>בתבנית יש גם שאלה פתוחה שאינה חובה, \"למה הנושא הזה חשוב לכם?\". השאלה מיועדת למארגנים ולא לנבחרי הציבור: התשובות מראות מה מניע את התומכים, וזה עוזר לנסח את הקמפיין. ההסכמה לעדכונים היא תיבת סימון נפרדת שאינה מסומנת מראש, ורק מי שסימן אותה מקבל עדכונים. עצומה סביבתית, למשל נגד מפגע או למען שטח פתוח, משתמשת באותו טופס: בנושא המרכזי בוחרים \"איכות הסביבה ושינויי אקלים\".</p><p>אפשר להוסיף שדות שמופיעים רק לפי הצורך בעזרת <a href=\"/features/conditional-logic\">לוגיקה מותנית</a> — למשל להציג שדה שכונה רק לתושבי עיר מסוימת.</p><h2 id=\"petition-by-cause\">עצומות לפי תחום: למי פונים</h2><p>עצומות בישראל מכסות מגוון רחב של נושאים, ולכל תחום יש את מקבלי ההחלטות הרלוונטיים. הטבלה ממקדת את הדרישה מול הכתובת הנכונה:</p><table style=\"width:100%;border-collapse:collapse;margin:16px 0;font-size:15px;text-align:right\" dir=\"rtl\"><thead><tr><th style=\"border:1px solid #e5e7eb;padding:8px;background:#eff6ff\">תחום</th><th style=\"border:1px solid #e5e7eb;padding:8px;background:#eff6ff\">דוגמאות לעצומות</th><th style=\"border:1px solid #e5e7eb;padding:8px;background:#eff6ff\">אל מי פונים</th></tr></thead><tbody><tr><td style=\"border:1px solid #e5e7eb;padding:8px\">פוליטיקה וממשל</td><td style=\"border:1px solid #e5e7eb;padding:8px\">רפורמות, חקיקה, מינויים ציבוריים</td><td style=\"border:1px solid #e5e7eb;padding:8px\">חברי כנסת, שרים וועדות הכנסת</td></tr><tr><td style=\"border:1px solid #e5e7eb;padding:8px\">בריאות</td><td style=\"border:1px solid #e5e7eb;padding:8px\">תקציבים, תרופות בסל, שירותי רפואה</td><td style=\"border:1px solid #e5e7eb;padding:8px\">משרד הבריאות וקופות החולים</td></tr><tr><td style=\"border:1px solid #e5e7eb;padding:8px\">חינוך</td><td style=\"border:1px solid #e5e7eb;padding:8px\">תקנים, תוכניות לימוד, מבני חינוך</td><td style=\"border:1px solid #e5e7eb;padding:8px\">משרד החינוך והרשויות המקומיות</td></tr><tr><td style=\"border:1px solid #e5e7eb;padding:8px\">איכות הסביבה</td><td style=\"border:1px solid #e5e7eb;padding:8px\">מפגעים, שטחים פתוחים, זיהום</td><td style=\"border:1px solid #e5e7eb;padding:8px\">המשרד להגנת הסביבה וועדות התכנון</td></tr><tr><td style=\"border:1px solid #e5e7eb;padding:8px\">זכויות האזרח</td><td style=\"border:1px solid #e5e7eb;padding:8px\">שוויון, נגישות, חופש מידע</td><td style=\"border:1px solid #e5e7eb;padding:8px\">הכנסת, נציבויות ורשויות</td></tr><tr><td style=\"border:1px solid #e5e7eb;padding:8px\">תחבורה ותשתיות</td><td style=\"border:1px solid #e5e7eb;padding:8px\">כבישים, תחבורה ציבורית, בטיחות</td><td style=\"border:1px solid #e5e7eb;padding:8px\">משרד התחבורה והעיריות</td></tr><tr><td style=\"border:1px solid #e5e7eb;padding:8px\">מוניציפלי וקהילתי</td><td style=\"border:1px solid #e5e7eb;padding:8px\">גנים, מבני ציבור, מטרדים מקומיים</td><td style=\"border:1px solid #e5e7eb;padding:8px\">ראש העיר, מועצת העיר וועד השכונה</td></tr></tbody></table><h2 id=\"petition-vs-platforms\">עצומה עצמאית ב-Formy מול פלטפורמות עצומות</h2><p>פלטפורמות כמו Atzuma ו-Change.org מצוינות לחשיפה ויראלית, אבל כשבונים את העצומה כטופס עצמאי ב-Formy מקבלים שליטה מלאה על הנתונים, המיתוג והמשך הקשר. אפשר לשלב את שתי הגישות — לפרסם בפלטפורמה לחשיפה ולנהל את ליבת רשימת התומכים אצלכם:</p><table style=\"width:100%;border-collapse:collapse;margin:16px 0;font-size:15px;text-align:right\" dir=\"rtl\"><thead><tr><th style=\"border:1px solid #e5e7eb;padding:8px;background:#eff6ff\">יכולת</th><th style=\"border:1px solid #e5e7eb;padding:8px;background:#eff6ff\">פלטפורמת עצומות ציבורית</th><th style=\"border:1px solid #e5e7eb;padding:8px;background:#eff6ff\">טופס עצמאי ב-Formy</th></tr></thead><tbody><tr><td style=\"border:1px solid #e5e7eb;padding:8px\">בעלות על רשימת החותמים</td><td style=\"border:1px solid #e5e7eb;padding:8px\">הנתונים נשמרים אצל הפלטפורמה</td><td style=\"border:1px solid #e5e7eb;padding:8px\">הרשימה והמיילים שלכם, לייצוא חופשי</td></tr><tr><td style=\"border:1px solid #e5e7eb;padding:8px\">מיתוג עצמי</td><td style=\"border:1px solid #e5e7eb;padding:8px\">מיתוג הפלטפורמה ולעיתים פרסומות</td><td style=\"border:1px solid #e5e7eb;padding:8px\">לוגו וצבעים משלכם, והסרת המיתוג של Formy ממסלול לייט (דומיין משלכם אינו זמין כעת)</td></tr><tr><td style=\"border:1px solid #e5e7eb;padding:8px\">תמיכה מלאה ב-RTL</td><td style=\"border:1px solid #e5e7eb;padding:8px\">תלוי בפלטפורמה</td><td style=\"border:1px solid #e5e7eb;padding:8px\">מובנה מהיסוד</td></tr><tr><td style=\"border:1px solid #e5e7eb;padding:8px\">שדות מותאמים ופילוח</td><td style=\"border:1px solid #e5e7eb;padding:8px\">לרוב שם ומייל בלבד</td><td style=\"border:1px solid #e5e7eb;padding:8px\">יישוב, נושא והסכמות לפי הצורך</td></tr><tr><td style=\"border:1px solid #e5e7eb;padding:8px\">חיבור לאוטומציה, CRM ומייל</td><td style=\"border:1px solid #e5e7eb;padding:8px\">מוגבל</td><td style=\"border:1px solid #e5e7eb;padding:8px\">התראות, Webhook ו-Zapier</td></tr><tr><td style=\"border:1px solid #e5e7eb;padding:8px\">המשך קמפיין מול התומכים</td><td style=\"border:1px solid #e5e7eb;padding:8px\">קשה לייצא ולפנות ישירות</td><td style=\"border:1px solid #e5e7eb;padding:8px\"><a href=\"/features/email-notifications\">התראות</a> ורשימה לקמפיין המשך</td></tr></tbody></table><h2 id=\"petition-conversion\">איך מגדילים את מספר החתימות</h2><p>כמה עקרונות פשוטים מעלים משמעותית את אחוז ההשלמה ואת היקף השיתוף:</p><ul><li><strong>כותרת ברורה וחדה</strong> שמסבירה את הדרישה ואת הכתובת — למי פונים ולמה.</li><li><strong>טופס קצר</strong> שמבקש רק את מה שצריך; כל שדה מיותר מאבד חותמים.</li><li><strong>חוויה מותאמת למובייל</strong> — רוב החתימות מגיעות מהטלפון דרך וואטסאפ ורשתות.</li><li><strong>סיפור אישי וקריאה לפעולה</strong> שמסבירים למה זה דחוף ומה ישתנה.</li><li><strong>שיתוף קל ומדידה</strong> — עקבו אחרי מקורות ההגעה וההמרה עם <a href=\"/features/form-analytics\">אנליטיקת טפסים</a> (ממסלול בייסיק).</li></ul><h2 id=\"petition-privacy\">פרטיות, הסכמה וניהול חתימות</h2><p>כשאוספים שמות ופרטי קשר אתם מנהלים מאגר מידע אישי, ולכן חלים עליכם עקרונות חוק הגנת הפרטיות — כולל תיקון 13 שנכנס לתוקף ב-2025 ומחמיר את חובות האחריותיות והשקיפות. אספו רק את מה שצריך, הסבירו בבירור למה הפרטים נאספים, בקשו הסכמה מדעת לקבלת עדכונים ואפשרו הסרת חתימה לפי בקשה. כך העצומה נשארת אמינה ומכבדת את החותמים. לפרטים נוספים ראו את <a href=\"/privacy-policy\">מדיניות הפרטיות</a>.</p><h2 id=\"petition-steps\">איך יוצרים טופס עצומה ב-4 שלבים</h2><ol><li><strong>מעתיקים ומתאימים את התבנית</strong> — שכפלו את התבנית, התאימו לוגו, צבעים ושם קמפיין.</li><li><strong>מנסחים את הדרישה והכותרת</strong> — כתבו במדויק מה אתם דורשים ואל מי פונים.</li><li><strong>מפעילים לוגיקה והתראות</strong> — הוסיפו שדות מותנים והפעילו התראות על כל חתימה חדשה.</li><li><strong>מפרסמים ומשתפים</strong> — שתפו את הקישור ברשתות ובוואטסאפ או <a href=\"/features/embed-forms\">הטמיעו את הטופס</a> בעמוד הקמפיין.</li></ol><h2 id=\"petition-mistakes\">טעויות נפוצות שכדאי להימנע מהן</h2><ul><li>יותר מדי שדות חובה שמרתיעים חותמים פוטנציאליים.</li><li>כותרת מעורפלת שלא מבהירה את הדרישה ואת הכתובת.</li><li>היעדר הסכמה מסודרת לקבלת עדכונים, מה שפוגע בקמפיין ההמשך.</li><li>שיתוף חד-פעמי בלי מעקב אחרי מקורות ההגעה וההתקדמות.</li><li>איסוף פרטים רגישים מיותרים בלי הצדקה או אבטחה.</li></ul><h2 id=\"petition-why-formy\">למה לבנות את טופס העצומה ב-Formy</h2><p>ב-Formy אפשר לשכפל את התבנית בתוך דקות, להתאים מיתוג, נוסח וקריאות לפעולה, ולחבר את ההגשות לאוטומציות, התראות או המשך טיפול — בלי עמלות על חתימות ובלי להתחיל מאפס.</p><p>רוצים להרחיב את ארגז הכלים האזרחי? אפשר לבנות גם <a href=\"/templates/types/petition_forms\">טפסי עצומה</a> נוספים, <a href=\"/templates/types/voting_forms\">טפסי הצבעה</a>, <a href=\"/templates/residents-meeting-protocol-form-template\">פרוטוקול אסיפת דיירים</a> או <a href=\"/templates/volunteer-application-form-template\">טופס גיוס מתנדבים</a>, והכול בקלות עם <a href=\"/solutions/online-form-builder\">בונה הטפסים</a> של Formy.</p>",
+        "questions": [
+          {
+            "question": "מתי נכון להשתמש בטופס עצומה פוליטית?",
+            "answer": "כדאי להשתמש בו כאשר רוצים לרכז תמיכה במהלך ציבורי, עצומה, קריאה לשינוי מדיניות, יוזמה קהילתית או קמפיין שטח. כך אפשר לאסוף חתימות ופרטי קשר בצורה מסודרת במקום לפזר את המידע בין כמה ערוצים."
+          },
+          {
+            "question": "למה עדיף לאסוף חתימות דרך טופס דיגיטלי?",
+            "answer": "טופס דיגיטלי יוצר מבנה אחיד לכל חתימה, מצמצם חוסרים בפרטים חשובים ומקל על ניתוח, סינון והמשך תקשורת עם תומכים. הוא גם נוח יותר לשיתוף ולמילוי מהמובייל, ולכן יכול לשפר את היקף ההשתתפות."
+          },
+          {
+            "question": "אילו פרטים כדאי לבקש מהחותמים?",
+            "answer": "מומלץ לבקש שם מלא, כתובת אימייל, מספר טלפון, כתובת או יישוב, בחירת נושא מרכזי והערה קצרה. שילוב כזה עוזר לזהות מי התומכים, מה מניע אותם ואיך נכון לעדכן או להפעיל אותם בהמשך."
+          },
+          {
+            "question": "למי התבנית הזו מתאימה במיוחד?",
+            "answer": "התבנית מתאימה למובילי קמפיינים, פעילים חברתיים, מטות מקומיים, ועדי תושבים, עמותות ויוזמות אזרחיות שרוצים לנהל עצומה או מהלך תמיכה באופן ברור, אמין ונוח למעקב."
+          },
+          {
+            "question": "איך משפרים את אחוזי ההשלמה של טופס עצומה?",
+            "answer": "כדאי לשמור על טופס קצר, להסביר בצורה ברורה למה אוספים את הפרטים, להשתמש בשפה עניינית ולהציג קריאה לפעולה ישירה. כאשר הטופס נראה אמין, ברור וידידותי למובייל, יותר אנשים מסיימים את תהליך החתימה."
+          },
+          {
+            "question": "מה ההבדל בין עצומה לעתירה לבג״ץ?",
+            "answer": "עצומה היא כלי של לחץ ציבורי ומוסרי שמדגים תמיכה רחבה ומעלה נושא לסדר היום, אך אינה הליך משפטי מחייב. עתירה לבג״ץ, לעומת זאת, היא הליך משפטי פורמלי שמוגש לבית המשפט הגבוה לצדק, לרוב באמצעות עורך דין. עצומה יכולה ללוות ולחזק עתירה או קמפיין, אבל היא אמצעי השפעה ולא פסק דין."
+          },
+          {
+            "question": "האם עצומה דיגיטלית מחייבת מבחינה משפטית?",
+            "answer": "באופן עקרוני עצומה אינה יוצרת חובה חוקית על מקבלי ההחלטות. כוחה הוא ציבורי ומוסרי — היא מראה כמה אנשים תומכים בדרישה ומפעילה לחץ על נבחרי ציבור ורשויות. ככל שיש יותר חתימות אמינות ופילוח ברור, כך עולה הסיכוי שהנושא יקבל מענה."
+          },
+          {
+            "question": "איך מסירים חתימה ושומרים על פרטיות החותמים?",
+            "answer": "כשאוספים שמות ופרטי קשר אתם מנהלים מאגר מידע אישי, ולכן כדאי לבקש הסכמה מדעת, לאסוף רק את מה שצריך ולאפשר הסרת חתימה לפי בקשה. עקרונות אלה תואמים את חוק הגנת הפרטיות, כולל תיקון 13. ב-Formy אפשר לנהל את ההגשות, לייצא אותן ולמחוק רשומה בקלות."
+          }
+        ],
+        "structure": {
+          "color": "#1E90FF",
+          "language": "he",
+          "layout_rtl": true,
+          "properties": [
+            {
+              "id": "91755ee6-cd7f-4f0d-b8b6-09dc7921aa0c",
+              "type": "nf-text",
+              "align": "right",
+              "name": "פתיחת הטופס",
+              "content": "<h2>טופס עצומה פוליטית</h2><p>מלאו את הטופס כדי להביע תמיכה, לבחור את הנושא המרכזי ולהשאיר פרטים להמשך עדכונים במידת הצורך.</p>"
+            },
+            {
+              "id": "012935ad-f10d-4aea-b716-cc560c3ab2d1",
+              "type": "text",
+              "hidden": false,
+              "required": true,
+              "name": "שם מלא",
+              "placeholder": "למשל: נועה לוי"
+            },
+            {
+              "id": "de51a00f-d166-4119-9d3f-d56f14b23364",
+              "type": "email",
+              "hidden": false,
+              "required": true,
+              "name": "כתובת אימייל",
+              "help": "לא נשתף את כתובת האימייל עם גורמים חיצוניים. היא תשמש רק לעדכונים בקשר לעצומה אם תבחרו בכך.",
+              "placeholder": "name@example.com"
+            },
+            {
+              "id": "554c8984-7a99-48c7-870e-7eaa090e819c",
+              "type": "phone_number",
+              "hidden": false,
+              "required": true,
+              "name": "מספר טלפון",
+              "placeholder": "050-123-4567"
+            },
+            {
+              "id": "155ffd2f-07db-4e5e-8e39-52be14692458",
+              "type": "text",
+              "hidden": false,
+              "required": true,
+              "name": "כתובת מגורים",
+              "placeholder": "למשל: הרצל 12, תל אביב"
+            },
+            {
+              "id": "11a1c9ad-a256-4321-9236-c991f8ea2bf5",
+              "type": "select",
+              "hidden": false,
+              "select": {
+                "options": [
+                  {
+                    "name": "איכות הסביבה ושינויי אקלים",
+                    "value": "climate_change"
+                  },
+                  {
+                    "name": "בריאות",
+                    "value": "healthcare"
+                  },
+                  {
+                    "name": "חינוך",
+                    "value": "education"
+                  },
+                  {
+                    "name": "כלכלה",
+                    "value": "economy"
+                  },
+                  {
+                    "name": "אחר",
+                    "value": "other"
+                  }
+                ]
+              },
+              "required": true,
+              "name": "הנושא המרכזי שחשוב לכם לקדם",
+              "help": "בחרו את הסוגיה הציבורית המרכזית שהביאה אתכם להצטרף לעצומה.",
+              "placeholder": "בחרו נושא מרכזי"
+            },
+            {
+              "id": "petition-why-it-matters",
+              "type": "text",
+              "required": false,
+              "multi_lines": true,
+              "name": "למה הנושא הזה חשוב לכם?",
+              "help": "שאלה למארגני העצומה, לא לנבחרי הציבור. התשובות עוזרות להבין מה מניע את התומכים.",
+              "placeholder": "שתפו בקצרה מה מניע אתכם לתמוך בעצומה"
+            },
+            {
+              "id": "bc509b45-c6f0-4966-80a6-dcb90ff73df0",
+              "type": "text",
+              "hidden": false,
+              "required": true,
+              "multi_lines": true,
+              "generates_uuid": false,
+              "max_char_limit": "2000",
+              "hide_field_name": false,
+              "show_char_limit": false,
+              "name": "מסר לנבחרי הציבור",
+              "help": "כתבו בקצרה מה הייתם רוצים שישתנה. המסר הזה מיועד למקבלי ההחלטות.",
+              "placeholder": "כתבו כאן בקצרה מה הייתם רוצים שישתנה"
+            },
+            {
+              "id": "petition-updates-opt-in",
+              "type": "checkbox",
+              "required": false,
+              "name": "אני רוצה לקבל עדכונים על התקדמות העצומה",
+              "help": "רק מי שמסמן כאן יקבל עדכונים על העצומה."
+            }
+          ],
+          "re_fillable": false,
+          "use_captcha": true,
+          "redirect_url": null,
+          "uppercase_labels": false,
+          "title": "טופס עצומה פוליטית",
+          "description": "<p>מלאו את הפרטים הבאים כדי להצטרף לעצומה, לבחור את הנושא המרכזי ולהוסיף מסר קצר שיחזק את הקריאה לפעולה.</p>",
+          "submit_button_text": "חתימה על העצומה",
+          "re_fill_button_text": "שליחת חתימה נוספת",
+          "submitted_text": "<p>תודה, החתימה התקבלה בהצלחה. אם השארתם פרטי קשר, אפשר לעדכן אתכם בהמשך על התקדמות העצומה והצעדים הבאים.</p>"
+        }
+      }
+    },
+    {
+      "slug": "work-log-form-template",
+      "columns": {
+        "name": "תבנית לטופס יומן עבודה דיגיטלי",
+        "short_description": "דף יומן עבודה יומי ריק בעברית להורדה ולהדפסה, חינם וללא הרשמה. לדיווח חוזר מהנייד אפשר ליצור בנפרד טופס דיגיטלי לתאריך, עובד, אתר, שעות, משימות וחומרים.",
+        "description": "<h2 id=\"work-log-print-export\">יומן עבודה יומי להורדה ולהדפסה - דף ריק</h2><p><a href=\"/files/work-log-blank.pdf\">הורדת יומן עבודה ריק ב-PDF</a> היא חינם וללא הרשמה. זהו דף A4 מקורי בעברית, מימין לשמאל, למילוי בכתב יד: תאריך, עובד או צוות, אתר, שעות והפסקות, העבודה שבוצעה, טבלת חומרים וציוד, תקלות ומה נותר להמשך, ושם וחתימה של ממלא הדיווח. הדפיסו עותק לכל יום. הקובץ אינו שולח מידע ל-Formy, ואינו ייצוא של דיווח שנשלח בטופס.</p><figure class=\"my-6\"><img src=\"/img/templates/work-log-blank-preview.webp\" width=\"360\" height=\"509\" loading=\"lazy\" decoding=\"async\" class=\"rounded-lg border border-neutral-200\" alt=\"דף יומן העבודה הריק: שורות לתאריך, לעובד או לצוות, לאתר, לשעות ולהפסקות, תיבה לעבודה שבוצעה, טבלת חומרים, ציוד וכלים, תיבה לתקלות ולמה שנותר, ושורות לשם ולחתימה של ממלא הדיווח\"><figcaption class=\"mt-2 text-sm text-neutral-600\">הדף הריק כפי שהוא יוצא בהדפסה, עמוד A4 אחד.</figcaption></figure><h3 id=\"work-log-example\">דוגמה: יום עבודה אחד, ממולא</h3><p>הדוגמה בדויה, ומראה כמה פירוט מספיק כדי שמי שקורא את הדף למחרת יבין מה קרה באתר.</p><table><caption>דוגמה בדויה של יום עבודה ממולא</caption><thead><tr><th scope=\"col\">שדה בדף</th><th scope=\"col\">מה נכתב</th></tr></thead><tbody><tr><th scope=\"row\">תאריך</th><td>יום שלישי, 13.10.2026</td></tr><tr><th scope=\"row\">שם העובד / הצוות</th><td>צוות שיפוצים: יוסי (מנהל העבודה), מוחמד ודני</td></tr><tr><th scope=\"row\">אתר, פרויקט או לקוח</th><td>שיפוץ מטבח בדירה, קומה 2</td></tr><tr><th scope=\"row\">שעת התחלה</th><td>07:30</td></tr><tr><th scope=\"row\">שעת סיום</th><td>16:00</td></tr><tr><th scope=\"row\">הפסקות (דקות)</th><td>30</td></tr><tr><th scope=\"row\">סה״כ שעות (חישוב ידני)</th><td>8 שעות לכל אחד משלושת העובדים</td></tr><tr><th scope=\"row\">העבודה שבוצעה</th><td>פירוק ארונות המטבח הישנים והשיש, פינוי הפסולת לשקים, סימון נקודות המים והחשמל לפי התכנית</td></tr><tr><th scope=\"row\">חומרים, ציוד וכלים</th><td>20 שקי פסולת; פטישון חשמלי; עגלת פינוי; מכולה של 8 קוב, הוזמנה מהספק</td></tr><tr><th scope=\"row\">תקלות, עיכובים ומה נותר להמשך</th><td>גשם בבוקר: המכולה הגיעה ב-10:30 במקום ב-08:00, והפינוי נדחה לצהריים. נותר: פירוק אריחי הקיר מעל השיש</td></tr><tr><th scope=\"row\">אחראי להמשך טיפול</th><td>יוסי</td></tr><tr><th scope=\"row\">מועד מעקב</th><td>14.10.2026, 07:30</td></tr><tr><th scope=\"row\">שם ממלא הדיווח וחתימה</th><td>יוסי, מנהל העבודה (חתם בסוף היום)</td></tr></tbody></table><h2 id=\"work-log-fields\">מה כולל טופס יומן העבודה</h2><p>יומן עבודה הוא רישום יומי של מי עבד, איפה, כמה זמן, מה בוצע ומה נותר להמשך. ביומן הדיגיטלי נדרשים תאריך, שם עובד או צוות, אתר או לקוח ותיאור העבודה שבוצעה. שעות התחלה וסיום, חומרים ותקלות הם שדות רשות, ואפשר לצרף תמונות (במסלול Lite ומעלה) וחתימה. כתבו מה בוצע, מה נותר להמשך ומי צריך לטפל בו. מלאו את היומן באותו יום ולא בסוף השבוע מהזיכרון: רישום שוטף הוא מה שהופך אותו לאמין.</p><h2 id=\"work-log-when\">איך ממלאים ושומרים דיווח מהשטח</h2><p>לשימוש חוזר צרו עותק של התבנית בחשבון, התאימו שדות ופרסמו את הטופס. שלחו לצוות את קישור המילוי. בכל יום פותחים מילוי חדש, בודקים שאין תשובות או חתימה מיום קודם, ממלאים ושולחים. חכו לאישור הצלחה ובדקו את הרשומה בדשבורד. לאחר תקלה בדקו אם הדיווח נשמר לפני ששולחים שוב.</p><h2 id=\"work-log-who\">למי היומן מתאים ומה מדגישים בכל מקצוע</h2><p>אותו יומן משמש מקצועות שונים, עם דגש אחר בכל אחד:</p><ul><li>קבלנים ושיפוצניקים: התקדמות באתר, כוח אדם וקבלני משנה, חומרים ועיכובים, לכל פרויקט בנפרד.</li><li>טכנאים ומתקינים: דיווח לכל קריאת שירות: התקלה, הפעולה שבוצעה והחלקים שהוחלפו.</li><li>חברות אחזקה וניקיון: רשומה לכל אתר או לקוח, עם המשימות שבוצעו והערות לביקור הבא.</li><li>חשמלאים ואינסטלטורים: הקריאה, הליקוי, הפתרון והחומרים, והמלצה להמשך.</li><li>צוותי גינון ותחזוקת שטח: אתרי הטיפול, העבודות שבוצעו והחומרים.</li><li>עצמאים שעובדים מול כמה לקוחות: שעות, חומרים וחריגות לפי לקוח, כבסיס לחשבון.</li></ul><p>כל דיווח הוא רשומה של יום אחד. כדי לראות פרויקט שלם, כתבו את שם האתר או הפרויקט באותו אופן בכל יום, ומיינו לפיו את הרשומות בייצוא לגיליון.</p><h2 id=\"work-log-sectors\">התאמה לסוג העבודה ולמסלול</h2><p>אפשר להוסיף פרטי ציוד, מספר קריאת שירות או עבודה להמשך, בלי להפוך את היומן למערכת שיבוץ, חיוב או ניהול מלאי. לדיווח חינמי הסירו את שדה התמונות: העלאת תמונות בידי ממלאים דורשת Lite ומעלה, גם כשהשדה אינו חובה. את שדה החתימה אפשר להשאיר או להסיר. חתימה היא אפשרות נפרדת מהעלאת קבצים: Free כולל חמישה מסמכים חתומים בחודש קלנדרי. בדקו את <a href=\"/pricing\">המסלולים והמגבלות העדכניים</a>.</p><h2 id=\"work-log-construction\">יומן עבודה לקבלן ולאתר בנייה</h2><p>בעבודה לפי חוזה קבלנות, יומן העבודה יכול להיות מסמך שהחוזה עצמו מחייב: הקבלן מנהל אותו באתר, והמפקח שמונה מטעם המזמין חותם עליו. כך קובע סעיף 2 בחוזה המדף של החשב הכללי במשרד האוצר, שהמדינה חותמת עליו עם קבלנים לביצוע מבנה (<a href=\"https://www.online.mod.gov.il/online2016/Documents/General/Binuy/Contract3210.pdf\">חוזה מדף 3210, נוסח התשע\"ח, אפריל 2019</a>, כפי שמשרד הביטחון מפרסם אותו):</p><ul><li>היומן מתנהל באתר בשלושה עותקים. בכל יום רושם בו הקבלן או בא-כוחו המוסמך את מספר העובדים לפי סוגיהם, את הציוד המכני שמועסק באתר, את מזג האוויר, את העבודות שבוצעו במשך היום וכל דבר אחר שלדעת הקבלן משקף את המצב בפועל. המפקח רשאי לקבוע שהוא עצמו ירשום.</li><li>המפקח רשאי לרשום ביומן הוראות, הסתייגויות והערות. גם הקבלן רשאי לרשום הערות, אבל הן מחייבות את המזמין רק אם המנהל או המפקח לא הסתייגו מהן בכתב תוך 14 יום ממסירת העתק שלהן למפקח, ורק אם אין בהן דרישה לתשלום.</li><li>כל דף נחתם בתום הרישום: קודם הקבלן או בא-כוחו, ואחריו המפקח.</li><li>על רישומי המפקח הקבלן רשאי להסתייג בכתב תוך 7 ימים מקבלת העתק חתום. בלי הסתייגות רואים את הפרטים כמאושרים, ורישומים שהקבלן לא הסתייג מהם משמשים ראיה בין הצדדים על העובדות שבהם.</li></ul><p>התבנית כאן היא יומן צוות כללי, לא היומן של חוזה כזה. אם החוזה שלכם דורש יומן, קראו את הסעיף שלו: חוזה פרטי יכול לקבוע אחרת מחוזה המדף. בעותק של התבנית אפשר להוסיף שדות למספר העובדים לפי סוג, לציוד המכני ולמזג האוויר, ולסכם עם המפקח איך הוא רושם וחותם. בנפרד מהיומן מתנהל באתר בנייה גם פנקס כללי לפי פקודת הבטיחות בעבודה (<a href=\"https://www.nevo.co.il/law_html/law00/74821.htm\">תקנות הבטיחות בעבודה (עבודות בניה), תקנה 1</a>). זה פנקס בטיחות עם כללים משלו, והתבנית אינה מחליפה אותו. שאר הרשומות של אתר בנייה, מתדריך בטיחות לפני משימה ועד רשימת ליקויים ואישור ביצוע, מרוכזות ב<a href=\"/templates/industries/construction_forms\">עמוד הטפסים לקבלנים ולאתר בנייה</a>.</p><h2 id=\"work-log-hours-record\">פנקס שעות עבודה: מה החוק דורש מהמעסיק</h2><p>יומן עבודה של צוות ופנקס שעות עבודה של מעסיק הם שני דברים שונים, אבל שעות ההתחלה והסיום ביומן נוגעות לשניהם:</p><ul><li>מי חייב: <a href=\"https://www.nevo.co.il/law_html/law01/P225_001.htm\">חוק שעות עבודה ומנוחה, סעיף 25</a>, מחייב מעסיק לנהל פנקס של שעות העבודה, שעות המנוחה השבועית והשעות הנוספות, ושל הגמול על שעות נוספות ועל עבודה במנוחה השבועית. לפי <a href=\"https://www.gov.il/he/pages/work-hours-documentation\">משרד העבודה</a>, החובה חלה על מי שמעסיק עובדים לצורך עסק, משלח יד או שירות לציבור, ולא על אדם פרטי שמעסיק עובד שלא לצורך עסק, למשל לניקיון בביתו.</li><li>איך רושמים: באופן שוטף, ולפי השעות שהעובד עבד בפועל. אם הרישום אינו נעשה באמצעי מכני, דיגיטלי או אלקטרוני, העובד חותם עליו בכל יום, ואחראי שהמעסיק מינה מאשר אותו בחתימתו.</li><li>מה קורה בלי פנקס: בתביעת שכר שבה שעות העבודה במחלוקת, מעסיק שלא הציג רישומי נוכחות מהפנקס צריך להוכיח שהעובד לא עמד לרשות העבודה בשעות שבמחלוקת. בתביעה על שעות נוספות זה חל עד 15 שעות נוספות בשבוע או 60 בחודש (<a href=\"https://www.nevo.co.il/law_html/law01/090_001.htm\">חוק הגנת השכר, סעיף 26ב</a>).</li><li>מה העובד רואה: תלוש השכר מפרט את מספר הימים והשעות שהעובד עבד בפועל בתקופת התשלום (חוק הגנת השכר, סעיף 24 ופרט 4 בתוספת).</li></ul><p>יומן העבודה של Formy רושם את שעות ההתחלה והסיום כפי שהעובד כתב אותן. הוא אינו שעון נוכחות, ואינו רושם מנוחה שבועית או גמול. אם תרצו שהדיווח יהיה חלק מפנקס השעות, בדקו עם מי שמכין את השכר שהרישום כולל את מה שהחוק דורש. במחלוקת על שעות או בתביעה כדאי להתייעץ עם עורך דין לדיני עבודה. הסעיפים נבדקו בנוסח המשולב שבנבו ובדף משרד העבודה ב-5 בנובמבר 2026.</p><h2 id=\"work-log-paper-vs-digital\">דף נייר או יומן דיגיטלי</h2><p>דף נייר עובד בלי קליטה ובלי חשבון, אבל הוא נשאר במקום אחד, קשה לחפש בו, ובסוף החודש מקלידים אותו במשרד. בטופס המקוון כל שליחה מוצלחת יוצרת רשומה נפרדת בדשבורד, אפשר לייצא את הרשומות לגיליון, ומתוך רשומה שמורה אפשר לבקש <a href=\"/features/pdf-export\">ייצוא PDF</a>.</p><h2 id=\"work-log-limits\">מה היומן לא עושה</h2><ul><li>לא מחשב: בתבנית הזו שדות השעות והחומרים הם טקסט, ולכן אין בה חישוב שעות, סיכום בין דיווחים או עדכון מלאי. כדי שהטופס יחשב את משך יום העבודה, מחליפים את שני שדות השעה בשדות תאריך במצב \"שעה בלבד\" ומוסיפים <a href=\"/features/calculated-fields\">שדה מחושב</a> של הפרש זמן; סיכום בין ימים עושים בייצוא או בגיליון.</li><li>לא עובד בלי אינטרנט: פתיחת הטופס, העלאת תמונות ושליחה דורשות חיבור. אין מצב אופליין או תור סנכרון. במקום בלי קליטה השתמשו בדף המודפס; הוא אינו מסתנכרן לטופס, ואת הרישום מעבירים לדיגיטל ידנית.</li><li>לא אישור לקוח: חתימת עובד אינה אישור לקוח, ועובד אינו חותם בשם הלקוח. ציינו בהערות מי חתם ובאיזה תפקיד. לבדיקת הלקוח השתמשו בנפרד ב<a href=\"/templates/work-completion-confirmation-form-template\">טופס אישור ביצוע עבודה</a>, וקראו גם הסתייגויות ובקשות תיקון. אין העברת נתונים אוטומטית בין הטפסים.</li><li>לא מבטיח PDF עם תמונות: בדקו את קובץ ה-PDF של רשומה לפני הדפסה או העברה, כי אין הבטחה שתמונות מצורפות יוטמעו בו. הורדת הקובץ למשרד אינה מסירה ללקוח.</li><li>לא מחליף מסמכי חובה: התבנית אינה יומן שחוזה קבלנות מחייב, אינה פנקס בטיחות ואינה פנקס שעות עבודה מלא.</li></ul><h2 id=\"work-log-related\">מחשבון וטפסים קשורים</h2><p>לחישוב נקודתי של שעות השתמשו ב<a href=\"/tools/work-hours-calculator\">מחשבון שעות העבודה</a>, ותעדו את התוצאה ואת ההפסקות בהערות. לבחירה בין דיווח צוות לאישור לקוח ראו <a href=\"/solutions/field-service-forms\">טפסים לאנשי שטח</a>.</p><h2 id=\"work-log-formy\">הכנת היומן הדיגיטלי לשימוש חוזר</h2><p>העתיקו את התבנית, הסירו שדות שאינכם צריכים ושמרו. לפני הפצה פרסמו ובצעו שני דיווחי ניסיון עם תאריכים ופרטים שונים, ובדקו שכל אחד נשמר ברשומה הנכונה. זהו מסלול נפרד מהורדת הדף הריק: יצירת הטופס וניהול דיווחיו דורשים חשבון. אפשר להתחיל ללא תמונות וללא חתימה, ולאסוף דיווחים רגילים ללא הגבלה במסלול Free.</p>",
+        "questions": [
+          {
+            "question": "מה זה יומן עבודה?",
+            "answer": "רישום יומי של מי עבד, איפה, כמה זמן, מה בוצע ומה נותר להמשך. בתבנית הזו כל יום הוא רשומה נפרדת: על דף מודפס או בטופס מקוון."
+          },
+          {
+            "question": "איך מורידים יומן עבודה ריק בלי להירשם?",
+            "answer": "לחצו על הורדת היומן הריק בראש העמוד. קובץ PDF בעברית נפתח ללא חשבון. שמרו אותו במכשיר והדפיסו בגודל A4 למילוי בכתב יד. בעמוד יש גם דוגמה בדויה של יום ממולא."
+          },
+          {
+            "question": "האם חובה לנהל יומן עבודה באתר בנייה?",
+            "answer": "זה תלוי בחוזה. בחוזה המדף שהמדינה חותמת עליו עם קבלנים לביצוע מבנה (מדף 3210) הקבלן רושם ביומן בכל יום את העובדים, הציוד, מזג האוויר והעבודות, וכל דף נחתם בידי הקבלן ואחריו בידי המפקח. חוזה פרטי יכול לקבוע אחרת, ולכן קראו את סעיף היומן בחוזה שלכם. הפנקס הכללי של הבטיחות באתר הוא עניין נפרד."
+          },
+          {
+            "question": "האם מעסיק חייב לנהל פנקס שעות עבודה?",
+            "answer": "כן, מי שמעסיק עובדים לצורך עסק, משלח יד או שירות לציבור. חוק שעות עבודה ומנוחה (סעיף 25) מחייב לרשום באופן שוטף את השעות שעבד העובד בפועל, את המנוחה השבועית ואת השעות הנוספות. מעסיק שלא הציג רישומים בתביעת שכר צריך להוכיח שהעובד לא עבד בשעות שבמחלוקת; בשעות נוספות עד 15 בשבוע או 60 בחודש (חוק הגנת השכר, סעיף 26ב). יומן העבודה של Formy אינו שעון נוכחות, ולכן בדקו עם מי שמכין את השכר אם הוא מספיק לכם."
+          },
+          {
+            "question": "מה אפשר לעשות בחינם, ומתי צריך Lite?",
+            "answer": "הדף הריק חינמי ללא הרשמה. לדיווח דיגיטלי רגיל ב-Free הסירו את שדה התמונות, ואפשר להשאיר חתימה ריקה או להסיר אותה. העלאות ממלאים דורשות Lite ומעלה גם כשהשדה אופציונלי. חתימה נפרדת מהעלאה; Free כולל חמישה מסמכים חתומים בחודש קלנדרי."
+          },
+          {
+            "question": "מה ההבדל בין הדף הריק לייצוא דיווח שמור?",
+            "answer": "הדף הריק מיועד לכתיבה ידנית ואינו קשור לטופס. PDF של דיווח דיגיטלי מבקשים מתוך הרשומה השמורה, ובודקים אותו לפני שמעבירים."
+          }
+        ],
+        "structure": {
+          "color": "#2563eb",
+          "language": "he",
+          "layout_rtl": true,
+          "properties": [
+            {
+              "id": "work-log-header",
+              "type": "nf-text",
+              "align": "right",
+              "width": "full",
+              "hidden": false,
+              "required": false,
+              "name": "כותרת הטופס",
+              "content": "<h2>פרטי יום העבודה</h2><p>תעדו את העבודה שבוצעה ואת מה שנותר להמשך. אין למלא בשם הלקוח.</p>"
+            },
+            {
+              "id": "work-log-date",
+              "type": "date",
+              "width": "1/2",
+              "hidden": false,
+              "required": true,
+              "name": "תאריך",
+              "help": "תאריך יום העבודה או המשימה שמדווחים עליהם."
+            },
+            {
+              "id": "work-log-worker-name",
+              "type": "text",
+              "width": "1/2",
+              "hidden": false,
+              "required": true,
+              "multi_lines": false,
+              "generates_uuid": false,
+              "max_char_limit": 250,
+              "hide_field_name": false,
+              "show_char_limit": false,
+              "name": "שם העובד או הצוות",
+              "placeholder": "למשל: דני לוי / צוות אחזקה ב׳"
+            },
+            {
+              "id": "work-log-site-client",
+              "type": "text",
+              "width": "full",
+              "hidden": false,
+              "required": true,
+              "multi_lines": false,
+              "generates_uuid": false,
+              "max_char_limit": 250,
+              "hide_field_name": false,
+              "show_char_limit": false,
+              "name": "אתר, פרויקט או לקוח",
+              "placeholder": "למשל: פרויקט שיפוץ משרדים"
+            },
+            {
+              "id": "work-log-start-time",
+              "type": "text",
+              "width": "1/2",
+              "hidden": false,
+              "required": false,
+              "multi_lines": false,
+              "generates_uuid": false,
+              "max_char_limit": 20,
+              "hide_field_name": false,
+              "show_char_limit": false,
+              "name": "שעת התחלה",
+              "help": "שעה כטקסט, ללא חישוב אוטומטי. רשמו הפסקות בהערות.",
+              "placeholder": "למשל: 08:00"
+            },
+            {
+              "id": "work-log-end-time",
+              "type": "text",
+              "width": "1/2",
+              "hidden": false,
+              "required": false,
+              "multi_lines": false,
+              "generates_uuid": false,
+              "max_char_limit": 20,
+              "hide_field_name": false,
+              "show_char_limit": false,
+              "name": "שעת סיום",
+              "help": "שעה כטקסט. אם הסיום ביום אחר, ציינו זאת בהערות.",
+              "placeholder": "למשל: 16:30"
+            },
+            {
+              "id": "work-log-tasks",
+              "type": "text",
+              "width": "full",
+              "hidden": false,
+              "required": true,
+              "multi_lines": true,
+              "generates_uuid": false,
+              "max_char_limit": 2000,
+              "hide_field_name": false,
+              "show_char_limit": true,
+              "name": "תיאור העבודה והמשימות שבוצעו",
+              "help": "פרטו מה בוצע במהלך יום העבודה ומה נותר להמשך.",
+              "placeholder": "למשל: התקנה, בדיקות ותיקון; נותרה בדיקה חוזרת"
+            },
+            {
+              "id": "work-log-materials",
+              "type": "text",
+              "width": "full",
+              "hidden": false,
+              "required": false,
+              "multi_lines": true,
+              "generates_uuid": false,
+              "max_char_limit": 1000,
+              "hide_field_name": false,
+              "show_char_limit": false,
+              "name": "חומרים, ציוד וכלים שנעשה בהם שימוש",
+              "help": "רשמו כמויות ויחידות לפי הצורך. הרישום אינו מעדכן מלאי או מסכם עלויות.",
+              "placeholder": "למשל: 3 שקי טיט, כבל 10 מ׳, מקדחה"
+            },
+            {
+              "id": "work-log-issues",
+              "type": "text",
+              "width": "full",
+              "hidden": false,
+              "required": false,
+              "multi_lines": true,
+              "generates_uuid": false,
+              "max_char_limit": 1500,
+              "hide_field_name": false,
+              "show_char_limit": true,
+              "name": "תקלות, עיכובים או הערות",
+              "help": "ציינו חריגות, עיכובים, חוסרים או נושאים שדורשים מעקב.",
+              "placeholder": "למשל: הפסקה של 30 דקות; נדרשת חזרה להשלמה"
+            },
+            {
+              "id": "work-log-photos",
+              "type": "files",
+              "width": "full",
+              "hidden": false,
+              "required": false,
+              "name": "צירוף תמונות מהשטח",
+              "help": "רשות, במסלול Lite ומעלה. לשימוש ב-Free הסירו את השדה. אין הבטחה שהתמונות יוטמעו ב-PDF."
+            },
+            {
+              "id": "work-log-signature",
+              "type": "signature",
+              "width": "full",
+              "hidden": false,
+              "required": false,
+              "name": "חתימת העובד או הלקוח",
+              "help": "רשות. ציינו בהערות את שם החותם ותפקידו. חתימת עובד אינה אישור לקוח; עובד אינו חותם בשם הלקוח."
+            }
+          ],
+          "re_fillable": false,
+          "use_captcha": false,
+          "redirect_url": null,
+          "uppercase_labels": false,
+          "title": "טופס יומן עבודה",
+          "description": "<p>מלאו דיווח חדש לכל יום עבודה. נדרש אינטרנט לשליחה. שעות וחומרים נרשמים כטקסט ואינם מחושבים אוטומטית. תמונות (במסלול Lite ומעלה) וחתימה הן רשות; חתימת עובד אינה אישור לקוח.</p>",
+          "submit_button_text": "שליחת היומן",
+          "re_fill_button_text": "מילוי יומן נוסף",
+          "submitted_text": "<p>הדיווח נשלח בהצלחה. ליום הבא פתחו מחדש את קישור הטופס ובדקו שהשדות ריקים. הדיווח אינו אישור לקוח.</p>"
+        }
+      }
+    },
+    {
+      "slug": "rental-extension-addendum-form-template",
+      "columns": {
+        "name": "נספח הארכת חוזה שכירות לחתימה דיגיטלית",
+        "short_description": "אותו נספח הארכה כמו במחולל החינמי, כטופס לחתימה: המשכיר ממלא את מה שסוכם וחותם, והשוכר מקבל קישור אישי וחותם מהנייד. בסוף מורידים PDF עם הפרטים והחתימות.",
+        "description": "<h2>נספח הארכת חוזה שכירות שחותמים עליו מהנייד</h2><p>כשתקופת השכירות מסתיימת והמשכיר והשוכר רוצים להמשיך, לא צריך חוזה חדש: נספח הארכה קצר מפנה לחוזה הקיים, קובע את התקופה החדשה ואת דמי השכירות, ומשאיר את שאר הסעיפים בתוקף. התבנית הזו היא אותו נספח כטופס דיגיטלי. המשכיר ממלא את מה שסוכם וחותם, והשוכר מקבל קישור אישי לבדוק את הנספח ולחתום בעצמו, מהטלפון שלו. אין צורך להדפיס, לסרוק או להיפגש.</p><h2>איך זה עובד</h2><ol><li><strong>מגדירים פעם אחת.</strong> מעתיקים את התבנית לחשבון. בעורך, בהגדרות סבב החתימות, מוסיפים שלב לשוכר בפעולת חתימה, בוחרים את הנמען מתוך השדה \"אימייל השוכר\" ושומרים. בלי השלב הזה השוכר לא מקבל בקשת חתימה.</li><li><strong>המשכיר ממלא וחותם.</strong> מפרסמים את הטופס, פותחים אותו וממלאים את פרטי הצדדים, הנכס, תקופת ההארכה, דמי השכירות והבטוחות כפי שסוכמו, וחותמים בשדה חתימת המשכיר.</li><li><strong>השוכר חותם מהטלפון.</strong> השוכר מקבל במייל קישור אישי, רואה את פרטי הנספח שמולאו ואת ההסכמה שכל יתר סעיפי החוזה המקורי נשארים בתוקף, וחותם בעצמו. הוא לא צריך חשבון ב-Formy ולא צריך להתקין דבר.</li><li><strong>שומרים את הקובץ.</strong> כשהחתימות הושלמו, בעל הטופס והשוכר מקבלים הודעה במייל. את קובץ ה-PDF עם פרטי הנספח והחתימות מורידים ממסך התגובות ושולחים לשוכר.</li></ol><h2>מה הנספח כולל</h2><p>פרטי המשכיר והשוכר ומספרי הזהות או ח\"פ שלהם, כתובת הנכס, תאריך החוזה המקורי ומועד סיומו, תחילת תקופת ההארכה וסיומה, דמי השכירות החודשיים ומועד התשלום, מנגנון עדכון דמי השכירות, הבטוחות לתקופת ההארכה, תנאים מיוחדים אם יש, תאריך החתימה וחתימת המשכיר. סעיפי הנספח מופיעים בטופס מעל חתימת המשכיר ונכללים בקובץ ה-PDF. בקישור החתימה השוכר רואה את הפרטים שמולאו ואת סעיף ההסכמה שכל יתר סעיפי החוזה המקורי נשארים בתוקף, אבל לא את שאר נוסח הסעיפים. לכן, לפני שהשוכר חותם, שלחו לו את הנוסח המלא: מיד אחרי שחתמתם, הורידו ממסך התגובות את קובץ ה-PDF של הנספח, שכולל את כל הסעיפים ואת הפרטים שמילאתם, ושלחו לו אותו. בקשת החתימה יוצאת אליו ברגע שאתם חותמים, אז אמרו לו מראש שהקובץ בדרך ושיקרא אותו לפני שהוא פותח את הקישור. סעיף הבטוחות וסעיף ההסכמה זהים לנוסח שבמחולל החינמי שבמדריך.</p><h2>מה החוק אומר על הארכה, על בטוחות ועל ערבים</h2><p>בשכירות דירה למגורים, סעיף 25יב ל<a href=\"https://www.nevo.co.il/law_html/law00/5149.htm\">חוק השכירות והשאילה, התשל\"א-1971</a> קובע שהמשכיר מודיע לשוכר, זמן סביר לפני תום התקופה, אם הוא רוצה להאריך ובאילו תנאים. אם אופציית ההארכה בחוזה המקורי שייכת למשכיר, הוא מודיע לא יאוחר מ-90 ימים לפני תום התקופה, ורשאי לממש אותה רק אם תנאי ההארכה נקבעו בחוזה מראש. אם האופציה שייכת לשוכר, הוא מודיע לא יאוחר מ-60 ימים לפני תום התקופה. Formy לא שולחת תזכורת לקראת המועדים האלה.</p><p>לפני שממלאים את שדה הבטוחות: לפי סעיף 25י(ב), בטוחות שעולות לשוכר כסף, כמו מזומן, ערבות בנקאית או ערבות מנותן ערבות אחר, כמו חברת ביטוח, מוגבלות יחד לנמוך מבין שניים: דמי השכירות לשליש מתקופת השכירות, או שלושה חודשי שכירות. התקופה ודמי השכירות החדשים משנים את שני הסכומים, ולכן בודקים שהבטוחה שממשיכה לחול עדיין בתוך התקרה. ערב אישי ושטר חוב לא עולים לשוכר כסף, ולכן אינם בתוך התקרה. Formy לא מחשבת את התקרה.</p><p>אם בחוזה המקורי יש ערב: לפי סעיף 5(ב) ל<a href=\"https://fs.knesset.gov.il/6/law/6_lsr_209115.pdf\">חוק הערבות, התשכ\"ז-1967</a>, הסכם בין המשכיר לשוכר שמגדיל את החיוב, כמו העלאה של שכר הדירה, לא משנה את חיובו של הערב. אם כתב הערבות המקורי לא מכסה את תקופת ההארכה, או שההארכה מעלה את שכר הדירה, הוסיפו לערב שלב חתימה משלו בסבב, או החתימו אותו על <a href=\"/blog/rental-guarantor-guide\">כתב ערבות חדש</a>.</p><p>הכללים של חוק השכירות לא חלים על כל חוזה: סעיף 25טו מוציא, בין השאר, דירת נופש, מעונות סטודנטים, שכירות של עד שלושה חודשים בלי אופציה להאריך, ושכירות שדמי השכירות בה עולים על 20,000 ש\"ח לחודש, סכום שמתעדכן ב-1 בינואר בכל שנה לפי המדד. על שכירות של חנות או משרד הם לא חלים. נוסח חוק השכירות והשאילה בנבו עדכני ליום 30.09.2026, וסעיף 5 לחוק הערבות לא תוקן מאז שפורסם ב-1967. שניהם נבדקו ב-4 בנובמבר 2026.</p><h2>רק צריכים קובץ להדפסה?</h2><p>אם אתם מעדיפים לחתום על נייר, ב<a href=\"/blog/rental-agreement-guide\">מדריך להארכת חוזה שכירות</a> יש נספח ריק להורדה כ-Word וכ-PDF, ומחולל שממלא את הפרטים ומוריד נספח מוכן. ההורדה אינה דורשת הרשמה, והפרטים שממלאים שם נשארים בדפדפן ואינם עוברים לטופס הזה.</p><h2>עבודה חוזרת ומסלולים</h2><p>לכל הארכה ולכל שוכר פותחים מילוי חדש ונקי, ולא עורכים נספח שכבר נחתם. כל נספח שנחתם נספר כמסמך חתום אחד, גם כששני הצדדים חותמים, וכל משתתף נוסף בסבב נספר במכסת המשתתפים של המסלול (במסלול החינמי עד 3 משתתפים בסבב). הפירוט המלא של המכסות בכל מסלול נמצא ב<a href=\"/pricing\">עמוד המחירים</a>. משכירים שעובדים עם כמה נכסים ימצאו את התהליך כולו, מהחוזה ועד נספח ההארכה, ואת העלות לפי מספר השכירויות בחודש, ב<a href=\"/guides/apartment-rental\">מדריך להשכרת דירה בחתימה דיגיטלית</a>.</p><h2>חשוב לדעת</h2><p>הנוסח כללי ואינו ייעוץ משפטי. לפני החתימה בדקו שהוא מתאים לחוזה המקורי ולמה שסוכם, ובמקרה של ספק התייעצו עם עורך דין. הנספח אינו מבצע חידוש אוטומטי, אינו שולח תזכורות לפני תום התקופה ואינו גובה תשלום. Formy אינה מנפיקה חתימה אלקטרונית מאושרת.</p>",
+        "questions": [
+          {
+            "question": "צריך להירשם כדי להוריד נספח הארכת חוזה שכירות?",
+            "answer": "לא. נספח ריק כ-Word וכ-PDF, וגם מחולל שממלא את הפרטים, זמינים במדריך להארכת חוזה שכירות בלי הרשמה. הרשמה נדרשת רק כדי להשתמש בתבנית הזו ולאסוף חתימות דיגיטליות."
+          },
+          {
+            "question": "השוכר צריך חשבון ב-Formy כדי לחתום?",
+            "answer": "לא. השוכר מקבל במייל קישור אישי, פותח אותו בדפדפן בטלפון או במחשב, קורא את הנספח וחותם. החשבון שייך רק למי שמכין את הנספח."
+          },
+          {
+            "question": "איך השוכר מקבל את הנספח לחתימה?",
+            "answer": "בעורך מוסיפים לסבב החתימות שלב לשוכר בפעולת חתימה, ובוחרים את הנמען מתוך השדה \"אימייל השוכר\". אחרי שהמשכיר ממלא וחותם, השוכר מקבל את הקישור במייל. בלי השלב הזה הטופס שומר רק את חתימת המשכיר."
+          },
+          {
+            "question": "האם נספח שנחתם דיגיטלית תקף?",
+            "answer": "<a href=\"https://www.nevo.co.il/law_html/law00/72042.htm\">חוק חתימה אלקטרונית, התשס\"א-2001</a>, אינו פוסל חתימה רק משום שהיא אלקטרונית (סעיף 3(א), בנוסח העדכני ליום 30.09.2026 בנבו, נבדק ב-4 בנובמבר 2026), אבל התוקף והמשקל של מסמך תלויים בנסיבות. Formy שומרת לכל חתימה תיעוד של מי חתם, מתי, ואישור הכוונה לחתום, ואינה מנפיקה חתימה אלקטרונית מאושרת."
+          },
+          {
+            "question": "מה קורה לבטוחות ולערב בתקופת ההארכה?",
+            "answer": "בטופס בוחרים אם כל הבטוחות מהחוזה המקורי ממשיכות לחול או שהן מוחלפות, ומפרטים את השינוי. בשכירות למגורים, בטוחות שעולות לשוכר כסף מוגבלות יחד לנמוך מבין שלושה חודשי שכירות ודמי השכירות לשליש מהתקופה (סעיף 25י(ב) לחוק השכירות והשאילה). לגבי ערב: לפי סעיף 5(ב) לחוק הערבות, העלאה של שכר הדירה בהסכם בין המשכיר לשוכר לא מגדילה את חיובו. אם הערבות צריכה לחול גם על ההארכה, הוסיפו לו שלב חתימה נפרד בסבב."
+          }
+        ],
+        "structure": {
+          "color": "#1d4ed8",
+          "language": "he",
+          "auto_save": false,
+          "layout_rtl": true,
+          "properties": [
+            {
+              "id": "rental-extension-intro",
+              "type": "nf-text",
+              "align": "right",
+              "required": false,
+              "name": "פתיח הנספח",
+              "content": "<h2>נספח הארכת חוזה שכירות</h2><p>נספח לחוזה שכירות קיים. ממלאים את הפרטים שסוכמו להארכה; הסעיפים עצמם מופיעים לפני החתימה.</p>"
+            },
+            {
+              "id": "rental-extension-landlord-name",
+              "type": "text",
+              "width": "1/2",
+              "required": true,
+              "max_char_limit": 200,
+              "name": "שם המשכיר"
+            },
+            {
+              "id": "rental-extension-landlord-id",
+              "type": "text",
+              "width": "1/2",
+              "required": true,
+              "max_char_limit": 20,
+              "name": "ת.ז. / ח\"פ המשכיר",
+              "help": "כפי שמופיע בחוזה המקורי."
+            },
+            {
+              "id": "rental-extension-tenant-name",
+              "type": "text",
+              "width": "1/2",
+              "required": true,
+              "max_char_limit": 200,
+              "name": "שם השוכר"
+            },
+            {
+              "id": "rental-extension-tenant-id",
+              "type": "text",
+              "width": "1/2",
+              "required": true,
+              "max_char_limit": 20,
+              "name": "ת.ז. / ח\"פ השוכר",
+              "help": "כפי שמופיע בחוזה המקורי."
+            },
+            {
+              "id": "rental-extension-tenant-email",
+              "type": "email",
+              "required": true,
+              "name": "אימייל השוכר",
+              "help": "לכתובת הזו נשלח לשוכר קישור אישי לחתימה, אם בעל הטופס הוסיף לסבב החתימות שלב של השוכר שהנמען שלו נלקח מהשדה הזה."
+            },
+            {
+              "id": "rental-extension-property-address",
+              "type": "text",
+              "required": true,
+              "max_char_limit": 250,
+              "name": "כתובת הנכס",
+              "placeholder": "רחוב, מספר, דירה, עיר"
+            },
+            {
+              "id": "rental-extension-original-date",
+              "type": "date",
+              "width": "1/2",
+              "required": true,
+              "with_time": false,
+              "prefill_today": false,
+              "name": "תאריך חתימת החוזה המקורי"
+            },
+            {
+              "id": "rental-extension-current-end",
+              "type": "date",
+              "width": "1/2",
+              "required": true,
+              "with_time": false,
+              "prefill_today": false,
+              "name": "תום תקופת השכירות הנוכחית"
+            },
+            {
+              "id": "rental-extension-start",
+              "type": "date",
+              "width": "1/2",
+              "required": true,
+              "with_time": false,
+              "prefill_today": false,
+              "name": "תחילת תקופת ההארכה"
+            },
+            {
+              "id": "rental-extension-end",
+              "type": "date",
+              "width": "1/2",
+              "required": true,
+              "with_time": false,
+              "prefill_today": false,
+              "name": "סיום תקופת ההארכה"
+            },
+            {
+              "id": "rental-extension-monthly-rent",
+              "type": "number",
+              "width": "1/2",
+              "required": true,
+              "name": "דמי שכירות חודשיים בתקופת ההארכה (₪)"
+            },
+            {
+              "id": "rental-extension-payment-day",
+              "type": "text",
+              "width": "1/2",
+              "required": true,
+              "max_char_limit": 100,
+              "name": "מועד התשלום בכל חודש",
+              "placeholder": "לדוגמה: ה-1 בכל חודש"
+            },
+            {
+              "id": "rental-extension-rent-update",
+              "type": "select",
+              "select": {
+                "options": [
+                  {
+                    "id": "none",
+                    "name": "דמי השכירות לא יעודכנו"
+                  },
+                  {
+                    "id": "index",
+                    "name": "הצמדה למדד שמפורט בשדה הבא"
+                  },
+                  {
+                    "id": "written",
+                    "name": "עדכון רק בהסכמת שני הצדדים ובכתב"
+                  }
+                ]
+              },
+              "required": true,
+              "without_dropdown": true,
+              "name": "עדכון דמי השכירות בתקופת ההארכה"
+            },
+            {
+              "id": "rental-extension-index-name",
+              "type": "text",
+              "required": false,
+              "max_char_limit": 200,
+              "name": "שם המדד להצמדה",
+              "help": "ממלאים רק אם נבחרה הצמדה. לדוגמה: מדד המחירים לצרכן הידוע במועד חתימת הנספח."
+            },
+            {
+              "id": "rental-extension-securities",
+              "type": "select",
+              "select": {
+                "options": [
+                  {
+                    "id": "continue",
+                    "name": "כל הבטוחות מהחוזה המקורי ממשיכות לחול"
+                  },
+                  {
+                    "id": "replace",
+                    "name": "הבטוחות יוחלפו או יעודכנו כמפורט בשדה הבא"
+                  }
+                ]
+              },
+              "required": true,
+              "without_dropdown": true,
+              "name": "הבטוחות בתקופת ההארכה"
+            },
+            {
+              "id": "rental-extension-securities-details",
+              "type": "text",
+              "required": false,
+              "multi_lines": true,
+              "max_char_limit": 1000,
+              "name": "פירוט הבטוחות החדשות",
+              "help": "ממלאים רק אם הבטוחות מוחלפות או מתעדכנות."
+            },
+            {
+              "id": "rental-extension-extra-terms",
+              "type": "text",
+              "required": false,
+              "multi_lines": true,
+              "max_char_limit": 2000,
+              "show_char_limit": true,
+              "name": "תנאים מיוחדים (אופציונלי)",
+              "help": "למשל אופציה להארכה נוספת והמועד להודעה עליה, או תיקון שהמשכיר יבצע עד תאריך מסוים."
+            },
+            {
+              "id": "rental-extension-terms",
+              "type": "nf-text",
+              "align": "right",
+              "required": false,
+              "name": "סעיפי הנספח",
+              "content": "<h3>סעיפי הנספח</h3><ol><li>נספח זה מהווה חלק בלתי נפרד מחוזה השכירות שנחתם בין המשכיר לבין השוכר ששמותיהם מולאו בטופס זה, בנוגע לנכס שכתובתו מולאה בטופס זה (להלן: \"החוזה המקורי\" ו-\"הנכס\" בהתאמה).</li><li>הצדדים מסכימים להאריך את תקופת השכירות בנכס, כך שתחל ותסתיים בתאריכים שמולאו בטופס זה (להלן: \"תקופת ההארכה\").</li><li>דמי השכירות בתקופת ההארכה יעמדו על הסכום החודשי שמולא בטופס זה, וישולמו על ידי השוכר במועד שמולא בו ובאותו אופן תשלום שנקבע בחוזה המקורי. עדכון דמי השכירות בתקופת ההארכה ייעשה לפי המנגנון שנבחר בטופס זה בלבד.</li><li>אם נבחר בטופס זה שהבטוחות ממשיכות לחול: כל הבטוחות שנמסרו על פי החוזה המקורי — לרבות פיקדון, שטר חוב, המחאת ביטחון או ערבות — ימשיכו לחול במלואן גם על תקופת ההארכה, ויוחזרו או ישוחררו בתום תקופת ההארכה בהתאם לתנאי החוזה המקורי. אם נבחר שהבטוחות מוחלפות או מתעדכנות, הן יוחלפו או יעודכנו כמפורט בטופס זה.</li><li>תנאים מיוחדים שמולאו בטופס זה, אם מולאו, הם חלק מנספח זה.</li></ol><p>שני סעיפים נוספים מופיעים בתיבת ההסכמה שלפני החתימה. הנוסח כללי ואינו ייעוץ משפטי. בדקו אותו מול החוזה המקורי לפני החתימה.</p>"
+            },
+            {
+              "id": "rental-extension-closing-terms",
+              "type": "checkbox",
+              "required": true,
+              "name": "למעט השינויים המפורטים בנספח זה, כל יתר סעיפי החוזה המקורי, על נספחיו, נשארים בתוקף ללא שינוי ויחולו גם על תקופת ההארכה. נספח זה ממצה את הסכמות הצדדים בעניין הארכת תקופת השכירות, וכל שינוי בו ייעשה בכתב ובחתימת שני הצדדים.",
+              "help": "כשמוגדר שלב חתימה לשוכר, הסעיף הזה מוצג גם לו בקישור החתימה."
+            },
+            {
+              "id": "rental-extension-sign-date",
+              "type": "date",
+              "required": true,
+              "with_time": false,
+              "prefill_today": true,
+              "name": "תאריך החתימה על הנספח"
+            },
+            {
+              "id": "rental-extension-landlord-signature",
+              "type": "signature",
+              "required": true,
+              "name": "חתימת המשכיר",
+              "help": "המשכיר חותם כאן. השוכר חותם בנפרד, בקישור האישי שנשלח אליו, ולא בשדה הזה."
+            }
+          ],
+          "re_fillable": false,
+          "use_captcha": false,
+          "presentation_style": "classic",
+          "enable_partial_submissions": false,
+          "title": "נספח הארכת חוזה שכירות",
+          "description": "<p>נספח לחוזה שכירות קיים. ממלאים רק את מה שמשתנה בהארכה, קוראים את סעיפי הנספח וחותמים. כל יתר סעיפי החוזה המקורי נשארים בתוקף.</p>",
+          "submit_button_text": "חתימה ושליחת הנספח",
+          "submitted_text": "<p>הנספח נשמר עם הפרטים ועם חתימת המשכיר. אם הוגדר שלב חתימה לשוכר, הוא מקבל עכשיו קישור אישי במייל, והנספח חתום על ידי שני הצדדים רק אחרי שגם השוכר חותם.</p>",
+          "re_fill_button_text": "מילוי נספח חדש"
+        }
+      }
+    },
+    {
+      "slug": "freelance-service-agreement-form-template",
+      "columns": {
+        "name": "הסכם התקשרות למתן שירותים",
+        "short_description": "סכמו מול הלקוח מה ייעשה, מה לא נכלל, מתי ובכמה - לפני תחילת העבודה. הלקוח מאשר, מבקש שינויים או דוחה, וכל התקשרות נשמרת כרשומה נפרדת. זו נקודת פתיחה לעריכה, לא חוזה שנבדק משפטית.",
+        "description": "<h2>הסכם עם עצמאי, לא חוזה העסקה</h2><p>התבנית מיועדת לפרילנסרים, יועצים ובעלי עסקי שירות שמסכמים פרויקט מול לקוח לפני תחילת העבודה. היא מתארת התקשרות עסקית בין שני צדדים עצמאיים: מה ייעשה, מה לא נכלל, מתי ובאילו תנאי תשלום. זהו מסמך אחר מ<a href=\"/templates/employment-agreement-form-template\">הסכם עבודה אישי</a>, שמסדיר יחסי מעסיק ועובד, שכר ותנאים סוציאליים. הוצאת חשבונית או שימוש בתבנית הזו אינה קובעת שמישהו עצמאי; סיווג ההתקשרות נקבע לפי נסיבות העבודה בפועל ולפי הדין, ולא לפי כותרת המסמך.</p><h2>מה להכין לפני המילוי</h2><p>הכינו את שמות שני הצדדים ואת פרטי הקשר שלהם, מספר עוסק או ח.פ. אם יש, ותיאור מדויק של השירותים והתוצרים. חשוב במיוחד לנסח מראש את מה שאינו כלול ואת מה שהלקוח אמור לספק, כי שם נוצרים רוב חילוקי הדעות. הכינו גם תאריך התחלה, יעד סיום ואבני דרך אם נקבעו, את מודל השכר והסכום, את תנאי התשלום ואת ההסדר שבחרתם לגבי זכויות בתוצרים וסודיות.</p><h2>איך מתאימים את ההסכם להתקשרות שלכם</h2><p>העתיקו את התבנית לחשבון, ערכו את הניסוח כך שיתאים לשירות שאתם נותנים ולנוהג בענף שלכם, ומחקו או הוסיפו שדות לפי הצורך. לאחר פרסום שלחו את הקישור ללקוח כדי שיקרא, יגיב ויבחר החלטה מפורשת. כל לקוח וכל פרויקט ממולאים בהגשה נפרדת; אין לערוך הגשה קיימת כדי לתעד התקשרות אחרת. את הנוסח המשפטי המהותי כדאי להעביר לבדיקה של עורך דין המכיר את הענף ואת הדין החל עליכם.</p><h2>דוגמה בדיונית: אותו נותן שירות, שני לקוחות</h2><p>בהתקשרות DEMO-14 סוכם ליווי תוכן לשלושה חודשים בסכום קבוע, תשלום שוטף+30, והלקוח בחר לאשר. בהתקשרות DEMO-27 של אותו נותן שירות סוכמה עבודה לפי שעה עם תקרת שעות חודשית, והלקוח ביקש שינויים בסעיף הזכויות לפני שאישר. שתי הרשומות נשמרות בנפרד ואינן מעידות זו על זו: אישור בפרויקט אחד אינו מחיל את אותם תנאים על השני.</p><h2>מה ההסכם הזה אינו עושה</h2><p>זהו מסמך פתיחה לעריכה ולא ייעוץ משפטי, ואין בו הבטחה לתקפות, לאכיפות או להתאמה לדין במדינה או בענף שלכם. התבנית אינה מחליטה עבורכם מי בעל הזכויות בתוצרים - זו בחירה מפורשת שאתם עושים ורצוי לבדוק אותה מול גורם מקצועי. Formy אינה מפיקה חשבוניות, אינה גובה תשלום, אינה מבצעת גבייה ואינה מדווחת לרשויות. בתבנית הזו השדות הכספיים הם רישום של מה שסוכם, ללא חישוב מע\"מ, ניכוי במקור או המרת מטבע. תאריך יעד הוא כוונה מתואמת ואינו התחייבות אוטומטית או תזכורת.</p><h2>חתימה, אישור ומסלולים</h2><p>ההחלטה של הלקוח בטופס היא שדה בחירה מפורש, ותיבת האישור היא הצהרת קריאה - שתיהן אינן חתימה דיגיטלית. שדה החתימה בתבנית הוא אופציונלי כדי שאפשר יהיה להשתמש בה גם בלי חתימה. שימו לב שהגשות חתומות נמדדות במסלול: נכון לגרסה זו מסלול Free כולל 5 הגשות חתומות בחודש קלנדרי ומסלול Lite כולל 25 לתקופת חיוב חודשית או 300 לתקופה שנתית, והעלאת קבצים בידי ממלאים אינה זמינה ב-Free. בדקו את <a href=\"/pricing\">המסלולים העדכניים</a> לפני שאתם מסתמכים על חתימה. אספו רק פרטים עסקיים הדרושים להתקשרות והגדירו הרשאות גישה ושמירה בהתאם.</p><h2>טפסים לשלבים אחרים בהתקשרות</h2><p>לשלב שלפני ההסכם, כשעדיין מציעים מחיר, ראו <a href=\"/templates/price-quote-form-template\">טופס הצעת מחיר</a>. לפנייה פנימית לגורם המשפטי בארגון לפני חתימה ראו <a href=\"/templates/contract-proposal-submission-form-template\">בקשה לאישור חוזה או הצעה</a>. להעסקת עובד שכיר, שהיא התקשרות מסוג אחר לגמרי, ראו <a href=\"/templates/employment-agreement-form-template\">הסכם עבודה אישי</a>. להתקשרות של עסק עם קבלן משנה חיצוני שעובד אצל הלקוחות של העסק, שבה הקבלן ממלא את פרטיו וחותם, ראו <a href=\"/templates/subcontractor-agreement-form-template\">הסכם קבלן משנה</a>.</p>",
+        "questions": [
+          {
+            "question": "במה ההסכם הזה שונה מהסכם עבודה אישי?",
+            "answer": "הסכם עבודה אישי מסדיר יחסי מעסיק ועובד: שכר, היקף משרה, תנאים סוציאליים והודעה מוקדמת. התבנית הזו מסדירה התקשרות עסקית מול נותן שירות עצמאי סביב פרויקט מוגדר, תוצרים ותנאי תשלום. הוצאת חשבונית אינה קובעת סיווג; הסיווג נגזר מנסיבות העבודה בפועל ומהדין."
+          },
+          {
+            "question": "האם מילוי הטופס יוצר חוזה מחייב או חתימה קבילה?",
+            "answer": "לא באופן אוטומטי. זהו מסמך פתיחה לעריכה, והתוקף תלוי בניסוח, בהסכמות הצדדים ובדין החל. שדה ההחלטה ותיבת האישור אינם חתימה דיגיטלית, ושדה החתימה הוא אופציונלי. לפני הסתמכות על הנוסח כדאי בדיקה של עורך דין."
+          },
+          {
+            "question": "מי בעל הזכויות בתוצרים ומה קורה עם התשלום?",
+            "answer": "התבנית אינה קובעת ברירת מחדל לזכויות: בוחרים הסדר מפורש בשדה הייעודי, ורצוי לאמת אותו מול גורם מקצועי. לגבי כסף, Formy אינה מפיקה חשבונית, אינה גובה תשלום ואינה מבצעת גבייה. בתבנית הזו השדות הכספיים מתעדים את מה שסוכם בלבד, בלי חישוב מע\"מ או ניכוי במקור. אם רוצים שהטופס יציג גם את הסכום כולל מע\"מ, אפשר להוסיף שדה מחושב."
+          }
+        ],
+        "structure": {
+          "color": "#1d4ed8",
+          "language": "he",
+          "auto_save": false,
+          "layout_rtl": true,
+          "properties": [
+            {
+              "id": "freelance-agreement-reference",
+              "type": "text",
+              "required": true,
+              "max_char_limit": 150,
+              "name": "שם הפרויקט או מספר ההסכם",
+              "placeholder": "למשל: DEMO-14 ליווי תוכן",
+              "help": "מזהה קצר שמבדיל בין התקשרויות. פרויקט נוסף ממולא בהגשה נפרדת."
+            },
+            {
+              "id": "freelance-agreement-date",
+              "type": "date",
+              "required": true,
+              "with_time": false,
+              "prefill_today": false,
+              "name": "תאריך עריכת ההסכם"
+            },
+            {
+              "id": "freelance-provider-name",
+              "type": "text",
+              "required": true,
+              "max_char_limit": 150,
+              "name": "שם נותן השירות",
+              "help": "שם העצמאי או שם העסק שנותן את השירות."
+            },
+            {
+              "id": "freelance-provider-business-id",
+              "type": "text",
+              "required": false,
+              "max_char_limit": 30,
+              "name": "מספר עוסק או ח.פ. של נותן השירות",
+              "help": "אם קיים. רישום המספר אינו קובע את סיווג ההתקשרות."
+            },
+            {
+              "id": "freelance-provider-email",
+              "type": "email",
+              "required": true,
+              "name": "אימייל נותן השירות"
+            },
+            {
+              "id": "freelance-provider-phone",
+              "type": "phone_number",
+              "required": false,
+              "name": "טלפון נותן השירות"
+            },
+            {
+              "id": "freelance-client-name",
+              "type": "text",
+              "required": true,
+              "max_char_limit": 150,
+              "name": "שם הלקוח או החברה"
+            },
+            {
+              "id": "freelance-client-contact-name",
+              "type": "text",
+              "required": true,
+              "max_char_limit": 150,
+              "name": "איש הקשר מטעם הלקוח",
+              "help": "מי מטעם הלקוח מוסמך לאשר את ההתקשרות."
+            },
+            {
+              "id": "freelance-client-email",
+              "type": "email",
+              "required": true,
+              "name": "אימייל איש הקשר אצל הלקוח"
+            },
+            {
+              "id": "freelance-services-scope",
+              "type": "text",
+              "required": true,
+              "multi_lines": true,
+              "max_char_limit": 2000,
+              "show_char_limit": true,
+              "name": "השירותים שיינתנו",
+              "help": "תארו את העבודה בפועל: מה נעשה, באיזו תדירות ובאיזה היקף."
+            },
+            {
+              "id": "freelance-deliverables",
+              "type": "text",
+              "required": true,
+              "multi_lines": true,
+              "max_char_limit": 1500,
+              "show_char_limit": true,
+              "name": "התוצרים המוסכמים",
+              "help": "רשמו כל תוצר בשורה נפרדת, כולל פורמט ומספר סבבי תיקון אם סוכמו."
+            },
+            {
+              "id": "freelance-exclusions",
+              "type": "text",
+              "required": true,
+              "multi_lines": true,
+              "max_char_limit": 1500,
+              "show_char_limit": true,
+              "name": "מה אינו כלול בהתקשרות",
+              "help": "פרטו במפורש עבודות שאינן כלולות. אם לדעתכם הכול כלול, כתבו זאת ואל תשאירו ריק."
+            },
+            {
+              "id": "freelance-client-dependencies",
+              "type": "text",
+              "required": false,
+              "multi_lines": true,
+              "max_char_limit": 1000,
+              "name": "מה הלקוח מספק כדי לאפשר את העבודה",
+              "help": "חומרים, גישות, אישורים או איש קשר זמין. עיכוב באלה משפיע על לוח הזמנים."
+            },
+            {
+              "id": "freelance-start-date",
+              "type": "date",
+              "required": true,
+              "with_time": false,
+              "prefill_today": false,
+              "name": "תאריך תחילת העבודה"
+            },
+            {
+              "id": "freelance-target-completion-date",
+              "type": "date",
+              "required": false,
+              "with_time": false,
+              "prefill_today": false,
+              "name": "יעד לסיום",
+              "help": "יעד מתואם ולא התחייבות אוטומטית. התאריך אינו יוצר תזכורת או מעקב."
+            },
+            {
+              "id": "freelance-milestones",
+              "type": "text",
+              "required": false,
+              "multi_lines": true,
+              "max_char_limit": 1000,
+              "name": "אבני דרך",
+              "help": "שלב, תוצר ומועד משוער בכל שורה, אם סוכמו אבני דרך."
+            },
+            {
+              "id": "freelance-fee-model",
+              "type": "select",
+              "select": {
+                "options": [
+                  {
+                    "id": "fixed-project",
+                    "name": "סכום קבוע לפרויקט"
+                  },
+                  {
+                    "id": "hourly",
+                    "name": "תעריף לשעה"
+                  },
+                  {
+                    "id": "monthly-retainer",
+                    "name": "ריטיינר חודשי"
+                  },
+                  {
+                    "id": "per-deliverable",
+                    "name": "תשלום לפי תוצר"
+                  },
+                  {
+                    "id": "other-model",
+                    "name": "אחר - פירוט בהוצאות ובתנאי התשלום"
+                  }
+                ]
+              },
+              "required": true,
+              "without_dropdown": true,
+              "name": "מודל השכר"
+            },
+            {
+              "id": "freelance-fee-amount",
+              "type": "number",
+              "required": true,
+              "min_value": 0,
+              "name": "הסכום המוסכם בשקלים",
+              "help": "הסכום לפי המודל שנבחר, כפי שסוכם. אין כאן חישוב אוטומטי, מע\"מ או המרת מטבע."
+            },
+            {
+              "id": "freelance-fee-basis",
+              "type": "select",
+              "select": {
+                "options": [
+                  {
+                    "id": "before-vat",
+                    "name": "לפני מע\"מ"
+                  },
+                  {
+                    "id": "including-vat",
+                    "name": "כולל מע\"מ"
+                  },
+                  {
+                    "id": "vat-exempt",
+                    "name": "עוסק פטור - ללא מע\"מ"
+                  }
+                ]
+              },
+              "required": true,
+              "without_dropdown": true,
+              "name": "בסיס הסכום"
+            },
+            {
+              "id": "freelance-expenses",
+              "type": "text",
+              "required": false,
+              "multi_lines": true,
+              "max_char_limit": 1000,
+              "name": "הוצאות והחזרים",
+              "help": "נסיעות, רישיונות או רכש בשם הלקוח. ציינו מי נושא בהן ומה טעון אישור מראש."
+            },
+            {
+              "id": "freelance-payment-terms",
+              "type": "select",
+              "select": {
+                "options": [
+                  {
+                    "id": "immediate",
+                    "name": "תשלום מיידי עם החשבונית"
+                  },
+                  {
+                    "id": "net-30",
+                    "name": "שוטף + 30"
+                  },
+                  {
+                    "id": "net-60",
+                    "name": "שוטף + 60"
+                  },
+                  {
+                    "id": "advance-and-balance",
+                    "name": "מקדמה ויתרה בסיום"
+                  },
+                  {
+                    "id": "by-milestone",
+                    "name": "תשלום לפי אבני דרך"
+                  }
+                ]
+              },
+              "required": true,
+              "without_dropdown": true,
+              "name": "תנאי התשלום"
+            },
+            {
+              "id": "freelance-change-process",
+              "type": "text",
+              "required": true,
+              "multi_lines": true,
+              "max_char_limit": 1000,
+              "name": "איך מטפלים בשינוי בהיקף העבודה",
+              "help": "מי מבקש, מי מאשר וכיצד משתנים המחיר והמועד. בקשת שינוי אינה מאושרת מעצם רישומה."
+            },
+            {
+              "id": "freelance-ip-arrangement",
+              "type": "select",
+              "select": {
+                "options": [
+                  {
+                    "id": "transfer-on-payment",
+                    "name": "הזכויות עוברות ללקוח לאחר תשלום מלא"
+                  },
+                  {
+                    "id": "client-license",
+                    "name": "רישיון שימוש ללקוח, הזכויות נשארות אצל נותן השירות"
+                  },
+                  {
+                    "id": "provider-retains",
+                    "name": "הזכויות נשארות אצל נותן השירות"
+                  },
+                  {
+                    "id": "to-be-reviewed",
+                    "name": "טרם סוכם - יועבר לבדיקה משפטית"
+                  }
+                ]
+              },
+              "required": true,
+              "without_dropdown": true,
+              "name": "ההסדר לגבי זכויות בתוצרים"
+            },
+            {
+              "id": "freelance-confidentiality",
+              "type": "select",
+              "select": {
+                "options": [
+                  {
+                    "id": "mutual",
+                    "name": "סודיות הדדית"
+                  },
+                  {
+                    "id": "client-only",
+                    "name": "סודיות כלפי הלקוח בלבד"
+                  },
+                  {
+                    "id": "separate-nda",
+                    "name": "קיים הסכם סודיות נפרד"
+                  },
+                  {
+                    "id": "none-agreed",
+                    "name": "לא סוכמה סודיות"
+                  }
+                ]
+              },
+              "required": true,
+              "without_dropdown": true,
+              "name": "הסדר הסודיות"
+            },
+            {
+              "id": "freelance-termination-notice",
+              "type": "text",
+              "required": false,
+              "max_char_limit": 250,
+              "name": "הודעה מוקדמת לסיום ההתקשרות",
+              "placeholder": "למשל: 14 יום בכתב",
+              "help": "ציינו גם מה קורה לעבודה שבוצעה עד למועד הסיום."
+            },
+            {
+              "id": "freelance-client-decision",
+              "type": "select",
+              "select": {
+                "options": [
+                  {
+                    "id": "approved",
+                    "name": "מאשר את ההסכם כפי שנוסח"
+                  },
+                  {
+                    "id": "changes-requested",
+                    "name": "מבקש שינויים לפני אישור"
+                  },
+                  {
+                    "id": "not-approved",
+                    "name": "לא מאשר בשלב זה"
+                  }
+                ]
+              },
+              "required": true,
+              "without_dropdown": true,
+              "name": "החלטת הלקוח לגבי ההסכם"
+            },
+            {
+              "id": "freelance-client-comments",
+              "type": "text",
+              "required": false,
+              "multi_lines": true,
+              "max_char_limit": 1500,
+              "name": "הערות הלקוח",
+              "help": "סעיפים שדורשים שינוי או הבהרה. חובה למלא כשמבקשים שינויים."
+            },
+            {
+              "id": "freelance-client-review-ack",
+              "type": "checkbox",
+              "required": true,
+              "name": "קראתי את תנאי ההתקשרות והם משקפים את מה שסוכם",
+              "help": "הצהרת קריאה בלבד. אינה חתימה דיגיטלית ואינה אישור שההסכם נבדק משפטית."
+            },
+            {
+              "id": "freelance-client-signature",
+              "type": "signature",
+              "required": false,
+              "name": "חתימת הלקוח",
+              "help": "אופציונלי. הגשה חתומה נספרת במכסת ההגשות החתומות של המסלול."
+            },
+            {
+              "id": "freelance-signature-date",
+              "type": "date",
+              "required": false,
+              "with_time": false,
+              "prefill_today": false,
+              "name": "תאריך החתימה או האישור"
+            }
+          ],
+          "re_fillable": true,
+          "use_captcha": false,
+          "presentation_style": "classic",
+          "enable_partial_submissions": false,
+          "title": "הסכם התקשרות למתן שירותים",
+          "description": "<p>ממלאים לכל לקוח ולכל פרויקט בנפרד, לפני תחילת העבודה. פרטו גם את מה שאינו כלול. זהו מסמך פתיחה לעריכה ואינו ייעוץ משפטי או אישור אכיפות.</p>",
+          "submit_button_text": "שמירת ההסכם ושליחת ההחלטה",
+          "submitted_text": "<p>ההתקשרות נשמרה עם ההחלטה שנבחרה. שמירה אינה חתימה, אינה תשלום ואינה אישור משפטי שההסכם תקף. המשך התיאום, בדיקת הנוסח והחיוב מתבצעים בנפרד.</p>",
+          "re_fill_button_text": "הסכם להתקשרות נוספת"
+        }
+      }
+    },
+    {
+      "slug": "appointment-request-form-template",
+      "columns": {
+        "name": "Appointment Request Form Template",
+        "short_description": "Effortlessly schedule appointments with our user-friendly Appointment Request Form.",
+        "description": "<h2>Appointment Request Form</h2><p>This form template allows users to request appointments.</p><h2>Why and when to use this form</h2><p>Use this form when you want to allow users to easily schedule appointments with your organization. It can be used for various purposes such as booking consultations, meetings, or services.</p><h2>Target audience and benefits</h2><p>This form is suitable for businesses, organizations, or professionals who provide appointment-based services. By using this form, you can streamline the appointment booking process, save time, and improve overall customer satisfaction.</p><h2>Formy - The best tool to build this form</h2><p>Formy is the perfect tool for building this appointment request form. With Formy, you can easily duplicate this template in just a few seconds, saving you time and effort. Additionally, Formy offers seamless integration with other tools through our webhook integration, allowing you to automate workflows and enhance productivity.</p>",
+        "questions": [
+          {
+            "answer": "כדאי להשתמש בו כאשר לקוחות, מטופלים, מועמדים או ספקים צריכים לבקש מועד לפגישה, ייעוץ, שירות או שיחה. הטופס מתאים לעסקים וארגונים בישראל שרוצים לצמצם שיחות תיאום ולאסוף מראש את פרטי הבקשה.",
+            "question": "מתי כדאי להשתמש בטופס בקשת פגישה?"
+          },
+          {
+            "answer": "הטופס מאפשר לקבל מראש שם, פרטי קשר, סוג הפגישה, מועד מועדף והערות חשובות. כך הצוות יכול לחזור עם אפשרויות רלוונטיות יותר, לצמצם הלוך ושוב ולתת חוויית שירות מסודרת.",
+            "question": "למה טופס בקשת פגישה משפר את תהליך התיאום?"
+          },
+          {
+            "answer": "התבנית מתאימה לקליניקות, יועצים, משרדי שירות, מוסדות חינוך, חברות B2B, צוותי מכירות וכל מי שמנהל פגישות לפי תיאום מראש. היא טובה במיוחד כאשר רוצים לאפשר בקשה נוחה מהמובייל.",
+            "question": "למי התבנית הזו מתאימה במיוחד?"
+          },
+          {
+            "answer": "כדאי לכלול שם מלא, אימייל, טלפון, סוג השירות או הפגישה, תאריך ושעה מועדפים, מיקום או העדפת אונליין, ושדה פתוח להסבר קצר. המידע הזה עוזר לתעדף ולתאם פגישה שמתאימה לשני הצדדים.",
+            "question": "אילו פרטים כדאי לכלול בבקשת פגישה?"
+          },
+          {
+            "answer": "Formy מאפשרת להקים טופס פגישה בעברית, להתאים את השדות לתהליך השירות שלכם ולשתף קישור באתר, במייל או בוואטסאפ. כך אפשר לקבל בקשות מסודרות ולחסוך זמן תיאום בלי פיתוח מורכב.",
+            "question": "למה כדאי לבנות טופס בקשת פגישה ב-Formy?"
+          }
+        ],
+        "structure": {
+          "color": "#64748b",
+          "title": "Appointment Request Form",
+          "properties": [
+            {
+              "id": "de263b67-66d0-47ff-a8f5-028a173ca04e",
+              "name": "Title",
+              "type": "nf-text",
+              "align": "left",
+              "content": "<h1>Appointment Request Form</h1>"
+            },
+            {
+              "id": "52eba225-4e0d-4070-97c2-58c012c608b9",
+              "help": null,
+              "name": "Full Name",
+              "type": "text",
+              "hidden": false,
+              "required": true,
+              "placeholder": "John Doe"
+            },
+            {
+              "id": "6dab6298-ee51-457b-b4f0-7de7df97e386",
+              "help": "We will contact you at this email address.",
+              "name": "Email",
+              "type": "email",
+              "hidden": false,
+              "required": true,
+              "placeholder": "john@example.com"
+            },
+            {
+              "id": "d9367bcd-e589-487e-b858-1c1fd61446cd",
+              "help": "Please provide your phone number.",
+              "name": "Phone Number",
+              "type": "phone_number",
+              "hidden": false,
+              "required": true,
+              "placeholder": "123-456-7890"
+            },
+            {
+              "id": "514edb5f-0b0c-4508-a954-04b80e8354d8",
+              "help": null,
+              "name": "Date and Time",
+              "type": "date",
+              "hidden": false,
+              "required": true,
+              "placeholder": null
+            },
+            {
+              "id": "61ce55cc-bd70-482d-ba33-c07efe91a854",
+              "help": null,
+              "name": "Reason for Appointment",
+              "type": "text",
+              "hidden": false,
+              "required": true,
+              "placeholder": null
+            },
+            {
+              "id": "fa845fb6-5772-4b90-ae30-559521621b35",
+              "help": null,
+              "name": "Additional Comments",
+              "type": "text",
+              "hidden": false,
+              "required": false,
+              "multi_lines": true,
+              "placeholder": null,
+              "max_char_limit": "2000"
+            }
+          ],
+          "description": "<p>Please fill out the form below to request an appointment.</p>",
+          "re_fillable": false,
+          "use_captcha": false,
+          "redirect_url": null,
+          "submitted_text": "<p>Thank you for requesting an appointment. We will get back to you shortly.</p>",
+          "uppercase_labels": false,
+          "submit_button_text": "Submit"
+        }
+      }
+    },
+    {
+      "slug": "graduation-rsvp-guest-registration-template",
+      "columns": {
+        "name": "Graduation RSVP & Guest Registration Template",
+        "short_description": "Effortlessly RSVP and register guests for your graduation ceremony with this user-friendly form template.",
+        "description": "<h2>Graduation Ceremony RSVP and Guest Registration Form</h2><p>This form template is designed for managing the RSVP and guest registration process for a Graduation Ceremony. It allows event organizers to collect necessary information from the attendees and their guests in a structured manner.</p><h2>Why and When to Use this Form</h2><p>The Graduation Ceremony RSVP and Guest Registration Form is ideal for educational institutions, such as universities, colleges, and high schools, organizing graduation ceremonies. It helps streamline the RSVP process and provides a convenient way to collect information about the attendees and the number of guests they plan to bring.</p><h2>Target Audience and Benefits</h2><p>This form is targeted towards graduation ceremony organizers who want to efficiently manage the attendance and guest count for their event. By using this form, they can easily keep track of the number of attendees and ensure sufficient seating, catering, and other arrangements are made accordingly. It also helps in planning and logistics, ensuring a smooth and memorable graduation ceremony for everyone involved.</p><h2>Why Choose Formy</h2><p>Formy is the perfect tool for building this Graduation Ceremony RSVP and Guest Registration Form. With Formy, users can duplicate this template in just a few seconds, making it easy and convenient to get started. Additionally, Formy offers seamless integration with various other tools through our webhook integration, allowing users to automate their workflow and enhance their data management process.</p>",
+        "questions": [
+          {
+            "answer": "כדאי להשתמש בו כאשר מארגנים טקס סיום, אירוע בוגרים, חלוקת תעודות או ערב הוקרה וצריך לדעת מי מגיע וכמה אורחים מצטרפים. הטופס עוזר לתכנן מקומות ישיבה, כיבוד, אבטחה ותקשורת עם המשתתפים.",
+            "question": "מתי כדאי להשתמש בטופס RSVP לטקס סיום?"
+          },
+          {
+            "answer": "אישורי הגעה מראש מאפשרים להבין את כמות המשתתפים, להתכונן לוגיסטית ולמנוע עומס ביום האירוע. עבור מוסדות חינוך בישראל, זה חשוב במיוחד כשיש משפחות, אורחים, מגבלות מקום והתאמות נגישות.",
+            "question": "למה חשוב לאסוף אישורי הגעה מראש?"
+          },
+          {
+            "answer": "התבנית מתאימה לאוניברסיטאות, מכללות, בתי ספר, קורסים מקצועיים, תוכניות הכשרה ומארגני טקסים שרוצים לנהל הרשמה לאירוע סיום. היא שימושית במיוחד כאשר לכל בוגר יש מספר אורחים מוגבל.",
+            "question": "למי התבנית הזו מתאימה?"
+          },
+          {
+            "answer": "כדאי לאסוף שם בוגר, תוכנית או מחזור, אימייל, טלפון, מספר אורחים, בקשות נגישות, העדפות תזונה ואישור השתתפות. כך צוות האירוע מקבל תמונה ברורה ונמנע מהשלמות מידע ברגע האחרון.",
+            "question": "אילו פרטים כדאי לאסוף בטופס הרשמה לטקס סיום?"
+          },
+          {
+            "answer": "Formy מאפשרת להקים טופס RSVP, לשתף קישור עם בוגרים ומשפחות, ולרכז את כל ההרשמות במקום אחד. כך קל יותר לתכנן טקס מסודר ולתת למשתתפים חוויית הרשמה פשוטה וברורה.",
+            "question": "למה כדאי ליצור את הטופס ב-Formy?"
+          }
+        ],
+        "structure": {
+          "color": "#64748b",
+          "title": "Graduation Ceremony RSVP and Guest Registration Form",
+          "layout_rtl": false,
+          "properties": [
+            {
+              "id": "4fdc09ca-71c2-46ba-ab18-14a67583b5c7",
+              "name": "Title",
+              "type": "nf-text",
+              "align": "left",
+              "content": "<h1>Graduation Ceremony RSVP and Guest Registration Form</h1>"
+            },
+            {
+              "id": "2127b543-3f13-452a-8e45-f6aad4726b42",
+              "help": null,
+              "name": "Full Name",
+              "type": "text",
+              "hidden": false,
+              "required": true,
+              "placeholder": "John Doe"
+            },
+            {
+              "id": "b1c70d55-50ed-4266-b873-7b631be50a24",
+              "help": null,
+              "name": "Email",
+              "type": "email",
+              "hidden": false,
+              "required": true,
+              "placeholder": "john.doe@example.com"
+            },
+            {
+              "id": "3f986400-684c-4e08-8c39-7327437898f7",
+              "help": null,
+              "name": "Phone Number",
+              "type": "phone_number",
+              "hidden": false,
+              "required": true,
+              "placeholder": "123-456-7890"
+            },
+            {
+              "id": "9b828182-4f9d-457b-b6ce-7b7d0366123d",
+              "help": null,
+              "name": "Number of Guests",
+              "type": "number",
+              "hidden": false,
+              "required": true,
+              "placeholder": "0"
+            },
+            {
+              "id": "1a7fc5ab-6287-4678-9b55-7edb036710d7",
+              "help": null,
+              "name": "Meal Preference",
+              "type": "select",
+              "hidden": false,
+              "select": {
+                "options": [
+                  {
+                    "name": "Vegetarian",
+                    "value": "vegetarian"
+                  },
+                  {
+                    "name": "Vegan",
+                    "value": "vegan"
+                  },
+                  {
+                    "name": "Gluten-free",
+                    "value": "gluten_free"
+                  },
+                  {
+                    "name": "No preference",
+                    "value": "no_preference"
+                  }
+                ]
+              },
+              "required": true,
+              "placeholder": null,
+              "without_dropdown": true
+            },
+            {
+              "id": "8d840810-5014-413f-8a67-5f42479ce3fa",
+              "help": null,
+              "name": "Special Requests",
+              "type": "text",
+              "hidden": false,
+              "required": false,
+              "multi_lines": true,
+              "placeholder": null
+            },
+            {
+              "id": "b421a586-df77-48bd-b90f-ecf34a3e5c88",
+              "name": "Page Break",
+              "type": "nf-page-break",
+              "next_btn_text": "Next",
+              "previous_btn_text": "Previous"
+            },
+            {
+              "id": "c4dd599b-16ca-48a0-be4e-7004bf1c8687",
+              "help": null,
+              "name": "Guest 1 Full Name",
+              "type": "text",
+              "hidden": false,
+              "required": true,
+              "placeholder": "Jane Doe"
+            },
+            {
+              "id": "c2746467-68c0-4d90-aa76-90ad74985a05",
+              "help": null,
+              "name": "Guest 1 Relationship",
+              "type": "text",
+              "hidden": false,
+              "required": true,
+              "placeholder": "Spouse"
+            },
+            {
+              "id": "8d814366-22f0-4776-bd6a-5939ab9d690a",
+              "help": null,
+              "name": "Guest 2 Full Name",
+              "type": "text",
+              "hidden": false,
+              "required": false,
+              "placeholder": "John Smith"
+            },
+            {
+              "id": "870b3608-a946-41c1-86bf-b9ad5b55cfac",
+              "help": null,
+              "name": "Guest 2 Relationship",
+              "type": "text",
+              "hidden": false,
+              "required": false,
+              "placeholder": "Friend"
+            },
+            {
+              "id": "a3f46adb-b2d8-4695-8437-62687d31f5e2",
+              "help": null,
+              "name": "Guest 3 Full Name",
+              "type": "text",
+              "hidden": false,
+              "required": false,
+              "placeholder": "Mary Johnson"
+            },
+            {
+              "id": "70cd7825-db72-4ec5-a749-3743dd825b0c",
+              "help": null,
+              "name": "Guest 3 Relationship",
+              "type": "text",
+              "hidden": false,
+              "required": false,
+              "placeholder": "Parent"
+            },
+            {
+              "id": "3d6b6601-b8c0-4bcf-a0b0-36e0d8f2497c",
+              "help": null,
+              "name": "Guest 4 Full Name",
+              "type": "text",
+              "hidden": false,
+              "required": false,
+              "placeholder": "Michael Brown"
+            },
+            {
+              "id": "00c9cf47-7210-4feb-8c71-5a0f035a5afb",
+              "help": null,
+              "name": "Guest 4 Relationship",
+              "type": "text",
+              "hidden": false,
+              "required": false,
+              "placeholder": "Sibling"
+            },
+            {
+              "id": "304efcf9-c5a0-49d9-bfd2-3d5c5d361240",
+              "help": null,
+              "name": "Guest 5 Full Name",
+              "type": "text",
+              "hidden": false,
+              "required": false,
+              "placeholder": "Lisa Davis"
+            },
+            {
+              "id": "0351ef72-8e7c-4751-8606-d3c84f7db840",
+              "help": null,
+              "name": "Guest 5 Relationship",
+              "type": "text",
+              "hidden": false,
+              "required": false,
+              "placeholder": "Friend"
+            }
+          ],
+          "description": "<p>Please RSVP and register your guests for the Graduation Ceremony.</p>",
+          "re_fillable": false,
+          "use_captcha": false,
+          "redirect_url": null,
+          "submitted_text": "<p>Thank you for your RSVP. We look forward to celebrating with you!</p>",
+          "uppercase_labels": false,
+          "submit_button_text": "Submit",
+          "re_fill_button_text": "Fill Again"
+        }
+      }
+    },
+    {
+      "slug": "gym-health-declaration-form-template",
+      "columns": {
+        "name": "Gym Member Health Declaration Form Template",
+        "short_description": "A digital health declaration for gym and studio members: PAR-Q health screening, emergency contact, medical clearance and a digital signature in one Hebrew-first form.",
+        "description": "<h2>Gym Member Health Declaration Form</h2><p>This template turns the paper health declaration into a clean digital form that every member fills in from their phone before the first workout.</p><h2>Why and when to use this form</h2><p>Use this form to onboard new gym, studio and personal-training clients, collect a signed health declaration before the first session, and keep an organized, searchable record.</p><h2>Target audience and benefits</h2><p>Suitable for gyms, fitness chains, pilates and yoga studios, personal trainers, sports clubs and wellness centers that want a safe, consistent onboarding process.</p><h2>Formy - The best tool to build this form</h2><p>With Formy you can duplicate this template in seconds, add a digital signature field, generate a signed PDF per member, and connect each declaration to your workflow.</p>",
+        "questions": [],
+        "structure": {
+          "color": "#64748b",
+          "title": "Gym Member Health Declaration",
+          "properties": [
+            {
+              "id": "gym-hd-00-title",
+              "name": "Title",
+              "type": "nf-text",
+              "align": "left",
+              "content": "<h1>Gym Member Health Declaration</h1>"
+            },
+            {
+              "id": "gym-hd-19-privacy-notice",
+              "name": "Privacy Notice",
+              "type": "nf-text",
+              "align": "left",
+              "content": "<p><strong>Who collects the data:</strong> [gym name], [phone and email]. <strong>Why:</strong> the Israeli Fitness Institutes Law requires a gym to receive a signed health declaration before accepting a member, and a medical certificate from anyone who answered yes to a question. <strong>Must you provide it?</strong> It is up to you, but without a signed declaration the gym cannot accept you for training. <strong>Who sees it:</strong> [who at the gym]. <strong>Who else receives it:</strong> [no one, or who and why]. <strong>How long it is kept:</strong> [period, at least two years from signing]. You may see the data and ask us to correct it.</p>"
+            },
+            {
+              "id": "gym-hd-01-full-name",
+              "help": null,
+              "name": "Full Name",
+              "type": "text",
+              "hidden": false,
+              "required": true,
+              "placeholder": "John Doe"
+            },
+            {
+              "id": "gym-hd-02-id-number",
+              "help": "Used to identify the member on the club card.",
+              "name": "ID Number",
+              "type": "text",
+              "hidden": false,
+              "required": true,
+              "placeholder": "012345678"
+            },
+            {
+              "id": "gym-hd-03-dob",
+              "help": null,
+              "name": "Date of Birth",
+              "type": "date",
+              "hidden": false,
+              "required": true,
+              "placeholder": null
+            },
+            {
+              "id": "gym-hd-04-phone",
+              "help": null,
+              "name": "Phone Number",
+              "type": "phone_number",
+              "hidden": false,
+              "required": true,
+              "placeholder": "123-456-7890"
+            },
+            {
+              "id": "gym-hd-05-email",
+              "help": "Optional. If the gym sends copies, the copy goes to this address.",
+              "name": "Email",
+              "type": "email",
+              "hidden": false,
+              "required": false,
+              "placeholder": "john@example.com"
+            },
+            {
+              "id": "gym-hd-06-emergency-name",
+              "help": null,
+              "name": "Emergency Contact Name",
+              "type": "text",
+              "hidden": false,
+              "required": true,
+              "placeholder": "Full name of a relative or friend"
+            },
+            {
+              "id": "gym-hd-07-emergency-phone",
+              "help": "A number we can call in a medical emergency during the workout.",
+              "name": "Emergency Contact Phone",
+              "type": "phone_number",
+              "hidden": false,
+              "required": true,
+              "placeholder": "123-456-7890"
+            },
+            {
+              "id": "gym-hd-24-first-time",
+              "help": "A gym gives a new member an instructor's guidance before the first workout (section 4A of the Fitness Institutes Law).",
+              "name": "This is my first time training at a gym",
+              "type": "checkbox",
+              "hidden": false,
+              "required": false
+            },
+            {
+              "id": "gym-hd-08-screening",
+              "name": "Health Screening",
+              "type": "nf-text",
+              "align": "left",
+              "content": "<h2>Health Screening (PAR-Q)</h2><p>Mark every statement that is true for you.</p>"
+            },
+            {
+              "id": "gym-hd-09-conditions",
+              "help": "Mark every statement that is true for you. If you mark any condition, bring a doctor's certificate before your first workout.",
+              "name": "Health Conditions",
+              "type": "multi_select",
+              "hidden": false,
+              "required": true,
+              "multi_select": {
+                "options": [
+                  {
+                    "id": "gym-hd-09-opt-1",
+                    "name": "A doctor told me I have a heart condition"
+                  },
+                  {
+                    "id": "gym-hd-09-opt-2",
+                    "name": "I feel chest pain during physical activity"
+                  },
+                  {
+                    "id": "gym-hd-09-opt-3",
+                    "name": "I lose balance due to dizziness or lose consciousness"
+                  },
+                  {
+                    "id": "gym-hd-09-opt-4",
+                    "name": "I have a bone or joint problem that could worsen with exercise"
+                  },
+                  {
+                    "id": "gym-hd-09-opt-5",
+                    "name": "I take blood pressure or heart medication"
+                  },
+                  {
+                    "id": "gym-hd-09-opt-6",
+                    "name": "I am pregnant or recently gave birth"
+                  },
+                  {
+                    "id": "gym-hd-09-opt-7",
+                    "name": "A doctor advised me to exercise only under supervision"
+                  },
+                  {
+                    "id": "gym-hd-09-opt-8",
+                    "name": "None of the statements apply to me"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "gym-hd-10-details",
+              "help": null,
+              "name": "Details of Marked Conditions",
+              "type": "text",
+              "hidden": false,
+              "required": false,
+              "multi_lines": true,
+              "placeholder": null,
+              "max_char_limit": "2000"
+            },
+            {
+              "id": "gym-hd-11-medications",
+              "help": null,
+              "name": "Current Medications",
+              "type": "text",
+              "hidden": false,
+              "required": false,
+              "multi_lines": true,
+              "placeholder": null,
+              "max_char_limit": "2000"
+            },
+            {
+              "id": "gym-hd-12-clearance-checkbox",
+              "help": null,
+              "name": "I have a medical certificate from a doctor",
+              "type": "checkbox",
+              "hidden": false,
+              "required": false
+            },
+            {
+              "id": "gym-hd-13-clearance-file",
+              "help": "At a gym, anyone who answered yes to a question brings a doctor's certificate, issued within the last three months, that training poses no risk. You can attach it here.",
+              "name": "Medical Certificate Attachment",
+              "type": "files",
+              "hidden": false,
+              "required": false
+            },
+            {
+              "id": "gym-hd-14-declaration",
+              "name": "Declaration",
+              "type": "nf-text",
+              "align": "left",
+              "content": "<h2>Declaration</h2><p>I declare that the details I provided are true and complete, and that I will tell the gym about any change in my health. I know that two years after signing I will be asked for a new health declaration.</p>"
+            },
+            {
+              "id": "gym-hd-15-confirm",
+              "help": null,
+              "name": "I confirm this declaration is accurate and complete",
+              "type": "checkbox",
+              "hidden": false,
+              "required": true
+            },
+            {
+              "id": "gym-hd-17-signature",
+              "help": null,
+              "name": "Member's Signature",
+              "type": "signature",
+              "hidden": false,
+              "required": true
+            },
+            {
+              "id": "gym-hd-18-date",
+              "help": null,
+              "name": "Date",
+              "type": "date",
+              "hidden": false,
+              "required": true,
+              "placeholder": null
+            },
+            {
+              "id": "gym-hd-20-minor",
+              "help": "Mark if the member is a minor. The parent's consent and signature will open.",
+              "name": "The member is under 18",
+              "type": "checkbox",
+              "hidden": false,
+              "required": false
+            },
+            {
+              "id": "gym-hd-16-guardian",
+              "help": "The parent who gives the consent and signs it.",
+              "name": "Parent or Guardian Name",
+              "type": "text",
+              "hidden": true,
+              "required": false,
+              "placeholder": "Full name of the parent",
+              "logic": {
+                "conditions": {
+                  "operatorIdentifier": "and",
+                  "children": [
+                    {
+                      "identifier": "gym-hd-20-minor",
+                      "value": {
+                        "operator": "is_checked",
+                        "property_meta": {
+                          "id": "gym-hd-20-minor",
+                          "type": "checkbox"
+                        }
+                      }
+                    }
+                  ]
+                },
+                "actions": [
+                  "show-block",
+                  "require-answer"
+                ]
+              }
+            },
+            {
+              "id": "gym-hd-21-parent-consent",
+              "name": "Parent's Written Consent",
+              "type": "nf-text",
+              "align": "left",
+              "content": "<h2>Parent's written consent</h2><p>I, the undersigned parent, agree that the member named in this form may train at the gym in any type of training, or in the types listed below.</p>",
+              "hidden": true,
+              "logic": {
+                "conditions": {
+                  "operatorIdentifier": "and",
+                  "children": [
+                    {
+                      "identifier": "gym-hd-20-minor",
+                      "value": {
+                        "operator": "is_checked",
+                        "property_meta": {
+                          "id": "gym-hd-20-minor",
+                          "type": "checkbox"
+                        }
+                      }
+                    }
+                  ]
+                },
+                "actions": [
+                  "show-block"
+                ]
+              }
+            },
+            {
+              "id": "gym-hd-22-training-types",
+              "help": "Leave empty if the consent covers any type of training.",
+              "name": "Types of Training the Consent Covers",
+              "type": "text",
+              "hidden": true,
+              "required": false,
+              "placeholder": null,
+              "logic": {
+                "conditions": {
+                  "operatorIdentifier": "and",
+                  "children": [
+                    {
+                      "identifier": "gym-hd-20-minor",
+                      "value": {
+                        "operator": "is_checked",
+                        "property_meta": {
+                          "id": "gym-hd-20-minor",
+                          "type": "checkbox"
+                        }
+                      }
+                    }
+                  ]
+                },
+                "actions": [
+                  "show-block"
+                ]
+              }
+            },
+            {
+              "id": "gym-hd-23-parent-signature",
+              "help": null,
+              "name": "Parent's Signature",
+              "type": "signature",
+              "hidden": true,
+              "required": false,
+              "logic": {
+                "conditions": {
+                  "operatorIdentifier": "and",
+                  "children": [
+                    {
+                      "identifier": "gym-hd-20-minor",
+                      "value": {
+                        "operator": "is_checked",
+                        "property_meta": {
+                          "id": "gym-hd-20-minor",
+                          "type": "checkbox"
+                        }
+                      }
+                    }
+                  ]
+                },
+                "actions": [
+                  "show-block",
+                  "require-answer"
+                ]
+              }
+            }
+          ],
+          "description": "<p>Please fill out this health declaration before your first workout.</p>",
+          "re_fillable": false,
+          "use_captcha": false,
+          "redirect_url": null,
+          "submitted_text": "<p>Thank you, your health declaration has been submitted.</p>",
+          "uppercase_labels": false,
+          "submit_button_text": "Submit"
+        }
+      }
+    },
+    {
+      "slug": "mortgage-pre-approval-application-template",
+      "columns": {
+        "name": "Mortgage Pre-Approval Application Template",
+        "short_description": "Collect borrower details, property goals, income ranges, existing debts, and timeline preferences with a structured mortgage pre-approval form.",
+        "description": "<p>The Mortgage Pre-Approval Application template helps lenders, mortgage advisors, and real estate teams collect the core details needed for an initial affordability review before a full application begins. Instead of starting every conversation from scratch, this form gathers borrower contact details, purchase goals, employment status, income ranges, existing obligations, and buying timeline in one organized flow.</p><h2>When to Use This Template</h2><p>Use this form when a lead wants to check readiness for a home purchase, compare financing options, or move toward a pre-approval decision with clearer numbers. It is especially useful on landing pages, advisory websites, and internal intake flows where collecting complete and comparable information upfront reduces back-and-forth and improves follow-up quality.</p><h2>Who This Template Is For</h2><p>This template is suitable for mortgage brokers, banks, lending teams, financial advisors, real estate agencies, and in-house sales teams that qualify borrowers before a deeper consultation. It can also support operational teams that want a more consistent intake process for mortgage-related inquiries.</p><h2>What Information to Collect</h2><p>A strong mortgage pre-approval form usually includes contact details, mortgage purpose, property type, estimated price, available down payment, household income, monthly debt obligations, and a target purchase timeline. Collecting these details early helps teams prioritize serious buyers, prepare more relevant conversations, and spot missing information before the next step.</p><h2>Why Build This Form in Formy</h2><p>Formy makes it easy to launch a polished mortgage intake form with clear structure, strong branding, full support, and flexible field customization. You can adapt the wording, add validation, connect submissions to internal workflows, and publish a more trustworthy experience that encourages prospects to complete the form instead of dropping off halfway.</p>",
+        "questions": [
+          {
+            "answer": "כדאי להשתמש בו כאשר יועץ משכנתאות, בנק או גורם מימון רוצים לאסוף פרטים ראשוניים כדי להבין אם הלקוח מוכן לשלב הבא בתהליך רכישת דירה או מיחזור משכנתא.",
+            "question": "מתי כדאי להשתמש בטופס בקשה לאישור עקרוני למשכנתא?"
+          },
+          {
+            "answer": "כדאי לאסוף פרטי קשר, מטרת המשכנתא, טווח מחיר נכס, הון עצמי, הכנסות משק בית, התחייבויות חודשיות, סטטוס תעסוקתי ולוח זמנים לרכישה. כך אפשר להבין התאמה ראשונית לפני שיחת ייעוץ מעמיקה.",
+            "question": "אילו פרטים חשוב לאסוף בשלב הראשון?"
+          },
+          {
+            "answer": "התבנית מתאימה ליועצי משכנתאות, בנקים, חברות מימון, מתווכים וצוותי מכירות נדל״ן שרוצים לקבל פניות איכותיות יותר. היא שימושית במיוחד כאשר רוצים לסנן פניות ולהיערך לשיחה עם תמונה פיננסית בסיסית.",
+            "question": "למי התבנית הזו מתאימה בישראל?"
+          },
+          {
+            "answer": "הטופס מפחית מידע חסר, מציף מוקדם יכולת החזר והון עצמי, ועוזר להבין מי קרוב לפעולה ומי צריך הכוונה ראשונית. כך הצוות יכול לתעדף שיחות ולתת מענה מדויק יותר לכל פונה.",
+            "question": "איך הטופס משפר את איכות הלידים?"
+          },
+          {
+            "answer": "Formy מאפשרת להקים טופס משכנתא בעברית, להתאים שדות לתהליך הייעוץ שלכם ולרכז פניות במקום אחד. כך אפשר לעלות לאוויר מהר עם חוויית מילוי מקצועית שמתאימה לקהל ישראלי במובייל ובדסקטופ.",
+            "question": "למה כדאי לפרסם את הטופס ב-Formy?"
+          },
+          {
+            "answer": "כן. אפשר לשנות שדות, ניסוחים, שאלות ואישורים לפי תהליך הייעוץ, סוג הלקוח, מדיניות הסינון וקול המותג שלכם. לפני שימוש תפעולי חשוב לוודא שהטופס מתאים להנחיות המקצועיות והרגולטוריות הרלוונטיות.",
+            "question": "האם אפשר להתאים את התבנית לתהליך ייעוץ מסוים?"
+          }
+        ],
+        "structure": {
+          "color": "#2563eb",
+          "title": "Mortgage Pre-Approval Application",
+          "description": "<p>Complete the form to share your home-buying goals and key financial details before a lender follow-up.</p>",
+          "layout_rtl": true,
+          "properties": [
+            {
+              "id": "mortgage-pre-approval-intro",
+              "name": "Form Introduction",
+              "type": "nf-text",
+              "align": "left",
+              "width": "full",
+              "hidden": false,
+              "content": "<h1>Mortgage Pre-Approval Application</h1><p>Fill out the details below so we can understand your financing goals, affordability range, and next-step timeline.</p>",
+              "required": false,
+              "placeholder": ""
+            },
+            {
+              "id": "mortgage-pre-approval-full-name",
+              "help": "",
+              "name": "Full Name",
+              "type": "text",
+              "width": "1/2",
+              "hidden": false,
+              "required": true,
+              "multi_lines": false,
+              "placeholder": "John Doe",
+              "generates_uuid": false,
+              "max_char_limit": 250,
+              "hide_field_name": false,
+              "show_char_limit": false
+            },
+            {
+              "id": "mortgage-pre-approval-email",
+              "help": "",
+              "name": "Email Address",
+              "type": "email",
+              "width": "1/2",
+              "hidden": false,
+              "required": true,
+              "placeholder": "noa@example.com",
+              "max_char_limit": 320
+            },
+            {
+              "id": "mortgage-pre-approval-phone",
+              "help": "",
+              "name": "Phone Number",
+              "type": "phone_number",
+              "width": "1/2",
+              "hidden": false,
+              "required": true,
+              "placeholder": "123-456-7890"
+            },
+            {
+              "id": "mortgage-pre-approval-employment-status",
+              "help": "Select the main employment status for the household applying for financing.",
+              "name": "Employment Status",
+              "type": "select",
+              "width": "1/2",
+              "hidden": false,
+              "select": {
+                "options": [
+                  {
+                    "name": "Salaried",
+                    "value": "salaried"
+                  },
+                  {
+                    "name": "Self-Employed",
+                    "value": "self_employed"
+                  },
+                  {
+                    "name": "Mixed Income",
+                    "value": "mixed_income"
+                  },
+                  {
+                    "name": "Retired",
+                    "value": "retired"
+                  },
+                  {
+                    "name": "Other",
+                    "value": "other"
+                  }
+                ]
+              },
+              "required": true,
+              "placeholder": null,
+              "without_dropdown": false
+            },
+            {
+              "id": "mortgage-pre-approval-purpose",
+              "help": "Choose the main reason you are looking for mortgage pre-approval.",
+              "name": "Mortgage Purpose",
+              "type": "select",
+              "width": "1/2",
+              "hidden": false,
+              "select": {
+                "options": [
+                  {
+                    "name": "First Home Purchase",
+                    "value": "first_home"
+                  },
+                  {
+                    "name": "Home Upgrade",
+                    "value": "home_upgrade"
+                  },
+                  {
+                    "name": "Investment Property",
+                    "value": "investment_property"
+                  },
+                  {
+                    "name": "Refinance",
+                    "value": "refinance"
+                  },
+                  {
+                    "name": "Other",
+                    "value": "other"
+                  }
+                ]
+              },
+              "required": true,
+              "placeholder": null,
+              "without_dropdown": false
+            },
+            {
+              "id": "mortgage-pre-approval-property-type",
+              "help": "Select the property type you are considering right now.",
+              "name": "Property Type",
+              "type": "select",
+              "width": "1/2",
+              "hidden": false,
+              "select": {
+                "options": [
+                  {
+                    "name": "Existing Apartment",
+                    "value": "existing_apartment"
+                  },
+                  {
+                    "name": "New Build",
+                    "value": "new_build"
+                  },
+                  {
+                    "name": "Detached House / Townhouse",
+                    "value": "detached_or_townhouse"
+                  },
+                  {
+                    "name": "Investment Property",
+                    "value": "investment_property"
+                  },
+                  {
+                    "name": "Not Selected Yet",
+                    "value": "not_selected_yet"
+                  }
+                ]
+              },
+              "required": false,
+              "placeholder": null,
+              "without_dropdown": false
+            },
+            {
+              "id": "mortgage-pre-approval-property-price",
+              "help": "Share the approximate property price you are planning for.",
+              "name": "Estimated Property Price",
+              "type": "text",
+              "width": "1/2",
+              "hidden": false,
+              "required": true,
+              "multi_lines": false,
+              "placeholder": "For example: $550,000",
+              "generates_uuid": false,
+              "max_char_limit": 100,
+              "hide_field_name": false,
+              "show_char_limit": false
+            },
+            {
+              "id": "mortgage-pre-approval-down-payment",
+              "help": "Share how much down payment you currently have available.",
+              "name": "Available Down Payment",
+              "type": "text",
+              "width": "1/2",
+              "hidden": false,
+              "required": true,
+              "multi_lines": false,
+              "placeholder": "For example: $150,000",
+              "generates_uuid": false,
+              "max_char_limit": 100,
+              "hide_field_name": false,
+              "show_char_limit": false
+            },
+            {
+              "id": "mortgage-pre-approval-household-income",
+              "help": "Provide the combined monthly net income relevant to the application.",
+              "name": "Monthly Household Net Income",
+              "type": "text",
+              "width": "1/2",
+              "hidden": false,
+              "required": true,
+              "multi_lines": false,
+              "placeholder": "For example: $8,500",
+              "generates_uuid": false,
+              "max_char_limit": 100,
+              "hide_field_name": false,
+              "show_char_limit": false
+            },
+            {
+              "id": "mortgage-pre-approval-monthly-debts",
+              "help": "Include loans, car payments, support payments, or any other ongoing monthly obligations.",
+              "name": "Existing Monthly Debt Payments",
+              "type": "text",
+              "width": "1/2",
+              "hidden": false,
+              "required": false,
+              "multi_lines": false,
+              "placeholder": "For example: $900",
+              "generates_uuid": false,
+              "max_char_limit": 100,
+              "hide_field_name": false,
+              "show_char_limit": false
+            },
+            {
+              "id": "mortgage-pre-approval-purchase-timeline",
+              "help": "Choose when you expect to move forward with the purchase or financing decision.",
+              "name": "Desired Purchase Timeline",
+              "type": "select",
+              "width": "1/2",
+              "hidden": false,
+              "select": {
+                "options": [
+                  {
+                    "name": "Immediately",
+                    "value": "immediately"
+                  },
+                  {
+                    "name": "Within 3 Months",
+                    "value": "within_3_months"
+                  },
+                  {
+                    "name": "3-6 Months",
+                    "value": "three_to_six_months"
+                  },
+                  {
+                    "name": "More Than 6 Months",
+                    "value": "more_than_6_months"
+                  },
+                  {
+                    "name": "Just Exploring Options",
+                    "value": "just_exploring"
+                  }
+                ]
+              },
+              "required": false,
+              "placeholder": null,
+              "without_dropdown": false
+            },
+            {
+              "id": "mortgage-pre-approval-notes",
+              "help": "Add anything else that would help us understand your situation before the next conversation.",
+              "name": "Additional Notes",
+              "type": "text",
+              "width": "full",
+              "hidden": false,
+              "required": false,
+              "multi_lines": true,
+              "placeholder": "Share any extra context, constraints, or questions",
+              "generates_uuid": false,
+              "max_char_limit": 1500,
+              "hide_field_name": false,
+              "show_char_limit": true
+            }
+          ],
+          "re_fillable": false,
+          "use_captcha": false,
+          "redirect_url": null,
+          "submitted_text": "<p>Thank you. Your pre-approval request has been submitted. We will review your details and contact you with the next step.</p>",
+          "uppercase_labels": false,
+          "submit_button_text": "Submit Application",
+          "re_fill_button_text": "Start Another Application"
+        }
+      }
+    }
+  ]
+}

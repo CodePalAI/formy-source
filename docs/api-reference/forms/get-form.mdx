@@ -1,0 +1,56 @@
+---
+openapi: get /open/forms/{slug}
+---
+
+# Get Form
+
+Retrieve a single form by its **slug** (UUID or human-readable slug).
+
+## Authentication & Scope
+
+Requires a token with the `forms-read` ability **or** the `manage-integrations` ability (`FormPolicy@view` accepts either, so a token made only to manage a form's integrations can read the form it serves). A form outside the token owner's workspaces answers `404`.
+
+<Note>
+  Corrected on 2026-10-17 (SEO #32) against `api/config/sanctum-routes.php`; the public reference is [formy.co.il/developers/api](https://formy.co.il/developers/api#abilities).
+</Note>
+
+## Request
+
+```http
+GET /open/forms/{slug} HTTP/1.1
+Host: formy.co.il
+Authorization: Bearer <token>
+```
+
+### Path Parameters
+
+| Parameter | Type   | Description                           |
+|-----------|--------|---------------------------------------|
+| slug      | string | The form slug or UUID (see dashboard) |
+
+## Response
+
+`200 OK` – Returns a `Form` object.
+
+Authorized owner/member reads include the canonical `definition_revision` and
+`etag`, also sent in the `ETag` response header. Keep this precondition with the
+definition you review; use it for the next write. Public responses do not expose
+owner revision metadata.
+
+```json
+{
+  "id": 42,
+  "slug": "customer-feedback",
+  "title": "Customer Feedback",
+  "visibility": "public",
+  "definition_revision": 7,
+  "etag": "\"form-42-v7\""
+}
+```
+
+`404 Not Found` – No form matches the provided slug.
+
+`403 Forbidden` – The token lacks the required ability or you do not have permission to view the form.
+
+The example omits other form attributes for brevity. Keep the complete
+`properties` array and editable settings when using this result for replacement.

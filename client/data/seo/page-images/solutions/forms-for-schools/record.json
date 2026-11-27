@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "path": "/solutions/forms-for-schools",
+  "inputs": {
+    "content": "349c84ce8b04",
+    "renderer": "f1e1d5e72ee9",
+    "fan": "d5c8a019b68c",
+    "hero": "b3d1376bab38"
+  },
+  "card": {
+    "src": "/img/og/solutions/forms-for-schools.69d2c6e2bd9c.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 83248,
+    "sourceType": "composite",
+    "alt": "רישום תלמידים, אישורי הורים ודיווחי היעדרות. פתרון של Formy, עם שלוש תבניות בטלפון: \"טופס הרשמה ללימודים\", \"טופס אישור הורים לטיול\" ו\"טופס דיווח היעדרות תלמידים\".",
+    "previous": [
+      {
+        "src": "/img/og/solutions/forms-for-schools.1721c2fe2442.jpg",
+        "bytes": 83733,
+        "until": "2027-05-11"
+      },
+      {
+        "src": "/img/og/solutions/forms-for-schools.dbfe9dc6a586.jpg",
+        "bytes": 85643,
+        "until": "2027-05-11"
+      }
+    ]
+  },
+  "figures": [
+    {
+      "id": "hero",
+      "alt": "שלוש תבניות של Formy בטלפון: \"טופס הרשמה ללימודים\", \"טופס אישור הורים לטיול\" ו\"טופס דיווח היעדרות תלמידים\"",
+      "caption": "כך נראות בטלפון התבניות האלה, עוד לפני שתשנו בהן משהו.",
+      "width": 1200,
+      "height": 900,
+      "sourceType": "composite",
+      "files": [
+        {
+          "src": "/img/figures/solutions/forms-for-schools-hero-800.0c21ab25a5b1.avif",
+          "type": "image/avif",
+          "width": 800,
+          "height": 600,
+          "bytes": 22152
+        },
+        {
+          "src": "/img/figures/solutions/forms-for-schools-hero-800.9533466b40e3.webp",
+          "type": "image/webp",
+          "width": 800,
+          "height": 600,
+          "bytes": 31994
+        },
+        {
+          "src": "/img/figures/solutions/forms-for-schools-hero-1200.17d35637de48.avif",
+          "type": "image/avif",
+          "width": 1200,
+          "height": 900,
+          "bytes": 35006
+        },
+        {
+          "src": "/img/figures/solutions/forms-for-schools-hero-1200.4aba68ed99e8.webp",
+          "type": "image/webp",
+          "width": 1200,
+          "height": 900,
+          "bytes": 51750
+        }
+      ]
+    }
+  ]
+}

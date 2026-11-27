@@ -1,0 +1,8 @@
+{
+  "route": "/features/quote-acceptance",
+  "capability": "calculated-fields",
+  "templates": [
+    "price-quote-form-template",
+    "purchase-order-form-template"
+  ]
+}
