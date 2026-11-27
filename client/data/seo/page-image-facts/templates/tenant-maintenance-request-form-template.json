@@ -1,0 +1,32 @@
+{
+  "facts": {
+    "name": "תבנית בקשת תיקון מהדייר/ת לניהול הנכס",
+    "government": false,
+    "withShot": true,
+    "form": {
+      "title": null,
+      "formTitle": "בקשת תיקון בדירה",
+      "labels": [
+        "אסמכתת הנכס",
+        "מספר היחידה או הדירה",
+        "כתובת הנכס",
+        "שם מלא",
+        "טלפון לתיאום"
+      ],
+      "titleBelowField": false,
+      "introShare": 0.21,
+      "fieldCount": 5,
+      "multiPage": false
+    }
+  },
+  "drawn": {
+    "kicker": "תבנית טופס",
+    "headline": "בקשת תיקון מהדייר/ת לניהול הנכס"
+  },
+  "lines": {
+    "headline": [
+      "בקשת תיקון",
+      "מהדייר/ת לניהול הנכס"
+    ]
+  }
+}

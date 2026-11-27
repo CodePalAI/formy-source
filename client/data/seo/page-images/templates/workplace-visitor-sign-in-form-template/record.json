@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "path": "/templates/workplace-visitor-sign-in-form-template",
+  "inputs": {
+    "content": "15089cd31ed6",
+    "page": "f2d142d290f9",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/templates/workplace-visitor-sign-in-form-template.50a0aa1a052f.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 67081,
+    "sourceType": "composite",
+    "alt": "טופס רישום מבקרים בכניסה למשרד. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון."
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "טופס רישום מבקרים בכניסה, עם השדות סוג הרישום, אתר או מיקום, אסמכתת הביקור, שם המבקר ועוד",
+      "caption": "כך נראה \"טופס רישום מבקרים בכניסה\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/workplace-visitor-sign-in-form-template-phone-390.fd10c0df0f9f.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 17051
+        },
+        {
+          "src": "/img/figures/templates/workplace-visitor-sign-in-form-template-phone-390.23ed4a8fc6d0.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 27786
+        },
+        {
+          "src": "/img/figures/templates/workplace-visitor-sign-in-form-template-phone-780.26901d4f6e6b.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 27309
+        },
+        {
+          "src": "/img/figures/templates/workplace-visitor-sign-in-form-template-phone-780.458f7843ecd0.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 56184
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,405 @@
+{
+  "schema": 1,
+  "origin": "formy",
+  "replaced": "formy_db",
+  "revamped_at": "2026-11-21",
+  "template": {
+    "slug": "pest-control-log-form-template",
+    "name": "יומן הדברה דיגיטלי",
+    "seo_title": "יומן הדברה דיגיטלי בעברית - תבנית למילוי מהנייד",
+    "seo_description": "יומן הדברה דיגיטלי למדבירים: תעדו בכל ביקור את האתר, המזיק, השיטה, התכשיר והמינון, את שם המדביר ומספר הרישיון שלו, וקבלו חתימת לקוח מהנייד.",
+    "short_description": "יומן הדברה בעברית לתיעוד כל ביקור: פרטי הלקוח והאתר, סוג המזיק, השיטה, התכשיר והמינון, שם המדביר ומספר הרישיון, הנחיות ללקוח וחתימה. ממלאים מהנייד בסוף הביקור.",
+    "description": "<h2 id=\"pest-control-log-overview\">יומן הדברה דיגיטלי: רישום אחד לכל ביקור</h2><p>התבנית מיועדת למדבירים עצמאיים, לחברות הדברה ולאחראי תחזוקה ותברואה שמזמינים הדברה. בסוף כל ביקור ממלאים אותה מהנייד: מי הלקוח ואיפה בוצעה העבודה, מתי, איזה מזיק טופל, באיזו שיטה ובאיזה תכשיר, באיזה מינון, מי המדביר שביצע את העבודה ומה מספר הרישיון שלו, ומה הלקוח צריך לעשות אחרי הטיפול. הלקוח חותם על המסך, וכל ביקור נשמר כתגובה נפרדת בטבלת התגובות.</p><h2 id=\"pest-control-log-fields\">מה כל שדה בטופס מתעד</h2><ul><li><strong>הלקוח והאתר:</strong> שם הלקוח או העסק, כתובת האתר שבו בוצעה ההדברה וטלפון. כך אפשר לחפש בטבלה את כל הביקורים באותו אתר.</li><li><strong>מועד וסוג הביקור:</strong> תאריך ושעה, ואם זה ביקור ראשון, טיפול תקופתי, ביקור חוזר או קריאת חירום.</li><li><strong>המזיק והאזורים:</strong> סוגי המזיקים שטופלו (אפשר לסמן כמה) ותיאור האזורים, למשל מטבח, מחסן או חדר אשפה.</li><li><strong>השיטה, התכשיר והמינון:</strong> ריסוס, פתיונות, ג'ל, אבקה, מלכודות או שיטה אחרת, השם המסחרי של התכשיר והכמות שיושמה. כשצריך לברר איזה חומר הונח במקום מסוים, התשובה נמצאת ברשומה של אותו ביקור.</li><li><strong>המדביר:</strong> השם המלא ומספר הרישיון כפי שהוא מופיע ברישיון שהמדביר מחזיק. שני השדות חובה, כדי שבכל רשומה יהיה ברור מי ביצע את העבודה.</li><li><strong>אחרי הטיפול:</strong> כמה זמן לא להיכנס לאזור שטופל, המלצות ללקוח כמו אוורור, ניקוי ואטימת פתחים, והמועד המומלץ לביקור הבא.</li><li><strong>תמונות וחתימה:</strong> תמונות מהשטח, לפני הטיפול ואחריו, וחתימת הלקוח כאישור שהביקור בוצע ושההנחיות נמסרו לו.</li></ul><h2 id=\"pest-control-log-reminders\">תזכורת לביקור הבא</h2><p>Formy שומרת את המועד המומלץ לביקור הבא בתגובה, אבל לא שולחת תזכורת כשהוא מגיע. כדי לקבל תזכורת, שולחים את התגובות ל-<a href=\"/features/google-sheets-integration\">Google Sheets</a> וממיינים לפי עמודת הביקור הבא, או מעבירים כל תגובה ב-<a href=\"/features/webhooks\">Webhook</a> ליומן או לכלי אוטומציה שיוצר את התזכורת.</p><h2 id=\"pest-control-log-plans\">מה זמין בכל מסלול</h2><p>הטופס, 17 השדות שלו וחתימת הלקוח עובדים במסלול החינמי. צירוף תמונות מהשטח דורש מסלול לייט ומעלה. כל ביקור שהלקוח חותם עליו נספר כמסמך חתום אחד: במסלול החינמי 5 מסמכים חתומים בחודש קלנדרי, בלייט 25, בבייסיק 150 ובפרו 500 לתקופת חיוב חודשית, פי 12 לתקופה שנתית. מדביר שמבצע כמה ביקורים ביום יעבור את מכסת המסלול החינמי בתוך ימים, ולכן כדאי לבדוק את המסלולים ב<a href=\"/pricing\">עמוד המחירים</a>.</p><h2 id=\"pest-control-log-safety\">הנחיות בטיחות ללקוח בכתב</h2><p>תקופת איסור הכניסה וההמלצות נרשמות בטופס ונשמרות עם חתימת הלקוח. כך יש תיעוד שההנחיות נמסרו לו, והלקוח יכול לקבל אותן גם במייל עם קובץ ה-PDF של התגובה, אם הגדרתם התראה כזו.</p><h2 id=\"pest-control-log-disclaimer\">חשוב לדעת</h2><p>התבנית מתעדת את הביקור ואינה מחליפה את הרישיון, את הוראות היצרן של התכשיר או את הנהלים שחלים עליכם. לפני שימוש, בדקו שהשדות, רשימות המזיקים והשיטות מתאימים לעבודה שלכם, ועדכנו אותם בעורך אם צריך.</p>",
+    "questions": [
+      {
+        "question": "מה זה יומן הדברה דיגיטלי?",
+        "answer": "טופס מקוון שהמדביר ממלא בסוף כל ביקור: פרטי הלקוח והאתר, המזיק שטופל, השיטה, התכשיר והמינון, שם המדביר ומספר הרישיון שלו, ההנחיות ללקוח והמועד המומלץ לביקור הבא. הלקוח חותם על המסך, וכל ביקור נשמר כתגובה נפרדת שאפשר לחפש ולייצא."
+      },
+      {
+        "question": "Formy שולחת תזכורת כשמגיע מועד הביקור הבא?",
+        "answer": "לא. Formy שומרת את התאריך בתגובה ולא שולחת תזכורות מתוזמנות. אפשר לשלוח את התגובות ל-Google Sheets ולמיין לפי התאריך, או להעביר כל תגובה ב-Webhook ליומן או לכלי אוטומציה שיוצר את התזכורת."
+      },
+      {
+        "question": "כמה ביקורים חתומים אפשר לתעד בחודש?",
+        "answer": "כל ביקור שהלקוח חותם עליו נספר כמסמך חתום אחד. במסלול החינמי כלולים 5 מסמכים חתומים בחודש קלנדרי, בלייט 25, בבייסיק 150 ובפרו 500 לתקופת חיוב חודשית, פי 12 לתקופה שנתית. ביקור בלי חתימה לא נספר."
+      },
+      {
+        "question": "אפשר לצרף תמונות מהשטח?",
+        "answer": "כן, ממסלול לייט ומעלה. שדה התמונות אופציונלי, כך שבמסלול החינמי הטופס עובד בלעדיו."
+      },
+      {
+        "question": "אפשר למלא את היומן מהנייד?",
+        "answer": "כן. הטופס בנוי לנייד, כך שממלאים אותו בשטח בסיום הביקור והלקוח חותם על המסך של אותו טלפון."
+      },
+      {
+        "question": "אפשר לשנות את רשימת המזיקים או השיטות?",
+        "answer": "כן. אחרי שיוצרים טופס מהתבנית, כל שדה ניתן לעריכה: אפשר להוסיף מזיק או שיטה, לשנות שדה חובה לאופציונלי ולהוסיף שדות כמו מספר אישור התכשיר."
+      }
+    ],
+    "types": [
+      "field_report_forms",
+      "report_forms",
+      "inspection_forms",
+      "tracking_forms",
+      "checklist_forms"
+    ],
+    "industries": [
+      "services_forms"
+    ],
+    "related_templates": [
+      "equipment-maintenance-request-form-template",
+      "work-completion-confirmation-form-template",
+      "client-inquiry-service-request-form-template",
+      "work-log-form-template",
+      "customer-information-update-form-template",
+      "appointment-request-form-template"
+    ],
+    "structure": {
+      "color": "#15803d",
+      "title": "יומן הדברה",
+      "language": "he",
+      "layout_rtl": true,
+      "properties": [
+        {
+          "id": "pest-control-log-header",
+          "help": "",
+          "name": "כותרת הטופס",
+          "type": "nf-text",
+          "align": "right",
+          "width": "full",
+          "hidden": false,
+          "content": "<h1>יומן הדברה</h1><p>תיעוד ביקור הדברה. מלאו את הפרטים בזהירות וצרפו תמונות וחתימת לקוח לפי הצורך.</p>",
+          "required": false,
+          "placeholder": ""
+        },
+        {
+          "id": "pest-control-log-customer-name",
+          "help": "",
+          "name": "שם הלקוח / שם העסק",
+          "type": "text",
+          "width": "1/2",
+          "hidden": false,
+          "required": true,
+          "multi_lines": false,
+          "placeholder": "למשל: מסעדת הגן או ישראל ישראלי",
+          "generates_uuid": false,
+          "max_char_limit": 250,
+          "hide_field_name": false,
+          "show_char_limit": false
+        },
+        {
+          "id": "pest-control-log-site-address",
+          "help": "הכתובת שבה בוצעה ההדברה.",
+          "name": "כתובת האתר",
+          "type": "text",
+          "width": "1/2",
+          "hidden": false,
+          "required": true,
+          "multi_lines": false,
+          "placeholder": "רחוב, מספר ועיר",
+          "generates_uuid": false,
+          "max_char_limit": 250,
+          "hide_field_name": false,
+          "show_char_limit": false
+        },
+        {
+          "id": "pest-control-log-contact-phone",
+          "help": "",
+          "name": "טלפון ליצירת קשר",
+          "type": "phone_number",
+          "width": "1/2",
+          "hidden": false,
+          "required": false,
+          "placeholder": "050-123-4567"
+        },
+        {
+          "id": "pest-control-log-visit-date",
+          "help": "",
+          "name": "תאריך ושעת הביצוע",
+          "type": "date",
+          "width": "1/2",
+          "hidden": false,
+          "required": true,
+          "with_time": true,
+          "placeholder": ""
+        },
+        {
+          "id": "pest-control-log-visit-type",
+          "help": "האם זהו ביקור ראשון, טיפול תקופתי או ביקור חוזר.",
+          "name": "סוג הביקור",
+          "type": "select",
+          "width": "1/2",
+          "hidden": false,
+          "select": {
+            "options": [
+              {
+                "id": "first-visit",
+                "name": "ביקור ראשון"
+              },
+              {
+                "id": "periodic",
+                "name": "טיפול תקופתי"
+              },
+              {
+                "id": "follow-up",
+                "name": "ביקור חוזר / מעקב"
+              },
+              {
+                "id": "emergency",
+                "name": "קריאת חירום"
+              }
+            ]
+          },
+          "required": true,
+          "placeholder": "",
+          "without_dropdown": false
+        },
+        {
+          "id": "pest-control-log-pest-type",
+          "help": "סמנו את כל סוגי המזיקים שטופלו בביקור.",
+          "name": "סוג המזיק שטופל",
+          "type": "multi_select",
+          "width": "full",
+          "hidden": false,
+          "required": true,
+          "placeholder": "",
+          "multi_select": {
+            "options": [
+              {
+                "id": "rodents",
+                "name": "מכרסמים (עכברים, חולדות)"
+              },
+              {
+                "id": "cockroaches",
+                "name": "תיקנים / ג'וקים"
+              },
+              {
+                "id": "ants",
+                "name": "נמלים"
+              },
+              {
+                "id": "crawling-insects",
+                "name": "חרקים זוחלים"
+              },
+              {
+                "id": "flying-insects",
+                "name": "חרקים מעופפים"
+              },
+              {
+                "id": "mosquitoes",
+                "name": "יתושים"
+              },
+              {
+                "id": "bedbugs",
+                "name": "פשפשי מיטה"
+              },
+              {
+                "id": "fleas-ticks",
+                "name": "פרעושים / קרציות"
+              },
+              {
+                "id": "termites",
+                "name": "טרמיטים / נמלים לבנות"
+              },
+              {
+                "id": "other",
+                "name": "אחר"
+              }
+            ]
+          }
+        },
+        {
+          "id": "pest-control-log-treated-areas",
+          "help": "תיאור האזורים שטופלו: מטבח, מחסן, חצר, חדרי שירות וכו'.",
+          "name": "אזורי הטיפול",
+          "type": "text",
+          "width": "full",
+          "hidden": false,
+          "required": true,
+          "multi_lines": true,
+          "placeholder": "למשל: מטבח, מחסן יבש, פח אשפה חיצוני, חדר מדרגות",
+          "generates_uuid": false,
+          "max_char_limit": 800,
+          "hide_field_name": false,
+          "show_char_limit": false
+        },
+        {
+          "id": "pest-control-log-method",
+          "help": "שיטת ההדברה שבה נעשה שימוש.",
+          "name": "שיטת ההדברה",
+          "type": "multi_select",
+          "width": "full",
+          "hidden": false,
+          "required": true,
+          "placeholder": "",
+          "multi_select": {
+            "options": [
+              {
+                "id": "spray",
+                "name": "ריסוס"
+              },
+              {
+                "id": "bait",
+                "name": "פתיונות / תחנות האכלה"
+              },
+              {
+                "id": "gel",
+                "name": "ג'ל"
+              },
+              {
+                "id": "powder",
+                "name": "אבקה"
+              },
+              {
+                "id": "traps",
+                "name": "מלכודות"
+              },
+              {
+                "id": "fumigation",
+                "name": "איוד"
+              },
+              {
+                "id": "fogging",
+                "name": "ערפול (פוגינג)"
+              },
+              {
+                "id": "other",
+                "name": "אחר"
+              }
+            ]
+          }
+        },
+        {
+          "id": "pest-control-log-product",
+          "help": "שם התכשיר / הרעל שבו נעשה שימוש ומספר האישור אם ידוע.",
+          "name": "תכשיר ההדברה",
+          "type": "text",
+          "width": "1/2",
+          "hidden": false,
+          "required": true,
+          "multi_lines": false,
+          "placeholder": "שם מסחרי של התכשיר",
+          "generates_uuid": false,
+          "max_char_limit": 250,
+          "hide_field_name": false,
+          "show_char_limit": false
+        },
+        {
+          "id": "pest-control-log-dosage",
+          "help": "המינון והכמות שיושמו.",
+          "name": "מינון וכמות",
+          "type": "text",
+          "width": "1/2",
+          "hidden": false,
+          "required": true,
+          "multi_lines": false,
+          "placeholder": "למשל: 50 מ\"ל ל-5 ליטר מים",
+          "generates_uuid": false,
+          "max_char_limit": 250,
+          "hide_field_name": false,
+          "show_char_limit": false
+        },
+        {
+          "id": "pest-control-log-technician-name",
+          "help": "",
+          "name": "שם המדביר המבצע",
+          "type": "text",
+          "width": "1/2",
+          "hidden": false,
+          "required": true,
+          "multi_lines": false,
+          "placeholder": "שם מלא של המדביר",
+          "generates_uuid": false,
+          "max_char_limit": 250,
+          "hide_field_name": false,
+          "show_char_limit": false
+        },
+        {
+          "id": "pest-control-log-license-number",
+          "help": "מספר רישיון ההדברה של המדביר.",
+          "name": "מספר רישיון מדביר",
+          "type": "text",
+          "width": "1/2",
+          "hidden": false,
+          "required": true,
+          "multi_lines": false,
+          "placeholder": "מספר הרישיון",
+          "generates_uuid": false,
+          "max_char_limit": 100,
+          "hide_field_name": false,
+          "show_char_limit": false
+        },
+        {
+          "id": "pest-control-log-reentry",
+          "help": "תקופת איסור הכניסה לאזור המטופל, אם נדרשת.",
+          "name": "תקופת איסור כניסה",
+          "type": "text",
+          "width": "1/2",
+          "hidden": false,
+          "required": false,
+          "multi_lines": false,
+          "placeholder": "למשל: 4 שעות ואוורור לפני כניסה",
+          "generates_uuid": false,
+          "max_char_limit": 250,
+          "hide_field_name": false,
+          "show_char_limit": false
+        },
+        {
+          "id": "pest-control-log-next-visit",
+          "help": "תאריך מומלץ לביקור ההדברה הבא.",
+          "name": "מועד מומלץ לביקור הבא",
+          "type": "date",
+          "width": "1/2",
+          "hidden": false,
+          "required": false,
+          "with_time": false,
+          "placeholder": ""
+        },
+        {
+          "id": "pest-control-log-recommendations",
+          "help": "המלצות והנחיות ללקוח: אוורור, ניקוי, אטימת פתחים, שמירה על תברואה וכו'.",
+          "name": "המלצות והנחיות ללקוח",
+          "type": "text",
+          "width": "full",
+          "hidden": false,
+          "required": false,
+          "multi_lines": true,
+          "placeholder": "למשל: לאטום סדקים, לסלק מקורות מזון, לאוורר את המטבח לאחר הטיפול",
+          "generates_uuid": false,
+          "max_char_limit": 1500,
+          "hide_field_name": false,
+          "show_char_limit": true
+        },
+        {
+          "id": "pest-control-log-photos",
+          "help": "אפשר לצרף תמונות מהשטח לפני ואחרי הטיפול או של מוקדי המזיקים.",
+          "name": "תמונות מהביקור",
+          "type": "files",
+          "width": "full",
+          "hidden": false,
+          "required": false,
+          "placeholder": null
+        },
+        {
+          "id": "pest-control-log-signature",
+          "help": "חתימת הלקוח כאישור לביצוע הביקור וקבלת ההמלצות.",
+          "name": "חתימת הלקוח",
+          "type": "signature",
+          "width": "full",
+          "hidden": false,
+          "required": false,
+          "placeholder": null
+        }
+      ],
+      "description": "<p>מלאו את פרטי ביקור ההדברה כדי לתעד את העבודה בצורה מסודרת ומקצועית. רישום מלא ומדויק חשוב לאחריות המקצועית, לבטיחות הלקוח ולתיעוד לפיקוח.</p>",
+      "re_fillable": false,
+      "use_captcha": false,
+      "redirect_url": null,
+      "submitted_text": "<p>תודה. רישום ביקור ההדברה נשמר בהצלחה. אפשר להפיק ממנו דוח מסודר ולשלוח אותו ללקוח.</p>",
+      "uppercase_labels": false,
+      "submit_button_text": "שמירת רישום ההדברה",
+      "re_fill_button_text": "רישום ביקור נוסף"
+    }
+  },
+  "local_order": 95
+}

@@ -1,0 +1,28 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/integrations/how-to-connect-your-form-with-monday",
+    "cover": false,
+    "entry": {
+      "kicker": "אינטגרציות",
+      "headline": "חיבור טופס ל-monday.com: פריט חדש לכל תגובה",
+      "sub": "דרך Make: כל תגובה, גם בטופס עם חתימה, נכנסת כפריט עם קישור ל-PDF"
+    },
+    "names": []
+  },
+  "drawn": {
+    "kicker": "אינטגרציות",
+    "headline": "חיבור טופס ל-monday.com: פריט חדש לכל תגובה",
+    "sub": "דרך Make: כל תגובה, גם בטופס עם חתימה, נכנסת כפריט עם קישור ל-PDF"
+  },
+  "lines": {
+    "headline": [
+      "חיבור טופס ל-monday.com:",
+      "פריט חדש לכל תגובה"
+    ],
+    "sub": [
+      "דרך Make: כל תגובה, גם בטופס",
+      "עם חתימה, נכנסת כפריט עם קישור ל-PDF"
+    ]
+  }
+}

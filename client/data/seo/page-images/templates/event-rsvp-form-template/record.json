@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "path": "/templates/event-rsvp-form-template",
+  "inputs": {
+    "content": null,
+    "page": null
+  },
+  "figures": [],
+  "pending": {
+    "reason": "new template, not deployed yet; render once the page is live"
+  }
+}

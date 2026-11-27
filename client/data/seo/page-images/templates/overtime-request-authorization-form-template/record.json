@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "path": "/templates/overtime-request-authorization-form-template",
+  "inputs": {
+    "content": "ce8220241ec9",
+    "page": "59de6bfa727d",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/templates/overtime-request-authorization-form-template.c3fb5f718b5c.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 72556,
+    "sourceType": "composite",
+    "alt": "בקשה ואישור שעות נוספות. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון."
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "בקשה ואישור שעות נוספות, עם השדות סוג הרשומה, מזהה הבקשה, שם העובד, צוות או מחלקה ועוד",
+      "caption": "כך נראה הטופס \"בקשה ואישור שעות נוספות\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/overtime-request-authorization-form-template-phone-390.a420a14edf8a.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 18026
+        },
+        {
+          "src": "/img/figures/templates/overtime-request-authorization-form-template-phone-390.b3d489aa0682.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 27134
+        },
+        {
+          "src": "/img/figures/templates/overtime-request-authorization-form-template-phone-780.f368cd51367f.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 27142
+        },
+        {
+          "src": "/img/figures/templates/overtime-request-authorization-form-template-phone-780.ca07a2e4a153.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 57372
+        }
+      ]
+    }
+  ]
+}

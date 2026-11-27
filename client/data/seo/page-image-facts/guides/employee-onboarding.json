@@ -1,0 +1,26 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/guides/employee-onboarding",
+    "cover": false,
+    "entry": {
+      "kicker": "מדריך",
+      "headline": "קליטת עובד חדש מרחוק",
+      "visual": {
+        "phone": "/templates/employee-onboarding-form-template"
+      }
+    },
+    "names": [
+      "טופס קליטה לעבודה"
+    ]
+  },
+  "drawn": {
+    "kicker": "מדריך",
+    "headline": "קליטת עובד חדש מרחוק"
+  },
+  "lines": {
+    "headline": [
+      "קליטת עובד חדש מרחוק"
+    ]
+  }
+}

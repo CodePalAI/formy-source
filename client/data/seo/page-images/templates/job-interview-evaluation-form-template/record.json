@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "path": "/templates/job-interview-evaluation-form-template",
+  "inputs": {
+    "content": "0b46f4ec2088",
+    "page": "12f4ccda354b",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/templates/job-interview-evaluation-form-template.cfb0ed249e70.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 68559,
+    "sourceType": "composite",
+    "alt": "הערכת ראיון עבודה לפי קריטריונים. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון."
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "הערכת ראיון עבודה, עם השדות אסמכתת המועמד, שם המועמד, התפקיד שאליו מרואיין, שלב הראיון ועוד",
+      "caption": "כך נראה הטופס \"הערכת ראיון עבודה\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/job-interview-evaluation-form-template-phone-390.8ad07ba3de22.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 17357
+        },
+        {
+          "src": "/img/figures/templates/job-interview-evaluation-form-template-phone-390.e9e8a0ade62b.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 27778
+        },
+        {
+          "src": "/img/figures/templates/job-interview-evaluation-form-template-phone-780.490ec1fb59f2.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 28234
+        },
+        {
+          "src": "/img/figures/templates/job-interview-evaluation-form-template-phone-780.a837c962f253.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 57196
+        }
+      ]
+    }
+  ]
+}

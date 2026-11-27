@@ -1,0 +1,130 @@
+{
+  "schema": 1,
+  "path": "/blog/how-to-sign-a-pdf",
+  "inputs": {
+    "content": "23d1a3763fd8",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/blog/how-to-sign-a-pdf.e55b86c4764f.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 56719,
+    "sourceType": "composite",
+    "alt": "איך חותמים על PDF במחשב ובטלפון. מדריך בבלוג של Formy, עם צילום מסך של המסמך המקורי בטלפון: הסכם מתן שירותים לדוגמה וקישור להורדת ה-PDF המקורי."
+  },
+  "figures": [
+    {
+      "id": "cover",
+      "alt": "איך חותמים על PDF במחשב ובטלפון. מדריך בבלוג של Formy, עם צילום מסך של המסמך המקורי בטלפון: הסכם מתן שירותים לדוגמה וקישור להורדת ה-PDF המקורי.",
+      "width": 1200,
+      "height": 630,
+      "sourceType": "composite",
+      "files": [
+        {
+          "src": "/img/figures/blog/how-to-sign-a-pdf-cover-480.8cbaacb3ff20.avif",
+          "type": "image/avif",
+          "width": 480,
+          "height": 252,
+          "bytes": 6315
+        },
+        {
+          "src": "/img/figures/blog/how-to-sign-a-pdf-cover-480.a090f8fe0cca.webp",
+          "type": "image/webp",
+          "width": 480,
+          "height": 252,
+          "bytes": 9510
+        },
+        {
+          "src": "/img/figures/blog/how-to-sign-a-pdf-cover-800.ff270a42ec43.avif",
+          "type": "image/avif",
+          "width": 800,
+          "height": 420,
+          "bytes": 10472
+        },
+        {
+          "src": "/img/figures/blog/how-to-sign-a-pdf-cover-800.a0c3d5b72897.webp",
+          "type": "image/webp",
+          "width": 800,
+          "height": 420,
+          "bytes": 16736
+        },
+        {
+          "src": "/img/figures/blog/how-to-sign-a-pdf-cover-1200.3e72aa3a28de.avif",
+          "type": "image/avif",
+          "width": 1200,
+          "height": 630,
+          "bytes": 15406
+        },
+        {
+          "src": "/img/figures/blog/how-to-sign-a-pdf-cover-1200.ec4d4d966d72.webp",
+          "type": "image/webp",
+          "width": 1200,
+          "height": 630,
+          "bytes": 27748
+        }
+      ]
+    },
+    {
+      "id": "pdf-signing-round",
+      "kind": "diagram",
+      "source": "pdf-signing-round",
+      "section": "איך מחתימים לקוח על PDF שכבר יש לכם, בלי לבנות אותו מחדש כטופס",
+      "alt": "תרשים זרימה: החותם הראשון רואה את העמודים המקוריים, ממלא וחותם; המסמך עובר לבא בתור בקישור אישי במייל, עם תזכורת כל 72 שעות עד 3 פעמים; וכך הלאה, עד PDF חתום אחד שנשמר בתגובה ונספר פעם אחת במכסה",
+      "caption": "תרשים של סבב חתימות על PDF מקורי: אחרי החותם הראשון, כל אחד מקבל בתורו קישור אישי במייל. בסוף נשמר בתגובה PDF חתום אחד, שנספר פעם אחת במכסה.",
+      "width": 1200,
+      "height": 1695,
+      "sourceType": "digitalCreation",
+      "files": [
+        {
+          "src": "/img/figures/blog/how-to-sign-a-pdf-pdf-signing-round-480.c449d4e1201e.avif",
+          "type": "image/avif",
+          "width": 480,
+          "height": 678,
+          "bytes": 14359
+        },
+        {
+          "src": "/img/figures/blog/how-to-sign-a-pdf-pdf-signing-round-480.7c7acca3bc84.webp",
+          "type": "image/webp",
+          "width": 480,
+          "height": 678,
+          "bytes": 21856
+        },
+        {
+          "src": "/img/figures/blog/how-to-sign-a-pdf-pdf-signing-round-800.02fabb679c8f.avif",
+          "type": "image/avif",
+          "width": 800,
+          "height": 1130,
+          "bytes": 23426
+        },
+        {
+          "src": "/img/figures/blog/how-to-sign-a-pdf-pdf-signing-round-800.edaf1e938274.webp",
+          "type": "image/webp",
+          "width": 800,
+          "height": 1130,
+          "bytes": 36832
+        },
+        {
+          "src": "/img/figures/blog/how-to-sign-a-pdf-pdf-signing-round-1200.2c336e244bc8.avif",
+          "type": "image/avif",
+          "width": 1200,
+          "height": 1695,
+          "bytes": 28526
+        },
+        {
+          "src": "/img/figures/blog/how-to-sign-a-pdf-pdf-signing-round-1200.37a72e1fad96.webp",
+          "type": "image/webp",
+          "width": 1200,
+          "height": 1695,
+          "bytes": 54794
+        }
+      ],
+      "inputs": {
+        "content": "d6005dc9e2b5",
+        "image": "e0e4819495e4",
+        "renderer": "c52ce4bd0433"
+      }
+    }
+  ]
+}
