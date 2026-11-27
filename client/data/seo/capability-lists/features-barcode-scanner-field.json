@@ -1,0 +1,5 @@
+{
+  "route": "/features/barcode-scanner-field",
+  "capability": "barcode-scanner",
+  "templates": []
+}

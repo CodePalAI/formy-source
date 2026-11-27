@@ -1,0 +1,45 @@
+{
+    "key": "lifecycle.recovery-create-form-1",
+    "name": "שחזור: עוד אין טופס — הודעה ראשונה",
+    "description": "זמן קצר אחרי אימות הכתובת, כשעדיין אין טופס. מציעה את המסלול הקצר ביותר לטופס ראשון.",
+    "category": "lifecycle",
+    "trigger_key": "user.email_verified",
+    "body_format": "blocks",
+    "default_locale": "he",
+    "from_name": null,
+    "from_email": null,
+    "reply_to": null,
+    "is_system": true,
+    "content": {
+        "he": {
+            "subject": "{{ user.first_name }}, הטופס הראשון — שתי דקות",
+            "preheader": "מתחילים מתבנית ומשנים מה שצריך",
+            "blocks": [
+                {
+                    "type": "heading",
+                    "text": "הדף הריק הוא החלק הקשה"
+                },
+                {
+                    "type": "paragraph",
+                    "text": "החשבון פעיל, ועכשיו מגיע השלב שבו רוב האנשים נתקעים: מה בכלל לשאול. לכן עדיף לא להתחיל מאפס — בוחרים תבנית קרובה למה שצריך, משנים שתי שאלות, וזהו."
+                },
+                {
+                    "type": "button",
+                    "text": "בחירת תבנית",
+                    "url": "{{ app.url }}/forms/create"
+                },
+                {
+                    "type": "paragraph",
+                    "text": "אפשר גם לספר לנו במשפט אחד מה אתם מנסים לאסוף, ונכוון לתבנית המתאימה. פשוט להשיב למייל הזה."
+                },
+                {
+                    "type": "divider"
+                },
+                {
+                    "type": "paragraph",
+                    "text": "כדי להפסיק לקבל עדכונים מסוג זה אפשר <a href=\"{{ unsubscribe_url }}\">להסיר את הכתובת מהרשימה</a> או <a href=\"{{ preferences_url }}\">לעדכן את העדפות הדיוור</a>."
+                }
+            ]
+        }
+    }
+}

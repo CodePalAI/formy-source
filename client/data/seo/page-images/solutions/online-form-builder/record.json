@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/solutions/online-form-builder",
+  "inputs": {
+    "content": "9052cb8b606d",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/solutions/online-form-builder.661ae5471f7f.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 43248,
+    "sourceType": "digitalCreation",
+    "alt": "מערכת לבניית טפסים מקוונים. עורך גרירה, ולידציות, לוגיקה מותנית, חתימה דיגיטלית ותבניות מוכנות. פתרון של Formy."
+  },
+  "figures": []
+}

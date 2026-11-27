@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "path": "/blog/appointment-booking-form-guide",
+  "inputs": {
+    "content": "0c3987e8e6e3",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/blog/appointment-booking-form-guide.a4f5477ff43d.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 62195,
+    "sourceType": "composite",
+    "alt": "טופס קביעת תור דיגיטלי. מדריך בבלוג של Formy, עם צילום מסך של התבנית \"טופס בקשת תור\" בטלפון."
+  },
+  "figures": [
+    {
+      "id": "cover",
+      "alt": "טופס קביעת תור דיגיטלי. מדריך בבלוג של Formy, עם צילום מסך של התבנית \"טופס בקשת תור\" בטלפון.",
+      "width": 1200,
+      "height": 630,
+      "sourceType": "composite",
+      "files": [
+        {
+          "src": "/img/figures/blog/appointment-booking-form-guide-cover-480.e99d28a75596.avif",
+          "type": "image/avif",
+          "width": 480,
+          "height": 252,
+          "bytes": 7220
+        },
+        {
+          "src": "/img/figures/blog/appointment-booking-form-guide-cover-480.e7cb11b705ed.webp",
+          "type": "image/webp",
+          "width": 480,
+          "height": 252,
+          "bytes": 10556
+        },
+        {
+          "src": "/img/figures/blog/appointment-booking-form-guide-cover-800.500db842490d.avif",
+          "type": "image/avif",
+          "width": 800,
+          "height": 420,
+          "bytes": 12941
+        },
+        {
+          "src": "/img/figures/blog/appointment-booking-form-guide-cover-800.5c89480d1c6c.webp",
+          "type": "image/webp",
+          "width": 800,
+          "height": 420,
+          "bytes": 19752
+        },
+        {
+          "src": "/img/figures/blog/appointment-booking-form-guide-cover-1200.f15bf26ecf31.avif",
+          "type": "image/avif",
+          "width": 1200,
+          "height": 630,
+          "bytes": 17243
+        },
+        {
+          "src": "/img/figures/blog/appointment-booking-form-guide-cover-1200.2ba1c6295a9d.webp",
+          "type": "image/webp",
+          "width": 1200,
+          "height": 630,
+          "bytes": 31852
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "schema": 1,
+  "slug": "vehicle-handover-form-template",
+  "version": "e407645d",
+  "recordedAt": "2026-10-19T19:37:45.917Z",
+  "uploadDate": "2026-10-16",
+  "title": "טופס מסירת רכב: מתעדים את המצב, מצלמים וחותמים בטלפון",
+  "description": "סרטון קצר על תבנית טופס מסירה והחזרת רכב של Formy: פרטי הרכב והצדדים, קילומטראז' ודלק, ציוד ונזקים קיימים, תמונות מכל צדי הרכב (ממסלול לייט), שתי חתימות בטלפון אחד ו-PDF חתום.",
+  "duration": 47.8,
+  "width": 1280,
+  "height": 720,
+  "media": {
+    "video": "vehicle-handover-form-template.e407645d.mp4",
+    "poster": {
+      "jpg": "vehicle-handover-form-template.e407645d.jpg",
+      "webp": "vehicle-handover-form-template.e407645d.webp",
+      "avif": "vehicle-handover-form-template.e407645d.avif"
+    },
+    "captions": "vehicle-handover-form-template.e407645d.he.vtt",
+    "bytes": {
+      "video": 4080262,
+      "jpg": 70154,
+      "webp": 28784,
+      "avif": 19082,
+      "captions": 878
+    }
+  },
+  "portrait": null,
+  "chapters": [
+    {
+      "start": 0,
+      "title": "מה זה טופס מסירת רכב"
+    },
+    {
+      "start": 20.03,
+      "title": "ממלאים וחותמים ליד הרכב"
+    },
+    {
+      "start": 37.47,
+      "title": "מה מקבלים"
+    }
+  ],
+  "cues": [
+    {
+      "start": 1.67,
+      "end": 8.47,
+      "text": "בטופס מסירה והחזרת רכב מתעדים את מצב הרכב במסירה, בהחזרה, או ברכב חלופי."
+    },
+    {
+      "start": 8.97,
+      "end": 14.67,
+      "text": "פרטי הרכב, מי מוסר ומי מקבל, קילומטראז' ומצב הדלק."
+    },
+    {
+      "start": 15.17,
+      "end": 19.7,
+      "text": "וגם הציוד שנמסר עם הרכב, ונזקים ושריטות שכבר קיימים."
+    },
+    {
+      "start": 20.5,
+      "end": 25.63,
+      "text": "ליד הרכב מתעדים כל שריטה, ומצרפים תמונות מכל הצדדים."
+    },
+    {
+      "start": 28.5,
+      "end": 32.33,
+      "text": "מוסר הרכב מסכים לחתימה אלקטרונית, וחותם באצבע."
+    },
+    {
+      "start": 32.83,
+      "end": 37.13,
+      "text": "גם מקבל הרכב חותם באותו טלפון, ושולחים."
+    },
+    {
+      "start": 37.63,
+      "end": 41.7,
+      "text": "ומורידים קובץ PDF עם התמונות ושתי החתימות."
+    }
+  ],
+  "placement": "after-preview",
+  "youtubeId": "fCG1Fj_mrP4",
+  "placements": [],
+  "screenOnly": true
+}

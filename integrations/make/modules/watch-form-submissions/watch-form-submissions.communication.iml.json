@@ -1,0 +1,8 @@
+{
+    // Empty on purpose. The webhook's `output` already produced the bundle, and
+    // an instant trigger passes it on unchanged when there is no request here.
+    // A request-less `"output": "{{payload}}"` looks equivalent but is not: in
+    // runs started by a delivery, the Formy module placed right after the
+    // trigger then ran without its mapped values (Create a signing request
+    // failed with "Expected Object, but found Array"). Found on 2026-10-23.
+}

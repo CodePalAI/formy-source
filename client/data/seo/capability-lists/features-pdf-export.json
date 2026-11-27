@@ -1,0 +1,15 @@
+{
+  "route": "/features/pdf-export",
+  "capability": "response-pdf",
+  "templates": [
+    "building-committee-receipt-template",
+    "car-sale-agreement-form-template",
+    "employee-performance-appraisal-form-template",
+    "performance-evaluation-form-template",
+    "personal-trainer-agreement-form-template",
+    "price-quote-form-template",
+    "rental-agreement-form-template",
+    "termination-letter-template",
+    "vehicle-handover-form-template"
+  ]
+}

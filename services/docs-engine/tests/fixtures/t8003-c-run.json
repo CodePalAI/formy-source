@@ -1,0 +1,49 @@
+{
+ "note": "C's end-to-end run on t8003 (plan + reviewer decisions), 2026-10-14",
+ "plan": {
+  "rules": [
+   {
+    "id": "r1",
+    "type": "rename_entity",
+    "language": "he",
+    "find": "המוסד לביטוח לאומי",
+    "replace": "הביטוח הלאומי",
+    "morphology": "he_definite_np",
+    "extra_variants": [
+     "המוסד לביטוח הלאומי"
+    ],
+    "exceptions": [
+     "חוק הביטוח הלאומי",
+     "תקנות הביטוח הלאומי",
+     "דמי ביטוח לאומי",
+     "דמי הביטוח הלאומי"
+    ],
+    "ambiguous": [
+     {
+      "pattern": "המוסד",
+      "morphology": "he_definite_np",
+      "proposed_replace": "הביטוח הלאומי",
+      "decision": "ai"
+     }
+    ],
+    "legal_contexts": "review"
+   },
+   {
+    "id": "r2",
+    "type": "replace_logo",
+    "asset": "studio_asset:new_logo",
+    "match": "header_logo"
+   }
+  ]
+ },
+ "decisions": {
+  "r1-a84fb1578406": "replace",
+  "r1-cd623614d799": "keep",
+  "r1-a64f3ab2e607": "keep",
+  "r1-71e2e69dba0f": "replace",
+  "r1-b0c137ee281d": "replace",
+  "r1-9a68c7b17b10": "replace",
+  "r1-284bc5cb3a95": "replace",
+  "r1-fd29c01c7e0c": "replace"
+ }
+}

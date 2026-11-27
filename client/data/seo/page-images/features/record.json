@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/features",
+  "inputs": {
+    "content": "7b8778fdcac0",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/features/index.a3fe73317898.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 46450,
+    "sourceType": "digitalCreation",
+    "alt": "מה אפשר לעשות ב-Formy, ובאיזה מסלול. בנייה, חתימה, שליחה, תגובות, חיבורים, ניהול ו-AI, ומה עוד לא קיים. היכולות של Formy."
+  },
+  "figures": []
+}
