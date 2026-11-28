@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/compare/tofsy",
+  "inputs": {
+    "content": "695074b3607d",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/compare/tofsy.f69e6b4f775d.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 37625,
+    "sourceType": "digitalCreation",
+    "alt": "Formy מול טופסי. מכסות חתימה, סבב חתימות, ניסיון לפני מעבר ומתי להישאר עם טופסי. השוואה של Formy."
+  },
+  "figures": []
+}

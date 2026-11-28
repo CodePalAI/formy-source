@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "path": "/templates/performance-evaluation-form-template",
+  "inputs": {
+    "content": "3c361d4270f6",
+    "page": "154a7e7d7e4b",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/templates/performance-evaluation-form-template.ef936c20140f.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 62422,
+    "sourceType": "composite",
+    "alt": "שאלון הערכה עצמית לעובד. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון.",
+    "previous": [
+      {
+        "src": "/img/og/templates/performance-evaluation-form-template.8f60e8f8f01a.jpg",
+        "bytes": 64984,
+        "until": "2027-05-08"
+      }
+    ]
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "הערכה עצמית לקראת שיחת ההערכה, עם השדות תפקיד, צוות או מחלקה, שם המנהל או המנהלת, תקופת ההערכה ועוד. בכותרת יש מקום לשם העסק",
+      "caption": "כך נראה הטופס \"הערכה עצמית לקראת שיחת ההערכה\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/performance-evaluation-form-template-phone-390.3391dd92d68d.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 13628
+        },
+        {
+          "src": "/img/figures/templates/performance-evaluation-form-template-phone-390.830f74133b87.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 20412
+        },
+        {
+          "src": "/img/figures/templates/performance-evaluation-form-template-phone-780.ac8d3257601a.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 19814
+        },
+        {
+          "src": "/img/figures/templates/performance-evaluation-form-template-phone-780.bc9f452d7553.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 40620
+        }
+      ]
+    }
+  ]
+}

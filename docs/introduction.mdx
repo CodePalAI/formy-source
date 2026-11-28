@@ -1,0 +1,61 @@
+---
+title: "Introduction to Formy"
+description: "An open-source form builder"
+---
+
+import CloudVersion from "/snippets/cloud-version.mdx";
+
+Formy is an open-source form builder designed to empower developers and users alike. It is a product by [CodePal](https://codepal.ai), an Israeli business. This technical documentation serves as your comprehensive guide to understanding, implementing, and contributing to Formy.
+
+<Note>For end-user documentation, feature explanations, and usage guides, please refer to our [Help Center](https://formy.co.il).</Note>
+
+<Info>
+  Formy does not ship OpnForm's Enterprise module, and its OIDC/SSO endpoints
+  are disabled in every Formy build (CI-enforced via
+  `scripts/check-no-enterprise.sh`). Self-hosted Formy therefore has no OIDC,
+  SSO, SAML or SCIM, on any plan and at any instance size. See [Enterprise SSO
+  Roadmap](/configuration/oidc-sso) for the planned Formy-owned path.
+</Info>
+
+<CardGroup cols={2}>
+  <Card title="Cloud Version" icon="cloud" href="https://formy.co.il/?utm_source=docs&utm_medium=introduction&utm_campaign=cloud_version">
+    Managed service with high availability and security.
+  </Card>
+  <Card title="Deploy" icon="server" href="/deployment">
+    Self-host Formy for full control and customization.
+  </Card>
+  <Card title="Contribute" icon="code-branch" href="/contributing">
+    Join our open-source community and contribute.
+  </Card>
+  <Card title="API Reference" icon="book" href="/api-reference">
+    Integrate Formy with our comprehensive API.
+  </Card>
+</CardGroup>
+
+## Features
+
+-   🚀 No-code form builder with unlimited forms and unsigned submissions on every plan; up to 30 fields per form on Free and unlimited fields from Lite.
+-   📝 Various input types: Text, Date, URL, Phone, Email, Checkboxes, Select, Multi-Select, Number, Star-ratings, File uploads & more
+-   🌐 Embed anywhere (website, Notion page, etc.)
+-   📧 Email notifications for form owners & respondents
+-   🔒 Hidden fields and form passwords
+-   🔗 URL form pre-fill
+-   💬 Slack and Discord integrations
+-   🪝 Webhooks
+-   🧠 Form logic and AI-powered form generation
+-   🎨 Customizable colors, images, and custom code
+-   🛡️ Captcha form protection
+-   📅 Form closing date
+-   🔢 Limit on number of submissions
+-   📊 Form analytics
+-   📁 File uploads
+-   🆔 Unique submission ID
+-   📱 Single or multi-page forms
+-   🔍 Form templates for inspiration
+-   🔄 Editable submissions
+-   🌐 Custom domain
+-   🏷️ Remove Formy branding
+-   🔔 Form confirmation emails
+-   ...[and more](https://formy.co.il/pricing)!
+
+<CloudVersion />

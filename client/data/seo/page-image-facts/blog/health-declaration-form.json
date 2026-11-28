@@ -1,0 +1,30 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/blog/health-declaration-form",
+    "cover": true,
+    "entry": {
+      "kicker": "טפסים דיגיטליים",
+      "headline": "טופס הצהרת בריאות דיגיטלי",
+      "visual": {
+        "phones": [
+          "/templates/gym-health-declaration-form-template",
+          "/templates/health-declaration-form-template"
+        ]
+      }
+    },
+    "names": [
+      "הצהרת בריאות למתאמן בחדר כושר",
+      "הצהרת בריאות לחוגים, קייטנות ואירועים"
+    ]
+  },
+  "drawn": {
+    "kicker": "טפסים דיגיטליים",
+    "headline": "טופס הצהרת בריאות דיגיטלי"
+  },
+  "lines": {
+    "headline": [
+      "טופס הצהרת בריאות דיגיטלי"
+    ]
+  }
+}

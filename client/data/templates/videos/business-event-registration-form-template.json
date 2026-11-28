@@ -1,0 +1,84 @@
+{
+  "schema": 1,
+  "slug": "business-event-registration-form-template",
+  "version": "d9acc629",
+  "recordedAt": "2026-10-19T16:47:08.933Z",
+  "uploadDate": "2026-10-16",
+  "title": "טופס הרשמה לאירוע עסקי: כל הנרשמים לכנס או לסדנה בטבלה אחת",
+  "description": "תבנית מוכנה לרישום משתתפים לכנס, ליום עיון או לסדנה: פרטי האירוע בראש הטופס, הרשמה מהנייד עם העדפה תזונתית, שדה למספר הרכב למי שמגיע ברכב, וכל הנרשמים בטבלה אחת עם ייצוא לאקסל.",
+  "duration": 45.42,
+  "width": 1280,
+  "height": 720,
+  "media": {
+    "video": "business-event-registration-form-template.d9acc629.mp4",
+    "poster": {
+      "jpg": "business-event-registration-form-template.d9acc629.jpg",
+      "webp": "business-event-registration-form-template.d9acc629.webp",
+      "avif": "business-event-registration-form-template.d9acc629.avif"
+    },
+    "captions": "business-event-registration-form-template.d9acc629.he.vtt",
+    "bytes": {
+      "video": 3800537,
+      "jpg": 66267,
+      "webp": 26792,
+      "avif": 18184,
+      "captions": 869
+    }
+  },
+  "portrait": null,
+  "chapters": [
+    {
+      "start": 0,
+      "title": "טופס הרשמה לאירוע עסקי"
+    },
+    {
+      "start": 11.8,
+      "title": "הרשמה מהנייד"
+    },
+    {
+      "start": 30.2,
+      "title": "כל הנרשמים בטבלה אחת"
+    }
+  ],
+  "cues": [
+    {
+      "start": 1.67,
+      "end": 6.33,
+      "text": "טופס הרשמה לאירוע עסקי, כמו כנס, יום עיון או סדנה."
+    },
+    {
+      "start": 6.83,
+      "end": 11.47,
+      "text": "בראש הטופס, פרטי האירוע: מה, מתי ואיפה."
+    },
+    {
+      "start": 12.27,
+      "end": 18.1,
+      "text": "ממלאים את טופס ההרשמה מהנייד: שם, אימייל והעדפה תזונתית."
+    },
+    {
+      "start": 18.67,
+      "end": 24.33,
+      "text": "מי שמגיע ברכב מסמן חניה, ומיד נפתח שדה למספר הרכב."
+    },
+    {
+      "start": 24.83,
+      "end": 29.87,
+      "text": "שולחים, ומופיע אישור על המסך, עם כפתור להרשמה נוספת."
+    },
+    {
+      "start": 30.67,
+      "end": 35.47,
+      "text": "אצלכם, כל הנרשמים בטבלה אחת, שורה לכל משתתף."
+    },
+    {
+      "start": 35.97,
+      "end": 42.07,
+      "text": "ואת רשימת הנרשמים מייצאים לאקסל, למשל לתגי שם ולספירת מנות."
+    }
+  ],
+  "placement": "after-preview",
+  "youtubeId": "T316c-4_Xns",
+  "placements": [],
+  "screenOnly": true
+}

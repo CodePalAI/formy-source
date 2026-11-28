@@ -1,0 +1,15 @@
+Formy public source release
+
+Git commit: caa030377a61a1bb01ddaf5c7eb28a99e603c50a
+Generated: 2026-11-28T15:38:10Z
+
+This archive is intended to satisfy the AGPL source-availability obligation for
+the corresponding deployed Formy build. It includes the application source,
+local Formy modifications, dependency manifests/lockfiles, build scripts, Docker
+assets, LICENSE, UPSTREAM.md, and PATCHES.md.
+
+Excluded from this source archive: private CI/deployment workflows, Terraform
+infrastructure, internal business/growth and operational-security documents,
+internal planning prompts, local agent/editor metadata, generated dependency
+caches, compiled bytecode, and runtime .env files/secrets. None of these are
+part of the Corresponding Source needed to build or run the deployed program.

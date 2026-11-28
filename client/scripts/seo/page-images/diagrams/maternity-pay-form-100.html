@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>דמי לידה דרך טופס 100: מהמסרון שאחרי הלידה ועד דמי לידה בלי תביעה</title>
+<!--
+  The way to maternity pay that /blog/form-100-explained tells in its section
+  on form 100 and maternity pay, and nothing more: after the birth National
+  Insurance sends the employee a text message asking her approval to ask the
+  employer for a report on her wages (a voice message to a kosher phone); she
+  approves, the employer sends the report, form 100, from its payroll system,
+  and it is handled automatically, with no claim to file. Below it, after an
+  "or", the other way the section gives: she files form 355 herself and asks
+  the employer to fill in its part; a claim filed more than 12 months after
+  she stopped working may lose the entitlement. Left out on purpose: a
+  transmission during the pregnancy, which the text right above the diagram
+  explains, and the daily amount. No form's layout is drawn.
+  Drawn by ../diagram.mjs at 400 CSS px, at 3x, in the same style as
+  pdf-signing-round.html. Its text is 17px or more: the post shows it at 320px
+  on a 360px phone, where 17px reads at 13.6px.
+-->
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #ffffff; }
+  body {
+    font-family: Rubik, sans-serif;
+    color: #3a3a4d;
+    -webkit-font-smoothing: antialiased;
+  }
+  [data-diagram] {
+    width: 400px;
+    padding: 24px 20px;
+    background: #ffffff;
+  }
+  .node {
+    padding: 14px 16px 16px;
+    border: 1px solid #c4c4d0;
+    border-radius: 12px;
+    background: #ffffff;
+  }
+  .node--start {
+    border-color: #afd4ff;
+    background: #ecf5ff;
+  }
+  .node--end {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .node--end svg {
+    flex: none;
+    width: 24px;
+    height: 24px;
+    margin-top: 2px;
+    color: oklch(52.7% 0.154 150.069);
+  }
+  .node--other {
+    border-style: dashed;
+  }
+  .node h2 {
+    font-size: 20px;
+    line-height: 28px;
+    font-weight: 600;
+    color: #15151c;
+  }
+  .node--start h2 { color: #1f3a85; }
+  .node p {
+    margin-top: 2px;
+    font-size: 18px;
+    line-height: 26px;
+    color: #52526a;
+    text-wrap: balance;
+  }
+  .note {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px dashed #c4c4d0;
+  }
+  .node--start .note { border-top-color: #afd4ff; }
+  .note svg {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    margin-top: 3px;
+    color: #68687c;
+  }
+  .note span {
+    font-size: 17px;
+    line-height: 25px;
+    color: #52526a;
+    text-wrap: balance;
+  }
+  .step {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: 76px;
+    padding-inline-start: 17px;
+  }
+  .step svg {
+    flex: none;
+    width: 24px;
+    height: 76px;
+    color: #2563eb;
+  }
+  .step b {
+    display: block;
+    font-size: 18px;
+    line-height: 26px;
+    font-weight: 600;
+    color: #15151c;
+  }
+  .step span {
+    display: block;
+    font-size: 17px;
+    line-height: 24px;
+    color: #52526a;
+  }
+  .or {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 16px 0 12px;
+    font-size: 17px;
+    line-height: 24px;
+    font-weight: 600;
+    color: #52526a;
+  }
+  .or::before,
+  .or::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: #dcdce4;
+  }
+</style>
+</head>
+<body>
+<div data-diagram>
+  <div class="node node--start">
+    <h2>אחרי הלידה מגיע מסרון</h2>
+    <p>הביטוח הלאומי מבקש מהעובדת אישור לפנות למעסיק לקבלת דיווח על השכר</p>
+    <div class="note">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></g></svg>
+      <span>בטלפון כשר: הודעה קולית במקום המסרון</span>
+    </div>
+  </div>
+  <div class="step">
+    <svg viewBox="0 0 24 76" aria-hidden="true"><path d="M12 8v58M5.5 58.5 12 66l6.5-7.5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div>
+      <b>העובדת מאשרת</b>
+      <span>את הפנייה למעסיק</span>
+    </div>
+  </div>
+  <div class="node">
+    <h2>המעסיק שולח את הדיווח</h2>
+    <p>טופס 100, ממערכת השכר</p>
+  </div>
+  <div class="step">
+    <svg viewBox="0 0 24 76" aria-hidden="true"><path d="M12 8v58M5.5 58.5 12 66l6.5-7.5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div>
+      <b>הטיפול נעשה אוטומטית</b>
+    </div>
+  </div>
+  <div class="node node--end">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m7.5 12.5 3 3 6-6.5"/></g></svg>
+    <div>
+      <h2>דמי לידה בלי להגיש תביעה</h2>
+    </div>
+  </div>
+  <div class="or">או</div>
+  <div class="node node--other">
+    <h2>מי שמגישה בעצמה</h2>
+    <p>ממלאת את טופס התביעה לדמי&nbsp;לידה&nbsp;(355), ומבקשת מהמעסיק למלא בו את החלק שלו</p>
+    <div class="note">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></g></svg>
+      <span>תביעה אחרי 12&nbsp;חודשים מהפסקת&nbsp;העבודה עלולה לאבד את הזכאות</span>
+    </div>
+  </div>
+</div>
+</body>
+</html>

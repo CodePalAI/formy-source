@@ -1,0 +1,941 @@
+---
+title: OAuth Integration Setup
+description: Complete guide to configuring OAuth integrations for Google, Facebook, Apple, Stripe, and Telegram in Formy
+---
+
+Formy supports several OAuth integrations that enable users to connect external services for enhanced functionality. This guide covers setting up Google, Facebook, Apple, Stripe, and Telegram OAuth integrations.
+
+<Info>
+Google and Facebook both match redirect URIs by exact string. Register
+`https://yourdomain.com/oauth/google/callback` on the Google OAuth client and
+`https://yourdomain.com/oauth/facebook/callback` on the Meta app — see
+[Integrations Setup](/configuration/integrations-setup#google-sheets) for
+the full Google walkthrough. Apple is the exception: it POSTs back to the
+API, so its Services ID registers `https://yourdomain.com/api/oauth/apple/bridge`
+— see [Sign in with Apple](#sign-in-with-apple). Stripe also requires an exactly
+registered redirect URI; see [Stripe OAuth](#stripe-oauth). Telegram uses its
+bot-domain configuration.
+</Info>
+
+<Card title="Operator setup guide" icon="plug" href="/configuration/integrations-setup">
+Step-by-step production setup for every integration — including which
+Google APIs to enable, consent-screen scopes, and how credentials are
+stored in AWS Secrets Manager.
+</Card>
+
+<Card title="Developer Guide" icon="code" href="/contributing/new-integration">
+If you're looking to add a new OAuth integration to Formy, check out the complete developer guide with architecture overview and implementation steps.
+</Card>
+
+## Available OAuth Integrations
+
+<CardGroup cols={2}>
+<Card title="Google OAuth" icon="google" href="#google-oauth">
+    Authentication, Google One Tap, and Google Sheets integration for form data export
+</Card>
+
+<Card title="Facebook OAuth" icon="facebook" href="#facebook-oauth">
+    Sign-up and sign-in with a Facebook (Meta) account
+</Card>
+
+<Card title="Sign in with Apple" icon="apple" href="#sign-in-with-apple">
+    Sign-up and sign-in with an Apple ID, including Hide My Email addresses
+</Card>
+
+<Card title="Stripe OAuth" icon="stripe" href="#stripe-oauth">
+    One-time card payments, only on an enabled deployment with an eligible merchant account
+</Card>
+
+<Card title="Telegram OAuth" icon="telegram" href="#telegram-oauth">
+    Notification integration for form submission alerts via Telegram
+</Card>
+</CardGroup>
+
+## Native authentication provenance
+
+The native login writer can distinguish a completed Google, Google One Tap,
+Facebook or Apple sign-in from an integration-only OAuth connection. This is a separate
+**unavailable-by-default prerequisite**, not passwordless verification for an MCP
+approval. It adds no authentication method, provider request, UI readiness flag
+or public endpoint.
+
+`GOOGLE_AUTHENTICATION_NAMESPACE_REVISION`,
+`FACEBOOK_AUTHENTICATION_NAMESPACE_REVISION` and
+`APPLE_AUTHENTICATION_NAMESPACE_REVISION` default to unset. Ordinary legacy
+sign-in remains available without enrollment. Provider tokens, signup metadata,
+matching email addresses, JWT creation/refresh, and integration scopes are not
+enrollment evidence. Only a completed native login, including current required
+MFA, can enroll a sole native identity row. Ambiguous identity rows are refused
+by the shared writer rather than arbitrarily chosen; ambiguous native MFA rows
+are refused by the provenance completion branch. Existing unlink policies still
+apply.
+
+<Warning>
+Do not set these revision values as a readiness shortcut. Deployment requires
+separate approval, the additive migration, drained older writers and an explicit
+namespace transition. Qualification runs migrations and namespace commands only
+in owned test databases; it does not activate a deployment. A provenance binding
+does not establish recent primary authentication and cannot approve an MCP action.
+</Warning>
+
+The operator interface is
+`php artisan native-oauth:namespace google --expect=<current-revision>` (or
+`facebook`, or `apple`); use `--expect=0` only for first creation. `--disable` also advances
+the revision. The command changes only that provider's namespace row. Publish
+its resulting revision to the matching runtime setting before accepting new
+provenance logins. Advance again on activation, disable, client/enrollment-policy
+changes and rollback to an older configuration. Never delete the row, decrement
+the revision, or assume changing `.env` detects an A-to-B-to-A rollback.
+
+First enrollment, re-enrollment in a new namespace, and removal of an enrolled
+provider advance that user's native security history. **All earlier policy-3 MCP
+consents for that user become stale**, across every client and grant, and need
+fresh consent. Identical repeated login, token refresh and integration-only
+maintenance do not advance that history.
+
+The scheduler prunes at most 1,000 login candidates every 15 minutes after their
+original ten-minute deadline has been past for 24 hours. Consumed candidates use
+the same retention rule. Further bounded
+`php artisan native-oauth:prune-logins --limit=1000` invocations can drain a
+backlog; a bounded batch is not a total table-size cap. Keep the existing
+scheduler watchdog operational. Missing or expired database candidates remain
+refused even if an old pending-login cache entry survives.
+
+See the [native provenance contract](/development/mcp-oauth-foundation#native-authentication-provenance-prerequisite)
+for lock order, retained mutexes, compatibility and the separate fresh-proof gap.
+
+## Google OAuth
+
+Google OAuth enables user authentication and integrates with Google Sheets for exporting form submissions.
+
+### Features
+- **User Authentication**: Allow users to sign up and log in with their Google accounts
+- **Google One Tap**: Seamless authentication with Google's One Tap sign-in widget
+- **Google Sheets Integration**: Export form submissions directly to Google Sheets
+- **Automatic Scope Management**: Formy requests appropriate permissions based on usage
+
+### Setup Steps
+
+<Steps>
+<Step title="Create Google Cloud Project">
+    Navigate to the [Google Cloud Console](https://console.cloud.google.com/) and create a new project or select an existing one.
+</Step>
+
+<Step title="Enable APIs">
+    Enable the following APIs for your project:
+    - Google+ API (for authentication)
+    - Google Drive API (for Sheets integration)
+    - Google Sheets API (for spreadsheet access)
+</Step>
+
+<Step title="Configure OAuth Consent Screen">
+    1. Go to **Google Auth Platform** (`console.cloud.google.com/auth/overview`).
+       The old **APIs & Services > OAuth consent screen** link redirects here.
+    2. Choose **External** user type (unless using Google Workspace)
+    3. Fill in the required information:
+       - **App name**: Your application name
+       - **User support email**: Your contact email
+       - **Developer contact information**: Your email address
+    4. Declare scopes under **Data Access** — Formy requests them per
+       intent at runtime, but undeclared scopes fail once the app is published
+    5. Add test users under **Audience** while the app is in testing mode
+</Step>
+
+<Step title="Create OAuth Credentials">
+    1. Go to **APIs & Services > Credentials**
+    2. Click **Create Credentials > OAuth 2.0 Client IDs**
+    3. Select **Web application** as the application type
+    4. Add authorized origins:
+       ```
+       https://yourdomain.com
+       ```
+    5. Add authorized redirect URIs — exactly this, with no trailing slash:
+       ```
+       https://yourdomain.com/oauth/google/callback
+       ```
+       This is `FRONT_URL` + `/oauth/google/callback`, the default of
+       `GOOGLE_REDIRECT_URL`. Anything else fails with
+       `redirect_uri_mismatch`.
+    
+    <Info>
+    For Google One Tap to work, ensure your domain is added to the authorized origins. This enables the seamless authentication widget to function properly.
+    </Info>
+    
+    <Check>
+    Save the **Client ID** and **Client Secret** for environment configuration.
+    </Check>
+</Step>
+
+<Step title="Configure Environment Variables">
+    Add the following variables to your backend `.env` file:
+    
+    ```bash
+    GOOGLE_CLIENT_ID=your_google_client_id
+    GOOGLE_CLIENT_SECRET=your_google_client_secret
+    GOOGLE_FONTS_API_KEY=your_google_fonts_api_key (optional)
+    ```
+    
+    <Note>
+    The Google Fonts API key is optional and only needed if you want to use Google Fonts in your forms.
+    </Note>
+</Step>
+</Steps>
+
+### Consent and refresh tokens
+
+Signing in asks only for `openid`, `profile` and `email`, with
+`prompt=select_account` and no offline access. Google shows its consent screen
+on a user's first sign-in, and emails them a "You shared some Google Account
+data with …" summary for that grant. A returning user skips both.
+
+Connecting Google Sheets or Drive, and Google Forms import, send
+`access_type=offline` with `prompt=consent`. Formy calls Google for those after
+the user has left, and Google returns a refresh token only on a consent it has
+just shown. A later sign-in never replaces the access token, refresh token or
+scopes those connections stored on the same account.
+
+## Facebook OAuth
+
+Facebook (Meta) OAuth lets people sign up and sign in with their Facebook
+account. It is **authentication only** — there is no Facebook counterpart to
+Google Sheets, so Formy rejects any attempt to connect Facebook as a form
+integration.
+
+### Features
+- **User Authentication**: Sign up and sign in with a Facebook account
+- **Account Linking**: A visitor who already has a Formy account under the same
+  address is signed into it rather than being refused or duplicated
+- **No Extra Dependency**: Uses Laravel Socialite's built-in Facebook driver
+
+<Warning>
+**HTTPS is mandatory.** Meta requires the OAuth redirect URI to use HTTPS
+outside of `localhost`, and matches it by exact string. Register
+`https://yourdomain.com/oauth/facebook/callback` — this is `FRONT_URL` +
+`/oauth/facebook/callback`, the default of `FACEBOOK_REDIRECT_URL`. Anything
+else fails with *"URL Blocked: This redirect failed…"*.
+</Warning>
+
+### Setup Steps
+
+<Steps>
+<Step title="Create the Meta App">
+    1. Go to [developers.facebook.com/apps](https://developers.facebook.com/apps/) and click **Create app**
+    2. Choose the use case **Authenticate and request data from users with Facebook Login**
+    3. Give the app a name and a contact email
+</Step>
+
+<Step title="Add and Configure Facebook Login">
+    1. Add the **Facebook Login** product, then open its **Settings**
+    2. **Valid OAuth Redirect URIs** — add each environment, exactly, with no trailing slash:
+       ```
+       https://yourdomain.com/oauth/facebook/callback
+       https://staging.yourdomain.com/oauth/facebook/callback
+       ```
+    3. Turn **Client OAuth Login** and **Web OAuth Login** on
+    4. Turn **Enforce HTTPS** on
+    5. Leave **Login with the JavaScript SDK** off — Formy performs the whole
+       handshake server-side and never loads Meta's SDK in the browser
+</Step>
+
+<Step title="Fill In App Settings > Basic">
+    Meta will not approve an app without these:
+    - **Privacy Policy URL**: `https://yourdomain.com/privacy-policy`
+    - **Terms of Service URL**: `https://yourdomain.com/terms-conditions`
+    - **User Data Deletion**: required for any app that stores user data. The
+      simplest compliant option is **Data Deletion Instructions URL** pointing at
+      a page that explains how to delete a Formy account — no extra endpoint to
+      build. A callback URL is the alternative if you prefer Meta to notify you.
+    - App icon and category
+</Step>
+
+<Step title="Request Advanced Access">
+    Under **App Review > Permissions and Features**, request **Advanced Access**
+    for `email` and `public_profile`.
+
+    <Warning>
+    Until this is granted, only people with a role on the app (admin, developer
+    or tester) can complete sign-in. Everyone else is stopped by Facebook
+    *before* the request ever reaches Formy, with Facebook's own error page.
+    This is the single most common source of "Facebook login is broken" reports
+    during setup — check the app's mode first.
+    </Warning>
+</Step>
+
+<Step title="Configure Environment Variables">
+    Copy the **App ID** and **App Secret** from **App settings > Basic** into
+    your backend `.env` file:
+
+    ```bash
+    FACEBOOK_CLIENT_ID=your_facebook_app_id
+    FACEBOOK_CLIENT_SECRET=your_facebook_app_secret
+    ```
+
+    The button appears on the login and register pages as soon as both values
+    are present — no restart or rebuild of the client is needed, only the next
+    feature-flag refresh.
+</Step>
+</Steps>
+
+### How Formy Treats Facebook Email Addresses
+
+Facebook publishes no `email_verified` claim — not on the Graph response and not
+on the Limited Login ID token. What it does instead is omit any address the
+account has not confirmed, so an address that arrives is one Meta already stands
+behind.
+
+That is an inference rather than a claim, so Formy does not treat a Facebook
+address as proof of inbox control by default. A Facebook sign-in still creates a
+new account (verified through Formy's own email) and still reaches an account it
+is already linked to. It is refused with a 409 only when the address already has
+an account under another sign-in method, whose owner must sign in the way they
+registered. Set `FACEBOOK_TRUST_EMAIL=true` to accept Meta's inference: Facebook
+then links to, or claims, the account that holds the same address, exactly as
+Google does (see [Existing accounts](#existing-accounts)).
+
+<Note>
+**If Facebook returns no address at all** — the visitor unticked the email
+permission, or the account has none — Formy stops with a clear message asking
+them to approve email sharing or register with an email and password. It never
+creates a half-formed account. Formy re-requests the permission on the next
+attempt, so an accidental decline is recoverable.
+</Note>
+
+### Deploying to production (formy.co.il)
+
+Production follows the same three-part pattern as every other credentialed
+integration — Terraform owns the secret *container*, the value is written
+out-of-band, and a repo variable is the injection toggle. See
+[Integrations Setup](/configuration/integrations-setup#where-credentials-live-in-production)
+for the full explanation.
+
+<Steps>
+<Step title="Deploy the Terraform change">
+    Already merged. The two values are keys in the `formy/prod/app` JSON
+    secret: `FACEBOOK_CLIENT_ID` and `FACEBOOK_CLIENT_SECRET`. Nothing
+    changes for users: `FACEBOOK_OAUTH_ENABLED` defaults to `false`, so
+    nothing is injected and the button does not render.
+</Step>
+
+<Step title="Populate the secret values">
+    ```bash
+    python3 scripts/secrets/app_secret.py set FACEBOOK_CLIENT_ID      # the Meta App ID
+    python3 scripts/secrets/app_secret.py set FACEBOOK_CLIENT_SECRET  # the Meta App Secret
+    ```
+
+    Each prompts for the value without echoing it (or reads it from stdin).
+
+    <Warning>
+    Populate both before flipping the variable. ECS refuses to start a task
+    whose `secrets` block names a key the secret does not hold, so a
+    half-populated pair crash-loops every API task. `deploy-prod.yml` checks
+    every key the plan needs and fails the deploy first, but do not rely on
+    it alone.
+    </Warning>
+</Step>
+
+<Step title="Flip the repo variable">
+    **Settings → Secrets and variables → Actions → Variables**, set
+    `FACEBOOK_OAUTH_ENABLED=true`. Or from the CLI:
+
+    ```bash
+    gh variable set FACEBOOK_OAUTH_ENABLED --body true --repo CodePalAI/formy
+    ```
+</Step>
+
+<Step title="Redeploy">
+    Run the **Deploy to Production** workflow (`workflow_dispatch`), or push to
+    `main`. Terraform adds the pair to the API, queue and scheduler task
+    definitions and ECS rolls out new tasks.
+</Step>
+
+<Step title="Verify">
+    ```bash
+    curl -s https://formy.co.il/api/content/feature-flags \
+      | grep -o '"facebook":{"auth":[a-z]*'
+    ```
+    Then load `https://formy.co.il/login` — the Facebook button should render
+    below the Google one, above the "or" divider.
+</Step>
+</Steps>
+
+Rotating the app secret later needs only step 2 plus an ECS service restart —
+no Terraform apply, because the task definition references the secret ARN
+rather than its value.
+
+## Sign in with Apple
+
+Sign in with Apple lets people sign up and sign in with their Apple ID. Like
+Facebook it is **authentication only** — there is no Apple counterpart to
+Google Sheets, so Formy rejects any attempt to connect Apple as a form
+integration.
+
+### How Apple differs
+
+- **Apple calls back with a POST, to the API.** Asking for the person's name
+  and email obliges Apple's `form_post` response mode: Apple's page submits the
+  result to the Services ID's Return URL rather than redirecting to it. That URL
+  is Formy's bridge, `https://yourdomain.com/api/oauth/apple/bridge`, not the
+  `/oauth/apple/callback` page. The bridge accepts only a sign-in Formy itself
+  started for Apple (its `state` must still be in the five-minute OAuth
+  context), keeps the name Apple sent, and redirects to
+  `/oauth/apple/callback`, which completes the sign-in exactly as it does for
+  Google and Facebook. The bridge never signs anyone in or creates an account.
+- **There is no client secret to copy.** Apple's client secret is an ES256 JWT
+  signed with your Sign in with Apple key, and Apple refuses one that claims to
+  live longer than six months. Formy signs its own from `APPLE_TEAM_ID`,
+  `APPLE_KEY_ID` and `APPLE_PRIVATE_KEY` when it needs one — valid for a day,
+  re-signed every twelve hours — so nothing ever needs rotating by hand.
+- **The name arrives once.** Apple sends the person's name only on their first
+  authorization of Formy, and they may decline to share it. Formy registers the
+  account under that name, or under the email address when there is none; the
+  person can rename themselves in account settings. Later sign-ins never
+  change the name.
+- **Hide My Email.** A person may share a private relay address
+  (`…@privaterelay.appleid.com`). Apple vouches for it and forwards mail to the
+  real inbox, but only from senders you register — see step 4.
+
+### Setup Steps
+
+These need a paid Apple Developer Program membership, and the Account Holder or
+Admin role, in [Certificates, Identifiers & Profiles](https://developer.apple.com/account/resources).
+
+<Steps>
+<Step title="Enable Sign in with Apple on an App ID">
+    1. **Identifiers** → pick the App ID for Formy, or create one (**+** → App
+       IDs → App, with a bundle ID such as `il.co.formy`)
+    2. Tick **Sign in with Apple**, leave it as a **primary** App ID, and save
+    3. Note your **Team ID**, shown at the top right of the developer account
+       (it is also the App ID prefix). This is `APPLE_TEAM_ID`
+</Step>
+
+<Step title="Create a Services ID for the website">
+    1. **Identifiers** → **+** → **Services IDs** → Continue
+    2. Description `Formy`, identifier such as `il.co.formy.signin`. This
+       identifier — not the App ID — is `APPLE_CLIENT_ID`
+    3. Register it, open it again, tick **Sign in with Apple** and click
+       **Configure**
+    4. **Primary App ID**: the App ID from step 1
+    5. Under **Website URLs** (older consoles split this into *Domains and
+       Subdomains* and *Return URLs*), add the domain and the return URL —
+       exactly, HTTPS, no trailing slash:
+       ```
+       formy.co.il
+       https://formy.co.il/api/oauth/apple/bridge
+       ```
+       For another deployment this is `APP_URL` + `/api/oauth/apple/bridge`,
+       the default of `APPLE_REDIRECT_URL`
+    6. **Done** → **Continue** → **Save**. No verification file is needed
+</Step>
+
+<Step title="Create a Sign in with Apple key (.p8)">
+    1. **Keys** → **+**, name it, tick **Sign in with Apple** → **Configure** →
+       choose the primary App ID from step 1 → Save → Continue → **Register**
+    2. **Download** the `AuthKey_<KEY ID>.p8` file. Apple lets you download it
+       once; keep it in your password manager
+    3. The **Key ID** shown on the page is `APPLE_KEY_ID`; the file's contents
+       are `APPLE_PRIVATE_KEY`
+
+    A primary App ID can hold two keys, so a replacement key can be created and
+    deployed before the old one is revoked.
+</Step>
+
+<Step title="Register Formy's mail with Apple's private relay">
+    Without this, every verification email, password reset and form
+    notification sent to a Hide My Email address bounces.
+
+    1. **Services** → **Sign in with Apple for Email Communication** →
+       **Configure**
+    2. Under **Email Sources**, register the sending domains:
+       - `formy.co.il` — the domain of the From address, which Amazon SES signs
+         with DKIM (`d=formy.co.il`)
+       - `mail.formy.co.il` — SES's custom MAIL FROM (envelope sender) domain,
+         which passes SPF
+    3. Also register the From addresses Formy sends with: `support@formy.co.il`
+       (`MAIL_FROM_ADDRESS`) and `notifications@formy.co.il`
+       (`MAIL_FORM_FROM_ADDRESS`)
+    4. Check that the table reports each source as passing SPF
+
+    Register any other From address or domain before Formy starts sending from
+    it, or mail from it to relay addresses will bounce.
+</Step>
+
+<Step title="Configure Environment Variables">
+    ```bash
+    APPLE_CLIENT_ID=il.co.formy.signin   # the Services ID, not the App ID
+    APPLE_TEAM_ID=ABCDE12345
+    APPLE_KEY_ID=XYZ9876543
+    APPLE_PRIVATE_KEY="<the full contents of AuthKey_XYZ9876543.p8>"
+    # Only if the API is not reachable at APP_URL + /api:
+    # APPLE_REDIRECT_URL=https://formy.co.il/api/oauth/apple/bridge
+    ```
+
+    `APPLE_PRIVATE_KEY` takes the `.p8` file's contents as they are (multi-line,
+    or on one line with `\n` escapes), the same contents base64-encoded
+    (`base64 -i AuthKey_XYZ9876543.p8`), or a path to the file. There is no
+    `APPLE_CLIENT_SECRET`.
+
+    The button appears on the login and register pages once all four values
+    are set and the key loads as a P-256 key — no client rebuild is needed, only
+    the next feature-flag refresh.
+</Step>
+</Steps>
+
+### How Formy Treats Apple Email Addresses
+
+Apple states verification explicitly, as `email_verified` in the identity token,
+so Formy reads it just as it reads Google's claim. A verified address, private
+relay addresses included, may sign into an existing Formy account under the same
+address, and a new account starts out verified. An unverified one — possible for
+Apple at Work & School accounts — is refused linking into an existing account
+with a 409, and a new account has to confirm Formy's own verification email.
+There is no `TRUST_EMAIL` switch as there is for Facebook, because Apple's claim
+is explicit.
+
+An account created with Hide My Email belongs to the relay address. If the
+same person later registers with their real address another way, that is a
+separate Formy account.
+
+<Note>
+**If Apple returns no address at all** — possible for an Apple ID that has
+none — Formy stops with the same message it shows for Facebook, asking the
+person to share an email or register with an email and password, and creates
+nothing.
+</Note>
+
+### Deploying to production (formy.co.il)
+
+The same three-part pattern as Facebook. See
+[Integrations Setup](/configuration/integrations-setup#where-credentials-live-in-production).
+
+<Steps>
+<Step title="Deploy the Terraform change">
+    Already merged. The four values are keys in the `formy/prod/app` JSON
+    secret: `APPLE_CLIENT_ID`, `APPLE_TEAM_ID`, `APPLE_KEY_ID` and
+    `APPLE_PRIVATE_KEY`. `APPLE_OAUTH_ENABLED` defaults to `false`, so nothing
+    is injected and the button does not render.
+</Step>
+
+<Step title="Populate the secret values">
+    ```bash
+    python3 scripts/secrets/app_secret.py set APPLE_CLIENT_ID    # the Services ID
+    python3 scripts/secrets/app_secret.py set APPLE_TEAM_ID
+    python3 scripts/secrets/app_secret.py set APPLE_KEY_ID
+    python3 scripts/secrets/app_secret.py set APPLE_PRIVATE_KEY < AuthKey_XYZ9876543.p8
+    ```
+
+    Each prompts for the value without echoing it, or reads it from stdin as
+    the last line does. Populate all four before flipping the variable: ECS
+    refuses to start a task whose `secrets` block names a key the secret does
+    not hold.
+</Step>
+
+<Step title="Flip the repo variable">
+    ```bash
+    gh variable set APPLE_OAUTH_ENABLED --body true --repo CodePalAI/formy
+    ```
+</Step>
+
+<Step title="Redeploy">
+    Run the **Deploy to Production** workflow, or push to `main`.
+</Step>
+
+<Step title="Verify">
+    ```bash
+    curl -s https://formy.co.il/api/content/feature-flags \
+      | grep -o '"apple":{"auth":[a-z]*'
+    ```
+    `"apple":{"auth":true` means all four values arrived and the key loads.
+</Step>
+</Steps>
+
+Rotating the key later: create a second key for the same App ID, `set` the new
+`APPLE_KEY_ID` and `APPLE_PRIVATE_KEY`, restart the ECS services, then revoke the
+old key. The next sign-in signs a fresh client secret with the new key.
+
+## Stripe OAuth
+
+This integration describes one-time card payments from form respondents to the
+form owner's connected Stripe account. It uses
+[Standard-account OAuth](https://docs.stripe.com/connect/oauth-reference) with
+`read_write` access and
+[direct charges](https://docs.stripe.com/connect/direct-charges), not destination
+charges, Express/Custom onboarding, Global Payouts, or merchant subscriptions.
+
+<Warning>
+Configuration is not merchant approval. The deployment must expose
+`payments.enabled=true`, and the merchant's legal entity, Stripe account,
+charge capabilities, bank and payout arrangement must all be eligible.
+The current `stripe_connect_enabled()` helper disables this integration on
+self-hosted deployments even when credentials are present. A Formy plan upgrade
+does not override that gate or Stripe eligibility.
+</Warning>
+
+### Merchant country, currency and settlement
+
+An Israeli cardholder or an ILS charge does not establish eligibility for an
+Israeli merchant entity or a payout to an Israeli bank. The
+[Stripe Payments country list](https://stripe.com/global) reviewed on September 5,
+2026 did not list Israel. Stripe's
+[Express/Custom availability documentation](https://docs.stripe.com/connect/accounts)
+does list Israel in some arrangements, with cross-border restrictions. Those
+arrangements must not be assumed to work through Formy's existing OAuth/direct-charge
+integration; equally, this is not a claim that every Israel-related Stripe use is
+impossible.
+
+Check [presentment currencies](https://docs.stripe.com/currencies) and
+[settlement/payout requirements](https://docs.stripe.com/payments/currencies/settlement-payouts)
+separately. The editor defaults an unset currency to USD, not ILS. Fees, conversion
+and payout terms depend on the actual account and platform agreement.
+
+Paddle concerns the merchant's purchase of a **Formy subscription**, not
+respondent payments to that merchant. It does not enable a local acquiring
+option in the form payment field. Bit and PayPal are not native methods in this
+card-only flow.
+
+### Setup Steps
+
+<Steps>
+<Step title="Confirm the supported platform and merchant arrangement">
+    Before configuring credentials, confirm the platform country, connected-account
+    model, merchant legal entity and required charge/payout capabilities with Stripe.
+    Review Connect settings in your [Stripe Dashboard](https://dashboard.stripe.com/).
+    An OAuth return or an account ID is not evidence that charges and payouts are enabled.
+</Step>
+
+<Step title="Configure Platform Settings">
+    1. Set your **Platform name** and **Support email**
+    2. Add your website URL in **Brand settings**
+    3. Register the exact **Redirect URI**: `FRONT_URL` + `/oauth/stripe/callback`,
+       or the exact configured `STRIPE_REDIRECT_URL`. Match scheme, hostname,
+       path and trailing slash; Formy does not register this with Stripe for you.
+    4. Save your settings
+</Step>
+
+<Step title="Get OAuth Credentials">
+    1. In **Settings > Connect > Platform settings**
+    2. Find your **Platform client ID** in the OAuth settings section
+    3. Identify the publishable and secret API keys for the same platform and mode.
+    
+    <Check>
+    Keep secret keys server-side. Never mix live and test credentials or paste keys into support reports.
+    </Check>
+</Step>
+
+<Step title="Configure Environment Variables">
+    Add the following variables to your backend `.env` file:
+    
+    ```bash
+    STRIPE_CLIENT_ID=your_stripe_client_id
+    STRIPE_KEY=your_stripe_publishable_key
+    STRIPE_SECRET=your_stripe_secret_key
+    STRIPE_REDIRECT_URL=https://yourdomain.com/oauth/stripe/callback
+    ```
+    
+    <Note>
+    The helper requires nonempty resolved `services.stripe.client_id`,
+    `client_secret`, `key` and `secret`. In the current configuration,
+    `client_secret` uses `STRIPE_CLIENT_SECRET` when set, otherwise
+    `STRIPE_SECRET`. The publishable key is used by Stripe Elements; the secret
+    key is used server-side. Presence of these settings is only a deployment
+    prerequisite, not proof of account eligibility or a working payment workflow.
+    </Note>
+</Step>
+</Steps>
+
+### Payment status, receipts and refunds
+
+The form uses a card PaymentIntent, not a recurring subscription. A required
+payment failure stops final form submission; do not promise a persisted pending
+submission. Partial submission is a separate setting. A `processing` result or
+saved PaymentIntent ID is not proof of bank settlement.
+
+The confirmation flow supplies `receipt_email`, but
+[Stripe receipts](https://docs.stripe.com/receipts) depend on payment success and
+the connected account's settings. Do not promise immediate delivery, Hebrew
+locale, or an Israeli tax invoice/receipt. Formy submission emails and separately
+configured fiscal-document integrations such as Morning are distinct outputs.
+
+Manage [refunds in Stripe](https://docs.stripe.com/refunds); refunds can pend or
+fail, and this form flow does not promise automatic refund-status reconciliation
+back into a submission. Review the processor's applicable fees.
+
+Stripe Elements reduces direct card-data handling; it does not remove the
+merchant's [PCI responsibilities](https://docs.stripe.com/security/guide), annual
+attestation, or applicable privacy/tax obligations. Never collect card numbers or
+CVV in ordinary form fields.
+
+## Telegram OAuth
+
+Telegram OAuth enables notification integration, allowing Formy to send form submission alerts to Telegram chats.
+
+### Features
+- **Form Notifications**: Receive instant notifications when forms are submitted
+- **Rich Messages**: Formatted messages with form data and submission details
+- **Multiple Chats**: Connect different Telegram accounts for various forms
+
+<Warning>
+**Domain Requirement**: Telegram requires that your bot is linked to a valid domain with HTTPS. Localhost URLs are not supported. For development, consider using a tunneling service like [localtunnel](https://theboroer.github.io/localtunnel-www/) to expose your local development server with a public HTTPS URL.
+</Warning>
+
+### Setup Steps
+
+<Steps>
+<Step title="Create Telegram Bot">
+    1. Open Telegram and search for [@BotFather](https://t.me/botfather)
+    2. Start a conversation and send `/newbot`
+    3. Follow the prompts to name your bot and choose a username
+    4. Save the **Bot Token** provided by BotFather
+    
+    <Check>
+    Your bot token will look like: `123456789:ABCdefGHIjklMNOpqrsTUVwxyz`
+    </Check>
+</Step>
+
+<Step title="Link Domain to Bot">
+    1. Send `/setdomain` to [@BotFather](https://t.me/botfather)
+    2. Select your bot from the list
+    3. Enter your domain (e.g., `yourdomain.com` or for development: `abc123.loca.lt`)
+    4. BotFather will confirm the domain has been linked
+    
+    <Note>
+    **For Development**: If you're developing locally, use [localtunnel](https://theboroer.github.io/localtunnel-www/) to get a public HTTPS URL:
+    ```bash
+    npm install -g localtunnel
+    lt --port 3000  # Replace 3000 with your local port
+    ```
+    Use the provided `.loca.lt` URL as your domain with BotFather.
+    </Note>
+</Step>
+
+<Step title="Configure Environment Variables">
+    Add the following variable to your backend `.env` file:
+    
+    ```bash
+    TELEGRAM_BOT_TOKEN=your_bot_token # format: 1234567890:ABCdefGHIjklMNOpqrsTUVwxyz
+    ```
+    
+    <Note>
+    The bot ID is automatically extracted from the bot token (the numeric part before the colon), so you don't need to configure it separately.
+    </Note>
+</Step>
+
+<Step title="Test Your Bot">
+    1. Start a conversation with your bot in Telegram
+    2. Connect the bot in Formy's integration settings
+    3. Submit a test form to verify notifications work
+    
+    <Check>
+    You should receive a formatted message with form submission details.
+    </Check>
+</Step>
+</Steps>
+
+## Security Considerations
+
+<Warning>
+**Important Security Notes:**
+- Never commit OAuth credentials to version control
+- Use environment variables for all sensitive configuration
+- Regularly rotate your OAuth secrets and API keys
+- Monitor OAuth application usage in your provider dashboards
+</Warning>
+
+### Existing accounts
+
+When a Google, Google One Tap or Apple sign-in (or Facebook, with
+`FACEBOOK_TRUST_EMAIL=true`) arrives for an address that already has a Formy
+account under another sign-in method, the provider's verified-address claim
+decides what happens:
+
+- **The provider does not vouch for the address:** the sign-in is refused with a
+  409, and nothing is linked.
+- **It vouches, and the account's address is verified:** the sign-in links to
+  that account and signs in. Its password, tokens and 2FA stay as they are.
+- **It vouches, but the account's address was never verified:** the sign-in
+  claims the account. Anyone can register an address they do not own with a
+  password, so whoever registered it loses every way in:
+  - the password is cleared;
+  - every personal access token is deleted;
+  - every MCP connection is revoked;
+  - 2FA is turned off;
+  - every other OAuth identity is unlinked;
+  - every JWT issued before the claim stops working, through the user's
+    `tokens_valid_after`.
+
+  The forms, submissions and workspaces stay with the account. Each claim is
+  logged as "OAuth sign-in claimed an account whose address was unverified",
+  with counts of what was revoked. A legitimate owner who had registered with a
+  password can set one again through "Forgot password".
+
+  A Fireberry sign-in by emailed code claims such an account the same way
+  (the shared `UnverifiedAccountClaim`), logged as "Fireberry code sign-in
+  claimed an account whose address was unverified", before it connects the
+  organization or links the person to the account.
+
+  The owner is told about it twice:
+  - **An email** (`AccountClaimedEmail`, queued after the claim commits) to the
+    claimed address. It lists what was cut off, says how to get a password and
+    2FA back, and links to the workspace members settings. The link is a plain
+    app URL with no token.
+  - **A dashboard notice** ("בדקו מי יכול לגשת לחשבון"), shown only when the
+    claim kept someone else's access in place: workspace members, form
+    integrations, Zapier hooks, Cardcom or Morning connections, or a linked
+    CashCow store. It links to the members and payments settings. It stays
+    until the owner answers "הכול מוכר לי" (`POST /user/claim-review`), which
+    clears `users.claim_review_pending_at`. An impersonating admin's answer
+    doesn't clear it.
+
+Changing the address under Settings > Profile clears its verified state, so an
+account cannot carry a verified address over to someone else's.
+
+### Binding a sign-in to the browser that started it
+
+The `state` in a provider's redirect is visible to whoever starts the flow, so
+on its own it would let someone hand their finished callback URL to another
+person: that person would be signed in to the attacker's account, or would
+connect the attacker's Google account to their own workspace. Two checks stop
+this, and both run before the code is exchanged with the provider:
+
+- **The browser.** `POST /oauth/connect/{provider}` sets an HttpOnly,
+  `SameSite=Lax` cookie named `formy_oauth_<state>` holding a random nonce; the
+  cached context keeps only its SHA-256 hash. The callback needs that cookie
+  back, and otherwise answers 403 `oauth_browser_mismatch`. A successful
+  callback deletes it; it expires after 10 minutes anyway.
+- **The account.** A connection (`integration` or `forms_import`) remembers the
+  Formy account that started it. A callback signed in as anyone else gets 403
+  `oauth_initiator_mismatch`, and a signed-out one gets 401. Nothing is
+  connected in either case.
+
+The client sends the OAuth connect and callback requests with
+`credentials: 'include'`. In production the API shares the site's origin and
+that changes nothing. In split-origin development (the API on its own port) it
+is what carries the cookie, and it relies on `APP_DEV_CORS=true`, which
+`docker-compose.dev.yml` and the Codex worktree scripts already set. A browser
+that blocks every cookie for the site cannot complete a redirect sign-in; Google
+One Tap is unaffected.
+
+## Troubleshooting
+
+<AccordionGroup>
+<Accordion title="Google OAuth Issues">
+    **Common problems and solutions:**
+    
+    - **"OAuth app blocked"**: Ensure your OAuth consent screen is properly configured
+    - **"Invalid redirect URI"**: The redirect URI on the OAuth client must exactly match `FRONT_URL` + `/oauth/google/callback` — check scheme, `www`, and trailing slashes
+    - **"Insufficient permissions"**: Check that required APIs are enabled in Google Cloud Console
+    - **"Quota exceeded"**: Monitor your API usage in Google Cloud Console
+</Accordion>
+
+<Accordion title="Facebook OAuth Issues">
+    **Common problems and solutions:**
+
+    - **"URL Blocked: This redirect failed"**: The URI in **Facebook Login >
+      Settings > Valid OAuth Redirect URIs** does not match byte for byte. It
+      must be `FRONT_URL` + `/oauth/facebook/callback`, HTTPS, no trailing slash
+    - **Facebook's own error page, before Formy is reached**: the app is still
+      in Development mode, or `email` has not been granted Advanced Access.
+      Only app admins, developers and testers can sign in until App Review
+      clears — check this first
+    - **"We didn't receive an email address from Facebook"**: the visitor
+      unticked the email permission, or the account has no confirmed address.
+      Formy re-requests the permission automatically on the next attempt
+    - **An existing user is refused with "an account already exists"**:
+      the address already has an account under another sign-in method, and
+      `FACEBOOK_TRUST_EMAIL` is `false` (the default). That is working as
+      designed; the user must sign in the way they registered
+    - **The button does not appear**: both `FACEBOOK_CLIENT_ID` and
+      `FACEBOOK_CLIENT_SECRET` must be set. The feature-flag payload is cached
+      for an hour but is keyed on these values, so a corrected deploy takes
+      effect on the next request
+</Accordion>
+
+<Accordion title="Sign in with Apple Issues">
+    **Common problems and solutions:**
+
+    - **Apple's page reports `invalid_request` or an invalid redirect URI**:
+      the Services ID's return URL does not match `APPLE_REDIRECT_URL` (by
+      default `APP_URL` + `/api/oauth/apple/bridge`) exactly, or its domain is
+      missing from the Website URLs
+    - **Apple's consent completes, then Formy says the sign-in failed**: look
+      for `OAuth authorization code exchange failed` in the API log. A reason
+      of `invalid_client` means `APPLE_CLIENT_ID` is the App ID rather than the
+      Services ID, or the team ID, key ID and key do not belong together, or
+      the key is not enabled for Sign in with Apple on the Services ID's
+      primary App ID
+    - **The popup lands on the failed sign-in page straight from Apple**: the
+      person cancelled, or spent more than five minutes at Apple (two-step
+      verification can) and the OAuth context expired. Starting again works
+    - **The button does not appear**: one of the four `APPLE_*` values is
+      missing, or `APPLE_PRIVATE_KEY` does not load as a P-256 key. The
+      feature-flag payload is keyed on this, so a corrected deploy takes effect
+      on the next request
+    - **Hide My Email users get no mail**: the sending domains or From
+      addresses are not registered under **Sign in with Apple for Email
+      Communication**, or fail its SPF check
+    - **A new account is named after its email address**: the person declined
+      to share their name, or had authorized Formy before (Apple sends the name
+      only once). They can rename themselves in account settings; removing
+      Formy under appleid.apple.com → Sign-In & Security → Sign in with Apple
+      makes Apple ask again next time
+</Accordion>
+
+<Accordion title="Stripe OAuth Issues">
+    **Common problems and solutions:**
+    
+    - **"Invalid client ID"**: Verify your Stripe Connect platform is properly set up
+    - **Payment field or OAuth unavailable**: Check `payments.enabled` and the
+      deployment prerequisites above. Do not change the gate merely to match marketing copy.
+    - **"Invalid redirect URI"**: Match the exact registered callback, including
+      any `STRIPE_REDIRECT_URL` override
+    - **Payment processing errors**: Check the account's outstanding requirements,
+      charge capability, supported currency and payment method
+    - **Payout unavailable**: Confirm bank, settlement currency and account eligibility
+      with Stripe; successful OAuth or ILS presentment is not payout approval
+</Accordion>
+
+<Accordion title="Telegram OAuth Issues">
+    **Common problems and solutions:**
+    
+    - **"Bot not responding"**: Ensure your bot token is correct and the bot is not disabled
+    - **"Message delivery failed"**: Check that users have started a conversation with your bot
+    - **"Formatting errors"**: Telegram uses MarkdownV2 formatting for rich messages
+    - **"Rate limiting"**: Telegram has message rate limits - avoid sending too many messages quickly
+</Accordion>
+</AccordionGroup>
+
+## Testing Your Integration
+
+<Steps>
+<Step title="Verify Configuration">
+    Check that all environment variables are set correctly and restart your application.
+</Step>
+
+<Step title="Test Authentication">
+    Try logging in with each OAuth provider to ensure the authentication flow works.
+</Step>
+
+<Step title="Test Integrations">
+    - **Google**: Create a form and test exporting to Google Sheets
+    - **Facebook**: Sign-in only — sign up with a Facebook account, then sign
+      out and back in to confirm the second visit reaches the same account
+    - **Apple**: Sign-in only — sign up once with Share My Email and once with
+      Hide My Email, then sign out and back in to confirm the second visit
+      reaches the same account without asking for the name again, and that an
+      email from Formy reaches the relay address
+    - **Stripe**: Use an explicitly authorized sandbox and test-mode credentials
+      only. Verify connection/capabilities, two independent synthetic respondents,
+      successful and declined payments, abandoned authentication, safe retries,
+      refund states and receipts to an approved test inbox. Preview alone is not
+      proof of test mode. Do not use real charges or refunds as a smoke test;
+      sandbox success still does not prove live bank settlement or legal compliance.
+    - **Telegram**: Configure notifications and submit a test form
+</Step>
+
+<Step title="Monitor Logs">
+    Check your application logs for any OAuth-related errors or warnings.
+</Step>
+</Steps>
+
+<Check>
+With properly configured OAuth integrations, your Formy installation will support seamless user authentication and powerful third-party service integrations.
+</Check> 
