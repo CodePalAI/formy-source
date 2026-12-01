@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/compare",
+  "inputs": {
+    "content": "777cdfdccf07",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/compare/index.2a5e5aa23edc.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 38358,
+    "sourceType": "digitalCreation",
+    "alt": "Formy מול הכלים המוכרים. מערכות חתימה ישראליות, בוני טפסים וספקי חתימה בינלאומיים. ההשוואות של Formy."
+  },
+  "figures": []
+}

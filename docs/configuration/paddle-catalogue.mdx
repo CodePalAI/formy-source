@@ -1,0 +1,312 @@
+---
+title: Paddle Catalogue Setup
+description: Create the prices Formy bills against, and prove they charge the right amount
+---
+
+Formy's plans are rendered from `config/plans.php`, but the money is taken by
+Paddle. The two are joined by a handful of price ids in your `.env`. This page
+covers creating those prices for the 2026-08 ladder and verifying them before
+anyone can pay the wrong amount.
+
+<Warning>
+  **Do not create new products for existing tiers.** A subscriber's access is
+  mapped from the Paddle **product id**. Creating a fresh product for a tier
+  that already exists orphans every live customer on the old one — they keep
+  paying, and Formy stops recognising what they bought. Add new **prices** to
+  the products you already have.
+</Warning>
+
+## The products
+
+| Paddle product | Tier it grants |
+| --- | --- |
+| Formy Lite | Lite |
+| Formy Basic | Basic |
+| Formy Pro | Pro |
+| Formy Extra User | Per-seat add-on |
+
+## The amounts
+
+The pricing page states annual plans as **₪ per month, billed annually**. A
+Paddle annual price charges the **whole year in one go**, so each yearly price
+is the monthly-equivalent multiplied by twelve.
+
+<Warning>
+  This is the easiest thing to get wrong and it fails quietly: enter ₪29 as
+  Lite's yearly price instead of ₪348 and customers are billed one twelfth of
+  what they owe, with no error anywhere.
+</Warning>
+
+| Product | Monthly | Yearly | Yearly is |
+| --- | --- | --- | --- |
+| Formy Lite | ₪35 / month | ₪348 / year | 29 × 12 |
+| Formy Basic | ₪89 / month | ₪888 / year | 74 × 12 |
+| Formy Pro | ₪179 / month | ₪1,788 / year | 149 × 12 |
+| Formy Extra User | ₪29 / month | ₪300 / year | 25 × 12 |
+
+Every price is in **ILS**.
+
+The annual rows are not a flat percentage off monthly. They are anchored to
+per-signed-document rates against the Israeli market (₪348 ÷ 300 documents =
+₪1.16 per document, matching easy2sign's entry rate). The saving lands at ~17%,
+which is what the pricing page advertises.
+
+## Creating a price
+
+For each of the eight prices, go to **Catalog → Products → _product_ → Prices →
+New price**.
+
+<Steps>
+  <Step title="Description">
+    Internal only — for example `Formy Lite — monthly (ILS)`.
+  </Step>
+  <Step title="Billing period">
+    Recurring, and either **every 1 month** or **every 1 year**. Nothing else:
+    the verifier rejects any other frequency, because the plan matrix only
+    models these two cadences.
+  </Step>
+  <Step title="Amount and currency">
+    The figure from the table above, in **ILS**.
+  </Step>
+  <Step title="Trial period">
+    None. Trials are not modelled in the plan matrix.
+  </Step>
+  <Step title="Tax category">
+    Leave as the product's existing category. Paddle is Merchant of Record and
+    handles Israeli VAT.
+  </Step>
+  <Step title="Quantity limits">
+    Leave the default minimum of 1. This matters most for **Formy Extra User**,
+    which is billed as a *quantity* on the subscription — a single line item
+    whose quantity is the number of extra seats. Capping the maximum at 1 would
+    break any team that needs two extra seats.
+  </Step>
+</Steps>
+
+Copy each resulting `pri_…` id into `.env`. Production ids belong in the
+`PADDLE_PROD_*` block and sandbox ids in `PADDLE_TEST_*`, which every
+non-production `APP_ENV` reads. The full list of variable names is in
+`api/.env.example`.
+
+## Verify before announcing
+
+```bash
+php artisan plans:verify-purchasable
+php artisan plans:verify-paddle-prices
+```
+
+The first proves every advertised plan — and the seat add-on — has a price id at
+all, without calling Paddle, so it is cheap enough for a deploy smoke check. The
+second reads each price back from Paddle and compares it to `config/plans.php`,
+catching:
+
+- a yearly price holding the monthly figure (the ×12 mistake above);
+- monthly and yearly ids pasted into each other's slots;
+- a price created under the wrong product, which would grant the wrong tier;
+- the wrong currency;
+- a price that has been archived, which checkout refuses.
+
+It runs daily on the scheduler, but run it by hand straight after any catalogue
+edit rather than waiting to be told.
+
+### "You aren't permitted to perform this request."
+
+If **every** price comes back unreadable with this message, it is a credentials
+problem, not a pricing one — the command says so in one line rather than
+repeating itself per price. Paddle returns the same generic `forbidden` for four
+different causes:
+
+- the key has **expired** (they carry an expiry date and keep working until the
+  moment they do not);
+- the key was revoked;
+- it belongs to the other environment (sandbox key against live, or the reverse);
+- it lacks the **Prices: Read** permission.
+
+Check the first one first. In **Paddle → Developer tools → Authentication**,
+compare the key id your instance actually uses against the list and confirm it
+is Active. An expired key is indistinguishable from a permissions problem from
+the API side, so it is easy to spend a while auditing permission checkboxes that
+were never the problem.
+
+The permissions this codebase needs are `customers`, `subscriptions` and
+`transactions` read+write, plus **`prices` read**. It never calls the products
+endpoint — the verifier reads `product_id` off the price payload — so
+`products` read is not required.
+
+## Seats are unbilled until you wire them
+
+The per-seat add-on is new in this ladder. Until
+`PADDLE_PROD_EXTRA_USER_PRICE_MONTHLY` and `…_YEARLY` are set, eligible teams that
+exceed their included seats (Basic 3, Pro 10) simply are not charged for the
+overage. Free and Lite include one seat and do not allow team invitations.
+Both `plans:verify-purchasable` and
+`plans:verify-paddle-prices` treat a missing seat price as a failure rather than
+passing over it silently.
+
+Check *which* product those variables point at, not just that they are set. A
+catalogue can hold more than one plausible seat product — in 2026-08 this
+account had both a "Formy Pro – Extra Seat" (carrying the wired prices) and a
+newer, empty "Formy Extra User", and the obvious-looking one was the wrong one.
+Product ids are ULIDs, so the id itself carries its creation time and is enough
+to tell two similarly-named products apart. Archive the duplicate once you have
+confirmed which is live.
+
+The seat product is deliberately not a tier: `planItem()` only matches the
+lite / basic / pro / legacy-default products and `tierForProductId()` returns
+null for it, so which product the seat lives on cannot affect anyone's access.
+
+## Repricing later
+
+Editing a price's **amount** in place is safe for existing customers: Paddle
+keeps billing them the amount their subscription was created against, and only
+new checkouts see the new figure. Nothing needs re-wiring, because the price id
+does not change — this is the shortest path when an amount is simply wrong, as
+the seat prices were in 2026-08.
+
+Create a **new price** instead when you need something the existing row cannot
+express: a different billing interval or currency cannot be edited onto a live
+price, and a new row is also what you want if both amounts must be sellable at
+once. That path means repointing the matching `PADDLE_*` variable in `.env`,
+and it is the only one where the id changes.
+
+Either way existing subscribers stay on their old amount with no migration.
+Archive a superseded price only once nothing references it — checkout refuses
+archived prices, and the verifier fails on them for that reason.
+
+Run `plans:verify-paddle-prices` straight after either change. It reads the
+amount back from Paddle, so it is the only thing that proves the edit landed on
+the row `.env` actually points at.
+
+## Default payment link: left empty on purpose
+
+Leave **Paddle > Checkout > Checkout configuration > Default payment link** empty.
+The Paddle account is shared with CodePal, so the link cannot point at
+`formy.co.il`, and nothing customer-facing uses it today (Tomer's decision,
+2026-11-02).
+
+- **Formy checkouts carry their own link.** The webhook stamps
+  `https://formy.co.il/redirect/checkout` on every Formy transaction while it is
+  still `draft` or `ready` (`PaddleController::claimCheckoutUrl`).
+- **Renewals keep Paddle's placeholder.** Paddle creates a renewal already
+  billed, or `past_due` when the card is declined, and only `draft` and `ready`
+  transactions can be edited. Its `checkout.url` therefore reads
+  `https://$checkoutSettingsData.defaultCheckoutUrl?_ptxn=…`, and
+  `PaddleCheckoutFunnel` reports it as a `placeholder` link.
+- **Past-due customers never see that placeholder.** Formy's dunning emails link
+  to `/redirect/billing-portal?intent=payment_method`, and Paddle's own emails
+  use the subscription's customer-portal link (`management_urls`).
+
+<Warning>
+  Before you turn on Paddle Retain, or anything else that sends customers to a
+  transaction's `checkout.url`, set the default link to a neutral router page on
+  an approved domain that sends each `_ptxn` to the product it belongs to.
+  Pointing it at `formy.co.il` would send CodePal's customers to Formy's checkout
+  page, which refuses their transactions.
+</Warning>
+
+## Apple Pay on the checkout page
+
+Paddle offers Apple Pay once it is turned on, but on a domain Apple has not
+verified it opens the wallet from a popup on a Paddle.com domain. Verifying
+`formy.co.il` lets Apple Pay open straight from Formy's checkout page, on iOS 17,
+iPadOS 17 and Safari 17 or later.
+
+The repository already serves Paddle's domain association file from
+`client/public/.well-known/apple-developer-merchantid-domain-association`. The
+file is the same for every Paddle seller, so do not edit it.
+
+1. Go to **Paddle > Checkout > Checkout configuration**, expand **Payment
+   methods**, check **Apple Pay** and click **Save**.
+2. Check that
+   `https://formy.co.il/.well-known/apple-developer-merchantid-domain-association`
+   returns `200` with no redirect.
+3. Go to **Paddle > My account > Settings > Website approval** and click
+   **Confirm verification** next to `formy.co.il`.
+
+The domain shows a green **Approved** badge once Apple has read the file. If
+verification fails, check step 2 first: Apple has to fetch the file over HTTPS
+from the domain itself.
+
+## Nonprofit / student discount
+
+Registered nonprofits and students get 50% off any paid plan for as long as the
+subscription is active. They ask for it in the app before paying; once a
+moderator approves the request, Formy creates that user's checkout transaction
+through the API with the discount already on it (`POST /transactions` with
+`discount_id`) and opens Paddle.js on that `transactionId`, with
+`allowDiscountRemoval: false` and `showAddDiscounts: false`. The discount id is
+never sent to the browser.
+
+That is deliberate. Paddle only lets Paddle.js apply a discount by id
+(`discountId`) when the discount has `enabled_for_checkout: true`, and once it
+does, anyone who learns the id can redeem it from the browser: Paddle cannot
+restrict a catalog discount to particular customers. A discount on a
+server-created transaction discounts only that transaction, so the switch can
+stay off. The cost is that Paddle sends no abandoned-checkout recovery emails
+for API-created transactions; the approval email links back to the checkout
+instead.
+
+The discount is the one `PADDLE_DISCOUNT_ID` names. It should be:
+
+| Field | Value |
+| --- | --- |
+| `status` | `active` |
+| `type` | `percentage` |
+| `amount` | `50` |
+| `recur` | `true` |
+| `maximum_recurring_intervals` | empty (recurs forever) |
+| `enabled_for_checkout` | `false` (Formy does not need it, and `true` lets anyone who has the id use it) |
+| `restrict_to` | empty, or the Lite, Basic and Pro **product** ids (product ids cover the trial-twin prices too). Add Formy Extra User to discount extra seats as well. The Paddle account is shared, so never leave it covering other products' prices by accident. |
+| `expires_at`, `usage_limit` | empty |
+
+Check it read-only with `GET /discounts/{id}` before relying on it. Formy never
+changes the discount.
+
+### Verify in sandbox before the first approval
+
+With the sandbox catalogue and a sandbox copy of the discount:
+
+1. Approve a test user, then open checkout for each plan and cycle, with and
+   without the trial price. The order summary shows the discount line, and
+   Paddle's `checkout.loaded` event carries `data.discount.id`.
+2. Without a trial, the first charge is half the list price. With a trial,
+   nothing is charged today and `recurring_totals` show half the list price.
+3. Complete a checkout and check the `subscription.created` webhook:
+   `discount.type` must be `recurring` with `ends_at` empty, **on trial prices
+   too**. Paddle documents a `one-off` type "returned when a subscription is
+   created in trial with a discount"; if that is what you get, Formy raises a
+   `billing.discount_missing` alert and the moderator re-applies the discount
+   from the user lookup.
+4. Confirm `POST /transactions` accepts the catalog `discount_id` while
+   `enabled_for_checkout` is `false`. Paddle documents `discount_id` on the
+   transaction without that condition, but does not say so outright.
+
+### Partner member discounts
+
+Partner member discounts (for example the monthly and yearly discounts of
+`partner_forum_cpa`) use the same server-side transaction. Unlike this
+discount, each is limited to a number of payments (`maximum_recurring_intervals`)
+and restricted to one billing interval's prices **and their trial copies**. The
+field-by-field spec, setup steps and sandbox checks are in
+`docs/growth/partner-program.md`, "Partner discounts".
+`php artisan formy:partner-discounts:check` compares them with Paddle,
+read-only.
+
+### When the discount and the account disagree
+
+The `subscription.*` webhooks record the subscription's discount on the local
+row. Two mismatches go to the moderation queue (`/admin/alerts`), never to an
+automatic write to Paddle:
+
+- `billing.discount_unverified`: a new subscription carries the discount, but its
+  owner was never approved.
+- `billing.discount_missing`: an approved user's subscription started without
+  the discount (the checkout was opened before the approval) or lost it.
+
+The fix for the second is the lookup's **Apply 50% discount**, which applies it
+from the next billing period.
+
+Revenue reporting: Meta Purchase events and the transaction revenue report use
+what Paddle actually captured, so a discounted sale is reported at its
+discounted amount. The MRR/ARR run-rate on the subscriptions tab is valued at
+**list price** by design and overstates discounted subscriptions.

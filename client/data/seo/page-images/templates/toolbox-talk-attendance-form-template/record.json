@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "path": "/templates/toolbox-talk-attendance-form-template",
+  "inputs": {
+    "content": "0058f866e2ef",
+    "page": "e7dd4db0a329",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/templates/toolbox-talk-attendance-form-template.d7f5fd6bc584.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 73436,
+    "sourceType": "composite",
+    "alt": "טופס נוכחות בתדריך בטיחות. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון."
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "טופס נוכחות בתדריך בטיחות, עם השדות מזהה התדריך, נושא התדריך, גרסת חומר התדריך ועוד",
+      "caption": "כך נראה \"טופס נוכחות בתדריך בטיחות\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/toolbox-talk-attendance-form-template-phone-390.6301a6f60bd4.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 19201
+        },
+        {
+          "src": "/img/figures/templates/toolbox-talk-attendance-form-template-phone-390.277759495959.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 31200
+        },
+        {
+          "src": "/img/figures/templates/toolbox-talk-attendance-form-template-phone-780.b9b4579ee477.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 29684
+        },
+        {
+          "src": "/img/figures/templates/toolbox-talk-attendance-form-template-phone-780.c4c429799980.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 65142
+        }
+      ]
+    }
+  ]
+}

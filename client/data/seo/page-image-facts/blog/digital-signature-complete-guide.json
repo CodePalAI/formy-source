@@ -1,0 +1,26 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/blog/digital-signature-complete-guide",
+    "cover": true,
+    "entry": {
+      "kicker": "חתימה דיגיטלית",
+      "headline": "איך חותמים על מסמך ומה קובע החוק",
+      "visual": {
+        "shot": "/img/product/signature-record-check-pdf-match-he.jpg",
+        "alt": "תוצאת הבדיקה של רשומת חתימה לאישור קבלת ציוד: גיבובי התוכן ויומן הפעולות תואמים"
+      }
+    },
+    "names": []
+  },
+  "drawn": {
+    "kicker": "חתימה דיגיטלית",
+    "headline": "איך חותמים על מסמך ומה קובע החוק"
+  },
+  "lines": {
+    "headline": [
+      "איך חותמים על מסמך",
+      "ומה קובע החוק"
+    ]
+  }
+}

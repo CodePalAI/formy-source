@@ -1,0 +1,32 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/features/appointment-booking",
+    "cover": false,
+    "entry": {
+      "kicker": "קביעת תור",
+      "headline": "טופס בקשה לתור, עם תאריך ושעה מועדפים",
+      "visual": {
+        "shot": "/img/product/feature-appointment-booking-he.jpg",
+        "alt": "טופס בקשה לתור, עם לוח שנה פתוח לבחירת תאריך ובחירת שעה מועדפת",
+        "crop": [
+          290,
+          0,
+          890,
+          800
+        ]
+      }
+    },
+    "names": []
+  },
+  "drawn": {
+    "kicker": "קביעת תור",
+    "headline": "טופס בקשה לתור, עם תאריך ושעה מועדפים"
+  },
+  "lines": {
+    "headline": [
+      "טופס בקשה לתור,",
+      "עם תאריך ושעה מועדפים"
+    ]
+  }
+}

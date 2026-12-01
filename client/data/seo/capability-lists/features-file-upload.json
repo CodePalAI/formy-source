@@ -1,0 +1,15 @@
+{
+  "route": "/features/file-upload",
+  "capability": "file-upload",
+  "templates": [
+    "childcare-daily-parent-report-form-template",
+    "conference-abstract-submission-form-template",
+    "creative-project-brief-form-template",
+    "employee-equipment-handover-form-template",
+    "form-1345",
+    "personal-trainer-agreement-form-template",
+    "pest-control-log-form-template",
+    "rental-agreement-form-template",
+    "vehicle-handover-form-template"
+  ]
+}

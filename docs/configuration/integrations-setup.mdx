@@ -1,0 +1,1483 @@
+---
+title: Integrations Setup
+description: Operator guide for enabling every Formy integration in production — Google Sheets, Telegram, Zapier, and the credential-free webhook integrations
+---
+
+Formy ships ten submission integrations. Seven of them work out of the box
+because the end user supplies the only credential (a webhook URL). Three
+need an **operator** to register an application with a third party and put
+the resulting credentials into the environment before anyone can use them.
+The tenth, Morning, is different again: its credentials are per-workspace,
+but it stays invisible until an operator turns on a deployment flag.
+
+Until that happens the integration's card in the form editor renders
+greyed-out with the tooltip *"The {name} integration is not configured yet.
+An administrator must complete the settings before it can be used."*
+
+<Info>
+Cards are never hidden — only disabled. This is deliberate: self-hosters
+should be able to discover the full registry and know what is available to
+turn on.
+</Info>
+
+## How availability is decided
+
+`FeatureFlagsController` derives a per-integration boolean from the
+environment on every request and returns it as `integrations_configured`:
+
+| Integration | Requires | Configured when |
+| --- | --- | --- |
+| Email | — | always |
+| Slack | — | always |
+| Discord | — | always |
+| Webhook | — | always |
+| n8n | — | always |
+| Make | — | always |
+| Activepieces | — | always |
+| **Google Sheets** | Google OAuth client | `GOOGLE_CLIENT_ID` **and** `GOOGLE_CLIENT_SECRET` are non-empty |
+| **Telegram** | Telegram bot | `TELEGRAM_BOT_TOKEN` is non-empty |
+| **Zapier** | Published Zapier app (named test accounts before that: `ZAPIER_PILOT_EMAILS`) | `ZAPIER_ENABLED=true` |
+| **Morning** | Deployment flag + Formy Basic plan; connecting by approval also needs the partner code (and, for customers, the customer switch) | `MORNING_INTEGRATION_ENABLED=true` |
+
+The frontend reads this map and disables the card when the value is
+`false` (`IntegrationListOption.vue`).
+
+### Verify the current state
+
+The feature-flags endpoint is public, so you can check any environment
+without signing in:
+
+```bash
+curl -s https://formy.co.il/api/content/feature-flags \
+  | python3 -m json.tool \
+  | grep -A12 integrations_configured
+```
+
+<Note>
+The payload is cached for an hour, but the cache key contains a hash of
+the `integrations_configured` map, so flipping an environment variable
+invalidates it immediately — there is no `cache:clear` step after a
+deploy.
+</Note>
+
+## Where credentials live in production
+
+Production (`formy.co.il`) runs on ECS Fargate. Credentials are stored in
+one AWS Secrets Manager JSON secret, `formy/prod/app`, and injected into the
+Laravel task definitions one key at a time. Terraform owns only the
+**secret container**; each value is written out-of-band so it never enters
+Terraform state or the repository.
+
+Each credentialed integration therefore has three moving parts:
+
+<CardGroup cols={3}>
+<Card title="1. Bundle key" icon="lock">
+    Listed in `infra/terraform/app-secret-keys.json` and referenced from the
+    task's secret list.
+</Card>
+<Card title="2. Secret value" icon="key">
+    Written manually with `scripts/secrets/app_secret.py set KEY`.
+</Card>
+<Card title="3. Injection toggle" icon="toggle-on">
+    A GitHub repo **Variable** that maps to a `TF_VAR_*` in `deploy-prod.yml`.
+</Card>
+</CardGroup>
+
+| Integration | `formy/prod/app` key(s) | Repo variable |
+| --- | --- | --- |
+| Google Sheets | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | `GOOGLE_OAUTH_ENABLED` |
+| Google native Picker | `GOOGLE_PICKER_API_KEY` | `GOOGLE_PICKER_ENABLED`, `GOOGLE_PICKER_APP_ID` (requires Google OAuth) |
+| Facebook sign-in | `FACEBOOK_CLIENT_ID`, `FACEBOOK_CLIENT_SECRET` | `FACEBOOK_OAUTH_ENABLED` |
+| Sign in with Apple | `APPLE_CLIENT_ID`, `APPLE_TEAM_ID`, `APPLE_KEY_ID`, `APPLE_PRIVATE_KEY` | `APPLE_OAUTH_ENABLED` |
+| Telegram | `TELEGRAM_BOT_TOKEN` | `TELEGRAM_ENABLED` |
+| reCAPTCHA v2 | `RE_CAPTCHA_SITE_KEY`, `RE_CAPTCHA_SECRET_KEY` | `RECAPTCHA_ENABLED` |
+| Zapier | — (no secret) | `ZAPIER_ENABLED`; `ZAPIER_PILOT_EMAILS` for named test accounts |
+
+<Note>
+**Facebook is authentication, not an integration** — it appears in this table
+because it follows the identical secret/variable pattern, but it powers the
+"sign in with Facebook" button rather than anything a form owner connects.
+It also carries a prerequisite no amount of AWS configuration satisfies: the
+Meta app needs **Advanced Access** for the `email` permission. Until App
+Review grants it, only accounts holding a role on the Meta app
+(admin/developer/tester) can complete a sign-in — everyone else is stopped by
+Facebook before the request reaches Formy. Meta will not even offer the
+"Request Advanced Access" button until the permission has recorded at least
+one successful API call, so the order is: populate secrets → flip the
+variable → deploy → sign in once yourself → then request review. See
+[OAuth Setup](/configuration/oauth-setup#facebook-oauth).
+
+**Sign in with Apple is authentication too**, with two prerequisites of its
+own outside AWS: the Services ID must list
+`https://formy.co.il/api/oauth/apple/bridge` as a Return URL, and Formy's
+sending domains and From addresses must be registered under *Sign in with Apple
+for Email Communication*, or mail to Hide My Email addresses bounces. See
+[OAuth Setup](/configuration/oauth-setup#sign-in-with-apple).
+</Note>
+
+<Warning>
+Never set the repo variable to `true` before `formy/prod/app` holds the key.
+ECS refuses to start a task whose `secrets` block names a key the secret does
+not have, so every API task would crash-loop. `deploy-prod.yml` checks every
+key the planned task definitions need and fails the deploy first, but do not
+rely on it as the only safety net.
+</Warning>
+
+### The rollout sequence
+
+<Steps>
+<Step title="Merge the Terraform change">
+    Production secrets are keys in one JSON secret, `formy/prod/app`. A new
+    integration adds its key to `infra/terraform/app-secret-keys.json` and to
+    the task's secret list. Nothing changes for users — the toggles still
+    default to `false`.
+</Step>
+
+<Step title="Populate the secret values">
+    ```bash
+    python3 scripts/secrets/app_secret.py set GOOGLE_CLIENT_ID
+    ```
+
+    It prompts for the value without echoing it (or reads it from stdin) and
+    never prints it. See `infra/README.md` ("One JSON secret").
+</Step>
+
+<Step title="Flip the repo variable">
+    **Settings → Secrets and variables → Actions → Variables**, set
+    `GOOGLE_OAUTH_ENABLED=true`.
+</Step>
+
+<Step title="Redeploy">
+    Run the **Deploy to Production** workflow (`workflow_dispatch`), or
+    push to `main`. Terraform adds the secret to the task definitions and
+    ECS rolls out new tasks.
+</Step>
+
+<Step title="Verify">
+    ```bash
+    curl -s https://formy.co.il/api/content/feature-flags \
+      | grep -o '"google_sheets": *[a-z]*'
+    ```
+    The card in the form editor should now be clickable.
+</Step>
+</Steps>
+
+Rotating a credential later only needs step 2 plus an ECS service restart
+— no Terraform apply, because the task definition references the secret
+ARN, not its value.
+
+---
+
+## Google Sheets
+
+The Google Sheets integration appends each submission as a row in a
+spreadsheet the user picks. It authenticates with the **user's** Google
+account through OAuth, so the operator only registers the application
+once; every user then grants access to their own Drive.
+
+### Choosing where uploaded-file links open
+
+When the gated capability is available, **קישורים לקבצים** / **Attachment links**
+offers **לאן יוביל הקישור?** / **Where should the link open?**:
+
+| Choice | Future Sheets output |
+| --- | --- |
+| **הקובץ ב-Formy** / File in Formy | Existing default; no Drive dependency |
+| **הקובץ ב-Google Drive** / File in Google Drive | Individually usable links to the verified uploaded copies |
+| **התיקייה ב-Google Drive** / Folder in Google Drive | Verified actual containing folders, not a guessed current root |
+
+This works with **both one row per response and one row per item**. Choosing
+Drive links does not change the saved row mode, spreadsheet, tab, original
+response, or sharing permissions. It affects first completions registered
+after saving the choice, not previous rows, pending snapshots or later edits.
+There is no historical backfill or post-append URL patch.
+
+Choose an active Google Drive connection **on the same form**. Settings show
+its account, root-folder context and configured routing. With multiple
+eligible sources, the owner must choose explicitly; a missing or copied
+binding is never silently replaced. The source must accept the same
+responses under its own conditions. Folder links may expose other responses
+already in that folder to people who already have access; Formy neither
+widens access nor makes the folder public.
+
+Sheets waits durably for the exact response's verified Drive receipt before
+appending. Multiple files retain their order and individually clickable
+rich-text links; a single upload reused on several item rows is not uploaded
+again. Optional empty uploads do not block other answers. Missing, filtered,
+partially uploaded or inaccessible files leave the response in Formy with an
+actionable integration status—never a silent fallback to Formy URLs.
+
+Explicit adoption upgrades a compatible plain-grid destination to the atomic
+receipt writer **without removing tracking columns or reconnecting**. A
+Google Table, changed ownership, or unsettled legacy delivery defers adoption
+without changing a working connection. Hiding and actual column removal
+remain separate controls. Returning future links to Formy does not downgrade
+an adopted writer or rewrite previously registered delivery policies.
+
+<Warning>
+Drive links are **not generally released**. `SHEETS_DRIVE_LINKS_ENABLED`
+defaults to `false` and also requires `SHEETS_RECEIPTS_ENABLED`,
+`SHEETS_COMPATIBLE_WORKERS`, `GOOGLE_DRIVE_INTEGRATION_ENABLED` and
+`GOOGLE_DRIVE_DELIVERY_RECEIPTS_ENABLED`. Apply the atomic receipt, Drive
+receipt and Sheets attachment-projection migrations before deploying
+compatible API and queue workers. Enable only after authorized synthetic,
+test-owned live Google and queue acceptance. Turning gates off holds adopted
+work; it must not fall through to a legacy sender. See the
+[Drive receipt contract](/features/google-drive) and the Sheets runbook.
+</Warning>
+
+<Note>
+  **Code default vs formy.co.il.** The warning above describes a fresh,
+  self-hosted install, where every switch named in it defaults to `false`.
+  **formy.co.il runs them on**: the production repository variables set
+  `SHEETS_DRIVE_LINKS_ENABLED`, `SHEETS_RECEIPTS_ENABLED`,
+  `SHEETS_COMPATIBLE_WORKERS`, `SHEETS_COLUMN_REMOVAL_ENABLED` and
+  `GOOGLE_DRIVE_DELIVERY_RECEIPTS_ENABLED` to `true` (since 2026-09-15), so on
+  formy.co.il a Sheets row can link to the file's copy in Drive. Checked on
+  2026-10-17 (SEO #32), after SEO #22 confirmed the behaviour in production.
+</Note>
+
+### Item-row columns: hiding versus removal
+
+Existing item-row connections retain their current file, tab and row mode.
+In **עמודות בגיליון**, hiding the response identifier and item number remains
+a reversible visibility setting; it does not remove data.
+
+A separate owner action, **הסרת מזהה התגובה ומספר הפריט**, physically removes
+only those columns from the **same existing file and tab**. Its confirmation
+names the actual destination and columns and warns that deleting columns can
+affect formulas and report references. Generic Save does not perform this
+action. After verified removal the visibility switch is replaced by a
+removed-state explanation, and new first-completion deliveries use atomic,
+typed batches with sheet-level metadata receipts. Existing responses are not
+replayed, edited or backfilled.
+
+<Warning>
+Physical removal is **gated, not generally released**. All three settings
+default to `false`: `SHEETS_RECEIPTS_ENABLED`,
+`SHEETS_COMPATIBLE_WORKERS`, and `SHEETS_COLUMN_REMOVAL_ENABLED`.
+Enable them only after compatible API/queue deployment and separately
+authorized live verification against a test-owned Google file with synthetic
+data. Local mocks do not satisfy that release gate. No existing connection
+migrates automatically when flags change.
+</Warning>
+
+The self-service migration fences deliveries while checking/removing columns.
+A lost acknowledgment offers read-only recheck, never another blind removal.
+Legacy uncertain deliveries or queued responses without a frozen schema
+defer conversion; an owner can safely cancel a still-unsent migration and
+keep the old layout. Preflight currently requires an unprotected plain-grid
+tab, no Google Table, no other Formy connection sharing the tab, and at most
+20,000 allocated grid rows.
+
+**פתיחת הגיליון** remains discoverable on mobile and desktop when a saved
+destination URL exists, with actual file/tab labels and support for `gid=0`.
+Provisioning and access errors remain visible.
+
+See the repository's [item-row operations runbook](https://github.com/CodePalAI/formy/blob/main/docs/item-rows-runbook.md)
+for receipt fencing, recovery, metadata-character limits, bounded cleanup and
+rollback requirements. Do not roll a converted destination back to a legacy
+writer or drop its durable delivery evidence.
+
+One OAuth client powers three separate Formy features:
+
+| Feature | Intent | Scopes requested |
+| --- | --- | --- |
+| Google Sheets integration | `integration` | `openid`, `profile`, `email`, `drive.file` |
+| Sign in with Google + One Tap | `auth` | `openid`, `profile`, `email` |
+| Google Forms import | `forms_import` | `openid`, `profile`, `email`, `forms.body.readonly` |
+
+<Warning>
+Configuring Google therefore also switches on **Sign in with Google**
+across the app. That is usually desirable, but be aware it is not
+independently gated.
+</Warning>
+
+`drive.file` is a *non-sensitive* scope: it grants access only to files
+the user explicitly picks or that Formy itself creates, so publishing the
+app does **not** require a Google verification review.
+`forms.body.readonly` (Google Forms import) *is* sensitive and does
+require verification — see [Publishing and verification](#publishing-and-verification).
+
+<Note>
+Google has replaced the single "OAuth consent screen" page with the
+**Google Auth Platform** console
+(`console.cloud.google.com/auth/overview`), which spreads the same
+settings across **Branding**, **Audience**, **Clients** and **Data
+Access**. The steps below follow that layout; older guides describing one
+long consent-screen form refer to the legacy UI.
+</Note>
+
+### Step-by-step: create the OAuth client
+
+<Steps>
+<Step title="Create or select a Google Cloud project">
+    Open the [Google Cloud Console](https://console.cloud.google.com/) and
+    sign in with the account that should own the integration.
+
+    Use a **dedicated project** — for example `formy-prod` — rather than a
+    personal sandbox. The project owner controls the app registration and
+    the OAuth client; losing access to it means re-registering from
+    scratch and invalidating every user's stored refresh token.
+
+    1. Click the project picker in the top bar.
+    2. **New Project**.
+    3. **Project name**: `formy-prod`. Leave the organisation as-is.
+    4. **Create**, then make sure the picker now shows `formy-prod`.
+</Step>
+
+<Step title="Enable the required APIs">
+    Go to **APIs & Services → Library** and enable each of these. Search
+    for the name, open the result, click **Enable**, then go back:
+
+    - [**Google Sheets API**](https://console.cloud.google.com/apis/library/sheets.googleapis.com) — reading and appending spreadsheet rows.
+    - [**Google Drive API**](https://console.cloud.google.com/apis/library/drive.googleapis.com) — creating the spreadsheet and resolving the
+      file the user selected.
+    - [**Google Picker API**](https://console.cloud.google.com/apis/library/picker.googleapis.com) — optional, for the native file chooser described below.
+    - **Google People API** — the `profile`/`email` claims used to name
+      the connected account.
+    - **Google Forms API** — only if you also want Google Forms import.
+
+    <Check>
+    **APIs & Services → Enabled APIs & services** should list all of them.
+    A missing Sheets or Drive API surfaces later as a `403
+    accessNotConfigured` when the first submission tries to write a row.
+    </Check>
+</Step>
+
+<Step title="Run the Google Auth Platform wizard">
+    Google replaced the old "OAuth consent screen" page with **Google Auth
+    Platform** (`console.cloud.google.com/auth/overview`). The settings are
+    the same, but they are now split across the **Branding**, **Audience**,
+    **Clients** and **Data Access** nav items, and a short wizard collects
+    the minimum up front.
+
+    Open **APIs & Services → OAuth consent screen** (it redirects) or go
+    straight to **Google Auth Platform → Overview** and click **Get
+    started**:
+
+    1. **App Information → App name**: `Formy`. This string is what users
+       see on the consent dialog — "Formy wants access to your Google
+       Account" — so use the production brand name, not a project
+       codename.
+    2. **App Information → User support email**: a mailbox you actually
+       read.
+    3. **Audience**: choose **External**. Pick *Internal* only if this is a
+       Google Workspace org and every Formy user has an account in it —
+       Internal skips verification entirely, but locks out everyone
+       outside the org.
+    4. **Contact Information**: your email address. Google uses it for
+       breaking-change and verification notices.
+    5. **Finish**: agree to the Google API Services User Data Policy, then
+       **Create**.
+
+    <Note>
+    The wizard always creates the app in **Testing** mode. Publishing is a
+    separate action on the **Audience** page at the end of this guide — it
+    is not part of the wizard.
+    </Note>
+</Step>
+
+<Step title="Complete the Branding page">
+    The wizard only asked for the app name and a support email. Open
+    **Branding** in the left nav and fill in the rest:
+
+    - **Application home page**: `https://formy.co.il`
+    - **Application privacy policy link**: `https://formy.co.il/privacy-policy`
+    - **Application terms of service link**: `https://formy.co.il/terms-conditions`
+    - **Authorised domains**: add `formy.co.il`
+    - **App logo**: leave empty for now — uploading one triggers brand
+      verification and delays go-live.
+
+    **Save**.
+</Step>
+
+<Step title="Declare the scopes">
+    Open **Data Access** in the left nav, click **Add or remove scopes**,
+    and select:
+
+    ```
+    openid
+    .../auth/userinfo.email
+    .../auth/userinfo.profile
+    https://www.googleapis.com/auth/drive.file
+    ```
+
+    Add `https://www.googleapis.com/auth/forms.body.readonly` as well only
+    if you are enabling Google Forms import — it is a sensitive scope and
+    will force a verification review before the app can be published.
+
+    <Note>
+    Formy requests scopes per intent at runtime, so this list is really
+    just the app's declaration. Requesting a scope at runtime that is not
+    declared here still works while the app is in Testing mode, but fails
+    once it is published.
+    </Note>
+
+    **Save**.
+</Step>
+
+<Step title="Add test users">
+    Open **Audience**. While the app is unpublished, only addresses listed
+    under **Test users** can complete the flow — everyone else sees
+    *"Formy has not completed the Google verification process"* and is
+    blocked.
+
+    Add your own address plus anyone who will be testing. The limit is
+    100.
+
+    <Warning>
+    Refresh tokens issued to a **Testing**-mode app expire after **7
+    days**. Integrations will silently stop writing rows a week after
+    setup until the app is published. Do not leave production in Testing
+    mode.
+    </Warning>
+</Step>
+
+<Step title="Create the OAuth 2.0 Client ID">
+    Open **Google Auth Platform → Clients → Create client** (the classic
+    **APIs & Services → Credentials** page creates the same object and
+    both list it).
+
+    1. **Application type**: **Web application**.
+    2. **Name**: `Formy production` (internal label only).
+    3. **Authorised JavaScript origins** — add exactly:
+       ```
+       https://formy.co.il
+       ```
+       This is what Google One Tap checks. If you also test against a
+       staging host or `http://localhost:3000`, add those too.
+    4. **Authorised redirect URIs** — add exactly:
+       ```
+       https://formy.co.il/oauth/google/callback
+       ```
+
+    <Warning>
+    Older revisions of this documentation said redirect URIs could be left
+    empty. That is wrong for Google — it matches redirect URIs by exact
+    string and rejects anything unregistered with `redirect_uri_mismatch`.
+    The value above is `FRONT_URL` + `/oauth/google/callback`, which is
+    the default of `GOOGLE_REDIRECT_URL` in `api/config/services.php` and
+    resolves to the Nuxt page `pages/oauth/[provider]/callback.vue`. No
+    trailing slash.
+    </Warning>
+
+    5. **Create**. Copy the **Client ID** and **Client secret** from the
+       dialog — the secret is retrievable later, but copy it now anyway.
+</Step>
+
+<Step title="Store the credentials in production">
+    ```bash
+    python3 scripts/secrets/app_secret.py set GOOGLE_CLIENT_ID
+    python3 scripts/secrets/app_secret.py set GOOGLE_CLIENT_SECRET
+    ```
+
+    Then set the repo variable `GOOGLE_OAUTH_ENABLED=true` and redeploy,
+    as described in [the rollout sequence](#the-rollout-sequence).
+
+    For a self-hosted instance, put the same values in the API `.env`:
+
+    ```bash
+    GOOGLE_CLIENT_ID=...
+    GOOGLE_CLIENT_SECRET=...
+    # Optional — only if your callback is not FRONT_URL + /oauth/google/callback
+    GOOGLE_REDIRECT_URL=https://example.com/oauth/google/callback
+    ```
+</Step>
+
+<Step title="Verify end to end">
+    1. `curl -s https://formy.co.il/api/content/feature-flags | grep google`
+       → `"google_sheets": true` and `services.google.auth: true`.
+    2. Open a form → **Integrations** → the Google Sheets card is no
+       longer greyed out.
+    3. Connect a Google account, keep the default **create a new
+       spreadsheet**, submit the form, and confirm a row appears.
+</Step>
+</Steps>
+
+### Enable Google's native file picker
+
+This optional setup lets account owners select an existing Google Sheets file
+from their Drive, including files Formy did not create. The existing Formy
+destination list remains available when Picker is unconfigured or cannot load.
+You do **not** need broader Drive scopes or a new OAuth consent flow: Picker
+grants access to each selected file under the existing `drive.file` scope.
+Accounts connected for sign-in only must reconnect for integrations.
+
+<Steps>
+<Step title="Use the OAuth client's existing project and enable the APIs">
+    Select the project containing your current `GOOGLE_CLIENT_ID` in the Cloud
+    Console. Do not create a second OAuth client or rotate existing credentials.
+    Open and enable all three APIs in that project:
+
+    - [Google Picker API](https://console.cloud.google.com/apis/library/picker.googleapis.com)
+    - [Google Drive API](https://console.cloud.google.com/apis/library/drive.googleapis.com)
+    - [Google Sheets API](https://console.cloud.google.com/apis/library/sheets.googleapis.com)
+
+    Check the selected project in the top bar on each page.
+</Step>
+<Step title="Create a restricted browser API key">
+    Open [APIs & Services → Credentials](https://console.cloud.google.com/apis/credentials),
+    choose **Create credentials → API key**, and edit the new key.
+
+    1. Under **Application restrictions**, select **Websites** (HTTP referrers).
+    2. Add your exact UI origins with a path wildcard, for example
+       `https://formy.co.il/*`. Add staging origins separately. For local testing,
+       use the actual worktree URL and port, such as `http://127.0.0.1:3300/*`;
+       `localhost` and `127.0.0.1` are different hosts.
+    3. Also add `https://docs.google.com/*`. Picker runs in a Google-hosted
+       iframe; Google's current sample requires this referrer too.
+    4. Under **API restrictions**, choose **Restrict key**, then select
+       **Google Picker API** and **Google Drive API**. Save.
+
+    These restrictions follow
+    [Google's web Picker setup instructions](https://developers.google.com/workspace/drive/picker/guides/web-picker-sample).
+    The browser key does not need access to the Sheets API; Formy's backend
+    uses OAuth for Sheets calls. Do not reuse an unrestricted server API key.
+    This key is intentionally visible in the browser; the OAuth client secret
+    and refresh tokens remain on the server.
+</Step>
+<Step title="Copy the numeric project number">
+    Open [IAM & Admin → Settings](https://console.cloud.google.com/iam-admin/settings)
+    and copy **Project number**, for example `123456789012`. This is Picker's
+    app ID, **not** the textual project ID (`formy-prod`) and **not** the OAuth
+    client ID ending in `.apps.googleusercontent.com`.
+
+    The number, browser key, and existing OAuth client must all belong to the
+    same Google Cloud project. Keep your UI origins listed under the OAuth
+    client's **Authorised JavaScript origins** as well, without `/*`.
+</Step>
+<Step title="Configure and redeploy">
+    **Formy production (ECS, `formy.co.il`)**
+
+    Production uses Terraform-managed task definitions, not `api/.env`.
+    Complete these steps in order:
+
+    1. The key lives in `formy/prod/app` as `GOOGLE_PICKER_API_KEY`;
+       Terraform never reads or manages its value. The deployment must also
+       complete the destination-registry migration.
+    2. Store the restricted browser API key with
+       `python3 scripts/secrets/app_secret.py set GOOGLE_PICKER_API_KEY`. Paste only the key: no JSON
+       object, field name, or surrounding quotes. Do not create a separate
+       secret.
+    3. Open [the repository's Actions variables](https://github.com/CodePalAI/formy/settings/variables/actions)
+       and confirm **`GOOGLE_OAUTH_ENABLED=true`**. Add
+       **`GOOGLE_PICKER_APP_ID`** with the numeric project number first, then set
+       **`GOOGLE_PICKER_ENABLED=true`**. These are repository **Variables**, not
+       GitHub Actions secrets. The browser key itself stays in Secrets Manager.
+    4. Open [Deploy to Production](https://github.com/CodePalAI/formy/actions/workflows/deploy-prod.yml),
+       select **Run workflow**, choose branch **`main`**, and run it. Wait for
+       the deployment to finish before testing Picker.
+
+    The workflow rejects an enabled Picker unless OAuth is enabled, the app ID
+    is numeric, and `formy/prod/app` holds a non-empty `GOOGLE_PICKER_API_KEY`.
+    Terraform then injects `GOOGLE_PICKER_API_KEY` from Secrets Manager and
+    `GOOGLE_PICKER_APP_ID` into the **API, queue and scheduler** task definitions.
+    The deployment refreshes each runtime's Laravel configuration. Do not
+    manually edit ECS task definitions or put these values in a Nuxt build.
+
+    Picker session creation and file verification each allow 20 requests per
+    minute per user. Their counters are separate from each other and ordinary
+    editor traffic; the general API limit still applies. A genuinely exhausted
+    Picker quota returns HTTP 429 with `Retry-After`.
+
+    To disable native selection, set `GOOGLE_PICKER_ENABLED=false` and rerun
+    **Deploy to Production** on `main`. Keep the existing OAuth client, client
+    secret and redirect URL unchanged; do not delete, recreate or reauthorize
+    the OAuth client for Picker.
+
+    **Self-hosted instances**
+
+    Add these values to the API runtime environment or API `.env`:
+
+    ```bash
+    GOOGLE_PICKER_API_KEY=YOUR_RESTRICTED_BROWSER_API_KEY
+    GOOGLE_PICKER_APP_ID=123456789012
+    ```
+
+    These map to `services.google.picker_api_key` and
+    `services.google.picker_app_id`. They are not Nuxt build variables.
+    `GOOGLE_PICKER_ENABLED` is a production deployment toggle, not a Laravel
+    setting; self-hosted instances enable Picker by supplying both values.
+
+    Deploy the code and run `php artisan migrate --force` in the API runtime
+    before enabling Picker. Refresh Laravel's configuration cache with
+    `php artisan config:cache` after injecting the environment values, or use
+    the deployment's normal equivalent, then restart the API processes.
+    Keep the existing OAuth client ID, secret and redirect URL unchanged.
+
+    To disable native selection on a self-hosted instance, clear either Picker
+    value and redeploy with refreshed configuration. In both deployment modes,
+    registered destinations and existing deliveries are preserved; the fallback
+    list still works.
+</Step>
+<Step title="Verify with the connected account owner">
+    1. Sign in as the person who connected the selected Google account and
+       open a form you can manage → **Integrations → Google Sheets**.
+    2. Choose an existing spreadsheet and open the native Google chooser.
+       Select a Google Sheets file you can edit, not a shortcut, Excel upload,
+       read-only file, or file in the trash.
+    3. Confirm its filename and tabs appear, complete setup, and submit a test
+       response to verify the selected destination receives it.
+    4. Reopen setup: the verified file now appears in this workspace's
+       destination list for the same Google account.
+    5. On a test-owned file, select a non-first existing tab with manual headers
+       and historical rows. Confirm setup adds the required Formy headers
+       without deleting historical cells or their formatting. Use a plain grid
+       tab for receipt-protocol connections; Google table layouts remain
+       unsupported by that writer. Picking a new tab is the simplest way to
+       keep a separate layout.
+
+    A workspace colleague may reuse that registered destination, but cannot
+    open your Drive or obtain your access token. They must connect their own
+    account to browse other files.
+</Step>
+</Steps>
+
+### Where the rows land
+
+When a user connects a Google account they then choose a **destination**:
+
+| Choice | What Formy does |
+| --- | --- |
+| Create a new spreadsheet | Creates one in the user's Drive, named after the form. This is the default. |
+| Choose from Google Drive | When native Picker is configured, the connected account's owner explicitly grants access to a file they can edit. |
+| Reuse an available spreadsheet | Uses a file from a ready current or previously deleted Formy connection, or an owner-verified Picker selection, in a new or existing tab. |
+
+The reusable list stays scoped to **the same workspace** and **the same
+connected Google account**. Selecting a file with Picker independently verifies
+its identity, Google Sheets type, non-trashed state and edit permission through
+Google before registering it in that workspace. Browser-supplied names and URLs
+are never trusted. Selecting a file in one workspace does not authorize it in
+another, even for the same account. The same directory backs both the dropdown
+and integration validation, so supplying an arbitrary file ID cannot bypass it.
+
+If the spreadsheet or tab list cannot load, use its **Retry** button in the
+setup window. Your account, destination choice and other draft settings stay
+in place; there is no need to reload the page. Previously loaded choices stay
+visible during a failed refresh. If a tab remains unavailable, check that the
+file still exists and the selected Google account can open it.
+
+Two forms sharing one tab share its header row. Formy reconciles headers
+**additively**: it appends columns it does not recognise, adopts a column
+whose title matches one of its fields, renames a column in place when the
+field is renamed, and never deletes or reorders a column — including
+columns a person added by hand. A field removed from a form leaves its
+column and its historic values intact.
+
+<Note>
+The destination is fixed once the integration is created. Reopening the
+modal shows it read-only, and the API ignores any attempt to change it on
+update. To send new responses elsewhere, create another connection and pause
+the old one when it should stop receiving responses. Two active connections
+both receive eligible future responses. Deleting a working connection is not
+required, and rows already written do not move.
+</Note>
+
+New connections deliver responses first completed after the connection was
+created, including drafts started earlier. They do not backfill responses that
+were already complete before the connection existed.
+The sheet's timestamp also reflects that first completion, not when an
+earlier partial draft was started. Legacy completed responses without a
+completion timestamp retain their creation-time fallback.
+
+For an item-row connection, **field-name-only headings** and **technical-column
+visibility** remain editable without changing that destination or row format.
+Hidden metadata is retained for safe delivery, not deleted. See
+[Column names and technical columns](/features/repeatable-groups#column-names-and-technical-columns).
+
+### Editing an existing connection
+
+Opening settings loads the saved connection, including its current paused or
+active status. Closing without saving discards the draft; reopening does not
+restore those unsaved changes. Reconnecting a Google account opens a separate
+sign-in window so the settings draft stays in place.
+
+Saved connections offer **Reconnect Google account** when the connected account
+belongs to you. Reconnect using the account shown in the destination summary,
+then enable the connection if necessary and save. This does not replace its
+spreadsheet or tab. For a colleague's account, that colleague must reconnect
+from their own Formy login. If the account was removed from Formy altogether,
+create a new Sheets connection instead; do not delete another working connection.
+
+Saving a paused Sheets connection stops new deliveries. Responses first
+completed while it is paused are not queued for a later backfill. Resuming
+retries deliveries that were already waiting; use an export for responses
+received during the pause.
+
+If the connections list or settings cannot load, use **Retry** rather than
+creating a replacement. Previously loaded connections remain visible during
+a failed refresh. **Run history** shows delivery errors separately from an
+empty history, so an unavailable history is not mistaken for a connection
+that has never run.
+
+When a saved connection is still preparing its spreadsheet, use **Check setup
+status** in its settings. This reads the existing connection; it does not create
+another file or discard unsaved settings.
+
+Sheets stores the answers and uploaded-file links. Copying the files themselves
+into Google Drive requires a separate **Google Drive** integration. Splitting a
+response into item rows does not upload the file again.
+
+Deleting a Google connection does not delete saved Formy submissions or
+existing Google files. It is not a way to move or remove rows already written.
+
+### What kind of cell each answer becomes
+
+Rows are written with `valueInputOption: RAW`, so Google never *interprets*
+a cell. That is what keeps an answer beginning with `=` a literal string
+rather than a formula running inside the owner's spreadsheet, and it is why
+a phone number, a date and an ID reach the sheet exactly as they were
+typed.
+
+RAW still honours the JSON type it is sent, and that is used for one narrow
+case: an answer to a field that collects a **quantity** — Number, Rating,
+Scale or Slider — is sent as a real number, so `SUM`, charts and pivot
+tables work on it. Every other answer is sent as text.
+
+Even in those four field types, the answer is only sent as a number when it
+reads as exactly one number. Anything ambiguous stays text, in particular:
+
+| Answer | Cell | Why |
+| --- | --- | --- |
+| `300`, `-12.5`, `0.5` | number | An amount. |
+| `0012`, `0501234567` | text | A leading zero means an identifier, and a number cell cannot hold one. |
+| `1e3`, `+300`, `1,200`, `300 ₪` | text | More than one defensible reading. |
+| 16 digits or more | text | Beyond what a spreadsheet stores exactly, so converting would round the tail away. |
+
+<Note>
+This applies to rows written from that point on. Rows already in a
+spreadsheet keep the type they were written with.
+
+Converting them is a Google Sheets operation, and the reliable one is a
+helper column: `=VALUE(B2)` filled down beside the affected column, then
+copied back over it with **Paste values only** (`Ctrl`/`⌘`+`Shift`+`V`).
+
+Note that **Format → Number** does *not* do this — a number format only
+changes how a value is displayed, and `TEXT` is itself one of the number
+formats, so a text cell stays text. Google Sheets has no "convert to
+numbers" command (that is Excel's green-triangle helper). **Data → Split
+text to columns** is often suggested and does re-parse the column, but it
+splits on a comma by default and overwrites whatever is to the right, so it
+is not the one to hand to a customer.
+</Note>
+
+The `xlsx` export of submissions follows the same rule, so an answer is the
+same kind of cell whichever spreadsheet it reaches. CSV and JSON exports are
+untyped formats and are unaffected.
+
+### Publishing and verification
+
+While the publishing status is **Testing**, the integration works only
+for listed test users and refresh tokens die after 7 days. To go live,
+open **Google Auth Platform → Audience** and click **Publish app**.
+
+- With only `openid`, `email`, `profile` and `drive.file`, publishing takes
+  effect immediately — no review, no user cap.
+- Adding `forms.body.readonly` (Google Forms import), any other sensitive
+  or restricted scope, or an app logo puts the app into a review queue
+  that typically takes several days and asks for a demo video and a
+  privacy policy that explicitly covers Google user data.
+
+<Tip>
+Ship Sheets first with the non-sensitive scope set, then submit the
+Forms-import scope for verification separately. That way a slow review
+never blocks the Sheets rollout.
+</Tip>
+
+### Troubleshooting
+
+<AccordionGroup>
+<Accordion title="redirect_uri_mismatch">
+    The redirect URI registered on the client does not byte-for-byte match
+    what Formy sent. Compare against `FRONT_URL` + `/oauth/google/callback`
+    — check `https` vs `http`, `www`, and trailing slashes. Changes to the
+    client can take a few minutes to propagate on Google's side.
+</Accordion>
+
+<Accordion title="Card is still greyed out after the deploy">
+    Confirm `formy/prod/app` holds both keys and that the new task
+    definition actually contains them:
+
+    ```bash
+    python3 scripts/secrets/app_secret.py keys
+    aws ecs describe-task-definition --task-definition formy-api \
+      --query 'taskDefinition.containerDefinitions[].secrets[].name'
+    ```
+    If `GOOGLE_CLIENT_ID` is absent, `GOOGLE_OAUTH_ENABLED` was not `true`
+    at plan time.
+</Accordion>
+
+<Accordion title="Rows stop appearing after about a week">
+    The app is still in Testing mode; its refresh tokens expire
+    after 7 days. Publish the app, then have affected users reconnect.
+</Accordion>
+
+<Accordion title="A spreadsheet is missing from the reuse list">
+    Check that you selected the **same Google account** in the **same
+    workspace**. Files appear after a ready Formy connection or an
+    owner-verified Picker selection; deleting a connection does not remove its
+    reusable destination. A file created by hand in Drive must first be chosen
+    by the connected account's owner through native Picker. Without Picker
+    configuration, use the Formy list or create a new spreadsheet.
+</Accordion>
+
+<Accordion title="Native Picker is missing or says API developer key is invalid">
+    Check that both Picker environment values reached the running API and its
+    refreshed configuration cache. The app ID must be the numeric project
+    number from the OAuth client's project. Native selection is only available
+    to the connected account's owner with `drive.file` consent.
+
+    For a developer-key error, verify the key permits your exact UI origin
+    **and** `https://docs.google.com/*`, and restricts access to both **Google
+    Picker API** and **Google Drive API**. Allow a few minutes for Cloud Console
+    changes to propagate. A blocked Google script or an unavailable Picker
+    does not prevent using the fallback destination list.
+</Accordion>
+
+<Accordion title="403 accessNotConfigured / API has not been used">
+    The Sheets or Drive API is not enabled on the Cloud project the client
+    belongs to. Enable it under **APIs & Services → Library**; propagation
+    takes a couple of minutes.
+</Accordion>
+</AccordionGroup>
+
+---
+
+## Telegram
+
+The Telegram integration sends a message to the connecting user's own
+Telegram chat on every submission. Users authenticate with the **Telegram
+Login Widget**, so the operator registers one bot and every user simply
+signs in with it.
+
+Unlike Google, there is a single credential — the bot token issued by
+[@BotFather](https://t.me/BotFather). The bot ID (the digits before the
+colon) is derived from the token server-side, so there is nothing else to
+configure.
+
+### Step-by-step: create the bot
+
+<Steps>
+<Step title="Open BotFather">
+    In any Telegram client, search for **@BotFather** (the account with
+    the blue verified check) and press **Start**.
+
+    Use a Telegram account the team controls long-term. Bot ownership
+    follows the account, and there is no way to transfer a bot to a
+    different owner other than through BotFather's `/transferownership`.
+</Step>
+
+<Step title="Create the bot">
+    Send `/newbot` and answer the two prompts:
+
+    1. **Name** — the display name shown in chats, e.g. `Formy`.
+    2. **Username** — must be globally unique and end in `bot`, e.g.
+       `FormyNotificationsBot`.
+
+    BotFather replies with a token shaped like
+    `1234567890:AAF-abcdefghijklmnopqrstuvwxyz123456`.
+
+    <Warning>
+    That token grants full control of the bot. Never commit it. If it
+    leaks, send `/revoke` to BotFather to invalidate it and issue a new
+    one.
+    </Warning>
+</Step>
+
+<Step title="Set the login domain">
+    This is the step that is easy to miss and it breaks the whole flow if
+    skipped. The Telegram Login Widget refuses to render on a domain the
+    bot has not been bound to.
+
+    In the BotFather chat, either send `/setdomain` and pick your bot from
+    the buttons it offers, or navigate `/mybots` → your bot → **Bot
+    Settings** → **Domain** → **Set Domain**. Then reply with the bare
+    hostname:
+
+    ```
+    formy.co.il
+    ```
+
+    No scheme, no path, no trailing slash. BotFather answers *"Success!
+    Domain updated."*
+
+    <Warning>
+    The match is exact and does **not** cover subdomains: binding
+    `formy.co.il` leaves `www.formy.co.il` rejected. That is fine here
+    because `www` 301-redirects to the apex, so the widget only ever runs
+    on the bound origin — but check that assumption before relying on it.
+    A bot holds one login domain at a time, so use a second bot for
+    staging rather than swapping the production domain back and forth.
+    </Warning>
+
+    There is no Bot API method that reads the configured domain back, but
+    you can probe the OAuth endpoint, which rejects unbound origins with
+    a distinctive string:
+
+    ```bash
+    BOT_ID=8964982957   # the digits before the colon in the token
+
+    for origin in https://formy.co.il https://example.invalid; do
+      printf '%s -> ' "$origin"
+      curl -s "https://oauth.telegram.org/auth?bot_id=${BOT_ID}&origin=$(
+        python3 -c 'import urllib.parse,sys;print(urllib.parse.quote(sys.argv[1],safe=""))' "$origin"
+      )&embed=1" \
+        | grep -oiE 'bot domain invalid|Log in to use' | head -1
+    done
+    ```
+
+    A bound origin prints `Log in to use`; anything else prints `Bot
+    domain invalid`. Always include a known-bad origin as a control, so a
+    silent change in the response format cannot read as a pass.
+</Step>
+
+<Step title="Polish the bot profile (optional)">
+    Either in BotFather, or scripted through the Bot API:
+
+    - `/setdescription` (`setMyDescription`) — shown on the empty chat
+      screen before a user presses Start. Worth filling in: it is the
+      first thing a user sees after clicking through from Formy.
+    - `/setabouttext` (`setMyShortDescription`) — the bot's profile card.
+    - `/setuserpic` — the avatar; use the Formy mark. BotFather only.
+    - `/setprivacy` — leave **enabled**. Formy only ever sends messages;
+      it never needs to read group chat traffic.
+
+    The text fields can be set without opening Telegram:
+
+    ```bash
+    curl -s -G "https://api.telegram.org/bot${TOKEN}/setMyDescription" \
+      --data-urlencode 'description=...'
+    ```
+</Step>
+
+<Step title="Store the token in production">
+    ```bash
+    python3 scripts/secrets/app_secret.py set TELEGRAM_BOT_TOKEN
+    ```
+
+    Set the repo variable `TELEGRAM_ENABLED=true` and redeploy.
+
+    Self-hosted equivalent in the API `.env`:
+
+    ```bash
+    TELEGRAM_BOT_TOKEN=1234567890:AAF-abcdefghijklmnopqrstuvwxyz123456
+    ```
+</Step>
+
+<Step title="Verify end to end">
+    1. `curl -s https://formy.co.il/api/content/feature-flags | grep -A2 telegram`
+       → `bot_id` is the numeric prefix of your token, not `false`.
+    2. Confirm the token itself is live and bound to the bot you expect:
+       ```bash
+       curl -s "https://api.telegram.org/bot${TOKEN}/getMe"
+       ```
+    3. Open a form → **Integrations** → the Telegram card is enabled.
+    4. Click **Sign in with Telegram**, approve, then submit the form and
+       confirm the message arrives.
+</Step>
+</Steps>
+
+<Note>
+Telegram requires **Basic or above**, through the
+`pro_integrations` feature in `api/config/plans.php`. The legacy feature name
+does not mean Pro is the minimum tier. Free and Lite do not include this
+integration. Deployment configuration and account connection are still required.
+</Note>
+
+### Troubleshooting
+
+<AccordionGroup>
+<Accordion title="The login button does nothing / the widget never loads">
+    Almost always a missing or mismatched `/setdomain`. It must be the
+    exact hostname serving the page.
+</Accordion>
+
+<Accordion title="Bot ID is false in feature flags">
+    The token is empty or malformed. Formy splits it on `:` and takes the
+    first part, so a token pasted with surrounding whitespace or quotes
+    breaks it. Re-run `app_secret.py set TELEGRAM_BOT_TOKEN` with a clean value.
+</Accordion>
+
+<Accordion title="Connected fine, but no messages arrive">
+    The user must have started a conversation with the bot — the widget
+    requests write access, but if the user declined, Telegram returns
+    `403 Forbidden: bot can't initiate conversation with a user`. Have
+    them open the bot chat and press **Start**.
+</Accordion>
+</AccordionGroup>
+
+---
+
+## reCAPTCHA v2 (form bot protection)
+
+Bot protection is per-form: a creator turns on **Protect your form against
+spam** in the form editor's Security & Access block, and respondents then
+see an "I'm not a robot" checkbox above the submit button. Nothing renders
+and nothing is enforced until the key pair below is configured.
+
+<Warning>
+The two keys are one unit. The **secret key** is the enforcement switch —
+`App\Service\Forms\CaptchaConfig::isVerifiable()` adds the submission
+validation rule only when it is set. The **site key** is the render switch,
+served to the browser via `FormResource`'s `captcha_site_keys`. Configuring
+the secret alone produces a form that rejects every submission with
+"complete the CAPTCHA" while showing no CAPTCHA at all. Populate both, or
+neither.
+</Warning>
+
+### Step-by-step: create the key pair
+
+<Steps>
+<Step title="Open the reCAPTCHA console">
+    Since Google's 2025 migration, reCAPTCHA keys are managed in Google
+    Cloud rather than the old standalone admin panel. Go to
+    [console.cloud.google.com/security/recaptcha](https://console.cloud.google.com/security/recaptcha)
+    and select (or create) a project.
+</Step>
+
+<Step title="Create a web key">
+    **Create key** → application type **Website**. Under key type choose
+    **Challenge (v2)** with the **checkbox** option — not score-based (v3),
+    which renders no widget and would leave the form looking broken in the
+    same way.
+</Step>
+
+<Step title="Add the domains">
+    Add `formy.co.il`. Subdomains are covered automatically. Leave
+    "Verify the origin of reCAPTCHA solutions" enabled — the client loads
+    the widget from `recaptcha.net` first and falls back to `google.com`,
+    and both are valid origins for the same key.
+</Step>
+
+<Step title="Copy both keys">
+    The console shows the **site key** (public, ships to the browser) and a
+    **legacy secret key** (private). The API verifies tokens against the
+    classic `siteverify` endpoint, which Google still supports for keys
+    created this way, so the legacy secret is the one you want — no
+    Enterprise `createAssessment` migration is required.
+</Step>
+</Steps>
+
+### Step-by-step: put them into production
+
+<Steps>
+<Step title="Populate both keys">
+    ```bash
+    python3 scripts/secrets/app_secret.py set RE_CAPTCHA_SITE_KEY
+    python3 scripts/secrets/app_secret.py set RE_CAPTCHA_SECRET_KEY
+    ```
+</Step>
+
+<Step title="Flip the repo variable">
+    **Settings → Secrets and variables → Actions → Variables**, set
+    `RECAPTCHA_ENABLED=true`. The deploy workflow refuses to proceed if
+    either key is still missing or empty.
+</Step>
+
+<Step title="Redeploy and verify">
+    Open any form with bot protection enabled and confirm the checkbox
+    renders, then submit it. The API also logs a loud warning
+    (`Captcha is enforced but no site key is configured`) if the pair ever
+    drifts apart.
+</Step>
+</Steps>
+
+<Note>
+Free tier is 10,000 assessments per month per Google Cloud project. Past
+that, without billing enabled, Google returns `429` and stops issuing
+tokens — which would block submissions on protected forms. Watch the quota
+if captcha usage grows.
+</Note>
+
+### Troubleshooting
+
+<AccordionGroup>
+<Accordion title="Form says 'complete the CAPTCHA' but no CAPTCHA is visible">
+    The site key is missing while the secret key is set, or the widget
+    script was blocked. Check the API logs for the
+    `Captcha is enforced but no site key is configured` warning, which
+    identifies the first case precisely.
+</Accordion>
+
+<Accordion title="Submission is rejected after the user checked the box">
+    reCAPTCHA tokens expire about two minutes after being solved. Long
+    forms can outlive them; the widget now shows an expiry notice and
+    re-renders, but a user who solved the captcha and then left the tab
+    idle must solve it again.
+</Accordion>
+
+<Accordion title="Captcha silently stopped being enforced">
+    Expected behaviour when the secret key is absent — the API cannot
+    verify tokens, so enforcing the rule would reject genuine humans too.
+    Confirm `RECAPTCHA_ENABLED=true` and that `formy/prod/app` holds both
+    keys.
+</Accordion>
+</AccordionGroup>
+
+---
+
+## Zapier
+
+Formy's Zapier app lives in `integrations/zapier` (Zapier Platform CLI).
+Until Zapier lists it, it is private, and two settings decide who it works
+for:
+
+| Setting | Effect |
+| --- | --- |
+| `ZAPIER_ENABLED=true` | Everyone. Shows the Zapier card in the editor and switches every page that says "there is no Formy app on Zapier", through the public `integrations.zapier` flag. Set it only once the app is public |
+| `ZAPIER_PILOT_EMAILS` | Comma-separated emails. While `ZAPIER_ENABLED` is off, a workspace whose **admin owner** signs in with a listed, verified email may subscribe a Zap and receive deliveries. Nothing public changes |
+
+<Warning>
+Do not turn `ZAPIER_ENABLED` on to test the app. The flag is also the public
+switch: the editor card appears and formy.co.il stops saying that Formy has no
+Zapier app, while the app is still private. Use the pilot list.
+</Warning>
+
+<Note>
+Neither setting is part of the sealed native entitlement state
+(`NativeEntitlementManifest`), so changing either is an ordinary deploy. An
+account feature flag would have been: adding one, or flipping a switch one
+points at, stops the deploy until a re-seal.
+</Note>
+
+While both are off, `integrations.json`'s `deployment_flag` drops `zapier`
+from the server-side registry, as before: `integration_id: zapier` fails
+validation and existing rows are not run. While only the pilot list is set, the
+registry keeps the entry and `ZapierAvailability` decides per workspace:
+
+| Endpoint | Purpose | Outside the pilot list |
+| --- | --- | --- |
+| `GET /external/validate`, `/external/workspaces`, `/external/forms`, `/external/forms/{form}/fields` | Connection test and dropdowns | Unaffected |
+| `POST /external/zapier/webhook` | REST hook subscribe (`manage-integrations`) | `404`, `type: integration_unavailable` |
+| `DELETE /external/zapier/webhook` | REST hook unsubscribe | Never refused |
+| `GET /external/zapier/submissions/recent` | The trigger's sample (Zapier's polling fallback) | `404`, `type: integration_unavailable` |
+| `POST /external/forms/{form}/signing-requests` | The "Send Document for Signature" action | Unaffected: it is not Zapier-specific |
+
+Each listed path sits behind the `/api` prefix the ingress strips, so the
+connection test is `GET https://formy.co.il/api/external/validate`.
+
+Deliveries go out with the automation family's payload and a 10-second bound.
+Corrections to an existing response are not sent (a respondent re-sending a
+form that updates the matching record is), a `410` from Zapier removes the
+subscription, and a workspace outside the pilot list records a skipped run
+instead of sending.
+
+To set either in production, set the repository Variable (`ZAPIER_PILOT_EMAILS`
+or `ZAPIER_ENABLED`) and deploy. Self-hosted equivalent: the same keys in the
+API `.env`. The runbook for testing, submitting and launching the app,
+including the order of the launch deploy, is `docs/marketplaces/zapier.md` in
+the repository.
+
+---
+
+## Make
+
+Make needs **no operator setup**. The card is enabled everywhere, and an owner
+configures it on the form: paste the URL a *Custom webhook* module shows in
+Make, save, send a test submission so Make learns the payload shape.
+
+<Note>
+This is a change. The `make` card used to be marked `is_external` with a `url`
+pointing at `make.com/.../app-invitation/...` — upstream OpnForm's invitation.
+The editor short-circuits on that pair and opens the link instead of the
+settings modal, so clicking "Make" navigated to another company's product and
+there was no way to configure Make on a Formy form at all. The flags and the
+URL are gone; the card now opens `MakeIntegration.vue` like any other.
+</Note>
+
+### The REST surface Make can drive
+
+Beyond the pasted URL there is a full external API, so Make (or anything else)
+can list forms and register its own webhooks without a human in the editor.
+Five endpoints are provider-neutral and three are Make-shaped:
+
+| Endpoint | Ability | Purpose |
+| --- | --- | --- |
+| `GET /external/validate` | any | Connection test — returns the authenticated user |
+| `GET /external/workspaces` | `workspaces-read` | Workspace picker |
+| `GET /external/forms` | `forms-read` | Form picker, filtered by `workspace_id` |
+| `GET /external/forms/{form}/fields` | `forms-read` | Mappable fields, layout blocks excluded |
+| `POST /external/forms/{form}/signing-requests` | `forms-write` | Send a document out for signature |
+| `POST /external/make/webhook` | `manage-integrations` | Subscribe: creates the `make` integration row |
+| `DELETE /external/make/webhook` | `manage-integrations` | Unsubscribe |
+| `GET /external/make/submissions/recent` | `manage-integrations` | Payload sample for field mapping |
+
+<Note>
+Same prefix caveat as Zapier: Laravel registers these at the root, and the
+ingress strips `/api`, so over the internet they are
+`https://formy.co.il/api/external/...`.
+</Note>
+
+A subscription is an **ordinary `FormIntegration` row**, not a parallel
+concept. The same card renders it, the same toggle pauses it, the same
+delivery history records it, and the same handler ships it. Re-subscribing the
+same URL updates the row instead of adding a second one — otherwise a retried
+attach leaves the form delivering every submission twice, from two rows that
+look identical in the list.
+
+<Warning>
+Unsubscribe is scoped by `integration_id` **as well as** URL. Without that, a
+Make detach would delete a `webhook` row an owner had configured by hand
+against the same endpoint — which is exactly what people do while waiting for
+the app. Removal is a soft delete, so the delivery history the row already
+produced still resolves.
+</Warning>
+
+Authentication is a Formy **API key** as a bearer token, scoped per ability. A
+token whose workspace does not own the form gets `404`, not `403`: a token must
+not be usable to discover which form ids exist elsewhere.
+
+### The Make app
+
+A complete Make custom-app definition lives in [`integrations/make/`](https://github.com/CodePalAI/formy/tree/main/integrations/make),
+in the layout Make's VS Code SDK expects — one instant trigger (**Watch form
+submissions**), one search (**List forms**), one action (**Create a signing
+request**), a universal **Make an API call** module, and four RPCs: three feed
+the pickers, and one declares the trigger's answers from the form's fields. A
+fifth module, **Get a submission sample**, is deprecated and hidden on Make,
+labelled "[DO NOT USE] Get a submission sample", and kept only for the
+scenarios that use it. `integrations/make/README.md` covers
+deploying it and the three places the self-hosted host has to be changed.
+
+<Warning>
+Publishing a Make app is **irreversible**: neither the app nor any module in it
+can be deleted afterwards. While it is private the team can still use it —
+save one scenario with it and confirm the install dialog to share it across the
+organisation — and components can still be renamed or removed.
+</Warning>
+
+<Note>
+The app cannot populate the "open in Make" link on the integration row. Make
+gives a webhook's `attach` exactly two facts about itself, `webhook.url` and
+`webhook.id`; no documented IML variable exposes the scenario, its team or the
+zone. Formy accepts a `scenario_url` on subscribe for any caller that can
+supply one, and the row simply omits the link when it is absent.
+</Note>
+
+---
+
+## Integrations with no operator setup
+
+These five need nothing from an administrator. Each user pastes a
+destination URL when configuring the integration on their form, and
+Formy posts to it. They are listed here so it is clear there is nothing
+missing when their cards are already enabled.
+
+| Integration | What the user supplies | Validation |
+| --- | --- | --- |
+| Email | Recipient addresses | Advanced recipients (mentions, multiple targets) are gated on the `email_advanced_recipients` feature |
+| Slack | Incoming webhook URL | Must start with `https://hooks.slack.com/` |
+| Discord | Incoming webhook URL | Must start with `https://discord.com/api/webhooks` |
+| Webhook | Any HTTPS endpoint | Public URL rule — private/loopback addresses are rejected |
+| Make | Custom webhook module URL | Same public URL rule |
+
+n8n, Activepieces, Albato and Pabbly have no card. Formy has no app in their
+catalogues, and the cards that used to stand for them opened upstream
+OpnForm's listings, which connect to OpnForm accounts. Users reach those tools
+through the Webhook card instead. The API registry keeps their entries, so a
+row created through the integration API keeps delivering.
+
+Formy's own n8n node and Activepieces piece (`integrations/n8n`,
+`integrations/activepieces`, published on npm but not listed by either platform yet) create `n8n` and
+`activepieces` rows themselves, through `POST /external/n8n/webhook` and
+`POST /external/activepieces/webhook` when a workflow is switched on, and
+remove them through `DELETE` on the same routes when it is switched off. The
+client registry lists both types with `"catalog": false`, so those rows render,
+pause and resume on the form's integrations tab while the catalogue still
+offers no card for them. Neither type is sent corrections to an existing
+response (`NewSubmissionAutomationIntegration`).
+
+<Note>
+The public-URL rule blocks localhost, link-local and RFC1918 addresses to
+prevent SSRF. Self-hosters pointing at an n8n instance on the same
+private network need to expose it on a public hostname.
+</Note>
+
+## What happens to integrations when a form is duplicated
+
+Duplicating a form copies its integrations, but not all of them and not all
+in the same state. Each registry entry declares its own policy through an
+optional `duplication` key in `integrations.json`, read by
+`App\Service\Forms\FormIntegrationDuplicator`:
+
+| `duplication` | Behaviour | Applies to |
+| --- | --- | --- |
+| *(omitted)* / `copy` | Copied as-is, keeping its active/inactive state | Email, Slack, Discord, Telegram, Webhook, Albato, Make, Pabbly |
+| `inactive` | Copied with its configuration, but switched off | Morning |
+| `skip` | Not copied; must be set up again on the new form | Zapier, n8n, Activepieces, Google Drive, default Formy-link Google Sheets |
+
+The distinction is whether the row is self-contained configuration or a
+handle on something that lives outside Formy:
+
+- **Zapier** rows are created by Zapier's platform through
+  `POST /external/zapier/webhook` and unsubscribed by matching
+  `data->hook_url` against the form that owns them. **n8n** and
+  **Activepieces** rows are the same kind of handle, created and removed by
+  Formy's connectors for those platforms through `/external/n8n/webhook` and
+  `/external/activepieces/webhook`. Zapier only ever knew
+  about the original form, so a copied row is unreachable by that teardown:
+  turning the Zap off leaves the copy firing into a hook nobody is listening
+  on. Nothing surfaces it as orphaned either — it looks like a working
+  integration until someone deletes it by hand.
+- **Google Sheets** rows address one spreadsheet *and one tab* by id. A copy
+  would silently write into the original form's tab — an outcome that is now
+  supported, but only when someone chooses it deliberately in the modal and
+  sees the explanation of what sharing a tab means. Duplication asks nobody,
+  so default Formy-link connections remain `skip`. **Drive-linked Sheets
+  have one explicit exception:** the copy keeps its chosen link mode and
+  row/layout preferences but is inactive and needs configuration. Destination
+  IDs, OAuth selection, ownership/runtime state and the original form's Drive binding are
+  cleared. The owner must choose a Google account, same-form Drive source and a destination
+  before activation; copying never starts Google setup or silently switches
+  the choice back to Formy. Only a server-verified, inactive copy with no
+  destination or delivery/receipt evidence can reopen destination setup.
+  Google Drive sources themselves are not copied.
+- **Morning** keeps its configuration, because rebuilding a document mapping
+  is expensive, but arrives switched off. Going live requires a workspace
+  admin plus a provider preview proving Morning accepts *this* form's
+  configuration (`MorningActivationGuard`), and neither was ever established
+  for the copy. Both the generic runner and Morning's dedicated job gate on
+  `status`, so an inactive row cannot issue anything.
+
+<Note>
+Zapier, n8n and Activepieces are the `is_external` integrations that are
+skipped. Albato and Pabbly are also marked external — meaning they are
+configured on the provider's own site rather than in a Formy modal — but their
+webhook URL still reaches Formy through the normal integration API. Make is no
+longer marked external at all and is edited in a Formy modal. Those three rows
+are self-contained, so they copy like any other webhook.
+</Note>
+
+An integration id the registry does not describe is skipped. That is not
+hypothetical: `getAllIntegrations()` drops any entry whose `deployment_flag`
+is off, so on an install where the Morning kill switch is off, rows left over
+from before the switch was flipped are not recreated on a second form.
+
+Anything skipped or switched off is reported back in the duplicate response
+as `integration_copy_notice`, and the UI raises a warning naming each one —
+silence would be read as "everything was copied".
+
+PDF templates are carried across too. They need no policy: a layout is pure
+configuration with no create-time side effect, and its zones address form
+fields by id, which the duplicate keeps.
+
+<Note>
+The admin backoffice **clone** (support sandbox copy) is a different
+operation and deliberately drops integrations entirely, along with
+submissions, views, custom domain, analytics and password. It exists to
+inspect a customer's form without any chance of reaching their respondents
+or their third-party accounts.
+</Note>
+
+## Related
+
+<CardGroup cols={2}>
+<Card title="OAuth Setup" icon="key" href="/configuration/oauth-setup">
+    Provider-level detail for Google, Stripe and Telegram OAuth.
+</Card>
+<Card title="Environment Variables" icon="list" href="/configuration/environment-variables">
+    The full environment variable reference.
+</Card>
+</CardGroup>
+
+## Morning (חשבונית ירוקה)
+
+Morning is the only integration that issues **real fiscal documents**. A
+Morning document cannot be edited or deleted after it is created, and the
+provider documents no request idempotency key, so this integration is gated
+differently from every other card in the registry.
+
+### Two gates, both required
+
+```
+MORNING_INTEGRATION_ENABLED=false   # deployment flag, off by default
+```
+
+1. **The deployment flag.** `MORNING_INTEGRATION_ENABLED` must be `true`.
+   This is not a convenience switch. `PlanPolicy::resolveWorkspaceTier()`
+   returns `enterprise` for *every* workspace whenever `pricing_enabled()`
+   is false — which is every self-hosted install without Paddle credentials,
+   plus every dev and test environment. The plan feature alone would resolve
+   true there, so the flag is what actually keeps a fiscal writer off those
+   installs.
+2. **The `morning_integration` plan feature**, which the hosted Basic plan
+   and above carry.
+
+Both are enforced server-side on connection management, form configuration,
+activation, preview, retry, reprocessing, and again inside the queued job
+immediately before any provider write. The registry independently drops the
+entry when the flag is off, so a hand-rolled API call cannot configure it
+either.
+
+`MORNING_WORKSPACE_ALLOWLIST` takes a comma-separated list of workspace ids.
+Empty means "every workspace that passes the plan gate". Use it to keep the
+integration limited to a pilot customer, or to contain an incident to one
+workspace without disabling it globally.
+
+### Opening it for one customer
+
+Both gates above are install-wide, so neither can sell Morning to a single
+customer on an install where the integration is off. That is what the
+`morning_integration` **account feature flag** is for.
+
+An operator grants it per user at `/admin/lookup?user=<id>` → "דגלי תכונות".
+The grant asks for a reason, is written to the admin audit log, and shows as a
+badge next to the user on `/admin/users`. It applies to every workspace where
+that user is an admin owner, which is the same rule plan entitlement already
+uses.
+
+A granted flag bypasses all three gates for that account — the deployment flag,
+the allowlist, and the plan tier — and nothing else. Every other workspace on
+the install stays exactly as gated as before, and the flag never widens the
+public deployment-flag payload. Withdrawing it closes Morning again on the next
+request without touching stored connections or issuance history.
+
+`FEATURE_FLAGS_ENABLED=false` suspends every account flag at once, which is why
+the Morning kill switch is now two lines rather than one. See
+[Environment Variables](/configuration/environment-variables#account-feature-flags).
+
+### Connecting by approval
+
+A workspace admin enters the Morning login email of the account to connect
+under **workspace settings → מורנינג**, or inline in a form's Morning step. They type their
+Morning login email, Morning emails them an approval link (valid for three
+days), and on approval Morning posts a key it created for their business to
+Formy's callback, `https://<domain>/api/morning/partner/callback/{token}`.
+Nobody copies a key. The key is encrypted per connection and used server-side
+only; this is not encryption that hides it from the server. Any paid Morning
+plan works, **Basic and up**; customers without Morning sign up at Morning.
+
+This uses Morning's Partners API, so the install needs Formy's partner
+Authorization Code for each Morning environment it offers:
+
+```
+MORNING_PARTNER_AUTH_CODE_SANDBOX=      # secret, from Morning
+MORNING_PARTNER_AUTH_CODE_PRODUCTION=   # secret, from Morning
+MORNING_PARTNER_CUSTOMERS_ENABLED=true  # customers may connect in production (on since 2026-10-19)
+MORNING_PARTNER_SANDBOX_USER_IDS=       # besides admins and moderators
+```
+
+An environment without its code is not offered. With
+`MORNING_PARTNER_CUSTOMERS_ENABLED=false`, customers see a request-help state
+while Formy staff (admins, moderators and the listed user ids) can still
+connect — the sandbox always, production once its code is set. On Formy Cloud,
+the production partner code is deployed (2026-10-18) and `MORNING_PARTNER_CUSTOMERS_ENABLED=true`
+from 2026-10-19, so customers can use the approval flow. The callback
+must be reachable over public HTTPS; `MORNING_PARTNER_CALLBACK_BASE_URL`
+overrides the default `APP_URL` + `/api`. On Formy Cloud the codes live in the
+`formy/prod/app` secret bundle and are wired by presence; see the
+[Morning integration runbook](https://github.com/CodePalAI/formy/blob/main/docs/morning-integration-runbook.md#connecting-by-approval).
+
+### Turning it off
+
+Setting the flag back to `false` stops all new Morning writes while leaving
+stored connections, form configuration, and issuance history readable and
+reconcilable. That is the supported rollback path. Never roll it back by
+deleting issuance rows — they are the only local evidence that an unrevokable
+document exists.
+
+See the [Morning integration runbook](https://github.com/CodePalAI/formy/blob/main/docs/morning-integration-runbook.md)
+for incident handling, and the
+[Hebrew admin guide](https://github.com/CodePalAI/formy/blob/main/docs/morning-integration-admin-guide-he.md)
+for the customer-facing setup walkthrough.
