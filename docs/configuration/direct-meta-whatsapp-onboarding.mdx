@@ -1,0 +1,1212 @@
+---
+title: "Direct Meta WhatsApp and Micropay onboarding"
+description: "Account setup, engineering requirements and product boundaries for SMS through Micropay and WhatsApp through Meta directly."
+---
+
+# Formy: SMS and direct Meta WhatsApp onboarding
+
+Updated September 9, 2026. This is an implementation and account-setup guide,
+not an announcement that messaging is live. It supersedes the earlier GREEN-API
+recommendation for Formy's planned rollout. No provider is activated by this
+document.
+
+## Your new number: the shortest setup path
+
+The new Formy-owned eSIM number is **0533531067**, or **+972533531067** in
+international format. Use it as both the Micropay numeric SMS sender and the
+Meta WhatsApp sender, subject to each provider's separate verification.
+This does not port the number or send application SMS through the eSIM plan:
+Micropay bills the API SMS, Meta bills WhatsApp, and the carrier subscription
+keeps the number under your control.
+
+Keep the eSIM active and able to receive ordinary calls/SMS. Do not register
+this number in WhatsApp Messenger or the WhatsApp Business mobile app before
+the ordinary Cloud API onboarding. Your existing personal WhatsApp is unchanged.
+
+### 1. SMS sender verification is complete
+
+The owner already verified **0533531067** in [Micropay](https://www.micropay.co.il/).
+One authorized example SMS was accepted from the fixed production IP and the
+owner confirmed receipt. Do not repeat sender verification or send another
+example as part of Meta setup. For other installations, the
+[official sender-verification guide](https://site.micropay.co.il/api/sender-verify.php)
+describes the two-step verification. The verified Formy production egress address
+is **18.235.205.131**; keep it on the token's IP allowlist.
+
+This address is an AWS Elastic IP reserved for Formy, not the current
+instance's temporary public address. fck-nat assigns it to the primary
+outgoing interface on replacement; Terraform preserves the allocation.
+The persistent secondary interface receives traffic from private services
+but must not own the outgoing Elastic IP. Check the IP seen by Micropay
+after a network change, not only the AWS allocation list.
+
+Fund the account and replace any chat-exposed token privately in the
+`MICROPAY_API_TOKEN` key of the `formy/prod/app` secret. Buying an eSIM does not itself approve
+an SMS sender or fund the Micropay account.
+
+The deployment is prepared to use `MICROPAY_SMS_FROM=0533531067`.
+The application release and explicit activation are still separate from the
+successful provider example. Normal SMS replies to this mobile number
+are not automatically an inbox or an unsubscribe webhook in Formy; monitor
+the number and honor requests through the consent controls below.
+
+### 2. Add the number to the new WhatsApp app
+
+Open [Formy Messaging: WhatsApp API Setup](https://developers.facebook.com/apps/2840019223036268/use_cases/customize/wa-dev-console/?use_case_enum=WHATSAPP_BUSINESS_MESSAGING&product_route=whatsapp-business&selected_tab=wa-dev-console&business_id=2205807140249951).
+Use app **2840019223036268**, not the older Facebook Login app.
+
+Choose **Add phone number**, create/select the real WhatsApp Business Account
+under the Formy business portfolio, enter the business profile/display name,
+then select **Israel (+972)** and enter **533531067** in a country-code-separated
+field. If the field expects the full international number, enter
+**+972533531067**. Do not combine `+972` with the leading Israeli `0`.
+
+Request **SMS** verification and enter the code received on the new eSIM.
+If Meta says this newly purchased number is already registered, stop and
+follow its supported ownership/recovery process; do not delete or migrate
+your personal WhatsApp as a workaround.
+
+Record the **production WABA ID** and **Phone Number ID** shown for this
+number. Do not reuse the earlier test WABA/phone IDs. The literal phone
+number is not a Phone Number ID.
+
+### 3. Add billing and finish the business requirements
+
+Open [WhatsApp Manager](https://business.facebook.com/wa/manage/home/?business_id=2205807140249951),
+select the real WABA, and add its payment method. Check the display-name and
+phone-number status. Complete any business verification Meta requests through
+[Business Settings](https://business.facebook.com/latest/settings?business_id=2205807140249951).
+Paid Meta Verified is not a prerequisite just to integrate Cloud API.
+
+Phone ownership verification is separate from Cloud API registration. Once
+the production token and phone-number ID are available, complete the
+documented `POST /{PHONE_NUMBER_ID}/register` flow with a privately held
+six-digit two-step PIN if the number is not already registered/connected.
+Do not repeatedly call it or reset an existing PIN blindly.
+
+Before registration, verify that the token belongs to the messaging app,
+the WABA belongs to the expected business portfolio, and the Phone Number ID
+matches the verified sender. If Meta reports that no PIN is enabled, engineering
+can generate one securely and store it in
+`formy/prod/meta-whatsapp-registration-pin` before the registration request.
+If a PIN is already enabled, use the existing privately stored PIN instead.
+The registration PIN is not the SMS ownership code. Terraform manages only
+its secret container; the PIN is never injected into application containers.
+Confirm `CONNECTED` and `CLOUD_API` after registration without sending a message.
+
+### 4. Install the production token and App Secret privately
+
+In [Business Settings: System users](https://business.facebook.com/settings/system-users?business_id=2205807140249951),
+assign a system user to the new app and the real WABA with the required
+messaging/management access. Generate a token for **Formy Messaging** with
+`whatsapp_business_messaging` and `whatsapp_business_management`.
+Choose the appropriate long-lived expiration option. The temporary API Setup
+token supplied earlier is not a production credential.
+
+Get the **new app's** App Secret from
+[App settings: Basic](https://developers.facebook.com/apps/2840019223036268/settings/basic/).
+Do not change the Facebook Login app's secret.
+
+Install the values as keys of the `formy/prod/app` secret in AWS Secrets
+Manager (us-east-1) with `python3 scripts/secrets/app_secret.py set KEY`,
+which prompts without echoing:
+
+| Key in `formy/prod/app` | Value to install |
+|---|---|
+| `META_WHATSAPP_ACCESS_TOKEN` | New production system-user token |
+| `META_WHATSAPP_APP_SECRET` | App Secret for app `2840019223036268` |
+
+Use the raw string, not a JSON object containing a `token` or `secret` key.
+Do not paste either value into chat. The webhook verification token is already
+stored under `META_WHATSAPP_WEBHOOK_VERIFY_TOKEN`.
+
+Provide engineering only the production WABA ID, Phone Number ID and
+confirmation that the two secret values are installed. These IDs map to
+`META_WHATSAPP_WABA_ID` and `META_WHATSAPP_PHONE_NUMBER_ID`. Engineering can
+then enable `META_WHATSAPP_CREDENTIALS_ENABLED` and deploy credential injection,
+while keeping WhatsApp sending off. Do not change an independently activated
+SMS channel as part of Meta credential setup.
+
+For this preparation stage, explicitly keep `FORMY_WHATSAPP_ENABLED=false`,
+`META_WHATSAPP_AUTHENTICATION_ENABLED=false` and
+`META_WHATSAPP_SENDER_READY=false`. Credential injection enables callback
+verification; it does not establish billing readiness, approve a template
+or authorize a message.
+
+### 5. Connect the callback and account subscription
+
+After the application deployment and credential injection, return to the new
+app's **WhatsApp > Configuration / Webhooks** settings. Set:
+
+| Setting | Value |
+|---|---|
+| Callback URL | `https://formy.co.il/api/webhooks/meta/whatsapp` |
+| Verify token | Retrieve the existing `META_WHATSAPP_WEBHOOK_VERIFY_TOKEN` from `formy/prod/app` privately |
+| Webhook field | Subscribe to `messages` |
+
+Choose **Verify and save**. Engineering must also subscribe this app to the
+production WABA using `POST /{WABA_ID}/subscribed_apps` and confirm it with
+the corresponding GET. These are account setup operations, not message sends.
+The callback uses the App Secret to verify POST signatures; the verify token
+only performs the initial GET handshake.
+
+### 6. Create the Hebrew utility template
+
+In [WhatsApp Manager: Message templates](https://business.facebook.com/wa/manage/message-templates/?business_id=2205807140249951),
+select the production WABA and create a **Utility** template named
+**formy_document_invitation**, with language **Hebrew (`he`)** and no header
+or buttons. Use four positional body parameters in this order: recipient
+name, document title, sender name, secure Formy URL. For example:
+
+```text
+שלום {{1}},
+מסמך "{{2}}" מאת {{3}} זמין עבורך בפורמי.
+לצפייה ולהמשך טיפול: {{4}}
+הודעת שירות של Formy. להסרה מהודעות WhatsApp אפשר להשיב "הסר".
+```
+
+Submit examples without real signing tokens or personal data. Meta decides
+classification and approval. Use this generic wording for signing, approval
+and copy recipients; do not tell a copy recipient they must sign.
+
+After approval, configure `META_WHATSAPP_INVITATION_TEMPLATE=formy_document_invitation`
+and `META_WHATSAPP_TEMPLATE_LANGUAGE=he`. The initial configuration uses one
+approved language; a recipient with a different locale falls back to email
+rather than receiving an unapproved translation.
+
+### 7. Enable SMS for paid plans and prepare the WhatsApp pilot
+
+Engineering confirms sender registration, billing, template approval and
+provider authentication before setting `META_WHATSAPP_SENDER_READY=true`.
+WhatsApp starts with selected pilot workspace IDs and recorded recipient
+permission. An empty `FORMY_MESSAGING_PILOT_WORKSPACE_IDS` admits nobody to
+that WhatsApp pilot.
+
+For the paid-customer SMS release, set `FORMY_SMS_ALL_WORKSPACES=true`
+and `FORMY_SMS_ENABLED=true` after Micropay is ready. This removes the
+workspace pilot restriction for SMS only. **Free cannot send SMS**:
+the existing plan check, monthly allowance, hourly limit and recipient
+permission still apply. Importing a contact or selecting SMS is not consent.
+Use the first live send only for an explicitly authorized recipient.
+
+The shared SMS/WhatsApp monthly allowance is 0 on Free, 25 on Lite, 150 on
+Basic and 500 on Pro. Unlimited has no monthly allowance cap, but the hourly
+abuse limit and provider balance still apply. Micropay bills SMS segments,
+so a long message can cost more than one provider credit.
+
+SMS and WhatsApp are enabled independently. Turning either channel's
+switch off stops its sends; the callback keeps processing delivery updates
+and opt-outs.
+
+WhatsApp authentication stays separately off with
+`META_WHATSAPP_AUTHENTICATION_ENABLED=false`. It needs an approved
+**Authentication / COPY_CODE** template and resolution of the shared-business
+policy boundary below. Set that template's delivery time limit to **60 seconds**
+in Meta, then set `META_WHATSAPP_AUTHENTICATION_TTL_SECONDS=60` and
+`META_WHATSAPP_AUTHENTICATION_TTL_CONFIRMED=true` only after confirming the
+saved setting. The code must still have enough time left for this limit,
+the API request and a small safety margin. SMS and email OTP do not depend
+on that WhatsApp gate.
+
+## Recommended architecture
+
+| Channel | Provider | Responsibility |
+|---|---|---|
+| SMS | Micropay | Deliver ordinary text messages to mobile-capable numbers. |
+| WhatsApp | Meta WhatsApp Business Platform Cloud API, directly | Deliver approved business messages through a Formy-owned WhatsApp sender. |
+| Email | Existing AWS SES integration | Keep the invitation email and verification-code fallback. |
+| Application | Formy on the existing AWS stack | Own recipient permissions, templates, signing links, OTP generation/verification, queues, delivery history and usage limits. |
+
+GREEN-API, Twilio and Micropay's WhatsApp service are not part of this proposed
+rollout. No WhatsApp intermediary or new messaging SaaS subscription is required.
+Meta still charges for eligible WhatsApp messages, Micropay charges for SMS, and
+existing hosting/email costs continue.
+
+Start with a single Formy-branded sender for Formy's transactional service.
+Do not present it as a different business's own WhatsApp account. Connecting
+each customer's business sender is a separate product and onboarding phase.
+
+### Important: a Formy sender is not every customer's sender
+
+Meta explicitly says that separate businesses must have their own WABAs and
+numbers for authentication messages; they must not share them.
+
+A code for access to Formy's own service is a different proposed use case
+from selling customer businesses their own authentication service. Meta's
+documentation does not explicitly decide the precise boundary for Formy's
+multi-tenant signing workflow. Confirm it before broadly offering customer
+WhatsApp OTP through a shared Formy number. Until resolved, use SMS/email for
+that authentication and keep any WhatsApp pilot first-party and clearly
+Formy-branded.
+
+If the product promise is "send from your business's WhatsApp," use a
+customer-owned WABA/number and the Tech Provider onboarding model described
+below. Formy can become the Tech Provider itself; no outside BSP is needed.
+
+Sources:
+- [Authentication account ownership](https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/authentication-templates/authentication-best-practices#business-accounts-and-phone-numbers)
+- [Own-assets versus customer-assets permissions](https://developers.facebook.com/documentation/business-messaging/whatsapp/permissions#app-review)
+
+## 1. What Micropay is for
+
+Micropay will be an SMS delivery adapter, not the identity-verification system
+and not a second database of Formy contacts.
+
+The initial uses are signing invitations, reminders and one-time verification
+codes. An SMS can contain a secure Formy link; it cannot carry a PDF attachment.
+A mobile recipient does not need WhatsApp to receive it.
+
+Formy continues generating codes, enforcing their expiry and attempt limits,
+checking the entered code and recording the result. We would use Micropay's
+ordinary `scheduleSms.php` API to deliver that text, not adopt its separate
+managed-OTP service.
+
+The SMS token needs SMS-services permission only. Leave WhatsApp, voice,
+contact-list management, automation and sub-account-management permissions
+disabled. Keep the token private, use an approved Formy sender identity and
+restrict it to the production outbound IP when possible.
+
+A number stored in a contact is a recipient, not our sender credential.
+The customer's `08-6304506` can remain in the address book and can be a
+WhatsApp destination if it has an active account. It cannot receive the
+SMS channel supported by Formy, so no private mobile should be substituted
+unless the customer actually chooses SMS.
+
+### SMS billing and acknowledgments
+
+Hebrew text length affects the number of billable SMS units. Do not price a
+long SMS as one flat-cost send merely because it appears as one message on
+the handset.
+
+Micropay returns an immediate acknowledgment and task ID when the request
+enters its queue. That is not confirmed handset delivery. Delivery reports
+need their own receiver and correlation.
+
+Sources:
+- [Micropay SMS API](https://site.micropay.co.il/api/send-sms.php)
+- [Token permissions](https://site.micropay.co.il/api/auth.php)
+- [Sender verification](https://site.micropay.co.il/api/sender-verify.php)
+- [Delivery reports](https://site.micropay.co.il/api/webhook-dlr.php)
+
+## 2. Meta account setup: step by step
+
+The following procedure is for a Formy-owned technical pilot. Steps marked
+engineering require implementation, not just a dashboard setting.
+
+### Step 1: Choose the owning business and a suitable sender
+
+Use the legal business operating Formy and a business portfolio it controls.
+Give the operators appropriate access and protect administrator accounts
+with two-factor authentication.
+
+Choose a Formy-controlled number not currently registered to an existing
+WhatsApp account. A new number purchase is unnecessary if an appropriate
+existing owned number is available. Do not use a customer's contact number
+as Formy's sender.
+
+A landline can be verified by voice. It must receive the verification call:
+Meta's call cannot navigate an IVR or extension menu. Ensure international
+verification calls are not blocked.
+
+Do not delete an existing WhatsApp account to experiment with this setup.
+Preserving an existing WhatsApp Business app account requires the separate
+Coexistence route below, not ordinary direct registration.
+
+Source: [Phone-number requirements](https://developers.facebook.com/documentation/business-messaging/whatsapp/business-phone-numbers/phone-numbers).
+
+### Step 2: Reuse the existing Meta app when compatible
+
+Register at [Meta for Developers](https://developers.facebook.com/async/registration/)
+if needed, then open the [App Dashboard](https://developers.facebook.com/apps).
+
+First open the existing Formy app. In a use-case dashboard, look under
+**Use cases** for the option to add **Connect with customers through WhatsApp**.
+In an older product-based dashboard, look for **Add Product > WhatsApp > Set up**.
+If WhatsApp is already configured, go directly to its **API Setup**.
+
+A separate app is not inherently required. Reuse the existing app if WhatsApp
+is available and the business ownership/access is appropriate. Preserve any
+existing Facebook Login configuration, redirect URLs and App Secret.
+
+Availability depends on the app's type and supported use cases. Meta says
+app types cannot be changed; if WhatsApp is unavailable to the existing type,
+create a suitable separate app instead of changing or replacing the working
+login integration.
+
+For a new app only, the current documented route is:
+
+**Create App > name/contact email > Connect with customers through WhatsApp >
+choose business portfolio > review publishing requirements > Create app.**
+
+Use a clear name such as `Formy Messaging`. The resulting destination is
+**Customize use case > Connect on WhatsApp > Quickstart**. Choose
+**Start using the API** to reach **API Setup**.
+
+This follows the current WhatsApp use-case flow; older screenshots showing a
+different app-type wizard may no longer match.
+
+Sources: [App Dashboard](https://developers.facebook.com/documentation/development/create-an-app/app-dashboard),
+[app types](https://developers.facebook.com/documentation/development/create-an-app/app-dashboard/app-types),
+[Meta's getting-started guide](https://developers.facebook.com/documentation/business-messaging/whatsapp/get-started).
+
+### Step 3: Establish a test WABA and authorized test recipient
+
+In **API Setup**, select or create the WhatsApp Business Account, abbreviated
+WABA. Use the test sender and temporary token, add your own consenting test
+handset under **To**, and send Meta's sample message through the dashboard.
+Reply from that handset to establish an inbound conversation.
+
+**From** and **To** serve different purposes. The **Add phone number** flow
+registers a business sender; it is not how to add a test recipient. Keep the
+Meta test number under **From** and add a personal WhatsApp number under
+**To** without migrating or disconnecting that personal account. Uninstalling
+the phone app is not a solution to a number-already-registered error.
+
+Test resources do not require a payment method. The temporary token is not
+a production credential. Use the recipient allowance shown in the dashboard;
+do not confuse a test-number recipient allowlist with a production daily limit.
+
+Keep the test WABA ID and phone-number ID separate from production values.
+
+### Step 4: Add the production number and business profile
+
+Use **API Setup** or **WhatsApp Manager** to add the real number, enter the
+business profile and proposed display name, and verify control via SMS or
+voice. Use a name that accurately represents Formy and its owning business.
+Submitting a display name does not guarantee approval.
+
+Record the production IDs after this step. A production number can be
+associated with a new production WABA rather than the earlier test WABA.
+
+| Value | Purpose |
+|---|---|
+| Business portfolio ID | Identifies the legal/business container. |
+| WABA ID | Used to manage templates and subscribe the app to account events. |
+| Phone-number ID | Graph resource used to send messages and register the number; it is not the literal telephone number. |
+| App ID | Identifies the Meta application. |
+
+Source: [WhatsApp Business Accounts](https://developers.facebook.com/documentation/business-messaging/whatsapp/whatsapp-business-accounts).
+
+### Step 5: Create a production system-user token
+
+At [Business Settings](https://business.facebook.com/latest/settings), open
+**System users**, add a system user, and select **Assign Assets**. Assign the
+Formy app with the required app-management access and the intended production
+WhatsApp account with the required messaging/management access.
+
+Choose **Generate token**, select the app and an appropriate expiration
+setting, and grant:
+
+| Permission | Why |
+|---|---|
+| `whatsapp_business_messaging` | Sending messages and receiving incoming-message/status webhooks. |
+| `whatsapp_business_management` | WABA, phone-number and template management. |
+| `business_management` | Only if the implementation programmatically manages the business portfolio; not universally required. |
+
+Do not add advertising permissions for this transactional pilot. The
+general quickstart includes `business_management`, but Meta's dedicated
+permissions reference makes it conditional.
+
+Store the access token and App Secret in the approved server-side secret
+manager. Do not paste them into chat, client environment variables or logs.
+Long-lived tokens can still expire or be revoked; monitor and rotate them.
+
+Sources: [Permissions](https://developers.facebook.com/documentation/business-messaging/whatsapp/permissions),
+[access tokens](https://developers.facebook.com/documentation/business-messaging/whatsapp/access-tokens).
+
+### Step 6: Register the phone, attach payment and clear readiness gates
+
+For normal direct registration, engineering uses
+`POST /{PHONE_NUMBER_ID}/register` with `messaging_product: "whatsapp"` and a
+six-digit two-step-verification PIN. Confirm success and phone status
+`CONNECTED`.
+
+The registration PIN is separate from both the SMS/voice code used to prove
+number ownership and the short-lived codes Formy later sends to signers.
+Keep it private. Do not repeatedly register the same number: Meta documents
+a limit of ten registration requests per number in a rolling 72 hours.
+
+In [WhatsApp Manager](https://business.facebook.com/wa/manage/home/), select
+the production WABA and **Add payment method**. Inspect display-name state,
+account restrictions, phone connection and the actual messaging allowance.
+
+Business Verification, display-name review and Meta Verified are different
+things. The sandbox does not require completed Business Verification.
+Production eligibility and scaling still depend on the account's actual
+requirements; complete those shown by Meta. Do not buy Meta Verified merely
+to get Cloud API access.
+
+Direct developers accessing only their own business's assets do not need
+App Review or Advanced Access. Customer-owned assets require the separate
+Tech Provider route below. Complete the publishing requirements shown for
+the app. Where a Development/Live mode exists, use the appropriate production
+mode when ready; some webhooks are not delivered in Development mode.
+Business-type apps can rely on access levels instead and have no mode toggle.
+
+Sources: [Registration](https://developers.facebook.com/documentation/business-messaging/whatsapp/business-phone-numbers/registration),
+[permissions](https://developers.facebook.com/documentation/business-messaging/whatsapp/permissions),
+[payment navigation](https://developers.facebook.com/documentation/business-messaging/whatsapp/embedded-signup/onboarding-customers-as-a-tech-provider#step-5-instruct-the-customer-to-add-a-payment-method).
+
+### Step 7: Create the required Hebrew templates
+
+Create templates in WhatsApp Manager for the specific purposes we intend
+to enable. Select Hebrew using language code **`he`**, not `he_IL`.
+
+| Proposed name | Candidate category | Contents |
+|---|---|---|
+| `formy_document_invitation` | Utility | The four-parameter template in the new-number walkthrough; used for invitations and reminders in this release. |
+| `formy_signing_completed` | Utility | A completion notice and secure link; requires additional Formy outcome-delivery wiring. |
+| `formy_authentication` | Authentication | Meta's localized preset plus a COPY_CODE button, subject to the business-identity boundary above. |
+
+These names are proposals, not existing approved templates. Utility is a
+candidate category, not a guarantee. Check approval and the actual assigned
+category, and monitor later pauses or recategorization.
+
+This release sends the secure URL as the fourth body parameter and does not
+send a URL button. If adding a signing-link URL button later, keep a fixed trusted origin and one bounded
+variable at the end, for example `https://formy.co.il/signing/{{1}}`.
+Use the opaque signing token as the suffix, not a customer-supplied host
+or personal data. Body variables and button variables need separate,
+correctly ordered component parameters.
+
+For authentication, use Meta's **COPY_CODE** template type and preview its
+generated Hebrew wording. Do not put arbitrary prose, links, media or emojis
+into an authentication template. Browser signing does not require native
+Android one-tap or zero-tap integration.
+
+Set the authentication template's `message_send_ttl_seconds` to **60**.
+Meta allows 30 to 900 seconds. This is a **template setting**, supplied
+when creating `POST /{WABA_ID}/message_templates` or updating
+`POST /{TEMPLATE_ID}`; it is not a per-message field on `/messages`.
+For an existing approved authentication template, the update body is:
+
+```json
+{"message_send_ttl_seconds": 60}
+```
+
+Confirm the saved Meta setting before setting
+`META_WHATSAPP_AUTHENTICATION_TTL_CONFIRMED=true`. The configured
+`META_WHATSAPP_AUTHENTICATION_TTL_SECONDS` must match it. Formy requires the
+remaining code lifetime to cover that limit, the HTTP timeout and five
+extra seconds; otherwise it falls back to email without contacting Meta.
+
+The displayed `code_expiration_minutes` footer does not set the delivery
+limit. These controls reduce late delivery, but do not guarantee that a
+handset never receives an expired code. Formy's original expiry and
+single-use checks remain authoritative; retries must not extend them.
+Preserve the server-owned participant destination: choosing a channel does
+not authorize an arbitrary new phone number in a public OTP request.
+
+Sources: [Template categories](https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/template-categorization),
+[supported languages](https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/supported-languages),
+[template components](https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/components),
+[copy-code templates](https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/authentication-templates/copy-code-button-authentication-templates),
+[delivery TTL](https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/time-to-live).
+
+### Step 8: Deploy the webhook and provider integration
+
+The application exposes
+`https://formy.co.il/api/webhooks/meta/whatsapp` after this release is deployed.
+Install the production callback secrets before trying **Verify and save**.
+The endpoint supports Meta's initial GET verification and authenticated
+POST event delivery. Configure it in the app,
+subscribe to the WhatsApp Business Account **messages** field, and subscribe
+the app to the actual production WABA.
+
+The webhook verify token is a separate application-chosen secret. It is
+neither the API access token nor the App Secret. The App Secret authenticates
+POST signatures; the verify token is used for the initial callback challenge.
+
+The detailed API contract and configuration are below. Populate production
+secrets privately and enable guarded runtime injection before connecting
+the callback.
+
+### Step 9: Run a narrow pilot before selling the feature
+
+Use only explicitly authorized test recipients. Check the real receiving
+device, not just an HTTP success response. Exercise a signing invitation,
+a reminder, approved authentication where eligible, opt-out behavior and
+email fallback.
+
+Use a workspace allowlist and budgets before general availability. Treat
+invitation readiness and authentication readiness as separate capabilities.
+Keep SMS/email OTP available while the shared-sender policy boundary is
+unresolved.
+
+### Safe account-setup handoff
+
+It is safe to report IDs, a masked sender number, connection/review statuses,
+payment configured yes/no, current limits, and template names/languages/statuses.
+Do not report access tokens, App Secret, webhook verify token or registration
+PIN values.
+
+## 3. Messaging rules, pricing and limits
+
+### Consent is not the same as the 24-hour window
+
+An inbound WhatsApp user message opens or resets the 24-hour customer-service
+window. A form submission, signing-link click, recorded opt-in or outbound
+business message does not open it.
+
+Outside that window, send approved templates. Inside it, ordinary service
+messages are permitted, but use the authentication template for OTP delivery.
+
+Meta's current opt-in guidance allows general communication opt-in rather
+than universally requiring WhatsApp-specific wording. The person must still
+provide the number and knowingly opt in to communication from the named
+business, subject to applicable law. An address-book import or a manager
+entering somebody else's number does not establish that permission.
+
+Explicit transactional WhatsApp consent is the prudent Formy design. Record
+its source, timestamp, purpose and sender identity, and honor opt-outs.
+Shared-sender suppression and reply routing must work across workspaces.
+
+Sources: [Opt-in guidance](https://developers.facebook.com/documentation/business-messaging/whatsapp/getting-opt-in),
+[customer-service windows](https://developers.facebook.com/documentation/business-messaging/whatsapp/messages/send-messages#customer-service-windows),
+[Business Messaging Policy](https://business.whatsapp.com/policy).
+
+### Costs
+
+Meta charges per chargeable delivered template message, not the old
+conversation-pricing unit.
+
+The official USD rate card effective July 1, 2026 lists these Israeli
+destination base rates, current on the research date:
+
+| Category | USD per chargeable delivered message |
+|---|---:|
+| Utility | $0.0053 |
+| Authentication | $0.0053 |
+| Marketing, not part of the proposed initial release | $0.0353 |
+
+For example, 1,000 chargeable utility messages are $5.30 at that base rate,
+before applicable discounts, taxes or other charges. This is not a quoted
+Formy customer price. Other destination countries and later rate cards differ.
+
+Non-template service messages within an open service window are free.
+Utility templates delivered within that window are also free. Authentication
+is not generally free merely because the window is open. Separate free-entry
+point rules and volume tiers can apply; an ordinary Formy signing link does
+not automatically qualify for those exceptions.
+
+Source: [Current Meta pricing and rate cards](https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing#rate-cards-and-volume-tiers).
+The pricing page also lists future cards; use the card effective on the
+date of sending, not simply the first download.
+
+### Limits and sender quality
+
+Current documentation starts new business portfolios at 250 unique recipients
+outside service windows per rolling 24 hours, shared across their phone
+numbers. Higher tiers require qualification and healthy usage; inspect the
+actual allowance shown in WhatsApp Manager.
+
+This is not the API throughput limit. Normal Cloud API throughput starts at
+80 messages/second per number, while Coexistence has a separate lower limit.
+Neither rate allows us to ignore daily recipient limits, template restrictions,
+quality ratings, recipient opt-outs or application spend caps.
+
+Sources: [Messaging limits](https://developers.facebook.com/documentation/business-messaging/whatsapp/messaging-limits),
+[throughput](https://developers.facebook.com/documentation/business-messaging/whatsapp/throughput).
+
+## 4. When customers should connect their own WhatsApp
+
+If customers need their own sender identity, their own WhatsApp business
+authentication, or access to an existing business number, this is a
+separate SaaS onboarding flow:
+
+1. Complete Formy's Tech Provider onboarding and Business Verification.
+2. Obtain App Review and Advanced Access for permissions on customer assets.
+3. Implement Facebook Login for Business and Embedded Signup.
+4. Let each customer select or create its own business portfolio, WABA and
+   number, and grant Formy the required permissions.
+5. Exchange the authorization code server-side and store tenant-scoped
+   integration credentials securely.
+6. Complete the applicable number registration, WABA webhook subscription
+   and payment setup.
+7. Isolate sender IDs, templates, webhook events, limits, billing and
+   offboarding per workspace.
+
+Meta currently recommends Embedded Signup v4; v2 is scheduled for deprecation
+on October 15, 2026. An independent Tech Provider can have customers add
+their own Meta payment method; a BSP's shared credit line is not required.
+
+Sources: [Tech Provider setup](https://developers.facebook.com/documentation/business-messaging/whatsapp/solution-providers/get-started-for-tech-providers),
+[App Review](https://developers.facebook.com/documentation/business-messaging/whatsapp/solution-providers/app-review),
+[customer onboarding](https://developers.facebook.com/documentation/business-messaging/whatsapp/embedded-signup/onboarding-customers-as-a-tech-provider).
+
+### Preserving an existing WhatsApp Business app account
+
+Meta's Coexistence route can connect an eligible WhatsApp Business app account
+to Cloud API while retaining the app. It is documented through a Tech
+Provider/Solution Partner Embedded Signup flow, with additional webhook and
+synchronization requirements. It is not a generic switch in ordinary direct
+API Setup and not a general promise for consumer WhatsApp Messenger accounts.
+
+Do not delete or deregister the existing account until its supported route
+is confirmed. Eligible Coexistence numbers follow their own completion flow
+and skip ordinary `/register`. Account/country eligibility, including the
+precise availability for a given Israeli account, must be checked.
+
+This is Meta's official onboarding, not GREEN-API linked-device pairing.
+
+Source: [Onboarding WhatsApp Business app users](https://developers.facebook.com/documentation/business-messaging/whatsapp/embedded-signup/onboarding-business-app-users).
+
+## 5. Current Formy readiness
+
+The Micropay connection and sender **0533531067** were confirmed with one
+authorized example SMS on September 9, 2026. Micropay accepted it from the
+fixed **18.235.205.131** address, and the account owner confirmed receipt.
+This proves that send, not that every future message will be delivered.
+Check the saved activation settings and account balance before customer use.
+The balance check before that example reported only four SMS credits.
+
+The later main commit `61c3924db` has deployed Micropay credential installation.
+AWS Secrets Manager held `formy/prod/micropay-api-token` in `us-east-1` (now
+the `MICROPAY_API_TOKEN` key of `formy/prod/app`);
+`MICROPAY_CREDENTIALS_ENABLED=true` enables guarded injection as
+`MICROPAY_API_TOKEN` into the API, queue workers and scheduler. Laravel reads
+`messaging.micropay.api_token`. The frontend does not receive it.
+
+Reuse this key and deployment wiring; do not recreate or replace
+them as part of the adapter work. This installation did not establish sender
+approval, balance, provider authentication, token permissions or IP restrictions,
+and it made no live sends. Because the original token was supplied in chat,
+rotate its value privately before live activation, keeping the same key and
+refreshing the Laravel tasks.
+
+### Meta secret preparation
+
+The original Formy app did not offer the WhatsApp use case, so a separate
+WhatsApp app was created: `2840019223036268`, under the selected business
+portfolio `2205807140249951`. The existing login app remains unchanged.
+The API Setup screenshot identifies test WABA `1095480026252129` and test
+phone-number ID `1275714632293935`; these are not production sender IDs.
+
+The following resources now exist in AWS Secrets Manager in `us-east-1`:
+
+| Secret resource | Current state |
+|---|---|
+| `formy/dev/meta-whatsapp-access-token` | Supplied temporary API Setup token stored as test-only. It was exposed in chat/screenshots and must be replaced before use. |
+| `formy/prod/meta-whatsapp-access-token` | Empty container, awaiting a securely supplied long-lived system-user token. |
+| `formy/prod/meta-whatsapp-app-secret` | Empty container, awaiting the App Secret for the new WhatsApp app, not the login app. |
+| `formy/prod/meta-whatsapp-webhook-verify-token` | Random verification secret generated and stored. Not connected to a callback or runtime yet. |
+
+These have since been consolidated: the three production values are the
+`META_WHATSAPP_*` keys of `formy/prod/app`, and the per-value secrets,
+including the exposed test token, were retired (`infra/README.md`, "One JSON
+secret").
+
+No Meta secrets have been injected into live services. This work has not
+registered or migrated a WhatsApp number or sent any WhatsApp messages.
+The Micropay credential container was reused for the confirmed SMS example.
+The existing authorized AWS login was used;
+the AWS key pairs supplied in chat were not installed in local configuration.
+Those exposed AWS keys still need safe rotation, with their consumers updated
+before the old keys are disabled.
+
+Terraform imports adopt the existing production secret containers without
+putting their values into state. The temporary development token is excluded
+from runtime wiring and is not evidence of successful Meta delivery.
+
+### Application implementation status
+
+Already implemented:
+- Micropay server-side credential storage and guarded runtime injection.
+- Micropay SMS and direct Meta WhatsApp adapters with independent off-by-default switches.
+- Approved utility/authentication template payloads, without freeform Meta fallback.
+- Signed Meta callbacks, a delivery ledger and idempotent asynchronous status processing.
+- Workspace-scoped recipient permissions and shared-sender WhatsApp opt-out suppression.
+- Explicit all-paid-workspaces SMS release, separate WhatsApp pilot gates and sender-readiness configuration.
+- Contact creation, editing and CSV import accept valid landlines.
+- Signing steps have email, SMS and WhatsApp channel selections.
+- Signing invitations always retain an email copy.
+- Phone invitations wait for the business transaction to commit; delivery
+  metadata is merged under a short row lock so a concurrent signature cannot
+  lose its verification, consent or evidence.
+- Signing reminders reuse the invitation delivery path.
+- Participant verification can attempt the owner's saved phone channel;
+  disabled or failed delivery falls back to email.
+- Formy owns OTP expiry, attempt limits and single-use verification.
+- Phone delivery has workspace plan entitlements, monthly credits and hourly
+  abuse limits.
+
+Still required for customer use:
+- Enough Micropay balance for customer traffic; the small example-send balance is not a production budget.
+- Secure Meta production token and App Secret values; production sender IDs.
+- Number registration, payment method, approved templates and WABA subscription.
+- Recipient permission and explicit operator activation; selected workspaces for the WhatsApp pilot.
+
+Not part of this release: a customer WhatsApp inbox, freeform replies,
+automated inbound SMS, Micropay handset-delivery receipts, PDF attachments,
+customer-owned WABA onboarding or marketing campaigns.
+
+The prior GREEN-API OTP fix only removed an irrelevant Twilio prerequisite.
+It did not add direct Meta support. Meta's own authentication-template
+requirements are enforced separately in the direct Meta adapter.
+
+Contacts and signing participants remain email-based. Adding these transports
+does not introduce phone-only contacts, accounts or signing flows.
+
+## 6. Implementation and operation
+
+| Surface | Implementation |
+|---|---|
+| `api/config/messaging.php` | Reuses the installed Micropay token and defines separate channel, sender, template and activation configuration. |
+| `MessageDispatcher` | Routes by channel; checks rollout eligibility, recipient permission, phone capability, expiry, plan quotas and the atomic hourly counter before sending. |
+| Provider adapters | Fixed HTTPS endpoints, bounded timeouts, no redirects or automatic replay; application-level Micropay status and Meta message IDs are required. |
+| `MetaTemplateFactory` | Separate utility and COPY_CODE payloads in the configured approved language, never a Twilio SID or freeform fallback. |
+| `SigningNotifier` | Retains invitation email and reports phone acceptance separately from delivery. |
+| `SignerIdentityVerifier` | Retains the original code deadline and authentication rules; disabled, rejected or uncertain phone delivery falls back to email. |
+| Feature flags | Existing SMS/WhatsApp booleans plus a per-channel provider map; log simulations are not advertised as delivery. |
+| `DeliveryLedger` | Stores safe correlation metadata and asynchronous states, not raw message text, OTPs, signed URLs or full phone numbers. |
+| `RecipientConsent` | Requires recorded workspace/channel permission. Verified inbound opt-outs suppress the shared WhatsApp sender; arbitrary inbound text does not grant consent. |
+| Terraform/workflow | Imports existing Meta containers, keeps values out of state, guards server-only injection and validates explicit activation prerequisites. |
+
+Use these operator commands inside the deployed Laravel environment:
+
+```bash
+php artisan formy:messaging-status
+php artisan formy:messaging-consent WORKSPACE_ID RECIPIENT_NUMBER \
+  --channel=whatsapp --source="Recorded recipient permission reference"
+php artisan formy:messaging-consent WORKSPACE_ID RECIPIENT_NUMBER \
+  --channel=sms --source="Recorded recipient permission reference"
+php artisan formy:messaging-consent WORKSPACE_ID RECIPIENT_NUMBER \
+  --channel=whatsapp --revoke
+php artisan formy:messaging-status --delivery=DELIVERY_UUID
+```
+
+`--restore` on the consent command requires fresh permission after an opt-out
+and revokes earlier grants for that number in other workspaces. Do not use it
+to bypass a recipient's refusal. The status command makes no provider request;
+it reports local prerequisites, not proof of account approval or live delivery.
+
+Credits reserve one application message, not each billed SMS segment.
+Definitive rejections refund that reservation. A timeout or malformed success
+response may hide an accepted send, so its outcome remains `unknown`, the
+reservation is held and it is not automatically replayed. Reconcile it before
+authorizing another attempt. Meta callbacks can resolve an unknown delivery;
+Micropay reconciliation currently requires its provider reports.
+
+There is no need to move off Laravel/Nuxt or introduce a separate messaging
+server. Existing queues, database, secret management and hosting can support
+the integration.
+
+### Credential handoff: what is actually needed
+
+The adapters, callback endpoints and mocked integration coverage can be built
+without any new live credentials. Activation needs the following:
+
+| Item | Status or responsibility |
+|---|---|
+| Micropay API token | Already installed at the secret resource above. Do not resend it; rotate the chat-exposed value privately before going live. |
+| Approved SMS sender and funded account | The account owner confirmed sender approval and received the example SMS. Keep the Micropay account funded for customer traffic. |
+| Meta system-user access token | Supply privately as `META_WHATSAPP_ACCESS_TOKEN` in `formy/prod/app` for the intended app/WABA, with the required permissions. The separate temporary test token is not a substitute. |
+| Meta App Secret | Supply privately as `META_WHATSAPP_APP_SECRET` in `formy/prod/app` for app `2840019223036268`; used to authenticate webhook events. |
+| Meta App ID, production WABA ID and phone-number ID | Non-secret identifiers. Some can be discovered through the authorized API after access is configured. |
+| Webhook verify token | Already generated as `META_WHATSAPP_WEBHOOK_VERIFY_TOKEN` in `formy/prod/app`; deployment/injection and the account subscription must be complete before use. |
+| Number registration PIN | Engineering can generate one for a new number. An existing number's PIN must be handled privately without resetting it blindly. |
+| Sender ownership verification, billing and Meta approvals | Operator/account-owner steps; an API token does not replace them. |
+| Approved templates and permitted pilot recipients/workspaces | Required rollout inputs, not secret keys. WhatsApp OTP remains subject to the business-identity boundary above. |
+
+Share secret resource names or ARNs, not their values in chat. New Meta
+configuration names below are application settings, not Meta-prescribed names.
+
+Do not automatically turn one requested notification into two billable phone
+messages. Keep email as the existing fallback; cross-channel WhatsApp-to-SMS
+fallback needs an explicit recipient preference/consent and product decision.
+
+The current allowance is a message-count abstraction, not a provider-cost
+ledger. Review SMS segmentation and Meta's category/destination charges before
+promising customer prices or unlimited sending.
+
+### Direct API and webhook contract
+
+Pin a tested supported Graph version. Meta's changelog identifies `v26.0`
+as current at the research date; do not copy older version numbers from
+quickstart examples blindly.
+
+For sending:
+
+```http
+POST https://graph.facebook.com/v26.0/{PHONE_NUMBER_ID}/messages
+Authorization: Bearer <SERVER_SIDE_ACCESS_TOKEN>
+Content-Type: application/json
+```
+
+Use the international recipient number in `to`; do not append GREEN-API's
+`@c.us`. A returned `messages[0].id`, normally a `wamid`, means acceptance,
+not handset delivery.
+
+For template management, use `/{WABA_ID}/message_templates`. WABA IDs and
+phone-number IDs are not interchangeable.
+
+The callback must:
+
+1. Validate GET `hub.mode` and `hub.verify_token`, then return the plain
+   `hub.challenge` with HTTP 200; reject invalid verification.
+2. Verify POST `X-Hub-Signature-256` using HMAC-SHA256 over the original raw
+   request bytes, keyed by the Meta App Secret, before processing events.
+3. Capture only the necessary authenticated event data durably and return
+   quickly; process it through the existing queue.
+4. Handle all batched entries and changes, duplicates, retries and
+   out-of-order message statuses.
+5. Correlate inbound and outbound events to the correct sender/workspace.
+   Do not deduplicate all statuses solely by message ID: a later delivered
+   or read update is distinct from the earlier sent event.
+6. Handle events that name the user only by business-scoped user ID
+   (`from_user_id`, `recipient_user_id` or a contact card's `user_id`), as
+   Meta does for a user with a WhatsApp username after 30 days without
+   messages either way. Formy keeps a keyed hash of each user ID with the
+   fingerprint of the phone it last came with, and applies a user-ID-only
+   "הסר" or status to that phone. One from a user ID never seen beside a
+   phone is dropped and logged as `messaging.meta.webhook.opt_out_unresolved`
+   (or `status_unresolved`), with no identifiers.
+
+Subscribe both the app's `messages` webhook field and the production WABA
+using `POST /{WABA_ID}/subscribed_apps`. The corresponding GET verifies the
+account subscription.
+
+Meta retries failed webhook deliveries for up to seven days. Bounded sender
+retries must distinguish explicit rejection from ambiguous network timeouts;
+blindly replaying an accepted message can duplicate it. Never log access
+tokens, OTPs, complete bodies, raw webhook payloads, signed links or PDFs in
+general-purpose logs.
+
+The supplied Nginx configurations route Meta callbacks directly to PHP, with
+both access and upstream-error logging disabled for that endpoint. This avoids
+leaking the GET verification token even on an upstream failure. Sentry removes
+callback bodies, headers and queries, including trailing-slash and encoded-path
+variants. Other proxies must likewise avoid recording callback query strings;
+use the sanitized application errors and delivery ledger for diagnosis.
+
+Sources: [Graph changelog](https://developers.facebook.com/docs/graph-api/changelog),
+[sending](https://developers.facebook.com/documentation/business-messaging/whatsapp/messages/send-messages),
+[webhook endpoint](https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/create-webhook-endpoint),
+[account subscriptions](https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-account/subscribed-apps-api),
+[status payloads](https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/messages/status),
+[business-scoped user IDs](https://developers.facebook.com/documentation/business-messaging/whatsapp/business-scoped-user-ids).
+
+### Runtime configuration
+
+```text
+FORMY_SMS_DRIVER=micropay
+FORMY_SMS_ENABLED=false
+FORMY_SMS_ALL_WORKSPACES=false
+MICROPAY_SMS_FROM=0533531067
+MICROPAY_SENDER_APPROVED=false
+FORMY_WHATSAPP_DRIVER=meta_cloud
+FORMY_WHATSAPP_ENABLED=false
+FORMY_MESSAGING_PILOT_WORKSPACE_IDS=
+META_WHATSAPP_GRAPH_VERSION=v26.0
+META_WHATSAPP_APP_ID=2840019223036268
+META_WHATSAPP_FROM=+972533531067
+META_WHATSAPP_WABA_ID=<production WABA ID>
+META_WHATSAPP_PHONE_NUMBER_ID=<production phone-number ID>
+META_WHATSAPP_SENDER_READY=false
+META_WHATSAPP_TEMPLATE_LANGUAGE=he
+META_WHATSAPP_INVITATION_TEMPLATE=<approved utility template name>
+META_WHATSAPP_WELCOME_TEMPLATE=<approved formy_account_welcome, see section 9>
+META_WHATSAPP_AUTHENTICATION_ENABLED=false
+META_WHATSAPP_AUTHENTICATION_TEMPLATE=<approved authentication template name>
+META_WHATSAPP_AUTHENTICATION_TTL_SECONDS=60
+META_WHATSAPP_AUTHENTICATION_TTL_CONFIRMED=false
+```
+
+Inject `MICROPAY_API_TOKEN`, `META_WHATSAPP_ACCESS_TOKEN`,
+`META_WHATSAPP_APP_SECRET` and `META_WHATSAPP_WEBHOOK_VERIFY_TOKEN` only from
+Secrets Manager. The GitHub deployment switches `MICROPAY_CREDENTIALS_ENABLED`
+and `META_WHATSAPP_CREDENTIALS_ENABLED` control injection, not sending.
+Do not set these secrets as public Nuxt variables or inline them in Terraform.
+Keep sender/channel gates false until their provider-side prerequisites are met.
+
+### Document delivery
+
+Inside an open service window, a PDF can use a document message with an
+uploaded media ID or a suitably hosted link. Meta documents `application/pdf`
+and a maximum of 100 MB. Outside that window, use an approved DOCUMENT-header
+template or a secure-link template.
+
+Prefer secure Formy links for the initial release. A PDF attachment is
+downloadable content beyond Formy's access controls after receipt; do not
+make documents public simply to let Meta fetch them. Add explicit document
+selection, storage/access and retention controls before offering attachments.
+
+Source: [Document messages](https://developers.facebook.com/documentation/business-messaging/whatsapp/messages/document-messages).
+
+## 7. What we can offer after implementation
+
+| Capability | Target stage | Important boundary |
+|---|---|---|
+| Save a business landline instead of a private mobile | Already available | A stored number does not activate messaging. |
+| Manually share a form using the user's own WhatsApp | Already available | This opens WhatsApp; it does not use our automated provider. |
+| Automated signing/approval invitations and reminders over SMS or WhatsApp | First messaging release | Opt-in, templates, provider readiness and workspace allowance apply. Email remains available. |
+| Verification codes over SMS | First messaging release | Formy verifies the code; phone access is not government-ID verification or a new legal signature certification. |
+| Verification codes over WhatsApp | Conditional release | Requires an approved authentication template and resolution of the Formy-service versus separate-customer-business policy boundary; use SMS/email meanwhile. |
+| Deliver to a WhatsApp account registered on a business landline | First messaging release | The recipient needs an active WhatsApp account, not a new Formy integration. SMS still requires a mobile-capable number. |
+| Delivery history and failure/fallback visibility | First production release | Accepted, sent, delivered and read are different states; read receipts are not always available. |
+| Bulk signing invitations | First release, through the existing signing flow | Still transactional and permission-gated; not unrestricted cold bulk messaging. |
+| Bulk invitations to fill an ordinary form | Additional application wiring | The current bulk-fill path sends email only. |
+| Completion/rejection notices by phone | Additional application wiring | Current signing outcomes send email only. |
+| Completed PDFs inside WhatsApp | Additional document/template work | SMS gets a link; WhatsApp documents need correct media/template handling and access/privacy controls. |
+| Each customer sends from their own business WhatsApp number | Later onboarding product | Requires customer-owned assets, permission review and a per-workspace connection model. |
+| Team inbox, replies, chatbots or marketing campaigns | Separate product work | Webhook support alone does not create an inbox or permission to send marketing. |
+
+Messages direct people into Formy's existing form/signing experience. This
+does not make contracts get signed entirely inside WhatsApp.
+
+A WhatsApp OTP proves access to a WhatsApp account, not necessarily the current
+carrier number or legal identity. Number recycling makes that distinction
+important; let the recipient confirm the WhatsApp destination rather than
+assuming it always matches an SMS number.
+
+## 8. Launch boundary and remaining uncertainty
+
+Finish account configuration and engineering before activating either channel.
+Use only explicitly authorized test recipients for the first sends. Confirm
+the real receiving device gets the invitation and an unexpired OTP; exercise
+email fallback, missing consent, disabled templates, provider failures and
+duplicate webhook deliveries.
+
+Keep the initial release limited to known workspaces with controlled budgets.
+Do not test against the customer's business number without permission.
+
+The official developer documentation was accessible. Some linked Meta
+Business Help pages returned only page shells, so exact business-verification
+screens and account-specific production eligibility need confirmation in the
+actual dashboard. The precise current test-recipient count and Coexistence
+eligibility for a specific Israeli account were not established.
+
+The shared-business authentication restriction is an explicit policy
+requirement. The interpretation of Formy's particular multi-tenant service
+must be resolved before turning that conditional capability into a general
+customer promise.
+
+## 9. The account welcome (`formy_account_welcome`)
+
+Formy also uses its WhatsApp sender for one message of its own. Once a new
+account gives its mobile number, Formy sends a short tutorial video with a
+"continue" button. The video and one sentence are picked by what the person came
+to do (see [Mobile number at sign-up](/configuration/environment-variables#mobile-number-at-sign-up)).
+It is a platform message: no workspace pays a messaging credit for it, and it
+needs neither the pilot workspace list nor a workspace's recipient permission.
+What does apply is the account's own consent (the `welcome_v1` notice under the
+phone field), the shared opt-out list (a reply of "הסר" stops it), and a
+platform hourly ceiling.
+
+### Create the template
+
+In [WhatsApp Manager: Message templates](https://business.facebook.com/wa/manage/message-templates/?business_id=2205807140249951),
+create a **Utility** template on the production WABA:
+
+| Field | Value |
+|---|---|
+| Name | `formy_account_welcome` |
+| Language | Hebrew (`he`) |
+| Header | **Video** (upload one of the tutorials as the sample) |
+| Footer | `להפסקת ההודעות השיבו "הסר"` |
+| Button 1 | Visit website, **dynamic**: "להמשיך ב-Formy" → `https://formy.co.il/{{1}}` (sample: `forms/create?utm_source=whatsapp`) |
+| Button 2 | Visit website, **static**: "כל סרטוני ההדרכה" → `https://formy.co.il/videos?utm_source=whatsapp&utm_medium=welcome` |
+
+Body, with two positional parameters (`{{1}}` is the first name or "לכם",
+`{{2}}` finishes the sentence about the video):
+
+```text
+שלום {{1}}, ברוכים הבאים ל-Formy 👋
+החשבון שלכם מוכן. צירפנו סרטון הדרכה קצר שמראה איך {{2}}.
+כשתרצו להמשיך, הכפתור למטה פותח את Formy בדיוק במקום הנכון.
+```
+
+Submit samples such as `נועה` and `בונים טופס הרשמה מאפס ומשתפים אותו`. Meta
+decides the category and the approval. The message stays instructional, with no
+offer, price or promotion, so it qualifies as Utility. Formy sends the video by
+link in the header, so every video must be a public `https://` MP4 of 16 MB or
+less. The admin screen checks this before it saves a rule and again before each
+send. The portrait tutorials are 1.5–3.3 MB and 30–54 seconds long.
+
+### Configuration
+
+| Setting | Value |
+|---|---|
+| `META_WHATSAPP_WELCOME_TEMPLATE` | `formy_account_welcome` once approved. Production reads the repository variable of the same name. |
+| `META_WHATSAPP_TEMPLATE_LANGUAGE` | `he`, shared with the other templates. |
+| `FORMY_WHATSAPP_ENABLED` | `true`. With the welcome template set, WhatsApp can be enabled for the welcome alone: no invitation template and no pilot workspace IDs are needed, and workspaces are still not offered WhatsApp until those exist. |
+| `META_WHATSAPP_CREDENTIALS_ENABLED`, `META_WHATSAPP_SENDER_READY` | `true`, as for any WhatsApp sending (steps 4 and 7). |
+| `FORMY_WHATSAPP_WELCOME_MAX_PER_HOUR` | Optional platform ceiling per clock hour, default `500`. The admin screen's hourly and daily caps sit below it. |
+| `FORMY_REGISTRATION_PHONE` | `off` until the welcome is live, then `required`. `optional` is the safety valve. |
+
+`php artisan formy:messaging-status` shows a "Meta welcome template" line and
+whether the account welcome lane is ready. Like the rest of that command, it
+reads local configuration only.
+
+### The admin screen
+
+**ניהול המערכת › וואטסאפ** (`/admin/whatsapp`) operates the welcome:
+
+- **Mode.** `off` or `live`. Off means numbers given while it is off are never
+  welcomed later. The health strip shows the template, sender and webhook
+  checks, the last error Meta returned (a `132xxx` code means the template is
+  missing, paused or does not match) and the last 7 days: sent, delivered, read,
+  failed, skipped.
+- **Rules.** One rule per intent (invited, template, signing, plan, ai,
+  general), plus rules for individual templates. Each rule has a video, the
+  sentence for `{{2}}` (at most 120 characters, one line), a poster and the
+  continue path (`{template}` is replaced by the account's template). The
+  default rule cannot be switched off or deleted.
+- **Test send.** Sends a rule now, to a number you enter or your own account
+  number, even while the mode is off. It skips the once-per-account and
+  recent-number checks but never messages a number that replied "הסר".
+- **Log.** Every welcome with its account, masked number, rule, status and
+  reason. Delivered and read come from Meta's callbacks. Failed rows, and rows
+  held back by a cap, can be sent again.
+
+The users console (`/admin/users`) finds an account by its mobile number
+however it is typed. Its detail panel shows the number (open it in WhatsApp or
+copy it), when and on which screen it was given, the notice its consent came
+from, whether the number replied "הסר", and what became of its welcome.
+
+### How a welcome is sent
+
+The first number an account gives queues one row (`whatsapp_welcome_sends`),
+due after the configured delay (60 seconds by default). An account is welcomed
+once, ever: a changed number withdraws the old consent and never queues a second
+welcome. `formy:whatsapp:send-welcomes` runs every minute, and before sending it
+checks again, in this order:
+
+1. the mode is live,
+2. the account exists and is not blocked,
+3. the number is unchanged,
+4. the consent still stands,
+5. the country is allowed,
+6. the number has not opted out,
+7. no welcome went to this number within the dedupe window,
+8. the caps (a capped row waits for the next window),
+9. the channel is ready,
+10. the rule resolves and its video can be fetched (or the default rule's
+    video and sentence are used instead),
+11. a send more than 15 minutes late waits out the night (21:00–08:00) and
+    Shabbat (Friday 16:00 to Saturday 20:00, Asia/Jerusalem).
+
+A failed check skips the row with its reason or defers it, never silently.
+
+Retries:
+
+- A connection error or a 5xx is retried after 1 minute, 10 minutes and
+  1 hour. Before each retry the delivery ledger is read, so a message Meta
+  accepted is recorded as sent instead of being sent twice.
+- `131026` (the number is not on WhatsApp) fails for good.
+- `131049` (Meta's per-user frequency limit) is retried once, a day later.
+- `132xxx` (template errors) fail and show on the health strip.
+
+Meta usually reports these on the callback rather than in the send response.
+The runner carries callback failures onto the welcome row.
+
+### SMS when the number is not on WhatsApp
+
+A welcome that fails with `131026` (the number is not on WhatsApp), in the
+send response or on the callback, can be sent once by SMS through Micropay
+instead:
+
+```text
+שלום {first name}, ברוכים הבאים ל-Formy! צירפנו סרטון הדרכה קצר שמראה איך {sentence}: {link}
+```
+
+The link is the tutorial's own page, `https://formy.co.il/videos/<slug>`,
+read from the rule's video file name (`/video/how-to/<slug>.<version>.mp4`, or
+the vertical cut `/video/how-to/<slug>-portrait.<version>.mp4` the seeded rules
+send).
+A video from anywhere else links `https://formy.co.il/videos`. Either link
+carries `utm_source=sms&utm_medium=welcome&utm_campaign=<intent>`. The rule is
+the one the WhatsApp attempt used, so both channels promise the same video.
+
+It goes only when all of these hold:
+
+- The admin switch **SMS כשאין וואטסאפ** on `/admin/whatsapp` is on. It is off
+  by default.
+- The welcome mode is live.
+- Micropay can send: `FORMY_SMS_ENABLED=true`, `FORMY_SMS_DRIVER=micropay`,
+  the Micropay token and an approved sender (`MICROPAY_SENDER_APPROVED`).
+  The workspace pilot and plan credits do not apply, as for the WhatsApp
+  welcome.
+- The account gave its number under the `welcome_v2` notice:
+
+  ```text
+  נשלח לכם לוואטסאפ סרטון הדרכה קצר מ-Formy (או ב-SMS, אם אין לכם וואטסאפ). בלי ספאם, ואפשר להפסיק בכל רגע בתשובה "הסר".
+  ```
+
+  The register form, the phone step and account settings show it, and send
+  `welcome_v2`, while `GET /content/feature-flags` reports
+  `auth.welcome_sms_fallback: true`: the welcome is live, the switch is on and
+  Micropay is ready. That notice records permission for both channels.
+  Accounts that saw `welcome_v1` keep a WhatsApp-only permission and never get
+  an SMS.
+
+Before sending, the runner checks everything again, as for WhatsApp:
+
+- the account and its number,
+- the SMS permission,
+- the allowed countries,
+- both opt-out lists (a WhatsApp "הסר" stops the SMS too),
+- a welcome that reached the same number lately, by either channel,
+- that the number can take SMS,
+- quiet hours, for a send that is already late.
+
+An SMS counts against the admin screen's hourly and daily caps and against
+the platform ceiling, `FORMY_WHATSAPP_WELCOME_MAX_PER_HOUR`.
+
+It goes out once, at most:
+
+- An unknown outcome from Micropay (a timeout or a 5xx) is recorded and never
+  retried.
+- A `429` is retried after 1 minute, 10 minutes and 1 hour.
+- An empty Micropay balance fails as `insufficient_credit` and is logged as an
+  error.
+- Test sends never fall back.
+
+Formy does not receive Micropay delivery reports or SMS replies, so "נשלח
+ב-SMS" in the log means Micropay accepted it. Nothing follows the SMS, so
+there is nothing a reply would need to stop.
+
+**Cost.** Hebrew makes the SMS UCS-2. One SMS holds 70 characters, and each
+part of a longer one holds 67. Micropay bills every part. The link with its
+campaign tags is about 110 characters on its own, so two parts are out of
+reach without a short link. The full sentence takes 4 parts (about 200–260
+characters) for every rule seeded today. The one exception is the default
+rule's sentence, which takes 3 when the account arrived on its way to a
+checkout (intent `plan`) or was sent by an AI assistant (intent `ai`) and the
+first name is short (up to 4 or 6 letters). A sentence or name that would push
+it past 4 parts drops to the short line `שלום {first name}, ברוכים הבאים
+ל-Formy! סרטון הדרכה קצר: {link}`, which takes 3. The admin screen shows the
+default rule's SMS and its part count before the switch is turned on.
+
+The log marks every welcome the fallback looked at (filter **עם SMS**) with
+its outcome and reason. The 7-day counts include **נשלחו ב-SMS**, and the
+user detail panel shows the account's SMS permission and outcome.
+
+### Rollout order
+
+1. Ship the backend with both switches off: `FORMY_REGISTRATION_PHONE=off` and
+   the welcome mode `off`.
+2. Merge the redesigned register page and phone step.
+3. Ship the phone gate, the account settings field, the admin screen and the
+   privacy policy section.
+4. Submit `formy_account_welcome` in WhatsApp Manager. Once it is approved, set
+   `META_WHATSAPP_WELCOME_TEMPLATE=formy_account_welcome` (and
+   `FORMY_WHATSAPP_ENABLED=true` if WhatsApp is not on yet) and deploy.
+5. On `/admin/whatsapp`, confirm the rules and send a test of each rule to your
+   own number. Then set the mode to **live**, and only then set
+   `FORMY_REGISTRATION_PHONE=required`. The privacy policy promises 14 days'
+   notice before a material change takes effect, so ask for numbers no
+   earlier than 14 days after its `#phone` section went live, and check with
+   the policy's owner whether active customers need the email it mentions.
+6. Watch the funnel (sign-ups that stop at the phone step), the log's
+   delivered and read counts, and the sender's quality rating in WhatsApp
+   Manager. If the phone step costs sign-ups, set
+   `FORMY_REGISTRATION_PHONE=optional`: everyone held at the step is
+   released at once. Setting the mode back to `off` stops the welcome
+   without touching sign-up.
+7. Optionally, turn on the SMS fallback. Check that Micropay is ready (the
+   **SMS כשאין וואטסאפ** panel says so) and read the SMS preview and its part
+   count. Then switch it on. From the next feature-flags refresh, new numbers
+   are given under `welcome_v2`, and only those can get the SMS. Switching it
+   off stops the SMS at once: a number found not to be on WhatsApp while it is
+   off gets no SMS later, even if it is switched back on.

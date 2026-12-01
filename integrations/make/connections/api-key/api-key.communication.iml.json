@@ -1,0 +1,35 @@
+{
+    // A connection does not inherit the base, so this URL is absolute and the
+    // token comes from `parameters`, not `connection`.
+    "url": "https://formy.co.il/api/external/validate",
+    "method": "GET",
+
+    "headers": {
+        "authorization": "Bearer {{parameters.apiKey}}"
+    },
+
+    "response": {
+        // Formy's `validate` endpoint deliberately carries no ability
+        // requirement, so this confirms the token is real and names its owner.
+        // Whether it also carries the abilities the modules need is reported
+        // by the modules themselves; see the 403 message in the base.
+        "metadata": {
+            "type": "email",
+            "value": "{{body.email}}"
+        },
+
+        "error": {
+            "message": "[{{statusCode}}] {{ifempty(body.message, 'Formy could not verify this token.')}}",
+            "401": {
+                "message": "Formy did not accept this token. Check it was copied in full and has not been revoked.",
+                "type": "InvalidAccessTokenError"
+            }
+        }
+    },
+
+    "log": {
+        "sanitize": [
+            "request.headers.authorization"
+        ]
+    }
+}

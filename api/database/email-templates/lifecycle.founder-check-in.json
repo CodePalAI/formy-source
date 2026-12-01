@@ -1,0 +1,53 @@
+{
+    "key": "lifecycle.founder-check-in",
+    "name": "בדיקת חוויה אישית מתומר",
+    "description": "פנייה אישית מתומר ללקוחות משלמים, לשמיעת משוב ולהצעת עזרה. מיועדת לשליחה ידנית בלבד, ללא אוטומציה.",
+    "category": "lifecycle",
+    "advertising_label_enabled": true,
+    "trigger_key": null,
+    "body_format": "blocks",
+    "default_locale": "he",
+    "from_name": "תומר מ-Formy",
+    "from_email": "tomer@formy.co.il",
+    "reply_to": "tomer@formy.co.il",
+    "is_system": true,
+    "content": {
+        "he": {
+            "subject": "איך הולך לך עם Formy?",
+            "preheader": "תומר כאן. אשמח לשמוע מה עובד, מה חסר ואם אפשר לעזור.",
+            "blocks": [
+                {
+                    "type": "paragraph",
+                    "text": "היי,"
+                },
+                {
+                    "type": "paragraph",
+                    "text": "אני תומר, המייסד של Formy. רציתי לשמוע איך החוויה שלך עם המערכת עד עכשיו."
+                },
+                {
+                    "type": "paragraph",
+                    "text": "יש משהו שהיית רוצה שאדע - משהו שעובד טוב, משהו שחסר או משהו שמקשה על העבודה?"
+                },
+                {
+                    "type": "paragraph",
+                    "text": "ואם יש שאלה או משהו שנתקעת בו, אני כאן ואשמח לעזור. אפשר פשוט להשיב למייל הזה, גם בכמה מילים."
+                },
+                {
+                    "type": "paragraph",
+                    "text": "תודה על האמון ועל הבחירה ב-Formy,"
+                },
+                {
+                    "type": "paragraph",
+                    "text": "תומר, מייסד Formy"
+                },
+                {
+                    "type": "divider"
+                },
+                {
+                    "type": "paragraph",
+                    "text": "כדי להפסיק לקבל עדכונים מסוג זה אפשר <a href=\"{{ unsubscribe_url }}\">להסיר את הכתובת מהרשימה</a> או <a href=\"{{ preferences_url }}\">לעדכן את העדפות הדיוור</a>."
+                }
+            ]
+        }
+    }
+}

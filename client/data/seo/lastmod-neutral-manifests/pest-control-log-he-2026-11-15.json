@@ -1,0 +1,8 @@
+{
+  "schema": "formy.lastmod-neutral-manifest/v1",
+  "name": "pest-control-log-he-2026-11-15",
+  "description": "The template page whose content file changed only in the `description` and `questions` of its Hebrew layer (`he`) in the commit that carries \"Lastmod-Neutral-Manifest: client/data/seo/lastmod-neutral-manifests/pest-control-log-he-2026-11-15.json\". The page never shows those two fields: its page file, client/data/templates/pages/pest-control-log-form-template.json, is merged last (applyTemplatePageOverride) and replaces both, and the commit copies that file's `description` and `questions` into them. The page renders the same before and after, so generate-sitemap-lastmod.mjs keeps its date. Written by hand for one commit, not by lastmod-squash-manifest.mjs; the batch is B8.2 (D5), in docs/seo/decision-log/2026-11-15-other-plan-gates-named.md.",
+  "urls": [
+    "/templates/pest-control-log-form-template"
+  ]
+}

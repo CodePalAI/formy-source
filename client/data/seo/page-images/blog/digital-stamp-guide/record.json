@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "path": "/blog/digital-stamp-guide",
+  "inputs": {
+    "content": "dd65a86183c1",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/blog/digital-stamp-guide.b4d04cd06aff.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 46165,
+    "sourceType": "digitalCreation",
+    "alt": "חותמת דיגיטלית לעסק, ובמה היא שונה מחתימה. יוצרים תמונת חותמת PNG בדפדפן, ומוסיפים אותה למסמך Word או PDF. מדריך בבלוג של Formy."
+  },
+  "figures": [
+    {
+      "id": "cover",
+      "alt": "חותמת דיגיטלית לעסק, ובמה היא שונה מחתימה. יוצרים תמונת חותמת PNG בדפדפן, ומוסיפים אותה למסמך Word או PDF. מדריך בבלוג של Formy.",
+      "width": 1200,
+      "height": 630,
+      "sourceType": "digitalCreation",
+      "files": [
+        {
+          "src": "/img/figures/blog/digital-stamp-guide-cover-480.8960b9efed67.avif",
+          "type": "image/avif",
+          "width": 480,
+          "height": 252,
+          "bytes": 6577
+        },
+        {
+          "src": "/img/figures/blog/digital-stamp-guide-cover-480.dbe96dfefed6.webp",
+          "type": "image/webp",
+          "width": 480,
+          "height": 252,
+          "bytes": 10480
+        },
+        {
+          "src": "/img/figures/blog/digital-stamp-guide-cover-800.c6dbf53f79ea.avif",
+          "type": "image/avif",
+          "width": 800,
+          "height": 420,
+          "bytes": 10470
+        },
+        {
+          "src": "/img/figures/blog/digital-stamp-guide-cover-800.caeb687c52ab.webp",
+          "type": "image/webp",
+          "width": 800,
+          "height": 420,
+          "bytes": 18544
+        },
+        {
+          "src": "/img/figures/blog/digital-stamp-guide-cover-1200.a32395335245.avif",
+          "type": "image/avif",
+          "width": 1200,
+          "height": 630,
+          "bytes": 12660
+        },
+        {
+          "src": "/img/figures/blog/digital-stamp-guide-cover-1200.628d1b322728.webp",
+          "type": "image/webp",
+          "width": 1200,
+          "height": 630,
+          "bytes": 28550
+        }
+      ]
+    }
+  ]
+}

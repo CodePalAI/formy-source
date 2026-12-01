@@ -1,0 +1,91 @@
+{
+  "schema": 1,
+  "slug": "cash-register-reconciliation-form-template",
+  "version": "c807c011",
+  "recordedAt": "2026-10-19T18:43:01.477Z",
+  "uploadDate": "2026-10-16",
+  "title": "טופס סגירת קופה והתאמת מזומן: ספירה, הפרש וסטטוס לכל משמרת",
+  "description": "תבנית מוכנה לסגירת קופה בסוף משמרת: קופה פותחת, סכום צפוי ומקורו, תנועות מזומן, ספירה בפועל והפרש שמקלידים מהנייד, סטטוס להפרש, וכל הסגירות בטבלה אחת עם ייצוא לאקסל.",
+  "duration": 41.4,
+  "width": 1280,
+  "height": 720,
+  "media": {
+    "video": "cash-register-reconciliation-form-template.c807c011.mp4",
+    "poster": {
+      "jpg": "cash-register-reconciliation-form-template.c807c011.jpg",
+      "webp": "cash-register-reconciliation-form-template.c807c011.webp",
+      "avif": "cash-register-reconciliation-form-template.c807c011.avif"
+    },
+    "captions": "cash-register-reconciliation-form-template.c807c011.he.vtt",
+    "bytes": {
+      "video": 3868885,
+      "jpg": 72098,
+      "webp": 30554,
+      "avif": 22073,
+      "captions": 816
+    }
+  },
+  "portrait": null,
+  "chapters": [
+    {
+      "start": 0,
+      "title": "טופס סגירת קופה והתאמת מזומן"
+    },
+    {
+      "start": 13.53,
+      "title": "סגירה מהנייד"
+    },
+    {
+      "start": 27.8,
+      "title": "מה מקבלים"
+    }
+  ],
+  "cues": [
+    {
+      "start": 1.67,
+      "end": 7.53,
+      "text": "טופס סגירת קופה: כמה היה אמור להיות, כמה נספר, ומה ההפרש."
+    },
+    {
+      "start": 8.03,
+      "end": 13.2,
+      "text": "בפנים: קופה פותחת, הסכום הצפוי ומקורו, ותנועות מזומן."
+    },
+    {
+      "start": 14,
+      "end": 19.03,
+      "text": "בסוף המשמרת, מקלידים מהנייד את הספירה, ואת ההפרש."
+    },
+    {
+      "start": 19.53,
+      "end": 23.37,
+      "text": "בוחרים סטטוס להפרש, וכותבים את הסיבה."
+    },
+    {
+      "start": 24.23,
+      "end": 27.47,
+      "text": "שומרים, ואפשר לסגור מיד קופה נוספת."
+    },
+    {
+      "start": 28.27,
+      "end": 32.77,
+      "text": "אצלכם, כל הסגירות בטבלה אחת, עם ההפרש והסטטוס."
+    },
+    {
+      "start": 33.27,
+      "end": 37,
+      "text": "ואת הכול מייצאים לאקסל, למשל לרואה החשבון."
+    }
+  ],
+  "placement": "after-preview",
+  "youtubeId": "t00v573hTqE",
+  "placements": [
+    {
+      "where": "template page /templates/cash-register-reconciliation-form-template (TemplateVideo, after the live preview)",
+      "status": "added",
+      "format": "16:9",
+      "reason": "The template own page: the shared TemplateVideo renders the per-template data file in the agreed slot right after the live preview, where a visitor deciding on this form sees it filled on a phone and the closings table with the Excel export. VOLUME MODE: own page only, 16:9."
+    }
+  ],
+  "screenOnly": true
+}

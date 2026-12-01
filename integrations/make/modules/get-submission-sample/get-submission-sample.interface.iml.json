@@ -1,0 +1,94 @@
+[
+    {
+        "name": "form_id",
+        "label": "Form ID",
+        "type": "number"
+    },
+    {
+        "name": "form_title",
+        "label": "Form title",
+        "type": "text"
+    },
+    {
+        "name": "form_slug",
+        "label": "Form slug",
+        "type": "text"
+    },
+    {
+        "name": "submission_id",
+        "label": "Submission ID",
+        "type": "number"
+    },
+    {
+        "name": "data",
+        "label": "Answers",
+        "type": "collection"
+    },
+    {
+        "name": "attribution",
+        "label": "Campaign attribution",
+        "type": "collection",
+        "spec": [
+            { "name": "utm_source", "label": "UTM source", "type": "text" },
+            { "name": "utm_medium", "label": "UTM medium", "type": "text" },
+            { "name": "utm_campaign", "label": "UTM campaign", "type": "text" },
+            { "name": "utm_id", "label": "UTM ID", "type": "text" },
+            { "name": "utm_term", "label": "UTM term", "type": "text" },
+            { "name": "utm_content", "label": "UTM content", "type": "text" },
+            { "name": "utm_source_platform", "label": "UTM source platform", "type": "text" },
+            { "name": "utm_creative_format", "label": "UTM creative format", "type": "text" },
+            { "name": "utm_marketing_tactic", "label": "UTM marketing tactic", "type": "text" },
+            { "name": "gclid", "label": "GCLID", "type": "text" },
+            { "name": "gbraid", "label": "GBRAID", "type": "text" },
+            { "name": "wbraid", "label": "WBRAID", "type": "text" },
+            { "name": "dclid", "label": "DCLID", "type": "text" },
+            { "name": "fbclid", "label": "FBCLID", "type": "text" },
+            { "name": "ttclid", "label": "TTCLID", "type": "text" },
+            { "name": "msclkid", "label": "MSCLKID", "type": "text" }
+        ]
+    },
+    {
+        "name": "payment",
+        "label": "Payment",
+        "type": "collection",
+        "spec": [
+            { "name": "provider", "label": "Provider", "type": "text" },
+            { "name": "status", "label": "Status", "type": "text" },
+            { "name": "test_mode", "label": "Test mode", "type": "boolean" },
+            { "name": "amount", "label": "Amount", "type": "number" },
+            { "name": "currency", "label": "Currency", "type": "text" },
+            { "name": "product_name", "label": "Product name", "type": "text" },
+            { "name": "installments", "label": "Installments", "type": "number" },
+            { "name": "transaction_id", "label": "Transaction ID", "type": "text" },
+            { "name": "approval_number", "label": "Approval number", "type": "text" },
+            { "name": "card_last4", "label": "Card last 4 digits", "type": "text" },
+            { "name": "card_brand", "label": "Card brand", "type": "text" },
+            { "name": "paid_at", "label": "Paid at", "type": "date" },
+            {
+                "name": "document",
+                "label": "Receipt or invoice",
+                "type": "collection",
+                "spec": [
+                    { "name": "type", "label": "Type", "type": "text" },
+                    { "name": "number", "label": "Number", "type": "text" },
+                    { "name": "url", "label": "URL", "type": "url" }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "edit_link",
+        "label": "Edit link",
+        "type": "url"
+    },
+    {
+        "name": "pdf_url",
+        "label": "PDF URL",
+        "type": "url"
+    },
+    {
+        "name": "pdf_base64",
+        "label": "PDF (base64)",
+        "type": "text"
+    }
+]

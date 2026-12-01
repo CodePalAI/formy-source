@@ -1,0 +1,30 @@
+{
+  "facts": {
+    "name": "הסכם קבלן משנה",
+    "government": false,
+    "withShot": true,
+    "form": {
+      "title": "א. הצדדים",
+      "formTitle": "הסכם קבלן משנה",
+      "labels": [
+        "מעמד העסק של הקבלן",
+        "שם הקבלן או שם החברה",
+        "מספר ת.ז., עוסק או ח.פ.",
+        "כתובת העסק"
+      ],
+      "titleBelowField": false,
+      "introShare": 0.43,
+      "fieldCount": 3,
+      "multiPage": true
+    }
+  },
+  "drawn": {
+    "kicker": "תבנית טופס",
+    "headline": "הסכם קבלן משנה"
+  },
+  "lines": {
+    "headline": [
+      "הסכם קבלן משנה"
+    ]
+  }
+}

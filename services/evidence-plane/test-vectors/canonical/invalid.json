@@ -1,0 +1,77 @@
+[
+  {
+    "name": "invalid-1",
+    "input_b64": "MS41",
+    "reason": "invalid_json"
+  },
+  {
+    "name": "invalid-2",
+    "input_b64": "MWUy",
+    "reason": "invalid_json"
+  },
+  {
+    "name": "invalid-3",
+    "input_b64": "MUUy",
+    "reason": "invalid_json"
+  },
+  {
+    "name": "invalid-4",
+    "input_b64": "OTAwNzE5OTI1NDc0MDk5Mg==",
+    "reason": "invalid_json"
+  },
+  {
+    "name": "invalid-5",
+    "input_b64": "LTkwMDcxOTkyNTQ3NDA5OTI=",
+    "reason": "invalid_json"
+  },
+  {
+    "name": "invalid-6",
+    "input_b64": "eyJhIjoxLCJhIjoyfQ==",
+    "reason": "invalid_json"
+  },
+  {
+    "name": "invalid-7",
+    "input_b64": "Ilx1ZDgwMCI=",
+    "reason": "invalid_json"
+  },
+  {
+    "name": "invalid-8",
+    "input_b64": "Ilx1ZGMwMCI=",
+    "reason": "invalid_json"
+  },
+  {
+    "name": "invalid-9",
+    "input_b64": "eyJ4IjowMX0=",
+    "reason": "invalid_json"
+  },
+  {
+    "name": "invalid-10",
+    "input_b64": "LQ==",
+    "reason": "invalid_json"
+  },
+  {
+    "name": "invalid-11",
+    "input_b64": "KzE=",
+    "reason": "invalid_json"
+  },
+  {
+    "name": "invalid-12",
+    "input_b64": "eyJhIjoxLH0=",
+    "reason": "invalid_json"
+  },
+  {
+    "name": "invalid-utf8",
+    "input_b64": "/w==",
+    "reason": "invalid utf8"
+  },
+  {
+    "name": "bom",
+    "input_b64": "77u/e30=",
+    "reason": "BOM"
+  },
+  {
+    "name": "nan-token",
+    "input_b64": "TmFO",
+    "reason": "invalid token"
+  }
+]

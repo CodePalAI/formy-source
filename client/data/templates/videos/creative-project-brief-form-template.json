@@ -1,0 +1,97 @@
+{
+  "schema": 1,
+  "slug": "creative-project-brief-form-template",
+  "version": "c8e2ece2",
+  "recordedAt": "2026-10-19T18:58:00.915Z",
+  "uploadDate": "2026-10-16",
+  "title": "בריף פרויקט קריאייטיב: מטרה, קהל, מסר ותוצרים לפני שמתחילים לעצב",
+  "description": "תבנית מוכנה לבריף קריאייטיב: מטרה עסקית, קהל יעד ומסר מרכזי, תוצרים וערוצים, חומרים וזכויות ולוחות זמנים. מה שעדיין לא נקבע מסמנים במפורש, וכל הבריפים מגיעים לטבלה אחת, עם PDF לכל בריף.",
+  "duration": 46.4,
+  "width": 1280,
+  "height": 720,
+  "media": {
+    "video": "creative-project-brief-form-template.c8e2ece2.mp4",
+    "poster": {
+      "jpg": "creative-project-brief-form-template.c8e2ece2.jpg",
+      "webp": "creative-project-brief-form-template.c8e2ece2.webp",
+      "avif": "creative-project-brief-form-template.c8e2ece2.avif"
+    },
+    "captions": "creative-project-brief-form-template.c8e2ece2.he.vtt",
+    "bytes": {
+      "video": 4623579,
+      "jpg": 68443,
+      "webp": 27820,
+      "avif": 20106,
+      "captions": 914
+    }
+  },
+  "portrait": null,
+  "chapters": [
+    {
+      "start": 0,
+      "title": "בריף פרויקט קריאייטיב"
+    },
+    {
+      "start": 18.57,
+      "title": "ממלאים מהנייד"
+    },
+    {
+      "start": 31.57,
+      "title": "מה מקבלים"
+    }
+  ],
+  "cues": [
+    {
+      "start": 1.67,
+      "end": 6.33,
+      "text": "בריף פרויקט קריאייטיב הופך בקשה של משפט אחד לחומר עבודה."
+    },
+    {
+      "start": 6.83,
+      "end": 11.97,
+      "text": "בלב הבריף: מטרה עסקית, קהל יעד, ומסר מרכזי במשפט אחד."
+    },
+    {
+      "start": 12.5,
+      "end": 18.23,
+      "text": "ואחריהם: תוצרים וערוצים, חומרים וזכויות, ולוחות זמנים."
+    },
+    {
+      "start": 19.03,
+      "end": 22.3,
+      "text": "מהנייד, מסמנים אילו תוצרים צריך."
+    },
+    {
+      "start": 22.8,
+      "end": 27.03,
+      "text": "ומה שעדיין לא נקבע, מסמנים במפורש, במקום לנחש."
+    },
+    {
+      "start": 27.77,
+      "end": 31.23,
+      "text": "שולחים, והבריף נשמר כמו שהוא."
+    },
+    {
+      "start": 32.03,
+      "end": 36.27,
+      "text": "אצלכם, כל הבריפים בטבלה אחת, שורה לכל פרויקט."
+    },
+    {
+      "start": 37.93,
+      "end": 41.47,
+      "text": "ואת הבריף מורידים כ-PDF, לשיתוף עם הצוות."
+    }
+  ],
+  "placement": "after-preview",
+  "youtubeId": "2_0tfch-znk",
+  "placements": [
+    {
+      "where": "/templates/creative-project-brief-form-template (own page, TemplateVideo, placement after-preview)",
+      "status": "added",
+      "format": "16:9",
+      "owner": "worker (client/data/templates/videos/creative-project-brief-form-template.json) + central TemplateVideo",
+      "reason": "Primary and only home (VOLUME MODE: no placements beyond the template page): right after the live preview, where a visitor deciding on this brief sees it filled on a phone, the briefs table and the brief PDF."
+    }
+  ],
+  "screenOnly": true
+}
