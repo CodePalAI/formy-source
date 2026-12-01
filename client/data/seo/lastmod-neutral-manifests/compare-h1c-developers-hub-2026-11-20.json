@@ -1,0 +1,8 @@
+{
+  "schema": "formy.lastmod-neutral-manifest/v1",
+  "name": "compare-h1c-developers-hub-2026-11-20",
+  "description": "The /developers hub is dated from the whole client/data/developers/catalog.js, in the commit that carries \"Lastmod-Neutral-Manifest: client/data/seo/lastmod-neutral-manifests/compare-h1c-developers-hub-2026-11-20.json\": H1c's date step. That commit moves the updatedAt of the api, automation and webhooks docs, whose words H1c changed. /developers renders each doc's title, summary and breadcrumb, not its updatedAt, so the hub did not change and generate-sitemap-lastmod.mjs keeps its date. The three docs are not listed: their own pages changed. Written by lane H's date-step tool for one commit; the batch is docs/seo/decision-log/2026-11-20-compare-h1c-out-of-lane-facts.md.",
+  "urls": [
+    "/developers"
+  ]
+}

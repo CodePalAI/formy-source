@@ -1,0 +1,90 @@
+diff --git a/node_modules/rollup/dist/es/shared/node-entry.js b/node_modules/rollup/dist/es/shared/node-entry.js
+index 3b885bf..8c850d2 100644
+--- a/node_modules/rollup/dist/es/shared/node-entry.js
++++ b/node_modules/rollup/dist/es/shared/node-entry.js
+@@ -16726,7 +16726,14 @@ function decodedSourcemap(map) {
+     }
+     const originalMappings = map.mappings;
+     const isAlreadyDecoded = Array.isArray(originalMappings);
+-    const cache = {
++    // Formy patch: Module.setSource wraps each map transform() already wrapped.
++    // Reading `mappings` above decoded the first wrapper's copy, which it kept
++    // for as long as anything held that wrapper (most of a 6,000-module build
++    // did: 450 MiB of decoded mappings). Sharing its cache lets setSource's
++    // resetSourcemapCache release that copy too. Not reported upstream: Rollup
++    // 4.67.4 (2026-11-03) still re-wraps. Remove this hunk once
++    // decodedSourcemap reuses a wrapper it made (see PATCHES.md, "Rollup").
++    const cache = sourceMapCache.get(map) ?? {
+         decodedMappings: isAlreadyDecoded ? originalMappings : undefined,
+         encodedMappings: isAlreadyDecoded ? undefined : originalMappings
+     };
+@@ -20869,7 +20876,23 @@ class Bundle {
+         const manualChunkAliasByEntry = new Map();
+         const manualChunksApi = {
+             getModuleIds: () => this.graph.modulesById.keys(),
+-            getModuleInfo: this.graph.getModuleInfo
++            getModuleInfo: this.graph.getModuleInfo,
++            // Formy patch: the tree-shaken dependencies Rollup chunks by, which
++            // `getModuleInfo().importedIds` overstates (see public-form-chunks.mjs).
++            getIncludedDependencies: (id) => {
++                const module = this.graph.modulesById.get(id);
++                if (!(module instanceof Module))
++                    return null;
++                return {
++                    dynamicImports: module.dynamicImports
++                        .map(({ node: { resolution } }) => resolution)
++                        .filter(resolution => resolution instanceof Module && resolution.includedDynamicImporters.length > 0)
++                        .map(resolution => resolution.id),
++                    imports: [...module.getDependenciesToBeIncluded()]
++                        .filter(dependency => dependency instanceof Module)
++                        .map(dependency => dependency.id)
++                };
++            }
+         };
+         for (const module of this.graph.modulesById.values()) {
+             if (module instanceof Module) {
+diff --git a/node_modules/rollup/dist/shared/rollup.js b/node_modules/rollup/dist/shared/rollup.js
+index 05e39a9..6ee93a3 100644
+--- a/node_modules/rollup/dist/shared/rollup.js
++++ b/node_modules/rollup/dist/shared/rollup.js
+@@ -18336,7 +18336,14 @@ function decodedSourcemap(map) {
+     }
+     const originalMappings = map.mappings;
+     const isAlreadyDecoded = Array.isArray(originalMappings);
+-    const cache = {
++    // Formy patch: Module.setSource wraps each map transform() already wrapped.
++    // Reading `mappings` above decoded the first wrapper's copy, which it kept
++    // for as long as anything held that wrapper (most of a 6,000-module build
++    // did: 450 MiB of decoded mappings). Sharing its cache lets setSource's
++    // resetSourcemapCache release that copy too. Not reported upstream: Rollup
++    // 4.67.4 (2026-11-03) still re-wraps. Remove this hunk once
++    // decodedSourcemap reuses a wrapper it made (see PATCHES.md, "Rollup").
++    const cache = sourceMapCache.get(map) ?? {
+         decodedMappings: isAlreadyDecoded ? originalMappings : undefined,
+         encodedMappings: isAlreadyDecoded ? undefined : originalMappings
+     };
+@@ -22345,7 +22352,23 @@ class Bundle {
+         const manualChunkAliasByEntry = new Map();
+         const manualChunksApi = {
+             getModuleIds: () => this.graph.modulesById.keys(),
+-            getModuleInfo: this.graph.getModuleInfo
++            getModuleInfo: this.graph.getModuleInfo,
++            // Formy patch: the tree-shaken dependencies Rollup chunks by, which
++            // `getModuleInfo().importedIds` overstates (see public-form-chunks.mjs).
++            getIncludedDependencies: (id) => {
++                const module = this.graph.modulesById.get(id);
++                if (!(module instanceof Module))
++                    return null;
++                return {
++                    dynamicImports: module.dynamicImports
++                        .map(({ node: { resolution } }) => resolution)
++                        .filter(resolution => resolution instanceof Module && resolution.includedDynamicImporters.length > 0)
++                        .map(resolution => resolution.id),
++                    imports: [...module.getDependenciesToBeIncluded()]
++                        .filter(dependency => dependency instanceof Module)
++                        .map(dependency => dependency.id)
++                };
++            }
+         };
+         for (const module of this.graph.modulesById.values()) {
+             if (module instanceof Module) {

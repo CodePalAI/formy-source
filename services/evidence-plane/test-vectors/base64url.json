@@ -1,0 +1,32 @@
+[
+  {
+    "name": "empty",
+    "bytes_b64": "",
+    "encoded": "",
+    "valid": true
+  },
+  {
+    "name": "one",
+    "bytes_b64": "/w==",
+    "encoded": "_w",
+    "valid": true
+  },
+  {
+    "name": "bad-pad",
+    "bytes_b64": "",
+    "encoded": "_w=",
+    "valid": false
+  },
+  {
+    "name": "bad-length",
+    "bytes_b64": "",
+    "encoded": "a",
+    "valid": false
+  },
+  {
+    "name": "bad-trailing-bits",
+    "bytes_b64": "",
+    "encoded": "AB",
+    "valid": false
+  }
+]

@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "path": "/templates/construction-punch-list-form-template",
+  "inputs": {
+    "content": "7299e7b7124a",
+    "page": "be0813252bb7",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/templates/construction-punch-list-form-template.b8fa9ba348d2.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 71932,
+    "sourceType": "composite",
+    "alt": "טופס רשימת ליקויים ותיקונים למסירה. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון.",
+    "previous": [
+      {
+        "src": "/img/og/templates/construction-punch-list-form-template.1a4e3204c71d.jpg",
+        "bytes": 72407,
+        "until": "2027-05-08"
+      }
+    ]
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "טופס רשימת ליקויים לפני מסירה, עם השדות פרויקט או אתר, חדר או מיקום מדויק, אסמכתת הליקוי, סוג הרשומה ועוד",
+      "caption": "כך נראה \"טופס רשימת ליקויים לפני מסירה\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/construction-punch-list-form-template-phone-390.ee2108ee603d.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 17005
+        },
+        {
+          "src": "/img/figures/templates/construction-punch-list-form-template-phone-390.6ef4e90552a4.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 26916
+        },
+        {
+          "src": "/img/figures/templates/construction-punch-list-form-template-phone-780.82cbdfa9b941.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 27588
+        },
+        {
+          "src": "/img/figures/templates/construction-punch-list-form-template-phone-780.0bc565a648aa.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 55462
+        }
+      ]
+    }
+  ]
+}

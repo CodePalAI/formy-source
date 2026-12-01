@@ -1,0 +1,204 @@
+{
+  "schema": 1,
+  "origin": "formy",
+  "replaced": "formy_db",
+  "revamped_at": "2026-11-21",
+  "template": {
+    "slug": "test-drive-booking-form-template",
+    "name": "תבנית לטופס תיאום נסיעת מבחן",
+    "h1": "תבנית לטופס תיאום נסיעת מבחן",
+    "seo_title": "טופס תיאום נסיעת מבחן: הזמנת טסט דרייב בעברית",
+    "seo_description": "טופס תיאום נסיעת מבחן: פרטי הלקוח, הדגם, רישיון נהיגה בתוקף, ותק נהיגה, מועד מועדף ותנאי הסוכנות לאישור. הסוכנות מאשרת את המועד ובודקת את הרישיון בסניף.",
+    "short_description": "בקשה לנסיעת מבחן: פרטי הלקוח, הדגם המבוקש, רישיון נהיגה בתוקף, ותק ומועד מועדף, ותנאי הסוכנות לאישור. הסוכנות חוזרת ללקוח ומאשרת את הנסיעה.",
+    "description": "<h2 id=\"test-drive-overview\">טופס תיאום נסיעת מבחן: בקשה, לא תור מאושר</h2><p>התבנית מיועדת לסוכנות רכב, למגרש או לחברת ליסינג שמקבלים בקשות לנסיעת מבחן מהאתר, מהרשתות או ממודעה. הלקוח משאיר שם וטלפון, את הרכב או הדגם שמעניין אותו, עונה אם יש לו רישיון נהיגה בתוקף, ומציין ותק נהיגה ומועד מועדף. הבקשה מגיעה לטבלת התגובות עם התראה במייל, ומישהו בסוכנות חוזר אליו לתאם.</p><h2 id=\"test-drive-fields\">מה כל שאלה נותנת לסוכנות</h2><ul><li><strong>שם, טלפון ואימייל:</strong> כדי לחזור ללקוח. הטלפון חובה.</li><li><strong>הרכב או הדגם:</strong> כדי להכין את הרכב הנכון לנסיעה, ולדעת על איזה דגם הלקוח שואל.</li><li><strong>רישיון נהיגה בתוקף:</strong> שאלת חובה, וההסבר שלה אומר ללקוח שנסיעת מבחן מחייבת רישיון. הטופס לא יכול לעצור את השליחה כשהתשובה \"לא\", ולכן בקשה כזו עדיין מגיעה לטבלה, ואפשר לסנן אותה לפי התשובה.</li><li><strong>ותק נהיגה:</strong> הביטוח של רכבי הדגמה קובע לרוב גיל וותק נהיגה מינימליים. כתבו בפתיח של הטופס מה הסף שלכם, כדי שהלקוח יידע מראש.</li><li><strong>מועד מועדף והערות:</strong> נקודת פתיחה לשיחת התיאום.</li><li><strong>תנאי הנסיעה ואישור:</strong> התנאים שהסוכנות מדביקה בטופס, ותיבה שהלקוח מסמן כדי לאשר אותם.</li></ul><h2 id=\"test-drive-limits\">מה הטופס לא עושה</h2><p>הטופס לא בודק את רישיון הנהיגה ולא את תנאי הביטוח של רכב ההדגמה: את הרישיון בודקים בסניף לפני הנסיעה. הוא גם לא קובע את הנסיעה, כי הוא לא רואה איזה רכב פנוי ומתי, ולכן הנסיעה נקבעת רק כשהסוכנות מאשרת אותה ללקוח. מעל תיבת האישור יש מקום לתנאים של הסוכנות, כמו אחריות לנזק בזמן הנסיעה והשתתפות עצמית. לפני הפרסום מדביקים שם את הנוסח שלכם, כדי שהלקוח יאשר תנאים שהוא רואה.</p><h2 id=\"test-drive-leads\">הבקשות כלידים</h2><p>כל בקשה נשמרת כשורה בטבלת התגובות, ואפשר לייצא אותן לאקסל, לחבר את הטופס ל-<a href=\"/features/google-sheets-integration\">Google Sheets</a> או לשלוח כל בקשה ב-<a href=\"/features/webhooks\">Webhook</a> למערכת ניהול הלקוחות. כל זה עובד במסלול החינמי.</p><h2 id=\"test-drive-related\">טפסי רכב נוספים לתהליך הקנייה</h2><p>אחרי הנסיעה אפשר להעביר את הרכב <a href=\"/templates/vehicle-inspection-checklist-form-template\">בדיקה וצ'ק ליסט</a>, לתעד ליקויים ב<a href=\"/templates/vehicle-damage-report-form-template\">טופס דיווח נזק לרכב</a> ולסגור עסקה ב<a href=\"/templates/car-sale-agreement-form-template\">זיכרון דברים למכירת רכב</a>. עוד תבניות במרכז <a href=\"/templates/industries/automotive_forms\">טפסי הרכב</a>.</p>",
+    "questions": [
+      {
+        "question": "הטופס קובע נסיעת מבחן?",
+        "answer": "לא. הלקוח שולח בקשה עם המועד שהוא מעדיף, והסוכנות חוזרת אליו ומאשרת מועד לפי הרכבים הפנויים."
+      },
+      {
+        "question": "אפשר לשלוח בקשה בלי רישיון נהיגה?",
+        "answer": "ההסבר של שאלת הרישיון אומר ללקוח שנסיעת מבחן מחייבת רישיון נהיגה בתוקף. הטופס לא יכול לעצור את השליחה, ולכן כדאי לסנן בטבלה את הבקשות שבהן נבחר \"לא\". את הרישיון עצמו בודקים בסניף לפני הנסיעה."
+      },
+      {
+        "question": "למה שואלים על ותק נהיגה?",
+        "answer": "כי הביטוח של רכבי הדגמה קובע לרוב גיל וותק מינימליים. כל סוכנות כותבת בטופס את הסף שלה, ובודקת אותו מול הביטוח שלה."
+      },
+      {
+        "question": "איך מוסיפים תנאים לנסיעה?",
+        "answer": "מדביקים את התנאים של הסוכנות, כמו אחריות לנזק והשתתפות עצמית, בבלוק \"תנאי הנסיעה\" שמעל תיבת האישור. התבנית עצמה לא כוללת תנאים, כי הם שונים מסוכנות לסוכנות."
+      }
+    ],
+    "types": [
+      "booking_forms",
+      "appointment_forms",
+      "registration_forms"
+    ],
+    "industries": [
+      "automotive_forms"
+    ],
+    "related_templates": [
+      "vehicle-service-booking-form-template",
+      "trade-in-valuation-request-form-template",
+      "vehicle-handover-form-template"
+    ],
+    "structure": {
+      "color": "#2563eb",
+      "layout_rtl": true,
+      "properties": [
+        {
+          "id": "test-drive-booking-form-template-header",
+          "type": "nf-text",
+          "align": "right",
+          "width": "full",
+          "hidden": false,
+          "required": false,
+          "help": "",
+          "name": "כותרת הטופס",
+          "content": "<h1>טופס תיאום נסיעת מבחן</h1><p>מלאו את פרטיכם ואת הרכב שמעניין אתכם, ונחזור אליכם לתיאום נסיעת מבחן.</p>",
+          "placeholder": ""
+        },
+        {
+          "id": "test-drive-booking-form-template-customer-name",
+          "type": "text",
+          "width": "1/2",
+          "hidden": false,
+          "required": true,
+          "multi_lines": false,
+          "generates_uuid": false,
+          "max_char_limit": 250,
+          "hide_field_name": false,
+          "show_char_limit": false,
+          "help": "",
+          "name": "שם מלא",
+          "placeholder": "שם פרטי ושם משפחה"
+        },
+        {
+          "id": "test-drive-booking-form-template-customer-phone",
+          "type": "phone_number",
+          "width": "1/2",
+          "hidden": false,
+          "required": true,
+          "help": "",
+          "name": "טלפון",
+          "placeholder": ""
+        },
+        {
+          "id": "test-drive-booking-form-template-customer-email",
+          "type": "email",
+          "width": "full",
+          "hidden": false,
+          "required": false,
+          "help": "",
+          "name": "אימייל",
+          "placeholder": ""
+        },
+        {
+          "id": "test-drive-booking-form-template-desired-vehicle",
+          "type": "text",
+          "width": "full",
+          "hidden": false,
+          "required": true,
+          "multi_lines": false,
+          "generates_uuid": false,
+          "max_char_limit": 250,
+          "hide_field_name": false,
+          "show_char_limit": false,
+          "help": "",
+          "name": "הרכב או הדגם המבוקש",
+          "placeholder": "למשל: יונדאי טוסון 2023"
+        },
+        {
+          "id": "test-drive-booking-form-template-license",
+          "type": "select",
+          "width": "1/2",
+          "hidden": false,
+          "select": {
+            "options": [
+              {
+                "id": "license-yes",
+                "name": "כן"
+              },
+              {
+                "id": "license-no",
+                "name": "לא"
+              }
+            ]
+          },
+          "required": true,
+          "help": "נסיעת מבחן מחייבת רישיון נהיגה בתוקף. בלי רישיון לא נוכל לתאם נסיעה.",
+          "name": "רישיון נהיגה בתוקף",
+          "placeholder": ""
+        },
+        {
+          "id": "test-drive-booking-form-template-driving-experience",
+          "type": "text",
+          "width": "1/2",
+          "hidden": false,
+          "required": false,
+          "multi_lines": false,
+          "generates_uuid": false,
+          "max_char_limit": 10,
+          "hide_field_name": false,
+          "show_char_limit": false,
+          "help": "מספר השנים מאז שקיבלתם רישיון. הביטוח של רכבי הדגמה קובע לרוב גיל וותק מינימליים, והסוכנות תבדוק אם אתם עומדים בהם.",
+          "name": "ותק נהיגה (שנים)",
+          "placeholder": "למשל: 8"
+        },
+        {
+          "id": "test-drive-booking-form-template-preferred-date",
+          "type": "date",
+          "width": "1/2",
+          "hidden": false,
+          "required": false,
+          "help": "",
+          "name": "מועד מועדף לנסיעת מבחן",
+          "placeholder": ""
+        },
+        {
+          "id": "test-drive-booking-form-template-notes",
+          "type": "text",
+          "width": "full",
+          "hidden": false,
+          "required": false,
+          "multi_lines": true,
+          "generates_uuid": false,
+          "max_char_limit": 1000,
+          "hide_field_name": false,
+          "show_char_limit": false,
+          "help": "",
+          "name": "הערות נוספות",
+          "placeholder": "למשל: מעדיף בוקר, מתעניין גם במימון"
+        },
+        {
+          "id": "test-drive-booking-form-template-terms-text",
+          "type": "nf-text",
+          "align": "right",
+          "name": "תנאי הנסיעה",
+          "content": "<p><strong>תנאי נסיעת המבחן:</strong> [הדביקו כאן את התנאים של הסוכנות, למשל אחריות לנזק בזמן הנסיעה וגובה ההשתתפות העצמית]</p>"
+        },
+        {
+          "id": "test-drive-booking-form-template-terms",
+          "type": "checkbox",
+          "width": "full",
+          "hidden": false,
+          "required": true,
+          "help": "נסיעת מבחן כפופה להצגת רישיון נהיגה בתוקף ולתנאי העסק.",
+          "name": "אני מאשר/ת את תנאי השימוש לנסיעת מבחן",
+          "placeholder": ""
+        }
+      ],
+      "re_fillable": false,
+      "use_captcha": false,
+      "redirect_url": null,
+      "uppercase_labels": false,
+      "title": "טופס תיאום נסיעת מבחן",
+      "description": "<p>מלאו את פרטיכם ואת הרכב שמעניין אתכם, ונחזור אליכם לתיאום נסיעת מבחן.</p>",
+      "submitted_text": "<p>תודה, בקשת נסיעת המבחן התקבלה. נחזור אליכם בהקדם לתיאום מועד.</p>",
+      "submit_button_text": "שליחת בקשה לנסיעת מבחן",
+      "re_fill_button_text": "בקשה נוספת",
+      "language": "he"
+    }
+  },
+  "local_order": 102
+}

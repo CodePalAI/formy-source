@@ -1,0 +1,26 @@
+{
+  "key": "engagement.form-never-shared",
+  "name": "טופס שפורסם ולא שותף",
+  "description": "יממה אחרי הפרסום הראשון, כשהטופס ציבורי ואין בו אף צפייה. תזכורת אחת לכל טופס, עם קישור לשליחה בוואטסאפ.",
+  "trigger_event": "form.never_shared",
+  "trigger_filters": null,
+  "exit_events": [
+    "form.first_submission"
+  ],
+  "goal_event": "form.first_submission",
+  "goal_window_hours": 168,
+  "reentry_policy": "once",
+  "status": "shadow",
+  "steps": [
+    {
+      "position": 1,
+      "type": "send",
+      "template_key": "lifecycle.form-never-shared",
+      "conditions": [
+        "form.still_exists",
+        "form.still_never_shared",
+        "user.still_active"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "path": "/templates/car-sale-agreement-form-template",
+  "inputs": {
+    "content": "0b8e374e7286",
+    "page": "00a00dff20b7",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/templates/car-sale-agreement-form-template.814633501320.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 60351,
+    "sourceType": "composite",
+    "alt": "טופס זיכרון דברים למכירת רכב. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון."
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "זיכרון דברים למכירת רכב, עם השדות שם מלא — המוכר, תעודת זהות — המוכר, טלפון — המוכר ועוד",
+      "caption": "כך נראה הטופס \"זיכרון דברים למכירת רכב\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/car-sale-agreement-form-template-phone-390.621177e66962.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 12110
+        },
+        {
+          "src": "/img/figures/templates/car-sale-agreement-form-template-phone-390.3a81fd64713a.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 19536
+        },
+        {
+          "src": "/img/figures/templates/car-sale-agreement-form-template-phone-780.4736b68095ef.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 21096
+        },
+        {
+          "src": "/img/figures/templates/car-sale-agreement-form-template-phone-780.f17bc09b2b6b.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 41164
+        }
+      ]
+    }
+  ]
+}

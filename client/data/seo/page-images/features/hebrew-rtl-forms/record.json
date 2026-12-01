@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/features/hebrew-rtl-forms",
+  "inputs": {
+    "content": "bebbe85f9dd2",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/features/hebrew-rtl-forms.67fd65d776a5.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 63474,
+    "sourceType": "composite",
+    "alt": "בדיקת טופס בעברית ו-RTL, מהעורך עד התשובה. יכולת של Formy, עם צילום מסך של התבנית \"טופס פניית לקוח ובקשת שירות\" בטלפון."
+  },
+  "figures": []
+}
