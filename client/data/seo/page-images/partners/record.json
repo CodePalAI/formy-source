@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/partners",
+  "inputs": {
+    "content": "263182bef2bd",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/partners/index.9d3fe6070bb8.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 42614,
+    "sourceType": "digitalCreation",
+    "alt": "תוכנית השותפים של Formy. לרואי חשבון, סוכנויות ומטמיעים: קישור אישי ועמלה על לקוחות שהפניתם."
+  },
+  "figures": []
+}

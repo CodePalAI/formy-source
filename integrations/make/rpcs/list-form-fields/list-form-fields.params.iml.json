@@ -1,0 +1,8 @@
+[
+    {
+        "name": "formId",
+        "label": "Form",
+        "type": "text",
+        "required": true
+    }
+]

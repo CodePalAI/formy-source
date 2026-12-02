@@ -1,0 +1,29 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/developers/automation",
+    "cover": false,
+    "entry": {
+      "kicker": "Developers",
+      "headline": "Automation endpoints for Make and n8n",
+      "sub": "Validate a token, list forms and field IDs, and subscribe a Make webhook",
+      "lang": "en"
+    },
+    "names": []
+  },
+  "drawn": {
+    "kicker": "Developers",
+    "headline": "Automation endpoints for Make and n8n",
+    "sub": "Validate a token, list forms and field IDs, and subscribe a Make webhook"
+  },
+  "lines": {
+    "headline": [
+      "Automation endpoints",
+      "for Make and n8n"
+    ],
+    "sub": [
+      "Validate a token, list forms and field IDs,",
+      "and subscribe a Make webhook"
+    ]
+  }
+}

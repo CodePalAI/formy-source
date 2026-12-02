@@ -1,0 +1,217 @@
+// Share cards of the solutions pages (scripts/seo/page-images/families/cards.mjs).
+// Each entry names the page's real subject; docs/seo/images/README.md,
+// "Cards of the other pages", has the rules. A page's hero, beside its title,
+// shows the same templates as its card, larger ("Heroes" there). The merges and
+// fitness-forms, whose hero is a capture of its own flow, have none. Neither
+// has lead-generation-forms, which offers one indexed template: its header
+// shows the page's editor capture, and its card shows that one template.
+export default {
+  '/solutions': {
+    kicker: 'הפתרונות של Formy',
+    headline: 'טפסים לפי תחום ולפי משימה',
+    sub: 'בתי ספר, עמותות, רואי חשבון ותיווך, וגם הרשמה לאירועים, סקרים ולידים',
+  },
+  '/solutions/agency-forms': {
+    kicker: 'סוכנויות ופרילנסרים',
+    headline: 'קליטת לקוח, הצעת מחיר והסכם סודיות',
+    visual: {
+      phones: [
+        '/templates/customer-onboarding-form-template',
+        '/templates/price-quote-form-template',
+        '/templates/non-disclosure-agreement-nda-request-template',
+      ],
+    },
+    hero: {
+      phones: [
+        '/templates/customer-onboarding-form-template',
+        '/templates/price-quote-form-template',
+        '/templates/non-disclosure-agreement-nda-request-template',
+      ],
+    },
+  },
+  '/solutions/customer-feedback-survey': {
+    kicker: 'משוב לקוחות',
+    headline: 'סקר שביעות רצון עם CSAT ו-NPS',
+    visual: {
+      phones: [
+        '/templates/customer-feedback-and-survey-form-template',
+        '/templates/product-feedback-feature-evaluation-survey-template',
+      ],
+    },
+    hero: {
+      phones: [
+        '/templates/customer-feedback-and-survey-form-template',
+        '/templates/product-feedback-feature-evaluation-survey-template',
+      ],
+    },
+  },
+  '/solutions/customer-service-forms': {
+    kicker: 'שירות לקוחות',
+    headline: 'פניות, תלונות ומשוב במקום אחד',
+    visual: {
+      phones: [
+        '/templates/customer-support-and-inquiry-form-template',
+        '/templates/customer-complaint-form-template',
+        '/templates/customer-feedback-and-survey-form-template',
+      ],
+    },
+    hero: {
+      phones: [
+        '/templates/customer-support-and-inquiry-form-template',
+        '/templates/customer-complaint-form-template',
+        '/templates/customer-feedback-and-survey-form-template',
+      ],
+    },
+  },
+  '/solutions/digital-forms': {
+    kicker: 'עסקים בישראל',
+    headline: 'טופס דיגיטלי עם חתימה דיגיטלית',
+    visual: {
+      phones: [
+        '/templates/work-log-form-template',
+        '/templates/rental-agreement-form-template',
+        '/templates/child-pickup-authorization-form-template',
+      ],
+    },
+    hero: {
+      phones: [
+        '/templates/work-log-form-template',
+        '/templates/rental-agreement-form-template',
+        '/templates/child-pickup-authorization-form-template',
+      ],
+    },
+  },
+  '/solutions/event-registration': {
+    kicker: 'מארגני אירועים',
+    headline: 'רישום לאירועים ואישור הגעה',
+    visual: {
+      phones: [
+        '/templates/business-event-registration-form-template',
+        '/templates/event-exhibitor-application-form-template',
+      ],
+    },
+    hero: {
+      phones: [
+        '/templates/business-event-registration-form-template',
+        '/templates/event-exhibitor-application-form-template',
+      ],
+    },
+  },
+  '/solutions/field-service-forms': {
+    kicker: 'בעלי מקצוע ושירות בשטח',
+    headline: 'דיווח שטח ואישור לקוח מהנייד',
+    visual: {
+      phones: [
+        '/templates/work-completion-confirmation-form-template',
+        '/templates/work-log-form-template',
+      ],
+    },
+    hero: {
+      phones: [
+        '/templates/work-completion-confirmation-form-template',
+        '/templates/work-log-form-template',
+      ],
+    },
+  },
+  '/solutions/fitness-forms': {
+    kicker: 'חדרי כושר ומאמנים',
+    headline: 'הצהרת בריאות והסכם אימון אישי',
+    visual: {
+      phones: [
+        '/templates/gym-health-declaration-form-template',
+        '/templates/personal-trainer-agreement-form-template',
+      ],
+    },
+  },
+  '/solutions/forms-for-accountants': {
+    kicker: 'רואי חשבון',
+    headline: 'קליטת לקוח ואיסוף מסמכים למשרד',
+    visual: {
+      phones: [
+        '/templates/price-quote-form-template',
+        '/templates/customer-onboarding-form-template',
+        '/templates/form-135',
+      ],
+    },
+    hero: {
+      phones: [
+        '/templates/price-quote-form-template',
+        '/templates/customer-onboarding-form-template',
+        '/templates/form-135',
+      ],
+    },
+  },
+  '/solutions/forms-for-nonprofits': {
+    kicker: 'עמותות',
+    headline: 'תרומות, מתנדבים, חברים ובקשות מענק',
+    visual: {
+      phones: [
+        '/templates/volunteer-application-form-template',
+        '/templates/charitable-program-evaluation-survey-template',
+      ],
+    },
+    hero: {
+      phones: [
+        '/templates/volunteer-application-form-template',
+        '/templates/charitable-program-evaluation-survey-template',
+      ],
+    },
+  },
+  '/solutions/forms-for-schools': {
+    kicker: 'בתי ספר',
+    headline: 'רישום תלמידים, אישורי הורים ודיווחי היעדרות',
+    visual: {
+      phones: [
+        '/templates/parent-teacher-conference-request-form-template',
+        '/templates/child-pickup-authorization-form-template',
+      ],
+    },
+    hero: {
+      phones: [
+        '/templates/parent-teacher-conference-request-form-template',
+        '/templates/child-pickup-authorization-form-template',
+      ],
+    },
+  },
+  '/solutions/lead-generation-forms': {
+    kicker: 'לידים ופניות',
+    headline: 'איסוף לידים והכנה לשיחת המשך',
+    visual: { phone: '/templates/sales-lead-capture-form-template' },
+  },
+  '/solutions/online-survey-builder': {
+    kicker: 'סקרים ושאלונים',
+    headline: 'מערכת ליצירת סקרים אונליין',
+    visual: {
+      phones: [
+        '/templates/employee-feedback-and-satisfaction-survey-template',
+        '/templates/course-evaluation-survey-template',
+        '/templates/patient-satisfaction-survey-template',
+      ],
+    },
+    hero: {
+      phones: [
+        '/templates/employee-feedback-and-satisfaction-survey-template',
+        '/templates/course-evaluation-survey-template',
+        '/templates/patient-satisfaction-survey-template',
+      ],
+    },
+  },
+  '/solutions/real-estate-forms': {
+    kicker: 'נדל״ן ותיווך',
+    headline: 'מהפנייה לנכס ועד פרוטוקול המסירה',
+    visual: {
+      phones: [
+        '/templates/rental-agreement-form-template',
+        '/templates/rental-enquiry-application-form-template',
+        '/templates/rental-property-condition-inspection-form-template',
+      ],
+    },
+    hero: {
+      phones: [
+        '/templates/rental-agreement-form-template',
+        '/templates/rental-enquiry-application-form-template',
+        '/templates/rental-property-condition-inspection-form-template',
+      ],
+    },
+  },
+}

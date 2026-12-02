@@ -1,0 +1,30 @@
+{
+  "facts": {
+    "name": "נספח או תוספת להסכם",
+    "government": false,
+    "withShot": true,
+    "form": {
+      "title": "נספח להסכם",
+      "formTitle": "נספח להסכם",
+      "labels": [
+        "שם ההסכם המקורי או הנושא שלו",
+        "תאריך ההסכם המקורי",
+        "מספר הנספח",
+        "שם מלא או שם החברה"
+      ],
+      "titleBelowField": false,
+      "introShare": 0.55,
+      "fieldCount": 2,
+      "multiPage": true
+    }
+  },
+  "drawn": {
+    "kicker": "תבנית טופס",
+    "headline": "נספח או תוספת להסכם"
+  },
+  "lines": {
+    "headline": [
+      "נספח או תוספת להסכם"
+    ]
+  }
+}

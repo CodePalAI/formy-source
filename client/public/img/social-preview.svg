@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Formy social-preview card. 1200x630 (Open Graph + Twitter summary_large_image
+  + Facebook feed link preview). Hebrew-first, RTL composition. Brand palette
+  lifted from client/css/tokens.css (brand-500..950 + accent cyan 300..600).
+
+  Layout: glassmorphic product mock (a form being signed) anchored left, and the
+  RTL value-prop stack (wordmark, eyebrow, headline, sub, feature pills) anchored
+  right, above a shared footer row. Rendered to JPG via rsvg-convert + ImageMagick
+  at 2x then downscaled for crisp text; the source SVG is committed so the card
+  can be re-generated when copy or branding shifts.
+
+  NOTE: librsvg resolves fonts through fontconfig, so Rubik (brand) + Heebo
+  (fallback) must be discoverable. They live in client/public/fonts/{rubik,heebo};
+  point FONTCONFIG_FILE at a conf that includes that dir before rendering. If
+  neither is available the SVG falls back to Arial Hebrew — legible but off-brand.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <!-- Deep indigo → vivid brand blue, diagonal for a directional light -->
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#152a63"/>
+      <stop offset="52%" stop-color="#1c46bc"/>
+      <stop offset="100%" stop-color="#2f68ee"/>
+    </linearGradient>
+    <!-- White light source near the top-right wordmark -->
+    <radialGradient id="halo" cx="86%" cy="6%" r="58%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.20"/>
+      <stop offset="55%" stop-color="#ffffff" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <!-- Cyan accent glow behind the product mock (bottom-left) for vibrancy -->
+    <radialGradient id="glowCyan" cx="15%" cy="88%" r="55%">
+      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.26"/>
+      <stop offset="60%" stop-color="#22d3ee" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#22d3ee" stop-opacity="0"/>
+    </radialGradient>
+    <!-- Edge vignette to keep corners legible under feed UI overlays -->
+    <radialGradient id="vignette" cx="50%" cy="46%" r="75%">
+      <stop offset="60%" stop-color="#0a1640" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#0a1640" stop-opacity="0.28"/>
+    </radialGradient>
+    <linearGradient id="btnCyan" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#34e0f2"/>
+      <stop offset="100%" stop-color="#0891b2"/>
+    </linearGradient>
+    <pattern id="grid" x="0" y="0" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#ffffff" stroke-opacity="0.05" stroke-width="1"/>
+    </pattern>
+    <filter id="cardShadow" x="-40%" y="-40%" width="180%" height="200%">
+      <feDropShadow dx="0" dy="26" stdDeviation="30" flood-color="#081231" flood-opacity="0.50"/>
+    </filter>
+    <filter id="btnGlow" x="-60%" y="-80%" width="220%" height="300%">
+      <feDropShadow dx="0" dy="8" stdDeviation="16" flood-color="#0aa9cc" flood-opacity="0.55"/>
+    </filter>
+    <filter id="badgeShadow" x="-80%" y="-80%" width="260%" height="260%">
+      <feDropShadow dx="0" dy="4" stdDeviation="7" flood-color="#043225" flood-opacity="0.55"/>
+    </filter>
+    <!-- Asterisk logo glyph (matches /img/logo-96.png), vector-redrawn so the
+         card is self-contained. Reused for the wordmark lockup + a faint,
+         oversized brand watermark behind the headline. -->
+    <path id="ast" d="M60 0 C68 0 75 6 76 14 L78 42 L100 26 C107 21 117 23 121 30 C125 38 123 47 116 51 L94 64 L116 77 C123 82 125 91 121 98 C117 105 107 107 100 102 L78 86 L76 114 C75 122 68 128 60 128 C52 128 45 122 44 114 L42 86 L20 102 C13 107 3 105 -1 98 C-5 91 -3 82 4 77 L26 64 L4 51 C-3 47 -5 38 -1 30 C3 23 13 21 20 26 L42 42 L44 14 C45 6 52 0 60 0 Z"/>
+  </defs>
+
+  <!-- Background stack: brand gradient + cyan glow + top halo + grid + vignette -->
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#glowCyan)"/>
+  <rect width="1200" height="630" fill="url(#halo)"/>
+  <rect width="1200" height="630" fill="url(#grid)"/>
+  <rect width="1200" height="630" fill="url(#vignette)"/>
+
+  <!-- Oversized brand asterisk watermark behind the headline (right side) -->
+  <use href="#ast" transform="translate(706,150) scale(3.35)" fill="#ffffff" opacity="0.05"/>
+
+  <!-- ── Product mock: a Hebrew form being signed (anchored left) ───────── -->
+  <!-- Ghost card behind to imply ready-made templates -->
+  <rect x="48" y="152" width="380" height="378" rx="26" fill="#ffffff" fill-opacity="0.05" stroke="#ffffff" stroke-opacity="0.08" stroke-width="1"/>
+  <!-- Main glass card -->
+  <rect x="64" y="132" width="380" height="392" rx="26" fill="#ffffff" fill-opacity="0.10" stroke="#ffffff" stroke-opacity="0.22" stroke-width="1.2" filter="url(#cardShadow)"/>
+  <!-- Window dots (one cyan for brand) -->
+  <circle cx="100" cy="168" r="6" fill="#22d3ee"/>
+  <circle cx="122" cy="168" r="6" fill="#ffffff" fill-opacity="0.32"/>
+  <circle cx="144" cy="168" r="6" fill="#ffffff" fill-opacity="0.22"/>
+  <!-- Card title -->
+  <text x="418" y="201" font-family="Rubik, Heebo, 'Arial Hebrew', Arial, sans-serif"
+        font-size="23" font-weight="700" fill="#ffffff" direction="rtl" text-anchor="start" xml:lang="he">טופס יצירת קשר</text>
+  <line x1="90" y1="220" x2="418" y2="220" stroke="#ffffff" stroke-opacity="0.14" stroke-width="1"/>
+  <!-- Text field -->
+  <text x="418" y="258" font-family="Rubik, Heebo, 'Arial Hebrew', Arial, sans-serif"
+        font-size="16" font-weight="500" fill="#afd4ff" direction="rtl" text-anchor="start" xml:lang="he">שם מלא</text>
+  <rect x="90" y="270" width="328" height="40" rx="11" fill="#ffffff" fill-opacity="0.10" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1"/>
+  <rect x="300" y="286" width="104" height="8" rx="4" fill="#ffffff" fill-opacity="0.24"/>
+  <!-- Signature field (the hero) -->
+  <text x="418" y="350" font-family="Rubik, Heebo, 'Arial Hebrew', Arial, sans-serif"
+        font-size="16" font-weight="500" fill="#afd4ff" direction="rtl" text-anchor="start" xml:lang="he">חתימה דיגיטלית</text>
+  <rect x="90" y="362" width="328" height="76" rx="13" fill="#22d3ee" fill-opacity="0.09" stroke="#22d3ee" stroke-opacity="0.38" stroke-width="1.2"/>
+  <path d="M 132 404 C 156 372 178 436 206 400 C 228 372 250 372 272 402 C 292 428 320 430 348 396 C 360 382 372 392 384 402"
+        fill="none" stroke="#7ef0ff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Signed/verified badge on the signature corner -->
+  <g filter="url(#badgeShadow)">
+    <circle cx="98" cy="362" r="21" fill="#34d399"/>
+    <path d="M89 363 l6 7 l13 -15" fill="none" stroke="#ffffff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <!-- Submit button -->
+  <rect x="90" y="452" width="328" height="46" rx="13" fill="url(#btnCyan)" filter="url(#btnGlow)"/>
+  <text x="254" y="481" font-family="Rubik, Heebo, 'Arial Hebrew', Arial, sans-serif"
+        font-size="20" font-weight="700" fill="#062a37" text-anchor="middle" direction="rtl" xml:lang="he">שליחה</text>
+
+  <!-- ── Brand lockup: asterisk + Formy wordmark (top-right) ────────────── -->
+  <use href="#ast" transform="translate(912,72) scale(0.42)" fill="#ffffff"/>
+  <text x="980" y="118" font-family="Rubik, Heebo, 'Helvetica Neue', Arial, sans-serif"
+        font-size="46" font-weight="700" fill="#ffffff" letter-spacing="-1">Formy</text>
+
+  <!-- Eyebrow pill -->
+  <rect x="828" y="150" width="300" height="44" rx="22" fill="#ffffff" fill-opacity="0.10" stroke="#ffffff" stroke-opacity="0.18" stroke-width="1"/>
+  <text x="978" y="179" font-family="Rubik, Heebo, 'Arial Hebrew', Arial, sans-serif"
+        font-size="21" font-weight="600" fill="#ecf5ff" text-anchor="middle" direction="rtl" xml:lang="he">מערכת הטפסים הישראלית</text>
+
+  <!-- Headline (two lines; second line accent-tinted key word) -->
+  <text x="1128" y="292" font-family="Rubik, Heebo, 'Arial Hebrew', Arial, sans-serif"
+        font-size="74" font-weight="800" fill="#ffffff" direction="rtl" text-anchor="start" xml:lang="he">טפסים דיגיטליים</text>
+  <text x="1128" y="370" font-family="Rubik, Heebo, 'Arial Hebrew', Arial, sans-serif"
+        font-size="74" font-weight="800" direction="rtl" text-anchor="start" xml:space="preserve" xml:lang="he"><tspan fill="#ffffff">בעברית </tspan><tspan fill="#7ef0ff">מלאה</tspan></text>
+
+  <!-- Sub-headline -->
+  <text x="1128" y="432" font-family="Rubik, Heebo, 'Arial Hebrew', Arial, sans-serif"
+        font-size="30" font-weight="500" fill="#d6eaff" direction="rtl" text-anchor="start" xml:lang="he">בנייה ללא קוד · חתימה דיגיטלית · אוטומציות</text>
+
+  <!-- Feature pills (right-aligned row) -->
+  <rect x="947" y="470" width="181" height="46" rx="23" fill="#ffffff" fill-opacity="0.10" stroke="#ffffff" stroke-opacity="0.18" stroke-width="1"/>
+  <text x="1037" y="500" font-family="Rubik, Heebo, 'Arial Hebrew', Arial, sans-serif" font-size="20" font-weight="600" fill="#ecf5ff" text-anchor="middle" direction="rtl" xml:lang="he">תבניות מוכנות</text>
+  <rect x="761" y="470" width="170" height="46" rx="23" fill="#ffffff" fill-opacity="0.10" stroke="#ffffff" stroke-opacity="0.18" stroke-width="1"/>
+  <text x="846" y="500" font-family="Rubik, Heebo, 'Arial Hebrew', Arial, sans-serif" font-size="20" font-weight="600" fill="#ecf5ff" text-anchor="middle" direction="rtl" xml:lang="he">שליחה לחתימה</text>
+  <rect x="585" y="470" width="160" height="46" rx="23" fill="#ffffff" fill-opacity="0.10" stroke="#ffffff" stroke-opacity="0.18" stroke-width="1"/>
+  <text x="665" y="500" font-family="Rubik, Heebo, 'Arial Hebrew', Arial, sans-serif" font-size="20" font-weight="600" fill="#ecf5ff" text-anchor="middle" direction="rtl" xml:lang="he">חינם להתחלה</text>
+
+  <!-- Footer: hairline + LTR URL (left) + RTL tag (right) -->
+  <line x1="72" y1="556" x2="1128" y2="556" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1"/>
+  <text x="72" y="597" font-family="Rubik, Heebo, 'Helvetica Neue', Arial, sans-serif"
+        font-size="27" font-weight="700" fill="#ffffff" letter-spacing="0.3">formy.co.il</text>
+  <text x="1128" y="596" font-family="Rubik, Heebo, 'Arial Hebrew', Arial, sans-serif"
+        font-size="22" font-weight="500" fill="#d6eaff" direction="rtl" text-anchor="start" xml:lang="he">התחילו בחינם — ללא כרטיס אשראי</text>
+</svg>

@@ -1,0 +1,97 @@
+{
+  "schema": 1,
+  "slug": "employee-equipment-handover-form-template",
+  "version": "35b597a1",
+  "recordedAt": "2026-10-19T19:30:03.189Z",
+  "uploadDate": "2026-10-16",
+  "title": "טופס מסירת ציוד לעובד: מתעדים מסירה, חתימה והחזרה",
+  "description": "תבנית לטופס מסירת ציוד לעובד והחזרתו: מספר הנכס, האביזרים, מצב הפריט, צפי החזרה ומה הוחזר בפועל. העובד/ת מאשר/ת וחותם/ת באצבע בנייד, וכל רשומה נשמרת אצלכם וזמינה כקובץ PDF.",
+  "duration": 48.4,
+  "width": 1280,
+  "height": 720,
+  "media": {
+    "video": "employee-equipment-handover-form-template.35b597a1.mp4",
+    "poster": {
+      "jpg": "employee-equipment-handover-form-template.35b597a1.jpg",
+      "webp": "employee-equipment-handover-form-template.35b597a1.webp",
+      "avif": "employee-equipment-handover-form-template.35b597a1.avif"
+    },
+    "captions": "employee-equipment-handover-form-template.35b597a1.he.vtt",
+    "bytes": {
+      "video": 4342969,
+      "jpg": 71721,
+      "webp": 30986,
+      "avif": 21076,
+      "captions": 915
+    }
+  },
+  "portrait": null,
+  "chapters": [
+    {
+      "start": 0,
+      "title": "מה זה טופס מסירת ציוד"
+    },
+    {
+      "start": 17.03,
+      "title": "מסירה מהנייד"
+    },
+    {
+      "start": 33.77,
+      "title": "מה מקבלים"
+    }
+  ],
+  "cues": [
+    {
+      "start": 1.67,
+      "end": 5.93,
+      "text": "טופס מסירת ציוד מתעד מה נמסר לעובד, וגם את ההחזרה."
+    },
+    {
+      "start": 6.43,
+      "end": 11.97,
+      "text": "בפנים: מספר הנכס, האביזרים שנמסרו, ומצב הפריט,"
+    },
+    {
+      "start": 12.47,
+      "end": 16.7,
+      "text": "וגם צפי ההחזרה, ובנפרד, מה הוחזר בפועל."
+    },
+    {
+      "start": 17.5,
+      "end": 21.1,
+      "text": "מוסרים מחשב, ורושמים את האביזרים."
+    },
+    {
+      "start": 21.6,
+      "end": 25.5,
+      "text": "מסמנים את מצב המחשב, כולל שריטה שכבר קיימת."
+    },
+    {
+      "start": 26,
+      "end": 31.27,
+      "text": "העובדת מאשרת את מה שנרשם, חותמת באצבע על המסך, ושומרת את הרשומה."
+    },
+    {
+      "start": 34.23,
+      "end": 38.77,
+      "text": "אצלכם, מסירה והחזרה הן שתי רשומות, עם אותה אסמכתה,"
+    },
+    {
+      "start": 39.93,
+      "end": 43.33,
+      "text": "וכל רשומה אפשר להוריד כ-PDF חתום."
+    }
+  ],
+  "placement": "after-preview",
+  "youtubeId": "BROOltfbGlY",
+  "placements": [
+    {
+      "where": "/templates/employee-equipment-handover-form-template (own page, TemplateVideo, placement after-preview)",
+      "status": "added",
+      "format": "16:9",
+      "owner": "worker (client/data/templates/videos/employee-equipment-handover-form-template.json) + central TemplateVideo",
+      "reason": "Primary and only home (VOLUME MODE: no placements beyond the template page): right after the live preview, where an IT or HR manager checking this form sees a laptop handover recorded on the phone at the counter, the employee's finger signature, the handover and return as two records with the same reference, and the signed PDF."
+    }
+  ],
+  "screenOnly": true
+}

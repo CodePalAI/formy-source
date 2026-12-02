@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/help/add-conditional-logic",
+  "inputs": {
+    "content": "183147bb561b",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/help/add-conditional-logic.0a4bcf7f7b5c.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 56054,
+    "sourceType": "composite",
+    "alt": "איך מוסיפים לוגיקה מותנית לטופס. מאמר במרכז העזרה של Formy, עם צילום מסך של כלל בטופס שמציג את השדה מספר הזמנה ומחייב אותו כשסוג הפנייה הוא תלונה."
+  },
+  "figures": []
+}

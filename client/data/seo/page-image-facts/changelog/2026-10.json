@@ -1,0 +1,31 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/changelog/2026-10",
+    "cover": false,
+    "entry": {
+      "kicker": "מה חדש ב-Formy",
+      "headline": "העדכונים באוקטובר 2026",
+      "visual": {
+        "shot": "/img/product/ai-assistants-consent-choice-he.jpg",
+        "alt": "השאלה \"מה עוזר AI לדוגמה יוכל לראות\", כשנבחר \"את הטפסים בלבד\", בלי התגובות שהתקבלו",
+        "crop": [
+          446,
+          330,
+          420,
+          230
+        ]
+      }
+    },
+    "names": []
+  },
+  "drawn": {
+    "kicker": "מה חדש ב-Formy",
+    "headline": "העדכונים באוקטובר 2026"
+  },
+  "lines": {
+    "headline": [
+      "העדכונים באוקטובר 2026"
+    ]
+  }
+}

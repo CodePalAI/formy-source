@@ -1,0 +1,35 @@
+{
+  "facts": {
+    "name": "תבנית לטופס בקשת הסכם סודיות (NDA)",
+    "government": false,
+    "withShot": true,
+    "form": {
+      "title": "טופס בקשת הסכם סודיות (NDA)",
+      "formTitle": "טופס בקשת הסכם סודיות (NDA)",
+      "labels": [
+        "שם מלא",
+        "אימייל",
+        "מספר טלפון",
+        "שם החברה / הארגון",
+        "תפקיד",
+        "מטרת ההסכם",
+        "תאריך תחילה מבוקש",
+        "תאריך סיום / תוקף מבוקש"
+      ],
+      "titleBelowField": false,
+      "introShare": 0.08,
+      "fieldCount": 6,
+      "multiPage": false
+    }
+  },
+  "drawn": {
+    "kicker": "תבנית טופס",
+    "headline": "טופס בקשת הסכם סודיות (NDA)"
+  },
+  "lines": {
+    "headline": [
+      "טופס בקשת",
+      "הסכם סודיות (NDA)"
+    ]
+  }
+}

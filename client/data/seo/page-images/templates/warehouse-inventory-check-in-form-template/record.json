@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "path": "/templates/warehouse-inventory-check-in-form-template",
+  "inputs": {
+    "content": "f46b8da649de",
+    "page": "8d60412d7fe8",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/templates/warehouse-inventory-check-in-form-template.690f19d30018.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 58306,
+    "sourceType": "composite",
+    "alt": "טופס קליטת מלאי במחסן. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון."
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "טופס קליטת מלאי, עם השדות סריקת ברקוד המוצר, שם המוצר, כמות שהתקבלה, מצב הפריט ועוד",
+      "caption": "כך נראה \"טופס קליטת מלאי\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/warehouse-inventory-check-in-form-template-phone-390.4d25329a3e42.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 12507
+        },
+        {
+          "src": "/img/figures/templates/warehouse-inventory-check-in-form-template-phone-390.313956d7e4f0.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 18170
+        },
+        {
+          "src": "/img/figures/templates/warehouse-inventory-check-in-form-template-phone-780.0d3724d8cdd7.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 20183
+        },
+        {
+          "src": "/img/figures/templates/warehouse-inventory-check-in-form-template-phone-780.ecd05441edb5.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 37776
+        }
+      ]
+    }
+  ]
+}
