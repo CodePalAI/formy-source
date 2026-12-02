@@ -1,0 +1,510 @@
+{
+    "templates": [
+        {
+            "id": 7,
+            "slug": "committee-election-protocol-form-template",
+            "columns": {
+                "short_description": "Document the election of a new house committee (ועד בית): attendance, quorum, candidates, vote results and the elected members in one signed Hebrew record that the bank and authorities accept.",
+                "description": "<h1>House Committee Election Protocol</h1><p>This house-committee election protocol template helps apartment owners, outgoing committees and property managers document the election of a new ועד בית (the legal building representation) in a clear, defensible way. Instead of a hurried note, you capture the building address, attendance and quorum, the candidates, the exact vote results and the elected members in a single structured, signed record.</p><h2>Why and When to Use this Form</h2><p>Use it at the annual general meeting or an extraordinary meeting whenever owners elect, replace or complete the membership of the committee. A precise signed protocol is the document the bank requires to change the account signatories, and the proof of authority the committee needs to sign contracts and act before the authorities.</p><h2>Target Audience and Benefits</h2><p>The template is built for apartment owners, house committees, building managers and property-management companies. It prevents disputes, records the exact vote count for every candidate, and keeps a searchable archive of every committee election in the building.</p><h2>Why Formy is the Best Tool for This</h2><p>Formy lets you duplicate this template in seconds, adapt the fields to your building, collect digital signatures from the meeting chair and the elected members, and export each protocol to PDF for the bank, the management company and every owner.</p>",
+                "questions": [
+                    {
+                        "answer": "פרוטוקול בחירת ועד בית צריך לכלול את כתובת הבניין ומספר הדירות, מועד ומקום האסיפה, סוג האסיפה, שם יושב ראש האסיפה ורושם הפרוטוקול, מספר בעלי הדירות הנוכחים והאם נכח קוורום, שמות המועמדים, שיטת ההצבעה, תוצאות ההצבעה המדויקות, שמות חברי הוועד הנבחרים עם מספרי תעודת זהות ומספר דירה, מי מונה לגזבר, תקופת הכהונה וחתימות. תיעוד מדויק נדרש כדי שהבנק והרשויות יכירו בוועד החדש.",
+                        "question": "מה חייב להופיע בפרוטוקול בחירת ועד בית?"
+                    },
+                    {
+                        "answer": "לפי התקנון המצוי, ועד הבית נבחר באסיפה הכללית ויכולים לכהן בו עד חמישה חברים. לרוב נבחרים בעלי דירות בבניין, ובהתאם לתקנון הבית. שוכר בדרך כלל אינו נבחר בעצמו אך יכול להצביע מכוח ייפוי כוח מבעל הדירה. אם יש יותר מחבר אחד, אחד מהם נבחר לגזבר. כדאי לוודא מול חברת הניהול או עורך דין מה קובע התקנון החל על הבניין שלכם.",
+                        "question": "מי יכול להיבחר לוועד הבית?"
+                    },
+                    {
+                        "answer": "כן. לפי התקנון המצוי ההצבעה באסיפה נעשית בדרך כלל בהרמת יד (גלויה), אך די בדרישה של בעל דירה אחד כדי שתתקיים הצבעה חשאית בפתקים. אם הוגשה דרישה כזו והתעלמו ממנה, הבחירות עלולות להיפסל. בהצבעה חשאית נהוג למנות ועדת קלפי של שניים-שלושה דיירים ניטרליים שיספרו את הקולות ויכריזו על התוצאות.",
+                        "question": "האם אפשר לדרוש הצבעה חשאית בבחירת ועד בית?"
+                    },
+                    {
+                        "answer": "כדי להחליף את מורשי החתימה בחשבון ועד הבית, הבנק דורש בדרך כלל פרוטוקול אסיפה מקורי וחתום שבו מצוינים בבירור חברי הוועד הנבחרים ומספרי תעודת הזהות שלהם, לעיתים גם רשימת נוכחות חתומה ועותק מהזימון לאסיפה. לכן חשוב לרשום בפרוטוקול את מספרי תעודת הזהות של הנבחרים ולהחתים את יושב ראש האסיפה ורושם הפרוטוקול.",
+                        "question": "מה הבנק דורש כדי להחליף מורשי חתימה אחרי בחירת ועד?"
+                    },
+                    {
+                        "answer": "לפי התקנון המצוי, בעלי הדירות מקיימים אסיפה כללית רגילה אחת לשנה, ובה בוחרים את ועד הבית. תקופת הכהונה היא עד לבחירת הוועד הבא באסיפה הרגילה הבאה. אפשר להחליף את הוועד או להשלים את הרכבו גם באסיפה כללית שלא מן המניין, ואם מספר החברים ירד מתחת לקבוע בתקנון יש לקיים אסיפה כזו בתוך עשרה ימים.",
+                        "question": "כל כמה זמן בוחרים ועד בית חדש?"
+                    },
+                    {
+                        "answer": "כן. אפשר להוסיף שדה חתימה דיגיטלית כדי שיושב ראש האסיפה, רושם הפרוטוקול וחברי הוועד הנבחרים יאשרו את הפרוטוקול ישירות מהנייד, בלי להדפיס ובלי להחתים על נייר. החתימה נשמרת יחד עם שאר הפרוטוקול, ואפשר לייצא את המסמך ל-PDF ולשלוח אותו לכל בעלי הדירות, לחברת הניהול ולבנק.",
+                        "question": "אפשר לחתום דיגיטלית על פרוטוקול בחירת ועד בית?"
+                    }
+                ],
+                "structure": {
+                    "color": "#2C6E49",
+                    "title": "House Committee Election Protocol",
+                    "layout_rtl": false,
+                    "properties": [
+                        {
+                            "id": "c3f2e4d6-0001-4a10-9b21-300000000001",
+                            "name": "Title",
+                            "type": "nf-text",
+                            "align": "left",
+                            "content": "<h1>House Committee Election Protocol</h1>"
+                        },
+                        {
+                            "id": "c3f2e4d6-0002-4a10-9b21-300000000002",
+                            "help": null,
+                            "name": "Building Name or Address",
+                            "type": "text",
+                            "hidden": false,
+                            "required": true,
+                            "placeholder": "12 Herzl St, Tel Aviv"
+                        },
+                        {
+                            "id": "c3f2e4d6-0003-4a10-9b21-300000000003",
+                            "help": null,
+                            "name": "Number of Apartments in Building",
+                            "type": "number",
+                            "hidden": false,
+                            "required": false,
+                            "placeholder": "12"
+                        },
+                        {
+                            "id": "c3f2e4d6-0004-4a10-9b21-300000000004",
+                            "help": null,
+                            "name": "Meeting Date",
+                            "type": "date",
+                            "hidden": false,
+                            "required": true,
+                            "placeholder": null
+                        },
+                        {
+                            "id": "c3f2e4d6-0005-4a10-9b21-300000000005",
+                            "help": null,
+                            "name": "Meeting Start Time",
+                            "type": "text",
+                            "hidden": false,
+                            "required": false,
+                            "placeholder": "19:00"
+                        },
+                        {
+                            "id": "c3f2e4d6-0006-4a10-9b21-300000000006",
+                            "help": null,
+                            "name": "Meeting Location",
+                            "type": "text",
+                            "hidden": false,
+                            "required": false,
+                            "placeholder": "Building lobby"
+                        },
+                        {
+                            "id": "c3f2e4d6-0007-4a10-9b21-300000000007",
+                            "help": "Choose whether this is an annual, extraordinary, or first (new building) election meeting.",
+                            "name": "Meeting Type",
+                            "type": "select",
+                            "hidden": false,
+                            "select": {
+                                "options": [
+                                    {
+                                        "name": "Annual general meeting",
+                                        "value": "annual"
+                                    },
+                                    {
+                                        "name": "Extraordinary meeting",
+                                        "value": "extraordinary"
+                                    },
+                                    {
+                                        "name": "First election (new building)",
+                                        "value": "first"
+                                    }
+                                ]
+                            },
+                            "required": false,
+                            "placeholder": null
+                        },
+                        {
+                            "id": "c3f2e4d6-0008-4a10-9b21-300000000008",
+                            "help": null,
+                            "name": "Meeting Chairperson",
+                            "type": "text",
+                            "hidden": false,
+                            "required": true,
+                            "placeholder": "Full name"
+                        },
+                        {
+                            "id": "c3f2e4d6-0009-4a10-9b21-300000000009",
+                            "help": null,
+                            "name": "Minutes Recorder",
+                            "type": "text",
+                            "hidden": false,
+                            "required": true,
+                            "placeholder": "Full name"
+                        },
+                        {
+                            "id": "c3f2e4d6-0010-4a10-9b21-300000000010",
+                            "help": "How many apartment owners (or proxy holders) were present?",
+                            "name": "Apartment Owners Present",
+                            "type": "number",
+                            "hidden": false,
+                            "required": false,
+                            "placeholder": "18"
+                        },
+                        {
+                            "id": "c3f2e4d6-0011-4a10-9b21-300000000011",
+                            "help": "Was a legal majority (quorum) present, or did the meeting proceed as an adjourned meeting after 30 minutes?",
+                            "name": "Quorum",
+                            "type": "select",
+                            "hidden": false,
+                            "select": {
+                                "options": [
+                                    {
+                                        "name": "Yes - a legal majority was present",
+                                        "value": "quorum"
+                                    },
+                                    {
+                                        "name": "No - adjourned meeting after 30 minutes",
+                                        "value": "adjourned"
+                                    }
+                                ]
+                            },
+                            "required": false,
+                            "placeholder": null
+                        },
+                        {
+                            "id": "c3f2e4d6-0012-4a10-9b21-300000000012",
+                            "help": "Open vote (show of hands) unless one owner demanded a secret ballot.",
+                            "name": "Voting Method",
+                            "type": "select",
+                            "hidden": false,
+                            "select": {
+                                "options": [
+                                    {
+                                        "name": "Open (show of hands)",
+                                        "value": "open"
+                                    },
+                                    {
+                                        "name": "Secret ballot",
+                                        "value": "secret"
+                                    }
+                                ]
+                            },
+                            "required": false,
+                            "placeholder": null
+                        },
+                        {
+                            "id": "c3f2e4d6-0013-4a10-9b21-300000000013",
+                            "help": "List the candidates who put themselves forward.",
+                            "name": "Candidates",
+                            "type": "text",
+                            "hidden": false,
+                            "required": false,
+                            "multi_lines": true,
+                            "placeholder": "Name and apartment number, one per line"
+                        },
+                        {
+                            "id": "c3f2e4d6-0014-4a10-9b21-300000000014",
+                            "help": "Record the exact number of votes each candidate received.",
+                            "name": "Voting Results",
+                            "type": "text",
+                            "hidden": false,
+                            "required": true,
+                            "multi_lines": true,
+                            "placeholder": "e.g. Yossi Cohen (apt 5) - 15 votes"
+                        },
+                        {
+                            "id": "c3f2e4d6-0015-4a10-9b21-300000000015",
+                            "help": "Full name, ID number and apartment of each elected member - the bank needs the ID numbers.",
+                            "name": "Elected Committee Members",
+                            "type": "text",
+                            "hidden": false,
+                            "required": true,
+                            "multi_lines": true,
+                            "placeholder": "Full name, ID number, apartment"
+                        },
+                        {
+                            "id": "c3f2e4d6-0016-4a10-9b21-300000000016",
+                            "help": null,
+                            "name": "Elected Treasurer",
+                            "type": "text",
+                            "hidden": false,
+                            "required": false,
+                            "placeholder": "Full name"
+                        },
+                        {
+                            "id": "c3f2e4d6-0017-4a10-9b21-300000000017",
+                            "help": "How long will the committee serve?",
+                            "name": "Term of Office",
+                            "type": "select",
+                            "hidden": false,
+                            "select": {
+                                "options": [
+                                    {
+                                        "name": "One year",
+                                        "value": "one_year"
+                                    },
+                                    {
+                                        "name": "Two years",
+                                        "value": "two_years"
+                                    },
+                                    {
+                                        "name": "Until the next annual meeting",
+                                        "value": "until_next"
+                                    },
+                                    {
+                                        "name": "Other",
+                                        "value": "other"
+                                    }
+                                ]
+                            },
+                            "required": false,
+                            "placeholder": null
+                        },
+                        {
+                            "id": "c3f2e4d6-0018-4a10-9b21-300000000018",
+                            "help": null,
+                            "name": "Additional Decisions and Notes",
+                            "type": "text",
+                            "hidden": false,
+                            "required": false,
+                            "multi_lines": true,
+                            "placeholder": "Optional - handover, signatory changes, other decisions"
+                        },
+                        {
+                            "id": "c3f2e4d6-0019-4a10-9b21-300000000019",
+                            "name": "Signature",
+                            "type": "signature"
+                        }
+                    ]
+                }
+            },
+            "expected_before": {
+                "short_description": "f9abacf188e590146551e5e87619d8ed9577e38d5e0c056f8fbc97378cfa0bc8",
+                "description": "08b8307e5cd4d00193ed289ca087adc0aa1521efc9eb740ab6accb786f3ce65b",
+                "questions": "bfe7fd1a3aa803256761b7b4b62760a508f7d765d3b1a0e809719a84196ae0e9",
+                "structure": "76e0f9e5bda4f5efebb69a4f318152f63dc8a80491910449016601f3f11797ef"
+            }
+        },
+        {
+            "id": 37,
+            "slug": "residents-meeting-protocol-form-template",
+            "columns": {
+                "short_description": "Document building committee meetings end to end: attendance, agenda, discussion, decisions, votes and action items in one organized Hebrew form.",
+                "description": "<h1>Residents Meeting Protocol Form</h1><p>This Residents Meeting Protocol template helps house committees (ועד בית) and property managers record every decision made at a residents meeting in a clear, defensible way. Instead of relying on memory or scattered WhatsApp messages, you capture attendance, the agenda, the discussion, the decisions and the vote in a single structured record.</p><h2>Why and When to Use this Form</h2><p>Use it whenever the building holds a meeting about a renovation, a budget, electing or replacing the committee, handling defects, or any issue that affects the residents. A written protocol turns a conversation into a binding, transparent decision and protects every resident, including those who did not attend.</p><h2>Target Audience and Benefits</h2><p>The template is built for house committees, building managers, property management companies, and neighborhood committees. It reduces disputes, keeps an orderly archive across meetings, and gives every decision a formal document you can share with residents or external parties.</p><h2>Why Formy is the Best Tool for This</h2><p>Formy lets you duplicate this template in seconds, adapt the fields and wording to your building, collect digital signatures on the protocol, and connect submissions to notifications or a shared archive so the record is preserved and easy to find.</p>",
+                "questions": [
+                    {
+                        "answer": "כדאי להשתמש בו בכל אסיפת ועד בית או אסיפת דיירים שבה מתקבלות החלטות: שיפוץ, תקציב, החלפת ועד, טיפול בליקויים, גינון, ניקיון, או כל נושא משותף. הפרוטוקול הופך את הדיון להחלטה מתועדת ומחייבת.",
+                        "question": "מתי כדאי להשתמש בטופס פרוטוקול אסיפת דיירים?"
+                    },
+                    {
+                        "answer": "פרוטוקול טוב כולל את כתובת הבניין, מועד ומקום האסיפה, רשימת הנוכחים, סדר היום, תמצית הדיון, ההחלטות שהתקבלו, תוצאות ההצבעה ורשימת משימות עם אחראים. כך כל דייר יודע מה הוחלט ומי אחראי לביצוע.",
+                        "question": "מה חשוב לכלול בפרוטוקול אסיפת דיירים?"
+                    },
+                    {
+                        "answer": "רוב הסכסוכים נובעים מזיכרון סלקטיבי או מפרשנות שונה של מה שנאמר. כשהכול מתועד בכתב, עם תאריך, נוכחים והצבעה, קשה לערער על ההחלטות. גם אם מתעוררת מחלוקת, יש מסמך שמחזיר את הדיון לעובדות.",
+                        "question": "איך פרוטוקול מסודר מונע סכסוכים בין דיירים?"
+                    },
+                    {
+                        "answer": "כן. אפשר להוסיף שדה חתימה דיגיטלית כדי שחברי הוועד או הדיירים יאשרו את הפרוטוקול, וכך לקבל אישור מסודר וניתן לאחזור בלי להחתים על נייר.",
+                        "question": "אפשר לחתום דיגיטלית על הפרוטוקול?"
+                    },
+                    {
+                        "answer": "התבנית מתאימה לוועדי בתים, מנהלי בניינים, חברות ניהול ואחזקה, ועדי שכונות וכל גוף שמנהל קבלת החלטות משותפת ורוצה לשמור תיעוד מסודר לאורך זמן.",
+                        "question": "למי התבנית הזו מתאימה?"
+                    },
+                    {
+                        "answer": "Formy מאפשרת לשכפל את התבנית תוך דקות, להתאים שדות וניסוח לבניין שלכם, לאסוף חתימות ולחבר את ההגשות להתראות או לארכיון משותף, כך שכל פרוטוקול נשמר במקום אחד וקל לאיתור.",
+                        "question": "למה כדאי לבנות את הפרוטוקול ב-Formy?"
+                    }
+                ],
+                "structure": {
+                    "color": "#2C6E49",
+                    "title": "Residents Meeting Protocol",
+                    "layout_rtl": false,
+                    "properties": [
+                        {
+                            "id": "a1f0c2d4-0001-4a10-9b21-100000000001",
+                            "name": "Title",
+                            "type": "nf-text",
+                            "align": "left",
+                            "content": "<h1>Residents Meeting Protocol</h1>"
+                        },
+                        {
+                            "id": "a1f0c2d4-0002-4a10-9b21-100000000002",
+                            "help": null,
+                            "name": "Building Address",
+                            "type": "text",
+                            "hidden": false,
+                            "required": true,
+                            "placeholder": "12 Herzl St, Tel Aviv"
+                        },
+                        {
+                            "id": "a1f0c2d4-0003-4a10-9b21-100000000003",
+                            "help": null,
+                            "name": "Meeting Date",
+                            "type": "date",
+                            "hidden": false,
+                            "required": true,
+                            "placeholder": null
+                        },
+                        {
+                            "id": "a1f0c2d4-0004-4a10-9b21-100000000004",
+                            "help": null,
+                            "name": "Meeting Time",
+                            "type": "text",
+                            "hidden": false,
+                            "required": false,
+                            "placeholder": "19:00"
+                        },
+                        {
+                            "id": "a1f0c2d4-0005-4a10-9b21-100000000005",
+                            "help": null,
+                            "name": "Meeting Location",
+                            "type": "text",
+                            "hidden": false,
+                            "required": false,
+                            "placeholder": "Building lobby"
+                        },
+                        {
+                            "id": "a1f0c2d4-0006-4a10-9b21-100000000006",
+                            "help": "Choose whether this is a regular, extraordinary, or annual general meeting.",
+                            "name": "Meeting Type",
+                            "type": "select",
+                            "hidden": false,
+                            "select": {
+                                "options": [
+                                    {
+                                        "name": "Regular meeting",
+                                        "value": "regular"
+                                    },
+                                    {
+                                        "name": "Extraordinary meeting",
+                                        "value": "extraordinary"
+                                    },
+                                    {
+                                        "name": "Annual general meeting",
+                                        "value": "annual"
+                                    }
+                                ]
+                            },
+                            "required": false,
+                            "placeholder": null
+                        },
+                        {
+                            "id": "a1f0c2d4-0007-4a10-9b21-100000000007",
+                            "help": "List the committee members present at the meeting.",
+                            "name": "Committee Members Present",
+                            "type": "text",
+                            "hidden": false,
+                            "required": false,
+                            "multi_lines": true,
+                            "placeholder": "One name per line"
+                        },
+                        {
+                            "id": "a1f0c2d4-0008-4a10-9b21-100000000008",
+                            "help": "List the residents who attended.",
+                            "name": "Residents Present",
+                            "type": "text",
+                            "hidden": false,
+                            "required": false,
+                            "multi_lines": true,
+                            "placeholder": "Name and apartment number"
+                        },
+                        {
+                            "id": "a1f0c2d4-0009-4a10-9b21-100000000009",
+                            "help": "How many apartments were represented at the meeting?",
+                            "name": "Apartments Represented",
+                            "type": "number",
+                            "hidden": false,
+                            "required": false,
+                            "placeholder": "8"
+                        },
+                        {
+                            "id": "a1f0c2d4-0010-4a10-9b21-100000000010",
+                            "help": "List the topics planned for discussion.",
+                            "name": "Agenda Items",
+                            "type": "text",
+                            "hidden": false,
+                            "required": true,
+                            "multi_lines": true,
+                            "placeholder": "One agenda item per line"
+                        },
+                        {
+                            "id": "a1f0c2d4-0011-4a10-9b21-100000000011",
+                            "help": null,
+                            "name": "Discussion Summary",
+                            "type": "text",
+                            "hidden": false,
+                            "required": false,
+                            "multi_lines": true,
+                            "placeholder": "Summarize the main points raised"
+                        },
+                        {
+                            "id": "a1f0c2d4-0012-4a10-9b21-100000000012",
+                            "help": "Record each decision clearly so it is binding and easy to reference.",
+                            "name": "Decisions Made",
+                            "type": "text",
+                            "hidden": false,
+                            "required": true,
+                            "multi_lines": true,
+                            "placeholder": "One decision per line"
+                        },
+                        {
+                            "id": "a1f0c2d4-0013-4a10-9b21-100000000013",
+                            "help": "Record for / against / abstained for key votes.",
+                            "name": "Voting Results",
+                            "type": "text",
+                            "hidden": false,
+                            "required": false,
+                            "multi_lines": true,
+                            "placeholder": "e.g. Renovation approved: 7 for, 1 against"
+                        },
+                        {
+                            "id": "a1f0c2d4-0014-4a10-9b21-100000000014",
+                            "help": "Record any budget or financial decisions, such as fees or expenses.",
+                            "name": "Budget and Financial Decisions",
+                            "type": "text",
+                            "hidden": false,
+                            "required": false,
+                            "multi_lines": true,
+                            "placeholder": "e.g. Monthly fee set at 150 NIS"
+                        },
+                        {
+                            "id": "a1f0c2d4-0015-4a10-9b21-100000000015",
+                            "help": "List tasks, who is responsible, and the target date.",
+                            "name": "Action Items and Responsibilities",
+                            "type": "text",
+                            "hidden": false,
+                            "required": false,
+                            "multi_lines": true,
+                            "placeholder": "Task — responsible person — due date"
+                        },
+                        {
+                            "id": "a1f0c2d4-0016-4a10-9b21-100000000016",
+                            "help": null,
+                            "name": "Next Meeting Date",
+                            "type": "date",
+                            "hidden": false,
+                            "required": false,
+                            "placeholder": null
+                        },
+                        {
+                            "id": "a1f0c2d4-0017-4a10-9b21-100000000017",
+                            "help": null,
+                            "name": "Recorded By",
+                            "type": "text",
+                            "hidden": false,
+                            "required": true,
+                            "placeholder": "Name of the person recording the protocol"
+                        }
+                    ],
+                    "description": "<p>Use this form to record the residents meeting from start to finish: who attended, what was discussed, what was decided, and who is responsible for each action item.</p>",
+                    "re_fillable": false,
+                    "use_captcha": false,
+                    "redirect_url": null,
+                    "submitted_text": "<p>The meeting protocol has been recorded. Share it with the residents so everyone has the same record of the decisions.</p>",
+                    "uppercase_labels": false,
+                    "submit_button_text": "Save Protocol",
+                    "re_fill_button_text": "Record Another Meeting"
+                }
+            },
+            "expected_before": {
+                "short_description": "7f8ec499f3a9d8f55968a34e979b2fc5797b96682ebce6cda7d65a629fcaa9f2",
+                "description": "dec019d484abddb7d67d1c5c0ce4fe4ea51acdf0e5ef9ca1ed2e5f603b3b2c9a",
+                "questions": "f9b63f3dd326f53433f385dfa405f323fee268ed379f2340ac4d2a9e904d6422",
+                "structure": "b2059779e5494589467482053be58461b26fbc1ad800198fa9dfdbb167841e43"
+            }
+        }
+    ]
+}

@@ -1,0 +1,89 @@
+{
+    "app": {
+        "name": "Formy"
+    },
+    "forms": {
+        "maintenance": {
+            "title": "Formy estase actualizando",
+            "description": "Isto leva uns minutos. Deixa esta páxina aberta: o formulario cargarase só en canto rematemos.",
+            "retry": "Tentar de novo",
+            "retrying": "Tentando de novo…",
+            "submit_paused": "Formy estase actualizando durante uns minutos. Todo o que enchiches segue aquí, así que poderás enviar o formulario de novo nun momento."
+        },
+        "buttons": {
+            "submit": "Enviar",
+            "next": "Seguinte",
+            "previous": "Anterior",
+            "re_fill": "Enviar outra resposta"
+        },
+        "powered_by": "Desenvolvido por",
+        "password_protected": "Este formulario está protexido por contrasinal.",
+        "invalid_password": "Contrasinal non válido.",
+        "password_required": "Requírese contrasinal.",
+        "create_form_free": "Crea o teu formulario de balde con Formy",
+        "submit": "Enviar",
+        "wrong_form_structure": "Algo está mal coa estrutura deste formulario. Se es o propietario do formulario, contacta connosco.",
+        "cannot_access_here": "Non se pode acceder a este contido aquí. Fai clic na ligazón de abaixo para acceder.",
+        "open_form": "Abrir formulario",
+        "restricted_to_workspace": "Restrinxido aos membros do Espazo de Traballo de Notion. Inicia sesión para acceder a este contido.",
+        "select": {
+            "search": "Buscar",
+            "searchOrTypeToCreateNew": "Busca ou escribe para crear novo",
+            "typeSomethingToAddAnOption": "Escribe algo para engadir unha opción",
+            "noOptionAvailable": "Non hai opcións dispoñibles",
+            "create": "Crear"
+        },
+        "fileInput": {
+            "chooseFiles": "Fai clic para escoller arquivo(s) ou arrastra aquí | Fai clic para escoller un arquivo ou arrastra aquí",
+            "sizeLimit": "Límite de tamaño: {count}MB por arquivo",
+            "uploadingFile": "Subindo o teu arquivo..."
+        },
+        "cameraUpload": {
+            "allowCameraPermission": "Permitir acceso á cámara",
+            "allowCameraPermissionDescription": "Necesitas permitir o acceso á cámara antes de poder tomar fotos. Vai á configuración do navegador para activar o permiso da cámara nesta páxina.",
+            "gotIt": "Entendido!",
+            "cameraDeviceError": "Erro do dispositivo de cámara",
+            "cameraDeviceErrorDescription": "Ocorreu un erro descoñecido ao tentar iniciar o dispositivo de webcam.",
+            "goBack": "Volver"
+        },
+        "signatureInput": {
+            "uploadFileInstead": "Subir arquivo no seu lugar",
+            "clear": "Limpar"
+        },
+        "barcodeInput": {
+            "clickToOpenCamera": "Fai clic para abrir a cámara"
+        },
+        "payment": {
+            "amount_to_pay": "Cantidade a pagar",
+            "success": "Pago realizado con éxito",
+            "name_on_card": "Nome na tarxeta",
+            "billing_email": "Enderezo de correo electrónico de facturación",
+            "payment_disclaimer": "Cobrarase na túa tarxeta de crédito ao premer neste botón. Os pagos procésanse de forma segura a través de Stripe.",
+            "errors": {
+                "missingFormOrProvider": "Falta o slug do formulario ou o ID do provedor.",
+                "failedAccountDetails": "Non se puideron obter os detalles da conta de Stripe.",
+                "setupError": "Produciuse un erro durante a configuración de Stripe.",
+                "systemNotReady": "O sistema de pago non está listo. Agarda un momento e téntao de novo.",
+                "misconfigured": "O sistema de pago está mal configurado. Actualiza e téntao de novo.",
+                "notFullyReady": "O sistema de pago non está completamente listo. Actualiza e téntao de novo.",
+                "paymentRequired": "Completa o pago antes de poder continuar.",
+                "nameRequired": "O nome do titular da tarxeta é obrigatorio.",
+                "emailRequired": "O enderezo de correo electrónico de facturación é obrigatorio.",
+                "invalidEmail": "Enderezo de correo electrónico de facturación non válido.",
+                "failedIntent": "Non se puido crear a intención de pago.",
+                "processingFailed": "O procesamento do pago fallou."
+            }
+        },
+        "validation_error": "Erro de validación",
+        "validation_error_with_count": "Erro de validación ({count} campos)",
+        "toggle": {
+            "yes": "Si",
+            "no": "Non"
+        }
+    },
+    "otp_input": {
+        "paste_code": "Pegar o código",
+        "paste_no_code": "Non hai ningún código de 6 díxitos no portapapeis.",
+        "paste_failed": "Non se puido ler o portapapeis. Pega o código no campo."
+    }
+} 

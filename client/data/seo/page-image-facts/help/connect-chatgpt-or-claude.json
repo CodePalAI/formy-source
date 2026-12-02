@@ -1,0 +1,33 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/help/connect-chatgpt-or-claude",
+    "cover": false,
+    "entry": {
+      "kicker": "מרכז העזרה",
+      "headline": "איך מחברים את ChatGPT או Claude ל-Formy",
+      "visual": {
+        "shot": "/img/product/ai-assistants-connection-he.jpg",
+        "alt": "פרטי החיבור של עוזר AI לדוגמה: מועד מתן ההסכמה, תוקף ההסכמה ושימוש אחרון",
+        "crop": [
+          400,
+          225,
+          770,
+          415
+        ]
+      }
+    },
+    "names": []
+  },
+  "drawn": {
+    "kicker": "מרכז העזרה",
+    "headline": "איך מחברים את ChatGPT או Claude ל-Formy"
+  },
+  "lines": {
+    "headline": [
+      "איך מחברים",
+      "את ChatGPT",
+      "או Claude ל-Formy"
+    ]
+  }
+}

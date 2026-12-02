@@ -1,0 +1,32 @@
+{
+  "facts": {
+    "name": "בריף הזמנת הדפסה",
+    "government": false,
+    "withShot": true,
+    "form": {
+      "title": null,
+      "formTitle": "בריף הזמנת הדפסה",
+      "labels": [
+        "שם איש הקשר להזמנה",
+        "שם העסק או הארגון",
+        "דוא\"ל",
+        "טלפון",
+        "אסמכתה או שם פנימי להזמנה",
+        "הפריט להדפסה"
+      ],
+      "titleBelowField": false,
+      "introShare": 0.16,
+      "fieldCount": 5,
+      "multiPage": false
+    }
+  },
+  "drawn": {
+    "kicker": "תבנית טופס",
+    "headline": "בריף הזמנת הדפסה"
+  },
+  "lines": {
+    "headline": [
+      "בריף הזמנת הדפסה"
+    ]
+  }
+}

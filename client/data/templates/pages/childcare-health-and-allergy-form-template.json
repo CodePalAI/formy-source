@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "slug": "childcare-health-and-allergy-form-template",
+  "intro": "טופס מידע רפואי ואלרגיות למעון יום ולמשפחתון מוסר לצוות את מה שהוא צריך לדעת על בריאות הילד: אלרגיות, מזרק אדרנלין, תרופות בשעות השהות ומה שמשפיע על השגרה. הוא לא אישור רפואי. בגן ילדים של משרד החינוך ממלאים רק את הצהרת הבריאות הרשמית של המשרד.",
+  "page_sections": [
+    {
+      "id": "childcare-health-moe",
+      "name": "בגן של משרד החינוך",
+      "description": "הצהרת הבריאות הרשמית, ולמה אסור לבקש הצהרה נוספת."
+    },
+    {
+      "id": "childcare-health-daycare",
+      "name": "במעון יום",
+      "description": "רשימת הפעוטות עם אלרגיה למזון שנוהל הרישוי מבקש."
+    },
+    {
+      "id": "childcare-health-fields",
+      "name": "מה ההורים ממלאים",
+      "description": "אלרגיות, מזרק אדרנלין, תרופות ושגרה."
+    },
+    {
+      "id": "childcare-health-access",
+      "name": "מי רואה את התשובות",
+      "description": "סביבת עבודה, הרשאות צוות והתראות במייל."
+    },
+    {
+      "id": "childcare-health-retention",
+      "name": "פרטיות ומחיקה",
+      "description": "מידע בעל רגישות מיוחדת, הודעת הפרטיות ומחיקה בסוף השנה."
+    }
+  ],
+  "sources": [
+    {
+      "title": "הוראת קבע 0382: הצהרת בריאות שנתית והנחיות להיעדרויות תלמידים ממוסד החינוך מטעמים רפואיים",
+      "url": "https://apps.education.gov.il/Mankal/Horaa.aspx?siduri=482",
+      "publisher": "משרד החינוך",
+      "accessed": "2026-11-05"
+    },
+    {
+      "title": "הוראת קבע 0042: התנהלות מוסדות החינוך והצהרונים לשם הבטחת בריאותם של תלמידים הסובלים מאלרגיות למוצרי מזון",
+      "url": "https://apps.education.gov.il/Mankal/Horaa.aspx?siduri=51",
+      "publisher": "משרד החינוך",
+      "accessed": "2026-11-05"
+    },
+    {
+      "title": "נוהל רישוי מעונות יום לפעוטות, יולי 2023",
+      "url": "https://meyda.education.gov.il/files/MinhalRishuyBakaraAchifa/rishoy/daycare/daycare-kicensing-proc.pdf",
+      "publisher": "משרד החינוך",
+      "accessed": "2026-11-05"
+    },
+    {
+      "title": "חוק הגנת הפרטיות, התשמ\"א-1981, סעיפים 3 ו-11 (נוסח עדכני ליום 11.10.2026)",
+      "url": "https://www.nevo.co.il/law_html/law00/71631.htm",
+      "publisher": "נבו",
+      "accessed": "2026-11-05"
+    },
+    {
+      "title": "חוק הגנת הפרטיות (תיקון מס׳ 13), התשפ\"ד-2024, ספר החוקים 3287",
+      "url": "https://fs.knesset.gov.il/25/law/25_lsr_4810658.pdf",
+      "publisher": "הכנסת",
+      "accessed": "2026-11-05"
+    }
+  ],
+  "keywords": [
+    "טופס מידע רפואי למעון",
+    "טופס אלרגיה למעון יום",
+    "טופס אלרגיות לפעוטון",
+    "מידע רפואי ואלרגיות למשפחתון",
+    "טופס הצהרת בריאות למעון יום"
+  ],
+  "last_reviewed": "2026-11-05"
+}

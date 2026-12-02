@@ -1,0 +1,21 @@
+{
+  "name": "formy-zapier",
+  "version": "1.0.0",
+  "description": "Formy's app for Zapier: start a Zap when a Formy form receives a new submission, find a form, and send a document for signature.",
+  "homepage": "https://formy.co.il",
+  "main": "index.js",
+  "private": true,
+  "scripts": {
+    "test": "jest --testTimeout 10000 --maxWorkers=1"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "zapier-platform-core": "19.2.1"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "nock": "^13.5.6"
+  }
+}

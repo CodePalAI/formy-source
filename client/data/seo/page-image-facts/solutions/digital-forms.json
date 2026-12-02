@@ -1,0 +1,45 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/solutions/digital-forms",
+    "cover": false,
+    "entry": {
+      "kicker": "עסקים בישראל",
+      "headline": "טופס דיגיטלי עם חתימה דיגיטלית",
+      "visual": {
+        "phones": [
+          "/templates/work-log-form-template",
+          "/templates/rental-agreement-form-template",
+          "/templates/child-pickup-authorization-form-template"
+        ]
+      },
+      "hero": {
+        "phones": [
+          "/templates/work-log-form-template",
+          "/templates/rental-agreement-form-template",
+          "/templates/child-pickup-authorization-form-template"
+        ]
+      }
+    },
+    "names": [
+      "טופס יומן עבודה",
+      "חוזה שכירות",
+      "אישור איסוף ילד"
+    ],
+    "heroNames": [
+      "טופס יומן עבודה",
+      "חוזה שכירות",
+      "אישור איסוף ילד"
+    ]
+  },
+  "drawn": {
+    "kicker": "עסקים בישראל",
+    "headline": "טופס דיגיטלי עם חתימה דיגיטלית"
+  },
+  "lines": {
+    "headline": [
+      "טופס דיגיטלי",
+      "עם חתימה דיגיטלית"
+    ]
+  }
+}

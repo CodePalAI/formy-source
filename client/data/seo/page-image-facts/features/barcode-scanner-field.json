@@ -1,0 +1,26 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/features/barcode-scanner-field",
+    "cover": false,
+    "entry": {
+      "kicker": "שדה קורא ברקוד",
+      "headline": "סריקת ברקוד ו-QR במצלמת הטלפון",
+      "visual": {
+        "shot": "/img/product/barcode-scanner-field-scanning-he.jpg",
+        "alt": "שדה סריקת ברקוד בטופס קליטת מלאי, עם תמונת המצלמה בתוך השדה"
+      }
+    },
+    "names": []
+  },
+  "drawn": {
+    "kicker": "שדה קורא ברקוד",
+    "headline": "סריקת ברקוד ו-QR במצלמת הטלפון"
+  },
+  "lines": {
+    "headline": [
+      "סריקת ברקוד ו-QR",
+      "במצלמת הטלפון"
+    ]
+  }
+}

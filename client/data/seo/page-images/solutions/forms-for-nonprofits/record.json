@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "path": "/solutions/forms-for-nonprofits",
+  "inputs": {
+    "content": "112491df8550",
+    "renderer": "f1e1d5e72ee9",
+    "fan": "d5c8a019b68c",
+    "hero": "b3d1376bab38"
+  },
+  "card": {
+    "src": "/img/og/solutions/forms-for-nonprofits.97173c84cc4a.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 77563,
+    "sourceType": "composite",
+    "alt": "תרומות, מתנדבים, חברים ובקשות מענק. פתרון של Formy, עם שתי תבניות בטלפון: \"טופס בקשת התנדבות\" ו\"סקר הערכת תוכנית חברתית\".",
+    "previous": [
+      {
+        "src": "/img/og/solutions/forms-for-nonprofits.e17f83ded748.jpg",
+        "bytes": 84378,
+        "until": "2027-05-27"
+      },
+      {
+        "src": "/img/og/solutions/forms-for-nonprofits.a67db2280151.jpg",
+        "bytes": 85164,
+        "until": "2027-05-12"
+      },
+      {
+        "src": "/img/og/solutions/forms-for-nonprofits.29a73de21f4f.jpg",
+        "bytes": 85455,
+        "until": "2027-05-11"
+      }
+    ]
+  },
+  "figures": [
+    {
+      "id": "hero",
+      "alt": "שתי תבניות של Formy בטלפון: \"טופס בקשת התנדבות\" ו\"סקר הערכת תוכנית חברתית\"",
+      "caption": "כך נראות בטלפון התבניות האלה, עוד לפני שתשנו בהן משהו.",
+      "width": 1200,
+      "height": 900,
+      "sourceType": "composite",
+      "files": [
+        {
+          "src": "/img/figures/solutions/forms-for-nonprofits-hero-800.c58adea8c50a.avif",
+          "type": "image/avif",
+          "width": 800,
+          "height": 600,
+          "bytes": 17945
+        },
+        {
+          "src": "/img/figures/solutions/forms-for-nonprofits-hero-800.43393dd82893.webp",
+          "type": "image/webp",
+          "width": 800,
+          "height": 600,
+          "bytes": 24008
+        },
+        {
+          "src": "/img/figures/solutions/forms-for-nonprofits-hero-1200.563d648e9934.avif",
+          "type": "image/avif",
+          "width": 1200,
+          "height": 900,
+          "bytes": 28037
+        },
+        {
+          "src": "/img/figures/solutions/forms-for-nonprofits-hero-1200.04e0f38241a9.webp",
+          "type": "image/webp",
+          "width": 1200,
+          "height": 900,
+          "bytes": 40168
+        }
+      ]
+    }
+  ]
+}

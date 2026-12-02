@@ -1,0 +1,110 @@
+[
+  {
+    "name": "valid",
+    "file": "valid.zip",
+    "expected_verdict": "test_material",
+    "failing_check_id": null
+  },
+  {
+    "name": "changed-object",
+    "file": "changed-object.zip",
+    "expected_verdict": "failed",
+    "failing_check_id": "verification-chain"
+  },
+  {
+    "name": "missing-object",
+    "file": "missing-object.zip",
+    "expected_verdict": "failed",
+    "failing_check_id": "verification-chain"
+  },
+  {
+    "name": "manifest-digest-mismatch",
+    "file": "manifest-digest-mismatch.zip",
+    "expected_verdict": "failed",
+    "failing_check_id": "verification-chain"
+  },
+  {
+    "name": "c-from-another-package",
+    "file": "c-from-another-package.zip",
+    "expected_verdict": "failed",
+    "failing_check_id": "verification-chain"
+  },
+  {
+    "name": "wrong-env-key",
+    "file": "wrong-env-key.zip",
+    "expected_verdict": "failed",
+    "failing_check_id": "verification-chain"
+  },
+  {
+    "name": "revoked-key",
+    "file": "revoked-key.zip",
+    "expected_verdict": "failed",
+    "failing_check_id": "verification-chain"
+  },
+  {
+    "name": "path-traversal",
+    "file": "path-traversal.zip",
+    "expected_verdict": "failed",
+    "failing_check_id": "zip-safety"
+  },
+  {
+    "name": "oversized",
+    "file": "oversized.zip",
+    "expected_verdict": "failed",
+    "failing_check_id": "zip-safety"
+  },
+  {
+    "name": "unexpected-path",
+    "file": "unexpected-path.zip",
+    "expected_verdict": "failed",
+    "failing_check_id": "zip-safety"
+  },
+  {
+    "name": "manifest-only",
+    "file": "manifest-only.zip",
+    "expected_verdict": "failed",
+    "failing_check_id": "verification-chain"
+  },
+  {
+    "name": "bad-proof",
+    "file": "bad-proof.zip",
+    "expected_verdict": "failed",
+    "failing_check_id": "inventory"
+  },
+  {
+    "name": "swapped-certificate",
+    "file": "swapped-certificate.zip",
+    "expected_verdict": "failed",
+    "failing_check_id": "delivery"
+  },
+  {
+    "name": "certificate-without-delivery",
+    "file": "certificate-without-delivery.zip",
+    "expected_verdict": "failed",
+    "failing_check_id": "delivery"
+  },
+  {
+    "name": "delivery-without-certificate",
+    "file": "delivery-without-certificate.zip",
+    "expected_verdict": "failed",
+    "failing_check_id": "delivery"
+  },
+  {
+    "name": "proof-date-mismatch",
+    "file": "proof-date-mismatch.zip",
+    "expected_verdict": "failed",
+    "failing_check_id": "inventory"
+  },
+  {
+    "name": "leaf-other-completion",
+    "file": "leaf-other-completion.zip",
+    "expected_verdict": "failed",
+    "failing_check_id": "inventory"
+  },
+  {
+    "name": "root-without-proof",
+    "file": "root-without-proof.zip",
+    "expected_verdict": "failed",
+    "failing_check_id": "inventory"
+  }
+]

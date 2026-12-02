@@ -1,0 +1,32 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/features/anti-spam-captcha",
+    "cover": false,
+    "entry": {
+      "kicker": "הגנה מספאם",
+      "headline": "עוצרים בוטים לפני שההגשה נשמרת",
+      "visual": {
+        "shot": "/img/product/feature-anti-spam-captcha-he.jpg",
+        "alt": "הגדרות האבטחה של טופס, עם הגנה מפני בוטים פועלת ו-reCAPTCHA כספק",
+        "crop": [
+          415,
+          650,
+          505,
+          280
+        ]
+      }
+    },
+    "names": []
+  },
+  "drawn": {
+    "kicker": "הגנה מספאם",
+    "headline": "עוצרים בוטים לפני שההגשה נשמרת"
+  },
+  "lines": {
+    "headline": [
+      "עוצרים בוטים",
+      "לפני שההגשה נשמרת"
+    ]
+  }
+}

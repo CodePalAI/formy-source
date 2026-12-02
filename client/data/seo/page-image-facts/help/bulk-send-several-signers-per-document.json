@@ -1,0 +1,33 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/help/bulk-send-several-signers-per-document",
+    "cover": false,
+    "entry": {
+      "kicker": "מרכז העזרה",
+      "headline": "שליחה מרוכזת עם כמה חותמים בכל מסמך",
+      "visual": {
+        "shot": "/img/product/help-bulk-send-grouping-he.jpg",
+        "alt": "קיבוץ השורות לפי העמודה דירה: 4 מסמכים ו-8 חותמים, וסדר החתימה בכל מסמך",
+        "crop": [
+          696,
+          20,
+          648,
+          440
+        ]
+      }
+    },
+    "names": []
+  },
+  "drawn": {
+    "kicker": "מרכז העזרה",
+    "headline": "שליחה מרוכזת עם כמה חותמים בכל מסמך"
+  },
+  "lines": {
+    "headline": [
+      "שליחה מרוכזת",
+      "עם כמה חותמים",
+      "בכל מסמך"
+    ]
+  }
+}

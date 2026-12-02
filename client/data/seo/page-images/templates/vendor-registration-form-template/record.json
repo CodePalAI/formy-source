@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "path": "/templates/vendor-registration-form-template",
+  "inputs": {
+    "content": "5ad264ba8fb9",
+    "page": "1a5242610ced",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/templates/vendor-registration-form-template.d894a65adf55.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 70791,
+    "sourceType": "composite",
+    "alt": "טופס פתיחת ספק חדש. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון."
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "טופס פתיחת ספק חדש, עם השדות שם העסק הרשום, שם מסחרי וסוג העסק. בכותרת יש מקום לשם הארגון",
+      "caption": "כך נראה \"טופס פתיחת ספק חדש\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/vendor-registration-form-template-phone-390.85b88e9f22bb.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 16356
+        },
+        {
+          "src": "/img/figures/templates/vendor-registration-form-template-phone-390.f99f4430dce6.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 27006
+        },
+        {
+          "src": "/img/figures/templates/vendor-registration-form-template-phone-780.1e79d1d0cce5.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 25310
+        },
+        {
+          "src": "/img/figures/templates/vendor-registration-form-template-phone-780.6c4dc078ee09.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 54028
+        }
+      ]
+    }
+  ]
+}

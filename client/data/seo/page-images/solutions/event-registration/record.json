@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "path": "/solutions/event-registration",
+  "inputs": {
+    "content": "70e40a7ab6c1",
+    "renderer": "f1e1d5e72ee9",
+    "fan": "d5c8a019b68c",
+    "hero": "b3d1376bab38"
+  },
+  "card": {
+    "src": "/img/og/solutions/event-registration.3786f796aff1.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 81172,
+    "sourceType": "composite",
+    "alt": "רישום לאירועים ואישור הגעה. פתרון של Formy, עם שתי תבניות בטלפון: \"הרשמה לאירוע\" ו\"טופס בקשת דוכן למציגים\".",
+    "previous": [
+      {
+        "src": "/img/og/solutions/event-registration.c8f49f7fa95d.jpg",
+        "bytes": 89387,
+        "until": "2027-05-27"
+      },
+      {
+        "src": "/img/og/solutions/event-registration.ba2177d5816b.jpg",
+        "bytes": 90006,
+        "until": "2027-05-11"
+      }
+    ]
+  },
+  "figures": [
+    {
+      "id": "hero",
+      "alt": "שתי תבניות של Formy בטלפון: \"הרשמה לאירוע\" ו\"טופס בקשת דוכן למציגים\"",
+      "caption": "כך נראות בטלפון התבניות האלה, עוד לפני שתשנו בהן משהו.",
+      "width": 1200,
+      "height": 900,
+      "sourceType": "composite",
+      "files": [
+        {
+          "src": "/img/figures/solutions/event-registration-hero-800.819cbb63f214.avif",
+          "type": "image/avif",
+          "width": 800,
+          "height": 600,
+          "bytes": 20051
+        },
+        {
+          "src": "/img/figures/solutions/event-registration-hero-800.39095f71f650.webp",
+          "type": "image/webp",
+          "width": 800,
+          "height": 600,
+          "bytes": 27882
+        },
+        {
+          "src": "/img/figures/solutions/event-registration-hero-1200.8f960f6b6d24.avif",
+          "type": "image/avif",
+          "width": 1200,
+          "height": 900,
+          "bytes": 31870
+        },
+        {
+          "src": "/img/figures/solutions/event-registration-hero-1200.fa0c350cd370.webp",
+          "type": "image/webp",
+          "width": 1200,
+          "height": 900,
+          "bytes": 46554
+        }
+      ]
+    }
+  ]
+}
