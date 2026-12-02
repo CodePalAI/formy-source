@@ -1,0 +1,41 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/solutions/forms-for-nonprofits",
+    "cover": false,
+    "entry": {
+      "kicker": "עמותות",
+      "headline": "תרומות, מתנדבים, חברים ובקשות מענק",
+      "visual": {
+        "phones": [
+          "/templates/volunteer-application-form-template",
+          "/templates/charitable-program-evaluation-survey-template"
+        ]
+      },
+      "hero": {
+        "phones": [
+          "/templates/volunteer-application-form-template",
+          "/templates/charitable-program-evaluation-survey-template"
+        ]
+      }
+    },
+    "names": [
+      "טופס בקשת התנדבות",
+      "סקר הערכת תוכנית חברתית"
+    ],
+    "heroNames": [
+      "טופס בקשת התנדבות",
+      "סקר הערכת תוכנית חברתית"
+    ]
+  },
+  "drawn": {
+    "kicker": "עמותות",
+    "headline": "תרומות, מתנדבים, חברים ובקשות מענק"
+  },
+  "lines": {
+    "headline": [
+      "תרומות, מתנדבים,",
+      "חברים ובקשות מענק"
+    ]
+  }
+}

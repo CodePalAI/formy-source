@@ -1,0 +1,146 @@
+---
+openapi: put /open/forms/{id}
+---
+
+# Update Form
+
+Replace an existing editable form definition using the revision you reviewed.
+Send the full editable definition, not a partial field list.
+
+## Authentication & Scope
+
+Requires a token with the `forms-write` ability.
+
+## Request
+
+```http
+PUT /open/forms/{id} HTTP/1.1
+Host: formy.co.il
+If-Match: "form-42-v7"
+Content-Type: application/json
+Authorization: Bearer <token>
+```
+
+### Path Parameters
+
+| Parameter | Type   | Description                    |
+| --------- | ------ | ------------------------------ |
+| id        | number | Numeric ID of the form to edit |
+
+### Body Parameters
+
+All fields from the [Create Form](./create-form) endpoint may be supplied. However, **the API validation requires you to include specific fields** in every update request, even if you only want to change one optional field.
+
+Supply the exact strong `If-Match` token from the owner read, or a body
+`expected_revision` containing that positive integer. If both are present they
+must agree. `definition_revision` and `etag` in a returned form are read-only;
+simply echoing those fields is not a write precondition.
+
+#### Required Fields in Updates
+
+These fields must always be included:
+
+| Field                  | Type    | Description                                                          |
+| ---------------------- | ------- | -------------------------------------------------------------------- |
+| title                  | string  | Form title (max 255 characters)                                      |
+| visibility             | string  | Form visibility state (`"public"`, `"closed"`, `"draft"`)            |
+| language               | string  | Two-letter ISO language code (e.g. `en`)                             |
+| theme                  | string  | Form theme                                                           |
+| presentation_style     | string  | How the form is presented                                            |
+| width                  | string  | Form container width                                                 |
+| size                   | string  | Form text size                                                       |
+| border_radius          | string  | Form border radius                                                   |
+| dark_mode              | string  | Dark mode setting                                                    |
+| color                  | string  | Primary color (hex format)                                           |
+| uppercase_labels       | boolean | Whether labels should be uppercase                                   |
+| no_branding            | boolean | Hide OpnForm branding                                                |
+| transparent_background | boolean | Use transparent background                                           |
+| properties             | array   | Complete array of form fields/blocks; an empty array intentionally removes the active fields |
+| …other fields          | mixed   | All other fields from Create Form (description, logo_picture, etc.)  |
+
+<Warning>
+Omitting required fields causes a validation error. Always retain the complete
+field list unless you intend to remove fields. Preserve existing IDs, options,
+and repeater schema; send the existing repeater contract marker when applicable.
+</Warning>
+
+### Recommended Update Pattern
+
+To safely update a form without accidentally losing properties:
+
+1. **Fetch** the current form state using the [Get Form](./get-form) endpoint
+2. **Modify** only the fields you want to change in the fetched response
+3. **Send** the complete updated form with the ETag or expected revision from that same read
+4. **Adopt** the canonical returned form and revision only after a successful save
+
+This ensures you retain all existing form fields and don't accidentally overwrite them with empty arrays.
+
+On `412`, preserve your local edits and read the latest definition separately.
+Compare and intentionally reapply edits before submitting a new payload. Never
+take the revision from the error response and retry the old payload.
+
+If a save's response never arrives (a dropped connection or a timeout), you
+can safely send the exact same request again, with the same payload and the
+same precondition. When the first one had committed, the resend gets
+`200 OK` with `status: "no_op"` at the current revision, and nothing is
+written. A stale request that would change anything still gets `412`.
+
+<Tip>
+**Best Practice Example:** If you only want to change form visibility, fetch the form first, update only the `visibility` field locally, then send the complete form back with all its properties intact.
+</Tip>
+
+### Body Example
+
+Example request updating title and visibility (note: all required fields must be included):
+
+```json
+{
+    "expected_revision": 7,
+    "title": "Customer Feedback (v2)",
+    "visibility": "closed",
+    "language": "en",
+    "theme": "default",
+    "presentation_style": "classic",
+    "width": "centered",
+    "size": "md",
+    "border_radius": "small",
+    "dark_mode": "light",
+    "color": "#3b82f6",
+    "uppercase_labels": false,
+    "no_branding": false,
+    "transparent_background": false,
+    "properties": [
+        {
+            "id": "field-1",
+            "type": "text",
+            "name": "First name",
+            "required": true
+        }
+    ],
+    "closed_text": "Form is currently closed"
+}
+```
+
+## Response
+
+`200 OK` – Returns an envelope containing the canonical `form`,
+`definition_revision`, `etag`, and `status: "updated"` or `"no_op"`, plus the
+`ETag` header. A canonical no-op leaves the revision, history, and timestamps
+unchanged. Existing plan cleaning remains enforced and its warnings are returned.
+
+When the update makes a form that collects signatures live (it is published,
+or a public form gains a `signature` field or a signing flow), the envelope
+also carries `signed_allowance`: the account's signed-document balance, as
+described under [Create Form](./create-form). It never blocks the update.
+
+| HTTP status | Code | Meaning |
+| --- | --- | --- |
+| 428 | `form_revision_required` | No `If-Match` or `expected_revision`. |
+| 422 | `form_revision_invalid` | Malformed, null, wrong-form, weak, wildcard, multiple, or disagreeing preconditions. |
+| 412 | `form_revision_conflict` | The reviewed revision is stale and the payload would change the current definition; nothing is changed. |
+| 409 | `form_revision_exhausted` | The safe integer revision limit has been reached. |
+
+`403 Forbidden` – The token lacks `forms-write` or you don't have permission.
+
+See the [shared revision contract](/development/form-definition-revisions) for
+the exact revision boundary and bulk, lifecycle, and deployment requirements.

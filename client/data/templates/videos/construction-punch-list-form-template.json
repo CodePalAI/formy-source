@@ -1,0 +1,97 @@
+{
+  "schema": 1,
+  "slug": "construction-punch-list-form-template",
+  "version": "d023ed72",
+  "recordedAt": "2026-10-19T18:56:01.267Z",
+  "uploadDate": "2026-10-16",
+  "title": "טופס רשימת ליקויים לפני מסירה: מיקום, חומרה, תמונה ובדיקה חוזרת",
+  "description": "סרטון קצר על תבנית טופס רשימת ליקויים לפני מסירה של Formy: לכל ליקוי מיקום מדויק ואסמכתה קבועה, חומרה, גורם אחראי ומועד יעד, תמונה מהנייד (ממסלול Lite), בדיקה חוזרת וטבלה עם ייצוא לאקסל.",
+  "duration": 43.8,
+  "width": 1280,
+  "height": 720,
+  "media": {
+    "video": "construction-punch-list-form-template.d023ed72.mp4",
+    "poster": {
+      "jpg": "construction-punch-list-form-template.d023ed72.jpg",
+      "webp": "construction-punch-list-form-template.d023ed72.webp",
+      "avif": "construction-punch-list-form-template.d023ed72.avif"
+    },
+    "captions": "construction-punch-list-form-template.d023ed72.he.vtt",
+    "bytes": {
+      "video": 4212080,
+      "jpg": 75468,
+      "webp": 31202,
+      "avif": 20963,
+      "captions": 867
+    }
+  },
+  "portrait": null,
+  "chapters": [
+    {
+      "start": 0,
+      "title": "מה זה טופס רשימת ליקויים"
+    },
+    {
+      "start": 16.57,
+      "title": "בסיור המסירה"
+    },
+    {
+      "start": 31.8,
+      "title": "מה מקבלים"
+    }
+  ],
+  "cues": [
+    {
+      "start": 1.67,
+      "end": 6.5,
+      "text": "טופס רשימת ליקויים לפני מסירה: כל ליקוי נרשם בנפרד."
+    },
+    {
+      "start": 7,
+      "end": 11.37,
+      "text": "איפה בדיוק, ואסמכתה קבועה, גם לבדיקה החוזרת."
+    },
+    {
+      "start": 11.87,
+      "end": 16.23,
+      "text": "מי מתקן ועד מתי, והאם הליקוי תוקן ואומת."
+    },
+    {
+      "start": 17.03,
+      "end": 21.27,
+      "text": "בסיור עצמו רושמים מהנייד: איפה, ומה נצפה."
+    },
+    {
+      "start": 22.73,
+      "end": 26.73,
+      "text": "בוחרים את החומרה, ומצרפים תמונה של הליקוי."
+    },
+    {
+      "start": 28.17,
+      "end": 31.47,
+      "text": "שומרים את הרשומה, ועוברים מיד לליקוי הבא."
+    },
+    {
+      "start": 32.27,
+      "end": 35.2,
+      "text": "וכל הליקויים מהסיור, בטבלה אחת."
+    },
+    {
+      "start": 35.7,
+      "end": 38.9,
+      "text": "ואפשר לייצא את כל הרשומות לקובץ אקסל."
+    }
+  ],
+  "placement": "after-preview",
+  "youtubeId": "HjHvBiQ6zuU",
+  "placements": [
+    {
+      "where": "/templates/construction-punch-list-form-template (own page, TemplateVideo, placement after-preview)",
+      "status": "added",
+      "format": "16:9",
+      "owner": "worker (client/data/templates/videos/construction-punch-list-form-template.json) + central TemplateVideo",
+      "reason": "Primary and only home (VOLUME MODE: no placements beyond the template page). The video follows the live preview: what is inside the form, a defect logged on a phone during the handover walk with its severity and photo, the next defect with the walk fields kept, and the table of all the walk defects exported to Excel."
+    }
+  ],
+  "screenOnly": true
+}

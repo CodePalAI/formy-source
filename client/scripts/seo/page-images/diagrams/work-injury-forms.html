@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>שלושה טפסים לפגיעה בעבודה: מי ממלא, מי חותם ולאן הטופס הולך</title>
+<!--
+  Forms 250, 283 and 284 of /templates/form-250, side by side, as the page
+  tells them and nothing more. 250 is the employed worker's referral to first
+  medical treatment: the employer, or someone it appointed, fills it in; the
+  employer or its representative signs, and the worker confirms the accident
+  details; the worker shows it at their health fund. 283 is the self-employed
+  person's own form for first treatment: they fill it in, confirm by signature
+  in its declaration, and hand it to their health fund, not to National
+  Insurance. 284, the employer's declaration, belongs to the claim for injury
+  allowance in form 211: in an employee's claim the employer fills it in and
+  signs it; in a self-employed person's claim the claimant fills it in (the
+  page does not say who signs it then). It goes with an online claim, or with
+  a paper one that lacks information. No form's layout is drawn. Drawn by
+  ../diagram.mjs at 400 CSS px, at 3x, in the same style as
+  webhook-flow.html. Its text is 17px or more: the page shows it 326px wide
+  on a 360px phone (its 328px column, less the frame's border), where 17px
+  reads at about 13.9px.
+-->
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #ffffff; }
+  body {
+    font-family: Rubik, sans-serif;
+    color: #3a3a4d;
+    -webkit-font-smoothing: antialiased;
+  }
+  [data-diagram] {
+    width: 400px;
+    padding: 24px 20px;
+    background: #ffffff;
+  }
+  .stage + .stage { margin-top: 24px; }
+  .stage h2 {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 17px;
+    line-height: 24px;
+    font-weight: 600;
+    color: #52526a;
+  }
+  .stage h2::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: #dcdce4;
+  }
+  .form {
+    margin-top: 12px;
+    padding: 14px 16px 16px;
+    border: 1px solid #c4c4d0;
+    border-radius: 12px;
+    background: #ffffff;
+  }
+  .form h3 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 20px;
+    line-height: 28px;
+    font-weight: 600;
+    color: #15151c;
+  }
+  .form h3 b {
+    padding: 0 10px;
+    border: 1px solid #afd4ff;
+    border-radius: 8px;
+    background: #ecf5ff;
+    font-weight: 600;
+    color: #1f3a85;
+  }
+  .form dl {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 6px 14px;
+    margin-top: 12px;
+  }
+  .form dt {
+    font-size: 17px;
+    line-height: 25px;
+    font-weight: 600;
+    color: #15151c;
+  }
+  .form dd {
+    font-size: 17px;
+    line-height: 25px;
+    color: #52526a;
+    text-wrap: pretty;
+  }
+</style>
+</head>
+<body>
+<div data-diagram>
+  <section class="stage">
+    <h2>טיפול רפואי ראשוני</h2>
+    <div class="form">
+      <h3><b>בל/250</b>לעובד שכיר</h3>
+      <dl>
+        <dt>ממלא</dt>
+        <dd>המעסיק או מי שהוא מינה</dd>
+        <dt>חותם</dt>
+        <dd>המעסיק או בא כוחו, והעובד&nbsp;מאשר&nbsp;את&nbsp;פרטי&nbsp;התאונה</dd>
+        <dt>לאן</dt>
+        <dd>לעובד, שמציג אותו בקופת החולים שלו</dd>
+      </dl>
+    </div>
+    <div class="form">
+      <h3><b>בל/283</b>לעובד עצמאי</h3>
+      <dl>
+        <dt>ממלא</dt>
+        <dd>העצמאי עצמו</dd>
+        <dt>חותם</dt>
+        <dd>העצמאי, בהצהרה שבטופס</dd>
+        <dt>לאן</dt>
+        <dd>לקופת החולים שלו, לא לביטוח הלאומי</dd>
+      </dl>
+    </div>
+  </section>
+  <section class="stage">
+    <h2>התביעה לדמי פגיעה, בטופס בל/211</h2>
+    <div class="form">
+      <h3><b>בל/284</b>הצהרת המעסיק</h3>
+      <dl>
+        <dt>ממלא</dt>
+        <dd>המעסיק. בתביעה של עצמאי, התובע עצמו</dd>
+        <dt>חותם</dt>
+        <dd>המעסיק, בתביעה של שכיר</dd>
+        <dt>לאן</dt>
+        <dd>לתביעה מקוונת, או&nbsp;לתביעה&nbsp;בנייר&nbsp;שחסר&nbsp;בה&nbsp;מידע</dd>
+      </dl>
+    </div>
+  </section>
+</div>
+</body>
+</html>

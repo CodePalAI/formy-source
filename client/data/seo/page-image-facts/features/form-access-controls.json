@@ -1,0 +1,32 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/features/form-access-controls",
+    "cover": false,
+    "entry": {
+      "kicker": "גישה לטופס",
+      "headline": "נועלים טופס בסיסמה וסוגרים אותו בתאריך",
+      "visual": {
+        "shot": "/img/product/form-access-controls-password-he.jpg",
+        "alt": "טופס נעול שמבקש סיסמה, עם ההודעה שהטופס מוגן בסיסמה",
+        "crop": [
+          20,
+          30,
+          600,
+          380
+        ]
+      }
+    },
+    "names": []
+  },
+  "drawn": {
+    "kicker": "גישה לטופס",
+    "headline": "נועלים טופס בסיסמה וסוגרים אותו בתאריך"
+  },
+  "lines": {
+    "headline": [
+      "נועלים טופס בסיסמה",
+      "וסוגרים אותו בתאריך"
+    ]
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "path": "/templates/job-application-form-template",
+  "inputs": {
+    "content": "2e9de24e7531",
+    "page": "ed48b14045e2",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/templates/job-application-form-template.6bdab5603472.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 63985,
+    "sourceType": "composite",
+    "alt": "טופס מועמדות לעבודה. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון."
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "טופס מועמדות לעבודה, עם השדות שנות ניסיון רלוונטי, רמת השכלה, קורות חיים ועוד",
+      "caption": "כך נראה \"טופס מועמדות לעבודה\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/job-application-form-template-phone-390.6362a7b68df3.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 14027
+        },
+        {
+          "src": "/img/figures/templates/job-application-form-template-phone-390.09d145e9377e.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 20762
+        },
+        {
+          "src": "/img/figures/templates/job-application-form-template-phone-780.56abdea24ade.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 22552
+        },
+        {
+          "src": "/img/figures/templates/job-application-form-template-phone-780.9d16678cd0c0.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 42800
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "facts": {
+    "name": "הסכם שירות ותחזוקה תקופתית",
+    "government": false,
+    "withShot": true,
+    "form": {
+      "title": "הסכם תחזוקה - נוסח להתאמה",
+      "formTitle": "הסכם שירות ותחזוקה תקופתית",
+      "labels": [],
+      "titleBelowField": false,
+      "introShare": 0.74,
+      "fieldCount": 0,
+      "multiPage": false
+    }
+  },
+  "drawn": {
+    "kicker": "תבנית טופס",
+    "headline": "הסכם שירות ותחזוקה תקופתית"
+  },
+  "lines": {
+    "headline": [
+      "הסכם שירות",
+      "ותחזוקה תקופתית"
+    ]
+  }
+}

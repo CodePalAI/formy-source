@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "origin": "formy",
+  "replaced": "upstream_proxy",
+  "revamped_at": "2026-10-14",
+  "template": {
+    "slug": "golden-owned-template",
+    "name": "תבנית בבעלות Formy",
+    "short_description": "תבנית שהקובץ שלה הוא כל ההגדרה.",
+    "description": "<p>תיאור מלא של התבנית.</p>",
+    "seo_title": "כותרת שאינה עמודה בשורה",
+    "types": [
+      "feedback_forms"
+    ],
+    "industries": [],
+    "related_templates": [
+      "golden-local-template"
+    ],
+    "questions": [],
+    "structure": {
+      "title": "תבנית בבעלות Formy",
+      "language": "he",
+      "layout_rtl": true,
+      "properties": [
+        {
+          "id": "golden-feedback",
+          "type": "text",
+          "name": "משוב",
+          "multi_lines": true
+        }
+      ]
+    }
+  },
+  "local_order": 2
+}

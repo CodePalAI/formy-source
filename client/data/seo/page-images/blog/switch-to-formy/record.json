@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "path": "/blog/switch-to-formy",
+  "inputs": {
+    "content": "c8fd6fcec487",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/blog/switch-to-formy.84a76e52afeb.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 43419,
+    "sourceType": "digitalCreation",
+    "alt": "איך עוברים ממערכת חתימות אחרת. קודם מוציאים את הארכיון ואחר כך בונים מחדש, והכול בתוך שלושה שבועות. מדריך בבלוג של Formy."
+  },
+  "figures": [
+    {
+      "id": "cover",
+      "alt": "איך עוברים ממערכת חתימות אחרת. קודם מוציאים את הארכיון ואחר כך בונים מחדש, והכול בתוך שלושה שבועות. מדריך בבלוג של Formy.",
+      "width": 1200,
+      "height": 630,
+      "sourceType": "digitalCreation",
+      "files": [
+        {
+          "src": "/img/figures/blog/switch-to-formy-cover-480.f5b72f63f83c.avif",
+          "type": "image/avif",
+          "width": 480,
+          "height": 252,
+          "bytes": 5869
+        },
+        {
+          "src": "/img/figures/blog/switch-to-formy-cover-480.3d94490badc3.webp",
+          "type": "image/webp",
+          "width": 480,
+          "height": 252,
+          "bytes": 10082
+        },
+        {
+          "src": "/img/figures/blog/switch-to-formy-cover-800.0d8a5fa44bd5.avif",
+          "type": "image/avif",
+          "width": 800,
+          "height": 420,
+          "bytes": 9250
+        },
+        {
+          "src": "/img/figures/blog/switch-to-formy-cover-800.8f878ccb80a4.webp",
+          "type": "image/webp",
+          "width": 800,
+          "height": 420,
+          "bytes": 17156
+        },
+        {
+          "src": "/img/figures/blog/switch-to-formy-cover-1200.e3ecde5736d4.avif",
+          "type": "image/avif",
+          "width": 1200,
+          "height": 630,
+          "bytes": 11179
+        },
+        {
+          "src": "/img/figures/blog/switch-to-formy-cover-1200.b69c5f2c45db.webp",
+          "type": "image/webp",
+          "width": 1200,
+          "height": 630,
+          "bytes": 26112
+        }
+      ]
+    }
+  ]
+}
