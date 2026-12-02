@@ -1,0 +1,141 @@
+---
+title: "Checkout evidence contract"
+description: "Distinguish browser checkout observations, trusted provider records and unavailable financial outcomes."
+---
+
+## Read each source at its actual evidence level
+
+`checkout-evidence-v1` starts a new observation series. Do not rename historical
+`checkout.viewed`, `checkout.started`, `checkout.abandoned`, `checkout_opened`,
+`checkout_completed` or `subscribed` events into this contract. Their semantics
+differ, and historical coverage cannot be reconstructed from their names.
+
+| Event | What you observed | What it does not establish |
+| --- | --- | --- |
+| `pricing.viewed` | Pricing route entered | Selection or payment start |
+| `checkout.plan_selected` | Explicit paid-plan choice or confirmation | Checkout opened |
+| `checkout.open_requested` | Browser requested checkout preparation | Provider frame loaded |
+| `checkout.opened` | Paddle.js emitted `checkout.loaded` | Payment initiated or captured |
+| `checkout.failed` | Bootstrap, SDK or payment-attempt failure | Permanent nonpayment |
+| `checkout.closed` | Provider reported the frame closed | Abandonment |
+| `checkout.completion_reported` | Provider JavaScript callback observed | Trusted financial evidence |
+| `checkout.return_viewed` | Success/error return route entered | Any payment or new subscription |
+| `subscription.access_observed` | Refetched account access status, product sink only | A purchase, referral conversion or settled payment |
+| `transaction.completed` | Trusted local Cashier original record from a provider event | Capture, settlement or retained revenue |
+
+The frontend no longer sends `subscribed` conversions to product analytics,
+Crisp, GTM or Rewardful from a success broadcast. Existing access refresh,
+checkout recovery, entitlement behavior and monthly/yearly intent are preserved.
+An SDK load timeout exposes the existing retry path. Leaving before bootstrap or
+SDK loading finishes must not open a late checkout on the destination page.
+
+## Privacy, provenance and coverage
+
+Checkout events use small allowlisted properties and fixed surface paths. They
+exclude customer objects, card data, raw error messages, titles and arbitrary
+query strings. An attempt identifier groups callbacks, not a person or session.
+Repeated stages within an attempt are deduplicated; retries use new identifiers.
+Confirming the same plan and interval twice within one modal opening does not
+create another selection observation. There is no exactly-once delivery claim.
+Late SDK callbacks with a different transaction ID are ignored; callbacks with
+the same transaction ID across a retry cannot always be attributed to their
+original attempt.
+
+First-party operational audit uses the existing audit transport. Product events
+use `useAmplitude`, which already forwards to the consent-gated, lazily loaded
+PostHog sink. Do not add a second direct SDK pipeline or treat first-party audit
+as evidence that PostHog received an event. Declining or withdrawing analytics
+consent prevents subsequent product forwarding; audit and vendor coverage are
+different populations. Missing SDKs, network failures, sampling, retention and
+browser closure can all remove observations.
+
+Staff, blocked/internal users, impersonated actors and respondent/form contexts
+are excluded by the applicable existing policies. An upgrade choice made inside
+an excluded authoring route can therefore be absent even if the subsequent
+checkout is observed. The `authoring-v1` transport, authorization and private
+referrer rules are unchanged.
+
+## Run the bounded local report
+
+Run this only against an explicitly authorized database:
+
+```bash
+php artisan formy:checkout-evidence \
+  --from=2026-09-05T00:00:00Z \
+  --to=2026-09-06T00:00:00Z \
+  --unresolved-hours=24
+```
+
+Both timestamps must be in the past at execution time. The request cohort is
+half-open: `from <= request < to`. Follow-up observations continue through the
+reported `observed_at`. The command refuses more than 93 days of observations or
+20,000 source rows rather than returning a silently truncated report.
+
+You receive distinct in-window event observations, per-attempt progression by
+original account acquisition channel and flow, explicit coverage partitions,
+and unique linked original transaction records by provider source, status and
+currency. A client transaction ID is only a candidate: financial linkage requires
+the exact authenticated account's local polymorphic billable relationship.
+Guests are not joined to accounts through browser IDs, email or custom data.
+Identity/context collisions and wrong billables are not counted as trusted links.
+
+Recovery and payment-method maintenance are separate flows. Original acquisition
+channel is not replaced with the recovery email or the current checkout surface.
+Multiple attempts can link to the same original transaction; the record totals
+count the transaction once. Zero and negative originals remain visible. Invalid
+amounts or currencies make affected sums unavailable; currencies are never
+combined or converted.
+
+`mature_opened_without_observed_completion` means only that an observed opened
+attempt is at least the specified age and has no observed completion callback or
+linked completed original. It is **not abandonment or proof of nonpayment**.
+Late evidence can change this count. A recorded completion may also be an old
+transaction, a zero-value event or a fully credited invoice, not a new sale.
+
+Selection and checkout attempts are not durably linked across authentication.
+The selection-to-open rate is therefore unavailable, not a quotient of unrelated
+event counts. Capture, settlement, net revenue and opened-to-settled rate remain
+unavailable under `local-financial-evidence-v1`.
+
+## Consented server Purchase attribution
+
+The existing signed Paddle `TransactionCompleted` listener retains its consent,
+web-origin and Formy checks. `paddle-webhook-gross-capture-v1` adds a narrower
+financial condition before queuing a Meta `Purchase`:
+
+* The persisted transaction and authenticated provider payload agree on the
+  transaction ID, exact User billable relationship, customer and ISO currency.
+* Local and payload transaction state is completed, but that state alone is
+  insufficient.
+* Distinct payment attempts with `status=captured` have valid nonfuture capture
+  timestamps and nonnegative integer minor-unit amounts. At least one capture
+  is positive. Conflicting duplicate IDs, malformed evidence and unsafe sums
+  withhold the conversion rather than substituting original totals.
+* The value is the sum of positive captured amounts, using the currency's actual
+  subunit. The timestamp is the latest contributing capture, not invoice time.
+  The payload labels this as gross capture including tax before adjustments.
+
+An authorization, failed attempt, zero capture or fully credited invoice without
+capture sends no Purchase. Bounded diagnostic reason codes record why otherwise
+eligible conversions were withheld, without raw payloads or customer/payment
+data. The stable `purchase:<transaction-id>` key and existing webhook/entity
+deduplication are retained. Queuing a conversion is not proof of vendor receipt.
+
+This condition does **not** create an accounting ledger or establish seller
+settlement, net retention, MRR or refunds. A first completed payload with missing
+capture evidence remains missing if Cashier ignores a later enriched duplicate.
+There is no new `TransactionUpdated` backfill, provider polling or durable
+capture reconciliation. Treat this as observation loss, not zero purchasers.
+
+## Release and interpretation
+
+Deploy the client and API contract together and record the actual release date.
+Establish a new baseline before comparing equal observation windows. Review at
+14 and 28 days after release; review D7/D30 business outcomes only when the signup
+cohorts have sufficient follow-up. Do not divide all-engine signup counts by
+Israel-only Search Console clicks or infer individual queries from account data.
+No traffic, conversion or revenue uplift follows merely from this release.
+
+Rollback reverts the checkout evidence and gross-capture predicate changes
+together. There is no schema migration or payment mutation to reverse, but a
+rollback restores the old event ambiguity and status-derived conversion risk.

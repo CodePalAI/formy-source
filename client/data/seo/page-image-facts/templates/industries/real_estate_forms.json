@@ -1,0 +1,33 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/templates/industries/real_estate_forms",
+    "cover": false,
+    "entry": {
+      "kicker": "תבניות",
+      "headline": "טפסים למשכירים ולוועד הבית",
+      "visual": {
+        "phones": [
+          "/templates/rental-agreement-form-template",
+          "/templates/building-committee-receipt-template",
+          "/templates/residents-meeting-protocol-form-template"
+        ]
+      }
+    },
+    "names": [
+      "חוזה שכירות",
+      "קבלה על תשלום לוועד הבית",
+      "פרוטוקול אסיפת דיירים"
+    ]
+  },
+  "drawn": {
+    "kicker": "תבניות",
+    "headline": "טפסים למשכירים ולוועד הבית"
+  },
+  "lines": {
+    "headline": [
+      "טפסים למשכירים",
+      "ולוועד הבית"
+    ]
+  }
+}

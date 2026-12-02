@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "path": "/templates/childcare-incident-record-form-template",
+  "inputs": {
+    "content": "df606ffab5db",
+    "page": "7852f101765b",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/templates/childcare-incident-record-form-template.88aa1f6d906d.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 77404,
+    "sourceType": "composite",
+    "alt": "טופס תיעוד אירוע ויידוע הורים במסגרת לגיל הרך. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון.",
+    "previous": [
+      {
+        "src": "/img/og/templates/childcare-incident-record-form-template.8f130793735c.jpg",
+        "bytes": 78667,
+        "until": "2027-05-08"
+      }
+    ]
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "טופס תיעוד אירוע ויידוע הורים במסגרת לגיל הרך, עם השדות סוג המסגרת, מזהה הילד ברשומות המסגרת, הקבוצה או הכיתה ועוד",
+      "caption": "כך נראה \"טופס תיעוד אירוע ויידוע הורים במסגרת לגיל הרך\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/childcare-incident-record-form-template-phone-390.0b1fefe41a48.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 22355
+        },
+        {
+          "src": "/img/figures/templates/childcare-incident-record-form-template-phone-390.1ddd81ee5dc8.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 36024
+        },
+        {
+          "src": "/img/figures/templates/childcare-incident-record-form-template-phone-780.a3a82af2503e.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 34721
+        },
+        {
+          "src": "/img/figures/templates/childcare-incident-record-form-template-phone-780.393c0c8efbf4.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 73554
+        }
+      ]
+    }
+  ]
+}

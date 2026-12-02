@@ -1,0 +1,122 @@
+[
+  {
+    "name": "the customer's invoice: three budget lines against one total",
+    "entries": [{ "amount": "100.00" }, { "amount": "100.00" }, { "amount": "100.00" }],
+    "expected": "300.00",
+    "balanced": true
+  },
+  {
+    "name": "amounts binary floating point cannot add up",
+    "entries": [{ "amount": "100.10" }, { "amount": "100.10" }, { "amount": "99.80" }],
+    "expected": "300.00",
+    "balanced": true
+  },
+  {
+    "name": "the tenths that famously do not make three tenths",
+    "entries": [{ "amount": "0.10" }, { "amount": "0.20" }],
+    "expected": "0.30",
+    "balanced": true
+  },
+  {
+    "name": "a shortfall smaller than the column's own precision is still a shortfall",
+    "entries": [{ "amount": "100.004" }, { "amount": "100.004" }, { "amount": "99.99" }],
+    "expected": "300",
+    "balanced": false
+  },
+  {
+    "name": "an excess smaller than the column's own precision is still an excess",
+    "entries": [{ "amount": "100.001" }, { "amount": "100.00" }, { "amount": "100.00" }],
+    "expected": "300",
+    "balanced": false
+  },
+  {
+    "name": "excess precision on the target as well as the lines",
+    "entries": [{ "amount": "33.333333" }, { "amount": "33.333333" }, { "amount": "33.333334" }],
+    "expected": "100.000000",
+    "balanced": true
+  },
+  {
+    "name": "a credit line brings an over-allocated invoice back to its total",
+    "entries": [{ "amount": "350.00" }, { "amount": "-50.00" }],
+    "expected": "300",
+    "balanced": true
+  },
+  {
+    "name": "a negative sum against a positive target does not pass",
+    "entries": [{ "amount": "-100" }, { "amount": "-200" }],
+    "expected": "300",
+    "balanced": false
+  },
+  {
+    "name": "zero lines against a zero total",
+    "entries": [{ "amount": "0" }, { "amount": "0.00" }],
+    "expected": "0",
+    "balanced": true
+  },
+  {
+    "name": "zero lines against a real total",
+    "entries": [{ "amount": "0" }],
+    "expected": "300",
+    "balanced": false
+  },
+  {
+    "name": "trailing zeros do not change what a number is worth",
+    "entries": [{ "amount": "150.5000" }, { "amount": "149.5" }],
+    "expected": "300.00",
+    "balanced": true
+  },
+  {
+    "name": "a leading plus sign is still a number",
+    "entries": [{ "amount": "+150" }, { "amount": "150" }],
+    "expected": "300",
+    "balanced": true
+  },
+  {
+    "name": "rows the respondent has not reached yet are not zeros",
+    "entries": [{ "amount": "300" }, { "amount": "" }, { "amount": null }],
+    "expected": "300",
+    "balanced": true
+  },
+  {
+    "name": "a line that is not a number is not counted",
+    "entries": [{ "amount": "300" }, { "amount": "לא ידוע" }],
+    "expected": "300",
+    "balanced": true
+  },
+  {
+    "name": "the guard does not fire when nothing in the column is a number",
+    "entries": [{ "amount": "" }, { "amount": "לא ידוע" }],
+    "expected": "300",
+    "balanced": null
+  },
+  {
+    "name": "the guard does not fire when there are no entries at all",
+    "entries": [],
+    "expected": "300",
+    "balanced": null
+  },
+  {
+    "name": "the guard does not fire before the total field is answered",
+    "entries": [{ "amount": "100" }],
+    "expected": "",
+    "balanced": null
+  },
+  {
+    "name": "the guard does not fire when the total field holds text",
+    "entries": [{ "amount": "100" }],
+    "expected": "בקרוב",
+    "balanced": null
+  },
+  {
+    "name": "a number carried as a number, not a string",
+    "entries": [{ "amount": 100 }, { "amount": 200 }],
+    "expected": 300,
+    "balanced": true
+  },
+  {
+    "name": "large amounts stay exact past the precision of a double",
+    "entries": [{ "amount": "9007199254740993" }, { "amount": "1" }],
+    "expected": "9007199254740994",
+    "balanced": true
+  }
+]

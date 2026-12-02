@@ -1,0 +1,30 @@
+{
+  "facts": {
+    "name": "טופס אישור הגעה",
+    "government": false,
+    "withShot": true,
+    "form": {
+      "title": null,
+      "formTitle": "אישור הגעה",
+      "labels": [
+        "שם מלא",
+        "טלפון נייד",
+        "אימייל",
+        "האם תגיע/י?"
+      ],
+      "titleBelowField": false,
+      "introShare": 0.33,
+      "fieldCount": 4,
+      "multiPage": false
+    }
+  },
+  "drawn": {
+    "kicker": "תבנית טופס",
+    "headline": "טופס אישור הגעה"
+  },
+  "lines": {
+    "headline": [
+      "טופס אישור הגעה"
+    ]
+  }
+}

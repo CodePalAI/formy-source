@@ -1,0 +1,32 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/tools/signature-maker",
+    "cover": false,
+    "entry": {
+      "kicker": "כלים",
+      "headline": "מחולל חתימה גרפית בציור או בהקלדה",
+      "visual": {
+        "shot": "/img/tools/signature-maker-desktop-mouse-he.jpg",
+        "alt": "מחולל החתימה במצב ציור: חתימה על רקע משובץ, בחירת צבע ועובי והורדה כ-PNG שקוף",
+        "crop": [
+          142,
+          236,
+          1013,
+          534
+        ]
+      }
+    },
+    "names": []
+  },
+  "drawn": {
+    "kicker": "כלים",
+    "headline": "מחולל חתימה גרפית בציור או בהקלדה"
+  },
+  "lines": {
+    "headline": [
+      "מחולל חתימה גרפית",
+      "בציור או בהקלדה"
+    ]
+  }
+}
