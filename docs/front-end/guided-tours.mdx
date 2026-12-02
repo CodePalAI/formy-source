@@ -1,0 +1,484 @@
+---
+title: "Guided Tours"
+description: "How the first-visit walkthroughs of the dashboard, the form builder, a form's results, the bulk send wizard and the address book are built, gated and extended."
+---
+
+Formy has five guided tours: one on the dashboard (`/home`), one in the form
+builder, one on a form's results screen (`/forms/{slug}/show/submissions`), one
+on the bulk send wizard (`/bulk-send`) and one on the address book
+(`/contacts`).
+
+**No tour starts on its own.** Onboarding is one short tour: on a first visit
+to the builder a small card (`EditorTourOffer.vue`) asks whether to take it,
+and the editor otherwise arrives exactly as it would with no tour at all. The
+three feature tours (results, bulk send, address book) are offered the same
+way on a first visit to their screen, through the shared card
+(`client/components/onboarding/TourOffer.vue`) and `useTourOffer.js`. The
+dashboard tour has no offer and lives on as a replay from the user menu. They
+share a single engine built on
+[driver.js](https://driverjs.com) — MIT licensed, zero dependencies, ~5 KB.
+
+## Moving parts
+
+The engine holds everything that is the same for every tour; a tour itself is a
+list of steps plus an i18n prefix.
+
+| Piece | Location |
+| ----- | -------- |
+| driver.js lifecycle, RTL, skip control, anchor resolution | `client/composables/useGuidedTour.js` |
+| Brand skin for the popover | `client/css/tour.css` |
+| Dashboard steps | `client/composables/useDashboardTour.js` |
+| Form builder steps | `client/composables/useFormBuilderTour.js` |
+| Form results steps | `client/composables/useSubmissionsTour.js` |
+| Bulk send steps | `client/composables/useBulkSendTour.js` |
+| Address book steps | `client/composables/useContactsTour.js` |
+
+| | Dashboard | Form builder | Form results |
+| --- | --- | --- | --- |
+| First visit | nothing (replay only) | offered by `EditorTourOffer.vue`, wired in `client/components/open/forms/components/FormEditor.vue` | offered by `TourOffer.vue`, wired in `client/components/open/forms/components/FormSubmissions.vue` |
+| Replay entry point | user menu (`DashboardUserDropdown`) | navbar help menu (`FormEditorNavbar`) | `?` button in the form header (`pages/forms/[slug]/show.vue`) |
+| Copy | `dashboard.tour.*` | `editor.tour.*` | `forms.submissions.tour.*` |
+| Completion flag | `users.dashboard_tour_completed_at` | `users.form_builder_tour_completed_at` | `users.submissions_tour_completed_at` |
+
+| | Bulk send | Address book |
+| --- | --- | --- |
+| First visit (offered) | `client/pages/bulk-send.vue` | `client/pages/contacts.vue` |
+| Replay entry point | `?` button in the page header | `?` button in the page header |
+| Copy | `bulk_send.tour.*` | `contacts.tour.*` |
+| Completion flag | `users.bulk_send_tour_completed_at` | `users.contacts_tour_completed_at` |
+
+The results tour is offered from `FormSubmissions.vue` rather than from the page,
+because the shape of the tour depends on whether the form has been answered and
+that component is the one holding the query. It waits until both `isLoading`
+and `isError` are false:
+`waitForAnchors` is satisfied by *any* live anchor, and the form header paints
+long before the table does, so without that gate the itinerary would be resolved
+against a half-painted screen.
+
+The address book and results views also hold the offer back during load
+failures. A retry state is not an empty dataset; their watchers include the
+error flag so that successful recovery can make the offer.
+
+Answering the offer either way is final: "not now" and a finished tour both
+write the completion flag, and so does a tour that finds nothing to point at.
+Staff impersonating an account get no offer. The offer copy sits under each
+tour's prefix as `offer.title`, `offer.body`, `offer.start` and `offer.later`.
+
+## Why a database column
+
+Completion is stored on the user, not in `localStorage`, so a tour follows the
+person rather than the browser — it will not replay on a second device, and it
+cannot be wiped by clearing site data.
+
+```
+POST /user/tours/{tour}/complete   →  App\Http\Controllers\Auth\UserController@completeTour
+```
+
+`{tour}` is allowlisted twice over: once on the route (`whereIn`) and once by
+`UserController::TOUR_COLUMNS`, which is also the single place to register a new
+tour. The endpoint is idempotent: it writes with a `whereNull` guard, so
+replaying a tour never overwrites the original first-visit timestamp, and two
+tabs racing each other cannot double-write. The values are surfaced to their
+owner only, through `UserResource`'s personal-data block (both attributes are in
+the model's `$hidden`).
+
+## Keeping it short
+
+The audience is non-technical, so a tour is deliberately small: **seven screens at
+most**, and fewer when there is less to show.
+
+| Context | Steps |
+| ------- | ----- |
+| Dashboard, brand new (no forms) | welcome → create → quick start → finish |
+| Dashboard, populated | welcome → create → forms → search & filter → insights → finish |
+| Builder | add question → AI assistant → preview → publish |
+| Builder, phone | add question → publish |
+| Results, no responses yet | welcome → sections → awaiting → finish |
+| Results, answered | welcome → sections → responses → search → export → finish |
+| Bulk send | welcome → mode → form → recipients → review → cost → finish |
+| Address book, empty | welcome → add → tools → nothing here yet → bulk send → finish |
+| Address book, populated | welcome → add → tools → search → list → bulk send → finish |
+
+Steps whose anchor is not on the page are dropped *before* driver.js starts, so
+the "step 2 of 4" counter never promises screens the user will not see. A step
+can also declare `requires` — the dashboard's search/filter step names it,
+because filtering is meaningless in a workspace with nothing to filter — or
+`forbids`, its inverse. The pair lets two steps describe the same region in
+opposite states: the results tour's `responses` step requires the result count,
+and `awaiting` forbids it, so exactly one of them is ever in the itinerary.
+
+`awaiting` keys off the *count* rather than off the presence of the empty state,
+which looks like the more obvious anchor but is wrong: a filter that matches no
+rows renders the same empty state on a form that does have responses, and
+"nothing has come in yet" would be a lie there.
+
+### What the results tour is actually for
+
+The screen reads as a table, but it is the form's control room, and the one thing
+worth teaching is the **tab strip** — it is easy to mistake for page furniture, and
+someone can collect responses for weeks without ever finding the analytics or the
+share link behind it. So the tour names the sections first, then the rows, then
+the two things people come back for: finding one response and exporting the lot.
+The column manager, full-screen, refresh and bulk delete are all left out; each is
+self-evident once you have a reason to look for it.
+
+The `submissions-table` anchor sits on the rows rather than on the card that wraps
+them, so it does not highlight the toolbar that the search step highlights one
+screen later. Like the builder's `add-field`, it is present on both the mobile card
+list and the desktop grid — `md:hidden` / `hidden md:flex` counterparts, so exactly
+one of them ever has a box.
+
+Because the replay button lives in the shared form header, it is reachable from
+Analytics or Share too, where none of the anchors exist. Its `prepare` navigates to
+the responses tab first, so a replay from another tab works instead of silently
+doing nothing.
+
+### What the builder tour deliberately leaves out
+
+The builder is the most capable screen in the product, which makes it the easiest
+one to drown someone in. The tour answers only what blocks a first-time user from
+shipping a form: how to add a question, where to ask the AI for changes, where
+to see the result, and how to publish. Four steps, no welcome or goodbye screen. The build/design segmented control, the settings
+gear, undo/redo and the sharing options are either self-labelling or things a
+user goes looking for *after* they have a form — so they are left to be
+discovered rather than pushed.
+
+Note that the builder's `add` step points at `[data-tour="add-field"]`, which
+exists on **both** the empty-state button and the trailing dashed button below a
+populated list. The two branches are mutually exclusive, so exactly one is ever
+in the DOM and the step needs no branching of its own.
+
+### What the bulk send tour is actually for
+
+`/bulk-send` is the only screen in the product that spends the user's money, and
+the only one built as a wizard. Both cut the same way: someone can see a third of
+the screen without knowing what the other two thirds will ask of them, or what
+the bill at the end depends on. Two things are invisible from panel one — that
+recipients can come from a saved group or a pasted list rather than being typed
+in one at a time, and that the bar under the wizard is a **live price**, not a
+receipt printed afterwards.
+
+The mode switch is the other reason. Sending a form to be *filled in* and sending
+one to be *signed* are different products to the person paying for them, and it
+is chosen once, at the top of the first panel, by a control small enough to be
+taken for decoration.
+
+The past-sends history below the wizard is left out: it is empty for exactly the
+audience this tour has. So are the per-source controls inside the recipients
+panel — search, paging, save-as-group — which explain themselves once someone is
+standing in front of them.
+
+### What the address book tour is actually for
+
+An address book looks like it explains itself, and that is the problem: it looks
+like a place to type in people one at a time. Two of the three things that make
+it worth having are folded into a single ⋯ button — importing a file, and the
+groups that turn a list into an audience — and the third, that any of this feeds
+a bulk send, is on a different screen entirely.
+
+So the tour ends by pointing **off** the page, at the bulk send item in the
+sidebar. The address book is not the destination; it is what makes the next
+screen worth using, and the last step says so. That anchor is set by putting
+`'data-tour': 'nav-bulk-send'` on the nav item object in `AppSidebar.vue` —
+`createNavItem` and `NavigationList` both spread unknown keys onto the rendered
+button.
+
+An empty book cannot be searched, so the search step drops and the list step is
+replaced by one saying what to put here. The replacement is anchored to the
+first-run empty card specifically: someone who has simply mistyped a search gets
+neither step, because "your address book is empty" would be false and "here is
+your list" would be pointing at a shrug.
+
+Every screen except the last carries a worded **"skip the tour"** button next to
+the progress counter, injected via `onPopoverRender`. The bare ✕ driver.js ships
+with does not read as an exit to a non-technical user. The highlighted element is
+inert (`disableActiveInteraction`) so an accidental click on "create form" cannot
+strand the user mid-tour.
+
+### Leaving the tour
+
+There are four exits — the ✕, the worded skip button, Esc, and clicking the
+dimmed backdrop — and all four record completion. Blocking the backdrop reads as
+being trapped, so it ends the tour like the rest.
+
+The backdrop is the one exit someone can hit without meaning to, so it is the
+only one that leaves something behind: a **replay hint**. The control that brings
+the tour back gets a brief halo and a small bubble naming where it lives, both
+gone on their own within about four seconds. It is `pointer-events: none` and
+`role="status"`, so it never takes focus, never swallows a click, and is never
+another thing to dismiss.
+
+Each tour names its own control through `replayAnchor`:
+
+```js
+useGuidedTour({
+  steps: DASHBOARD_TOUR_STEPS,
+  i18nPrefix: 'dashboard.tour',
+  replayAnchor: '[data-tour-replay="dashboard"]',
+})
+```
+
+The copy lives at `<prefix>.replay_hint`. If the selector matches nothing visible
+— the builder's help button is hidden below `sm` — the hint is skipped silently.
+
+<Warning>
+  `data-tour-replay` is load-bearing, exactly like `data-tour`. Rename it and the
+  tour still works, but a user who dismissed it by accident is given no way back.
+</Warning>
+
+## Small viewports
+
+No screen calls `startTour({ auto: true })` any more: every first visit makes
+an offer instead, at every width, and taking it is an explicit start. The
+engine keeps its automatic-start gate for any future caller: it is skipped below
+**640px** (`MIN_AUTOSTART_VIEWPORT`, Tailwind's `sm`). These screens collapse into tabbed layouts on a phone, where half the
+anchors sit behind a tab the tour would have to drive on the user's behalf, and
+an unrequested full-screen overlay is an interruption rather than help.
+
+This gates the *automatic* tour only. An explicit replay is always honoured —
+showing nothing when someone taps "show me around" is worse than a cramped tour.
+Nothing is recorded either way, because `startTour` returning `false` never fires
+`onFinish`, so the tour is still waiting on a screen that can do it justice.
+
+An automatic start would pass `auto: true`; offers and replays omit it:
+
+```js
+startTour({ auto: true, waitForAnchors: true, onFinish })
+```
+
+## Spacing tours out
+
+Someone new can cross several tour-bearing screens in a couple of minutes, for
+example the builder and then the form's results. Each tour is worth showing,
+but being met by a second overlay straight after finishing the first reads as
+nagging however good each one is on its own. So an automatic tour waits
+`AUTO_TOUR_COOLDOWN_MS` (5 minutes) after the last automatic one ended.
+
+The clock is a module-level timestamp, deliberately not persisted: it exists to
+space tours out *within one sitting*, and a reload is a new sitting. A replay
+never waits. As with the viewport gate, a deferred tour records nothing, so it
+simply greets the user on their next visit — usually the better moment anyway,
+since by then they have a reason to be on that screen.
+
+## Anchoring steps
+
+Steps anchor to a dedicated `data-tour` attribute:
+
+```js
+{ key: 'organize', element: '[data-tour="forms-toolbar"]', side: 'bottom', align: 'start' }
+```
+
+<Warning>
+Use `data-tour`, **not** `data-testid`. Test ids belong to the test suite and get
+renamed as specs evolve; onboarding must not break silently when that happens.
+Adding a step means adding a `data-tour` attribute to the target element first.
+</Warning>
+
+Anchors that are absent **or collapsed to a zero-size box** are filtered out, so
+a `v-show`-hidden node never produces an empty highlight. That is also what
+drops the builder's preview step on a phone, where the pane lives behind a tab.
+
+## Steps that move the screen: `enter`
+
+A step may carry an `enter` hook, which puts the screen into the state that step
+describes *before* it is measured and highlighted:
+
+```js
+{ key: 'recipients', element: '[data-tour="bulk-sources"]', enter: () => goToPane(1) }
+```
+
+The bulk send wizard is why this exists. Two of its three panels are
+`v-show`-hidden behind the first, so a tour that only pointed at things would be
+a tour of the form picker — the anchor filter would drop four of its seven steps
+before driver.js ever started.
+
+Two consequences follow, and both are load-bearing:
+
+- **A step with `enter` is resolved on presence, not on visibility.** Its box
+  only exists *because* `enter` runs, so asking whether it currently occupies
+  space would drop exactly the steps the tour exists to reach. `requires` and
+  `forbids` keep using visibility: they ask "is the screen in this state", which
+  is a question about what the user can see.
+- **Every step in such a tour must declare a destination, not just the hidden
+  ones.** Going *back* from a panel-two step to a panel-one step has to return
+  the wizard as reliably as going forward.
+
+The engine takes over driver.js's `onNextClick` / `onPrevClick` to do this, which
+also covers its arrow keys, so the keyboard cannot skip past a transition the
+buttons make. A step *without* a hook still moves synchronously — the common case
+must not gain a frame in which Next can be pressed twice. A hook that throws is
+logged and stepped over rather than propagated: Next is the only way forward, so
+a button that has silently stopped working traps the user behind a full-screen
+overlay, while landing on the wrong panel is obvious and recoverable.
+
+`useBulkSendTour(goToPane)` takes the wizard's mover as an argument rather than
+reaching for page state, so the itinerary stays a plain list that unit tests can
+walk without a browser. The page's own `prepare` records which panel the user was
+standing on and `onFinish` puts them back: a replay is reachable from any panel,
+and ending three panels away from a half-filled batch is a tour that cost someone
+their work.
+
+The same `prepare`/`onFinish` pair also restores `maxReached`, the wizard's own
+gate on which panels the stepper will let you jump to. Being *shown* "review" is
+not the same as having a batch to review, and banking the panels the tour walked
+through would leave a user who has selected no form at all one click away from a
+confident summary of nothing. A guided tour is read-only: it leaves the screen
+exactly as it found it.
+
+## Timing
+
+There is no `setTimeout` guesswork. `startTour({ waitForAnchors: true })` watches
+the DOM with a `MutationObserver` until the anchors are actually painted (8 s
+deadline), which matters because both screens render skeletons first and the
+layout keeps shifting after the data resolves.
+
+Each first-visit offer also waits on a real
+"this screen is ready" signal before it even gets that far. In the builder that
+is a form in the store, a lifted blocking overlay, and no entry notices still
+waiting to be read. The builder gate deliberately checks
+that a form is *present*, not that it has an id: a form being created has no id
+until its first save, and landing in the editor right after creating a form is
+the most common way to see the builder for the first time.
+
+## Normalising the screen first: `prepare`
+
+<Warning>
+The anchor check only measures an element's box. A control sitting behind a
+modal scrim measures as perfectly visible, so a screen with its own overlays
+**must** close them in `prepare` or the tour will point at things the user
+cannot see or reach.
+</Warning>
+
+The builder needs this. It auto-opens the field palette for an empty form, and
+below `xl` that palette is a scrim-backed overlay — full-screen on a phone.
+`prepareForTour()` in `FormEditor.vue` closes the sidebars and selects the build
+tab (which also pins the mobile editor/preview switch to the editor), the engine
+awaits a tick so the layout settles, and only then are anchors measured. When the
+tour closes, the palette is handed back for a form that is still empty, because
+that is the useful next action and "publish" is exactly when it becomes true.
+
+This is also why the navbar's replay entry point **emits upward** instead of
+calling `startTour()` itself: only the editor can normalise the editor.
+
+Tour state is a **module-level singleton** shared by every tour. A screen can
+start or offer its tour and also offers a manual replay; per-instance state would
+let two of those drive at once and stack two overlays. `onScopeDispose` tears
+down a running tour when the user navigates away, so no overlay is left pinned
+over the next page.
+
+## RTL
+
+Formy is Hebrew-first. Every step uses a direction-neutral `side`
+(`top` / `bottom`); only `align` is mirrored, via `mirrorAlign()`.
+
+Arrow keys are mirrored too. driver.js hard-codes `ArrowRight` → next, which
+walks a Hebrew reader *backwards* through their own tour; a capture-phase
+listener swaps the two before driver.js sees the event.
+
+The progress label passes driver.js's own `{{current}}` / `{{total}}` tokens
+through vue-i18n as parameters, so translators control the wording *and* word
+order:
+
+```js
+progressText: t(`${i18nPrefix}.progress`, { current: '{{current}}', total: '{{total}}' })
+```
+
+## Completion hooks
+
+Completion is recorded from `onDestroyStarted`, not just `onDestroyed`.
+
+<Warning>
+driver.js skips `onDestroyed` until its opening transition has committed an
+active step. Relying on it alone means a user who presses Esc within the first
+~400 ms is never marked as having seen the tour, and gets greeted again on every
+visit. Taking over `onDestroyStarted` means driver.js stops tearing itself down,
+so `destroy()` must be called explicitly — see `useGuidedTour.js`.
+</Warning>
+
+## Popover chrome
+
+`onPopoverRender` rebuilds three things on driver.js's popover before it is
+measured. All three exist because the library's own DOM is written for an
+English page.
+
+**The header.** driver.js absolutely positions its ✕ at `right: 0` — which in
+Hebrew is exactly where the title *starts*, so the two overlap. The fix is not
+another inset: `groupHeader()` moves the title and the ✕ into one flex row and
+lets the browser resolve the inline direction. There is nothing left to mirror,
+and no declaration order to keep straight.
+
+<Warning>
+Do not re-pin the close button with `inset-inline-end`. It reads as equivalent
+and it is not: driver.js's `right: 0` and any logical inset resolve to the same
+computed property, so the outcome depends on declaration order across two
+stylesheets. A unit test guards the rule block.
+</Warning>
+
+**Focus.** driver.js focuses the first focusable element in the popover, and its
+DOM puts the ✕ first — so every step opened with a focus ring drawing the eye at
+*dismiss*. `focusDialog()` gives the wrapper `tabindex="-1"` and focuses that
+instead. It is already the `role="dialog"` with the title and body associated to
+it, so a screen reader announces more, not less.
+
+**The opening illustration.** The first step of each tour is element-less: there
+is nothing to highlight, so it is the one moment that is a wall of text over a
+dimmed page. It gets `media: TOUR_WELCOME_MEDIA` — the Formy mark on a
+brand-tinted band, decorative (`alt=""`, `aria-hidden`). Every other step points
+at real UI, which is the picture; adding art there would compete with the thing
+being explained. `renderMedia()` removes the band when a step has no `media`,
+because driver.js reuses one popover element across steps.
+
+## Accessibility
+
+driver.js renders the popover as a `role="dialog"` with `aria-labelledby` /
+`aria-describedby` wired to the title and description, and traps Tab within it.
+The skin honours `prefers-reduced-motion`, and Esc always closes the tour.
+
+## Cost
+
+driver.js and both stylesheets are loaded with a dynamic `import()` inside
+`startTour()`, so nothing ships to users who have already finished the tour.
+
+## Adding a tour
+
+1. Add a `<name>_tour_completed_at` column and register it in
+   `UserController::TOUR_COLUMNS`, the route's `whereIn`, `User::$hidden` +
+   `casts()`, and `UserResource`.
+2. Add a `data-tour` attribute to each element you want to point at.
+3. Write a step list and call `useGuidedTour({ steps, i18nPrefix })`. If a step
+   describes something the screen is not currently showing, give it an `enter`
+   hook — and then give **every** step in that tour one, so going back works too.
+4. Add the copy under that prefix in **both** locales, keeping Hebrew
+   descriptions gender-neutral, impersonal and under ~110 characters — the unit
+   suite enforces the length, because a paragraph in an overlay gets skipped.
+   No emoji: they force a large fallback font onto the LCP critical path.
+5. Give it a manual replay entry point. A first-visit tour is offered behind
+   the new flag with `TourOffer.vue` and `useTourOffer.js`, never started on
+   its own.
+
+## Tests
+
+- `client/test/unit/guided-tours.test.ts` — pure helpers, the step matrix for
+  all five tours, and i18n key/length coverage.
+- `client/test/unit/guided-tour-wiring.test.ts` — that every anchor a step names
+  actually exists in the component it points at, that each tour is gated,
+  offered, and replayable where it claims to be, and that no tour is started
+  on its own.
+- `client/test/nuxt/guided-tours.spec.ts` — drives the real library in jsdom,
+  including that the tours share one overlay, that automatic ones space out, and
+  that the bulk send tour flips the wizard before highlighting a hidden panel.
+- `api/tests/Feature/Auth/GuidedTourTest.php` — endpoint, idempotency, unknown
+  tour keys, independence of the five flags, and leakage.
+
+Layout is the one thing jsdom cannot check, and every bug this skin has shipped
+was a computed-layout bug. Verify popover changes in a real browser.
+
+<Note>
+The suite runs in jsdom, which computes **no layout** — every visual bug this
+skin has had (the ✕ over the title, a focus ring on dismiss, an arrow rendering
+as a white rectangle) is invisible to it. After changing `css/tour.css`, render
+the popover in a real browser in both directions before shipping. Playwright and
+Chromium are already installed under `client/node_modules`; a ~60-line script
+that mounts driver.js with this stylesheet under `<html dir="rtl">` and
+screenshots each step is enough, and catches all of the above in one pass.
+</Note>

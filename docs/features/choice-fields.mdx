@@ -1,0 +1,131 @@
+---
+title: "Choice Fields"
+description: "Let respondents answer off the list, and let answers that keep coming back become options the next respondent can simply pick."
+---
+
+A dropdown or a set of radio buttons answers the questions you thought of. Three
+settings, all in the field's own settings panel, handle the ones you did not.
+
+They sit in this order, each one below the setting it depends on:
+
+1. **`כפתורי בחירה`** (*radio buttons*) — show the list open instead of as a dropdown
+2. **`משיבים יכולים להוסיף אפשרויות חדשות`** (*respondents can add new options*)
+3. **`אפשרות "אחר" עם תיבת טקסט`** (*an "other" option with a text box*)
+4. **`הצעת ערכים מתגובות קודמות`** (*suggest values from past responses*)
+
+## Answering off the list
+
+The two middle settings both let a respondent give an answer you did not write,
+and they differ in how it looks:
+
+**`אפשרות "אחר" עם תיבת טקסט`** adds one extra row to the end of the list. Choosing it opens a
+text box. This works whether the field is a dropdown or radio buttons, and you
+can rename both the row and the box's placeholder.
+
+**`משיבים יכולים להוסיף אפשרויות חדשות`** lets someone type straight into the
+field, with no separate row. It needs a dropdown to type into, so it is
+unavailable while **`כפתורי בחירה`** is on — the switch stays visible and says so
+rather than disappearing.
+
+### Typing in a dropdown
+
+Typing in a dropdown's search box narrows the list and highlights the best
+match. An option that starts with what was typed comes before one that only
+contains it, and **Enter** picks the highlighted row — no arrow key needed.
+When nothing matches, Enter does nothing.
+
+With **`משיבים יכולים להוסיף אפשרויות חדשות`** on, a last row,
+**`יצירת אפשרות`** (*create option*), holds the typed text:
+
+- While an option on the list contains what was typed, that option is
+  highlighted, so typing the start of an answer and pressing Enter picks the
+  whole option rather than saving the fragment.
+- When no option contains it — the list is empty, or shows only near-misses
+  for a typo — the create row is highlighted, and Enter adds the typed text as
+  the answer.
+- An option typed in full picks that option instead of adding a copy. Case,
+  surrounding spaces, quote marks such as gershayim (`תשפ"ז` and `תשפז`),
+  niqqud and hyphens are ignored for this; other symbols are not, so `A+` and
+  `A-` stay different answers.
+
+The first arrow press after typing starts at the top of the list, so typing,
+ArrowDown, Enter still picks the first match. From there the arrow keys move
+the highlight and reach the create row after the last option.
+
+<Note>
+Only one of the two can be on at a time. They are two answers to the same
+question, and offering both puts two ways to do one thing in front of the
+respondent.
+</Note>
+
+An option list that shows images has no room for a free-text row — it would
+render as a picture-less gap — so the "other" row is left out while
+**`תמונה בלבד`** (*image only*) is selected. Your setting is kept, not erased:
+switch back to text and it is exactly as you left it.
+
+## Suggesting past answers
+
+Once a field accepts open answers, a fourth switch appears:
+**`הצעת ערכים מתגובות קודמות`**.
+
+With it on, a value that respondents have typed into this field starts appearing
+in the list for later respondents, most-given first.
+
+### Why nothing appears at first
+
+**A value is offered only after it has been typed in three separate responses.**
+
+This is the part worth knowing before you test it. Fill in your own form once
+with a new value and nothing will happen — not because the setting is broken,
+but because one answer is not yet a pattern. The field's settings panel says so
+in place of the list until the threshold is reached.
+
+Three separate responses, not three mentions: a multi-select answer that repeats
+the same word three times still counts as one person.
+
+The threshold exists because the alternative is worse. Without it, one
+respondent's typo becomes an option that every subsequent respondent sees, and
+is offered to them as though you had written it yourself.
+
+### The list is derived, never written into your form
+
+Suggested values are worked out from your responses each time the form is
+loaded. They are **not** saved into the field's option list.
+
+Two consequences, both useful:
+
+- Turning the switch off returns the list to exactly the options you built. Nothing to undo.
+- Deleting a response removes its contribution. A value that no longer reaches the threshold stops being offered.
+
+You can also refuse an individual value: each suggestion in the settings panel
+has a **`הסרה מההצעות`** (*remove from suggestions*) control, and
+**`החזרת כל ההצעות שהוסרו`** (*restore all removed suggestions*) brings them
+back. A refusal is recorded against that field alone, so removing a word from one
+question does not withdraw it from another that happens to collect the same word.
+
+<Warning>
+What respondents type into this field will be shown to later respondents. Do not
+turn it on for a field that collects names, addresses, or anything else personal.
+The settings panel repeats this warning next to the switch.
+</Warning>
+
+## Options that appear conditionally
+
+Each option can carry its own condition, set under
+**`מתי להציע את האפשרות`** (*when to offer this option*). An option with no
+conditions is always offered; one with conditions appears only when they are met.
+
+This is how a list narrows in response to an earlier answer — pick a region, and
+only that region's towns remain — in a single field, rather than a separate field
+per branch.
+
+An option withheld this way is not merely hidden. The server rebuilds the same
+list when the form is submitted and rejects an answer that was never on offer, so
+the list cannot be worked around by editing the page.
+
+<Note>
+Past-answer suggestions are unavailable on a field whose options carry
+conditions. A suggested value is derived from previous responses and carries no
+conditions of its own, so offering one would hand every respondent an answer you
+had deliberately withheld. The switch stays visible and explains this.
+</Note>

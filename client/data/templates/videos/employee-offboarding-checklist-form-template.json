@@ -1,0 +1,92 @@
+{
+  "schema": 1,
+  "slug": "employee-offboarding-checklist-form-template",
+  "version": "bfc65945",
+  "recordedAt": "2026-10-19T19:11:18.202Z",
+  "uploadDate": "2026-10-16",
+  "title": "צ׳קליסט עזיבת עובד: תבנית למשימות, אחראים ומצב העזיבה",
+  "description": "סרטון קצר על תבנית צ׳קליסט עזיבת עובד של Formy: רשומה אחת לכל עזיבה, האחראים ויום העבודה האחרון, מצב החפיפה, הציוד, ההרשאות והמסמכים, ומה שעוד פתוח, עם אחראי ותאריך יעד.",
+  "duration": 40.7,
+  "width": 1280,
+  "height": 720,
+  "media": {
+    "video": "employee-offboarding-checklist-form-template.bfc65945.mp4",
+    "poster": {
+      "jpg": "employee-offboarding-checklist-form-template.bfc65945.jpg",
+      "webp": "employee-offboarding-checklist-form-template.bfc65945.webp",
+      "avif": "employee-offboarding-checklist-form-template.bfc65945.avif"
+    },
+    "captions": "employee-offboarding-checklist-form-template.bfc65945.he.vtt",
+    "bytes": {
+      "video": 3772609,
+      "jpg": 74861,
+      "webp": 31068,
+      "avif": 22186,
+      "captions": 796
+    }
+  },
+  "portrait": null,
+  "chapters": [
+    {
+      "start": 0,
+      "title": "מה זה צ׳קליסט עזיבת עובד"
+    },
+    {
+      "start": 12.57,
+      "title": "מה יש בתבנית"
+    },
+    {
+      "start": 26.13,
+      "title": "מה מקבלים"
+    }
+  ],
+  "cues": [
+    {
+      "start": 1.67,
+      "end": 6.7,
+      "text": "צ׳קליסט עזיבת עובד הוא רשומה אחת לכל עזיבה, למשאבי אנוש ולתפעול."
+    },
+    {
+      "start": 7.2,
+      "end": 12.23,
+      "text": "המנהל הישיר, יום העבודה האחרון, ומי מקבל את החפיפה."
+    },
+    {
+      "start": 12.73,
+      "end": 17.43,
+      "text": "ומצב נפרד לחפיפה, לציוד, להרשאות ולמסמכים."
+    },
+    {
+      "start": 18.23,
+      "end": 21.4,
+      "text": "נשאר חשבון משותף? מסמנים שהוא עוד פתוח."
+    },
+    {
+      "start": 21.9,
+      "end": 25.8,
+      "text": "כותבים מה נשאר, מי אחראי, ועד מתי."
+    },
+    {
+      "start": 26.3,
+      "end": 29.07,
+      "text": "חותמים, ושומרים את מצב העזיבה."
+    },
+    {
+      "start": 32.43,
+      "end": 37.27,
+      "text": "ובטבלה אחת רואים כל עזיבה: מה נסגר ומה עוד פתוח."
+    }
+  ],
+  "placement": "after-preview",
+  "youtubeId": "HIp-3ENHw3c",
+  "placements": [
+    {
+      "where": "/templates/employee-offboarding-checklist-form-template (own page, TemplateVideo, placement after-preview)",
+      "status": "added",
+      "format": "16:9",
+      "owner": "worker (client/data/templates/videos/employee-offboarding-checklist-form-template.json) + central TemplateVideo",
+      "reason": "Primary and only home (VOLUME MODE: no placements beyond the template page). The video follows the live preview: what is inside the checklist (owners, last day, a separate status per task), a departure updated on a phone with a shared account left open, its owner and target date, signed and saved, and the table of every departure showing what is closed and what is still open."
+    }
+  ],
+  "screenOnly": true
+}

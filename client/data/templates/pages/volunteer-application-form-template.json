@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "slug": "volunteer-application-form-template",
+  "sources": [
+    {
+      "title": "למי הסמכות להפנות מתנדבים",
+      "url": "https://www.btl.gov.il/benefits/Volunteer_Rights/Pages/%D7%9C%D7%9E%D7%99%20%D7%94%D7%A1%D7%9E%D7%9B%D7%95%D7%AA%20%D7%9C%D7%94%D7%A4%D7%A0%D7%95%D7%AA%20%D7%9E%D7%AA%D7%A0%D7%93%D7%91%D7%99%D7%9D.aspx",
+      "publisher": "הביטוח הלאומי",
+      "accessed": "2026-11-12"
+    },
+    {
+      "title": "בל/252: הפניה למתנדב (PDF, מהדורה 12.2009)",
+      "url": "https://www.btl.gov.il/%D7%98%D7%A4%D7%A1%D7%99%D7%9D%20%D7%95%D7%90%D7%99%D7%A9%D7%95%D7%A8%D7%99%D7%9D/Documents/T252.pdf",
+      "publisher": "הביטוח הלאומי",
+      "accessed": "2026-11-12"
+    },
+    {
+      "title": "הגשת בקשה לקבלת אישור כגוף ציבורי",
+      "url": "https://www.btl.gov.il/benefits/Volunteer_Rights/Pages/%D7%94%D7%92%D7%A9%D7%AA%20%D7%91%D7%A7%D7%A9%D7%94%20%D7%9C%D7%A7%D7%91%D7%9C%D7%AA%20%D7%90%D7%99%D7%A9%D7%95%D7%A8%20%D7%9B%D7%92%D7%95%D7%A3%20%D7%A6%D7%99%D7%91%D7%95%D7%A8%D7%99.aspx",
+      "publisher": "הביטוח הלאומי",
+      "accessed": "2026-11-12"
+    },
+    {
+      "title": "בל/253: בקשה לקבלת אישור כגוף ציבורי המוסמך להפנות מתנדבים (PDF, מהדורה 09.2024)",
+      "url": "https://www.btl.gov.il/%D7%98%D7%A4%D7%A1%D7%99%D7%9D%20%D7%95%D7%90%D7%99%D7%A9%D7%95%D7%A8%D7%99%D7%9D/Documents/t253.pdf",
+      "publisher": "הביטוח הלאומי",
+      "accessed": "2026-11-12"
+    },
+    {
+      "title": "חוק למניעת העסקה של עברייני מין במוסדות מסוימים, התשס\"א-2001, סעיפים 1, 3 ו-13 (נוסח משולב לא רשמי בוויקיטקסט)",
+      "url": "https://he.wikisource.org/wiki/חוק_למניעת_העסקה_של_עברייני_מין_במוסדות_מסוימים#סעיף_3",
+      "publisher": "ויקיטקסט",
+      "accessed": "2026-11-12"
+    },
+    {
+      "title": "חוק למניעת העסקה של עברייני מין במוסד המכוון למתן שירות לקטינים, התשס\"א-2001, כפי שפורסם לראשונה בספר החוקים (לא קראנו שוב)",
+      "url": "https://fs.knesset.gov.il/15/law/15_lsr_300405.pdf",
+      "publisher": "הכנסת",
+      "accessed": "2026-11-06"
+    },
+    {
+      "title": "חוק למניעת העסקה של עברייני מין במוסד המכוון למתן שירות לקטינים (תיקון מס' 2), התשס\"ה-2005 (לא קראנו שוב)",
+      "url": "https://fs.knesset.gov.il/16/law/16_lsr_299659.pdf",
+      "publisher": "הכנסת",
+      "accessed": "2026-11-06"
+    }
+  ],
+  "last_reviewed": "2026-11-12"
+}

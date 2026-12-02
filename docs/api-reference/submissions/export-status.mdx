@@ -1,0 +1,87 @@
+---
+openapi: get /open/forms/{id}/submissions/export/status/{job_id}
+---
+
+# Check Export Status
+
+Check the status and progress of an asynchronous export job started by
+[Export submissions](./export-submissions-csv).
+
+## Authentication & Scope
+
+Requires a signed-in session with permission to view the form, and the job
+must belong to the signed-in user.
+
+**Personal Access Tokens cannot call this endpoint.** A token gets `404`,
+whatever its abilities, because `api/config/sanctum-routes.php` opens no
+submission route to tokens (`AuthenticateWithJwtOrSanctum` answers 404 for a
+route the map does not name). The export it polls is session-only for the
+same reason.
+
+<Note>
+  Corrected on 2026-10-17 (SEO #32). This page used to say the endpoint needs
+  the `forms-read` ability, and showed `form_id` and `user_id` in the
+  response. Neither was true: tokens get 404, and the response carries the
+  fields below. The public reference is
+  [formy.co.il/developers/api](https://formy.co.il/developers/api#not-available).
+</Note>
+
+## Request
+
+```http
+GET /open/forms/{id}/submissions/export/status/{job_id} HTTP/1.1
+Host: formy.co.il
+Cookie: <the signed-in session>
+```
+
+### Path Parameters
+
+| Parameter | Type   | Description                                       |
+| --------- | ------ | ------------------------------------------------- |
+| id        | number | Numeric ID (or slug) of the form.                 |
+| job_id    | string | The `job_id` the export call returned.            |
+
+## Response
+
+`200 OK`, an object with every key below, `null` where it does not apply yet
+(`ExportJobStatusResource`):
+
+```json
+{
+    "job_id": "8b1f4c2e-…",
+    "status": "processing",
+    "progress": 45,
+    "processed_submissions": 450,
+    "total_submissions": 1000,
+    "file_url": null,
+    "error_message": null,
+    "expires_at": null,
+    "created_at": "2026-10-17T09:15:23.000000Z",
+    "updated_at": "2026-10-17T09:15:40.000000Z"
+}
+```
+
+| Field                   | Description                                                                 |
+| ----------------------- | --------------------------------------------------------------------------- |
+| `job_id`                | The export job.                                                             |
+| `status`                | `queued`, `processing`, `completed` or `failed`.                            |
+| `progress`              | Percentage, 0 to 100.                                                       |
+| `processed_submissions` | Responses written so far.                                                   |
+| `total_submissions`     | Responses in the export.                                                    |
+| `file_url`              | The download link once `completed`. A bearer link: anyone holding it can download the file until `expires_at`. |
+| `error_message`         | Why a `failed` export failed.                                               |
+| `expires_at`            | When `file_url` stops working (the workspace's file-link setting, 24 hours by default). |
+| `created_at`, `updated_at` | When the job started and last changed.                                  |
+
+## Error Responses
+
+`404 Not Found` – No such job, it expired, it belongs to another user or form,
+or the request used a Personal Access Token.
+
+`403 Forbidden` – The signed-in user cannot view the form.
+
+## Usage
+
+Start an export, and when it answers `is_async: true`, poll this endpoint every
+few seconds with the returned `job_id` until `status` is `completed` (then
+download `file_url`) or `failed`.

@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/tools",
+  "inputs": {
+    "content": "539384102e3e",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/tools/index.7c51bcaee300.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 40759,
+    "sourceType": "digitalCreation",
+    "alt": "מחשבונים ומחוללים שרצים בדפדפן. מחולל חתימה, בדיקת חתימה, מחולל הצעת מחיר ומחשבוני מס ושכר. הכלים של Formy."
+  },
+  "figures": []
+}

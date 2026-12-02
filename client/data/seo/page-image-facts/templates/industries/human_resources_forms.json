@@ -1,0 +1,33 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/templates/industries/human_resources_forms",
+    "cover": false,
+    "entry": {
+      "kicker": "תבניות",
+      "headline": "טפסי משאבי אנוש וגיוס עובדים",
+      "visual": {
+        "phones": [
+          "/templates/job-application-form-template",
+          "/templates/job-interview-evaluation-form-template",
+          "/templates/hr-policy-acknowledgment-form-template"
+        ]
+      }
+    },
+    "names": [
+      "טופס מועמדות לעבודה",
+      "הערכת ראיון עבודה",
+      "טופס אישור קריאת מדיניות משאבי אנוש"
+    ]
+  },
+  "drawn": {
+    "kicker": "תבניות",
+    "headline": "טפסי משאבי אנוש וגיוס עובדים"
+  },
+  "lines": {
+    "headline": [
+      "טפסי משאבי אנוש",
+      "וגיוס עובדים"
+    ]
+  }
+}
