@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/developers",
+  "inputs": {
+    "content": "cd91541c5533",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/developers/index.a837424b5888.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 45437,
+    "sourceType": "digitalCreation",
+    "alt": "Formy developer docs. The REST API, signed webhooks, the embed SDK, prefill links and MCP."
+  },
+  "figures": []
+}

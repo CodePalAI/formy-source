@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "path": "/templates/form-135",
+  "inputs": {
+    "content": "826ca6e473be",
+    "page": "cae2f3c8298b",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/templates/form-135.0b3488a820a5.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 79644,
+    "sourceType": "composite",
+    "alt": "טופס 135 - מדריך ושאלון הכנה פרטי. תבנית ב-Formy, עם צילום מסך שלה בטלפון.",
+    "previous": [
+      {
+        "src": "/img/og/templates/form-135.1156d88e1d6d.jpg",
+        "bytes": 80174,
+        "until": "2027-05-08"
+      }
+    ]
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "שאלון הכנה פרטי לקראת טופס 135, עם טקסט פתיחה ואחריו השדות שנת המס שבודקים ועוד",
+      "caption": "כך נראית בטלפון התבנית \"שאלון הכנה פרטי לקראת טופס 135\" של Formy, עוד לפני שתשנו בה משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/form-135-phone-390.909596f31f4c.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 23065
+        },
+        {
+          "src": "/img/figures/templates/form-135-phone-390.684f456e8757.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 39938
+        },
+        {
+          "src": "/img/figures/templates/form-135-phone-780.0be6261cea58.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 38552
+        },
+        {
+          "src": "/img/figures/templates/form-135-phone-780.286a2de20edc.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 82904
+        }
+      ]
+    }
+  ]
+}

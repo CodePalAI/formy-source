@@ -1,0 +1,49 @@
+{
+    "key": "lifecycle.recovery-finish-form-2",
+    "name": "שחזור: טיוטה שנשארה פתוחה — הודעה שנייה",
+    "description": "כשלושה ימים אחרי ההודעה הראשונה, כשהטיוטה עדיין לא פורסמה. ההנחה כאן היא שמשהו תקוע ולא שנשכח, ולכן ההודעה מציעה מוצא ולא תזכורת נוספת.",
+    "category": "lifecycle",
+    "trigger_key": "form.created",
+    "body_format": "blocks",
+    "default_locale": "he",
+    "from_name": null,
+    "from_email": null,
+    "reply_to": null,
+    "is_system": true,
+    "content": {
+        "he": {
+            "subject": "משהו תקוע ב\"{{ form.title }}\"?",
+            "preheader": "אם הטופס לא יוצא לדרך, אולי אנחנו יכולים לעזור",
+            "blocks": [
+                {
+                    "type": "heading",
+                    "text": "אם נתקעת, זה כנראה באשמתנו"
+                },
+                {
+                    "type": "paragraph",
+                    "text": "\"{{ form.title }}\" עדיין בטיוטה. אם עצרת כי חסר שדה מסוים, כי לא ברור איך מגיעות התגובות או כי פשוט לא היה זמן — כל אלה דברים שאפשר לפתור בכמה דקות."
+                },
+                {
+                    "type": "paragraph",
+                    "text": "אפשר להשיב למייל הזה ולכתוב מה חסר. אנחנו קוראים כל הודעה."
+                },
+                {
+                    "type": "button",
+                    "text": "פתיחת הטופס בעורך",
+                    "url": "{{ form.editor_url }}"
+                },
+                {
+                    "type": "paragraph",
+                    "text": "זו ההודעה האחרונה שנשלח בנושא הזה."
+                },
+                {
+                    "type": "divider"
+                },
+                {
+                    "type": "paragraph",
+                    "text": "כדי להפסיק לקבל עדכונים מסוג זה אפשר <a href=\"{{ unsubscribe_url }}\">להסיר את הכתובת מהרשימה</a> או <a href=\"{{ preferences_url }}\">לעדכן את העדפות הדיוור</a>."
+                }
+            ]
+        }
+    }
+}

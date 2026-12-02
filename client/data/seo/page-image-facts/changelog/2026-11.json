@@ -1,0 +1,31 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/changelog/2026-11",
+    "cover": false,
+    "entry": {
+      "kicker": "מה חדש ב-Formy",
+      "headline": "העדכונים בנובמבר 2026",
+      "visual": {
+        "shot": "/img/product/help-letterhead-he.jpg",
+        "alt": "הגדרות נייר המכתבים ל-PDF: \"כותרת ותחתית\", שם הארגון \"המאפייה של נועה\" ושורת פרטי קשר",
+        "crop": [
+          380,
+          95,
+          640,
+          530
+        ]
+      }
+    },
+    "names": []
+  },
+  "drawn": {
+    "kicker": "מה חדש ב-Formy",
+    "headline": "העדכונים בנובמבר 2026"
+  },
+  "lines": {
+    "headline": [
+      "העדכונים בנובמבר 2026"
+    ]
+  }
+}

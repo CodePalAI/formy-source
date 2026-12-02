@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "path": "/templates/construction-change-order-form-template",
+  "inputs": {
+    "content": "3adb00eb9341",
+    "page": "4894b0e471ea",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/templates/construction-change-order-form-template.ca93036b3cd1.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 63972,
+    "sourceType": "composite",
+    "alt": "הוראת שינוי לפרויקט בנייה ושיפוץ. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון.",
+    "previous": [
+      {
+        "src": "/img/og/templates/construction-change-order-form-template.977d0e339e0a.jpg",
+        "bytes": 64006,
+        "until": "2027-05-08"
+      }
+    ]
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "הוראת שינוי לפרויקט בנייה ושיפוץ, עם השדות אסמכתת הפרויקט או העבודה, אתר או מיקום הביצוע, אסמכתת השינוי ועוד",
+      "caption": "כך נראה הטופס \"הוראת שינוי לפרויקט בנייה ושיפוץ\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/construction-change-order-form-template-phone-390.ac81f3536e8b.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 14801
+        },
+        {
+          "src": "/img/figures/templates/construction-change-order-form-template-phone-390.ae0e9e14ced4.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 22596
+        },
+        {
+          "src": "/img/figures/templates/construction-change-order-form-template-phone-780.ed446ffc7182.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 26128
+        },
+        {
+          "src": "/img/figures/templates/construction-change-order-form-template-phone-780.c63f99407261.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 48756
+        }
+      ]
+    }
+  ]
+}

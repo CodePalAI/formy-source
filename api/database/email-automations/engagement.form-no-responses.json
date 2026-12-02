@@ -1,0 +1,25 @@
+{
+  "key": "engagement.form-no-responses",
+  "name": "טופס ללא תשובות",
+  "description": "יומיים לאחר יצירת הטופס, כשעדיין אין תשובות. מחליף form_no_responses_2d.",
+  "trigger_event": "form.no_responses",
+  "trigger_filters": null,
+  "exit_events": [
+    "form.first_submission"
+  ],
+  "goal_event": "form.first_submission",
+  "goal_window_hours": 168,
+  "reentry_policy": "once",
+  "status": "shadow",
+  "steps": [
+    {
+      "position": 1,
+      "type": "send",
+      "template_key": "lifecycle.form-no-responses",
+      "conditions": [
+        "form.still_exists",
+        "form.still_has_no_responses"
+      ]
+    }
+  ]
+}

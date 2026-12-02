@@ -1,0 +1,620 @@
+{
+  "schema": 1,
+  "he": {
+    "name": "תבנית לטופס בקשת הערכת שווי לטרייד-אין",
+    "short_description": "תבנית בעברית לטופס בקשת הערכת שווי לרכב בטרייד-אין: פרטי הרכב, שנת ייצור, קילומטראז', מצב כללי, היסטוריית תאונות וצירוף תמונות (ממסלול Lite) — לסוחרי רכב, מגרשים וסוכנויות.",
+    "seo_title": "טופס הערכת שווי רכב — תבנית בקשת טרייד-אין בעברית | Formy",
+    "seo_description": "צרו טופס בקשת הערכת שווי לרכב בטרייד-אין בעברית: פרטי רכב, קילומטראז', מצב כללי, היסטוריית תאונות וצירוף תמונות (ממסלול Lite). מתאים לסוחרי רכב ולסוכנויות.",
+    "description": "<h1>טופס בקשת הערכת שווי לטרייד-אין</h1><p>תבנית זו מיועדת לסוחרי רכב, למגרשי מכוניות, לסוכנויות יבואן ולחברות שקונות רכב, לקבלת בקשות להערכת שווי רכב לקראת עסקת טרייד-אין. הלקוח ממלא בטופס אחד את פרטי הרכב, שנת הייצור, הקילומטראז', המצב הכללי והיסטוריית התאונות, ומצרף תמונות — כך אתם מקבלים את כל המידע הדרוש להערכה ראשונית ולחזרה ללקוח עם הצעה.</p><h2 id=\"tradein-when\">מתי משתמשים בטופס הערכת שווי</h2><p>הטופס מתאים לכל לקוח שמעוניין למכור או להחליף את רכבו במסגרת רכישת רכב אחר. במקום בירור טלפוני ארוך, הלקוח ממלא את הפרטים ומצרף תמונות, ואתם מקבלים בסיס מסודר להערכה — מה שמקצר את התהליך ומשפר את חוויית הלקוח.</p><h2 id=\"tradein-fields\">מה כדאי לכלול בטופס</h2><p>טופס בקשת הערכת שווי טוב כולל את פרטי הלקוח, יצרן ודגם הרכב, שנת ייצור, מספר רישוי, קריאת מד המרחק, יד (מספר בעלים), סוג הבעלות (פרטי/חברה/ליסינג), מצב מכני וחיצוני כללי, היסטוריית תאונות ותיקונים, וצירוף תמונות פנים וחוץ. ככל שהמידע מלא יותר, כך ההערכה מדויקת ומהירה יותר.</p><h2 id=\"tradein-who\">למי התבנית מתאימה</h2><p>התבנית מתאימה לסוחרי רכב, מגרשי מכוניות יד שנייה, סוכנויות יבואן, חברות שקונות רכב, ומתווכי רכב. היא שימושית לכל עסק שמקבל בקשות להערכת שווי ורוצה תהליך מסודר לאיסוף פרטים ולמתן הצעה.</p><h2 id=\"tradein-value\">איך מתבצעת הערכת שווי רכב</h2><p>הערכת שווי רכב מתבססת על דגם ושנת ייצור, קילומטראז', מספר ידיים, מצב מכני וחיצוני, היסטוריית תאונות ותיקונים, ומחירון השוק. טופס מסודר שמרכז את כל הנתונים האלה מאפשר לכם לתת הערכה ראשונית מהירה, ולתאם בדיקה פיזית רק כשהעסקה רלוונטית — וכך לחסוך זמן לשני הצדדים.</p><h2 id=\"tradein-formy\">למה לבנות את הטופס ב-Formy</h2><p>כל בקשה נשמרת אוטומטית, אפשר לקבל התראות, ולחבר את הטופס לתהליכי <a href=\"/solutions/lead-generation-forms\">איסוף לידים</a> ו<a href=\"/solutions/digital-forms\">טפסים דיגיטליים</a>. צירוף תמונות לטופס זמין ממסלול Lite.</p><h2 id=\"tradein-related\">טפסי רכב נוספים לתהליך המכירה</h2><p>בקשת הערכת שווי מתחברת לשאר תהליך מכירת הרכב: את מצב הרכב מתעדים ב<a href=\"/templates/vehicle-inspection-checklist-form-template\">טופס בדיקת רכב וצ'ק ליסט</a> וב<a href=\"/templates/vehicle-damage-report-form-template\">טופס דיווח נזק לרכב</a>, את העסקה סוגרים עם <a href=\"/templates/car-sale-agreement-form-template\">זיכרון דברים למכירת רכב</a>, ואת מסירת הרכב מתעדים ב<a href=\"/templates/vehicle-handover-form-template\">טופס מסירת רכב</a>. עוד תבניות במרכז <a href=\"/templates/industries/automotive_forms\">טפסי הרכב</a>.</p>",
+    "questions": [
+      {
+        "question": "מה זה טופס בקשת הערכת שווי לטרייד-אין?",
+        "answer": "זהו טופס מקוון שבו הלקוח ממלא את פרטי רכבו — דגם, שנת ייצור, קילומטראז', מצב כללי והיסטוריית תאונות — ומצרף תמונות (ממסלול Lite), כדי לקבל הערכת שווי לקראת עסקת טרייד-אין. העסק מקבל את כל המידע הדרוש להערכה ראשונית ולחזרה ללקוח עם הצעה."
+      },
+      {
+        "question": "אילו פרטים כדאי לבקש בטופס?",
+        "answer": "מומלץ לבקש פרטי לקוח, יצרן ודגם, שנת ייצור, מספר רישוי, קריאת מד המרחק, יד (מספר בעלים), סוג בעלות, מצב מכני וחיצוני, היסטוריית תאונות ותיקונים, וצירוף תמונות (ממסלול Lite) פנים וחוץ. ככל שהמידע מלא יותר, כך ההערכה מדויקת ומהירה יותר."
+      },
+      {
+        "question": "איך מתבצעת הערכת שווי רכב?",
+        "answer": "הערכת שווי מתבססת על דגם ושנת ייצור, קילומטראז', מספר ידיים, מצב מכני וחיצוני, היסטוריית תאונות ומחירון השוק. טופס שמרכז את כל הנתונים מאפשר לתת הערכה ראשונית מהירה ולתאם בדיקה פיזית רק כשהעסקה רלוונטית."
+      },
+      {
+        "question": "למי התבנית מתאימה?",
+        "answer": "התבנית מתאימה לסוחרי רכב, מגרשי מכוניות יד שנייה, סוכנויות יבואן, חברות שקונות רכב ומתווכי רכב — לכל עסק שמקבל בקשות להערכת שווי ורוצה תהליך מסודר לאיסוף פרטים ומתן הצעה."
+      },
+      {
+        "question": "אפשר לצרף תמונות של הרכב?",
+        "answer": "כן. הלקוח יכול לצרף תמונות פנים וחוץ של הרכב ישירות מהנייד, מה שמאפשר הערכה מדויקת יותר ומקצר את הצורך בבדיקה פיזית בשלב הראשון. צירוף תמונות לטופס זמין ממסלול Lite."
+      }
+    ],
+    "structure": {
+      "color": "#2563eb",
+      "layout_rtl": true,
+      "title": "טופס בקשת הערכת שווי לטרייד-אין",
+      "description": "<p>מלאו את פרטי הרכב, מצבו והיסטוריית התאונות, וצרפו תמונות — ונחזור אליכם עם הערכת שווי.</p>",
+      "properties": [
+        {
+          "id": "trade-in-valuation-request-form-template-header",
+          "help": "",
+          "name": "כותרת הטופס",
+          "type": "nf-text",
+          "align": "right",
+          "width": "full",
+          "hidden": false,
+          "content": "<h1>טופס בקשת הערכת שווי לטרייד-\u2060אין</h1><p>מלאו את פרטי הרכב, מצבו והיסטוריית התאונות, וצרפו תמונות — ונחזור אליכם עם הערכת שווי.</p>",
+          "required": false,
+          "placeholder": ""
+        },
+        {
+          "id": "trade-in-valuation-request-form-template-customer-name",
+          "help": "",
+          "name": "שם מלא",
+          "type": "text",
+          "width": "1/2",
+          "hidden": false,
+          "required": true,
+          "multi_lines": false,
+          "placeholder": "שם פרטי ושם משפחה",
+          "generates_uuid": false,
+          "max_char_limit": 250,
+          "hide_field_name": false,
+          "show_char_limit": false
+        },
+        {
+          "id": "trade-in-valuation-request-form-template-customer-phone",
+          "help": "",
+          "name": "טלפון",
+          "type": "phone_number",
+          "width": "1/2",
+          "hidden": false,
+          "required": true,
+          "placeholder": ""
+        },
+        {
+          "id": "trade-in-valuation-request-form-template-customer-email",
+          "help": "",
+          "name": "אימייל",
+          "type": "email",
+          "width": "full",
+          "hidden": false,
+          "required": true,
+          "placeholder": ""
+        },
+        {
+          "id": "trade-in-valuation-request-form-template-vehicle-make",
+          "help": "",
+          "name": "יצרן ודגם הרכב",
+          "type": "text",
+          "width": "1/2",
+          "hidden": false,
+          "required": true,
+          "multi_lines": false,
+          "placeholder": "למשל: טויוטה קורולה",
+          "generates_uuid": false,
+          "max_char_limit": 250,
+          "hide_field_name": false,
+          "show_char_limit": false
+        },
+        {
+          "id": "trade-in-valuation-request-form-template-vehicle-plate",
+          "help": "",
+          "name": "מספר רישוי",
+          "type": "text",
+          "width": "1/2",
+          "hidden": false,
+          "required": true,
+          "multi_lines": false,
+          "placeholder": "למשל: 12-345-67",
+          "generates_uuid": false,
+          "max_char_limit": 250,
+          "hide_field_name": false,
+          "show_char_limit": false
+        },
+        {
+          "id": "trade-in-valuation-request-form-template-vehicle-year",
+          "help": "",
+          "name": "שנת ייצור",
+          "type": "text",
+          "width": "1/2",
+          "hidden": false,
+          "required": false,
+          "multi_lines": false,
+          "placeholder": "למשל: 2019",
+          "generates_uuid": false,
+          "max_char_limit": 10,
+          "hide_field_name": false,
+          "show_char_limit": false
+        },
+        {
+          "id": "trade-in-valuation-request-form-template-vehicle-odometer",
+          "help": "",
+          "name": "קילומטראז' (קריאת מד המרחק)",
+          "type": "text",
+          "width": "1/2",
+          "hidden": false,
+          "required": false,
+          "multi_lines": false,
+          "placeholder": "למשל: 86,000 ק\"מ",
+          "generates_uuid": false,
+          "max_char_limit": 20,
+          "hide_field_name": false,
+          "show_char_limit": false
+        },
+        {
+          "id": "trade-in-valuation-request-form-template-owners",
+          "help": "",
+          "name": "יד (מספר בעלים)",
+          "type": "text",
+          "width": "1/2",
+          "hidden": false,
+          "required": false,
+          "multi_lines": false,
+          "placeholder": "למשל: יד שנייה",
+          "generates_uuid": false,
+          "max_char_limit": 20,
+          "hide_field_name": false,
+          "show_char_limit": false
+        },
+        {
+          "id": "trade-in-valuation-request-form-template-ownership",
+          "help": "",
+          "name": "סוג הבעלות",
+          "type": "select",
+          "width": "1/2",
+          "hidden": false,
+          "required": false,
+          "placeholder": "",
+          "select": {
+            "options": [
+              {
+                "name": "פרטי",
+                "id": "ownership-private"
+              },
+              {
+                "name": "חברה",
+                "id": "ownership-company"
+              },
+              {
+                "name": "ליסינג",
+                "id": "ownership-leasing"
+              },
+              {
+                "name": "השכרה",
+                "id": "ownership-rental"
+              }
+            ]
+          }
+        },
+        {
+          "id": "trade-in-valuation-request-form-template-condition",
+          "help": "",
+          "name": "מצב כללי של הרכב",
+          "type": "select",
+          "width": "1/2",
+          "hidden": false,
+          "required": false,
+          "placeholder": "",
+          "select": {
+            "options": [
+              {
+                "name": "מצוין",
+                "id": "condition-excellent"
+              },
+              {
+                "name": "טוב",
+                "id": "condition-good"
+              },
+              {
+                "name": "בינוני",
+                "id": "condition-fair"
+              },
+              {
+                "name": "דורש שיפוץ",
+                "id": "condition-needs-refurbishment"
+              }
+            ]
+          }
+        },
+        {
+          "id": "trade-in-valuation-request-form-template-accident-history",
+          "help": "",
+          "name": "היסטוריית תאונות",
+          "type": "select",
+          "width": "1/2",
+          "hidden": false,
+          "required": false,
+          "placeholder": "",
+          "select": {
+            "options": [
+              {
+                "name": "ללא תאונות",
+                "id": "accident-none"
+              },
+              {
+                "name": "תאונה קלה",
+                "id": "accident-minor"
+              },
+              {
+                "name": "תאונה משמעותית",
+                "id": "accident-major"
+              }
+            ]
+          }
+        },
+        {
+          "id": "trade-in-valuation-request-form-template-repairs",
+          "help": "",
+          "name": "תיקונים ושיפוצים שבוצעו",
+          "type": "text",
+          "width": "full",
+          "hidden": false,
+          "required": false,
+          "multi_lines": true,
+          "placeholder": "למשל: החלפת מנוע, צביעת דלת, החלפת מצמד",
+          "generates_uuid": false,
+          "max_char_limit": 1500,
+          "hide_field_name": false,
+          "show_char_limit": false
+        },
+        {
+          "id": "trade-in-valuation-request-form-template-photos",
+          "help": "צרפו תמונות של הרכב מבפנים ומבחוץ להערכה מדויקת.",
+          "name": "צירוף תמונות פנים וחוץ",
+          "type": "files",
+          "width": "full",
+          "hidden": false,
+          "required": false,
+          "multiple": true,
+          "placeholder": null
+        },
+        {
+          "id": "trade-in-valuation-request-form-template-notes",
+          "help": "",
+          "name": "הערות נוספות",
+          "type": "text",
+          "width": "full",
+          "hidden": false,
+          "required": false,
+          "multi_lines": true,
+          "placeholder": "כל מידע נוסף שיעזור בהערכה",
+          "generates_uuid": false,
+          "max_char_limit": 1000,
+          "hide_field_name": false,
+          "show_char_limit": false
+        }
+      ],
+      "re_fillable": false,
+      "use_captcha": false,
+      "redirect_url": null,
+      "submitted_text": "<p>תודה, בקשת הערכת השווי התקבלה. נבחן את הפרטים ונחזור אליכם עם הצעה.</p>",
+      "uppercase_labels": false,
+      "submit_button_text": "שליחת בקשה להערכה",
+      "re_fill_button_text": "בקשת הערכה נוספת"
+    }
+  },
+  "fallback": {
+    "id": 1005,
+    "created_at": "2026-06-04T00:00:00.000000Z",
+    "updated_at": "2026-06-04T00:00:00.000000Z",
+    "slug": "trade-in-valuation-request-form-template",
+    "name": "תבנית לטופס בקשת הערכת שווי לטרייד-אין",
+    "short_description": "תבנית בעברית לטופס בקשת הערכת שווי לרכב בטרייד-אין: פרטי הרכב, שנת ייצור, קילומטראז', מצב כללי, היסטוריית תאונות וצירוף תמונות (ממסלול Lite) — לסוחרי רכב, מגרשים וסוכנויות.",
+    "seo_title": "טופס הערכת שווי רכב — תבנית בקשת טרייד-אין בעברית | Formy",
+    "seo_description": "צרו טופס בקשת הערכת שווי לרכב בטרייד-אין בעברית: פרטי רכב, שנת ייצור, קילומטראז', מצב כללי, היסטוריית תאונות וצירוף תמונות. מתאים לסוחרי רכב, מגרשים וסוכנויות.",
+    "description": "<h1>טופס בקשת הערכת שווי לטרייד-אין</h1><p>תבנית זו מיועדת לסוחרי רכב, למגרשי מכוניות, לסוכנויות יבואן ולחברות שקונות רכב, לקבלת בקשות להערכת שווי רכב לקראת עסקת טרייד-אין. הלקוח ממלא בטופס אחד את פרטי הרכב, שנת הייצור, הקילומטראז', המצב הכללי והיסטוריית התאונות, ומצרף תמונות (ממסלול Lite) — כך אתם מקבלים את כל המידע הדרוש להערכה ראשונית ולחזרה ללקוח עם הצעה.</p><h2 id=\"tradein-when\">מתי משתמשים בטופס הערכת שווי</h2><p>הטופס מתאים לכל לקוח שמעוניין למכור או להחליף את רכבו במסגרת רכישת רכב אחר. במקום בירור טלפוני ארוך, הלקוח ממלא את הפרטים ומצרף תמונות (ממסלול Lite), ואתם מקבלים בסיס מסודר להערכה — מה שמקצר את התהליך ומשפר את חוויית הלקוח.</p><h2 id=\"tradein-fields\">מה כדאי לכלול בטופס</h2><p>טופס בקשת הערכת שווי טוב כולל את פרטי הלקוח, יצרן ודגם הרכב, שנת ייצור, מספר רישוי, קריאת מד המרחק, יד (מספר בעלים), סוג הבעלות (פרטי/חברה/ליסינג), מצב מכני וחיצוני כללי, היסטוריית תאונות ותיקונים, וצירוף תמונות פנים וחוץ (ממסלול Lite). ככל שהמידע מלא יותר, כך ההערכה מדויקת ומהירה יותר.</p><h2 id=\"tradein-who\">למי התבנית מתאימה</h2><p>התבנית מתאימה לסוחרי רכב, מגרשי מכוניות יד שנייה, סוכנויות יבואן, חברות שקונות רכב, ומתווכי רכב. היא שימושית לכל עסק שמקבל בקשות להערכת שווי ורוצה תהליך מסודר לאיסוף פרטים ולמתן הצעה.</p><h2 id=\"tradein-value\">איך מתבצעת הערכת שווי רכב</h2><p>הערכת שווי רכב מתבססת על דגם ושנת ייצור, קילומטראז', מספר ידיים, מצב מכני וחיצוני, היסטוריית תאונות ותיקונים, ומחירון השוק. טופס מסודר שמרכז את כל הנתונים האלה מאפשר לכם לתת הערכה ראשונית מהירה, ולתאם בדיקה פיזית רק כשהעסקה רלוונטית — וכך לחסוך זמן לשני הצדדים.</p><h2 id=\"tradein-formy\">למה לבנות את הטופס ב-Formy</h2><p>כל בקשה נשמרת אוטומטית, אפשר לקבל התראות, ולחבר את הטופס לתהליכי <a href=\"/solutions/lead-generation-forms\">איסוף לידים</a> ו<a href=\"/solutions/digital-forms\">טפסים דיגיטליים</a>. צירוף תמונות לטופס זמין ממסלול Lite.</p><h2 id=\"tradein-related\">טפסי רכב נוספים לתהליך המכירה</h2><p>בקשת הערכת שווי מתחברת לשאר תהליך מכירת הרכב: את מצב הרכב מתעדים ב<a href=\"/templates/vehicle-inspection-checklist-form-template\">טופס בדיקת רכב וצ'ק ליסט</a> וב<a href=\"/templates/vehicle-damage-report-form-template\">טופס דיווח נזק לרכב</a>, את העסקה סוגרים עם <a href=\"/templates/car-sale-agreement-form-template\">זיכרון דברים למכירת רכב</a>, ואת מסירת הרכב מתעדים ב<a href=\"/templates/vehicle-handover-form-template\">טופס מסירת רכב</a>. עוד תבניות במרכז <a href=\"/templates/industries/automotive_forms\">טפסי הרכב</a>.</p>",
+    "fill_cta_label": null,
+    "fill_cta_url": null,
+    "download_label": null,
+    "download_url": null,
+    "image_url": "/img/templates/photo-1568605117036-5fe5e7bab0b7.jpg",
+    "cover_image_url": null,
+    "types": [
+      "quote_forms",
+      "request_forms",
+      "registration_forms"
+    ],
+    "industries": [
+      "automotive_forms"
+    ],
+    "related_templates": [
+      "test-drive-booking-form-template",
+      "vehicle-inspection-checklist-form-template",
+      "vehicle-service-booking-form-template",
+      "product-inquiry-and-quote-request-form-template"
+    ],
+    "questions": [
+      {
+        "question": "מה זה טופס בקשת הערכת שווי לטרייד-אין?",
+        "answer": "זהו טופס מקוון שבו הלקוח ממלא את פרטי רכבו — דגם, שנת ייצור, קילומטראז', מצב כללי והיסטוריית תאונות — ומצרף תמונות (ממסלול Lite), כדי לקבל הערכת שווי לקראת עסקת טרייד-אין. העסק מקבל את כל המידע הדרוש להערכה ראשונית ולחזרה ללקוח עם הצעה."
+      },
+      {
+        "question": "אילו פרטים כדאי לבקש בטופס?",
+        "answer": "מומלץ לבקש פרטי לקוח, יצרן ודגם, שנת ייצור, מספר רישוי, קריאת מד המרחק, יד (מספר בעלים), סוג בעלות, מצב מכני וחיצוני, היסטוריית תאונות ותיקונים, וצירוף תמונות (ממסלול Lite) פנים וחוץ. ככל שהמידע מלא יותר, כך ההערכה מדויקת ומהירה יותר."
+      },
+      {
+        "question": "איך מתבצעת הערכת שווי רכב?",
+        "answer": "הערכת שווי מתבססת על דגם ושנת ייצור, קילומטראז', מספר ידיים, מצב מכני וחיצוני, היסטוריית תאונות ומחירון השוק. טופס שמרכז את כל הנתונים מאפשר לתת הערכה ראשונית מהירה ולתאם בדיקה פיזית רק כשהעסקה רלוונטית."
+      },
+      {
+        "question": "למי התבנית מתאימה?",
+        "answer": "התבנית מתאימה לסוחרי רכב, מגרשי מכוניות יד שנייה, סוכנויות יבואן, חברות שקונות רכב ומתווכי רכב — לכל עסק שמקבל בקשות להערכת שווי ורוצה תהליך מסודר לאיסוף פרטים ומתן הצעה."
+      },
+      {
+        "question": "אפשר לצרף תמונות של הרכב?",
+        "answer": "כן. הלקוח יכול לצרף תמונות פנים וחוץ של הרכב ישירות מהנייד, מה שמאפשר הערכה מדויקת יותר ומקצר את הצורך בבדיקה פיזית בשלב הראשון. צירוף תמונות לטופס זמין ממסלול Lite."
+      }
+    ],
+    "structure": {
+      "color": "#2563eb",
+      "language": "he",
+      "layout_rtl": true,
+      "properties": [
+        {
+          "id": "trade-in-valuation-request-form-template-header",
+          "type": "nf-text",
+          "align": "right",
+          "width": "full",
+          "hidden": false,
+          "required": false,
+          "help": "",
+          "name": "כותרת הטופס",
+          "content": "<h1>טופס בקשת הערכת שווי לטרייד-\u2060אין</h1><p>מלאו את פרטי הרכב, מצבו והיסטוריית התאונות, וצרפו תמונות — ונחזור אליכם עם הערכת שווי.</p>",
+          "placeholder": ""
+        },
+        {
+          "id": "trade-in-valuation-request-form-template-customer-name",
+          "type": "text",
+          "width": "1/2",
+          "hidden": false,
+          "required": true,
+          "multi_lines": false,
+          "generates_uuid": false,
+          "max_char_limit": 250,
+          "hide_field_name": false,
+          "show_char_limit": false,
+          "help": "",
+          "name": "שם מלא",
+          "placeholder": "שם פרטי ושם משפחה"
+        },
+        {
+          "id": "trade-in-valuation-request-form-template-customer-phone",
+          "type": "phone_number",
+          "width": "1/2",
+          "hidden": false,
+          "required": true,
+          "help": "",
+          "name": "טלפון",
+          "placeholder": ""
+        },
+        {
+          "id": "trade-in-valuation-request-form-template-customer-email",
+          "type": "email",
+          "width": "full",
+          "hidden": false,
+          "required": true,
+          "help": "",
+          "name": "אימייל",
+          "placeholder": ""
+        },
+        {
+          "id": "trade-in-valuation-request-form-template-vehicle-make",
+          "type": "text",
+          "width": "1/2",
+          "hidden": false,
+          "required": true,
+          "multi_lines": false,
+          "generates_uuid": false,
+          "max_char_limit": 250,
+          "hide_field_name": false,
+          "show_char_limit": false,
+          "help": "",
+          "name": "יצרן ודגם הרכב",
+          "placeholder": "למשל: טויוטה קורולה"
+        },
+        {
+          "id": "trade-in-valuation-request-form-template-vehicle-plate",
+          "type": "text",
+          "width": "1/2",
+          "hidden": false,
+          "required": true,
+          "multi_lines": false,
+          "generates_uuid": false,
+          "max_char_limit": 250,
+          "hide_field_name": false,
+          "show_char_limit": false,
+          "help": "",
+          "name": "מספר רישוי",
+          "placeholder": "למשל: 12-345-67"
+        },
+        {
+          "id": "trade-in-valuation-request-form-template-vehicle-year",
+          "type": "text",
+          "width": "1/2",
+          "hidden": false,
+          "required": false,
+          "multi_lines": false,
+          "generates_uuid": false,
+          "max_char_limit": 10,
+          "hide_field_name": false,
+          "show_char_limit": false,
+          "help": "",
+          "name": "שנת ייצור",
+          "placeholder": "למשל: 2019"
+        },
+        {
+          "id": "trade-in-valuation-request-form-template-vehicle-odometer",
+          "type": "text",
+          "width": "1/2",
+          "hidden": false,
+          "required": false,
+          "multi_lines": false,
+          "generates_uuid": false,
+          "max_char_limit": 20,
+          "hide_field_name": false,
+          "show_char_limit": false,
+          "help": "",
+          "name": "קילומטראז' (קריאת מד המרחק)",
+          "placeholder": "למשל: 86,000 ק\"מ"
+        },
+        {
+          "id": "trade-in-valuation-request-form-template-owners",
+          "type": "text",
+          "width": "1/2",
+          "hidden": false,
+          "required": false,
+          "multi_lines": false,
+          "generates_uuid": false,
+          "max_char_limit": 20,
+          "hide_field_name": false,
+          "show_char_limit": false,
+          "help": "",
+          "name": "יד (מספר בעלים)",
+          "placeholder": "למשל: יד שנייה"
+        },
+        {
+          "id": "trade-in-valuation-request-form-template-ownership",
+          "type": "select",
+          "width": "1/2",
+          "hidden": false,
+          "select": {
+            "options": [
+              {
+                "id": "ownership-private",
+                "name": "פרטי"
+              },
+              {
+                "id": "ownership-company",
+                "name": "חברה"
+              },
+              {
+                "id": "ownership-leasing",
+                "name": "ליסינג"
+              },
+              {
+                "id": "ownership-rental",
+                "name": "השכרה"
+              }
+            ]
+          },
+          "required": false,
+          "help": "",
+          "name": "סוג הבעלות",
+          "placeholder": ""
+        },
+        {
+          "id": "trade-in-valuation-request-form-template-condition",
+          "type": "select",
+          "width": "1/2",
+          "hidden": false,
+          "select": {
+            "options": [
+              {
+                "id": "condition-excellent",
+                "name": "מצוין"
+              },
+              {
+                "id": "condition-good",
+                "name": "טוב"
+              },
+              {
+                "id": "condition-fair",
+                "name": "בינוני"
+              },
+              {
+                "id": "condition-needs-refurbishment",
+                "name": "דורש שיפוץ"
+              }
+            ]
+          },
+          "required": false,
+          "help": "",
+          "name": "מצב כללי של הרכב",
+          "placeholder": ""
+        },
+        {
+          "id": "trade-in-valuation-request-form-template-accident-history",
+          "type": "select",
+          "width": "1/2",
+          "hidden": false,
+          "select": {
+            "options": [
+              {
+                "id": "accident-none",
+                "name": "ללא תאונות"
+              },
+              {
+                "id": "accident-minor",
+                "name": "תאונה קלה"
+              },
+              {
+                "id": "accident-major",
+                "name": "תאונה משמעותית"
+              }
+            ]
+          },
+          "required": false,
+          "help": "",
+          "name": "היסטוריית תאונות",
+          "placeholder": ""
+        },
+        {
+          "id": "trade-in-valuation-request-form-template-repairs",
+          "type": "text",
+          "width": "full",
+          "hidden": false,
+          "required": false,
+          "multi_lines": true,
+          "generates_uuid": false,
+          "max_char_limit": 1500,
+          "hide_field_name": false,
+          "show_char_limit": false,
+          "help": "",
+          "name": "תיקונים ושיפוצים שבוצעו",
+          "placeholder": "למשל: החלפת מנוע, צביעת דלת, החלפת מצמד"
+        },
+        {
+          "id": "trade-in-valuation-request-form-template-photos",
+          "type": "files",
+          "width": "full",
+          "hidden": false,
+          "multiple": true,
+          "required": false,
+          "help": "צרפו תמונות של הרכב מבפנים ומבחוץ להערכה מדויקת.",
+          "name": "צירוף תמונות פנים וחוץ",
+          "placeholder": null
+        },
+        {
+          "id": "trade-in-valuation-request-form-template-notes",
+          "type": "text",
+          "width": "full",
+          "hidden": false,
+          "required": false,
+          "multi_lines": true,
+          "generates_uuid": false,
+          "max_char_limit": 1000,
+          "hide_field_name": false,
+          "show_char_limit": false,
+          "help": "",
+          "name": "הערות נוספות",
+          "placeholder": "כל מידע נוסף שיעזור בהערכה"
+        }
+      ],
+      "re_fillable": false,
+      "use_captcha": false,
+      "redirect_url": null,
+      "uppercase_labels": false,
+      "title": "טופס בקשת הערכת שווי לטרייד-אין",
+      "description": "<p>מלאו את פרטי הרכב, מצבו והיסטוריית התאונות, וצרפו תמונות — ונחזור אליכם עם הערכת שווי.</p>",
+      "submitted_text": "<p>תודה, בקשת הערכת השווי התקבלה. נבחן את הפרטים ונחזור אליכם עם הצעה.</p>",
+      "submit_button_text": "שליחת בקשה להערכה",
+      "re_fill_button_text": "בקשת הערכה נוספת"
+    },
+    "publicly_listed": true,
+    "creator_id": null,
+    "share_url": "https://formy.co.il/templates/trade-in-valuation-request-form-template",
+    "is_new": true,
+    "from_prod": false
+  },
+  "local_order": 105
+}

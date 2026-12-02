@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "path": "/templates/quality-nonconformance-report-form-template",
+  "inputs": {
+    "content": "fdcd452efe1f",
+    "page": "5da926cba0df",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/templates/quality-nonconformance-report-form-template.efb61b22a152.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 65806,
+    "sourceType": "composite",
+    "alt": "טופס דוח אי התאמה והכלה. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון.",
+    "previous": [
+      {
+        "src": "/img/og/templates/quality-nonconformance-report-form-template.79c7ee4a2c73.jpg",
+        "bytes": 65918,
+        "until": "2027-05-08"
+      }
+    ]
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "טופס דוח אי התאמה והכלה מיידית, עם השדות אסמכתת הדוח, תאריך הדיווח, שם המדווח ועוד",
+      "caption": "כך נראה \"טופס דוח אי התאמה והכלה מיידית\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/quality-nonconformance-report-form-template-phone-390.155795bbc11f.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 18537
+        },
+        {
+          "src": "/img/figures/templates/quality-nonconformance-report-form-template-phone-390.0d0a46b493f3.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 29312
+        },
+        {
+          "src": "/img/figures/templates/quality-nonconformance-report-form-template-phone-780.9bf5499d99db.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 31160
+        },
+        {
+          "src": "/img/figures/templates/quality-nonconformance-report-form-template-phone-780.ac7763b9c531.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 61060
+        }
+      ]
+    }
+  ]
+}

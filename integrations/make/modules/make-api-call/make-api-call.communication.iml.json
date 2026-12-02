@@ -1,0 +1,21 @@
+{
+    // Absolute, as in Make's own universal-module template: the path the user
+    // types starts with a slash, and Make collapses the double slash.
+    "url": "https://formy.co.il/api/{{parameters.url}}",
+    "method": "{{parameters.method}}",
+    "type": "text",
+    "qs": {
+        "{{...}}": "{{toCollection(parameters.qs, 'key', 'value')}}"
+    },
+    "headers": {
+        "{{...}}": "{{toCollection(parameters.headers, 'key', 'value')}}"
+    },
+    "body": "{{parameters.body}}",
+    "response": {
+        "output": {
+            "body": "{{body}}",
+            "headers": "{{headers}}",
+            "statusCode": "{{statusCode}}"
+        }
+    }
+}

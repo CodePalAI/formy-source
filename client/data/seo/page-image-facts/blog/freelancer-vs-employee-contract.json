@@ -1,0 +1,27 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/blog/freelancer-vs-employee-contract",
+    "cover": true,
+    "entry": {
+      "kicker": "העסקת פרילנסרים",
+      "headline": "הסכם עבודה עם חשבונית: עצמאי מול שכיר",
+      "visual": {
+        "phone": "/templates/freelance-service-agreement-form-template"
+      }
+    },
+    "names": [
+      "הסכם התקשרות למתן שירותים"
+    ]
+  },
+  "drawn": {
+    "kicker": "העסקת פרילנסרים",
+    "headline": "הסכם עבודה עם חשבונית: עצמאי מול שכיר"
+  },
+  "lines": {
+    "headline": [
+      "הסכם עבודה עם חשבונית:",
+      "עצמאי מול שכיר"
+    ]
+  }
+}

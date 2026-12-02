@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/features/document-studio",
+  "inputs": {
+    "content": "e25f5bc6bd38",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/features/document-studio.100d343e6cbd.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 45814,
+    "sourceType": "digitalCreation",
+    "alt": "שינוי אחד בכל טפסי ההדפסה של הארגון. לקובצי PDF ו-Word, עם תצוגה מקדימה וציון לכל קובץ. פיילוט לארגונים. יכולת של Formy."
+  },
+  "figures": []
+}

@@ -1,0 +1,33 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/help/pdf-to-online-form",
+    "cover": false,
+    "entry": {
+      "kicker": "מרכז העזרה",
+      "headline": "איך מעבירים טופס PDF לטופס מקוון",
+      "visual": {
+        "shot": "/img/product/original-pdf-editor-he.jpg",
+        "alt": "קובץ PDF של הסכם מתן שירותים, ועליו השדות שם הלקוח או הלקוחה ואימייל במקומם",
+        "crop": [
+          278,
+          465,
+          662,
+          630
+        ]
+      }
+    },
+    "names": []
+  },
+  "drawn": {
+    "kicker": "מרכז העזרה",
+    "headline": "איך מעבירים טופס PDF לטופס מקוון"
+  },
+  "lines": {
+    "headline": [
+      "איך מעבירים",
+      "טופס PDF",
+      "לטופס מקוון"
+    ]
+  }
+}

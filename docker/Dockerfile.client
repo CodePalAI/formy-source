@@ -1,0 +1,195 @@
+# Formy: the Node major here is the one CI must test on. Keep it in step with
+# client/.nvmrc — scripts/check-node-version-parity.sh fails the build if the
+# two diverge, because a green CI on a different major says nothing about the
+# image that actually ships.
+#
+# The builder runs on the build host's platform even when the image targets
+# another (multi-arch builds), so the Nuxt build runs once, natively. Its only
+# output is .output/, which is plain JavaScript; the runtime stage below fails
+# a cross-platform build if that ever stops being true.
+#
+# The dependency install is a stage of its own, javascript-deps, so that CI can
+# keep just these layers in its build cache (deploy-prod.yml, "Warm the client
+# dependency layers"). Everything after them changes with every commit.
+FROM --platform=$BUILDPLATFORM node:24-alpine AS javascript-deps
+WORKDIR /app
+
+# It's best to add as few files as possible before running the build commands
+# as they will be re-run everytime one of those files changes.
+#
+# It's possible to run npm install with only the package.json and package-lock.json file.
+
+ADD ./client/package.json ./client/package-lock.json ./
+COPY ./client/patches/ ./patches/
+
+# Install git and other necessary build tools
+RUN apk add --no-cache git
+
+# Clear npm cache, remove existing node_modules, and install dependencies.
+# `--ignore-scripts` is critical here: client/package.json's `postinstall`
+# hook runs `./scripts/reset-stale-generated-artifacts.mjs` and `nuxt
+# prepare`, but at this layer we have only copied package.json/lock and
+# the scripts/ directory does not yet exist in /app. Apply dependency patches
+# explicitly here; their contents also invalidate this layer's cache.
+# The full `client/`
+# tree is copied below and `npm run build` (which runs `prebuild` →
+# `guard:generated` → the same reset script, then `nuxt build`) handles
+# preparation correctly with all sources present.
+RUN npm cache clean --force && \
+    rm -rf node_modules && \
+    npm ci --ignore-scripts && \
+    npm run patches:apply
+
+# Clean up after npm install to free memory
+RUN npm cache clean --force
+
+# Explicitly install the correct version of esbuild
+# RUN npm install esbuild@0.21.5
+
+FROM javascript-deps AS javascript-builder
+
+ADD ./client/ /app/
+
+ARG APP_VERSION=dev
+ARG NUXT_APP_VERSION=dev
+ARG NUXT_PUBLIC_SOURCE_REPO_URL=https://github.com/CodePalAI/formy
+ARG NUXT_PUBLIC_SOURCE_CODE_URL
+
+ENV APP_VERSION=$APP_VERSION
+ENV NUXT_APP_VERSION=$NUXT_APP_VERSION
+ENV NUXT_PUBLIC_SOURCE_REPO_URL=$NUXT_PUBLIC_SOURCE_REPO_URL
+ENV NUXT_PUBLIC_SOURCE_CODE_URL=$NUXT_PUBLIC_SOURCE_CODE_URL
+
+# Nuxt/Vite and Nitro run sequentially in separate processes with this heap.
+# package.json supplies the same default before caller options, so explicit
+# caller limits/flags still win. Nuxt's Vue cache carries the compiled artifacts,
+# not the first process's retained heap, into the verified Nitro-only phase.
+# Keep this separate from the much smaller Fargate runtime budget below.
+#
+# Sized to the 7.75 GiB ubuntu-latest runner, which has ~6.6 GiB free: this
+# heap plus ~0.7 GiB of native memory has to stay in RAM. On 2026-11-03 (6230
+# client modules, Sentry's build plugins off) the client build peaked at
+# 3724-4121 MiB live, the server build at 3132-3505 MiB and Nitro at 3156-3289
+# MiB, at most 73% of this heap, once the Rollup patch and
+# scripts/build-stage.mjs ("Releasing what @vitejs/plugin-vue keeps") stopped
+# two holders keeping 1.2 GiB the build no longer read; with them it had grown
+# to 4668-4799, 4518-4582 and 3066-3257 MiB, and run out of this heap twice in
+# a day while rendering the client chunks. Measured with a GC
+# trace on 2026-10-17 (5768 client modules, ~15% more than on 2026-10-13), with
+# Sentry's map-upload plugins on as they are here, the client build peaks at
+# 4150-4290 MiB live, the server build at 3780-3840 MiB and the Nitro phase at
+# 3200-3310 MiB: at most 76% of this heap. Without the coarser transform maps in
+# scripts/build-stage.mjs ("Per-character source maps") the same commit held
+# 4570-4600, 4060-4090 and 4080-4320 MiB, and at the 5120 MiB this replaces the
+# client build collected continuously near the limit and ran out of heap in the
+# first attempt of deploy run 39053845774. On 2026-10-13 the Vue phase peaked at
+# ~3.8 GiB once the client build was released before the server build; before
+# that it held ~6.5 GiB, and the 10240 MiB cap then let the build swap for 20-45
+# minutes. Raise it only with a new measurement of the live peak (infra/README.md,
+# "Client build performance").
+ARG CLIENT_BUILD_HEAP_MB=5632
+ENV NODE_OPTIONS="--max-old-space-size=${CLIENT_BUILD_HEAP_MB}"
+ARG CLIENT_BUILD_INTERMEDIATE_PUBLIC=false
+ENV CLIENT_BUILD_INTERMEDIATE_PUBLIC=$CLIENT_BUILD_INTERMEDIATE_PUBLIC
+ENV NODE_ENV=production
+ENV NUXT_TELEMETRY_DISABLED=1
+# Source maps remain configured in nuxt.config.ts. GENERATE_SOURCEMAP and
+# VITE_NODE_OPTIONS are not consumed by Nuxt, Nitro or Vite.
+#
+# Every build gives the client and server scripts their Sentry debug ids, with
+# or without a token (client/scripts/sentry-sourcemaps.mjs): sentry-cli runs as
+# its own process, offline, on the client's scripts in the vue phase, before
+# Nitro copies, compresses and measures them, and on the server's once both
+# phases have exited. SENTRY_AUTH_TOKEN, from a BuildKit secret mount (never
+# baked into an image layer), is only needed to upload the source maps; when
+# the secret is absent the export is empty and nothing is uploaded. Here a
+# Sentry failure warns without failing the build, unless
+# FORMY_SENTRY_INJECT_REQUIRED is set (CI sets it), when a script left without
+# its debug id fails it. The build's last step, verify-public-assets.mjs, fails
+# it in every case should a file Nitro serves differ from the size and ETag
+# its table holds.
+ARG FORMY_SENTRY_INJECT_REQUIRED=
+ENV FORMY_SENTRY_INJECT_REQUIRED=$FORMY_SENTRY_INJECT_REQUIRED
+#
+# A `NUXT_BUILD_CONCURRENCY=1` used to be set here and was removed: nothing in
+# Nuxt, Nitro, Vite or this repo ever read that name, so it throttled nothing
+# and only advertised a build constraint that did not exist.
+RUN --mount=type=tmpfs,target=/tmp \
+    --mount=type=secret,id=sentry_auth_token \
+    SENTRY_AUTH_TOKEN="$(cat /run/secrets/sentry_auth_token 2>/dev/null || true)" \
+    npm run build
+
+# `npm run build` exiting 0 does not mean the server bundle is loadable.
+#
+# Nitro runs @rollup/plugin-replace textually over every module, so a value it
+# substitutes ("typeof window" -> '"undefined"') is rewritten inside string
+# literals too. A module that inlines JavaScript source as a string therefore
+# had bare quotes injected into the middle of that literal, cutting it in half.
+# Rollup emitted the chunk, the build reported success, and the PDF route threw
+# `SyntaxError: Unexpected identifier 'undefined'` on import — a 500 on the
+# deployed server, from a green pipeline.
+#
+# Parsing what we are about to ship costs a few seconds and turns that entire
+# class of failure back into a failed build. Scoped to our own chunks: the
+# bundled node_modules are third-party and not what this is guarding.
+#
+# `-n 1` is load-bearing. `node --check` parses only its FIRST argument and
+# silently ignores the rest, so batching files per process would check one in
+# every batch and report success for the others.
+RUN find .output/server/chunks .output/server/index.mjs -name '*.mjs' -type f -print0 \
+    | xargs -0 -r -n 1 -P 4 node --check
+
+FROM node:24-alpine
+WORKDIR /app
+ARG APP_VERSION=dev
+ARG NUXT_APP_VERSION=dev
+ARG NUXT_PUBLIC_SOURCE_REPO_URL=https://github.com/CodePalAI/formy
+ARG NUXT_PUBLIC_SOURCE_CODE_URL
+ENV APP_VERSION=$APP_VERSION
+ENV NUXT_APP_VERSION=$NUXT_APP_VERSION
+ENV NUXT_PUBLIC_SOURCE_REPO_URL=$NUXT_PUBLIC_SOURCE_REPO_URL
+ENV NUXT_PUBLIC_SOURCE_CODE_URL=$NUXT_PUBLIC_SOURCE_CODE_URL
+
+# Cap V8's old space well below the task's memory limit.
+#
+# `ENV` does not cross a `FROM` boundary, so the builder stage's
+# --max-old-space-size settings never reached this runtime image and Node ran
+# with its *default* heap ceiling. That default is derived from the memory Node
+# believes the machine has, and under Fargate that reads as the host's, not the
+# task's 2 GB cgroup limit. V8 therefore had no reason to collect aggressively
+# as it approached 2 GB: it grew until the cgroup OOM-killed the container,
+# which is why MemoryUtilization on formy-client peaked at 98.7% over the last
+# 14 days while averaging 19.8%, and why service_client.tf still carries a note
+# about a container being killed.
+#
+# 1536 MiB is 75% of client_memory (2048). The remainder covers RSS that lives
+# outside the old space: new-space semi-spaces, compiled code, and external
+# ArrayBuffers. Raise this and client_memory together, never alone.
+ENV NODE_OPTIONS="--max-old-space-size=1536"
+COPY --from=javascript-builder --chown=node:node /app/.output/ /app/
+COPY --chown=node:node docker/nitro-keepalive.mjs /app/nitro-keepalive.mjs
+# .output/ was built on BUILDARCH. A native addon in it (a dependency that
+# ships *.node or a shared library) would load on that architecture only, so a
+# cross-platform build stops here instead of shipping a server that crashes on
+# first import.
+ARG BUILDARCH
+ARG TARGETARCH
+RUN ls /app/ \
+    && if [ "$TARGETARCH" != "$BUILDARCH" ]; then \
+         native="$(find /app -type f \( -name '*.node' -o -name '*.so' -o -name '*.so.*' \))"; \
+         if [ -n "$native" ]; then \
+           echo "Native binaries built for $BUILDARCH found in .output; they will not load on $TARGETARCH:" >&2; \
+           echo "$native" >&2; \
+           exit 1; \
+         fi; \
+       fi
+
+# Drop root. The Nitro server only reads from /app at runtime, so it runs fine
+# as the unprivileged `node` user the base image already ships with; staying
+# root would hand any RCE in the server a free container-root foothold.
+USER node
+
+# --import keeps Node's idle keep-alive timeout above the ALB idle timeout so
+# the load balancer never reuses a socket the server is closing (see
+# docker/nitro-keepalive.mjs); without it the ALB emits sporadic 502s.
+CMD [ "node", "--import", "/app/nitro-keepalive.mjs", "./server/index.mjs" ]

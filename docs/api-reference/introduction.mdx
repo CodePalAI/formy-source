@@ -1,0 +1,94 @@
+---
+title: "Introduction"
+description: "Overview of the Formy REST API, base URL, authentication, and rate limits."
+---
+
+The **Formy REST API** lets you manage workspaces, forms and form integrations
+from your own tools, with Personal Access Tokens. It is available on every
+plan, Free included. The public, maintained reference is
+[formy.co.il/developers](https://formy.co.il/developers); this page summarises
+it for the repository.
+
+<Note>
+  Corrected on 2026-10-17 (SEO #32) against the code. This page used to say
+  `forms-read` reads submissions, that every out-of-scope call answers `403`,
+  and that the limit is 100 requests a minute per IP. None of that was true;
+  the facts below are checked against `api/config/sanctum-routes.php`,
+  `api/routes/api-external.php` and `RouteServiceProvider`.
+</Note>
+
+## Base URL
+
+```text
+https://formy.co.il/api
+```
+
+Paths start with `/open/...` (the product's API) or `/external/...` (the
+automation endpoints). `https://formy.co.il/open/...` without `/api` reaches
+the same `/open` routes, but `/external` works only under `/api`, so use `/api`
+for both.
+
+## Authentication
+
+Every request carries a **Personal Access Token**:
+
+```http
+Authorization: Bearer <token>
+```
+
+Create one under account settings, tab "גישה ל-API" (see
+[API Keys](./api-keys)). A token acts as the person who created it, in every
+workspace that person belongs to, and its **abilities** decide which routes it
+may call:
+
+| Ability | What it opens |
+|---------|---------------|
+| `forms-read` | List and read forms and their fields. **Never responses.** |
+| `forms-write` | Create, update, rename, publish or unpublish, and restore forms; send documents for signature. Never delete. |
+| `manage-integrations` | A form's integrations (webhooks and the rest) and their history; Make and Zapier subscriptions; reading the form itself. |
+| `workspaces-read` | List workspaces and their members. |
+| `workspaces-write` | Create and rename workspaces; list pending invites (admins). |
+
+`workspace-users-read` and `workspace-users-write` exist but no route checks
+them.
+
+A token **without the ability** a route needs gets `403`. A route that is not
+open to tokens at all (every submission route, deleting forms or workspaces,
+membership changes) answers `404`, so a token cannot discover what exists.
+
+## Rate limits
+
+Counted per person, per minute: 600 requests for each `/open` method and
+route, and 60 across all `/external` routes. Responses carry
+`X-RateLimit-Limit` and `X-RateLimit-Remaining`; over a limit you get `429`
+with `Retry-After`.
+
+## Errors
+
+Errors are JSON with a `message` in Hebrew (the product is Hebrew-only; the
+missing-ability `403` is the one English message). Validation errors add
+`errors`, keyed by field:
+
+```json
+{
+  "message": "השדה שם הוא שדה חובה.",
+  "errors": {
+    "name": ["השדה שם הוא שדה חובה."]
+  }
+}
+```
+
+| Status | Meaning |
+|--------|---------|
+| 401 | Missing, invalid or deleted token |
+| 403 | Missing ability, role, or a plan limit (`"type": "plan_limit"`) |
+| 404 | Not open to tokens, or not found in your workspaces |
+| 412 | The form changed since the revision you sent |
+| 422 | Validation error |
+| 428 | A write needs `expected_revision` or `If-Match` |
+| 429 | Rate limit exceeded |
+
+```bash
+curl -H "Authorization: Bearer $FORMY_TOKEN" -H "Accept: application/json" \
+  https://formy.co.il/api/open/workspaces
+```

@@ -1,0 +1,741 @@
+{
+  "schema": 1,
+  "he": {
+    "name": "תבנית להצהרת בריאות למתאמן בחדר כושר",
+    "short_description": "הצהרת בריאות דיגיטלית למתאמנים בחדר כושר: שאלון בריאות לדוגמה, איש קשר לחירום, תעודה רפואית, חתימה דיגיטלית והסכמת הורה לקטין, בטופס אחד שממלאים מהנייד לפני האימון הראשון.",
+    "seo_title": "הצהרת בריאות למתאמן בחדר כושר - תבנית טופס דיגיטלי | Formy",
+    "seo_description": "תבנית להצהרת בריאות למתאמן בחדר כושר: מה חוק מכוני כושר והתקנות דורשים, שאלון בריאות לדוגמה, הסכמה וחתימה של הורה לקטין, וחתימה דיגיטלית מהנייד.",
+    "description": "<h1>הצהרת בריאות למתאמן בחדר כושר</h1><p>תבנית להצהרת בריאות שהמתאמן ממלא וחותם מהנייד לפני האימון הראשון, במקום דף שממלאים בקבלה ומתייקים בקלסר. יש בה פרטי מתאמן, איש קשר לחירום, שאלון בריאות לדוגמה, הצהרה וחתימה, ולמתאמן קטין גם הסכמה וחתימה של הורה. <strong>השאלון שבתבנית הוא שאלון לדוגמה, ולא הנוסח שקבעו התקנות:</strong> חדר כושר שחל עליו חוק מכוני כושר מחליף אותו בנוסח הרשמי לפני הפרסום.</p><h2>מה החוק דורש מחדר כושר</h2><p><a href=\"https://fs.knesset.gov.il/20/law/20_lsr_313646.pdf\">סעיף 4 לחוק מכוני כושר (רישוי ופיקוח), התשנ\"ד-1994</a>, בנוסחו מאז תיקון מס' 2 (ספר החוקים 2499, 5 באוגוסט 2015), קובע:</p><ul><li>מכון כושר מקבל מתאמן רק אחרי שמסר לו שאלון רפואי עם הצהרת בריאות חתומה בידו, בנוסח שקבע השר. השר רשאי לפטור סוגים של מכוני כושר מהחובה.</li><li>מי שענה \"כן\" על אחת השאלות מביא גם תעודה רפואית שבה רופא אישר שאין סיכון לבריאותו באימון במכון כושר.</li><li>למתאמן קטין מצרפים הסכמה בכתב של אחד מהוריו לאימון במכון כושר, חתומה בידי ההורה.</li><li>הצהרת בריאות חדשה מוסרים אחת לשנתיים, ומי שהביא תעודה רפואית מביא תעודה חדשה אחת לשנה.</li><li>המכון שומר את ההצהרות שכל התשובות בהן שליליות ואת התעודות הרפואיות.</li></ul><p>את הפרטים קובעות <a href=\"https://olaw.org.il/takanot/takanot-7568.pdf\">תקנות מכוני כושר (רישוי ופיקוח) (הצהרת בריאות ותעודה רפואית), התשע\"ו-2015</a> (קובץ התקנות 7568, 4 בנובמבר 2015; הקישור הוא לסריקה של הדפוס הרשמי). נוסח ההצהרה הוא הטופס שבתוספת הראשונה; מכון כושר מקבל תעודה רפואית שלא עברו שלושה חודשים מיום הנפקתה; את ההצהרות ואת התעודות שומרים שנתיים מיום החתימה; ונוסח הסכמת ההורה הוא הטופס שבתוספת השנייה.</p><p>\"מכון כושר\" בחוק הוא מקום שמתאמנים בו במכשירים המפעילים את השרירים בתנאים של מאמץ גופני (<a href=\"https://fs.knesset.gov.il/13/law/13_lsr_210975.PDF\">סעיף 1 לחוק, ספר החוקים 1457</a>). <a href=\"https://fs.knesset.gov.il/25/law/25_lsr_5256267.pdf\">תיקון מס' 4 מדצמבר 2024</a> הוסיף את סעיף 4א: מכון כושר מקבל מתאמן חדש, כלומר מי שהצהיר בהרשמה שהוא מתאמן לראשונה במכון כושר, רק אחרי שמדריך העביר לו הדרכה עם תוכנית אימון אישית וכללי הבטיחות, כולל הפעלת המכשירים. הסעיף לא חל על מכון כושר בבניין מגורים, במקום עבודה או בבית מלון שאינו פתוח לציבור הרחב. לכן יש בתבנית סימון \"אני מתאמן/ת לראשונה במכון כושר\". החוק, תיקוניו והתקנות נקראו ב-5 בנובמבר 2026.</p><h2>השאלון בתבנית אינו הנוסח שבתקנות</h2><p>שאלון הבריאות בתבנית בנוי בסגנון PAR-Q, שאלון סינון מקובל בעולם הכושר, <strong>והוא אינו הנוסח שקבעו התקנות.</strong> הטופס שבתוספת הראשונה מבקש שם, מספר זהות וגיל, ובחלק א' שלו שמונה שאלות: מחלת לב; כאבים בחזה במנוחה, בשגרה או במאמץ; אובדן שיווי משקל מסחרחורת או אובדן הכרה בשנה האחרונה; אסתמה שבשלושת החודשים האחרונים דרשה תרופות או גרמה לקוצר נשימה; מוות של קרוב מדרגה ראשונה ממחלת לב או מוות פתאומי בגיל מוקדם; הנחיה של רופא בחמש השנים האחרונות להתאמן רק בהשגחה רפואית; מחלה כרונית אחרת שעלולה להגביל פעילות גופנית; והיריון בסיכון. מי שכל תשובותיו שליליות חותם על ההצהרה שבחלק ב'. חדר כושר שחל עליו החוק מחליף בעורך של Formy את השאלון ואת ההצהרה שבתבנית בנוסח שבתוספת הראשונה, ורק אז מפרסם את הטופס.</p><h2>מתאמן קטין: הסכמה בכתב של הורה</h2><p>לפי סעיף 4(ג) לחוק, למתאמן קטין מצרפים להצהרת הבריאות, או לתעודה הרפואית, הסכמה בכתב של אחד מהוריו לאימון במכון כושר, חתומה בידי ההורה, ו<a href=\"https://fs.knesset.gov.il/15/law/15_lsr_300576.pdf\">\"הורה\" בחוק</a> כולל גם אפוטרופוס. ההסכמה יכולה להינתן לאימון אחד או לסוגים של אימונים, ובנוסח שבתוספת השנייה לתקנות ההורה מסכים שהקטין יתאמן בכל סוג אימון או בסוגי האימונים שהוא מפרט. בתבנית, סימון \"המתאמן/ת מתחת לגיל 18\" פותח את שם ההורה, הסכמה שמבוססת על הנוסח שבתוספת השנייה, שדה לסוגי האימונים וחתימה של ההורה, ושם ההורה וחתימתו הופכים לשדות חובה. <strong>הטופס אינו מאמת גיל, זהות או הורות:</strong> את זה בודק המכון.</p><h2>שמירה, פרטיות ומחיקה</h2><p>ב-Formy כל הצהרה נשמרת בטבלת התגובות של הטופס, ואפשר להוריד כל אחת כ-PDF עם החתימה ועם תאריך ושעת השליחה. התקנות מחייבות לשמור את ההצהרות ואת התעודות שנתיים מיום החתימה. מחיקה אוטומטית מפעילים בהגדרות הטופס, בלשונית \"שליחה ותגובות\", תחת \"שמירת תגובות\", ב\"מחיקה אוטומטית של תגובות ישנות\". ההגדרה זמינה בכל המסלולים, אבל תגובות שנחתמו דיגיטלית לא נמחקות בה, ולכן הצהרה חתומה נשארת בטבלה עד שמוחקים אותה.</p><p>מידע על מצב בריאותו של אדם הוא \"מידע בעל רגישות מיוחדת\" לפי סעיף 3 ל<a href=\"https://www.nevo.co.il/law_html/law00/71631.htm\">חוק הגנת הפרטיות</a>. בראש הטופס יש הודעה על איסוף המידע, עם סוגריים שהמכון משלים לפני הפרסום. לפי סעיף 11 לחוק, ההודעה מציינת אם יש חובה חוקית למסור את המידע או שהמסירה תלויה בהסכמה ומה יקרה בלעדיה, לאיזו מטרה המידע נאסף, מי אוסף אותו ואיך פונים אליו, למי הוא יימסר ולשם מה, ושיש זכות לעיין בו ולבקש לתקן אותו. מבקשים בטופס רק את מה שהמכון צריך.</p><h2>למי התבנית מתאימה</h2><p>לחדרי כושר ולרשתות כושר, לסטודיו ולמאמנים אישיים שרוצים לאסוף הצהרה חתומה לפני האימון הראשון ולשמור אותה במקום אחד. מקום שאינו \"מכון כושר\" כהגדרתו בחוק יכול להשתמש בה כהצהרה רגילה ולמחוק את מה שהוא לא צריך, או להתחיל מ<a href=\"/templates/health-declaration-form-template\">תבנית הצהרת הבריאות לחוגים, לקייטנות ולאירועים</a>.</p><h2>למה לבנות את ההצהרה ב-Formy</h2><p>מעתיקים את התבנית לחשבון, מתאימים את השאלות ואת ההודעה למכון, ומפרסמים קישור שהמתאמן ממלא מהנייד עוד לפני שהוא מגיע. המתאמן חותם באצבע ב<a href=\"/features/digital-signature\">שדה חתימה</a>, וכל הצהרה זמינה כ-<a href=\"/features/pdf-export\">PDF</a> וכשורה בטבלת התגובות, שאפשר לחפש בה ולייצא אותה לאקסל. עוד על הנושא: <a href=\"/blog/health-declaration-form\">המדריך להצהרת בריאות דיגיטלית</a> ו<a href=\"/solutions/fitness-forms\">טפסים לחדרי כושר ולסטודיו</a>.</p><h2>חשוב לדעת</h2><p>Formy היא כלי ליצירת טפסים, והתבנית היא דוגמה. היא אינה הנוסח הרשמי שבתקנות, אינה ייעוץ רפואי או משפטי, ואף גורם רשמי לא אישר אותה. לפני השימוש בחדר כושר בודקים שהשאלון, ההצהרה והסכמת ההורה תואמים את התקנות.</p>",
+    "questions": [
+      {
+        "question": "האם חדר כושר חייב להחתים מתאמנים על הצהרת בריאות?",
+        "answer": "כן, מכון כושר שחל עליו החוק. לפי סעיף 4(א) לחוק מכוני כושר (רישוי ופיקוח), מכון כושר מקבל מתאמן רק אחרי שמסר לו שאלון רפואי עם הצהרת בריאות חתומה, בנוסח שקבעו תקנות מכוני כושר מ-2015. מי שענה \"כן\" על אחת השאלות מביא גם תעודה רפואית מרופא, והצהרה חדשה מוסרים אחת לשנתיים. השר רשאי לפטור סוגים של מכוני כושר מהחובה."
+      },
+      {
+        "question": "האם שאלון ה-PAR-Q שבתבנית הוא הנוסח הרשמי?",
+        "answer": "לא. PAR-Q הוא שאלון סינון מקובל בעולם הכושר, אבל התקנות קבעו נוסח משלהן: הטופס שבתוספת הראשונה לתקנות מכוני כושר (רישוי ופיקוח) (הצהרת בריאות ותעודה רפואית), התשע\"ו-2015, עם שמונה שאלות בחלק א' והצהרה חתומה בחלק ב'. חדר כושר שחל עליו החוק מחליף את השאלון שבתבנית בנוסח הזה לפני הפרסום. מי שענה \"כן\" על אחת השאלות מביא תעודה רפואית שלא עברו שלושה חודשים מיום הנפקתה."
+      },
+      {
+        "question": "אילו פרטים התבנית אוספת?",
+        "answer": "שם מלא, מספר תעודת זהות, תאריך לידה, טלפון ואימייל, איש קשר לחירום והטלפון שלו, סימון למי שמתאמן לראשונה במכון כושר, שאלון בריאות לדוגמה, פירוט של מצב שסומן, תרופות קבועות, אפשרות לצרף תעודה רפואית (ממסלול לייט), הצהרה, חתימה ותאריך. כשמסמנים שהמתאמן מתחת לגיל 18, נפתחים שם ההורה, נוסח ההסכמה, סוגי האימונים וחתימת ההורה. אפשר להוסיף, לשנות ולמחוק שדות לפי מה שהמכון צריך."
+      },
+      {
+        "question": "איך מקבלים חתימה דיגיטלית על ההצהרה?",
+        "answer": "בתבנית יש שדה חתימה, והמתאמן חותם באצבע על מסך הטלפון או הטאבלט. אחרי השליחה אפשר להוריד כל הצהרה כ-PDF עם החתימה ועם מועד לפי שעון השרתים של Formy. זו חתימה אלקטרונית רגילה, לא חתימה אלקטרונית מאובטחת או מאושרת. כשחיקוק דורש חתימה, סעיף 2(א) לחוק קובע שחתימה כזו מקיימת את הדרישה בתנאי שמתקיימות, ברמת ודאות מספקת בנסיבות העניין, התכליות שבגללן נדרשת החתימה. Formy אינה מאמתת את זהות החותם; גם קוד חד-פעמי, אם הופעל, מאמת גישה למייל או לטלפון ולא זהות."
+      },
+      {
+        "question": "מה עושים כשהמתאמן קטין?",
+        "answer": "לפי סעיף 4(ג) לחוק מכוני כושר, למתאמן שלא מלאו לו 18 מצרפים להצהרה הסכמה בכתב של אחד מהוריו לאימון במכון כושר, חתומה בידי ההורה, בנוסח שבתוספת השנייה לתקנות. בתבנית מסמנים \"המתאמן/ת מתחת לגיל 18\", ואז נפתחים שם ההורה, נוסח ההסכמה, שדה לסוגי האימונים וחתימת ההורה. הטופס אינו מאמת גיל, זהות או הורות, ואת זה בודק המכון."
+      },
+      {
+        "question": "איפה נשמרות ההצהרות וכמה זמן שומרים אותן?",
+        "answer": "כל הצהרה נשמרת בטבלת התגובות של הטופס ב-Formy, ואפשר לחפש אותה ולהוריד אותה כ-PDF. התקנות מחייבות את המכון לשמור את ההצהרות ואת התעודות הרפואיות שנתיים מיום החתימה. תגובות שנחתמו דיגיטלית לא נמחקות במחיקה האוטומטית של Formy, ולכן ההצהרות נשארות בטבלה עד שמוחקים אותן."
+      },
+      {
+        "question": "למי התבנית מתאימה?",
+        "answer": "לחדרי כושר, לרשתות כושר, לסטודיו ולמאמנים אישיים שרוצים לאסוף הצהרה חתומה לפני האימון הראשון ולשמור אותה במקום אחד. בחדר כושר שחל עליו החוק מחליפים קודם את השאלון בנוסח שבתקנות ומשלימים את ההודעה על איסוף המידע."
+      },
+      {
+        "question": "למה לבנות את הצהרת הבריאות ב-Formy?",
+        "answer": "מתחילים מהתבנית, מתאימים אותה למכון ומפרסמים קישור שנוח למלא מהנייד, עם חתימה באצבע, PDF לכל הצהרה וייצוא לאקסל, בלי פיתוח ובלי נייר בקבלה."
+      }
+    ],
+    "structure": {
+      "layout_rtl": true,
+      "title": "הצהרת בריאות למתאמן בחדר כושר",
+      "description": "<p>אנא מלאו את הצהרת הבריאות לפני האימון הראשון. המידע נשמר וישמש את צוות המועדון לטיפול בטוח ואחראי.</p>",
+      "submit_button_text": "שליחת ההצהרה",
+      "re_fill_button_text": "מילוי הצהרה נוספת",
+      "submitted_text": "<p>תודה, הצהרת הבריאות נשלחה בהצלחה. נשמור אותה בתיק שלכם ונחזור אליכם אם נצטרך השלמות.</p>",
+      "properties": [
+        {
+          "id": "gym-hd-00-title",
+          "name": "כותרת הטופס",
+          "type": "nf-text",
+          "align": "right",
+          "content": "<h1>הצהרת בריאות למתאמן בחדר כושר</h1><p>מלאו את הפרטים, ענו על שאלון הבריאות הקצר וחתמו דיגיטלית לפני האימון הראשון.</p>"
+        },
+        {
+          "id": "gym-hd-19-privacy-notice",
+          "name": "הודעה על איסוף המידע",
+          "type": "nf-text",
+          "align": "right",
+          "content": "<p><strong>מי אוסף את המידע:</strong> [שם המכון], [טלפון ואימייל]. <strong>למה:</strong> חוק מכוני כושר מחייב מכון כושר לקבל הצהרת בריאות חתומה לפני שהוא מקבל מתאמן, ותעודה רפואית ממי שענה \"כן\" על אחת השאלות. <strong>חובה למסור?</strong> המסירה תלויה בהסכמתכם, אבל בלי הצהרה חתומה המכון לא יכול לקבל אתכם לאימון. <strong>מי רואה את המידע:</strong> [מי במכון רואה את ההצהרות]. <strong>למי עוד יימסר:</strong> [לאף אחד, או למי ולמה]. <strong>כמה זמן נשמר:</strong> [תקופה, לפחות שנתיים מיום החתימה]. אתם זכאים לעיין במידע ולבקש לתקן אותו, בפנייה אלינו.</p>"
+        },
+        {
+          "id": "gym-hd-01-full-name",
+          "name": "שם מלא",
+          "type": "text",
+          "hidden": false,
+          "required": true,
+          "placeholder": "למשל: יעל כהן"
+        },
+        {
+          "id": "gym-hd-02-id-number",
+          "name": "מספר תעודת זהות",
+          "type": "text",
+          "hidden": false,
+          "required": true,
+          "help": "משמש לזיהוי המתאמן/ת בכרטיס המועדון.",
+          "placeholder": "לדוגמה: 012345678"
+        },
+        {
+          "id": "gym-hd-03-dob",
+          "name": "תאריך לידה",
+          "type": "date",
+          "hidden": false,
+          "required": true
+        },
+        {
+          "id": "gym-hd-04-phone",
+          "name": "טלפון נייד",
+          "type": "phone_number",
+          "hidden": false,
+          "required": true,
+          "placeholder": "050-123-4567"
+        },
+        {
+          "id": "gym-hd-05-email",
+          "name": "כתובת אימייל",
+          "type": "email",
+          "hidden": false,
+          "required": false,
+          "help": "לא חובה. אם המכון שולח עותקים, העותק יישלח לכתובת הזו.",
+          "placeholder": "yael@example.co.il"
+        },
+        {
+          "id": "gym-hd-06-emergency-name",
+          "name": "שם איש קשר לחירום",
+          "type": "text",
+          "hidden": false,
+          "required": true,
+          "placeholder": "שם מלא של בן משפחה או מכר"
+        },
+        {
+          "id": "gym-hd-07-emergency-phone",
+          "name": "טלפון איש קשר לחירום",
+          "type": "phone_number",
+          "hidden": false,
+          "required": true,
+          "help": "מספר שאפשר להתקשר אליו במקרה חירום רפואי במהלך האימון.",
+          "placeholder": "050-765-4321"
+        },
+        {
+          "id": "gym-hd-24-first-time",
+          "name": "אני מתאמן/ת לראשונה במכון כושר",
+          "type": "checkbox",
+          "hidden": false,
+          "required": false,
+          "help": "מכון כושר מעביר למתאמן חדש הדרכה של מדריך לפני שהוא מתחיל להתאמן (סעיף 4א לחוק מכוני כושר)."
+        },
+        {
+          "id": "gym-hd-08-screening",
+          "name": "שאלון בריאות",
+          "type": "nf-text",
+          "align": "right",
+          "content": "<h2>שאלון בריאות (PAR-Q)</h2><p>סמנו כל משפט שנכון לגביכם. אם אף אחד מהם אינו נכון, בחרו באפשרות האחרונה.</p>"
+        },
+        {
+          "id": "gym-hd-09-conditions",
+          "name": "מצב בריאותי",
+          "type": "multi_select",
+          "hidden": false,
+          "required": true,
+          "multi_select": {
+            "options": [
+              {
+                "id": "gym-hd-09-opt-1",
+                "name": "רופא אמר לי שיש לי מצב לב"
+              },
+              {
+                "id": "gym-hd-09-opt-2",
+                "name": "אני חש/ה כאב בחזה במהלך פעילות גופנית"
+              },
+              {
+                "id": "gym-hd-09-opt-3",
+                "name": "אני מאבד/ת שיווי משקל עקב סחרחורת או מאבד/ת הכרה"
+              },
+              {
+                "id": "gym-hd-09-opt-4",
+                "name": "יש לי בעיה בעצמות או במפרקים שעלולה להחמיר עקב אימון"
+              },
+              {
+                "id": "gym-hd-09-opt-5",
+                "name": "אני נוטל/ת תרופות ללחץ דם או למצב לב"
+              },
+              {
+                "id": "gym-hd-09-opt-6",
+                "name": "אני בהיריון או לאחר לידה לאחרונה"
+              },
+              {
+                "id": "gym-hd-09-opt-7",
+                "name": "רופא המליץ לי להתאמן רק בהשגחה"
+              },
+              {
+                "id": "gym-hd-09-opt-8",
+                "name": "אף אחד מהמשפטים אינו נכון לגביי"
+              }
+            ]
+          },
+          "help": "סמנו כל משפט שנכון לגביכם. מי שסימן מצב כלשהו מביא תעודה רפואית מרופא לפני תחילת האימון."
+        },
+        {
+          "id": "gym-hd-10-details",
+          "name": "פירוט המצב הבריאותי שסומן",
+          "type": "text",
+          "hidden": false,
+          "required": false,
+          "multi_lines": true,
+          "max_char_limit": "2000",
+          "placeholder": "תארו את המצב, מתי החל ואילו מגבלות יש, אם רלוונטי"
+        },
+        {
+          "id": "gym-hd-11-medications",
+          "name": "תרופות קבועות",
+          "type": "text",
+          "hidden": false,
+          "required": false,
+          "multi_lines": true,
+          "max_char_limit": "2000",
+          "placeholder": "פרטו תרופות קבועות, או כתבו \"אין\""
+        },
+        {
+          "id": "gym-hd-12-clearance-checkbox",
+          "name": "יש לי תעודה רפואית מרופא",
+          "type": "checkbox",
+          "hidden": false,
+          "required": false
+        },
+        {
+          "id": "gym-hd-13-clearance-file",
+          "name": "צירוף תעודה רפואית",
+          "type": "files",
+          "hidden": false,
+          "required": false,
+          "help": "בחדר כושר, מי שענה \"כן\" על אחת השאלות מביא תעודה רפואית שבה רופא אישר שאין סיכון באימון, שלא עברו שלושה חודשים מיום הנפקתה. אפשר לצרף אותה כאן."
+        },
+        {
+          "id": "gym-hd-14-declaration",
+          "name": "הצהרה",
+          "type": "nf-text",
+          "align": "right",
+          "content": "<h2>הצהרה</h2><p>אני מצהיר/ה כי הפרטים שמסרתי נכונים ומלאים, וכי אעדכן את המכון על כל שינוי במצבי הבריאותי. ידוע לי שאחרי שנתיים מיום החתימה אדרש למסור הצהרת בריאות חדשה.</p>"
+        },
+        {
+          "id": "gym-hd-15-confirm",
+          "name": "אני מאשר/ת שההצהרה נכונה ומלאה",
+          "type": "checkbox",
+          "hidden": false,
+          "required": true
+        },
+        {
+          "id": "gym-hd-17-signature",
+          "name": "חתימת המתאמן/ת",
+          "type": "signature",
+          "hidden": false,
+          "required": true
+        },
+        {
+          "id": "gym-hd-18-date",
+          "name": "תאריך החתימה",
+          "type": "date",
+          "hidden": false,
+          "required": true
+        },
+        {
+          "id": "gym-hd-20-minor",
+          "name": "המתאמן/ת מתחת לגיל 18",
+          "type": "checkbox",
+          "hidden": false,
+          "required": false,
+          "help": "סמנו אם המתאמן/ת קטין/ה. ייפתחו ההסכמה והחתימה של ההורה."
+        },
+        {
+          "id": "gym-hd-16-guardian",
+          "name": "שם ההורה או האפוטרופוס",
+          "type": "text",
+          "hidden": true,
+          "required": false,
+          "logic": {
+            "conditions": {
+              "operatorIdentifier": "and",
+              "children": [
+                {
+                  "identifier": "gym-hd-20-minor",
+                  "value": {
+                    "operator": "is_checked",
+                    "property_meta": {
+                      "id": "gym-hd-20-minor",
+                      "type": "checkbox"
+                    }
+                  }
+                }
+              ]
+            },
+            "actions": [
+              "show-block",
+              "require-answer"
+            ]
+          },
+          "help": "ההורה שנותן את ההסכמה וחותם עליה.",
+          "placeholder": "שם מלא של ההורה"
+        },
+        {
+          "id": "gym-hd-21-parent-consent",
+          "name": "הסכמה בכתב של הורה",
+          "type": "nf-text",
+          "align": "right",
+          "hidden": true,
+          "logic": {
+            "conditions": {
+              "operatorIdentifier": "and",
+              "children": [
+                {
+                  "identifier": "gym-hd-20-minor",
+                  "value": {
+                    "operator": "is_checked",
+                    "property_meta": {
+                      "id": "gym-hd-20-minor",
+                      "type": "checkbox"
+                    }
+                  }
+                }
+              ]
+            },
+            "actions": [
+              "show-block"
+            ]
+          },
+          "content": "<h2>הסכמה בכתב של הורה</h2><p>אני, ההורה החתום מטה, מסכים/ה כי המתאמן/ת ששמו/ה ומספר הזהות שלו/ה מופיעים בטופס זה י/תתאמן בחדר כושר בכל סוג אימון, או בסוגי האימונים המפורטים להלן.</p>"
+        },
+        {
+          "id": "gym-hd-22-training-types",
+          "name": "סוגי האימונים שההסכמה חלה עליהם",
+          "type": "text",
+          "hidden": true,
+          "required": false,
+          "logic": {
+            "conditions": {
+              "operatorIdentifier": "and",
+              "children": [
+                {
+                  "identifier": "gym-hd-20-minor",
+                  "value": {
+                    "operator": "is_checked",
+                    "property_meta": {
+                      "id": "gym-hd-20-minor",
+                      "type": "checkbox"
+                    }
+                  }
+                }
+              ]
+            },
+            "actions": [
+              "show-block"
+            ]
+          },
+          "help": "השאירו ריק אם ההסכמה היא לכל סוג אימון.",
+          "placeholder": "למשל: אימון כוח בהדרכה"
+        },
+        {
+          "id": "gym-hd-23-parent-signature",
+          "name": "חתימת ההורה",
+          "type": "signature",
+          "hidden": true,
+          "required": false,
+          "logic": {
+            "conditions": {
+              "operatorIdentifier": "and",
+              "children": [
+                {
+                  "identifier": "gym-hd-20-minor",
+                  "value": {
+                    "operator": "is_checked",
+                    "property_meta": {
+                      "id": "gym-hd-20-minor",
+                      "type": "checkbox"
+                    }
+                  }
+                }
+              ]
+            },
+            "actions": [
+              "show-block",
+              "require-answer"
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "fallback": {
+    "id": "fallback-gym-health-declaration-form-template",
+    "slug": "gym-health-declaration-form-template",
+    "name": "Gym Member Health Declaration Form Template",
+    "short_description": "A digital health declaration for gym and studio members: PAR-Q health screening, emergency contact, medical clearance and a digital signature in one Hebrew-first form.",
+    "description": "<h2>Gym Member Health Declaration Form</h2><p>This template turns the paper health declaration into a clean digital form that every member fills in from their phone before the first workout.</p><h2>Why and when to use this form</h2><p>Use this form to onboard new gym, studio and personal-training clients, collect a signed health declaration before the first session, and keep an organized, searchable record.</p><h2>Target audience and benefits</h2><p>Suitable for gyms, fitness chains, pilates and yoga studios, personal trainers, sports clubs and wellness centers that want a safe, consistent onboarding process.</p><h2>Formy - The best tool to build this form</h2><p>With Formy you can duplicate this template in seconds, add a digital signature field, generate a signed PDF per member, and connect each declaration to your workflow.</p>",
+    "image_url": "/img/templates/photo-1534438327276-14e5300c3a48.jpg",
+    "cover_image_url": null,
+    "types": [
+      "consent_forms",
+      "medical_forms",
+      "registration_forms",
+      "membership_forms"
+    ],
+    "industries": [
+      "sports_forms",
+      "healthcare_forms"
+    ],
+    "related_templates": [
+      "patient-registration-form-template",
+      "medical-history-questionnaire-template",
+      "patient-satisfaction-survey-template",
+      "cosmetic-treatment-health-declaration-form-template"
+    ],
+    "questions": [],
+    "structure": {
+      "color": "#64748b",
+      "title": "Gym Member Health Declaration",
+      "properties": [
+        {
+          "id": "gym-hd-00-title",
+          "name": "Title",
+          "type": "nf-text",
+          "align": "left",
+          "content": "<h1>Gym Member Health Declaration</h1>"
+        },
+        {
+          "id": "gym-hd-19-privacy-notice",
+          "name": "Privacy Notice",
+          "type": "nf-text",
+          "align": "left",
+          "content": "<p><strong>Who collects the data:</strong> [gym name], [phone and email]. <strong>Why:</strong> the Israeli Fitness Institutes Law requires a gym to receive a signed health declaration before accepting a member, and a medical certificate from anyone who answered yes to a question. <strong>Must you provide it?</strong> It is up to you, but without a signed declaration the gym cannot accept you for training. <strong>Who sees it:</strong> [who at the gym]. <strong>Who else receives it:</strong> [no one, or who and why]. <strong>How long it is kept:</strong> [period, at least two years from signing]. You may see the data and ask us to correct it.</p>"
+        },
+        {
+          "id": "gym-hd-01-full-name",
+          "help": null,
+          "name": "Full Name",
+          "type": "text",
+          "hidden": false,
+          "required": true,
+          "placeholder": "John Doe"
+        },
+        {
+          "id": "gym-hd-02-id-number",
+          "help": "Used to identify the member on the club card.",
+          "name": "ID Number",
+          "type": "text",
+          "hidden": false,
+          "required": true,
+          "placeholder": "012345678"
+        },
+        {
+          "id": "gym-hd-03-dob",
+          "help": null,
+          "name": "Date of Birth",
+          "type": "date",
+          "hidden": false,
+          "required": true,
+          "placeholder": null
+        },
+        {
+          "id": "gym-hd-04-phone",
+          "help": null,
+          "name": "Phone Number",
+          "type": "phone_number",
+          "hidden": false,
+          "required": true,
+          "placeholder": "123-456-7890"
+        },
+        {
+          "id": "gym-hd-05-email",
+          "help": "Optional. If the gym sends copies, the copy goes to this address.",
+          "name": "Email",
+          "type": "email",
+          "hidden": false,
+          "required": false,
+          "placeholder": "john@example.com"
+        },
+        {
+          "id": "gym-hd-06-emergency-name",
+          "help": null,
+          "name": "Emergency Contact Name",
+          "type": "text",
+          "hidden": false,
+          "required": true,
+          "placeholder": "Full name of a relative or friend"
+        },
+        {
+          "id": "gym-hd-07-emergency-phone",
+          "help": "A number we can call in a medical emergency during the workout.",
+          "name": "Emergency Contact Phone",
+          "type": "phone_number",
+          "hidden": false,
+          "required": true,
+          "placeholder": "123-456-7890"
+        },
+        {
+          "id": "gym-hd-24-first-time",
+          "help": "A gym gives a new member an instructor's guidance before the first workout (section 4A of the Fitness Institutes Law).",
+          "name": "This is my first time training at a gym",
+          "type": "checkbox",
+          "hidden": false,
+          "required": false
+        },
+        {
+          "id": "gym-hd-08-screening",
+          "name": "Health Screening",
+          "type": "nf-text",
+          "align": "left",
+          "content": "<h2>Health Screening (PAR-Q)</h2><p>Mark every statement that is true for you.</p>"
+        },
+        {
+          "id": "gym-hd-09-conditions",
+          "help": "Mark every statement that is true for you. If you mark any condition, bring a doctor's certificate before your first workout.",
+          "name": "Health Conditions",
+          "type": "multi_select",
+          "hidden": false,
+          "required": true,
+          "multi_select": {
+            "options": [
+              {
+                "id": "gym-hd-09-opt-1",
+                "name": "A doctor told me I have a heart condition"
+              },
+              {
+                "id": "gym-hd-09-opt-2",
+                "name": "I feel chest pain during physical activity"
+              },
+              {
+                "id": "gym-hd-09-opt-3",
+                "name": "I lose balance due to dizziness or lose consciousness"
+              },
+              {
+                "id": "gym-hd-09-opt-4",
+                "name": "I have a bone or joint problem that could worsen with exercise"
+              },
+              {
+                "id": "gym-hd-09-opt-5",
+                "name": "I take blood pressure or heart medication"
+              },
+              {
+                "id": "gym-hd-09-opt-6",
+                "name": "I am pregnant or recently gave birth"
+              },
+              {
+                "id": "gym-hd-09-opt-7",
+                "name": "A doctor advised me to exercise only under supervision"
+              },
+              {
+                "id": "gym-hd-09-opt-8",
+                "name": "None of the statements apply to me"
+              }
+            ]
+          }
+        },
+        {
+          "id": "gym-hd-10-details",
+          "help": null,
+          "name": "Details of Marked Conditions",
+          "type": "text",
+          "hidden": false,
+          "required": false,
+          "multi_lines": true,
+          "placeholder": null,
+          "max_char_limit": "2000"
+        },
+        {
+          "id": "gym-hd-11-medications",
+          "help": null,
+          "name": "Current Medications",
+          "type": "text",
+          "hidden": false,
+          "required": false,
+          "multi_lines": true,
+          "placeholder": null,
+          "max_char_limit": "2000"
+        },
+        {
+          "id": "gym-hd-12-clearance-checkbox",
+          "help": null,
+          "name": "I have a medical certificate from a doctor",
+          "type": "checkbox",
+          "hidden": false,
+          "required": false
+        },
+        {
+          "id": "gym-hd-13-clearance-file",
+          "help": "At a gym, anyone who answered yes to a question brings a doctor's certificate, issued within the last three months, that training poses no risk. You can attach it here.",
+          "name": "Medical Certificate Attachment",
+          "type": "files",
+          "hidden": false,
+          "required": false
+        },
+        {
+          "id": "gym-hd-14-declaration",
+          "name": "Declaration",
+          "type": "nf-text",
+          "align": "left",
+          "content": "<h2>Declaration</h2><p>I declare that the details I provided are true and complete, and that I will tell the gym about any change in my health. I know that two years after signing I will be asked for a new health declaration.</p>"
+        },
+        {
+          "id": "gym-hd-15-confirm",
+          "help": null,
+          "name": "I confirm this declaration is accurate and complete",
+          "type": "checkbox",
+          "hidden": false,
+          "required": true
+        },
+        {
+          "id": "gym-hd-17-signature",
+          "help": null,
+          "name": "Member's Signature",
+          "type": "signature",
+          "hidden": false,
+          "required": true
+        },
+        {
+          "id": "gym-hd-18-date",
+          "help": null,
+          "name": "Date",
+          "type": "date",
+          "hidden": false,
+          "required": true,
+          "placeholder": null
+        },
+        {
+          "id": "gym-hd-20-minor",
+          "help": "Mark if the member is a minor. The parent's consent and signature will open.",
+          "name": "The member is under 18",
+          "type": "checkbox",
+          "hidden": false,
+          "required": false
+        },
+        {
+          "id": "gym-hd-16-guardian",
+          "help": "The parent who gives the consent and signs it.",
+          "name": "Parent or Guardian Name",
+          "type": "text",
+          "hidden": true,
+          "required": false,
+          "placeholder": "Full name of the parent",
+          "logic": {
+            "conditions": {
+              "operatorIdentifier": "and",
+              "children": [
+                {
+                  "identifier": "gym-hd-20-minor",
+                  "value": {
+                    "operator": "is_checked",
+                    "property_meta": {
+                      "id": "gym-hd-20-minor",
+                      "type": "checkbox"
+                    }
+                  }
+                }
+              ]
+            },
+            "actions": [
+              "show-block",
+              "require-answer"
+            ]
+          }
+        },
+        {
+          "id": "gym-hd-21-parent-consent",
+          "name": "Parent's Written Consent",
+          "type": "nf-text",
+          "align": "left",
+          "content": "<h2>Parent's written consent</h2><p>I, the undersigned parent, agree that the member named in this form may train at the gym in any type of training, or in the types listed below.</p>",
+          "hidden": true,
+          "logic": {
+            "conditions": {
+              "operatorIdentifier": "and",
+              "children": [
+                {
+                  "identifier": "gym-hd-20-minor",
+                  "value": {
+                    "operator": "is_checked",
+                    "property_meta": {
+                      "id": "gym-hd-20-minor",
+                      "type": "checkbox"
+                    }
+                  }
+                }
+              ]
+            },
+            "actions": [
+              "show-block"
+            ]
+          }
+        },
+        {
+          "id": "gym-hd-22-training-types",
+          "help": "Leave empty if the consent covers any type of training.",
+          "name": "Types of Training the Consent Covers",
+          "type": "text",
+          "hidden": true,
+          "required": false,
+          "placeholder": null,
+          "logic": {
+            "conditions": {
+              "operatorIdentifier": "and",
+              "children": [
+                {
+                  "identifier": "gym-hd-20-minor",
+                  "value": {
+                    "operator": "is_checked",
+                    "property_meta": {
+                      "id": "gym-hd-20-minor",
+                      "type": "checkbox"
+                    }
+                  }
+                }
+              ]
+            },
+            "actions": [
+              "show-block"
+            ]
+          }
+        },
+        {
+          "id": "gym-hd-23-parent-signature",
+          "help": null,
+          "name": "Parent's Signature",
+          "type": "signature",
+          "hidden": true,
+          "required": false,
+          "logic": {
+            "conditions": {
+              "operatorIdentifier": "and",
+              "children": [
+                {
+                  "identifier": "gym-hd-20-minor",
+                  "value": {
+                    "operator": "is_checked",
+                    "property_meta": {
+                      "id": "gym-hd-20-minor",
+                      "type": "checkbox"
+                    }
+                  }
+                }
+              ]
+            },
+            "actions": [
+              "show-block",
+              "require-answer"
+            ]
+          }
+        }
+      ],
+      "description": "<p>Please fill out this health declaration before your first workout.</p>",
+      "re_fillable": false,
+      "use_captcha": false,
+      "redirect_url": null,
+      "submitted_text": "<p>Thank you, your health declaration has been submitted.</p>",
+      "uppercase_labels": false,
+      "submit_button_text": "Submit"
+    }
+  },
+  "local_order": 88
+}

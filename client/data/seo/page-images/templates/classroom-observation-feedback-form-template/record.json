@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "path": "/templates/classroom-observation-feedback-form-template",
+  "inputs": {
+    "content": "8e795f0600ac",
+    "page": "53f21e5959e1",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/templates/classroom-observation-feedback-form-template.0b50aee6fec8.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 65657,
+    "sourceType": "composite",
+    "alt": "תצפית בשיעור ומשוב. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון."
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "תצפית בשיעור ומשוב, עם השדות סימוכין השיעור או שם המורה, שם הצופה, תפקיד הצופה ועוד",
+      "caption": "כך נראה הטופס \"תצפית בשיעור ומשוב\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/classroom-observation-feedback-form-template-phone-390.019127b58f84.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 17083
+        },
+        {
+          "src": "/img/figures/templates/classroom-observation-feedback-form-template-phone-390.1f64a5569e33.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 26982
+        },
+        {
+          "src": "/img/figures/templates/classroom-observation-feedback-form-template-phone-780.98225287b240.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 24931
+        },
+        {
+          "src": "/img/figures/templates/classroom-observation-feedback-form-template-phone-780.80e30353f945.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 54266
+        }
+      ]
+    }
+  ]
+}
