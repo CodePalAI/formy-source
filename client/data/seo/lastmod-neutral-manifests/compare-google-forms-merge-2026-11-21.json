@@ -1,0 +1,10 @@
+{
+  "schema": "formy.lastmod-neutral-manifest/v1",
+  "name": "compare-google-forms-merge-2026-11-21",
+  "description": "URLs this commit changes without a change of meaning, in the commit that carries \"Lastmod-Neutral-Manifest: client/data/seo/lastmod-neutral-manifests/compare-google-forms-merge-2026-11-21.json\" (lane H, compare item 1; the coordinator's rulings of 2026-11-18, 15:48 and 18:46: only meaning-changing pages move, and a link whose target alone changes is lastmod-neutral). The commit makes /solutions/google-forms-alternative answer 301 to /compare/google-forms. /features/hebrew-rtl-forms points its link to it at /compare/google-forms, with its label as it was. /features drops its link to it, since the same list already links /compare/google-forms. /solutions loses only the card of the page that left the index. No word of their content changed. The two pages this commit rewrites, /compare/google-forms and /blog/google-forms-rtl-guide, are dated by it. The site footer and the template page footer point their link at /compare/google-forms too; they date no URL. Written by hand for one commit; the batch is in docs/seo/decision-log/2026-11-21-google-forms-cluster.md.",
+  "urls": [
+    "/features",
+    "/features/hebrew-rtl-forms",
+    "/solutions"
+  ]
+}

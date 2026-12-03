@@ -1,0 +1,26 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/features/calculated-fields",
+    "cover": false,
+    "entry": {
+      "kicker": "שדה מחושב",
+      "headline": "טופס שמחשב סכום, מע״מ וציון",
+      "visual": {
+        "shot": "/img/product/calculated-fields-respondent-he.jpg",
+        "alt": "טופס הזמנת מארזים שמחשב סכום לפני מע״מ, מע״מ 18% וסה״כ לתשלום"
+      }
+    },
+    "names": []
+  },
+  "drawn": {
+    "kicker": "שדה מחושב",
+    "headline": "טופס שמחשב סכום, מע״מ וציון"
+  },
+  "lines": {
+    "headline": [
+      "טופס שמחשב",
+      "סכום, מע״מ וציון"
+    ]
+  }
+}

@@ -1,0 +1,185 @@
+---
+title: "Headless MCP Inspector qualification"
+description: "The pinned official Inspector's portability rules and exit semantics against an owned, authenticated Formy TLS backend."
+---
+
+## Qualified scope
+
+The private `scripts/mcp-consumer` package pins the maintained
+`@modelcontextprotocol/inspector` **2.7.0**. Its published launcher runs in
+`--cli` mode, not through a replacement client, source build, web interface or
+TUI. This adds the official tool-schema portability oracle and CLI exit
+semantics to the separate
+[SDK qualification](/development/mcp-consumer-qualification).
+
+The Inspector receives a genuine, pre-authorized Formy bearer through an
+anonymous pipe. The existing SDK driver obtains that credential using real
+controlled native UUID DCR, S256 PKCE, password/MFA verification, first-party
+consent and a state/issuer-bound callback. **This does not qualify the Inspector's
+own interactive OAuth login, CIMD URL audiences or an actual required-host
+account.** The launcher seeds its required two actors; only one obtains a
+credential in this matrix.
+
+The application is the real Laravel HTTP kernel on the owned PHP 8.3,
+PostgreSQL 16 and ephemeral TLS backend. There is no permissive authentication
+fixture, anonymous resource, fabricated token or alternate API tool.
+
+## Dependency qualification
+
+The 2026-09-21 Darwin arm64 restoration resolved **226 locked packages** and
+installed **191 platform-selected packages**. All **14 pre-existing SDK graph
+versions remain unchanged**. The full resolved graph's npm audit reports
+**zero findings** at that qualification date.
+
+The installed tree occupies **103,116 KiB**, compared with **19,616 KiB** before
+the Inspector addition. The single published package also depends on
+React/Ink/Vite and native optional packages even when you use only its CLI.
+Selected native/platform packages include keyring **1.3.0**, rolldown
+**1.2.9**, lightningcss **1.33.0** and fsevents **2.3.3**. Installing them is not
+permission to launch a frontend or access a keychain.
+
+Restoration uses `--ignore-scripts`; the Inspector and fsevents lifecycle
+scripts do not run. The graph includes the upstream-deprecated
+`@modelcontextprotocol/server-legacy@2.0.0` migration package. It is not a
+Formy server dependency or a claim to support the old SSE transport.
+
+No official conformance package is installed. Stable conformance **0.1.16**
+and the separately researched **0.2.0-alpha.11** are not interchangeable with
+this Inspector qualification.
+
+## Recorded six-case matrix
+
+Node **22.23.2**, PHP **8.3.30** and PostgreSQL **16.14** complete six serial
+Inspector processes with **24 resource requests** and **10 real OAuth/control
+requests**, **34 total**. Each process uses a new empty isolated HOME.
+
+| Case | Actual behavior | Inspector exit |
+| --- | --- | --- |
+| No bearer, `--stored-auth-only` | HTTP 401 with canonical protected-resource challenge; no interactive recovery | 3 |
+| Legacy strict catalog | Actual 2025-11-25 negotiation; four permitted tools | 0 |
+| Modern strict catalog | Actual 2026-07-28 negotiation; four permitted tools | 0 |
+| Current context | Real actor/client/connection identity and successful structured result | 0 |
+| Invalid context arguments | HTTP 200, closed `invalid_input` structured error and `isError:true` | 5 |
+| Same bearer after real connection revocation | HTTP 401 and no cached/interactive recovery | 3 |
+
+Both strict catalogs produce **zero errors and zero warnings** under the
+official `boolean-schema`, `type-union`, `untyped-schema` and `remote-ref`
+rules. These are portability rules, not a replacement JSON Schema validator
+or an exhaustive required-client compatibility guarantee. The legacy catalog
+uses two pages; the modern CLI performs two two-page walks, including its
+automatic initial discovery.
+
+Warnings remain explicit findings even when the CLI exits zero. An
+error-severity portability finding remains CLI exit **6**; the aggregate runner
+also exits six after completing the matrix and records `completed:true,
+ok:false`. The harness never repairs a descriptor or treats an incomplete
+matrix as a successful qualification.
+
+The legacy client also attempts a standalone `GET /mcp` and receives **405**,
+then completes its catalog operation. That unsupported optional event-stream
+surface is recorded, not converted into a transport failure or a false SSE
+pass. No case observes request-scoped SSE or receives a session.
+
+## Credential, storage and network boundary
+
+The actual published `clients/launcher/build/index.js` receives `--cli` before
+all application options. Supported `--config /dev/fd/3` reads the bearer-bearing
+configuration from an anonymous pipe. A separate pipe supplies the public CA
+and exact owned origin; another returns only closed, value-free observations.
+There is no token argv, environment variable, credential file or shared catalog.
+
+`MCP_INSPECTOR_SECRET_STORE=memory` selects `SessionSecretStore` before any
+keychain probe. The native keyring import is lazy. The CLI's fixed memory-store
+warning is counted separately from portability findings and other diagnostics.
+
+<Warning>
+The secret-store setting does **not** make all Inspector OAuth storage
+memory-only: published `NodeOAuthStorage` separately constructs a file
+persistence backend. This profile uses only static bearer headers and
+`--stored-auth-only`. It runs with Node's permission model denying filesystem
+writes, native addons, child processes and workers. All six actual processes
+leave their isolated HOME empty, with no permission denial or listener creation.
+Do not infer that interactive Inspector OAuth would have the same persistence
+behavior, or enable writes/keychains to get around a failed gate.
+</Warning>
+
+The child environment is allowlisted, `MCP_AUTO_OPEN_ENABLED=false`, and all
+HOME/config/cache/temp/OAuth state paths are isolated. Reads are limited to the
+private consumer package, that process's empty HOME and the input pipes.
+The process cannot spawn a browser or load a native keychain binding.
+
+The supported undici global-dispatcher API pins verified TLS to the exact
+owned HTTPS origin and IPv4 loopback. Only `/mcp` and the reviewed public
+resource/authorization metadata paths are admitted. Redirects, foreign origins,
+registration/token endpoints inside the Inspector child and upgrades are
+rejected. Request bytes and headers pass through unchanged; the observer does
+not rewrite fetch, protocol metadata, descriptors, responses or error channels.
+
+| Bound | Limit |
+| --- | --- |
+| Inspector processes | Six, serial |
+| Child requests / control-driver requests | 32 per child / 64 total control requests; 256 combined maximum |
+| Connections | Two per dispatcher |
+| HTTP headers / request and response body | 16 KiB / 256 KiB each |
+| Connect / request / child lifetime | 2 seconds socket connect, 10 seconds request, 30 seconds process |
+| Private stdout / stderr / telemetry | 1 MiB each output stream / 64 KiB telemetry |
+| Anonymous input configuration/policy | 32 KiB each |
+
+Streaming request bounds cancel fetch before iterator cleanup to avoid leaving
+an over-budget producer waiting on its own cancellation. Boundary tests cover
+exact request ceilings, wrong-CA rejection, redirect refusal, excess responses,
+streaming uploads, output bounds, secret-free reports and permission settings.
+Raw stdout/stderr remain in bounded memory; only reviewed rule IDs, severities,
+counts, exit/status/revision facts and booleans reach the receipt.
+
+## Run it
+
+Use the same supported runtime and locked Composer dependencies as the SDK
+runner. Restore the private npm lock only if dependencies are missing, using
+`npm ci --ignore-scripts --prefix scripts/mcp-consumer`. Do not copy another
+checkout's dependencies. Allow disk headroom for the temporary PostgreSQL
+cluster; the runner requires at least **1 GiB available before startup**.
+
+Run the **31 preparation tests** before the application matrix:
+
+```bash
+node --test scripts/mcp-live/support.test.mjs scripts/mcp-consumer/test/*.test.mjs
+```
+
+Set `QUALIFIED_WIRING_SHA` to a full, qualified aggregate commit that is an
+ancestor of your current HEAD. With Node 22.x, PHP 8.3, PostgreSQL 16 and
+OpenSSL on `PATH`, run:
+
+```bash
+ulimit -c 0
+FORMY_MCP_LIVE_E2E=1 \
+  node scripts/mcp-consumer/qualify-inspector.mjs \
+  --qualified-wiring="$QUALIFIED_WIRING_SHA"
+```
+
+Use `MCP_LIVE_PHP` to select a particular installed PHP 8.3 executable. The
+runner rejects debug/global TLS instrumentation, suppresses raw diagnostics,
+scans private application storage and verifies owned runtime removal. Preserve
+the SDK receipt separately; an Inspector receipt does not replace it.
+
+## Remaining gates and source basis
+
+This profile does not certify Claude web/Desktop/Code, ChatGPT developer mode,
+Responses API, VS Code/Copilot or Cursor accounts. Inspector-owned OAuth,
+CIMD URL audiences, public staging/Nginx/FPM ingress, Linux/CI FD behavior,
+unsupported optional capabilities and frontend/browser flows remain separate.
+Production feature flags and shared Auth/provider code are unchanged.
+
+Official conformance remains unapproved and uninstalled. Its researched server
+CLI lacks an approved bearer/OAuth ingress seam, and whole suites assume
+diagnostic tools or optional capabilities that Formy does not advertise.
+Do not weaken authentication, add demo aliases or re-label the SDK tests to
+claim that gate.
+
+The published Inspector source is pinned at
+[`2e90a628e6296c62e4bef942afbb43d3faa4baf4`](https://github.com/modelcontextprotocol/inspector/tree/2e90a628e6296c62e4bef942afbb43d3faa4baf4).
+The reviewed boundaries are `clients/launcher`, CLI `cliOAuth.ts`,
+`emit-result.ts` and `error-handler.ts`, `core/json/schemaLint.ts`,
+`core/auth/node/secret-store-selection.ts`, `secret-store.ts` and
+`storage-node.ts`. The executed archive is the exact integrity-pinned npm
+**2.7.0** package, not a build of that source checkout.

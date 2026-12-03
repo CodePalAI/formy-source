@@ -1,0 +1,33 @@
+# Workspace Users (Public API)
+
+## List Users in Workspace
+
+```http
+GET /open/workspaces/{workspaceId}/users HTTP/1.1
+Authorization: Bearer <token with `workspace-users-read`>
+```
+
+## Add User to Workspace
+
+Team invitations require the effective `team_invites` entitlement: Basic and
+above when pricing is enabled. Basic includes 3 account-wide seats and Pro includes 10, with
+additional seats billed on eligible plans. Pricing-disabled Formy deployments
+resolve to Unlimited entitlements; there is no two-user Community cap or
+upstream Enterprise license requirement. Any member cap from an existing active
+license still applies separately. Pending invitations do not reserve or bill
+seats; billing counts active memberships across the billing owner's workspaces.
+
+```http
+POST /open/workspaces/{workspaceId}/users/add HTTP/1.1
+Authorization: Bearer <token with `workspace-users-write`>
+Content-Type: application/json
+
+{ "email": "user@example.com", "role": "member" }
+```
+
+## Remove User from Workspace
+
+```http
+DELETE /open/workspaces/{workspaceId}/users/{userId}/remove HTTP/1.1
+Authorization: Bearer <token with `workspace-users-write`>
+```

@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "path": "/templates/employment-reference-check-form-template",
+  "inputs": {
+    "content": "bae50e2ad037",
+    "page": "24ab1ea9a8f4",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/templates/employment-reference-check-form-template.327c9e1459c2.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 90906,
+    "sourceType": "composite",
+    "alt": "שאלון ממליצים למועמד לעבודה. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון."
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "שאלון ממליצים למועמד לעבודה, עם טקסט פתיחה ואחריו השדות שם המועמד שעליו נשאלתם, התפקיד שאליו מתייחסת הפנייה ועוד",
+      "caption": "כך נראה הטופס \"שאלון ממליצים למועמד לעבודה\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/employment-reference-check-form-template-phone-390.c378c755de8c.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 26414
+        },
+        {
+          "src": "/img/figures/templates/employment-reference-check-form-template-phone-390.5043330fec27.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 41884
+        },
+        {
+          "src": "/img/figures/templates/employment-reference-check-form-template-phone-780.ac603cc3a70d.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 37941
+        },
+        {
+          "src": "/img/figures/templates/employment-reference-check-form-template-phone-780.97bd1dfb53a5.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 94482
+        }
+      ]
+    }
+  ]
+}

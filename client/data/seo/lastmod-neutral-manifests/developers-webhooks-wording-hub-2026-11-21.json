@@ -1,0 +1,8 @@
+{
+  "schema": "formy.lastmod-neutral-manifest/v1",
+  "name": "developers-webhooks-wording-hub-2026-11-21",
+  "description": "The /developers hub is dated from the whole client/data/developers/catalog.js, in the commit that carries \"Lastmod-Neutral-Manifest: client/data/seo/lastmod-neutral-manifests/developers-webhooks-wording-hub-2026-11-21.json\": the webhooks wording fix. That commit moves the webhooks doc's updatedAt, because its words changed (8 attempts in all; one history row per delivery). /developers renders each doc's title, summary and breadcrumb, not its updatedAt, so the hub did not change and generate-sitemap-lastmod.mjs keeps its date. /developers/webhooks is not listed: its own page changed. Written by lane H for one commit, on the coordinator's ruling of 21 Nov 2026, 19:07 IL.",
+  "urls": [
+    "/developers"
+  ]
+}

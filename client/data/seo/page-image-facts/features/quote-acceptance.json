@@ -1,0 +1,27 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/features/quote-acceptance",
+    "cover": false,
+    "entry": {
+      "kicker": "אישור הצעת מחיר",
+      "headline": "הלקוח מאשר את הצעת המחיר בקישור אישי",
+      "visual": {
+        "shot": "/img/product/quote-acceptance-customer-phone-he.jpg",
+        "alt": "הצעת המחיר שהלקוח רואה: צביעת משרדים, מחיר, מע״מ 18% וסה״כ לתשלום"
+      }
+    },
+    "names": []
+  },
+  "drawn": {
+    "kicker": "אישור הצעת מחיר",
+    "headline": "הלקוח מאשר את הצעת המחיר בקישור אישי"
+  },
+  "lines": {
+    "headline": [
+      "הלקוח מאשר",
+      "את הצעת המחיר",
+      "בקישור אישי"
+    ]
+  }
+}

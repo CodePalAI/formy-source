@@ -1,0 +1,336 @@
+{
+  "schema": 1,
+  "origin": "formy",
+  "replaced": "formy_db",
+  "revamped_at": "2026-11-21",
+  "template": {
+    "slug": "vehicle-handover-form-template",
+    "name": "תבנית לטופס מסירה והחזרת רכב",
+    "h1": "תבנית לטופס מסירה והחזרת רכב",
+    "seo_title": "טופס מסירת רכב: מסירה והחזרת רכב בעברית",
+    "seo_description": "צרו טופס מסירה והחזרת רכב בעברית: פרטי רכב, קריאת מד המרחק, מצב דלק, ציוד נלווה, תיעוד נזקים קיימים וחתימת שני הצדדים. מתאים לליסינג, השכרה, מוסכים וצי רכב.",
+    "short_description": "תיעוד מסירה והחזרה של רכב: מד מרחק ודלק, ציוד ומסמכים שנמסרו, נזקים קיימים, תמונות (ממסלול לייט) וחתימות של המוסר והמקבל.",
+    "description": "<h2 id=\"vehicle-handover-overview\">טופס מסירת רכב: מה מצב הרכב כשעבר מיד ליד</h2><p>התבנית מיועדת לחברת השכרה או ליסינג, למוסך שמוסר רכב חלופי, למנהל צי רכב ולמוכר. ממלאים אותה במסירה ובהחזרה: פרטי הרכב ומספר הרישוי, מי מסר ומי קיבל, קריאת מד המרחק, מצב הדלק, הציוד והמסמכים שנמסרו, נזקים ושריטות שכבר קיימים, תמונות מכל צדדי הרכב, וחתימות של שני הצדדים. כל מסירה נשמרת כתגובה, ואפשר להוריד אותה כקובץ PDF עם התמונות והחתימות.</p><h2 id=\"vehicle-handover-check\">מה בודקים במסירה</h2><ul><li><strong>מד מרחק ודלק:</strong> שתי הקריאות שחוזרים אליהן בהחזרה, כשמחשבים קילומטרים או תדלוק.</li><li><strong>ציוד נלווה:</strong> גלגל חלופי, ג'ק, מפתחות ומטען, בשורה אחת.</li><li><strong>מסמכים:</strong> רישיון הרכב, תעודת הביטוח ופנקס השירות או האחריות, מסומנים ברשימה, כך שברור מה נמסר עם הרכב.</li><li><strong>נזקים קיימים ותמונות:</strong> כל שריטה שמתועדת במסירה לא תהיה ויכוח בהחזרה. תמונות דורשות מסלול לייט ומעלה.</li><li><strong>שתי חתימות:</strong> המוסר והמקבל חותמים על אותה רשומה.</li></ul><h2 id=\"vehicle-handover-company-car\">מסירת רכב צמוד לעובד</h2><p>כשהרכב נמסר לעובד כרכב צמוד, מוסיפים לטופס בעורך את מה שהמסירה הזו צריכה מעבר למצב הרכב: מספר רישיון הנהיגה של העובד ותוקפו, אישור שהעובד אחראי לדוחות ולנזקים לפי הנוהל שלכם, נוהל השימוש הפרטי ברכב, ותאריך ההחזרה. שתי החתימות וקובץ ה-PDF מתעדים שהעובד קיבל את הרכב ואת התנאים. את הנוסח של האחריות והשימוש הפרטי כותב הארגון לפי הנוהל שלו.</p><h2 id=\"vehicle-handover-plans\">מה זמין בכל מסלול</h2><p>הטופס והחתימות עובדים במסלול החינמי. צירוף תמונות דורש מסלול לייט ומעלה. כל מסירה חתומה נספרת ממכסת המסמכים החתומים: 5 בחודש קלנדרי במסלול החינמי, ובמסלולים בתשלום 25 בלייט ו-150 בבייסיק לתקופת חיוב חודשית, פי 12 לתקופה שנתית.</p><h2 id=\"vehicle-handover-related\">טפסי רכב משלימים</h2><p>לפני המסירה ממלאים <a href=\"/templates/vehicle-inspection-checklist-form-template\">טופס בדיקת רכב וצ'ק ליסט</a>, ליקויים מתעדים ב<a href=\"/templates/vehicle-damage-report-form-template\">טופס דיווח נזק לרכב</a>, ואת הטיפול הבא מתאמים ב<a href=\"/templates/vehicle-service-booking-form-template\">טופס תיאום טיפול למוסך</a>. עוד תבניות במרכז <a href=\"/templates/industries/automotive_forms\">טפסי הרכב</a>.</p>",
+    "questions": [
+      {
+        "question": "אפשר להשתמש בטופס גם בהחזרה?",
+        "answer": "כן. בשדה סוג הפעולה בוחרים מסירה, החזרה או רכב חלופי, וממלאים את אותו טופס בכל פעם. כך אפשר להשוות את מד המרחק, הדלק והנזקים בין שתי הרשומות."
+      },
+      {
+        "question": "איך מוסרים רכב צמוד לעובד?",
+        "answer": "מוסיפים לטופס בעורך את מספר רישיון הנהיגה של העובד ותוקפו, אישור על אחריות לדוחות ולנזקים לפי הנוהל שלכם, נוהל השימוש הפרטי ותאריך ההחזרה. שני הצדדים חותמים, והרשומה יורדת כקובץ PDF."
+      },
+      {
+        "question": "כמה מסירות חתומות אפשר לתעד?",
+        "answer": "כל מסירה חתומה נספרת כמסמך חתום אחד: 5 בחודש קלנדרי במסלול החינמי, ובמסלולים בתשלום 25 בלייט ו-150 בבייסיק לתקופת חיוב חודשית, פי 12 לתקופה שנתית. צירוף תמונות דורש מסלול לייט ומעלה."
+      }
+    ],
+    "types": [
+      "inspection_forms",
+      "report_forms",
+      "tracking_forms"
+    ],
+    "industries": [
+      "automotive_forms"
+    ],
+    "related_templates": [
+      "vehicle-inspection-checklist-form-template",
+      "vehicle-damage-report-form-template",
+      "vehicle-service-booking-form-template",
+      "rental-agreement-form-template"
+    ],
+    "structure": {
+      "color": "#2563eb",
+      "language": "he",
+      "layout_rtl": true,
+      "properties": [
+        {
+          "id": "vehicle-handover-form-template-header",
+          "type": "nf-text",
+          "align": "right",
+          "width": "full",
+          "hidden": false,
+          "required": false,
+          "help": "",
+          "name": "כותרת הטופס",
+          "content": "<h1>טופס מסירה והחזרת רכב</h1><p>תעדו את מצב הרכב במסירה: מד המרחק, דלק, ציוד נלווה ונזקים קיימים. צרפו תמונות והחתימו את שני הצדדים.</p>",
+          "placeholder": ""
+        },
+        {
+          "id": "vehicle-handover-form-template-handover-type",
+          "type": "select",
+          "width": "1/2",
+          "hidden": false,
+          "select": {
+            "options": [
+              {
+                "id": "handover-delivery",
+                "name": "מסירה ללקוח"
+              },
+              {
+                "id": "handover-return",
+                "name": "החזרה מהלקוח"
+              },
+              {
+                "id": "handover-replacement",
+                "name": "מסירת רכב חלופי"
+              }
+            ]
+          },
+          "required": true,
+          "help": "",
+          "name": "סוג הפעולה",
+          "placeholder": ""
+        },
+        {
+          "id": "vehicle-handover-form-template-handover-date",
+          "type": "date",
+          "width": "1/2",
+          "hidden": false,
+          "required": true,
+          "help": "",
+          "name": "תאריך המסירה",
+          "placeholder": ""
+        },
+        {
+          "id": "vehicle-handover-form-template-vehicle-make",
+          "type": "text",
+          "width": "1/2",
+          "hidden": false,
+          "required": true,
+          "multi_lines": false,
+          "generates_uuid": false,
+          "max_char_limit": 250,
+          "hide_field_name": false,
+          "show_char_limit": false,
+          "help": "",
+          "name": "יצרן ודגם הרכב",
+          "placeholder": "למשל: טויוטה קורולה"
+        },
+        {
+          "id": "vehicle-handover-form-template-vehicle-plate",
+          "type": "text",
+          "width": "1/2",
+          "hidden": false,
+          "required": true,
+          "multi_lines": false,
+          "generates_uuid": false,
+          "max_char_limit": 250,
+          "hide_field_name": false,
+          "show_char_limit": false,
+          "help": "",
+          "name": "מספר רישוי",
+          "placeholder": "למשל: 12-345-67"
+        },
+        {
+          "id": "vehicle-handover-form-template-vehicle-year",
+          "type": "text",
+          "width": "1/2",
+          "hidden": false,
+          "required": false,
+          "multi_lines": false,
+          "generates_uuid": false,
+          "max_char_limit": 10,
+          "hide_field_name": false,
+          "show_char_limit": false,
+          "help": "",
+          "name": "שנת ייצור",
+          "placeholder": "למשל: 2019"
+        },
+        {
+          "id": "vehicle-handover-form-template-vehicle-color",
+          "type": "text",
+          "width": "1/2",
+          "hidden": false,
+          "required": false,
+          "multi_lines": false,
+          "generates_uuid": false,
+          "max_char_limit": 20,
+          "hide_field_name": false,
+          "show_char_limit": false,
+          "help": "",
+          "name": "צבע הרכב",
+          "placeholder": "למשל: לבן"
+        },
+        {
+          "id": "vehicle-handover-form-template-giver",
+          "type": "text",
+          "width": "1/2",
+          "hidden": false,
+          "required": true,
+          "multi_lines": false,
+          "generates_uuid": false,
+          "max_char_limit": 250,
+          "hide_field_name": false,
+          "show_char_limit": false,
+          "help": "",
+          "name": "שם מוסר הרכב",
+          "placeholder": "שם מלא"
+        },
+        {
+          "id": "vehicle-handover-form-template-receiver",
+          "type": "text",
+          "width": "1/2",
+          "hidden": false,
+          "required": true,
+          "multi_lines": false,
+          "generates_uuid": false,
+          "max_char_limit": 250,
+          "hide_field_name": false,
+          "show_char_limit": false,
+          "help": "",
+          "name": "שם מקבל הרכב",
+          "placeholder": "שם מלא"
+        },
+        {
+          "id": "vehicle-handover-form-template-odometer-reading",
+          "type": "text",
+          "width": "1/2",
+          "hidden": false,
+          "required": true,
+          "multi_lines": false,
+          "generates_uuid": false,
+          "max_char_limit": 20,
+          "hide_field_name": false,
+          "show_char_limit": false,
+          "help": "",
+          "name": "קריאת מד המרחק במסירה",
+          "placeholder": "למשל: 54,300 ק\"מ"
+        },
+        {
+          "id": "vehicle-handover-form-template-fuel-level",
+          "type": "select",
+          "width": "1/2",
+          "hidden": false,
+          "select": {
+            "options": [
+              {
+                "id": "fuel-full",
+                "name": "מלא"
+              },
+              {
+                "id": "3-4",
+                "name": "3/4"
+              },
+              {
+                "id": "1-2",
+                "name": "1/2"
+              },
+              {
+                "id": "1-4",
+                "name": "1/4"
+              },
+              {
+                "id": "fuel-empty",
+                "name": "ריק"
+              }
+            ]
+          },
+          "required": false,
+          "help": "",
+          "name": "מצב מיכל הדלק",
+          "placeholder": ""
+        },
+        {
+          "id": "vehicle-handover-form-template-accessories",
+          "type": "text",
+          "width": "full",
+          "hidden": false,
+          "required": false,
+          "multi_lines": true,
+          "generates_uuid": false,
+          "max_char_limit": 1000,
+          "hide_field_name": false,
+          "show_char_limit": false,
+          "help": "פרטו את הציוד הנמסר יחד עם הרכב.",
+          "name": "ציוד נלווה",
+          "placeholder": "למשל: גלגל חלופי, ג'ק, מפתח גלגלים, מטען, פנקס שירות, שני מפתחות"
+        },
+        {
+          "id": "vehicle-handover-form-template-documents",
+          "type": "multi_select",
+          "hidden": false,
+          "required": false,
+          "name": "מסמכים שנמסרו עם הרכב",
+          "help": "סמנו מה נבדק ונמסר יחד עם הרכב.",
+          "multi_select": {
+            "options": [
+              {
+                "id": "documents-licence",
+                "name": "רישיון רכב"
+              },
+              {
+                "id": "documents-insurance",
+                "name": "תעודת ביטוח"
+              },
+              {
+                "id": "documents-service-book",
+                "name": "פנקס שירות או תעודת אחריות"
+              }
+            ]
+          }
+        },
+        {
+          "id": "vehicle-handover-form-template-existing-damage",
+          "type": "text",
+          "width": "full",
+          "hidden": false,
+          "required": false,
+          "multi_lines": true,
+          "generates_uuid": false,
+          "max_char_limit": 1500,
+          "hide_field_name": false,
+          "show_char_limit": true,
+          "help": "",
+          "name": "תיעוד נזקים ושריטות קיימים",
+          "placeholder": "תארו שריטות, מכות או ליקויים קיימים במסירה"
+        },
+        {
+          "id": "vehicle-handover-form-template-photos",
+          "type": "files",
+          "width": "full",
+          "hidden": false,
+          "multiple": true,
+          "required": false,
+          "help": "צירוף תמונות דורש מסלול לייט ומעלה.",
+          "name": "צירוף תמונות מכל צדדי הרכב",
+          "placeholder": null
+        },
+        {
+          "id": "vehicle-handover-form-template-signature-giver",
+          "type": "signature",
+          "width": "full",
+          "hidden": false,
+          "required": false,
+          "help": "",
+          "name": "חתימת מוסר הרכב",
+          "placeholder": null
+        },
+        {
+          "id": "vehicle-handover-form-template-signature-receiver",
+          "type": "signature",
+          "width": "full",
+          "hidden": false,
+          "required": false,
+          "help": "",
+          "name": "חתימת מקבל הרכב",
+          "placeholder": null
+        }
+      ],
+      "re_fillable": false,
+      "use_captcha": false,
+      "pdf_settings": {
+        "enabled": true,
+        "show_on_thank_you": true
+      },
+      "redirect_url": null,
+      "uppercase_labels": false,
+      "title": "טופס מסירה והחזרת רכב",
+      "description": "<p>תעדו את מצב הרכב במסירה: מד המרחק, דלק, ציוד נלווה ונזקים קיימים. צרפו תמונות והחתימו את שני הצדדים.</p>",
+      "submitted_text": "<p>תודה, טופס מסירת הרכב נשמר בהצלחה עם החתימות. אפשר להפיק עותק מסודר.</p>",
+      "submit_button_text": "אישור ושמירת המסירה",
+      "re_fill_button_text": "מסירת רכב נוספת"
+    }
+  },
+  "local_order": 103
+}

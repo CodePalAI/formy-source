@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "path": "/templates/vehicle-inspection-checklist-form-template",
+  "inputs": {
+    "content": "5ccf6c675ebd",
+    "page": "41b7f755f1dd",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/templates/vehicle-inspection-checklist-form-template.42367b45733f.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 61019,
+    "sourceType": "composite",
+    "alt": "טופס בדיקת רכב וצ'ק ליסט. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון."
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "טופס בדיקת רכב, עם השדות יצרן ודגם הרכב, מספר רישוי, שנת ייצור ועוד",
+      "caption": "כך נראה \"טופס בדיקת רכב\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/vehicle-inspection-checklist-form-template-phone-390.926be005cf76.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 10410
+        },
+        {
+          "src": "/img/figures/templates/vehicle-inspection-checklist-form-template-phone-390.6489b39ac92a.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 16300
+        },
+        {
+          "src": "/img/figures/templates/vehicle-inspection-checklist-form-template-phone-780.45cf62f98c92.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 16763
+        },
+        {
+          "src": "/img/figures/templates/vehicle-inspection-checklist-form-template-phone-780.f2d284a18cd4.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 32844
+        }
+      ]
+    }
+  ]
+}
