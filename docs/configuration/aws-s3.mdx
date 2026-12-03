@@ -1,0 +1,151 @@
+---
+title: AWS S3 Configuration
+description: Formy & File uploads
+---
+
+Formy uses [Laravel's filesystem](https://laravel.com/docs/master/filesystem), which provides a powerful abstraction layer for various file storage systems. While AWS S3 is a popular choice, Formy supports both local storage and S3-compatible services.
+
+<Info>
+    This guide covers instance-wide file storage configuration for your
+    self-hosted deployment. Enterprise external storage features are separate
+    workspace or organization-level controls. See [External
+    Storage](/deployment/enterprise-features/external-storage).
+</Info>
+
+1. Create an S3 bucket in your AWS account (or use an equivalent service).
+
+2. Create an IAM user with access to this bucket. Ensure the user has the necessary permissions to read from and write to the bucket.
+
+3. Configure CORS for the S3 bucket permissions,  by adding the following under "Cross-origin resource sharing (CORS)":
+    ```json
+    [
+        {
+            "AllowedHeaders": ["*"],
+            "AllowedMethods": ["PUT", "POST", "GET", "DELETE"],
+            "AllowedOrigins": ["*"],
+            "ExposeHeaders": []
+        }
+    ]
+    ```
+
+4. Set the following environment variables in your Formy installation (`api/.env`):
+   - `FILESYSTEM_DRIVER`: `s3`
+   - `AWS_ACCESS_KEY_ID`: Your IAM user's access key ID
+   - `AWS_SECRET_ACCESS_KEY`: Your IAM user's secret access key
+   - `AWS_DEFAULT_REGION`: The AWS region where your S3 bucket is located
+   - `AWS_BUCKET`: The name of your S3 bucket
+
+These settings will enable Formy to use your S3 bucket for file storage.
+
+## S3-compatible endpoints
+
+Set `AWS_ENDPOINT` for a custom S3-compatible provider. By default, custom
+endpoints receive files through the Formy API, which writes to your configured
+Laravel storage disk. This preserves providers such as Cloudflare R2 that do not
+implement browser multipart POST policies.
+
+Set `AWS_USE_POST_UPLOADS=true` only after confirming that your provider supports
+S3 Signature V4 browser POST policies, including exact-key conditions and
+`content-length-range`. AWS S3 uses this transport by default when `AWS_ENDPOINT`
+is unset. Set `AWS_USE_POST_UPLOADS=false` to use API ingestion instead.
+Your bucket's CORS configuration must permit `POST` for direct uploads.
+
+The legacy `storage.local` feature flag selects API ingestion; it does not mean
+that files are stored on the API server. The configured filesystem still decides
+where files are stored.
+
+## Form upload boundaries
+
+Live file questions send their form slug, `field_id`, and current answers to
+`POST /forms/{form}/upload-file`. The server resolves the persisted form,
+workspace and field; client-supplied workspace or form IDs cannot grant a larger
+limit. The form must accept submissions, its password must be satisfied (with the
+existing authenticated-owner bypass), and the field must be an accessible file
+question or an enabled file-upload URL question.
+
+New file-question uploads require the shared workspace `file_upload` entitlement
+at ingress, direct-upload completion and adoption. Free workspaces do not have
+this feature by default; their numeric 5 MB limit does not grant respondent
+upload permission. Existing explicit feature grants still follow the shared
+policy. Owner-edit authorization is not an exemption for new uploads.
+
+The `file_upload` account flag, granted from the admin panel, is that explicit
+grant. A workspace whose admin owner holds it accepts uploads on every one of
+those paths, and so does Google Drive delivery. The plan's byte limits still
+apply, so a Free workspace keeps 5 MB per file and 50 MB of storage. Revoking it
+refuses new uploads, as a downgrade does. Files already stored stay, keep
+counting against storage, and stay usable in their submissions. Adding the flag
+changed the native entitlement fingerprint, so it shipped with a re-seal.
+
+Dashboard submission edits use authenticated
+`POST /open/forms/{form}/submissions/{submission_id}/upload-file` routes instead.
+The existing submission must belong to that form, the actor must satisfy the
+submission-update policy, and the response must not be locked for signing.
+This preserves authorized replacements on private or closed forms without
+opening their public upload routes. Owner edits can access the hidden fields
+already shown by the editor; respondent visibility and disabled-field checks
+use server-authoritative computed answers.
+
+Limits use decimal bytes: one MB is 1,000,000 bytes. The effective limit is the
+smaller of the field setting and the workspace's existing limit. Accepted file
+types are checked against both the filename and detected content, not the
+browser's MIME claim. Submission uploads are bound to their workspace, form and
+field in temporary storage; they cannot be promoted into another context or into
+public form assets.
+CSV, TSV, Markdown (`md`, `markdown`) and YAML (`yaml`, `yml`) may legitimately
+sniff as `text/plain`. Only those explicit text-format extensions receive this
+compatibility treatment; extension allowlists and active-content prohibitions
+still apply, and binary/MIME impostors are rejected.
+
+Unbound `POST /upload-file` requests and unbound direct-upload policies remain
+limited to exactly **5,000,000 bytes**, even for authenticated users. Public form
+assets retain that limit and their image/audio content restriction. Existing
+submission filenames and signed download URLs do not change.
+Legacy scalar file-reference strings in partial drafts are normalized to the
+same validated arrays used by the client. Raw upload objects and signature
+blobs are not accepted as file-question answers.
+Already-stored filenames and signed URLs remain usable when new-upload
+entitlement is absent, including existing partial files and authorized owner
+edits. New temporary files or branding assets cannot use that saved-reference
+compatibility to bypass the entitlement.
+
+## Direct-upload completion
+
+`POST /forms/{form}/signed-storage-url` (or `/vapor/signed-storage-url` for an
+unbound upload) requires `file_name` and `file_size`. It returns `method: "POST"`,
+`url`, signed multipart `inputs`, and an opaque `upload_token`. Append the file
+after the signed inputs when sending the multipart body. The policy fixes the
+bucket, temporary key and exact byte length; it never grants public object ACLs.
+
+After S3 accepts the body, call `POST /forms/{form}/uploads/complete` (or
+`/uploads/complete`) with `uuid`, `file_name`, `upload_token`, and the original
+field context. Completion checks the token, current access, actual byte length,
+content, field limit and storage budget. It returns a **new** `uuid` and `key`
+for the inspected bytes. Only that returned reference is adoptable. Replaying
+the S3 upload cannot overwrite an accepted file.
+Owner-edit signing and completion use the same
+`/open/forms/{form}/submissions/{submission_id}` prefix; the token also pins the
+original submission ID, so switching records cannot retarget completion.
+
+The token expires with the configured signed-upload lifetime (five minutes by
+default). Deploy the API and client together: the previous body-only PUT protocol
+is no longer issued. Interrupted uploads may need to be selected again.
+
+Temporary uploads do not reserve permanent storage. The existing workspace
+storage budget is checked at ingestion, direct-upload completion and adoption,
+including partial submissions. Queued adoption rechecks the current budget under
+a workspace lock and preflights the temporary batch before moving files.
+Token expiry is not object-retention cleanup; temporary-object retention remains
+a separate deployment concern.
+
+## HTTP transport limits
+
+The bundled nginx and PHP configurations allow 128 MiB request bodies so a valid
+100 MB file plus multipart framing can reach application validation on local
+storage and custom-endpoint API ingestion. These transport ceilings are **not**
+plan entitlements or anonymous-upload allowances.
+
+If you override `NGINX_MAX_BODY_SIZE`, `PHP_UPLOAD_MAX_FILESIZE`,
+`PHP_POST_MAX_SIZE`, or place another proxy in front of Formy, keep those
+transport limits above the largest workspace file limit plus multipart overhead.
+Recreate/redeploy containers after changing their transport configuration.

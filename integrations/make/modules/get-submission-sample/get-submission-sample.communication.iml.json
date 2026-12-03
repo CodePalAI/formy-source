@@ -1,0 +1,18 @@
+{
+    "url": "/external/make/submissions/recent",
+    "method": "GET",
+    "qs": {
+        "form_id": "{{parameters.formId}}"
+    },
+    "response": {
+        // Formy returns the newest submission, shaped by the same code that
+        // shapes a real delivery — and generated placeholder answers when the
+        // form has never been filled in, so the mapping panel is never empty
+        // at the one moment someone needs it. The endpoint answers with a
+        // one-item array; this is an action module returning one bundle, so it
+        // takes the item rather than iterating (Make: an action never iterates).
+        // `withParsedPayment` (functions/) turns the payment's `paid_at` into a
+        // date, as the trigger's webhook does.
+        "output": "{{withParsedPayment(first(body))}}"
+    }
+}

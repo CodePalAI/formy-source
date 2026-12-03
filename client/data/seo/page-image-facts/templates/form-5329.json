@@ -1,0 +1,28 @@
+{
+  "facts": {
+    "name": "שאלון הכנה לטופס 5329",
+    "government": true,
+    "withShot": true,
+    "form": {
+      "title": "שאלון הכנה לטופס 5329",
+      "formTitle": "שאלון הכנה לטופס 5329",
+      "labels": [
+        "למה ממלאים את הטופס"
+      ],
+      "titleBelowField": false,
+      "introShare": 0.13,
+      "fieldCount": 0,
+      "multiPage": true
+    }
+  },
+  "drawn": {
+    "kicker": "טפסים ממשלתיים",
+    "headline": "שאלון הכנה לטופס 5329"
+  },
+  "lines": {
+    "headline": [
+      "שאלון הכנה",
+      "לטופס 5329"
+    ]
+  }
+}

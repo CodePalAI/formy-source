@@ -1,0 +1,9 @@
+{
+  "name": "formy-pdf-runner",
+  "private": true,
+  "description": "Node dependencies of the PDF runner (api/resources/pdf/isolated-browser.cjs), installed into /opt/formy-pdf by docker/Dockerfile.api.",
+  "license": "UNLICENSED",
+  "dependencies": {
+    "puppeteer": "25.18.1"
+  }
+}

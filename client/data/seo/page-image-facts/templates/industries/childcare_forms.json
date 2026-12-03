@@ -1,0 +1,32 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/templates/industries/childcare_forms",
+    "cover": false,
+    "entry": {
+      "kicker": "תבניות",
+      "headline": "טפסים לגן ולמעון יום",
+      "visual": {
+        "phones": [
+          "/templates/childcare-registration-form-template",
+          "/templates/childcare-incident-record-form-template",
+          "/templates/child-pickup-authorization-form-template"
+        ]
+      }
+    },
+    "names": [
+      "בקשת רישום לגן, למעון או לצהרון",
+      "טופס תיעוד אירוע ויידוע הורים במסגרת לגיל הרך",
+      "אישור איסוף ילד"
+    ]
+  },
+  "drawn": {
+    "kicker": "תבניות",
+    "headline": "טפסים לגן ולמעון יום"
+  },
+  "lines": {
+    "headline": [
+      "טפסים לגן ולמעון יום"
+    ]
+  }
+}

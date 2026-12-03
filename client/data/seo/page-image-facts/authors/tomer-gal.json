@@ -1,0 +1,27 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/authors/tomer-gal",
+    "cover": false,
+    "entry": {
+      "kicker": "עמוד הכותב",
+      "headline": "תומר גל",
+      "sub": "שותף מייסד ו-CTO ב-Formy, כותב המדריכים וההשוואות באתר",
+      "noun": "עמוד הכותב באתר של Formy"
+    },
+    "names": []
+  },
+  "drawn": {
+    "kicker": "עמוד הכותב",
+    "headline": "תומר גל",
+    "sub": "שותף מייסד ו-CTO ב-Formy, כותב המדריכים וההשוואות באתר"
+  },
+  "lines": {
+    "headline": [
+      "תומר גל"
+    ],
+    "sub": [
+      "שותף מייסד ו-CTO ב-Formy, כותב המדריכים וההשוואות באתר"
+    ]
+  }
+}

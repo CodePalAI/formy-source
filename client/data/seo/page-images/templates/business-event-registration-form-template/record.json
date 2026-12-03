@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "path": "/templates/business-event-registration-form-template",
+  "inputs": {
+    "content": "ee48863df961",
+    "page": "0890adacdc59",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/templates/business-event-registration-form-template.fa7dff61e374.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 70614,
+    "sourceType": "composite",
+    "alt": "טופס הרשמה לאירוע עסקי. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון."
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "הרשמה לאירוע, עם השדות חברה או ארגון, תפקיד, העדפה תזונתית ועוד. בכותרת יש מקום לשם האירוע",
+      "caption": "כך נראה הטופס \"הרשמה לאירוע\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/business-event-registration-form-template-phone-390.0504b18688d1.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 16489
+        },
+        {
+          "src": "/img/figures/templates/business-event-registration-form-template-phone-390.d5b34a77cf2d.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 24838
+        },
+        {
+          "src": "/img/figures/templates/business-event-registration-form-template-phone-780.6364d229b145.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 25859
+        },
+        {
+          "src": "/img/figures/templates/business-event-registration-form-template-phone-780.3602f99f7a85.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 50708
+        }
+      ]
+    }
+  ]
+}

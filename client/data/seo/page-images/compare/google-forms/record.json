@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/compare/google-forms",
+  "inputs": {
+    "content": "891437695849",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/compare/google-forms.7a26ecaa3ebe.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 41686,
+    "sourceType": "digitalCreation",
+    "alt": "Formy מול Google Forms. חתימה בתוך הטופס, העלאת קבצים ממשיבים, ומתי להישאר עם Google Forms. השוואה של Formy."
+  },
+  "figures": []
+}

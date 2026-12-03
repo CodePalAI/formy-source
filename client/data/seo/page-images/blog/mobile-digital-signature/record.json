@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "path": "/blog/mobile-digital-signature",
+  "inputs": {
+    "content": "fa7b252dd9c1",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/blog/mobile-digital-signature.fab98788e2b1.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 62714,
+    "sourceType": "composite",
+    "alt": "איך חותמים על מסמך מהטלפון. מדריך בבלוג של Formy, עם צילום מסך של עמוד חתימה בטלפון, עם חתימה שצוירה במסגרת והסבר על מה שנשמר בעת החתימה."
+  },
+  "figures": [
+    {
+      "id": "cover",
+      "alt": "איך חותמים על מסמך מהטלפון. מדריך בבלוג של Formy, עם צילום מסך של עמוד חתימה בטלפון, עם חתימה שצוירה במסגרת והסבר על מה שנשמר בעת החתימה.",
+      "width": 1200,
+      "height": 630,
+      "sourceType": "composite",
+      "files": [
+        {
+          "src": "/img/figures/blog/mobile-digital-signature-cover-480.65159662552c.avif",
+          "type": "image/avif",
+          "width": 480,
+          "height": 252,
+          "bytes": 7550
+        },
+        {
+          "src": "/img/figures/blog/mobile-digital-signature-cover-480.14b698531930.webp",
+          "type": "image/webp",
+          "width": 480,
+          "height": 252,
+          "bytes": 10854
+        },
+        {
+          "src": "/img/figures/blog/mobile-digital-signature-cover-800.b4c1a98c4fcd.avif",
+          "type": "image/avif",
+          "width": 800,
+          "height": 420,
+          "bytes": 13025
+        },
+        {
+          "src": "/img/figures/blog/mobile-digital-signature-cover-800.83416f5ebcab.webp",
+          "type": "image/webp",
+          "width": 800,
+          "height": 420,
+          "bytes": 20692
+        },
+        {
+          "src": "/img/figures/blog/mobile-digital-signature-cover-1200.9a37e9bf4f3e.avif",
+          "type": "image/avif",
+          "width": 1200,
+          "height": 630,
+          "bytes": 18400
+        },
+        {
+          "src": "/img/figures/blog/mobile-digital-signature-cover-1200.f057c3aef8eb.webp",
+          "type": "image/webp",
+          "width": 1200,
+          "height": 630,
+          "bytes": 32874
+        }
+      ]
+    }
+  ]
+}

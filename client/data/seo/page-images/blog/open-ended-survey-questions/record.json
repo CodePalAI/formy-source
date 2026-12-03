@@ -1,0 +1,294 @@
+{
+  "schema": 1,
+  "path": "/blog/open-ended-survey-questions",
+  "inputs": {
+    "content": "1eaba0ce9ab3",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/blog/open-ended-survey-questions.c745f01b6bb7.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 44503,
+    "sourceType": "digitalCreation",
+    "alt": "שאלות פתוחות בסקר ואיך מנתחים תשובות. מתי עדיפה שאלה פתוחה, איך מנסחים אותה, ודוגמאות לפי סוג הסקר. מדריך בבלוג של Formy."
+  },
+  "figures": [
+    {
+      "id": "cover",
+      "alt": "שאלות פתוחות בסקר ואיך מנתחים תשובות. מתי עדיפה שאלה פתוחה, איך מנסחים אותה, ודוגמאות לפי סוג הסקר. מדריך בבלוג של Formy.",
+      "width": 1200,
+      "height": 630,
+      "sourceType": "digitalCreation",
+      "files": [
+        {
+          "src": "/img/figures/blog/open-ended-survey-questions-cover-480.fe714ba744f3.avif",
+          "type": "image/avif",
+          "width": 480,
+          "height": 252,
+          "bytes": 6087
+        },
+        {
+          "src": "/img/figures/blog/open-ended-survey-questions-cover-480.4d8383212f22.webp",
+          "type": "image/webp",
+          "width": 480,
+          "height": 252,
+          "bytes": 10274
+        },
+        {
+          "src": "/img/figures/blog/open-ended-survey-questions-cover-800.ecbda93bcce1.avif",
+          "type": "image/avif",
+          "width": 800,
+          "height": 420,
+          "bytes": 9819
+        },
+        {
+          "src": "/img/figures/blog/open-ended-survey-questions-cover-800.a1e7cdafcfc7.webp",
+          "type": "image/webp",
+          "width": 800,
+          "height": 420,
+          "bytes": 17302
+        },
+        {
+          "src": "/img/figures/blog/open-ended-survey-questions-cover-1200.1fb7a99b5219.avif",
+          "type": "image/avif",
+          "width": 1200,
+          "height": 630,
+          "bytes": 11361
+        },
+        {
+          "src": "/img/figures/blog/open-ended-survey-questions-cover-1200.f1588cdf79bf.webp",
+          "type": "image/webp",
+          "width": 1200,
+          "height": 630,
+          "bytes": 26920
+        }
+      ]
+    },
+    {
+      "id": "question-settings",
+      "kind": "capture",
+      "source": "survey-editor",
+      "section": "כמה שאלות פתוחות לשלב ואיפה למקם אותן בסקר",
+      "alt": "הגדרות השאלה הפתוחה בעורך של Formy: שדה מסוג הזנת טקסט ששמו מתחיל במילים \"מה היה הדבר שהכי עזר לך בסדנה\", ותחת \"מצב השדה\" לא מסומנת אף אחת מהאפשרויות \"חובה\", \"מוסתר\" ו\"מושבת\"",
+      "caption": "צילום מסך של הגדרות השאלה הפתוחה בעורך של Formy, מ-13.11.2026, בסקר לדוגמה. האפשרות \"חובה\" לא מסומנת, כך שמי שממלא את הסקר יכול לדלג על השאלה.",
+      "width": 628,
+      "height": 656,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/blog/open-ended-survey-questions-question-settings-314.b2ebbe8203b2.avif",
+          "type": "image/avif",
+          "width": 314,
+          "height": 328,
+          "bytes": 5868
+        },
+        {
+          "src": "/img/figures/blog/open-ended-survey-questions-question-settings-314.fe839fbc6968.webp",
+          "type": "image/webp",
+          "width": 314,
+          "height": 328,
+          "bytes": 7620
+        },
+        {
+          "src": "/img/figures/blog/open-ended-survey-questions-question-settings-628.b8d82100184a.avif",
+          "type": "image/avif",
+          "width": 628,
+          "height": 656,
+          "bytes": 9824
+        },
+        {
+          "src": "/img/figures/blog/open-ended-survey-questions-question-settings-628.3c5d43a51d54.webp",
+          "type": "image/webp",
+          "width": 628,
+          "height": 656,
+          "bytes": 16792
+        }
+      ],
+      "crop": {
+        "x": 0,
+        "y": 50,
+        "width": 314,
+        "height": 328
+      },
+      "capturedAt": "2026-11-13",
+      "stackCommit": "54ab668398cb1a20a8f50aa219e26c05c674a7ef",
+      "captureRun": "20261113-041147",
+      "inputs": {
+        "content": "7b3c136e20cc",
+        "image": "4151b60d0afc",
+        "scene": "b76a985eb219",
+        "encoder": "60894305004d"
+      }
+    },
+    {
+      "id": "export-dialog",
+      "kind": "capture",
+      "source": "survey-export",
+      "section": "איך מנתחים תשובות לשאלות פתוחות",
+      "alt": "חלון ייצוא התגובות ב-Formy: תחת \"תגובות לייצוא\" מסומן \"כל התגובות\", ותחת \"סוג הקובץ\" מסומנת \"טבלת CSV\", לצד גיליון Excel, קובץ JSON ומסמכי PDF בקובץ ZIP",
+      "caption": "צילום מסך של חלון הייצוא ב-Formy, מ-13.11.2026, בסקר לדוגמה. בוחרים בו את כל התגובות ואת טבלת CSV, ומקבלים טבלה אחת שאפשר לקודד בה את התשובות.",
+      "width": 672,
+      "height": 980,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/blog/open-ended-survey-questions-export-dialog-336.a92dbc98bc8a.avif",
+          "type": "image/avif",
+          "width": 336,
+          "height": 490,
+          "bytes": 8906
+        },
+        {
+          "src": "/img/figures/blog/open-ended-survey-questions-export-dialog-336.7def4fdc92a6.webp",
+          "type": "image/webp",
+          "width": 336,
+          "height": 490,
+          "bytes": 12386
+        },
+        {
+          "src": "/img/figures/blog/open-ended-survey-questions-export-dialog-672.9113884fb283.avif",
+          "type": "image/avif",
+          "width": 672,
+          "height": 980,
+          "bytes": 14476
+        },
+        {
+          "src": "/img/figures/blog/open-ended-survey-questions-export-dialog-672.7ed92ed12044.webp",
+          "type": "image/webp",
+          "width": 672,
+          "height": 980,
+          "bytes": 25454
+        }
+      ],
+      "crop": {
+        "x": 590,
+        "y": 34,
+        "width": 336,
+        "height": 490
+      },
+      "capturedAt": "2026-11-13",
+      "stackCommit": "54ab668398cb1a20a8f50aa219e26c05c674a7ef",
+      "captureRun": "20261113-041147",
+      "inputs": {
+        "content": "8994fe0eeca5",
+        "image": "cfb1263decb3",
+        "scene": "b76a985eb219",
+        "encoder": "60894305004d"
+      }
+    },
+    {
+      "id": "answer-on-phone",
+      "kind": "capture",
+      "source": "survey-phone",
+      "section": "שאלות פתוחות בעברית וב-RTL — מה שחשוב לבדוק",
+      "alt": "הסקר \"משוב על סדנת האפייה\" בטלפון: דירוג של חמישה כוכבים, האפשרות \"הקליעה והעיצוב\" מסומנת, ובשדה הפתוח תשובה שמסתיימת במילים \"הייתי משנה רק את השעה, קצת מאוחר לי\"",
+      "caption": "צילום מסך של סקר ב-Formy, כפי שהוא נראה בטלפון, מ-13.11.2026, עם תשובה לדוגמה. השאלות, האפשרויות והטקסט שמקלידים בשדה הפתוח מיושרים לימין.",
+      "width": 660,
+      "height": 798,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/blog/open-ended-survey-questions-answer-on-phone-330.1821f760cda0.avif",
+          "type": "image/avif",
+          "width": 330,
+          "height": 399,
+          "bytes": 8958
+        },
+        {
+          "src": "/img/figures/blog/open-ended-survey-questions-answer-on-phone-330.bb43ab26ee90.webp",
+          "type": "image/webp",
+          "width": 330,
+          "height": 399,
+          "bytes": 14154
+        },
+        {
+          "src": "/img/figures/blog/open-ended-survey-questions-answer-on-phone-660.bda2df66756b.avif",
+          "type": "image/avif",
+          "width": 660,
+          "height": 798,
+          "bytes": 17472
+        },
+        {
+          "src": "/img/figures/blog/open-ended-survey-questions-answer-on-phone-660.9013de1d40b4.webp",
+          "type": "image/webp",
+          "width": 660,
+          "height": 798,
+          "bytes": 27654
+        }
+      ],
+      "crop": {
+        "x": 30,
+        "y": 43,
+        "width": 330,
+        "height": 399
+      },
+      "capturedAt": "2026-11-13",
+      "stackCommit": "54ab668398cb1a20a8f50aa219e26c05c674a7ef",
+      "captureRun": "20261113-041147",
+      "inputs": {
+        "content": "ce3de42e62ac",
+        "image": "83ae27a7813d",
+        "scene": "b76a985eb219",
+        "encoder": "60894305004d"
+      }
+    },
+    {
+      "id": "responses-table",
+      "kind": "capture",
+      "source": "survey-responses",
+      "section": "שאלות פתוחות בעברית וב-RTL — מה שחשוב לבדוק",
+      "alt": "טבלת התגובות לסקר ב-Formy: חמש תשובות לשאלה הפתוחה, כל אחת בשורה משלה ומתחתיה מועד השליחה, למשל \"ההסבר על סוגי הקמח עשה לי סדר. הייתי מקטין את הקבוצה, היה צפוף.\"",
+      "caption": "צילום מסך של טבלת התגובות ב-Formy, מ-13.11.2026, עם תשובות ומועדים לדוגמה. כל התשובות לשאלה הפתוחה נאספות כאן, מוכנות לייצוא ולקיבוץ לנושאים.",
+      "width": 658,
+      "height": 904,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/blog/open-ended-survey-questions-responses-table-329.5db711e57c1e.avif",
+          "type": "image/avif",
+          "width": 329,
+          "height": 452,
+          "bytes": 9692
+        },
+        {
+          "src": "/img/figures/blog/open-ended-survey-questions-responses-table-329.51b3a670245d.webp",
+          "type": "image/webp",
+          "width": 329,
+          "height": 452,
+          "bytes": 17110
+        },
+        {
+          "src": "/img/figures/blog/open-ended-survey-questions-responses-table-658.494df331f9f3.avif",
+          "type": "image/avif",
+          "width": 658,
+          "height": 904,
+          "bytes": 14754
+        },
+        {
+          "src": "/img/figures/blog/open-ended-survey-questions-responses-table-658.aaee7c9bcc18.webp",
+          "type": "image/webp",
+          "width": 658,
+          "height": 904,
+          "bytes": 35602
+        }
+      ],
+      "crop": {
+        "x": 638,
+        "y": 312,
+        "width": 329,
+        "height": 452
+      },
+      "capturedAt": "2026-11-13",
+      "stackCommit": "54ab668398cb1a20a8f50aa219e26c05c674a7ef",
+      "captureRun": "20261113-041147",
+      "inputs": {
+        "content": "e0bbbb1c9b76",
+        "image": "59c84b166168",
+        "scene": "b76a985eb219",
+        "encoder": "60894305004d"
+      }
+    }
+  ]
+}

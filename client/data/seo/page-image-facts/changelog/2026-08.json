@@ -1,0 +1,31 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/changelog/2026-08",
+    "cover": false,
+    "entry": {
+      "kicker": "מה חדש ב-Formy",
+      "headline": "העדכונים באוגוסט 2026",
+      "visual": {
+        "shot": "/img/product/signing-round-settings-he.jpg",
+        "alt": "הגדרות סבב החתימות של טופס: המתג מופעל, וסדר הסבב מתחיל במשיב הטופס",
+        "crop": [
+          225,
+          30,
+          955,
+          595
+        ]
+      }
+    },
+    "names": []
+  },
+  "drawn": {
+    "kicker": "מה חדש ב-Formy",
+    "headline": "העדכונים באוגוסט 2026"
+  },
+  "lines": {
+    "headline": [
+      "העדכונים באוגוסט 2026"
+    ]
+  }
+}

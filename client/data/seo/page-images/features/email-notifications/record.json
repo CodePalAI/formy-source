@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/features/email-notifications",
+  "inputs": {
+    "content": "c58eaa6f4356",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/features/email-notifications.d86218f79d49.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 49735,
+    "sourceType": "composite",
+    "alt": "התראה במייל על כל תגובה חדשה. יכולת של Formy, עם צילום מסך של הגדרת התראת אימייל פעילה, עם כתובת נמען אחת בשדה שליחה אל."
+  },
+  "figures": []
+}
