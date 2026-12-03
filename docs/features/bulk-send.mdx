@@ -1,0 +1,158 @@
+---
+title: "Bulk send (שליחה מרוכזת)"
+description: "Send one form to a whole list: a personal link to fill in, or a document to sign for each row or for each group of rows with several signers, after a row check that shows what will and will not be sent."
+---
+
+Bulk send sends the same form to many people at once. In **שליחה למילוי**
+each recipient gets a personal link to fill the form in. In **שליחה לחתימה**
+each document is prepared from the list and goes through the form's signing
+round. A document can belong to one row, or to a group of rows with several
+signers, for example every owner of an apartment, both parents of a pupil or
+all the partners in a business.
+
+It's the opposite of [batch fill](/features/batch-fill): batch fill fills the
+form on the owner's behalf and sends nobody a link.
+
+## Where it is
+
+Open **שליחה מרוכזת** from the app navigation (`client/pages/bulk-send.vue`).
+The page has three steps: **הטופס** (the form and the mode), **הנמענים** and
+**בדיקה ושליחה**. It is gated on the `bulk_send` plan feature in
+`api/config/plans.php` (Lite and above) and is withheld during a trial
+(`PlanPolicy::TRIAL_WITHHELD_FEATURES`).
+
+A signing send needs a signing round in which somebody is asked to act. When
+the form has none, the page offers to add one step in which the recipient
+signs their own document (`POST /bulk-sends/recipient-step`).
+
+## Recipients
+
+Recipients come from **קבוצות**, **אנשי קשר** or an imported list (pasted, or a
+CSV file), up to 5,000 per send, and the sources can be combined.
+
+- A list with a header row is read by column. The email column is found
+  automatically; name and phone columns are optional.
+- A column headed with the name of a form field prefills that field on that
+  row's own document.
+- In a list that is not grouped, the same address on two rows is sent once.
+  The later row is reported as not sent (`duplicate_email`). A row with the
+  address of a contact already in the batch joins that contact's document.
+- Contacts without a usable address are left out and counted.
+
+## Several signers per document
+
+In a signing send whose list has a header row with an email column, **קיבוץ
+שורות לפי עמודה** chooses a column, for example an apartment, a case or a class.
+Rows with the same value in that column become one document, and the order of
+the rows is the signing order. The default is **בלי קיבוץ — כל שורה היא מסמך
+נפרד**. When a column's values repeat, the page suggests grouping by it.
+
+| דירה | שם | מייל | טלפון |
+| --- | --- | --- | --- |
+| 1 | דנה לוי | dana@example.com | 050-0000001 |
+| 1 | יואב לוי | yoav@example.com | |
+| 2 | מיכל כהן | michal@example.com | 050-0000003 |
+
+Grouped by **דירה**, this list makes two documents: apartment 1 is signed by
+Dana and then Yoav, and apartment 2 by Michal.
+
+### How rows map to signing steps
+
+`BulkSendDocumentBuilder` maps the rows of a group onto signer *slots*. A slot
+is one person the form expects: the recipient (every step in which the
+recipient acts), or one email field (every step that takes its address from
+that field). Slots are numbered in the order their steps run, by
+`(routing_order, id)`. The group's first row fills the first slot, its second
+row the second slot, and so on. Each row's email, name and phone go to that
+slot's steps and to their email and phone fields. Steps with a fixed address
+are not slots; they go where the owner configured them in every document.
+
+Set up the form with one signer step per possible signer:
+
+1. Step 1 can be the recipient, or a step that reads an email field.
+2. Give every further signer an email field of their own. It can be hidden
+   from respondents.
+3. Add a step for each of those fields, and mark it as optional (**שלב רשות**)
+   so that a document with fewer signers skips the steps nobody fills. See
+   [optional steps](/features/document-signing#optional-steps).
+
+The number of signer steps is capped by the plan's `max_signing_steps`.
+
+### Rules
+
+- Group values match ignoring letter case and extra spaces, so `Apt 1` and
+  ` apt  1 ` are the same group.
+- A row without a value in the grouping column is not sent
+  (`missing_group_value`).
+- A group with more rows than the form has slots is not sent
+  (`too_many_signers`). The row check says how many slots the form has and,
+  when the plan allows more steps, suggests adding them.
+- A group that leaves a slot of a required step empty is not sent
+  (`signer_email_missing`). An optional step's empty slot is skipped.
+- When the rows of a group disagree on a prefilled value, the value from the
+  first row that gives one is used, and the row check notes it
+  (`group_values_conflict`).
+- Each document runs its own signing round, in the order of the form's steps:
+  with one step per signer, one signer after another. All the documents go
+  out together.
+
+Rows of a grouped send are stored as one `bulk_send_recipients` row per
+document, with the group's display value in `group_key` and a `dedupe_key`
+(`g:` and the normalized group value) that keeps one document per group.
+
+## The row check
+
+Before anything is sent, **בדיקת שורות** in the **בדיקה ושליחה** step shows
+every document that will be created: its signers in signing order, the
+optional steps it will skip, the steps with a fixed address, and any problem.
+`BulkSendPreflight` computes it in the `POST /bulk-sends/estimate` response
+(`preflight`), and builds each document through the same
+`BulkSendDocumentBuilder` and signing-round plan that the send uses, so what
+the owner reads is what goes out. The server returns at most a capped number
+of documents and issues, never the whole list back.
+
+The documents are filtered by **מוכנים לשליחה**, **עם הערות** and **לא יישלחו**,
+each with an icon, a word and a count. **מעבר לבעיה הראשונה** moves focus to the
+first document that will not be sent. **הורדת השורות לתיקון** downloads
+`שורות-לתיקון.csv`: only the rows with an error or a note, with the row number
+and the problem first, to fix and paste or upload again.
+
+| Code | Severity | Meaning |
+| --- | --- | --- |
+| `invalid_email` | Not sent | The row's address is missing or invalid. Only that document is held back. |
+| `duplicate_email` | Not sent | The address already appears on an earlier row of an ungrouped list. |
+| `signer_email_missing` | Not sent | A required signer step has nobody in this document. |
+| `too_many_signers` | Not sent | The group has more signers than the form has slots. |
+| `missing_group_value` | Not sent | The row has no value in the grouping column. |
+| `routes_nowhere` | Not sent | The signing round reaches nobody for this document. When the form's own round is the cause, such as a fixed step without a valid address, the page blocks the whole send until the round is fixed in the form editor. |
+| `phone_unparseable` | Note | The phone can't be used; the request and any code go by email. |
+| `phone_missing_for_sms` | Note | An SMS step has no phone for this signer; the request goes by email. |
+| `shared_email` | Note | Several signers of the document share one address. Each gets a personal link and confirms their name. |
+| `duplicate_signer` | Note | The same person appears twice in one document. |
+| `group_values_conflict` | Note | Rows of a group disagree on a prefilled value; the first row's value is used. |
+| `optional_signer_skipped` | Info | An optional step has nobody in this document and will be skipped. |
+| `otp_sms_for_shared_email` | Info | A signer who shares an address gets their one-time code by SMS. |
+| `same_address_all_steps` | Info | The list is not grouped and the form has several signer slots, so every slot gets the row's address. |
+
+## Sending, quota and history
+
+The send button counts the documents that will be sent and how many will not.
+Documents with a problem are stored as `skipped` recipients with an
+`error_code`, are never sent and use no quota. The batch's history shows how
+many were not sent, each marked **לא נשלח** with the reason.
+
+A signing send uses one signed-documents unit per document sent, however many
+people sign it. The invitations a document sends right away count toward the
+workspace's hourly invitation limit, so a long list can take more than one
+hour to go out, and the page says so before sending. Later invitations in each
+round go out as earlier signers finish.
+
+When several signers of one document share an email address, each still gets
+a personal link, a separate one-time code and a name statement to complete.
+See [several signers who share one email address](/features/document-signing#several-signers-who-share-one-email-address).
+
+<Warning>
+A Formy signature is an ordinary electronic signature with an evidence trail.
+A typed name is the signer's own statement, not proof of identity, and a code
+sent to a mailbox several people share does not show which of them signed.
+</Warning>

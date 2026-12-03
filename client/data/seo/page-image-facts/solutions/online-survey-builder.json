@@ -1,0 +1,45 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/solutions/online-survey-builder",
+    "cover": false,
+    "entry": {
+      "kicker": "סקרים ושאלונים",
+      "headline": "מערכת ליצירת סקרים אונליין",
+      "visual": {
+        "phones": [
+          "/templates/employee-feedback-and-satisfaction-survey-template",
+          "/templates/course-evaluation-survey-template",
+          "/templates/patient-satisfaction-survey-template"
+        ]
+      },
+      "hero": {
+        "phones": [
+          "/templates/employee-feedback-and-satisfaction-survey-template",
+          "/templates/course-evaluation-survey-template",
+          "/templates/patient-satisfaction-survey-template"
+        ]
+      }
+    },
+    "names": [
+      "סקר שביעות רצון ומשוב עובדים",
+      "סקר הערכת קורס",
+      "סקר שביעות רצון מטופלים"
+    ],
+    "heroNames": [
+      "סקר שביעות רצון ומשוב עובדים",
+      "סקר הערכת קורס",
+      "סקר שביעות רצון מטופלים"
+    ]
+  },
+  "drawn": {
+    "kicker": "סקרים ושאלונים",
+    "headline": "מערכת ליצירת סקרים אונליין"
+  },
+  "lines": {
+    "headline": [
+      "מערכת ליצירת",
+      "סקרים אונליין"
+    ]
+  }
+}

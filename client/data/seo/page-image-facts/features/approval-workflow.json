@@ -1,0 +1,32 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/features/approval-workflow",
+    "cover": false,
+    "entry": {
+      "kicker": "סבבי אישור",
+      "headline": "תהליך אישור מסמכים, מהבקשה להחלטה",
+      "visual": {
+        "shot": "/img/product/signing-round-timeline-he.jpg",
+        "alt": "ציר סבב החתימות: אישור מנהלת התפעול, חתימת נציגת העסק ועותק להנהלת החשבונות",
+        "crop": [
+          470,
+          0,
+          778,
+          674
+        ]
+      }
+    },
+    "names": []
+  },
+  "drawn": {
+    "kicker": "סבבי אישור",
+    "headline": "תהליך אישור מסמכים, מהבקשה להחלטה"
+  },
+  "lines": {
+    "headline": [
+      "תהליך אישור מסמכים,",
+      "מהבקשה להחלטה"
+    ]
+  }
+}

@@ -1,0 +1,49 @@
+{
+    "key": "lifecycle.user-activated",
+    "name": "הטופס הראשון עלה לאוויר",
+    "description": "יום לאחר יצירת הטופס הראשון. מחליף activation_1d.",
+    "category": "lifecycle",
+    "trigger_key": "user.activated",
+    "body_format": "blocks",
+    "default_locale": "he",
+    "from_name": null,
+    "from_email": null,
+    "reply_to": null,
+    "is_system": true,
+    "content": {
+        "he": {
+            "subject": "הטופס {{ form.title }} מוכן — מה עכשיו",
+            "preheader": "שיתוף, התראות והגדרות שכדאי להכיר",
+            "blocks": [
+                {
+                    "type": "heading",
+                    "text": "יפה, {{ user.first_name }}"
+                },
+                {
+                    "type": "paragraph",
+                    "text": "{{ form.title }} כבר קיים אצלך ב{{ app.name }}. עכשיו כדאי לוודא שהתשובות באמת מגיעות אליך."
+                },
+                {
+                    "type": "button",
+                    "text": "פתיחת הטופס",
+                    "url": "{{ form.url }}"
+                },
+                {
+                    "type": "list",
+                    "items": [
+                        "לשתף את הקישור בערוץ שבו הקהל שלך נמצא",
+                        "להפעיל התראה במייל על כל תשובה חדשה",
+                        "לעצב את הטופס כך שיתאים למותג שלך"
+                    ]
+                },
+                {
+                    "type": "divider"
+                },
+                {
+                    "type": "paragraph",
+                    "text": "כדי להפסיק לקבל עדכונים מסוג זה אפשר <a href=\"{{ unsubscribe_url }}\">להסיר את הכתובת מהרשימה</a> או <a href=\"{{ preferences_url }}\">לעדכן את העדפות הדיוור</a>."
+                }
+            ]
+        }
+    }
+}

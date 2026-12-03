@@ -1,0 +1,33 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/templates/industries/construction_forms",
+    "cover": false,
+    "entry": {
+      "kicker": "תבניות",
+      "headline": "טפסים לקבלנים ולאתר בנייה",
+      "visual": {
+        "phones": [
+          "/templates/work-log-form-template",
+          "/templates/pre-task-safety-assessment-form-template",
+          "/templates/construction-punch-list-form-template"
+        ]
+      }
+    },
+    "names": [
+      "טופס יומן עבודה",
+      "טופס הערכת בטיחות לפני תחילת עבודה",
+      "טופס רשימת ליקויים לפני מסירה"
+    ]
+  },
+  "drawn": {
+    "kicker": "תבניות",
+    "headline": "טפסים לקבלנים ולאתר בנייה"
+  },
+  "lines": {
+    "headline": [
+      "טפסים לקבלנים",
+      "ולאתר בנייה"
+    ]
+  }
+}

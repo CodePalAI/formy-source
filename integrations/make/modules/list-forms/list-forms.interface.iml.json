@@ -1,0 +1,9 @@
+[
+    { "name": "id", "label": "Form ID", "type": "number" },
+    { "name": "name", "label": "Title", "type": "text" },
+    { "name": "label", "label": "Title and slug", "type": "text" },
+    { "name": "value", "label": "Form ID (for mapping)", "type": "number" },
+    { "name": "slug", "label": "Slug", "type": "text" },
+    { "name": "visibility", "label": "Visibility", "type": "text" },
+    { "name": "url", "label": "Public link", "type": "url" }
+]

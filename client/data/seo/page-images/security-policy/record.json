@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/security-policy",
+  "inputs": {
+    "content": "1e7e343f50f7",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/security-policy/index.128bbe163d9f.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 40966,
+    "sourceType": "digitalCreation",
+    "alt": "מדיניות אבטחה ודיווח על חולשות. על מה המדיניות חלה, איך מדווחים ומה אנחנו מתחייבים לעשות. מדיניות האבטחה של Formy."
+  },
+  "figures": []
+}

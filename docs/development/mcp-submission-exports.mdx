@@ -1,0 +1,607 @@
+---
+title: "Private MCP submission exports"
+description: "Bounded completed-response snapshots, operation-specific approval, durable execution, and authenticated artifact lifecycle."
+---
+
+This module implements a bounded `submissions.export` adapter and private
+`artifacts.redeem` metadata/retrieval services. The separate
+[application/worker runtime](/development/mcp-read-runtime) composes the real
+module when you explicitly select `submission_exports`. Module selection,
+new admission, resource exposure, and artifact HTTP exposure are independent
+and default empty/off. This is not a production launch or every submission and
+artifact workflow.
+
+<Note>
+The Excel dependency floor is `3.1.70`, including the configured-disk confinement
+fix. This profile does not call the native Excel writer or accept filesystem
+paths. Its XLSX serializer uses only the locked ZipStream STORE encoder, not
+PhpSpreadsheet's workbook/cache machinery. PDF and archive formats remain
+unimplemented; a dependency upgrade alone does not qualify additional formats.
+</Note>
+
+## Executable profile and limits
+
+`ExportSchemas::input()` accepts one workspace/form, the current
+`expected_revision`, a UUID `idempotency_key`, explicit `fields`, `status:
+"completed"`, `format: "csv" | "json" | "xlsx"`, and a closed `selection`:
+
+| Selection | Required members | Optional members |
+| --- | --- | --- |
+| `kind: "ids"` | Unique `submission_ids`, `order` | None |
+| `kind: "query"` | `filters`, `order` | `created_at: {from?, before?}` |
+
+Empty filter/order lists are explicit. Date bounds use the shared UTC-normalized,
+half-open created-at contract. Filters and ordering use the same authoritative
+field/type/secret constraints as the scoped submission reads. A repeater child
+requires its parent grant; naming only the parent never selects every child.
+
+| Bound | Initial ceiling |
+| --- | --- |
+| Captured rows | 500, complete or rejected |
+| Selected field IDs | 100 |
+| Encrypted-proposal snapshot plaintext | 65,536 bytes |
+| Rendered file plaintext | 262,144 bytes |
+| Retained source captures / unpurged artifacts | 10 of each per connection |
+| Retention | At most 3,600 seconds from **capture**, also bounded by original operation horizons |
+| Source statement | Existing 10,000-candidate / 16 MiB / 2-second read budget |
+
+`ExportLimits` can lower these bounds, not raise them. The store and module must
+receive the same limits. Core operation, queue, credential, entitlement, and
+ingress limits also apply.
+
+Partial exports are deliberately unsupported, including for paid accounts.
+Their durable entitlement history and compatible native billing-lock witnesses
+are not qualified. This is not reported as a false plan-entitlement denial.
+Existing synchronous partial-response reads are unchanged.
+
+## Snapshot and approval semantics
+
+`ScopedSubmissionReader::snapshot()` captures a complete bounded selection in one
+PostgreSQL statement. It preserves exact decimal strings, missing/null/boolean
+distinctions, and selected historical repeater metadata. It never pages through a
+changing live collection and labels a sample as complete.
+
+The actual encrypted `SemanticProposal` contains the validated captured cells,
+ordered IDs, selected and query-referenced fields, form revision, filter/order/date
+arguments, renderer version, byte count, and private digests. The
+`submission_export_snapshot` preview is an operation-specific closed contract:
+it shows scope, fields, predicates, capture time, exact row/byte/redaction counts,
+the typed-row profile, and a fixed latest expiry. It contains no captured answer
+values, private digests, storage paths, bearer links, or prospective artifact ID.
+
+Source row share locks and an exact frozen recheck protect admission/indexing.
+Approval, dispatch, publication, and retrieval revalidate the frozen selection.
+New matching rows are excluded. A removed row, changed predicate value, changed
+selected value, or changed definition invalidates the original plan; the module
+does not silently recapture or rebase. Changes confined to unreferenced values do
+not change the source witness.
+
+The source fingerprint covers output/filter/order atoms and relevant historical
+metadata, not every ungranted response value. The fingerprint is private and does
+not appear in any exported format.
+
+The ordinary first-party approval ledger owns fresh human confirmation,
+idempotency, revocation, fencing, and the single durable effect. The export uses durable-v1 admission; the public runtime calls
+`OperationLedger::startDurableProjected` to obtain its authorized receipt,
+continuation, and native result in the actual phase. Its adapter rejects legacy-v0 admission.
+An export job has **one file effect**, not one effect per response. Its receipt
+counts must not be interpreted as exported row counts.
+
+## File formats
+
+JSON is the explicit typed submission document, not a model resource dump.
+CSV and XLSX share the `typed_submission_rows_v1` projection: system ID/time/status columns,
+then one column per selected top-level field or repeater group containing the
+complete typed cell as JSON. Repeater rows remain nested; item-row flattening is
+not implemented. Labels/provenance and exact decimal lexemes remain available.
+
+CSV uses UTF-8 with one BOM, CRLF, standard quoting, and the shared
+`SpreadsheetFormulaGuard`. Long numeric IDs are protected from spreadsheet
+rounding. Native CSV exporters reuse that guard with their explicit legacy
+numeric behavior. Upload/signature bearer values remain redacted, not converted
+to new links.
+
+### Fixed XLSX profile
+
+`XlsxExportCodec` writes one `Submissions` worksheet with explicit `inlineStr`
+cells, including IDs and timestamps. Answer columns contain exactly the same
+canonical typed JSON cells as CSV, not native display formatting. Missing,
+explicit null, boolean/numeric/string distinctions, precise decimals, selected
+historical repeater children and redaction survive unchanged. Long IDs are
+literal strings without CSV's protective apostrophe. There is no answer/model
+requery, provider call, extra field disclosure or new file link.
+
+The closed v1 package contains only `[Content_Types].xml`, `_rels/.rels`,
+`docProps/core.xml`, `xl/workbook.xml`, `xl/_rels/workbook.xml.rels`, and
+`xl/worksheets/sheet1.xml`, in that order. Relationships are fixed and internal.
+There are no formulas, hyperlinks, macros, shared-string tables, styles, drawings,
+external targets or embedded content. Formula/URL-looking text remains data.
+
+Input strings must be valid UTF-8 and at most **32,767 UTF-16 code units per
+cell**, before escaping. XML text uses `xml:space="preserve"`; literal
+entity-looking strings remain literal. Original `_xHHHH_` markers, including
+overlapping markers, have their leading underscores protected before OOXML
+escaping. C0 controls and carriage returns use UTF-16 escape sequences; tabs,
+line feeds, CRLF distinctions, Unicode combining characters and noncharacters
+are preserved, never normalized or truncated. Supplementary noncharacters use
+surrogate-pair escapes. Decoding consumes each escape once, not recursively.
+
+Both workbook timestamps come from the frozen `captured_at`. Every local and
+central ZIP timestamp is exactly `1980-01-01T00:00:00+00:00`, independently of
+wall clock, timezone and locale. ZIP uses STORE, no compression/ZIP64/data
+descriptors/comments, and the pinned encoder's empty `0x5653` local extra field.
+The six-part framing costs exactly **726 bytes**: all complete XML payloads
+together must fit **261,418 bytes** at the unchanged 262,144-byte file ceiling.
+Lower configured file limits reduce that budget too. Header cells count toward
+the finite maximum of 501 rows and 103 columns; existing snapshot/node limits
+still apply and usually restrict occupancy earlier.
+
+The complete XML, escaping expansion, closing tags and fixed parts are measured
+before ZIP output or durable admission. A cell or byte excess is
+`limit_exceeded`, never truncation, compression, a larger cap or another format.
+Serialization opens only owned `php://memory` buffers and closes them on every
+path. It does not allocate temporary files or alter PhpSpreadsheet caches,
+calculation settings or process output buffering.
+
+`RenderedExport` retains the existing UTF-8 guard for CSV/JSON and separately
+validates XLSX's exact six-member STORE framing, lengths, CRCs, offsets, timestamps
+and XML profile. The bounded parser rejects DTD/entities/processing instructions,
+extra parts/attributes/coordinates, active content and trailing data without
+extracting or inflating files. Malformed retained XLSX fails with the existing
+disclosure-safe `payload_unavailable`, not raw XML or a library/path diagnostic.
+Validation checks retained bytes; it never fetches answers or replaces a file.
+
+Renderer, operation and profile versions remain **1**. The `(xlsx, 1)` format
+discriminator is new; original JSON/CSV bytes are unchanged. The approval still
+seals the exact complete plaintext SHA-256 and byte count, including ZIP metadata.
+Workers/retries must reproduce it; ciphertext remains randomized as before.
+
+### Producer readiness versus retained support
+
+`ExportReadiness::ready()` / `assert()` keep the shared source/store/authority
+requirements for retained access. `producerReady()` / `assertProducerReady()`
+add XLSX encoder prerequisites only for new `SubmissionExportTool` discovery and
+adapter `prepare` admission. An incomplete three-format implementation hides
+the whole fixed producer; it does not dynamically alter its published schema.
+
+The codec requires 64-bit PHP, DOM and its mbstring functions; production rendering
+also requires the locked ZipStream encoder. XLSX validation requires only the
+decoder, not that encoder. Removing encoder availability must not block retained
+JSON/CSV or existing XLSX validation/redemption/status/cancellation. Existing
+JSON/CSV workers also keep their original rendering paths. A queued XLSX that
+cannot render fails explicitly before storage through the existing
+`payload_unavailable` effect / `storage_failure` artifact handling, without fallback.
+Missing decoder prerequisites explicitly refuse XLSX but do not affect text.
+
+After any XLSX origin exists, keep the v1 enum/parser, retained record, result,
+cancellation and cleanup support during admission withdrawal. Reverting to a
+two-format enum is not a safe rollback: immutable origins and cleanup tombstones
+survive file purge. This layer changes no module selection, generation or
+production exposure flags.
+
+## Persistence and execution
+
+`mcp_export_sources` indexes the actual operation UUID, workspace/form/revision,
+frozen source IDs, and fixed expiry. The actual operation-created listener writes
+it in the admission transaction. It contains neither captured payload nor a
+second execution state machine. This index lets native erasure find
+approval-pending private captures before an artifact exists.
+
+`mcp_artifacts` records the real committed operation/connection, later actual
+effect ID, immutable plan/content binding, exact size, fixed deadline, and
+publication/purge state. It is not another job ledger. There are deliberately no
+cascading foreign keys that could delete the only cleanup reference.
+
+`SubmissionExportExecutor` takes its authority from
+`McpExecutionGrants::withLocked`, never from a queued OAuth token or a constructed
+worker DTO. It validates actual effect key/fence/lease and frozen source facts,
+releases all database locks, renders and writes encrypted private bytes, then
+reacquires/revalidates before publication. A specific lost write acknowledgment
+uses exact digest-verified readback; it never blindly resends or treats malformed
+content as success. A crash between file publication and core effect completion
+remains uncertain and cannot make the artifact downloadable.
+
+`EncryptedArtifactStore` requires an explicitly supplied filesystem and Laravel
+encrypter. Initial readiness qualifies only a private local adapter with
+`visibility=private`, `throw=true`, and no public serving URL. Configure a
+non-web-served root. Paths derive exclusively from server artifact UUIDs:
+`exports/v1/<prefix>/<uuid>.enc`. There is no default disk, URL method, arbitrary
+destination, provider proxy, or dynamic Excel path.
+
+### Explicit application storage
+
+`McpServiceProvider` binds `McpArtifactConfiguration`, `ExportLimits`, and the
+encrypted store lazily in both HTTP and console applications. The
+`mcp.formy.artifacts.disk` setting (`FORMY_MCP_ARTIFACTS_DISK`) defaults to null.
+Null means unconfigured, not the application's default filesystem. To select the
+dedicated private local disk after qualifying its deployment, use:
+
+```dotenv
+FORMY_MCP_ARTIFACTS_DISK=mcp-private
+```
+
+The declared `mcp-private` disk uses `storage/mcp-private`, outside
+`storage/app` and its public links. It has no URL or serving route, throws on
+storage failures, creates private files with mode `0600`, and private directories
+with mode `0700`. The generated directory is ignored by Git. Provision a durable,
+non-web-served volume and matching process ownership before using it. An existing
+root with broader permissions or a symlinked root is rejected, not silently
+repaired. The factory also rejects relative/traversing paths, malformed private
+permissions, public/remote adapters, and a cached filesystem whose configuration
+differs from the current named disk.
+
+`mcp.formy.artifacts.limits` explicitly configures `rows`, `snapshot_bytes`,
+`file_bytes`, `active_per_connection`, and `retention_seconds`. Values must be
+integers within the ceilings above; the module and store must receive matching
+limits. Resolving a valid store does not install a domain module, a public route,
+or an operation grant. Local physical storage qualification does not establish
+shared-volume, cross-node, ingress, or disaster-recovery safety.
+All capture, execution and cleanup processes must use the same physical store.
+Changing its backing root while captures or cleanup tombstones remain is not a
+supported migration; there is no filesystem discovery or fallback to the old root.
+
+## Protected retrieval
+
+`McpArtifactAccess` exposes:
+
+| Method | Result |
+| --- | --- |
+| `authorize(McpCredentialContext, string artifactId)` | Original explicit target/field authorization for the metadata adapter |
+| `metadata(McpCredentialContext, string artifactId)` | Validated `CoreSchemas::artifact()` metadata |
+| `result(McpCredentialContext, stdClass committed)` | Closed `ExportSchemas::result()` domain data |
+| `download(McpCredentialContext, string artifactId)` | `ArtifactDownload`, with `response(): Response` |
+
+The reserved route is authenticated `GET /mcp/artifacts/{artifact}/content`.
+`McpArtifactRoutes::register(Container)` declares the named
+`mcp.artifacts.content` route. `McpServiceProvider` loads `routes/mcp-artifacts.php`
+through Laravel's route-cache-aware installation when artifact HTTP is enabled.
+The separate `mcp.formy.artifacts.enabled` flag
+(`FORMY_MCP_ARTIFACTS_ENABLED`) defaults to false. The early boundary requires
+both this boolean flag and an installed named route that matches the actual
+request. Enabling the flag without the real export module or explicit storage
+fails installation; it never creates substitute bindings or selects a default disk.
+URL/UUID possession alone grants nothing, and native signed-file URLs are not
+reused. The helper refuses missing explicit export bindings, missing named MCP
+rate limiters, duplicate routes, or an inherited browser/API route group.
+
+Every checkpoint requires a fresh live caller, the same original connection and
+consent, original export/action/disclosure/sensitive/field grants, `operations.read`,
+and `artifacts.read`. Filter/order fields count even for zero rows.
+`assertResultAuthority` validates the genuine retained v1 grant/source provenance
+under the authority locks. The exact export adapter then rechecks its domain
+witness; generic retained-result validation does not invoke every adapter's
+worker method. Ready metadata/download additionally require the actual owned
+artifact, successful effect, and successful original operation.
+
+Downloads perform two complete live checkpoints around bounded filesystem I/O.
+No authority lock is held during file access, and the void authority assertion is
+not treated as a later lease. A changed authority fingerprint or failed second
+checkpoint prevents plaintext return. The response uses a fixed UUID filename,
+allowlisted MIME, attachment disposition, `nosniff`, restrictive CSP,
+`private/no-store`, and no range support. Reads never renew expiry or mutate the
+artifact lifecycle.
+XLSX uses `application/vnd.openxmlformats-officedocument.spreadsheetml.sheet`
+without a charset and a fixed `.xlsx` filename. Existing CSV/JSON UTF-8 headers
+are unchanged; a CSV/JSON/ZIP Accept range is not an XLSX fallback.
+
+### Artifact HTTP boundary
+
+The thin `McpArtifactDownloadController` calls the bound real
+`McpArtifactAccess::download()->response()` with the request's real MCP
+credential. The route uses the existing IP limiter, `AuthenticateMcp`, and
+user/connection limiters. It never falls back to browser JWT, Sanctum/PAT,
+cookies, a default filesystem, signed URLs or an alternate download token.
+
+| Request property | Admitted contract |
+| --- | --- |
+| Method | GET only; Laravel's implicit HEAD is rejected with 405 and `Allow: GET` before artifact access |
+| Identifier | Canonical lowercase UUID from the shared schema; no route-model binding |
+| Query and body | No query component or body; Content-Length is absent or exactly `0`; no transfer encoding or method override |
+| Headers | At most 64 occurrences, 4,096 bytes per name/value pair, and 16,384 aggregate bytes including field separators |
+| Accept | At most 1,024 bytes and 16 ranges; missing means `*/*`, present empty is invalid; explicit finite quality syntax, specificity and `q=0` are respected |
+| Request target | At most 1,024 bytes; an empty query delimiter is still a query component |
+| Range/cache conditions | `Range` and `If-Range`/`If-Match`/`If-None-Match`/`If-Modified-Since`/`If-Unmodified-Since` are rejected; no 206 or 304 |
+| Origin | Absent for native/server clients, or admitted by the current exact MCP Origin policy; no wildcard/credentialed CORS or separate OPTIONS download path |
+
+`McpArtifactHttpBoundary::capture(Request): void` runs from
+`McpEarlyHttpBoundary` before generic body reading, browser JWT fingerprint
+handling, CORS shortcuts and `AcceptsJsonMiddleware`. It compares the current
+headers to the original server-derived headers and refuses already-normalized input. Its
+private immutable request-local capture contains a weak reference to the exact
+request, bounded header/target fingerprints, original Accept and Origin. Copying
+it to another request, changing its original headers, or forging the preserved
+Accept attribute does not establish provenance. No user, credential, model or
+file payload is kept on the capture or a process-shared registry.
+
+The route middleware requires that capture; missing composition is a fixed
+503, not an on-demand reconstruction from normalized Laravel input. It permits
+only the documented subsequent Accept-to-JSON transformation and negotiates
+the original Accept against the actual authorized CSV/JSON/XLSX response. A
+nonmatching representation is a fixed 406, never a different file or format.
+The zero-body check reads at most one byte through the maintained stream API
+after framing checks. These application checks do not claim to bound bytes
+that PHP, the web server, or framework capture already allocated.
+The provenance check is against Symfony/CGI server input, not raw socket bytes;
+ingress must reject ambiguous framing and repetitions before CGI normalization.
+
+`McpArtifactHttpBoundary::secure(Response): Response` supplies private/no-store,
+Pragma/Expires, nosniff, sandbox CSP, no-referrer and `Accept-Ranges: none`.
+It removes cache validators, content-range, redirect/offload paths and CORS
+headers while preserving reviewed OAuth challenges and rate-limit Retry-After.
+The early boundary and actual default Handler also apply it to
+early/unmatched/disabled artifact responses. The artifact-family predicate
+reuses the existing reserved-path normalization without changing its private
+`control` logging classification. Global browser JWT fingerprint handling
+skips this OAuth-only family; browser consent, approval and connection controls
+keep their existing JWT handling. Early and default-Handler errors use the native
+response preparation lifecycle, so HEAD carries no response body or attachment
+metadata even when rejection happens before the router.
+
+Download-local `NotFound`, `Forbidden`, `Revoked`, `Expired`, `Cancelled`,
+`StaleProposal`, `InvalidState`, `ResultExpired` and `PayloadUnavailable`
+operation failures, plus download-local OAuth `access_denied`/`insufficient_scope`
+403 and `ContractViolation` with exactly `ErrorCode::Forbidden`, have one fixed
+404 response. All other contract violations are rethrown, not silently reclassified.
+A recognized Flysystem `UnableToReadFile`
+is privately reported and concealed the same way. No blanket catch masks
+unexpected failures. Real OAuth `invalid_token`401 retains its canonical
+challenge, transport Origin403 remains403, rate429 retains Retry-After, and
+readiness503 remains an unavailable service. Unexpected failures use the actual
+private default Handler rather than returning success or raw exception text.
+
+<Warning>
+The global path/capture/Handler wiring and disabled-default flag are installed,
+but they do not register the route, domain module or select a private disk. The
+application-Kernel suite below qualifies the real approved local-file pipeline,
+not Nginx/PHP-FPM/ALB framing, socket disconnects or required-host downloads.
+Keep production registration disabled until that deployment's ingress,
+runtime composition and storage are qualified. The private local adapter does
+not imply S3 support or safe retrieval across Fargate nodes.
+</Warning>
+
+## Cleanup and composition obligations
+
+Use the dependency-free `App\Service\Mcp\Exports\ExportModule` instance's
+`register(Illuminate\Contracts\Container\Container, EncryptedArtifactStore, ExportLimits)`
+method for domain installation. First bind stable canonical `OperationRegistry`,
+`OperationSchemaRegistry`, `OperationAdapters`, `McpOperationPolicies`,
+`ApprovalPreviewContracts`, and `EffectExecutors` instances. Supply the explicit
+server-owned store and matching limits; the registrar neither selects a disk nor
+resolves a default store. Existing caller-owned store/limits bindings are allowed
+and unchanged.
+
+The registrar builds the real components without binding them, verifies the
+canonical v1 CSV/JSON/XLSX completed-response and artifact metadata profiles, and
+preflights all four registrations through the existing validators on registry
+copies. Only then does it register the exact adapter, policy, preview, and
+`submissions.export.file.v1` executor and bind its six owned services:
+`ExportSources`, `ArtifactRecords`, `ArtifactMaintenance`, `McpArtifactAccess`,
+`ExportReadiness`, and `ExportComponents`. Missing, mistyped, transient, changed,
+or conflicting dependencies fail without partial domain installation or owned
+bindings. Existing owned bindings and repeat installation are rejected.
+
+It returns the existing typed `ExportComponents` properties: `adapter`, `policy`,
+`executor`, `preview`, `tool`, and read-only `metadata`. The caller still owns
+runtime installation of those exact tool/metadata instances, operation-record
+policies, routes, and flags. The application provider and scheduler independently
+install the lifecycle and maintenance boundaries described below. Registration does not
+probe readiness, touch the filesystem, query source data, perform an effect, or
+enable a newer export profile. The `McpExports` test helper uses this same
+production registrar for its domain setup.
+
+The existing static
+`ExportModule::components(Container, EncryptedArtifactStore, ExportLimits)`
+API remains available with its original semantics: build and bind owned services
+only, leaving domain registration to its caller. Do not invoke both composition
+paths in the same container. Preserve
+`ExportSchemas::result()` as the parent's closed nested `data.result`; do not
+discard it because a generic receipt's artifact-ID list is empty.
+
+`McpServiceProvider` installs `ExportLifecycleRegistration::install(Container)`
+at boot independently of resource/tool exposure. Readiness checks the actual event dispatcher and
+exact registrations, reviewed source-read policy marker/result authority,
+PostgreSQL support, tables, and explicit store. The narrow readonly-member export
+policy does not change `mutates=true`, approval requirements, or other mutation
+permissions.
+
+Native submission/form deletion runs privacy work after commit, not under the
+native submission-delete transaction. Connection revocation and actual core
+payload pruning invalidate files too. `ArtifactMaintenance::run(int limit=100)`
+provides bounded source and artifact sweeps for missed hints, expiry, changed
+source membership/revision, revocation, failed/uncertain effects, and retries.
+The always-on, overlap-protected, watchdog-monitored minute schedule runs
+`mcp:artifacts:maintain --limit=100` inside `McpPrivateExecution`. The limit accepts
+only integers from 1 to 100, separately bounding source and artifact phases.
+Output contains only those two counts.
+
+An installation with no source indexes or artifact tombstones does not resolve
+storage. Native erasure/revocation/pruning listeners check the relevant retained
+indexes before resolving maintenance. Real retained work with missing or unsafe
+storage fails privately and remains visible to reporting/retry; it never produces
+a successful empty cleanup. Keep the named disk and its configuration available
+when disabling new tool exposure. Retained tombstones are still cleanup work for
+possible late writes. Apply the MCP migrations before the schedule starts;
+missing tables are errors, not silently treated as an empty installation.
+
+Invalidation persists a tombstone before storage deletion. Deletion failures
+remain explicit and retryable; native committed erasure is not reported as
+rolled back. Purged tombstones retain the server-owned key so a late writer can
+be cleaned again without scanning storage namespaces. Captured proposal/effect
+payloads are pruned through the existing operation maintenance service.
+Immutable origin/digest audit metadata and cleanup tombstones remain retained;
+this module does not delete the core security ledger.
+
+### Consent supersession is not whole-connection revocation
+
+`McpConsentService::issue` supersedes the previous consent and emits
+`McpConnectionRevoked` with `reason: "consent_changed"` after commit, while
+the connection remains active on its new consent version. `reduce` uses that
+same issuance path. The lifecycle listener sends this reason to
+`ArtifactMaintenance::supersededConsent(string connectionId, int limit=100): int`.
+Other connection-revocation reasons keep using `revokedConnection`; its
+rejection of an active connection is unchanged.
+
+Superseded-consent cleanup selects only unpruned `submissions.export`
+operations whose immutable `consent_id`, `consent_version` and connection match
+the actual persisted source-consent record, and whose version predates the
+connection's observed current version. Pending approvals have this provenance
+before an execution grant exists. Approved/committed operations retain the same
+origin, and the issuer separately revokes their old execution grants. Cleanup
+does not infer authority from job state, artifact existence, scope overlap or
+an empty receipt.
+
+Consent versions only advance. A selected immutable origin cannot become
+current while cleanup reacquires the existing actor/connection/operation
+locks. A delayed or replayed hint observes the current version again; it never
+erases a freshly granted operation merely because it shares the connection.
+If the connection has since been revoked or removed, the existing guarded
+whole-connection cleanup applies. This introduces no new authorization grant,
+consent mutation, event payload or execution ledger.
+
+The method processes at most its requested 1-100 operations and returns the
+selected count, not a promise that a corresponding number of physical files
+was erased. Remaining captures use the existing bounded source sweep or another
+trusted call. Normal operation pruning, effect fencing and purge tombstones
+remain the only cleanup machinery. A storage failure is privately reported
+after the consent commit, retains its cleanup evidence, and does not roll back
+the new consent. Native source erasure remains independent of delegated
+credentials, including when consent cleanup previously failed or OAuth
+exposure is disabled.
+
+The source-pinned browser behavior is deliberate. Before this correction,
+baseline `864095e3298ed3eac6cb499ff88ac116af3da877` rejected approval after a
+completed narrowing call with **403 `revoked`**: the old credential failed,
+but the misrouted cleanup left its captured proposal pending. After successful
+supersession cleanup, that same already-bound approval returns **409
+`approval_consumed`**, as actual disconnect already does. An independently
+paused commit-to-cleanup interval still returns exactly **403 `revoked`**
+before cleanup and exactly **409 `approval_consumed`** afterward. These are
+distinct lifecycle observations, not interchangeable accepted responses.
+Credential invalidation already denied access; the former cleanup delay is
+not evidence of a disclosure bypass.
+
+Logical expiry and live revocation checks deny access immediately; physical
+purging depends on the installed after-commit hooks and scheduled bounded sweep.
+Failed storage deletion leaves encrypted bytes and a retryable tombstone rather
+than claiming successful erasure. Sweeps do not push a source's next check beyond
+its fixed expiry, and purging never re-enables a tombstone.
+
+## Qualification
+
+Use PHP 8.3 and the existing guarded, disposable PostgreSQL runner:
+
+```bash
+php -d memory_limit=-1 scripts/test-mcp-oauth-postgres.php --suite=exports --backend=local --filter='/::test_(?![a-z0-9_]*(?:consent|erasure|revocation|capture_index))/'
+php -d memory_limit=-1 scripts/test-mcp-oauth-postgres.php --suite=exports --backend=local --filter='/::test_[a-z0-9_]*(?:consent|erasure|revocation|capture_index)/'
+php -d memory_limit=-1 scripts/test-mcp-oauth-postgres.php --suite=submissions
+php -d memory_limit=-1 scripts/test-mcp-oauth-postgres.php --suite=artifacts-http --backend=local
+php -d memory_limit=-1 scripts/test-mcp-oauth-postgres.php --suite=cancellation --backend=local --filter='/McpCancellationAuthorityTest::test_[a-m]/'
+php -d memory_limit=-1 scripts/test-mcp-oauth-postgres.php --suite=cancellation --backend=local --filter='/McpCancellationAuthorityTest::test_[n-z]/'
+php -d memory_limit=-1 scripts/test-mcp-oauth-postgres.php --suite=cancellation --backend=local --filter='/McpCancellationConcurrencyTest::/'
+php -d memory_limit=-1 scripts/test-mcp-oauth-postgres.php --suite=operation-runtime --backend=local --filter='/::test_actual_sdk_admission_browser_approval_fresh_worker_records_and_download/'
+php -d memory_limit=-1 scripts/test-mcp-oauth-postgres.php --suite=operation-runtime --backend=local --filter='/::test_[a-z0-9_]*cancellation/'
+php -d memory_limit=-1 scripts/test-mcp-oauth-postgres.php --suite=operation-runtime --backend=local --filter='/::test_(?!actual_sdk_admission_browser_approval_fresh_worker_records_and_download)(?![a-z0-9_]*cancellation)/'
+```
+
+Run **every selector for each suite** serially. The exhaustive partitions preserve
+every dataset while keeping the existing 180-second per-wrapper bound. A filtered
+subset alone is not full coverage. The expanded local suites are not qualified as
+single-process runs: those attempts timed out and their owned servers stopped.
+
+Check coverage against actual current PHPUnit metadata, not fixed case counts
+or source-method regexes. From `api/`, run
+`php vendor/bin/phpunit --no-configuration --bootstrap vendor/autoload.php --list-tests`
+with the suite's exact test paths, then repeat with each `--filter` above.
+Exports use `tests/Postgres/McpExportLifecycleTest.php`; cancellation uses both
+`tests/Postgres/McpCancellationAuthorityTest.php` and
+`tests/Postgres/McpCancellationConcurrencyTest.php`; operation-runtime uses
+`tests/Postgres/McpOperationRuntimeTest.php`. These commands list cases without
+application boot, migrations or test execution. Preserve each complete case
+identity from the `Available tests:` output, including numeric and named dataset
+suffixes. Require nonempty unique lists, pairwise-disjoint selected identities,
+and a union equal to the unfiltered current list when adding or renaming cases.
+
+The export suite uses actual OAuth consent, browser approval/verification,
+durable-v1 authority, database queue execution, a private local filesystem, and
+authenticated service-fixture download requests under
+`/mcp/__tests/export-service/artifacts/{artifact}/content`. That test-only path
+remains inside the real private control boundary but is not the production
+artifact route or protected-HTTP evidence. Independent database processes exercise native
+deletion before and after capture indexing and during worker filesystem I/O.
+These checks do not replace the parent's production HTTP/runtime/storage/queue
+composition, first-party preview renderer, or required-client qualification.
+Consent cases use the actual issue/reduce paths and registered after-commit
+callbacks, not manually emitted replacement events. They cover pending
+approval, queued execution, completed files, unrelated/current-consent
+survival, rollback, delayed hints, bounded follow-up and replay, and physical
+failure reporting/retry. Independent processes order consent commit against
+approval and worker I/O. The bounded continuation case uses a batch of one
+over three genuinely admitted exports; it does not raise the export admission
+ceiling to fabricate a larger capture cohort.
+The cleanup case additionally starts a fresh console process with the production
+provider, actual event dispatcher and explicit physical disk, but no installed
+export domain or adapter and all public exposure disabled. It runs the real
+scheduled command and checks both retained records and physical byte removal.
+
+The separate `artifacts-http` suite runs the actual named controller route
+through the unmodified application Kernel and default Handler. It uses genuine
+OAuth/S256 consent and refresh, browser approval, durable grants, database queue
+execution and physical encrypted files. CI runs this suite in its own isolated
+PostgreSQL step, separately from export-service and erasure coverage.
+Positive CSV/JSON/XLSX cases use a plain
+Laravel/Flysystem local adapter. A single late-revocation case uses the existing
+physical-read hook to revoke the real credential between authority checkpoints;
+it does not replace the guard, export adapter, native authority or file bytes.
+
+The protected-HTTP cases cover original Accept negotiation, exact file/hash/headers,
+HEAD and prohibited methods, zero-body/query and header bounds, range/conditional
+denial, JWT/PAT/cookie rejection, missing/foreign/other-connection concealment,
+expiry/invalidation/effect/result/storage failures, source changes, actual
+refresh-scope narrowing, membership loss, initial/late 401 challenges, all three
+real rate limits, disabled/unmatched routes and private error reporting.
+Known authorization denial remains a fixed 404 for a valid narrowed credential;
+genuine credential invalidation remains 401 with its canonical challenge.
+The separate codec suite uses an independent ZIP/XML and one-pass escape oracle,
+original text-byte goldens, exact cell/file budget boundaries, real-clock
+independent-process determinism and owned-stream failure cleanup. The lifecycle
+suite includes XLSX alongside existing formats, fail-before-durable-effect
+limits, and missing-encoder retained reads/cancellation versus queued rendering.
+The SDK suite exercises all three protocol eras without changing the standard
+selector or native two-key input contract. These test definitions are not
+substitutes for the current run receipts or required-client release qualification.
+
+Error-privacy probes attach a maintained in-memory Monolog sink to the real
+exceptions channel with its production redaction tap. A one-shot maintained
+database hook generates the unexpected failure; the actual default Handler
+reports it without exposing tokens, customer values, paths or exception text.
+No manually supplied early capture or alternate global middleware makes these
+HTTP tests pass. They still do not establish raw-wire ingress or external-host
+interoperability.
+
+## Capability and remaining-gate matrix
+
+| Canonical capability | This module / remaining gate |
+| --- | --- |
+| `submissions.export` CSV/JSON/XLSX, selected fields, filters/order/date, completed rows | Executable bounded profile above; production composition and required-client qualification remain separate |
+| `submissions.export` partial rows | Not enabled; durable entitlement/history/locking qualification required |
+| PDF/attachment archives, repeater item-row exports | Not implemented; format-specific safe rendering/storage/approvals and dependency release gates remain |
+| `artifacts.redeem` | Actual metadata and authenticated retrieval for this module's committed exports only; no generic file-ID fallback |
+| `artifacts.submission_files`, `artifacts.form_assets.read` | Existing native references are not admitted; original attachment ownership/current grants and protected retrieval need separate adapters |
+| `artifacts.submission_pdf`, `artifacts.blank_forms` | No PDF/archive generation adapter; template/evidence/disclosure and exact revision/snapshot rules remain |
+| `artifacts.pdf_templates.read/configure/delete` | No adapters; preserve native stronger update/entitlement checks and mandatory definition revisions |
+| `artifacts.upload.stage` | No upload transport/intents/finalization adapter; inspection, ownership/type/size/expiry, private staging and abandonment cleanup remain |
+| `submissions.query` | Separate bounded completed/partial selected-field and historical-field read; native free-text search and repeater item-row browsing remain unimplemented MCP variants |
+| `submissions.detail` | Separate actual owner-authorized typed historical response read; not the public respondent fetch route |
+| `submissions.analytics` | Separate exact bounded response counts, field summaries and missingness; native traffic trends/breakdowns and their denominators remain unimplemented MCP variants |
+| `submissions.field_values` | No separate drill-down/distinct-value adapter; existing response-query access must not be misrepresented as full workflow coverage |
+| `submissions.past_answers.read` | No suggestions/refusals adapter; derived answer-disclosure and current owner authority remain required |
+| `submissions.update` | No response-edit adapter; native provenance, permitted answer/attachment/repeater changes, row revisions and fresh approval remain required |
+| `submissions.delete` | No customer deletion tool; the cleanup hooks here observe native erasure, not authorize it. Destructive opt-in, frozen selection and genuine approval remain required |
+| `submissions.retention` | No retention-configuration adapter; affected rows/exemptions, destructive opt-in, definition revisions and scheduled deletion authority remain required |
+| `submissions.past_answers.configure` | No dismiss/restore adapter; respondent disclosure consequences, definition revisions and fresh approval remain required |
+| `signing.evidence.verify` | No evidence adapter; no human signature, signing secret, MFA, or payment impersonation |
+
+See [scoped submission reads](/development/mcp-submission-reads),
+[durable operations](/development/mcp-durable-operations), and
+[canonical contracts](/development/mcp-operation-contracts) for their independent
+interfaces and remaining gates.

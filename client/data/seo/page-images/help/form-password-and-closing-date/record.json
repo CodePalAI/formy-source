@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/help/form-password-and-closing-date",
+  "inputs": {
+    "content": "895dfd9a9381",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/help/form-password-and-closing-date.60dcd50e30cb.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 49809,
+    "sourceType": "composite",
+    "alt": "איך מגדירים לטופס סיסמה ותאריך סגירה. מאמר במרכז העזרה של Formy, עם צילום מסך של הגדרות הגישה לטופס: סיסמת טופס, ותאריך ושעה שבהם הטופס נסגר."
+  },
+  "figures": []
+}

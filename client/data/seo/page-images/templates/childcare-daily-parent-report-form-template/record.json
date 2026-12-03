@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "path": "/templates/childcare-daily-parent-report-form-template",
+  "inputs": {
+    "content": "8168d23673ab",
+    "page": "b409a66253f2",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/templates/childcare-daily-parent-report-form-template.841de6174ac5.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 60380,
+    "sourceType": "composite",
+    "alt": "דוח יומי לילד במסגרת. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון."
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "דוח יומי לילד במסגרת, עם השדות שם המסגרת, קבוצה או כיתה, תאריך הטיפול, שם המדווח ועוד",
+      "caption": "כך נראה הטופס \"דוח יומי לילד במסגרת\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/childcare-daily-parent-report-form-template-phone-390.72dad0190223.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 15661
+        },
+        {
+          "src": "/img/figures/templates/childcare-daily-parent-report-form-template-phone-390.398d75e40767.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 23354
+        },
+        {
+          "src": "/img/figures/templates/childcare-daily-parent-report-form-template-phone-780.d1f8ca15c08e.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 24458
+        },
+        {
+          "src": "/img/figures/templates/childcare-daily-parent-report-form-template-phone-780.e3ec0c9e86c0.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 48610
+        }
+      ]
+    }
+  ]
+}

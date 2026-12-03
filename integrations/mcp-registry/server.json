@@ -1,0 +1,21 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "il.co.formy/formy",
+  "title": "Formy",
+  "description": "Read your Formy forms and responses over OAuth. For Claude, ChatGPT, Cursor and VS Code.",
+  "version": "1.0.0",
+  "websiteUrl": "https://formy.co.il/developers/mcp",
+  "icons": [
+    {
+      "src": "https://formy.co.il/icon-512.png",
+      "mimeType": "image/png",
+      "sizes": ["512x512"]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://formy.co.il/mcp"
+    }
+  ]
+}

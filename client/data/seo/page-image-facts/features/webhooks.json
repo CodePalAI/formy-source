@@ -1,0 +1,32 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/features/webhooks",
+    "cover": false,
+    "entry": {
+      "kicker": "חיבור ב-Webhook",
+      "headline": "כל תגובה נשלחת כ-JSON למערכת שלכם",
+      "visual": {
+        "shot": "/img/product/feature-webhooks-he.jpg",
+        "alt": "הגדרת Webhook לטופס: כתובת היעד, ושליחת כל תגובה ב-POST עם JSON",
+        "crop": [
+          60,
+          25,
+          1086,
+          572
+        ]
+      }
+    },
+    "names": []
+  },
+  "drawn": {
+    "kicker": "חיבור ב-Webhook",
+    "headline": "כל תגובה נשלחת כ-JSON למערכת שלכם"
+  },
+  "lines": {
+    "headline": [
+      "כל תגובה נשלחת",
+      "כ-JSON למערכת שלכם"
+    ]
+  }
+}

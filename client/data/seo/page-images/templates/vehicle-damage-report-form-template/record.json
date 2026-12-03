@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "path": "/templates/vehicle-damage-report-form-template",
+  "inputs": {
+    "content": "18cf95d64e02",
+    "page": "372e9fcfad5e",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/templates/vehicle-damage-report-form-template.2b9e11d8b313.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 59937,
+    "sourceType": "composite",
+    "alt": "טופס דיווח נזק ותאונה לרכב. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון."
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "טופס דיווח נזק ותאונה לרכב, עם השדות יצרן ודגם הרכב, מספר רישוי, שנת ייצור ועוד",
+      "caption": "כך נראה \"טופס דיווח נזק ותאונה לרכב\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/vehicle-damage-report-form-template-phone-390.f1b633351b38.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 11858
+        },
+        {
+          "src": "/img/figures/templates/vehicle-damage-report-form-template-phone-390.9c7b3836ed14.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 18698
+        },
+        {
+          "src": "/img/figures/templates/vehicle-damage-report-form-template-phone-780.e8d211697b67.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 19578
+        },
+        {
+          "src": "/img/figures/templates/vehicle-damage-report-form-template-phone-780.d94200a53d46.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 37924
+        }
+      ]
+    }
+  ]
+}

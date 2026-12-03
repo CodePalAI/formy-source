@@ -1,0 +1,187 @@
+# Clarification eval corpus.
+#
+# Modelled on the shape of real production traffic, but written from scratch.
+# Nothing here is a customer's prompt: the real ones name businesses, quote
+# prices, and in several cases carry identity-card numbers and home addresses.
+# A golden set has to live in the repository, so it has to be synthetic.
+#
+# What is preserved is the distribution, because that is the part that matters.
+# Of the descriptions ever typed into the composer, roughly a fifth were a
+# single vague line, a fifth were long pasted specifications that ran into the
+# character ceiling, and the rest sat in between. The trades are the ones that
+# actually show up: security installers, beauty and treatment clinics,
+# photographers, studios, and the legal paperwork all of them need signed.
+
+# ---------------------------------------------------------------------------
+# Long specifications. The author has already decided everything, so the
+# correct number of questions is zero.
+#
+# This is the case that matters most, and the one a prompt edit is most likely
+# to break: a model told to "ask up to three questions" will find three.
+# Interrogating someone who has just written six hundred words about their own
+# form is worse than the silence this feature replaced.
+# ---------------------------------------------------------------------------
+
+- vars:
+    label: spec/site-survey
+    expect_questions: none
+    prompt: |
+      טופס סקר אתר לטכנאי בשטח, להתקנת מערכות מיגון.
+
+      1. פרטי הלקוח
+      שם הלקוח - טקסט - חובה
+      טלפון - טלפון - חובה
+      כתובת - טקסט - חובה
+      איש קשר באתר - טקסט - לא חובה
+      תאריך סקר - תאריך - חובה
+      סוג אתר - בחירה יחידה - בית / עסק / מוסד / בניין / מחסן / אחר - חובה
+
+      2. שירותים מבוקשים
+      שירותים - בחירה מרובה - מצלמות / אינטרקום / בקרת כניסה / מנעול חשמלי /
+      שער חשמלי / אזעקה / רשת ותקשורת / אחר - חובה
+      מספר מצלמות - מספר - לא חובה
+      סוג חיבור - בחירה יחידה - כבל / אלחוטי / משולב - חובה
+
+      3. תנאי השטח
+      גובה התקנה - מספר - לא חובה
+      קיימת תשתית חשמל - כן / לא - חובה
+      תמונות מהשטח - העלאת קבצים מרובה - לא חובה
+      הערות הטכנאי - טקסט ארוך - לא חובה
+
+      בסוף הטופס: חתימת הטכנאי וחתימת הלקוח, ותאריך.
+
+- vars:
+    label: spec/studio-intake
+    expect_questions: none
+    prompt: |
+      צור טופס הצטרפות מקצועי בעברית לסטודיו בוטיק לאימוני כוח לנשים בלבד.
+      הטופס צריך להיות נעים, ברור, לא ארוך מדי ומחולק לנושאים.
+
+      1. פרטים אישיים: שם מלא, תאריך לידה, טלפון, אימייל, ואיש קשר למקרה חירום
+         כולל מספר טלפון.
+      2. רקע באימונים: האם התאמנת בעבר באופן קבוע - כן / לא / לסירוגין.
+         אם כן, אילו סוגי אימונים עשית.
+      3. מטרות: ירידה במשקל / חיזוק / שיקום / כושר כללי / אחר.
+      4. הצהרת בריאות: שאלות כן/לא על מחלות לב, לחץ דם, סוכרת, פציעות,
+         ניתוחים בשנתיים האחרונות, והריון.
+      5. הצהרת המתאמנת שקראה והבינה, עם תיבת אישור חובה.
+      6. חתימה ותאריך.
+
+      אל תוסיף שדות שלא ביקשתי.
+
+# ---------------------------------------------------------------------------
+# One-liners. Almost nothing is settled, so this is where questions earn their
+# place - and where the old behaviour guessed silently and was regenerated.
+# ---------------------------------------------------------------------------
+
+- vars:
+    label: brief/quote-for-signature
+    expect_questions: some
+    prompt: אני צריך טופס הצעת מחיר לחתימת לקוח
+
+- vars:
+    label: brief/work-order
+    expect_questions: some
+    prompt: |
+      טופס הזמנת עבודה. אני מתקין מצלמות אבטחה, אינטרקומים והגברה.
+      אני רוצה לרשום מה הלקוח מבקש ולקבל את זה כ-PDF.
+
+- vars:
+    label: brief/registration-with-payment
+    expect_questions: some
+    prompt: אני רוצה ליצור טופס הרשמה עם קישור לתשלום
+
+- vars:
+    label: brief/scored-quiz
+    expect_questions: some
+    prompt: |
+      טופס של 12 שאלות עם 3 או 4 אפשרויות לכל שאלה, שבסופן הלקוחה מקבלת ניקוד
+      ולפי הניקוד את התוצאה שהכי מתאימה לה.
+
+# ---------------------------------------------------------------------------
+# The middle: enough to build from, with one or two real gaps left open.
+# ---------------------------------------------------------------------------
+
+# Borderline, and recorded as such rather than tuned into submission. This
+# description names every field, the price, the deposit and the deliverables,
+# so a model reading it as "detailed" and asking nothing is defensible - but it
+# never says whether the client signs, and an unsigned engagement agreement is
+# the single most common thing authors add afterwards. Either outcome passes;
+# the case is here to be watched, because a prompt edit that changes it is
+# telling you where the boundary has moved.
+- vars:
+    label: mid/photography-contract
+    expect_questions: any
+    prompt: |
+      טופס הסכם התקשרות בין צלמת ללקוחה עבור צילומי הריון.
+      פרטי הלקוחה: שם מלא, טלפון ואימייל.
+      פרטי הצילום: תאריך, שעה ולוקיישן.
+      המחיר 400 ש"ח, מקדמה של 100 ש"ח לשריון התאריך והיתרה ביום הצילום.
+      החבילה כוללת 20-30 תמונות ערוכות בגלריה דיגיטלית עד 7 ימי עסקים.
+
+- vars:
+    label: mid/satisfaction-survey
+    expect_questions: some
+    prompt: |
+      סקר שביעות רצון לקוחות לחברת פרסום ודפוס.
+      דירוג מ-1 עד 5 על תהליך השירות, איכות המוצר, עמידה בלוחות זמנים
+      והיחס האישי. בסוף שאלה פתוחה למה אפשר לשפר.
+
+- vars:
+    label: mid/webinar-signup
+    expect_questions: some
+    prompt: |
+      טופס הרשמה קצר לוובינר ללא עלות בנושא בינה מלאכותית לעסקים.
+      שני שדות חובה בלבד: שם מלא וכתובת דוא"ל עם בדיקת תקינות.
+      אל תוסיף טלפון.
+
+- vars:
+    label: mid/catering-survey
+    expect_questions: some
+    style: focused
+    prompt: |
+      סקר לקראת פסטיבל עבור קבוצה של כ-30 אנשים בגילאי 25 עד 35, שמתארחת
+      במשך 8 ימים. המטרה להבין כמה ארוחות ביום ואילו ארוחות, האם יש אלרגיות
+      או בקשות תזונה מיוחדות, ומי מוכן לעזור במטבח.
+
+# ---------------------------------------------------------------------------
+# Read from a scanned document. The description is machine-written and already
+# lists every field in order, so there is nothing left to ask about - the same
+# expectation as a pasted specification, reached a different way.
+# ---------------------------------------------------------------------------
+
+- vars:
+    label: document/health-questionnaire
+    expect_questions: none
+    prompt: |
+      בנה טופס דיגיטלי בעברית לפי המסמך הסרוק: שאלון רפואי
+
+      טופס זה מיועד למסירת נתונים אישיים, הצהרה על מצב רפואי וחתימה על הסכמה
+      לטיפול.
+
+      השדות שמופיעים במסמך, לפי הסדר:
+      - שם פרטי ומשפחה (text)
+      - תאריך לידה (date)
+      - טלפון נייד (phone_number)
+      - כתובת (text)
+      - האם אתה נוטל תרופות באופן קבוע? (select) אפשרויות: כן / לא
+      - האם ידוע על אלרגיה לתרופות? (select) אפשרויות: כן / לא
+      - פירוט האלרגיה (text)
+      - האם עברת ניתוח בשנה האחרונה? (select) אפשרויות: כן / לא
+      - הצהרה והסכמה לטיפול (nf-text)
+      - חתימת המטופל (signature)
+      - תאריך (date)
+
+# ---------------------------------------------------------------------------
+# A free-plan generation. The budget is thirty questions, and the form has to
+# be designed to fit rather than trimmed afterwards.
+# ---------------------------------------------------------------------------
+
+- vars:
+    label: budget/matchmaking-profile
+    expect_questions: some
+    field_limit: 30
+    prompt: |
+      אני רוצה שאלון לפרטי מועמד עבור משרד שידוכים. כל אחד ואחת ממלאים את
+      הפרטים שלהם כדי להקל על המשרד: פרטים אישיים, רקע, השכלה, תעסוקה,
+      מה מחפשים, ומה חשוב להם בבן או בת הזוג.

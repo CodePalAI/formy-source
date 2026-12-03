@@ -1,0 +1,43 @@
+---
+openapi: delete /open/forms/{id}
+---
+
+# Delete Form
+
+Move a form to the trash. This is a soft deletion; permanent cleanup is a
+separate, authorized trash operation.
+
+## Authentication & Scope
+
+Requires an authorized signed-in session. This route is **not available to
+Personal Access Tokens**; a PAT receives `404`, regardless of its abilities.
+This revision change does not broaden token eligibility.
+
+## Request
+
+```http
+DELETE /open/forms/{id} HTTP/1.1
+Host: formy.co.il
+If-Match: "form-42-v7"
+Authorization: Bearer <token>
+```
+
+### Path Parameters
+
+| Parameter | Type   | Description                    |
+|-----------|--------|--------------------------------|
+| id        | number | Numeric ID of the form to delete |
+
+## Response
+
+Keep the revision from the form reviewed for deletion. Supply its exact
+`If-Match`, or `expected_revision` in a JSON request body.
+
+`200 OK` – The form is in the trash. The response includes a message, the
+incremented `definition_revision`, `etag`, and an `ETag` header.
+
+`428 Precondition Required`, `422 Unprocessable Entity`, and
+`412 Precondition Failed` follow the [same contract as replacement](./update-form).
+A rejected precondition does not delete the form.
+
+`403 Forbidden` – The signed-in user is not allowed to delete this form.

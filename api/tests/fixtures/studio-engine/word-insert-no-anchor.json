@@ -1,0 +1,32 @@
+{
+ "engine_version": "0.5.3.2",
+ "format": "docx",
+ "changed": false,
+ "skipped": [
+  {
+   "occurrence_id": "w-insert",
+   "rule_id": "w",
+   "kind": "insert_line",
+   "page": null,
+   "bbox": null,
+   "text": "ניתן לפנות אלינו גם בוואטסאפ: 050-0000000",
+   "reason": "no form code or footer paragraph to place the new line by",
+   "reason_code": "insert_no_anchor",
+   "reason_he": "לא נמצאו בקובץ קוד טופס או כותרת תחתונה שלידם אפשר להוסיף את השורה החדשה",
+   "requested": true
+  }
+ ],
+ "qa": {
+  "grade": "red",
+  "checks": [],
+  "reasons_he": [
+   "לא נמצאו בקובץ קוד טופס או כותרת תחתונה שלידם אפשר להוסיף את השורה החדשה"
+  ],
+  "reason_codes": [
+   "insert_no_anchor"
+  ],
+  "notes_he": [],
+  "note_codes": []
+ },
+ "ops": []
+}
