@@ -1,0 +1,193 @@
+---
+title: "Plan-wall alerts and the daily sales digest"
+description: "The emails that tell an owner the moment their plan turns a respondent away, the morning list of accounts close to buying, and the alert about a checkout left unfinished an hour ago."
+---
+
+Free accounts pay at a wall: a signed-document quota, a field cap, file
+uploads. Until these shipped, a respondent refused at a wall saw a neutral page
+and the owner learnt nothing, and the founder found accounts close to buying
+only by querying production. Nothing here needs configuration beyond a mailbox
+for the digest and the checkout alert.
+
+## Owner alerts at the moment of refusal
+
+| Email | Sent when | Throttle | Button |
+| --- | --- | --- | --- |
+| `SignerBlockedByQuotaMail` | A respondent's signature is refused by the signed-document quota on a public form | Once per account per 24 hours, across its forms | The plan that fits: checkout for an owner with nothing to change, the in-app plan change (`/redirect/upgrade`) for a paying subscriber, the Unlimited callback form (`/pricing#org-quote`) from Pro |
+| `SignerBlockedByQuotaMail` (publisher variant) | The same refusal, on a form created by someone other than the quota owner who still belongs to the workspace | Once per person per 24 hours | The form's share page. No billing button: only the quota owner's purchase raises the allowance, so the creator is asked to tell them |
+| `StorageBlockedMail` | A respondent's file or signature is refused because the workspace's storage is full: when picking a file (the public upload endpoints) or when sending the form (the answer pre-check, a partial save, or the submission job's recheck inside the request) | Once per person per 24 hours, across forms and workspaces | The plan with room for what is stored plus what was refused, with the same three destinations as above. A Free owner who can still take the no-card trial is offered it first, only when the trial's plan holds at least as much |
+| `StorageBlockedMail` (publisher variant) | The same refusal, on a form created by someone other than the quota owner who still belongs to the workspace | Once per person per 24 hours | The form's responses. No billing button |
+| `UploadsUnavailableMail` | A response is accepted on a form whose upload question the plan refuses | Once per form per 7 days | Checkout for Lite (Free owners), otherwise `/pricing` |
+
+All are `reactive` in `config/email.php`, so the contact ceiling does not hold
+them. The refused signer and the full storage are `transactional`: the owner's
+form is refusing people right now, so quiet hours do not wait and an
+unsubscribe does not stop them. The missing files alert is `lifecycle`:
+nothing is refused, it repeats weekly with an offer, so it carries an
+unsubscribe link and header, waits out quiet hours, and an unsubscribe stops
+it.
+
+The throttles are kept in Laravel's `database` cache store
+(`App\Service\Plans\DurableThrottle`, table `cache`), not the default Redis
+store: every API boot runs `optimize:clear`, which empties Redis, and each
+deploy used to reset the promise the emails make.
+
+Each is audited for the owner (`plan.signer_blocked`, `plan.storage_blocked`,
+`plan.uploads_unavailable_notified`) with an empty request context: they are
+raised inside a respondent's request, and nothing about the respondent is kept.
+
+The signature-quota warning (`formy:notify-signature-quota`, and the same check
+at the moment a signed document is used), the storage warning
+(`formy:notify-storage-quota`, and the same check after a response that stores
+files or a signature) and the trial's check-in, reminders and closing email
+also open checkout directly for a Free owner. Every such link is attributed as
+`source_surface=email` with a gate per email (`signer_blocked_email`,
+`quota_warning_email` for the 80% warning, `quota_exhausted_email` for the
+100% one, `storage_blocked_email`, `storage_warning_email`,
+`storage_exhausted_email`, `trial_midpoint_email`, `trial_email` for the
+three-day reminder and the closing email, `trial_last_day_email`,
+`uploads_unavailable_email`), so their purchases can be counted. The
+plan-change and callback links carry the same attribution.
+
+A respondent whose signature is refused is told only that the form cannot be
+signed right now. That 403 carries `type`, `code` and a neutral message, never
+the owner's allowance, usage or the plan that would lift it. A respondent
+refused by the workspace's file storage, when picking a file or when sending
+the form, gets the same shape (`code: workspace_storage`) with a message that
+the form cannot take files or the signature right now; the upload field shows
+that message. The owner hears about it by `StorageBlockedMail` above, and sees
+the storage meter on `/home` from 75%.
+
+## The daily sales digest
+
+`formy:sales-digest` runs at 08:15 Israel time and emails yesterday's accounts
+worth a personal message:
+
+In order of priority:
+
+- owners whose respondents were refused a signature, could not upload files, or
+  were turned away by a full workspace storage (one line per owner, with each
+  wall it hit);
+- trials that ended in the last three days without a paid subscription since,
+  with how many days ago and what they signed during the trial;
+- every nonprofit / student discount request still waiting for a decision,
+  oldest first, with a link to review it (the whole queue, not only
+  yesterday's);
+- accounts that viewed pricing or opened checkout and did not pay, with the
+  furthest step and the plan picked;
+- trials still running that end within three days, with the days left and
+  what they signed so far;
+- accounts at 60% or more of their signed-document allowance;
+- trials started, and every new signup with what they built.
+
+Each account appears once, in the first of these sections it qualifies for;
+what the lower sections know about it is added to that line (for example
+"· התחיל ניסיון basic עד 2026-11-30"). An owner who started a trial after
+hitting a wall is marked "לא להציע תשלום עכשיו". Within each lead section the
+busiest account comes first: most signed documents, then most responses, in
+the digest's window (during the trial, for trial rows). A new signup whose
+address looks like a second account of an older user (the same address with a
+`+tag`, or the same stem of four or more characters and a trailing number of
+the same length at most three apart, at the same domain, like `iship2026@` and
+`iship2028@gmail.com`) is marked "חשבון כפול? דומה ל-#…". The subject line
+counts each warm lead once (walls, ended and ending trials, discount requests
+and checkout), and every new signup, wherever it is listed.
+
+It goes to `FORMY_SALES_EMAIL`, falling back to `ADMIN_EMAILS`, like the
+homepage sales form. Staff accounts and the team's own domains
+(`formy.co.il`, `codepal.ai`) are left out, and nothing is sent on a day with
+nothing to report. Names, sources and form titles typed by signups are
+escaped so they cannot become links. An account the unfinished-checkout alert
+(below) already reported is marked "✉️ התראה נשלחה".
+
+Check what tomorrow's digest would hold without sending it:
+
+```bash
+php artisan formy:sales-digest --dry-run
+# sales digest: {"signer_blocked":0,"checkout_interest":1,"near_quota":2,...}
+```
+
+`--hours=72` widens the window, for example after a weekend.
+
+## Unfinished checkout alert
+
+The digest's warmest row arrives up to a day late. `formy:abandoned-checkout-alerts`
+runs every five minutes and emails the same sales mailbox about an hour after a
+non-paying account leaves checkout without buying, while they are still
+deciding. It is internal mail only: **the customer is never emailed.** A
+"come back and pay" email to someone who has not bought is likely an
+advertisement under the Communications Law (§30A), which is why Formy sends
+none (see `docs/seo/growth-2026-10/payments.md`). The alert's button only
+opens a draft in the founder's own mail client.
+
+**What counts.** It reads the first-party checkout evidence (`admin_audit_logs`,
+contract `checkout-evidence-v1`), one attempt per browser `attempt_id`. An
+attempt counts once:
+
+- the payment form loaded (`checkout.opened`). Paddle has created the
+  transaction by then, so the alert can link it and check whether it was paid;
+- or paying failed (`checkout.failed`): a declined card, Paddle.js blocked or
+  timing out, or a server error, even if the form never loaded. A checkout URL
+  without a plan (`invalid_plan`) does not count.
+
+`checkout.open_requested` alone does not count. It fires on page mount before
+anything is validated, on every refresh and for accounts the server then turns
+away, and a new subscription has no transaction yet at that point. Attempts
+that stop there stay in the digest. Payment-method updates
+(`flow=payment_method_update`) never count.
+
+**When.** The delay (`FORMY_ABANDONED_CHECKOUT_ALERT_DELAY_MINUTES`, default 60)
+runs from the account's *last* checkout activity, pricing views included, not
+from the first open. Nobody is reported while still comparing plans or
+retrying, and several attempts become one alert. Attempts older than 24 hours
+are left to the digest.
+
+**Who is left out.** Staff and the team's own domains, blocked accounts,
+impersonated sessions, and anyone who paid since the first attempt: a paid
+subscription now, one started since (even if already cancelled), a completed
+Paddle transaction, or the browser reporting a completed checkout or the
+success page. A staff gift or the free trial is not a payment, so those
+accounts are still reported.
+
+**Dedupe.** Every attempt is decided once and recorded in
+`abandoned_checkout_alerts` (unique `attempt_id`, so overlapping runs cannot
+double-send):
+
+| Outcome | Meaning |
+| --- | --- |
+| `alerted` | Reported in an alert |
+| `paid` | Bought before the alert was due; no email |
+| `throttled` | The account was already reported in the last 24 hours. Never reported later, when the cap lapses |
+| `duplicate` | Its Paddle transaction was already reported from another attempt |
+| `failed` | The email could not be sent. Not retried; the digest still lists the account |
+
+With no mailbox configured (neither `FORMY_SALES_EMAIL` nor `ADMIN_EMAILS`),
+nothing is recorded, so the attempts are reported once a mailbox exists.
+
+**The email** (Hebrew, category `operational`, initiation `requested`: never
+suppressed by an unsubscribe, no unsubscribe header, not held by the contact
+policy) shows the account's name, email and id; the plan and billing interval;
+the furthest step and, for a failure, its reason; where they came from
+(`source_surface` and `gate`); each transaction linked to the Paddle Billing
+dashboard (`https://vendors.paddle.com/transactions-v2/{txn}`, or
+`sandbox-vendors.paddle.com` when `PADDLE_SANDBOX` is on); the signup date and
+source, current plan and any trial, forms and responses; and links to
+`/admin/lookup` and the Paddle customer.
+
+The **כתיבת מייל ללקוח** button is a `mailto:` with a short Hebrew note
+already filled in. It opens with a plain "היי,": account names are often an
+organisation's, so the note never uses one. It offers help only, with no
+link, price or offer, and the alert shows a preview of it. It goes out only if
+the founder sends it himself.
+
+Set `FORMY_ABANDONED_CHECKOUT_ALERT_ENABLED=false` to switch it off. The job is
+then left out of the schedule entirely, so the scheduler watchdog does not
+report it as missed.
+
+Check what the next run would decide without recording or sending anything:
+
+```bash
+php artisan formy:abandoned-checkout-alerts --dry-run
+# would alert about user 412: {"alerted":2}
+# abandoned checkout alerts (dry run): {"alerted":2,"paid":0,"throttled":0,"duplicate":0,"failed":0}
+```

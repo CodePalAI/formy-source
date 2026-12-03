@@ -1,0 +1,735 @@
+---
+title: "MCP draft authoring"
+description: "Rooted revision-safe draft adapters, immutable previews and retained receipts, with production capability and variant gates."
+---
+
+## Current boundary
+
+The four concrete adapters use `FormDraftChangeService` and
+`FormDefinitionOperations` to save real drafts, with actual revision checks,
+canonical validation, plan cleaning, history, archived field definitions,
+and no-op behavior. They do not fabricate a request, revision, browser
+credential, or successful domain response.
+
+**Production mutation exposure remains off by default.** The adapters use
+the genuine `McpAuthorityPhases` and `NativeEntitlementRoots` implementation
+for v1 admission, approval, and retained reads. Each implements
+`DurableOperationAdapter` and `RetainedResultAdapter`; its policy implements
+`McpExecutionPolicy`, `McpRetainedReadPolicy`, and bounded
+`McpEntitlementPolicy` discovery. These are exercised against real native
+writers, not an always-allow policy or a fabricated execution scope.
+`DraftAuthoringTool::ready()` separately requires the boot-bound
+`NativeEntitlementCapabilities::supports(FormDefinition)` gate. Compiled writer
+generation **1** qualifies this profile together with `WorkspaceRead` and
+`AccountWorkspaces`; it does not enable runtime configuration or public tools.
+Native authority still defaults to **0**, and public exposure, module selection
+and admission remain off. A configured installation additionally requires
+ordinary boot verification of PostgreSQL, native histories and the effective
+configuration, plus the real native safety listeners, queue and operator-mail
+configuration. Registration alone is not that proof.
+
+`entitlementReadSet` binds supplied arguments,
+any frozen proposal, and any actual committed-result identity, then resolves
+the same live form/workspace through one identifier-only query. Every phase
+uses `EntitlementProfile::FormDefinition`, including historical result reads.
+Discovery does not create models, acquire locks, derive owner permissions,
+run callbacks, capture a witness, or advertise execution capability.
+Missing, trashed, or differently scoped forms are not fabricated as targets.
+The shared roots service derives all actual entitlement owners, acquires the
+sorted actor/owner Users and global policy state before Connection/Client,
+Workspaces, Forms, and dependent facts, and rechecks identifier mappings.
+The consumers require that exact active, PDO/transaction-bound scope. They
+never open a replacement scope after domain work has begun.
+
+Preparation captures the active full-definition witness into the encrypted
+semantic proposal. Target locking, refresh, commit, and retained content reads
+verify it; native work runs inside the scope's unchanged-history/time checks.
+Commit still recomputes the exact revision-bound native plan. Neither
+refresh nor replay can add a missing witness, replace a mismatched profile,
+renew a native cutoff, or silently update an old proposal to today's facts.
+Native history includes all workspace owners, billing and feature facts, and
+the global policy epoch, including changes that later restore the same
+visible entitlement. A real trial cutoff also bounds the fixed operation
+and execution-grant deadline.
+
+The four initial operation contracts are `forms.fields.draft`,
+`forms.settings.draft`, `forms.calculations.draft`, and `forms.logic.draft`.
+This is not a claim that eight field types, nineteen scalar settings, or
+bounded existing-field logic constitute complete form-authoring coverage. Live changes,
+repeaters, presentation, full field options, all supported logic and calculation
+variants, and consequential settings require explicit implementation and
+qualification, not an inferred fallback.
+
+New native admission must use `OperationLedger::startDurable` or
+`startDurableProjected`, never legacy `start`. The latter returns the actual
+`ProjectedOperationOutcome` (`receipt`, `approval`, `result`) in the same
+transaction, including authorized idempotent replay. Its result is null only
+for genuinely uncommitted work. The fixtures exercise this v1 path without
+changing production readiness. Native v0/v1 records without the required
+witness remain non-executable and cannot disclose retained content. The old
+ten-key witness-absent serialization remains byte-compatible data, not an
+alternative admission or migration permission.
+
+## Implemented variant inventory
+
+The input schemas are closed. All requests include actual `workspace_id`,
+`form_id`, `expected_revision`, and UUID `idempotency_key`.
+
+| Operation | Implemented slice | Still unavailable |
+| --- | --- | --- |
+| `forms.fields.draft` | Ordered add/update/remove/move, up to 50 commands; add `text`, `number`, `date`, `email`, `phone_number`, `url`, `checkbox`, or `select`; explicit root and option IDs; common label/help/required/hidden/disabled/placeholder/width patches; complete select option-list replacement | Duplicate/client-reference variants, option scoring/images, other field-specific configuration, nested targets, and other field kinds |
+| `forms.settings.draft` | Up to 30 distinct changes among the 19 scalar settings below; explicit null clears for nullable settings | Rich content, URL/redirect, recipient, document, access/privacy, CAPTCHA, and signing variants |
+| `forms.calculations.draft` | Up to 30 numeric formula changes on existing numeric computed fields, using the native parser and complete dependency authorization | Adding computed fields, mode changes, time difference/age/repeater aggregates, option-score configuration, and unavailable functions |
+| `forms.logic.draft` | Assign a closed typed condition/action tree to up to 50 existing fields, replace it atomically, or clear their recognized existing logic by omitting `logic` | Live forms, conditional endings, repeater/secret/upload/provider variants, regex or submission-existence predicates, dynamic inline references, and unknown logic |
+
+Text fields in the broader authoring model can carry
+`generates_auto_increment_id`, `auto_increment_prefix`, and
+`auto_increment_min_digits` for running numbers, but this native MCP slice does
+not yet expose those patches through `forms.fields.draft`.
+
+Recognized logic includes bounded show/hide conditions and native page-break
+`skip-to-page` rules, plus the canonical `set-value` action's structured
+`setValue` payload. A scalar `value` is not a substitute for that native
+definition.
+
+### Replacing select options
+
+Use optional `update.patch.options` to replace the complete ordered option
+list of an existing authorized select field. You can add, remove, reorder,
+or rename options by supplying their explicit stable IDs. Omit `options` to
+leave it unchanged. Explicit `null`, an empty list, an object instead of a
+list, and unknown option keys are invalid.
+
+```json
+{
+  "workspace_id": 12,
+  "form_id": 42,
+  "expected_revision": 7,
+  "idempotency_key": "4a071eef-7f18-4b14-b73b-489e0eaf9467",
+  "changes": [
+    {
+      "kind": "update",
+      "field_id": "choice",
+      "patch": {
+        "options": [
+          {"id": "retained_id", "name": "Renamed"},
+          {"id": "new_id", "name": "New choice"}
+        ]
+      }
+    }
+  ]
+}
+```
+
+The native input and version stay unchanged apart from this optional member.
+The shared tool adds its existing `operation: "forms.fields.draft"` selector.
+The list uses the same closed schema as select creation: 1-100 exact
+`{id,name}` objects, a 1-100-character ID matching
+`^[A-Za-z0-9][A-Za-z0-9_-]*$`, and a 1-200-character Unicode name. IDs must be
+unique even when labels differ. Native validation also rejects whitespace-only
+names; it preserves ordinary spacing, string `"0"`, and duplicate labels with
+different IDs. It does not coerce numeric IDs or names into strings.
+
+The current authorized definition determines the target type. An earlier
+`add` command in the same batch can provide a new select target, but a
+nonselect addition, a forward reference, a secret/upload/locked target,
+or an unsupported field variant cannot. Option images, scores, multi-select,
+repeaters, and arbitrary native `select` configuration remain closed.
+
+Each replacement compiles to one ordinary native `update` containing
+`select.options`. The existing native list merge replaces the list wholesale;
+there is no index merge, ID regeneration, delete/re-add, or intermediate
+clear. Other omitted attributes stay absent or unchanged. Existing logic and
+calculations, removed-field definitions, historical answers, and prior
+snapshots are not rewritten. If a rename or removal invalidates a preserved
+native rule, such as a select `set-value` literal, native validation refuses
+the entire batch rather than silently repairing that rule.
+
+Original and incoming label references and their current transitive
+formula/logic dependencies require the same precise grants. A plain existing
+select update does not require whole-form authority. Incoming or replaced
+active labels and consequential routing/set-value or active logic within that
+dependency closure require fresh immutable browser approval. Unrelated
+ungranted logic is not a reason to broaden that closure. Ordinary display
+`hidden` is not a secrecy flag.
+
+The existing `options` fact shows the complete before/after lists with exact
+order, IDs, and names. Output, preview, retained receipts, and byte limits are
+unchanged. Inputs that cannot fit the complete request/proposal/preview
+budgets fail before effects, never truncate. An identical list is a native
+no-op with no form save, revision/history write, event, or safety job;
+idempotent replay still requires current authority.
+
+### Assigning existing-field conditional logic
+
+Keep the original required base and unique `field_ids`. Add `logic` only when
+you want to assign or replace a rule. Omitting it still means clear; `null`,
+an empty object, an empty array, or an incomplete expression is invalid.
+The native operation and historical receipts remain version 1. The shared
+`formy_apply_form_changes` tool still adds its existing
+`operation: "forms.logic.draft"` selector and removes it before native input
+validation.
+
+This native input requires existing granted `amount`, `accepted`, and
+`details` fields, their applicable dependencies, and revision 7:
+
+```json
+{
+  "workspace_id": 12,
+  "form_id": 42,
+  "expected_revision": 7,
+  "idempotency_key": "4a071eef-7f18-4b14-b73b-489e0eaf9467",
+  "field_ids": ["details"],
+  "logic": {
+    "conditions": {
+      "kind": "group",
+      "operator": "and",
+      "children": [
+        {
+          "kind": "number",
+          "field_id": "amount",
+          "operator": "greater_than",
+          "value": 100
+        },
+        {
+          "kind": "state",
+          "field_id": "accepted",
+          "operator": "is_checked"
+        }
+      ]
+    },
+    "actions": [{"kind": "require-answer"}]
+  }
+}
+```
+
+Every node is a closed object. `kind` describes the expression, never the
+field's authoritative native type:
+
+| Node kind | Additional keys | Supported native comparisons |
+| --- | --- | --- |
+| `group` | `operator`, `children` | `and`, `or` |
+| `text` | `field_id`, `operator`, string `value` | `equals`, `does_not_equal`, `contains`, `does_not_contain`, `starts_with`, `ends_with` |
+| `number` | `field_id`, `operator`, JSON-number `value` | `equals`, `does_not_equal`, `greater_than`, `less_than`, `greater_than_or_equal_to`, `less_than_or_equal_to` |
+| `date` | `field_id`, `operator`, date-string `value` | `equals`, `before`, `after`, `on_or_before`, `on_or_after` |
+| `option` | `field_id`, `operator`, `option_id` | `equals`, `does_not_equal` |
+| `state` | `field_id`, `operator`; no literal | `is_empty`, `is_not_empty`, `is_checked`, `is_not_checked` |
+| `length` | `field_id`, `operator`, integer `value` | The six native `content_length_` comparisons: `equals`, `does_not_equal`, `greater_than`, `greater_than_or_equal_to`, `less_than`, `less_than_or_equal_to` |
+
+The compiler checks each comparison against the actual native field and
+`LogicPropertyValidator` mapping. Text-family fields, numbers, simple dates,
+checkboxes, and exact select options use their matching node kind. Numeric
+computed fields keep their native distinction: ordered comparisons take
+numbers, while native equality/containment comparisons take strings. No
+numeric-string conversion or mode change is supplied. Date predicates use
+valid `YYYY-MM-DD` dates; time, date-time, and range field variants are closed.
+Option IDs resolve to the freshly authorized option names used by the native
+engine. Missing or ambiguous option identities/names are rejected.
+
+Each action is a closed object with `kind`. `show-block`, `hide-block`,
+`make-it-optional`, `require-answer`, `enable-block`, and `disable-block` have
+no other keys. `skip-to-page` adds `field_id`, which must identify a distinct
+existing page break; the selected target must also be a page break.
+`set-value` adds `value`, one of:
+
+| Value kind | Example |
+| --- | --- |
+| Text | `{"kind": "text", "value": "A fixed value"}` |
+| Number | `{"kind": "number", "value": 0.125}` |
+| Date | `{"kind": "date", "value": "2028-02-29"}` |
+| Option | `{"kind": "option", "option_id": "existing-option"}` |
+| Field | `{"kind": "field", "field_id": "existing-source"}` |
+
+Set-value literals must fit
+every selected target's actual type and options; null and blank text are not
+finished native set-value rules. Field sources must exist, differ from the
+target, and have the same supported native type. Select sources must have
+unambiguous options whose names fit the target, with no open-ended source
+choices. Duplicate or contradictory actions are rejected. Native target
+hidden/required/disabled constraints still apply to each action.
+
+An ordinary nonsecret field's display `hidden` flag does not revoke definition
+authority. Explicit field grants and secret checks remain mandatory for
+predicates, set-value sources, route destinations, and all original/current
+upstream and downstream dependencies. Logic assignment does not require a
+blanket whole-form grant. Unsupported inline mention markup or formula-reference
+tokens are not interpreted as additional expression syntax; use the explicit
+set-value field source instead.
+
+| Bound | Limit |
+| --- | --- |
+| Selected existing targets | 1-50 unique IDs |
+| Explicit nested group levels | 3, with leaves at depth 3 |
+| Total condition nodes | 16, including groups |
+| Children per group | 1-8 |
+| Actions | 1-8, with no duplicate kinds or opposing pairs |
+| Text literal | 0-200 Unicode characters, at most 800 UTF-8 bytes |
+| Numeric literal | Finite JSON number from -10^15 through 10^15 |
+| Length literal | Integer from 0 through 1,000,000 |
+| Encoded `logic` | 8,192 bytes |
+| Whole request | Existing 65,536-byte limit |
+
+The emitted JSON Schema represents closed shapes, depth, item counts, types,
+and scalar bounds using the existing finite schema algebra. Total-node,
+encoded-byte, action-consistency, reference, and native-field checks are
+additional PHP semantics, not invented JSON Schema guarantees. The existing
+PHP integer validator also distinguishes an integral float token from an
+integer; JSON Schema's mathematical `integer` type does not.
+
+After authorization, the compiler derives native `property_meta` from current
+definitions and produces inert native conditions/actions, never an evaluator.
+A bare typed predicate receives the native editor's single-child group root.
+Equivalent existing single-child AND/OR roots, editor identifiers, and
+optional metadata are preserved. Changed or discarded metadata is represented
+in the exact inert before/after lines; quoted text and lossless finite-number
+rendering preserve empty/absent/null and scalar distinctions. Request hashing
+preserves integers, floats, and signed zero. The native model's ordinary JSON
+codec can normalize an integral float to an integer; the preview reports the
+actual normalized native definition, while replay still distinguishes the
+original request tokens.
+
+Assignment uses one native `clear_logic` followed by one native `update` for
+each selected field, all inside the same `FormDraftChangeService` batch and
+`FormDefinitionOperations` transaction. This prevents recursive block merging
+from retaining an obsolete `skipTo`, `setValue`, or legacy value. Fifty targets
+use the existing 100-command native ceiling. The actual native validators run
+before preview and again before persistence. There is one real revision/history
+write for a changed batch; an exact no-op does not save.
+
+Incoming or existing routing, set-value, and active content require fresh
+browser approval, including active option names resolved from stored
+definitions. Native preview performs no writes, form-save events, queue dispatch, network,
+storage, or respondent-data evaluation. Native stripping, save vetoes,
+stale CAS/authority, or a committed definition that differs from the reviewed
+preview cannot produce a successful receipt or consumed approval.
+The unchanged 100-line/500-character inert preview and existing whole-preview,
+proposal, and RPC byte budgets still apply. A valid input that cannot be
+represented completely is rejected before effects, never truncated.
+
+The 19 scalar setting keys are:
+
+| Group | Keys |
+| --- | --- |
+| `set_branding` | `color`, `theme`, `border_radius`, `size`, `text_size`, `width`, `dark_mode`, `transparent_background`, `uppercase_labels`, `no_branding` |
+| `set_experience` | `show_progress_bar`, `auto_focus`, `auto_save`, `confetti_on_submission`, `submit_button_text`, `re_fill_button_text` |
+| `set_success_page` | `success_template`, `success_cta_text` |
+| `set_seo` | `page_title`, `page_description` |
+
+Relative to the native `FormSettingsCatalog`, the remaining keys are
+`require_signer_identity_verification`, `use_captcha`, `re_fillable`,
+`max_submissions_count`; `submitted_text`, `success_cta_url`, `redirect_url`;
+all five privacy keys (`can_be_indexed`, `enable_partial_submissions`,
+`save_for_later`, `enable_ip_tracking`, `editable_submissions`); and all six document keys
+(`pdf_enabled`, `attach_to_owner_email`, `attach_to_respondent_email`,
+`show_on_thank_you`, `include_hidden_fields`, `accent_from_brand`).
+This catalog is not the whole Form model: title/language, focused presentation,
+media, scheduling/closing/limits, authentication/password/access, publication,
+custom code, integrations, recipient routing, translations, and signing still
+need their own canonical contracts and risk/secret handling.
+
+The native field catalog also contains rich text, multi-select, matrix,
+repeater, computed, rating, scale, slider, files, signature, barcode, and
+non-answer text/page-break/divider/image/video/audio/code blocks. This slice
+does not add those types. It can retain numeric computed fields and simple
+page-break/divider definitions during supported edits, but it rejects
+unrepresentable changed facts. Repeater children and compound selectors are
+not executable merely because the general preview grammar can represent them.
+
+Existing custom code, integrations, signing, nonempty `ending_rules`,
+`settings`, `translations`, or `signing_flow_settings`, unsupported field keys,
+non-numeric computed modes, nonempty prefills, unknown nested option metadata,
+and unknown reference-bearing structures fail closed. Nothing converts them to
+empty objects or discards them to make a save succeed.
+
+## Closed browser preview
+
+`Schemas\AuthoringSchemas::preview(operationId)` defines the exact
+`form_authoring`, integer version `1` preview. Every object is closed. Root
+keys are required, and missing, explicit null, empty text, and empty lists
+remain distinct.
+
+| Key | Meaning and bound |
+| --- | --- |
+| `operation_type`, `operation_version` | Exact canonical operation and integer version, not a model label |
+| `target` | Real workspace/form IDs, expected revision, title (255 characters), and actual visibility |
+| `affected_field_ids` | At most 200 unique changed field IDs |
+| `referenced_field_ids` | At most 500 unique, explicitly authorized IDs, including dependencies |
+| `changes` | At most 100 typed changes, each with 1–100 complete facts |
+| `counts` | Exact change, affected-field, and setting counts |
+| `consequences` | Reviewed enum values, never arbitrary prose or inferred execution success |
+| `cost` | Exactly `{kind: "not_applicable"}`: no customer-requested priced effect, not a claim of zero platform processing cost |
+| `quota` | Zero or one exact `form_fields` delta, without disclosing unselected whole-form totals |
+| `effect` | Exactly `"not_executed"` |
+
+Facts have an inert server-derived name and closed `before` / `after` value
+variants: `absent`, `null`, `text`, `boolean`, `integer`, `decimal`,
+`references`, `options`, or domain-formatted `lines`. The renderer must use
+text nodes, never HTML, Markdown, linkification, image loading, or a generic
+JSON/object fallback. Fact text is not an executable patch path.
+Move facts distinguish absolute `position` from `relative_position` among
+retained fields, so a removal cannot conceal a reorder whose absolute index
+happens to stay unchanged.
+
+Field IDs reuse `Scalars::field`, including explicit `group::child` selectors.
+Option IDs reuse `Scalars::reference`. Decimal values use the shared default
+plain-decimal contract: at most eighteen integer and six fractional digits,
+no exponent or leading plus, and at most twenty-six characters.
+
+The aggregate canonical preview is limited to **65,536 bytes**, including
+Unicode values. A value may contain at most 40,000 UTF-8 bytes, subject to its
+stricter schema character bound. An oversized approval fails; it is never
+silently truncated.
+
+## Validation and frozen binding
+
+`Approvals\ApprovalPreviewContracts` starts empty and fails closed. Register
+only an explicitly reviewed `ApprovalPreviewContract` for an exact operation,
+operation version, kind, preview version, and closed `ValueSchema`.
+Registration rejects duplicate contracts and nullable/nonconstant identity
+discriminators. The application provider binds this service as a shared registry
+before explicitly selected domain modules install their contracts.
+`has(operationId, operationVersion)` and `forOperation(...)` expose the exact
+registered contract for composition checks without reflection or dummy previews.
+
+The validation interface is:
+
+```php
+validate(
+    string $operationId,
+    int $operationVersion,
+    SemanticProposal $proposal,
+    mixed $preview,
+): stdClass
+```
+
+The authoring contract requires a single exact form target and matching
+workspace, revision, and frozen field selection. It rejects external effects,
+row/recipient selections, destinations, monetary costs, incorrect quota,
+misleading counts, duplicate facts/options, unchanged facts labelled as
+changes, and change kinds from another operation family.
+
+The complete validated preview is frozen in
+`SemanticProposal::changes->preview`, so it is part of the existing immutable
+semantic hash. A different valid-looking preview for the same target cannot
+replace it at bind time.
+
+The domain projector must derive that frozen preview from the actual
+canonical before/after plan, enumerate every accepted semantic change, and
+prove each consequence. In particular, it must not claim
+`preserves_existing_submissions` without the shared domain behavior proving
+that statement. Unsupported, unknown, secret-bearing, or otherwise
+unrepresentable changes must be rejected before persistence rather than
+summarized, omitted, or converted into an empty value.
+
+The two mandatory engine hooks are separately coordinated with the core
+owner:
+
+1. Validate after target locking and domain preparation, **before** persisting
+   the ledger or approval.
+2. Validate again against the persisted operation/version/proposal before
+   committing the browser binding or returning its preview.
+
+An unregistered operation/version produces the fixed
+`not_configured` HTTP 503 error. A malformed, unknown-kind/version,
+inconsistent, or oversized preview produces fixed `internal_failure` HTTP
+500 without offending values or a retained previous exception. These are
+server contract failures, never permission to render an arbitrary object.
+
+Synthetic core fixtures may register an explicitly test-only closed contract.
+Those kinds must never be registered by a production provider, advertised as
+a working domain operation, or accepted by the production browser renderer.
+
+## Mutation and authorization integration
+
+Use the original `stdClass` tool arguments with required
+`workspace_id`, `form_id`, `expected_revision`, and UUID `idempotency_key`.
+The domain command shape must be closed and semantic; it must not accept
+arbitrary paths or a caller-authored complete model.
+
+The adapter performs shape-only validation before the durable idempotency lookup. Current
+revision, field existence, and other mutable mutation preconditions belong
+after an authorized replay check, inside the shared target locks. A successful
+operation must not become unreplayable simply because it changed its own
+revision or removed a field. Replay still requires current owner, client,
+consent, operation, disclosure, and record-read authorization.
+
+Authorize all referenced and affected fields, including transitive formula,
+logic, conditional, and repeater dependencies, and enforce automation
+`ai_locked` rules. Adding fields or changing form-global settings requires an
+explicit unbounded field grant; a finite list matching today's fields is not
+standing whole-form authority.
+
+The draft service only edits actual drafts. Never turn a live form into a
+draft to bypass approval. URL/redirect, access, publication, recipient, and
+other consequential variants need genuine immutable approval and their proper
+grants even when a preview can describe them. Secret-sensitive values belong
+in the appropriate trusted first-party handoff, not MCP payloads or facts.
+
+The policy requires `forms.drafts.write`, `forms.metadata.read`, and
+`operations.read` against the same actual target and all referenced fields.
+Upstream and downstream formula/logic dependencies are included, as are static
+rich-text mention references. Structural changes and all scalar settings need
+an explicit unbounded field selection; a list of every current field is not
+equivalent. Secret fields and edits to `ai_locked` fields are rejected.
+Active content/URI syntax, incoming or existing routing/set-value logic, and success CTA label changes
+upgrade to genuine immutable browser approval. A native plan strip is a
+rejection, not a successful partial edit.
+
+Settings use `FormSettingsCatalog::target` plus canonical
+`FormDefinitionOperations::prepare/replace`: the chat batch's null-skipping
+behavior must not turn an explicit MCP null clear into a no-op. Other changes
+use the native draft batch. Commit recomputes the full immutable proposal,
+applies the real native service, and verifies the actual resulting definition.
+Commit-time divergence rolls back the save and single approval consumption;
+the approval engine's outer locked transaction records the stale state.
+
+Native persistence must reject an Eloquent `saving` or `updating` veto.
+An in-memory changed definition and incremented revision are not proof of a
+database write. The shared persistence service must roll back provisional
+history and integration reconciliation instead of returning `updated`; the
+MCP transaction must not retain a successful receipt or consume approval.
+A genuine no-op does not invoke a save and keeps its revision and timestamps.
+
+`App\Service\Mcp\Authoring\DraftAuthoringModule` installs only these four
+real domain adapters, policies, and operation-specific approval previews.
+Its non-static `register(Illuminate\Contracts\Container\Container): array`
+returns `list<McpOperationTool>` and has no constructor dependencies.
+The caller must explicitly bind stable canonical `OperationAdapters`,
+`McpOperationPolicies`, `ApprovalPreviewContracts`, and
+`OperationSchemaRegistry` instances first. Missing, transient, mistyped, or
+rebound dependencies are rejected rather than replaced.
+
+The module constructs every candidate before registration and preflights the
+whole batch through the existing validators on shallow registry copies.
+Only then are those exact objects registered in the original registries.
+Duplicates, including a late conflict in any of the three registries, leave
+canonical registrations unchanged. It performs no database/domain/provider
+work, readiness probes, route/provider installation, flag changes, or shared
+operation-record registration. The test helper uses this same production
+module for its domain assembly. Installing it does **not** make native
+entitlement capability or authoring readiness available.
+
+The common application and queue-worker bootstrap invokes this registrar when
+`draft_authoring` is present in `FORMY_MCP_OPERATION_MODULES`. The default is an
+empty list, and new admission is independently off. The bootstrap retains the
+registered historical format when admission is paused; it does not change native
+capability generation or make the four producers ready.
+
+`DraftAuthoringTool` supplies the adapter, policy, fixed description, and exact
+complete saved/unchanged result schema. `ready` verifies concrete composition,
+native callbacks/privacy hooks, queue and operator-mail configuration, and the
+actual boot-bound native capability. `discoverable` checks live consent
+eligibility only. The runtime must require **both**; neither method authorizes
+a save. No SQL or provider request is used for readiness/discovery.
+
+The complete domain result contains
+`{kind:"result", operation, version:1, state:"saved"|"unchanged", data}`.
+Data is closed to target IDs, previous/recorded post-write revision, exact
+`"form-{id}-v{revision}"` ETag, `updated|no_op` status, the idempotency UUID,
+changed field/setting IDs, and empty `generated_ids`, `warnings`, and
+`cleanings`. This slice requires explicit IDs and does not invent generated
+references. The shared ledger owns the separate
+`{receipt, approval, result}` projected admission outcome and actual state;
+an awaiting approval is not a successful domain save.
+
+The four IDs share the planned `formy_apply_form_changes` tool family. Its
+runtime selector must be closed to the actually registered and discoverable
+operation IDs, then be removed before passing the otherwise exact validated
+native arguments to the ledger. It is not arbitrary action dispatch or an
+atomic cross-operation batch.
+
+## Retained metadata contract
+
+The result's revision and ETag describe the **recorded write**, not the latest
+form definition. A later ordinary edit does not turn a saved receipt into a
+new save, change a recorded no-op, or erase a removed field's recorded ID.
+Read the current definition and its revision before requesting another write.
+Return a detached copy of the sealed result; never rebuild historical metadata
+from the later definition.
+
+The reviewed durable read contract requires exact proposal/result operation,
+target, idempotency, previous revision, post-write increment or no-op, and ETag
+agreement. The current same-object/scope revision must be at least the recorded
+post-write revision, not equal to it. Current original-action, disclosure,
+original field selection, and `operations.read` authority still apply, along
+with the applicable native history, grant, and fixed-time witnesses. Relocated,
+trashed, or deleted targets need a separate explicit domain result policy.
+This historical-metadata rule does not relax export or other content witnesses.
+
+Read checks must not rerun preparation, mutation preconditions, quota
+consumption, or dispatch. A legitimate formula or logic replacement/clear can
+itself remove dependency edges or reduce the action's risk. The original
+authorization snapshot remains a verified set of requirements, not current
+permission; recomputing ordinary mutation authorization on the later form is
+not a substitute for checking those frozen requirements against live authority.
+
+The core verifies and restores the sealed original requirements, then ANDs
+them with current common authority **before** calling the explicit retained
+target and authorization hooks. The authoring policy binds those requirements
+to the frozen target and exact original field IDs, and checks the same live
+form, current update permission, whole-form consent where required, and the
+secrecy of still-live original fields. It does not rediscover an old mutation's
+dependency graph or expand the receipt to newly added downstream fields.
+The core repeats live checks after locks and after projection.
+
+The adapter validates the actual committed result against the frozen preview,
+exact changed-field/setting lists and saved/no-op state, and rejects a current
+revision below the recorded write. A structurally valid but incomplete,
+reordered, or contradictory result is not a substitute for the recorded result.
+Same-family token rotation can preserve a read, but cannot renew its fixed
+deadline or excuse narrower current grants.
+
+`operations.status` and receipt-only replay are separately authorized metadata
+paths. They do not call frozen content hooks and can remain readable after a
+native history change that denies result projection. A denied retained read
+does not undo the already committed form, history, or ordinary native safety
+processing.
+
+## Independent native safety processing
+
+Every changed preview includes the fixed
+`standard_automated_safety_processing` consequence; a no-op does not. Native
+form anti-abuse analysis and operator notification remain platform-owned
+security processing, not delegated MCP effects. They can inspect the current
+form after commit and continue after an MCP connection is revoked. Approval
+does not claim that the platform made no provider request or incurred no cost.
+Preview itself makes no provider request.
+
+The ID-only private jobs, notification anti-replay claim, finite budgets,
+uncertain-send recovery, retention, and coordinated queue rollout are described
+in [Native safety processing](/development/mcp-native-safety).
+
+## Qualification
+
+`tests/Unit/Service/Mcp/AuthoringPreviewTest.php` covers closed types,
+frozen-target/selection/preview binding, operation-family changes, truthful
+counts, fixed errors, absent/null/empty distinctions, compound field IDs,
+decimal bounds, the exact 64 KiB boundary and next byte, and Unicode budget
+consistency.
+
+`AuthoringSchemaConstructionTest` constructs the registry and all four
+authoring result/preview schemas without a bootstrapped Laravel application.
+Explicit-directory construction uses the supplied settings-operation metadata,
+not a second application-global registry or a copied settings catalog.
+
+`DraftLogicSchemasTest`, `DraftLogicCompilerTest`, and
+`DraftLogicContractExportTest` cover the optional closed logic grammar, exact
+and one-over budgets, scalar tokens, native comparator/option/type binding,
+editor metadata, and inert rendering. You can generate unchanged input/output/
+preview schemas with synthetic vectors and actual PHP outcomes:
+
+```bash
+cd api
+MCP_LOGIC_CONTRACT_ARTIFACT=/absolute/owned/path/logic-contract.json \
+  php -d memory_limit=-1 vendor/bin/pest \
+  tests/Unit/Service/Mcp/DraftLogicContractExportTest.php
+```
+
+The artifact separates common-keyword schema vectors from stronger PHP
+budgets/semantics and native-binding fixtures. PHP success is not independent
+JSON Schema parity; run the emitted schemas unchanged through the separately
+installed validator. No package restoration or validator substitution is part
+of this authoring component.
+
+`DraftOptionsSchemasTest` and `DraftOptionsContractExportTest` cover the
+shared add/update option bounds, exact identities, Unicode, closed shapes,
+and current/earlier-added select binding. Generate the unchanged raw schemas
+and synthetic vectors with observed PHP outcomes:
+
+```bash
+cd api
+MCP_OPTIONS_CONTRACT_ARTIFACT=/absolute/owned/path/options-contract.json \
+  php -d memory_limit=-1 vendor/bin/pest \
+  tests/Unit/Service/Mcp/DraftOptionsContractExportTest.php
+```
+
+The artifact separates JSON Schema keywords from stronger PHP option-ID and
+field-binding checks. It does not claim independently executed SDK/Ajv parity,
+live authorization, or native persistence from synthetic selections.
+`McpDraftOptionsTest` and `McpDraftOptionsAuthorityTest` exercise list
+replacement, same-batch additions, no-ops, immutable replay, preserved history
+and answers, canonical native refusal, original/incoming dependency grants,
+consequential approval, current role/consent/revocation, stale CAS, save vetoes,
+and mismatched persistence. Owned PostgreSQL adds cross-process option
+idempotency/approval races and all-three-era actual provider/SDK saves.
+
+The first-provider catalog test emits each complete enriched shared authoring
+descriptor when `MCP_LOGIC_DESCRIPTOR_DIRECTORY` names an owned directory.
+Despite that historical environment name, its descriptor contains every
+registered authoring branch, including the optional option update. It measures
+the actual paged `tools/list` responses in all three protocol eras at the
+unchanged 65,536-byte limit, without truncation or schema rewriting.
+
+`McpDraftLogicAssignmentTest` and `McpDraftLogicAuthorityTest` cover actual
+assignment/replacement/clear/no-op, the 50-target native batch, original and
+incoming dependency authority, ordinary display-hidden versus secret fields,
+atomic multi-target failures, option resolution, fresh before/after risk,
+native CAS, role/consent changes, retained results, save vetoes, and exact
+native-preview divergence. The owned PostgreSQL authoring fixture adds
+competing logic assignments and real browser-decision races.
+
+`McpDraftEntitlementDiscoveryTest` verifies all four operations and authority
+phases against real identifier mappings, immutable historical hints, rejected
+caller-supplied roots, and the absence of model callbacks, target locks,
+native writes, and effects. The PostgreSQL suite also keeps the real form
+locked in one process while independent identifier discovery completes in
+another. Discovery remains a non-authorizing hint, distinct from actual roots.
+
+`McpDraftAuthoringTest`, `McpDraftAuthoringSafetyTest`, and
+`McpDraftAuthoringExposureTest` exercise real shared-service saves, no-ops,
+archival, replay, null clears, formula/logic references, immutable browser
+approval, rollback, unsupported semantics, native queue prerequisites, and the
+explicit unavailable production-capability gate. `McpDraftAuthoringRetainedContractTest` also
+checks historical saved/no-op/removed-field metadata, actual post-mutation
+authorization changes, and that result reads perform no writes, native save
+events, queue dispatch, or provider requests. It checks original dependency
+secrecy after formula replacement, nonexpanding field scope, live token
+rotation, and subsequent authority reduction.
+`McpDraftAuthoringEntitlementTest` exercises all four actual v1 consumers,
+genuine witness capture, missing/mixed/changed witness rejection without
+retrofit, actor/target scope mismatch, owner/global ABA histories, metadata
+separation, fixed trial deadlines, and rollback when a save crosses a cutoff.
+`McpAuthoringNativeCallbackTest`
+uses committed transactions, the default Handler, actual queue workers and mail
+pipeline, and local/production branches; only external transports are synthetic.
+
+`NativeEntitlementBootTest`, `NativeEntitlementInstallationTest`, and
+`NativeEntitlementEpochTest` add the positive installation boundary on owned
+PostgreSQL. Configuration is supplied before the first ordinary provider boot,
+after migration and the real acknowledged maintenance command. Genuine HTTP
+OAuth authority reaches all four configured adapters through the Kernel and
+SDK in all three protocol eras. The tests assert actual form/history revisions,
+after-commit database queue dispatch, retained historical results, replay,
+admission pause, and current grant/plan/configuration loss. They preserve the
+existing stale-approval transition after an epoch change; status metadata does
+not grant access to old content. No true capability is injected, no independent
+registry is installed, and no provider is manually booted a second time.
+
+Run the isolated PostgreSQL suite with
+`php scripts/test-mcp-oauth-postgres.php --backend=local --suite=authoring`.
+It verifies PDO/database identity and independent processes before checking
+duplicate/conflicting keys, revision races, native-writer contention, single
+approval consumption, revocation ordering, historical result reads after a
+serialized native edit, content denial after revocation without undoing an
+earlier save, and notification uniqueness/claims. It also exercises every
+draft consumer on PostgreSQL and pauses inside the actual production result
+projection during new admission, idempotent replay, and retained reads.
+Independent real owner and global-policy writers must demonstrably block on
+PostgreSQL locks until the projection transaction ends. A native owner writer
+that wins before browser approval instead makes the frozen proposal stale,
+without a save or approval consumption.
+The queue-telemetry proof is the separate actual-worker suite, not a fake
+event dispatcher in a database race.
+
+Native form audit attribution uses the qualified scoped actor boundary without
+changing the dedicated MCP principal or impersonating a JWT guard. The actual
+OAuth/default-Handler native-save regression records the real actor after
+commit, and ordinary subsequent requests retain their own identity.
+
+Production activation still requires the coordinated native writer drain,
+epoch/configuration cutover, and queue/worker/privacy rollout. Integrated
+browser and external-client qualification remain separate from this
+Kernel/SDK proof. Submission quota, storage/provider producers, wider lifecycle
+and unimplemented authoring variants retain their own gates; they are not
+implied by the first three native profiles. This bounded qualification is not
+a claim that the full MCP product or every canonical variant is ready.

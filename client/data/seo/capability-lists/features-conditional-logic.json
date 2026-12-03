@@ -1,0 +1,15 @@
+{
+  "route": "/features/conditional-logic",
+  "capability": "conditional-logic",
+  "templates": [
+    "building-committee-receipt-template",
+    "business-event-registration-form-template",
+    "childcare-registration-form-template",
+    "employee-equipment-handover-form-template",
+    "firearms-health-declaration-form-template",
+    "form-6101",
+    "patient-satisfaction-survey-template",
+    "personal-data-deletion-request-form-template",
+    "vendor-registration-form-template"
+  ]
+}
