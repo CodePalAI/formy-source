@@ -1,0 +1,33 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/features/pdf-export",
+    "cover": false,
+    "entry": {
+      "kicker": "ייצוא ל-PDF",
+      "headline": "כל הגשה הופכת ל-PDF מסודר, מוכן לשליחה",
+      "visual": {
+        "shot": "/img/product/feature-pdf-export-he.jpg",
+        "alt": "תצוגת PDF של טופס הרשמה לסדנת אפייה לילדים, עם מזהה ושדות למילוי",
+        "crop": [
+          330,
+          0,
+          860,
+          500
+        ]
+      }
+    },
+    "names": []
+  },
+  "drawn": {
+    "kicker": "ייצוא ל-PDF",
+    "headline": "כל הגשה הופכת ל-PDF מסודר, מוכן לשליחה"
+  },
+  "lines": {
+    "headline": [
+      "כל הגשה הופכת",
+      "ל-PDF מסודר,",
+      "מוכן לשליחה"
+    ]
+  }
+}

@@ -1,0 +1,375 @@
+---
+title: "Form definition revisions"
+description: "Mandatory write preconditions, shared persistence, deterministic draft changes, and the deployment contract."
+---
+
+Form-definition writes use a persistent, monotonically increasing `definition_revision`.
+New forms and existing forms backfilled by the migration start at `1`.
+An authorized owner response includes that integer and a strong definition token,
+for example `"form-42-v7"`, in `etag`. Relevant single-form responses also send
+the token in the `ETag` header. Unsaved previews and public responses do not
+acquire an owner revision.
+
+Historical pre-revision data migrations use migration-local SQL, not the current
+revision-aware Form model. They retain their original live/trashed scope and
+timestamp behavior. The description migration preserves nested JSON objects and
+lists, rejects malformed/non-list JSON without including stored values in the
+error, and does not turn legacy nulls into an empty definition. Its forward
+operation cannot prepend to null; rollback leaves known nulls unchanged.
+
+<Warning>
+This is a breaking write contract, not an opt-in MCP check. Deploy the matching
+API, browser, background workers, and integration clients together. There is no
+versionless production fallback. This does not enable an MCP endpoint or change
+API-key eligibility, plan entitlements, or licensing.
+</Warning>
+
+## External write contract
+
+Read the definition you intend to change. Submit its `expected_revision` in the
+request body or its exact `etag` as `If-Match`. If you send both, they must agree.
+Keep the precondition with that reviewed payload; do not fetch a newer revision
+just before resubmitting an old payload.
+
+```http
+PUT /open/forms/42
+If-Match: "form-42-v7"
+Content-Type: application/json
+```
+
+The body is still the complete editable definition, including all fields and the
+existing repeater contract marker when applicable. Revision metadata is
+server-owned. A create/import needs no existing revision and returns the newly
+persisted form's initial revision.
+
+| HTTP status | Stable code | Meaning |
+| --- | --- | --- |
+| 428 | `form_revision_required` | No precondition was supplied, or a selected form has none. |
+| 422 | `form_revision_invalid` | Null, malformed, out-of-range, wrong-form, weak, wildcard, multiple, or disagreeing preconditions. |
+| 412 | `form_revision_conflict` | Another definition write committed after the reviewed revision. |
+| 409 | `form_revision_exhausted` | Incrementing would exceed `9007199254740991`. |
+
+Only a positive integer or its decimal string representation is valid.
+`If-Match` accepts exactly one quoted `"form-{id}-v{revision}"` token, with no
+wildcard or weak-tag semantics. Authorization precedes parsing/disclosure and is
+checked again under the mutation lock. An authorized conflict may include the
+current revision and ETag for diagnosis; **it is not a new editing base**.
+
+After success, use the returned canonical `form`, revision, ETag, cleanings, and
+plan warnings. Replacement returns `status: "updated"` or `"no_op"`.
+A canonical no-op does not increment the revision, create history, update
+timestamps, or emit a form-save event. Existing plan-strip warning bookkeeping
+can still be recorded without changing the definition.
+
+A replacement can commit while its response is lost. Resending the identical
+request (same payload, same precondition) is then safe. Under the lock, a stale
+replacement whose payload, normalized against the current definition, would
+change nothing (not even a server-owned stamp) is answered as that canonical
+no-op at the current revision. Anything else at a stale revision stays a `412`,
+including a payload that no longer validates against the newer definition. A
+precondition ahead of the current revision is never treated as a resend. The
+editor relies on this. After a save with no answer (no response, its deadline,
+or a 5xx), it resends that exact request before its next save, so its own
+landed write is not reported as a conflict. `ai_form_completion_ids` the form
+already claimed are accepted again on such a resend.
+
+These ETags identify the definition, not changing counters or a byte-for-byte
+cache representation of the entire response. Do not use them to cache
+operational statistics.
+
+## One revision boundary
+
+The definition includes fields and their schema/settings, title, tags,
+visibility, ownership/workspace, slug, privacy activation, deletion/restoration,
+signing-step configuration, and PDF template layout. A related configuration
+change increments the parent revision once in the same transaction.
+
+Pinning, folder organization, view/submission counters, auto-increment sequences
+and their collision guard (`auto_increment_state`),
+last-view and no-response observations, submission status, delivery status,
+publication-observation timestamps, and warning acknowledgment are not definition
+changes. They do not create needless editing conflicts.
+
+Managed email-copy operations check the reviewed form revision because they
+reference its fields. An actual change to the parent PDF configuration increments
+that revision. Email-only delivery changes are not a new integration revision
+system. Make, webhooks, and other delivery behavior are unchanged.
+Integration creation/restoration holds and rechecks a live parent, including
+normal and quiet model persistence. This prevents attachment after concurrent
+trash without treating every integration setting/status as a definition edit.
+Native integration-created handlers run after the outer transaction commits.
+Journey collection likewise holds bounded live parent leases without advancing
+definition revisions. It acquires actual/stored-owner User roots before shared
+Workspace/Form roots and Context, with fresh proof checks after waits and
+callback-free bounded replanning for moved parents. Visitor identity and
+collection payloads are unchanged.
+
+| Writer | Shared behavior |
+| --- | --- |
+| Browser autosave and REST replacement | Full validation, canonicalization, plan policy, revision check, and history snapshot. |
+| Create, import, and duplicate | Authorized creation with a new identity and revision 1; duplicate also checks the reviewed source revision. |
+| Rename, visibility, link regeneration, workspace move | Reviewed revision checked under the same definition lock. Destination workspaces are locked in ascending ID order. |
+| Dashboard and bulk unpublish | Shared `FormLifecycleOperations::unpublish`: update Gate, live target, visibility-only revision change, and preserved first-publication/history/children. Already-draft is an explicit no-op; native bulk keeps per-item failures. |
+| Version restore | Checks the current target revision; retains identity, location, publication evidence, archives, and current entitlements. Historical revision metadata can be null. |
+| Dashboard bulk, replace/notice jobs, bulk undo, trash operations | Frozen per-form revision maps; explicit item failures instead of overwrite/retry. |
+| Signing configuration and bulk-send recipient step | Parent and child changes are atomic; existing step identities are retained. Configuration reads hold the same parent lock. |
+| Running numbers (`PUT /open/forms/{form}/auto-number`) | Reviewed revision checked under the definition lock. Changes only the `auto_increment_prefix` / `auto_increment_min_digits` keys of the named fields (one revision increment, with a history snapshot, only when one of them changes) and the operational counter in the same transaction, so a response is numbered entirely before or entirely after it. Never saves the editor's other pending edits. |
+| PDF template create/update/delete | Parent revision covers child layout changes. Request `with_revision=true` for the revision-bearing configuration read. |
+| Managed email-copy and related email integration deletion | Reviewed parent revision and canonical PDF settings are returned. |
+| Billing branding, blocking/unblocking, and administrative writers | Explicit server-owned intent under locks, or a reviewed precondition for external changes. |
+| Workspace deletion | Locks the workspace before cascading through form and submission cleanup. |
+
+Bulk definition requests include an `expected_revisions` object:
+
+```json
+{ "expected_revisions": { "42": 7, "99": 3 } }
+```
+
+The map contains at most 10,000 positive form IDs and revisions. An `"all"`
+selection means this frozen, authorized set, not forms created after review.
+Clients must collect every intended page before confirming the selection.
+Unavailable or foreign targets retain the route's existing safe skip behavior.
+Jobs never silently refresh a stale base. Bulk undo additionally requires the
+form to remain at the batch snapshot's revision plus one; supplying a newer
+revision cannot authorize overwriting intervening edits.
+
+## Transactions and application services
+
+`FormDefinitionOperations` is the authorized application boundary, not a
+controller wrapper or a fake HTTP request. Its `create`, `replace`,
+`restoreVersion`, `restoreBatch`, `read`, `withLiveForm`, and `locked` methods accept a real
+`User` and real scoped models. Policies are checked before and inside the
+transaction, with the actor reloaded by `UserAuthorizationLock`.
+
+`FormLifecycleOperations::trash` and `unpublish` reuse that lock and real native
+lifecycle behavior. Unpublish is the existing narrow draft operation, not a
+plan-free substitute for full replacement, publishing or restoring a form.
+It accepts an explicit expected revision even for a no-op. Its MCP consumer
+adds genuine fresh approval and an atomic frozen selection; the browser bulk
+route retains its original partial-success contract.
+
+The lock order is:
+
+1. Canonical User: PostgreSQL `FOR NO KEY UPDATE`; supported other drivers use
+   `FOR UPDATE`. An outer MCP connection/grant lock follows this actor lock.
+2. Workspace rows in ascending ID order.
+3. Form, then related configuration/history rows.
+
+The expected revision is compared **after** locking the form, in the same
+transaction that validates and persists the definition and related changes.
+There is no read-then-save gap. The User lock is deliberately not strengthened:
+ordinary history/audit foreign-key references must remain compatible with it.
+Configuration spam-check listeners run after the outer commit, including with a
+synchronous queue; rolled-back work cannot dispatch those checks.
+
+Shared creation, replacement, draft application and restoration require the
+native save to succeed before returning canonical values. A `saving`, `creating`
+or `updating` observer that cancels persistence causes an explicit failure and
+rolls back the entire operation, including provisional history and
+managed-integration reconciliation.
+Creation additionally requires a persisted new-model identity before refreshing
+and returning the saved Form. A failed create cannot return `status: "created"`
+with a null ID and a merely assigned in-memory revision. Temporary template
+attribution context is cleared even when native persistence fails.
+Bulk undo does not consume its source snapshot. An in-memory revision increment
+is not evidence of a persisted write or permission to record a successful
+approval receipt. Canonical no-ops still bypass native saving callbacks.
+
+The Form model also fences normal, quiet, delete, and restore writes against
+the original loaded revision. Its builder rejects unfenced definition updates,
+JSON-path updates, increments, upserts, and bulk deletion. This is a persistence
+invariant, **not** authorization: external callers must use the authorized
+application boundary. Narrow internal operations may compute their own intent
+from locked current state; they must never accept an arbitrary replacement
+payload through that path.
+
+### Native creation preparation
+
+`FormDefinitionOperations::previewCreate(User, Workspace, array): array` checks
+workspace ownership and the native create policy, then returns `data`,
+`cleanings`, `warnings`, `plan_limit_warning` and `email_verification_warning`.
+It shares the existing creator's defaults, normalizer, validator and cleaner.
+It does not save a Form, reserve a Form ID, assign a definition revision or ETag,
+dispatch model events, remember strip warnings or make provider requests.
+
+`create()` invokes this same preparation after locking and reloading the actor
+and workspace. A prepared candidate is not permission to save later: native
+authorization, verification and capacity are evaluated again under those locks.
+Preparation is a read-time candidate, not a retained entitlement witness or
+an immutable approval. Save-time model initialization, such as the PDF signature
+certificate default, still runs only during real creation.
+
+The native shared defaults remain unchanged: Hebrew language, classic
+presentation, the default theme, centered width, medium inputs, small borders,
+automatic dark mode, `#3B82F6`, uppercase labels, visible branding and an opaque
+background. Callers may supply the same native validated overrides as before.
+These service defaults are not a copy of the browser's `initForm()` preferences.
+An empty field list remains valid for a draft. Explicit drafts do not consume
+active/public-form capacity or require publishing verification; public requests
+retain their existing validation, downgrade and warning behavior.
+
+This shared correctness boundary does not register `forms.create` or make
+creation callbacks inert. MCP initialization still needs a reviewed
+new-row/root-to-result transition, server-owned optional-effect context,
+stable creation idempotency and closed retained projections. The
+[MCP lifecycle matrix](/development/mcp-form-lifecycle) continues to mark
+creation unimplemented.
+
+## Deterministic draft changes
+
+`FormDraftChangeService::preview(User, Form, int, array)` and `apply(...)` accept
+an exact base revision and a whole batch:
+
+```json
+{
+  "title": "Invoice",
+  "operations": [
+    { "action": "add", "client_id": "price", "block": { "type": "number", "name": "Price" } },
+    { "action": "add", "client_id": "total", "block": { "type": "computed", "name": "Total", "formula": "{quantity} * {$price}" } },
+    { "action": "move", "id": "$price", "before_id": "quantity" }
+  ]
+}
+```
+
+The operation vocabulary is `add`, `update`, `delete`, `move`, `duplicate`, and
+`clear_logic`, with at most 100 field operations and 100 settings operations.
+`parent_id` addresses a repeater's child scope. Adds/duplicates supply an explicit
+new `block.id` or a `client_id` alias. `before_id: null` appends; `after_id: null`
+prepends. A move requires an explicit anchor. Updates merge object properties;
+an explicitly supplied list replaces that list, so retain existing option and
+child identities.
+
+Generated IDs use the form ID, exact revision, canonical batch, and alias/path;
+preview and apply therefore agree. `generated_ids` returns aliases and generated
+nested paths. Deleted or archived IDs cannot be recycled as newly added fields.
+Reservations include the original stored repeater archive, even if an earlier
+operation patches the parent's archive or removes another child in the batch.
+The existing validators, settings catalog, formula evaluator, repeater archive
+rules, and canonical MCP registry classify and validate the whole candidate.
+Unsupported formulas are rejected, not delegated to an LLM or silently invented.
+
+Only a current, nondeleted draft is eligible. Public/closed/deleted targets fail
+with `409 form_live_changes_require_approval`; the service cannot publish,
+switch a live form to draft to bypass approval, or execute notification
+operations. Existing browser-confirmed consequential flows remain separate.
+
+Preview returns `would_update` or `no_op`, canonical candidate values, warnings,
+cleanings, generated IDs, and the unchanged base revision. It does not call the
+chat turn executor or a provider, persist integrations or caches, dispatch events
+or jobs, update counters, or write history. Managed-email/PDF reconciliation is
+projected without applying its side effects. Apply commits the complete
+validated result once, or rolls everything back.
+
+The caller still owns automation-specific field grants, `ai_locked` policy,
+approval, durable idempotency, and safe output projection. The existing browser
+chat keeps its lock policy. A raw Form or FormResource is **not** an MCP-safe
+response. No tool registration or operation-approval engine is supplied by these
+services.
+
+## Browser editing and confirmations
+
+The editor accepts a save only after validating the returned form identity,
+positive safe-integer revision, matching strong ETag, and canonical fields.
+Creation promotes the returned identity and revision before the next save,
+including the guest-to-owner flow. Edits made while that request is pending stay
+in the local draft; server canonicalization is adopted where the author has not
+made a newer local edit. Undo/redo never rolls revision metadata backward.
+
+Related editors use a coherent configuration read and keep its revision with
+the reviewed input. Signing, PDF layouts, managed email-copy settings, and
+history restoration cannot promote a delayed result over a different form or a
+newer parent revision. PDF editing fetches a fresh configuration when opened,
+without overwriting the layout on background refetch. Confirmation dialogs bind
+their action to the reviewed form, revision, and destination; a workspace,
+field, or dialog change cannot retarget an already-pending action.
+
+A conflict stops resubmission rather than silently refreshing the precondition.
+A successful HTTP response with missing, mismatched, or retrograde canonical
+save metadata is also an **unconfirmed save**, not success or permission to
+create again. The editor preserves local edits and offers reviewing the saved
+form separately. Definition-writing requests disable transport retries.
+
+## Deployment and recovery
+
+Before releasing enforcement, qualify the matching browser and all callers
+against the API contract. Drain or cancel old serialized definition bulk jobs
+that lack revision maps; do not deploy old workers beside new ones. Run the
+revision migration before admitting writes, then deploy the coordinated API,
+workers, and browser. Keep this as a release gate, not a permanent compatibility
+flag.
+
+Old browser tabs receive an explicit precondition/conflict error. Preserve or
+copy their local edits before reloading. A current editor stops automatic and
+manual resubmission on conflict, keeps its local draft, and offers opening the
+latest saved form in another tab. Compare and intentionally reapply edits to
+that new base; never adopt a conflict response's revision and retry the old
+payload.
+
+The PostgreSQL integration suite uses independent connections and verifies
+actual overlapping lock waits for REST, browser-style, quiet-model, signing,
+and actor-prefixed draft writers. SQLite tests cover validation and sequential
+contract cases but are not evidence of PostgreSQL race safety. See
+`api/tests/Integration/FormRevisionPostgresTest.php` and its disposable-database
+guard before running it.
+
+### Running the isolated PostgreSQL suites
+
+The shared guarded runner provisions its own database, runs the five fixed
+revision, trash, integration, Journey-parent and unpublish suites sequentially
+through Pest, and stops/removes only that owned runtime. From the repository
+root with PHP 8.3 and the cached test image:
+
+```bash
+php -d memory_limit=-1 scripts/test-mcp-oauth-postgres.php --suite=form-revisions
+```
+
+Use `--backend=local` with native PostgreSQL 16 `postgres` and `initdb` binaries
+on PATH when a dedicated Docker runtime is unavailable. This selector creates
+a fresh `formy_revision_*_test` database and supplies the explicit native-test
+opt-in and credentials. It accepts no arbitrary test-file path. CI uses the
+same guarded selector; no shared application database is targeted.
+
+For a manually provisioned owned runtime:
+
+Provision a disposable PostgreSQL database and credentials owned by this
+checkout or CI job. Its name must match `formy_revision_*_test`. Do not reuse a
+shared development, application, staging or production database.
+
+<Warning>
+These suites run `migrate:fresh` for every case and destroy all tables in the
+selected database. They pin the host to `127.0.0.1`, clear any connection URL and
+verify `current_database()` before migration. Those guards do not replace
+provisioning and verifying an isolated database. Do not run the suites in
+parallel against the same database.
+</Warning>
+
+With the isolated port/user/password exported for this job and PHP 8.3 on PATH:
+
+```bash
+cd api
+FORMY_REVISION_PG_TEST=1 \
+FORMY_REVISION_PG_DATABASE=formy_revision_ci_test \
+FORMY_REVISION_PG_PORT="$OWNED_PG_PORT" \
+FORMY_REVISION_PG_USER="$OWNED_PG_USER" \
+FORMY_REVISION_PG_PASSWORD="$OWNED_PG_PASSWORD" \
+php -d memory_limit=-1 vendor/bin/pest \
+  tests/Integration/FormRevisionPostgresTest.php \
+  tests/Integration/McpFormTrashPostgresTest.php \
+  tests/Integration/FormIntegrationParentPostgresTest.php \
+  tests/Integration/JourneyParentPostgresTest.php \
+  tests/Integration/McpFormUnpublishPostgresTest.php --compact
+```
+
+The PHP runtime needs `pdo_pgsql` and `pcntl`. The MCP suite uses actual OAuth,
+fresh approval and native form writes, and separately exercises an integration
+appearing during a native deletion cascade. Its remaining lifecycle release
+gates are documented in
+[MCP form lifecycle implementation](/development/mcp-form-lifecycle); the
+definition-revision prerequisite alone does not enable those adapters.
+The integration-parent suite exercises actual create/restore writers in both
+orders and after final checks, not just sequential revision comparisons.
+The journey-parent suite covers real collector admission before INSERT, native
+deletion and move races, changed Context ownership, finite replanning and
+privacy-closure priority.
+The unpublish suite covers real REST, dashboard, partial bulk and shared-service
+writers against approval, plus native role and deletion races, in both orders.

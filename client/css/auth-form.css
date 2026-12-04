@@ -1,0 +1,174 @@
+/*
+ * Field chrome for the sign-in surfaces (RegisterForm, LoginForm, the quick
+ * modal, AuthPhoneField). Imported by those components only, and scoped to
+ * `.auth-form`, so public forms keep the respondent theme TextInput gives them.
+ */
+
+.auth-form .input-label {
+  font-size: var(--text-base);
+  font-weight: 500;
+  line-height: 1.375rem;
+  color: var(--color-ink-800);
+}
+
+/* One focus halo for every field, drawn as an outline so it survives the
+   ring utilities TextInput applies, and tinted red on an invalid field. */
+.auth-form input:not([type="checkbox"]):not([type="radio"]) {
+  outline: 3px solid transparent;
+  outline-offset: 0;
+}
+
+.auth-form input:not([type="checkbox"]):not([type="radio"]):focus,
+.auth-form input:not([type="checkbox"]):not([type="radio"]):focus-visible {
+  outline-color: color-mix(in srgb, var(--color-brand-500) 24%, transparent);
+  box-shadow: none;
+}
+
+/* The base selector plus the attribute, so it outranks the blue halo above. */
+.auth-form input:not([type="checkbox"]):not([type="radio"])[aria-invalid="true"]:focus,
+.auth-form input:not([type="checkbox"]):not([type="radio"])[aria-invalid="true"]:focus-visible {
+  outline-color: color-mix(in srgb, var(--color-red-600) 24%, transparent);
+}
+
+/* Every field on these screens is required unless it says otherwise, so the
+   asterisk dot would decorate all of them and inform nobody. */
+.auth-form .required-dot {
+  display: none;
+}
+
+.auth-form .has-error {
+  margin-top: 0.125rem;
+  font-size: var(--text-sm);
+  line-height: 1.25rem;
+  color: var(--color-red-700);
+}
+
+.auth-form .has-error p {
+  margin: 0;
+}
+
+.auth-form .auth-field-note {
+  margin-top: 0.125rem;
+  font-size: var(--text-sm);
+  line-height: 1.25rem;
+  color: var(--color-ink-600);
+}
+
+.auth-form .auth-field-optional {
+  font-weight: 400;
+  color: var(--color-ink-500);
+}
+
+/* Shared actions and messages. */
+.auth-form .auth-typo-fix {
+  display: inline;
+  margin-inline: 0.125rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-brand-700);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.auth-form .auth-typo-fix:hover {
+  color: var(--color-brand-800);
+}
+
+.auth-form .auth-general-error {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  padding: 0.625rem 0.75rem;
+  border: 1px solid var(--color-red-200);
+  border-radius: 0.75rem;
+  background-color: var(--color-red-50);
+  color: var(--color-red-700);
+  font-size: var(--text-sm);
+  line-height: 1.25rem;
+}
+
+.auth-form .auth-submit {
+  margin-top: 1.25rem;
+  min-height: 3rem;
+  border-radius: 0.75rem;
+  font-size: var(--text-base);
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.18) inset, 0 10px 22px -14px rgb(30 79 208 / 0.75);
+  transition: background-color 160ms ease, box-shadow 200ms ease, transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.auth-form .auth-submit:active:not(:disabled) {
+  transform: translateY(1px) scale(0.995);
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.18) inset;
+}
+
+.auth-form .auth-submit.is-success {
+  background-color: var(--color-green-700);
+  opacity: 1;
+}
+
+.auth-form .auth-submit:focus-visible {
+  outline: 2px solid var(--color-brand-600);
+  outline-offset: 2px;
+}
+
+.auth-form .auth-consent {
+  margin-top: 0.875rem;
+  text-align: center;
+  font-size: var(--text-sm);
+  line-height: 1.375rem;
+  color: var(--color-ink-600);
+  text-wrap: balance;
+}
+
+/* A link phrase never breaks across lines ("תנאי" / "השימוש"). */
+.auth-form .auth-consent a {
+  white-space: nowrap;
+  color: var(--color-ink-800);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: var(--color-ink-300);
+  text-underline-offset: 3px;
+  transition: color 120ms ease, text-decoration-color 120ms ease;
+}
+
+.auth-form .auth-consent a:hover {
+  color: var(--color-brand-700);
+  text-decoration-color: currentColor;
+}
+
+.auth-form.is-compact .auth-submit {
+  margin-top: 1rem;
+  min-height: 2.75rem;
+}
+
+/* Short phones (an SE, or any phone with the cookie sheet up): 44px fields
+   and a tighter rhythm keep the consent line above the sheet's top edge. */
+@media (max-width: 639px) and (max-height: 720px) {
+  .auth-form input:not([type="checkbox"]):not([type="radio"]) {
+    min-height: 2.75rem;
+  }
+
+  .auth-form .auth-submit {
+    margin-top: 1rem;
+    min-height: 2.75rem;
+  }
+
+  .auth-form .auth-consent {
+    margin-top: 0.625rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auth-form .auth-submit {
+    transition: none;
+  }
+
+  .auth-form .auth-submit:active:not(:disabled) {
+    transform: none;
+  }
+}

@@ -1,0 +1,210 @@
+---
+title: "Evaluate Monday lead and service intake"
+description: "Understand Formy's outgoing webhook, mapping requirements and delivery limits before connecting a Monday board."
+---
+
+This guide was reviewed against Formy source and public provider documentation
+on **September 5, 2026**. It is a readiness checklist, not a provider-tested
+recipe or an installable Monday template.
+
+<Warning>
+Formy does not have a native Monday connector. An outgoing Webhook or Make
+integration sends form data to a receiving service. A successful HTTP response
+from that receiver does not establish that a correct item exists in Monday.
+</Warning>
+
+## Customer-facing guide and Make blueprint
+
+The public, Hebrew setup guide is
+`/integrations/how-to-connect-your-form-with-monday`
+(`client/components/pages/integrations/MondayIntegrationBody.vue`). It ships a
+Make blueprint at `/files/formy-to-monday.blueprint.json`: a Custom webhook
+module and monday.com "Create an Item" (app version 2, `monday:createItem2V2`),
+with the item named from the form title and submission ID. The importer creates
+their own webhook and monday.com connection and maps their own columns.
+
+The guide shipped unlisted on October 15, 2026 and was listed on October 16,
+2026 at the owner's request: it is indexable, has a card on `/integrations`, a
+sitemap entry, and links from the Make, Webhook, send-for-signature, CRM,
+Zapier/Make and this evaluation page. The owner-run import and synthetic
+submission that would confirm the item and its PDF link in a real Make and
+monday.com account have not run yet, so the guide carries no "tested on" line.
+Its promises are pinned by
+`client/test/unit/monday-make-blueprint.test.ts`,
+`client/test/nuxt/monday-integration-guide.spec.ts` and
+`api/tests/Feature/Integrations/MondayMakeBlueprintPayloadTest.php`.
+
+### What reaches Sentry on this route
+
+Formy's side of the route reports to Sentry, each failure as its own issue:
+
+- A delivery to the Make webhook that fails gets one issue per platform and
+  failure kind, such as `http_410` for a webhook Make has deleted, or
+  `connection`. The event carries the webhook's host, the status and a short
+  excerpt of Make's reply, never the webhook URL or the answers.
+  (`App\Service\Observability\AutomationDeliveryReporter`, called from
+  `ExternalAutomationIntegration::reportFailure()`.)
+- A PDF link that could not be attached to the payload reports as the
+  fail-open operation `pdf.webhook_attachment`. The response is still
+  delivered, without `pdf_url`.
+- A response delivered without its PDF because the render was not ready in
+  time reports as `pdf.delivered_without_artifact`.
+- A PDF render that throws is retried by the queue and reported like any other
+  failed job.
+
+What happens inside Make or monday.com, such as a module error, a missing
+column or an expired monday.com token, never reaches Formy. Make records it in
+the scenario's history and, by default, emails the scenario owner.
+
+## Choose the simplest suitable workflow
+
+For ordinary intake into an existing Monday board, first evaluate
+[monday WorkForms](https://support.monday.com/hc/en-us/articles/360000358700-Get-started-with-WorkForms).
+Monday documents native board-item creation from public form submissions.
+An external form service is not required for that job.
+
+If you need an external form builder, Fillout documents
+[Monday mappings and conditions](https://www.fillout.com/help/monday) and
+[Hebrew-inclusive RTL](https://www.fillout.com/help/right-to-left-forms).
+Its separate [update-item workflow](https://www.fillout.com/help/monday-update)
+has its own limits, including attachments syncing on creation but not updates.
+These are vendor-documented capabilities, not authenticated account tests.
+
+Consider Formy when its form workflow suits your team and you can own the
+intermediary setup, monitoring and reconciliation. Ordinary unsigned inquiries
+do not need a signature.
+
+## Understand the Formy boundary
+
+Formy's Webhook and Make integrations are available on Free. Forms and ordinary
+unsigned responses without an onward signing flow are unlimited; basic response
+viewing does not require a paid tier. File-upload fields require Lite or above. Third-party accounts,
+credits, storage and permissions are separate requirements, not part of a
+guaranteed combined price.
+
+The receiving service generates the webhook URL. You paste that URL into Formy,
+not the other way around. Do not point Formy's generic webhook directly at the
+Monday GraphQL endpoint: its payload is form data, not a GraphQL operation.
+
+The outgoing payload includes:
+
+| Key | Meaning |
+| --- | --- |
+| `form_id`, `form_title`, `form_slug` | Source form identity. |
+| `data[field-id].value` | Formatted field value. Map stable field IDs, not translated labels. |
+| `data[field-id].name`, `.type` | Field label and Formy field type, not a Monday column definition. |
+| `submission_id` | Submission identity when present; require it for a replay-safe design. |
+| `attribution` | Optional metadata beside answers. Absence is not a known marketing source. |
+| `pdf_url`, `pdf_base64` | Conditional PDF artifacts, not guaranteed fields or completed-signature evidence. |
+
+The Make handler omits the deprecated `submission` and `message` keys.
+Generic Webhook retains those legacy keys. Conditional integration logic may
+skip delivery. Hidden fields can be included in the outgoing payload, so do
+not treat visual hiding as an access control.
+
+Formy records integration success, error or skipped outcomes. Sender-side
+exceptions produce error records and can trigger an owner email. This is not
+a durable Monday delivery ledger or a provider-aware replay facility. A
+receiver can acknowledge its queue while a later Monday operation fails.
+
+## Establish mapping and permissions before a pilot
+
+Use a dedicated, owner-approved test board containing only synthetic data.
+Record the destination board and group IDs, each column's ID and type, and
+its settings. A column title alone is not a stable mapping.
+
+| Intake value | Candidate destination | What you must establish |
+| --- | --- | --- |
+| Required request subject | Item name | A nonempty, valid name and the intended board/group. |
+| Customer name or details | Text or long text | Actual formatted input and the chosen writable column type. |
+| Email | Email | Address plus display text; this is not automatic deduplication. |
+| Phone | Phone or text | Explicit normalization; Phone uses `phone` and `countryShortName`. Do not silently assume every number is Israeli. |
+| Request type or initial status | Status | A permitted label/index from this column's settings. Reject unknown values rather than silently changing the board. |
+| Assigned teammate | People | An authorized existing person/team ID and kind, not the respondent's name or email. |
+| Request identity | Text plus intermediary delivery state | Form, submission and destination identity; separate replay handling from repeat customers. |
+| Attribution | Text | Only metadata actually present; no inferred source or ROI. |
+
+Exclude calculated/read-only columns from the initial pilot. Monday documents
+that a calculated parent Status rollup can return a success response without
+changing its value. Read back the item and expected values, not just its ID.
+
+[Personal Monday tokens](https://developer.monday.com/api-reference/docs/authentication)
+inherit the user's UI permissions and are not inherently restricted to one board.
+App tokens also have OAuth scopes. Restrict the connecting user's access and
+review scopes, board permissions and token revocation with the account owner.
+Never put tokens, signed file URLs or real answers in public forms or screenshots.
+
+For a direct API implementation, review and pin a supported
+[API version](https://developer.monday.com/api-reference/docs/api-versioning).
+The current version at review was `2026-07`. This does not establish which
+version a particular intermediary module uses.
+[Make's documentation](https://apps.make.com/monday) says Monday module version
+1 is legacy; evaluate version 2. Its module list is not proof that a specific
+Formy scenario has been tested.
+
+## Define failure handling before enabling delivery
+
+| Observation | Required response |
+| --- | --- |
+| Formy reports HTTP acceptance | Inspect the intermediary run and read back the correct Monday board/group and column values. Do not mark the inquiry delivered solely from this event. |
+| HTTP 200 with `errors`, partial data, or unchanged values | Inspect Monday's application result. Hold the inquiry for correction/reconciliation; do not convert it to a green business outcome. |
+| Invalid token, inaccessible board, deleted column or invalid status | Correct configuration and permissions before deciding whether any replay is safe. |
+| Rate limit | Respect `Retry-After` / `retry_in_seconds`, bound retry attempts and retain unresolved work for an operator. |
+| Timeout or 5xx after a write may have started | Treat the outcome as unknown. Reconcile the request identity against the destination before creating another item. |
+| Repeated delivery | Identify the same source request, not merely the same email address. |
+| Two distinct inquiries from one email | Preserve both intended inquiries unless an explicit business rule says otherwise. |
+| Item created but file upload failed | Treat file delivery as a separate unresolved step; do not blindly recreate the item. |
+
+Monday has separate complexity, daily, minute, concurrency and other
+[rate limits](https://developer.monday.com/api-reference/docs/rate-limits).
+Read its [error format](https://developer.monday.com/api-reference/docs/error-handling);
+HTTP status alone is insufficient.
+
+Monday documents an
+[`Idempotency-Key` cache](https://developer.monday.com/api-reference/docs/idempotency)
+for mutation POST requests. It expires after 30 minutes and has response-size
+and per-user/app budget limits. Do not assume a selected Make module forwards
+that header. Neither this cache nor search-before-create by email proves
+exactly-once delivery. Concurrent searches can both find no item.
+
+In Make, [incomplete executions](https://help.make.com/incomplete-executions)
+are disabled by default and have storage limits.
+[Automatic backoff](https://help.make.com/exponential-backoff) depends on the
+error type and scenario settings. Configure an owner, unresolved-work review
+and notification policy rather than promising that every inquiry will
+eventually arrive automatically.
+
+## Treat files and signed documents separately
+
+A file link is not an uploaded Monday asset. Formy's uploaded-file links
+expire according to the workspace's
+[external file link policy](/configuration/external-file-links).
+An external workflow must fetch authorized bytes before expiry, upload them
+in a separate Monday file operation and verify the stored asset.
+
+Optional generated PDFs can be absent when rendering has not completed or
+settings do not request them. Their links have a separate validity period.
+PDF presence does not prove that every signer completed the workflow.
+Keep files and signing outside an initial text-only intake pilot unless
+you have separately established those requirements.
+
+## Acceptance before a production claim
+
+An authorized provider test must demonstrate two independent synthetic
+inquiries in the correct board and group, with every expected value read back.
+Also exercise a repeated delivery, concurrent repeat, two different inquiries
+from the same address, condition-not-met behavior, invalid mappings, revoked
+access, rate limits and a timeout after possible creation.
+
+If files are included, verify the actual stored asset and its contents, not
+only a link or an upload response. For signing, independently establish final
+document identity and completion by the intended signers.
+
+Keep safe request/item identifiers and outcomes for reconciliation. Local
+HTTP stubs can test sender behavior, but cannot establish provider credentials,
+correct destination state, asset persistence or successful business use.
+This guide does not claim that those provider tests have been completed.
+
+Pause the intermediary scenario when correctness is uncertain. Reconcile
+unresolved inquiries before resuming; disabling a scenario does not remove
+items already created or recover deliveries it never received.

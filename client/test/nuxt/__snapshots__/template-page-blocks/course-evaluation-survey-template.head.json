@@ -1,0 +1,274 @@
+{
+  "seo": [
+    {
+      "title": "סקר הערכת קורס בעברית - תבנית סקר מוכנה למילוי | Formy",
+      "description": "תבנית סקר הערכת קורס בעברית עם שאלות מומלצות, דירוג שביעות רצון, רמת קושי והערות פתוחות. העתיקו, התאימו ופרסמו סקר מקצועי למובייל ולדסקטופ ונתחו תשובות בקלות.",
+      "keywords": "סקר הערכת קורס, שאלון הערכת קורס, טופס הערכת קורס, תבנית סקר הערכת קורס, סקר הערכת קורס בעברית, סקר משוב על קורס, שאלון משוב לקורס, סקר הערכת מרצה, שאלון הערכת מרצה, סקר שביעות רצון מקורס, סקר סוף קורס, הערכת קורס מקוון, משוב סטודנטים על קורס, סקר הערכת הדרכה, שאלון משוב להדרכה, הערכה מסכמת לקורס, הערכה מעצבת לקורס, סקר הערכת סדנה, טופס משוב למרצה, סקר הערכת קורס אונליין",
+      "canonical": "/templates/course-evaluation-survey-template",
+      "ogImage": null,
+      "pageCard": false,
+      "ogType": "article",
+      "robots": null,
+      "breadcrumbs": [
+        {
+          "name": "בית",
+          "url": "/"
+        },
+        {
+          "name": "templates_page.breadcrumb_templates",
+          "url": "/templates"
+        },
+        {
+          "name": "תבנית לסקר הערכת קורס",
+          "url": "/templates/course-evaluation-survey-template"
+        }
+      ]
+    }
+  ],
+  "scripts": [
+    {
+      "key": "template-webpage-jsonld",
+      "json": {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "@id": "https://formy.example/templates/course-evaluation-survey-template#webpage",
+        "url": "https://formy.example/templates/course-evaluation-survey-template",
+        "name": "סקר הערכת קורס בעברית - תבנית סקר מוכנה למילוי | Formy",
+        "headline": "תבנית לסקר הערכת קורס",
+        "description": "תבנית סקר הערכת קורס בעברית עם שאלות מומלצות, דירוג שביעות רצון, רמת קושי והערות פתוחות. העתיקו, התאימו ופרסמו סקר מקצועי למובייל ולדסקטופ ונתחו תשובות בקלות.",
+        "inLanguage": "he-IL",
+        "keywords": "סקר הערכת קורס, שאלון הערכת קורס, טופס הערכת קורס, תבנית סקר הערכת קורס, סקר הערכת קורס בעברית, סקר משוב על קורס, שאלון משוב לקורס, סקר הערכת מרצה, שאלון הערכת מרצה, סקר שביעות רצון מקורס, סקר סוף קורס, הערכת קורס מקוון, משוב סטודנטים על קורס, סקר הערכת הדרכה, שאלון משוב להדרכה, הערכה מסכמת לקורס, הערכה מעצבת לקורס, סקר הערכת סדנה, טופס משוב למרצה, סקר הערכת קורס אונליין",
+        "isPartOf": {
+          "@id": "https://formy.example/#website"
+        },
+        "publisher": {
+          "@id": "https://formy.example/#organization"
+        },
+        "mainEntity": {
+          "@id": "https://formy.example/templates/course-evaluation-survey-template#template"
+        },
+        "hasPart": [
+          {
+            "@type": "WebPageElement",
+            "@id": "https://formy.example/templates/course-evaluation-survey-template#course-eval-what-is",
+            "name": "מהו סקר הערכת קורס ולמה הוא חשוב",
+            "description": "הגדרה של סקר הערכת קורס, המדדים הנפוצים בו ומיקומו ברמת התגובה במודל ההערכה של קירקפטריק.",
+            "url": "https://formy.example/templates/course-evaluation-survey-template#course-eval-what-is"
+          },
+          {
+            "@type": "WebPageElement",
+            "@id": "https://formy.example/templates/course-evaluation-survey-template#course-eval-when",
+            "name": "מתי לשלוח את הסקר: הערכה מסכמת מול מעצבת",
+            "description": "ההבדל בין הערכה מסכמת בסוף הקורס להערכה מעצבת באמצע המסלול, ומתי כדאי לשלוח כל אחת.",
+            "url": "https://formy.example/templates/course-evaluation-survey-template#course-eval-when"
+          },
+          {
+            "@type": "WebPageElement",
+            "@id": "https://formy.example/templates/course-evaluation-survey-template#course-eval-who",
+            "name": "למי התבנית מתאימה",
+            "description": "מרצים, מנחים, מחלקות אקדמיות, מכללות, אוניברסיטאות, מרכזי הדרכה וצוותי הדרכה ארגוניים.",
+            "url": "https://formy.example/templates/course-evaluation-survey-template#course-eval-who"
+          },
+          {
+            "@type": "WebPageElement",
+            "@id": "https://formy.example/templates/course-evaluation-survey-template#course-eval-questions",
+            "name": "אילו שאלות לכלול בסקר הערכת קורס",
+            "description": "שילוב שאלות סגורות לכימות עם שאלות פתוחות בשיטת להמשיך, להפסיק ולהתחיל למשוב בונה.",
+            "url": "https://formy.example/templates/course-evaluation-survey-template#course-eval-questions"
+          },
+          {
+            "@type": "WebPageElement",
+            "@id": "https://formy.example/templates/course-evaluation-survey-template#course-eval-vs",
+            "name": "סקר הערכת קורס ב-Formy מול גוגל פורמס ונייר",
+            "description": "טבלת השוואה בין Formy, גוגל פורמס ונייר בעברית, אנונימיות, ניתוח תשובות, ייצוא ועלות.",
+            "url": "https://formy.example/templates/course-evaluation-survey-template#course-eval-vs"
+          },
+          {
+            "@type": "WebPageElement",
+            "@id": "https://formy.example/templates/course-evaluation-survey-template#course-eval-response",
+            "name": "איך מעלים את שיעור המענה לסקר",
+            "description": "טיפים להגדלת היענות - סקר קצר למובייל, עיתוי טוב, תזכורות, אנונימיות ושקיפות לגבי השימוש במשוב.",
+            "url": "https://formy.example/templates/course-evaluation-survey-template#course-eval-response"
+          },
+          {
+            "@type": "WebPageElement",
+            "@id": "https://formy.example/templates/course-evaluation-survey-template#course-eval-related",
+            "name": "תבניות סקר ומשאבים נוספים",
+            "description": "קישורים לסקר משוב הדרכה, סקר שביעות רצון לקוחות, מרכז תבניות הסקרים, פתרון בניית הסקרים והמדריך לבניית סקר.",
+            "url": "https://formy.example/templates/course-evaluation-survey-template#course-eval-related"
+          }
+        ]
+      }
+    },
+    {
+      "key": "template-creative-work-jsonld",
+      "json": {
+        "@context": "https://schema.org",
+        "@type": [
+          "CreativeWork",
+          "DigitalDocument"
+        ],
+        "@id": "https://formy.example/templates/course-evaluation-survey-template#template",
+        "name": "תבנית לסקר הערכת קורס",
+        "description": "תבנית סקר הערכת קורס בעברית עם שאלות מומלצות, דירוג שביעות רצון, רמת קושי והערות פתוחות. העתיקו, התאימו ופרסמו סקר מקצועי למובייל ולדסקטופ ונתחו תשובות בקלות.",
+        "inLanguage": "he-IL",
+        "url": "https://formy.example/templates/course-evaluation-survey-template",
+        "mainEntityOfPage": {
+          "@id": "https://formy.example/templates/course-evaluation-survey-template#webpage"
+        },
+        "isPartOf": {
+          "@id": "https://formy.example/#website"
+        },
+        "publisher": {
+          "@id": "https://formy.example/#organization"
+        },
+        "dateModified": "2026-09-01T09:00:00+03:00",
+        "alternateName": [
+          "סקר הערכת קורס",
+          "שאלון הערכת קורס",
+          "טופס הערכת קורס",
+          "סקר משוב על קורס",
+          "שאלון משוב לקורס",
+          "סקר הערכת מרצה",
+          "סקר סוף קורס",
+          "תבנית סקר הערכת קורס"
+        ],
+        "keywords": "סקר הערכת קורס, שאלון הערכת קורס, טופס הערכת קורס, תבנית סקר הערכת קורס, סקר הערכת קורס בעברית, סקר משוב על קורס, שאלון משוב לקורס, סקר הערכת מרצה, שאלון הערכת מרצה, סקר שביעות רצון מקורס, סקר סוף קורס, הערכת קורס מקוון, משוב סטודנטים על קורס, סקר הערכת הדרכה, שאלון משוב להדרכה, הערכה מסכמת לקורס, הערכה מעצבת לקורס, סקר הערכת סדנה, טופס משוב למרצה, סקר הערכת קורס אונליין",
+        "isAccessibleForFree": true,
+        "audience": [
+          {
+            "@type": "Audience",
+            "audienceType": "מרצים, מנחים וצוותי הוראה"
+          },
+          {
+            "@type": "Audience",
+            "audienceType": "מכללות, אוניברסיטאות ומוסדות אקדמיים"
+          },
+          {
+            "@type": "Audience",
+            "audienceType": "מרכזי הדרכה וגופי הכשרה מקצועית"
+          },
+          {
+            "@type": "Audience",
+            "audienceType": "צוותי למידה ופיתוח בארגונים"
+          }
+        ],
+        "about": [
+          {
+            "@type": "Thing",
+            "name": "סקר הערכת קורס"
+          },
+          {
+            "@type": "Thing",
+            "name": "משוב על הוראה"
+          },
+          {
+            "@type": "Thing",
+            "name": "שביעות רצון מקורס"
+          },
+          {
+            "@type": "Thing",
+            "name": "הערכת מרצה"
+          },
+          {
+            "@type": "Thing",
+            "name": "הערכה מסכמת והערכה מעצבת"
+          },
+          {
+            "@type": "Thing",
+            "name": "מודל ההערכה של קירקפטריק"
+          }
+        ],
+        "potentialAction": [
+          {
+            "@type": "CreateAction",
+            "name": "templates_page.use_template",
+            "target": {
+              "@type": "EntryPoint",
+              "urlTemplate": "https://formy.example/templates/course-evaluation-survey-template"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "template-faq-jsonld",
+      "json": {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "@id": "https://formy.example/templates/course-evaluation-survey-template#faq",
+        "inLanguage": "he-IL",
+        "isPartOf": {
+          "@id": "https://formy.example/#website"
+        },
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "מתי נכון לשלוח סקר הערכת קורס?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "כדאי לשלוח אותו מיד עם סיום הקורס או לכל המאוחר זמן קצר אחריו, כשהתוכן, ההנחיה והחוויה הכללית עדיין טריים אצל המשתתפים. כך מקבלים משוב מדויק יותר ושיעורי מענה טובים יותר."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "למה חשוב לאסוף משוב מסודר על קורס?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "משוב מסודר עוזר להבין אם התוכן היה ברור ורלוונטי, האם רמת הקושי התאימה לקהל, ואילו נקודות דורשות שיפור. במקום לעבוד לפי תחושות בלבד, מקבלים בסיס אמיתי לשיפור מחזורי ההוראה הבאים."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "למי התבנית הזו מתאימה במיוחד?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "התבנית מתאימה למוסדות לימוד, תוכניות הכשרה, אוניברסיטאות, מכללות, צוותי למידה ופיתוח ומרצים עצמאיים שרוצים לפרסם סקר הערכת קורס בעברית עם חוויית מילוי ברורה, מקצועית ותומכת."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "אילו נתונים חשוב לאסוף בסקר כזה?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "מומלץ לאסוף דירוג כללי, רמת קושי, הערות פתוחות והמלצה אם המשתתף היה ממליץ על הקורס לאחרים. השילוב הזה מספק גם מדד כמותי שקל להשוות לאורך זמן וגם תובנות איכותניות שאפשר לפעול לפיהן."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "למה כדאי להשתמש ב-Formy כדי לבנות את הסקר?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Formy מאפשרת לשכפל תבנית מוכנה, להתאים אותה במהירות למיתוג שלכם, ולחבר כל תשובה להמשך טיפול, התראות או אוטומציות בלי להתחיל מאפס. כך אפשר לעלות לאוויר מהר יותר ולהפוך משוב לשיפור מעשי."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "מה ההבדל בין הערכה מסכמת להערכה מעצבת של קורס?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "הערכה מסכמת נעשית בסוף הקורס ומסכמת את החוויה הכוללת לצורך השוואה בין מחזורים. הערכה מעצבת נעשית באמצע הקורס, כשעדיין אפשר לתקן נושא לא ברור, לשנות קצב או להוסיף תרגול. שתיהן משלימות זו את זו ומשפרות את הקורס גם בטווח הקצר וגם בטווח הארוך."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "אילו שאלות כדאי לכלול בסקר הערכת קורס?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "מומלץ לשלב שאלות סגורות שקל לכמת - דירוג שביעות רצון כללית, בהירות ההסבר, ידע המרצה, ארגון הקורס ורמת הקושי - לצד שאלות פתוחות בשיטת להמשיך, להפסיק ולהתחיל, שמפיקות משוב בונה וברור לפעולה."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "איך מעלים את שיעור המענה לסקר הערכת קורס?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "שמרו על סקר קצר וידידותי למובייל, נסחו שאלות ברורות, שלחו אותו סמוך לסיום הקורס, הקצו זמן בשיעור למילוי, שלחו תזכורת מנומסת והבטיחו אנונימיות. הסבר קצר על האופן שבו המשוב ישפיע על הקורס הבא מגדיל גם את כמות התשובות וגם את איכותן."
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "links": []
+}

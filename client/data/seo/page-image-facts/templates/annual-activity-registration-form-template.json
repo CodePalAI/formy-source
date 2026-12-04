@@ -1,0 +1,28 @@
+{
+  "facts": {
+    "name": "טופס הרשמה לחוג ולשנת הפעילות",
+    "government": false,
+    "withShot": true,
+    "form": {
+      "title": null,
+      "formTitle": "הרשמה לשנת הפעילות",
+      "labels": [
+        "מי ממלא/ת את הטופס?"
+      ],
+      "titleBelowField": false,
+      "introShare": 0.8,
+      "fieldCount": 0,
+      "multiPage": true
+    }
+  },
+  "drawn": {
+    "kicker": "תבנית טופס",
+    "headline": "טופס הרשמה לחוג ולשנת הפעילות"
+  },
+  "lines": {
+    "headline": [
+      "טופס הרשמה לחוג",
+      "ולשנת הפעילות"
+    ]
+  }
+}

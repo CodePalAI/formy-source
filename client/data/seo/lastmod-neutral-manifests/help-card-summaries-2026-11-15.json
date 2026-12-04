@@ -1,0 +1,10 @@
+{
+  "schema": "formy.lastmod-neutral-manifest/v1",
+  "name": "help-card-summaries-2026-11-15",
+  "description": "Help articles whose block in client/data/help/catalog.js changed only in `summary` in the commit that carries \"Lastmod-Neutral-Manifest: client/data/seo/lastmod-neutral-manifests/help-card-summaries-2026-11-15.json\". A summary renders only on the cards of /help (HelpEntryCard, used only by pages/help/index.vue), never on the article, so none of these pages changed and generate-sitemap-lastmod.mjs keeps their dates. /help is not listed: its cards' words changed, so that commit dates it. Written by hand for one commit, not by lastmod-squash-manifest.mjs; the batch is in docs/seo/decision-log/2026-11-15-other-plan-gates-named.md.",
+  "urls": [
+    "/help/add-item-rows",
+    "/help/add-meta-pixel-or-ga4",
+    "/help/add-signature-and-stamp"
+  ]
+}

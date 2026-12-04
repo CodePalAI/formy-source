@@ -1,0 +1,107 @@
+{
+  "schema": 1,
+  "slug": "form-119",
+  "version": "d3d229cb",
+  "recordedAt": "2026-10-19T13:55:11.173Z",
+  "uploadDate": "2026-10-16",
+  "title": "טופס 119: איסוף הפרטים ואישור הזכאות לתואר מהעובד בטופס אחד",
+  "description": "סרטון קצר על תבנית טופס 119 של Formy: מה זה טופס 119, איך העובד ממלא מהנייד ומצרף את אישור הזכאות לתואר (ממסלול לייט), ומה מחלקת השכר מקבלת: בקשה מסודרת עם האישור ו-PDF.",
+  "duration": 48.4,
+  "width": 1280,
+  "height": 720,
+  "media": {
+    "video": "form-119.d3d229cb.mp4",
+    "poster": {
+      "jpg": "form-119.d3d229cb.jpg",
+      "webp": "form-119.d3d229cb.webp",
+      "avif": "form-119.d3d229cb.avif"
+    },
+    "captions": "form-119.d3d229cb.he.vtt",
+    "bytes": {
+      "video": 3903535,
+      "jpg": 69856,
+      "webp": 28830,
+      "avif": 20029,
+      "captions": 935
+    }
+  },
+  "portrait": null,
+  "chapters": [
+    {
+      "start": 0,
+      "title": "מה זה טופס 119"
+    },
+    {
+      "start": 12.93,
+      "title": "מה יש בתבנית"
+    },
+    {
+      "start": 23.8,
+      "title": "מילוי מהנייד"
+    },
+    {
+      "start": 34.27,
+      "title": "מה מקבלים"
+    }
+  ],
+  "cues": [
+    {
+      "start": 1.67,
+      "end": 7.37,
+      "text": "טופס 119 הוא הבקשה לנקודות זיכוי במס על תואר או תעודת מקצוע."
+    },
+    {
+      "start": 7.77,
+      "end": 12.7,
+      "text": "דרך המעסיק מצרפים אותו לטופס 101, עם אישור הזכאות."
+    },
+    {
+      "start": 13.1,
+      "end": 17.73,
+      "text": "למחלקות שכר: התבנית אוספת מהעובד את הפרטים והאישור."
+    },
+    {
+      "start": 18.13,
+      "end": 22.43,
+      "text": "בפנים: סוג התואר, המוסד, מועד הזכאות ומסמכים."
+    },
+    {
+      "start": 24.27,
+      "end": 26.1,
+      "text": "העובד ממלא מהנייד,"
+    },
+    {
+      "start": 26.5,
+      "end": 29.4,
+      "text": "ומצרף צילום של אישור הזכאות."
+    },
+    {
+      "start": 30.47,
+      "end": 33.6,
+      "text": "מאשר בשם מלא, ושולח."
+    },
+    {
+      "start": 34.73,
+      "end": 38.6,
+      "text": "אצלכם, כל בקשה מגיעה מסודרת, עם האישור."
+    },
+    {
+      "start": 40.03,
+      "end": 43.93,
+      "text": "ובלחיצה על ייצוא, מקבלים PDF לתיק העובד."
+    }
+  ],
+  "placement": "after-preview",
+  "youtubeId": "kWa8xXFT7tk",
+  "placements": [
+    {
+      "where": "/templates/form-119 (TemplateVideo, placement after-preview)",
+      "status": "added",
+      "format": "16:9",
+      "owner": "worker (data file)",
+      "reason": "Download-first page: GSC 28d top queries are \"טופס 119\" (446 impr.), \"טופס 119 מקוון\" (438) and \"טופס 119 להורדה\" (343). After the preview, the video introduces the HR/payroll collection flow to visitors who scroll on, while the official-PDF CTA stays first above the fold; hero would compete with the PDF hand-over this traffic comes for. Desktop is 65% of impressions, so the 16:9 cut fits. Becomes added when the data file is committed on the branch.",
+      "verified": "2026-10-15 shared preview (localhost:3399, bb2bc5b + this worktree's data): the section renders after the preview clip, with poster, preload=none, a he captions track, 4 chapters, transcript, and VideoObject #video linked from #webpage and #template"
+    }
+  ],
+  "screenOnly": true
+}

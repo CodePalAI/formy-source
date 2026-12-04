@@ -1,0 +1,512 @@
+{
+ "about": "Shared Arabic matching vectors (docs-engine app/arabic.py; the API's question search mirrors them). fold: every source character folded on its own (presentation forms NFKC, marks/tatweel/bidi format characters dropped, alef/hamza/alef-maqsura unified). match: phrase (morphology ar_proclitics) in text; each match gives the source span [start, end), the matched source text, the proclitics, the variant (the find with the matched proclitics) and the replacement (the replace with them, ل+ال -> لل). An empty list means no match.",
+ "fold": [
+  {
+   "in": "ﻣﺆﺳﺴﺔ ﺍﻟﺘﺄﻣﻴﻦ ﺍﻟﻮﻃﻨﻲ",
+   "out": "موسسة التامين الوطني"
+  },
+  {
+   "in": "مؤسّسة التأمين الوطني",
+   "out": "موسسة التامين الوطني"
+  },
+  {
+   "in": "مؤسـسة",
+   "out": "موسسة"
+  },
+  {
+   "in": "إدارة",
+   "out": "ادارة"
+  },
+  {
+   "in": "آمين",
+   "out": "امين"
+  },
+  {
+   "in": "ٱلله",
+   "out": "الله"
+  },
+  {
+   "in": "مستشفى",
+   "out": "مستشفي"
+  },
+  {
+   "in": "شئون",
+   "out": "شيون"
+  },
+  {
+   "in": "لا",
+   "out": "لا"
+  },
+  {
+   "in": "ﻻ",
+   "out": "لا"
+  },
+  {
+   "in": "ﻷ",
+   "out": "لا"
+  },
+  {
+   "in": "الوَطَنِيّ",
+   "out": "الوطني"
+  },
+  {
+   "in": "‏مؤسسة‏",
+   "out": "موسسة"
+  },
+  {
+   "in": "المؤسسة 2026",
+   "out": "الموسسة 2026"
+  },
+  {
+   "in": "המוסד לביטוח לאומי",
+   "out": "המוסד לביטוח לאומי"
+  }
+ ],
+ "match": [
+  {
+   "phrase": "مؤسسة التأمين الوطني",
+   "replace": "التأمين الوطني",
+   "text": "مؤسسة التأمين الوطني",
+   "language": "ar",
+   "matches": [
+    {
+     "start": 0,
+     "end": 20,
+     "text": "مؤسسة التأمين الوطني",
+     "conj": "",
+     "prep": "",
+     "fused_article": false,
+     "variant": "مؤسسة التأمين الوطني",
+     "replacement": "التأمين الوطني"
+    }
+   ]
+  },
+  {
+   "phrase": "مؤسسة التأمين الوطني",
+   "replace": "التأمين الوطني",
+   "text": "ﻣﺆﺳﺴﺔ ﺍﻟﺘﺄﻣﻴﻦ ﺍﻟﻮﻃﻨﻲ",
+   "language": "ar",
+   "matches": [
+    {
+     "start": 0,
+     "end": 20,
+     "text": "ﻣﺆﺳﺴﺔ ﺍﻟﺘﺄﻣﻴﻦ ﺍﻟﻮﻃﻨﻲ",
+     "conj": "",
+     "prep": "",
+     "fused_article": false,
+     "variant": "مؤسسة التأمين الوطني",
+     "replacement": "التأمين الوطني"
+    }
+   ]
+  },
+  {
+   "phrase": "مؤسسة التأمين الوطني",
+   "replace": "التأمين الوطني",
+   "text": "مؤسّسة التأمين الوطنيّ",
+   "language": "ar",
+   "matches": [
+    {
+     "start": 0,
+     "end": 22,
+     "text": "مؤسّسة التأمين الوطنيّ",
+     "conj": "",
+     "prep": "",
+     "fused_article": false,
+     "variant": "مؤسسة التأمين الوطني",
+     "replacement": "التأمين الوطني"
+    }
+   ]
+  },
+  {
+   "phrase": "مؤسسة التأمين الوطني",
+   "replace": "التأمين الوطني",
+   "text": "مؤسـسة التأمين الوطني",
+   "language": "ar",
+   "matches": [
+    {
+     "start": 0,
+     "end": 21,
+     "text": "مؤسـسة التأمين الوطني",
+     "conj": "",
+     "prep": "",
+     "fused_article": false,
+     "variant": "مؤسسة التأمين الوطني",
+     "replacement": "التأمين الوطني"
+    }
+   ]
+  },
+  {
+   "phrase": "مؤسسة التأمين الوطني",
+   "replace": "التأمين الوطني",
+   "text": "مؤسسة التامين الوطني",
+   "language": "ar",
+   "matches": [
+    {
+     "start": 0,
+     "end": 20,
+     "text": "مؤسسة التامين الوطني",
+     "conj": "",
+     "prep": "",
+     "fused_article": false,
+     "variant": "مؤسسة التأمين الوطني",
+     "replacement": "التأمين الوطني"
+    }
+   ]
+  },
+  {
+   "phrase": "مؤسسة التأمين الوطني",
+   "replace": "التأمين الوطني",
+   "text": "مؤ سسة التأمين الوطن ي",
+   "language": "ar",
+   "matches": [
+    {
+     "start": 0,
+     "end": 22,
+     "text": "مؤ سسة التأمين الوطن ي",
+     "conj": "",
+     "prep": "",
+     "fused_article": false,
+     "variant": "مؤسسة التأمين الوطني",
+     "replacement": "التأمين الوطني"
+    }
+   ]
+  },
+  {
+   "phrase": "مؤسسة التأمين الوطني",
+   "replace": "التأمين الوطني",
+   "text": "مؤسسة التأمين\nالوطني",
+   "language": "ar",
+   "matches": [
+    {
+     "start": 0,
+     "end": 20,
+     "text": "مؤسسة التأمين\nالوطني",
+     "conj": "",
+     "prep": "",
+     "fused_article": false,
+     "variant": "مؤسسة التأمين الوطني",
+     "replacement": "التأمين الوطني"
+    }
+   ]
+  },
+  {
+   "phrase": "مؤسسة التأمين الوطني",
+   "replace": "التأمين الوطني",
+   "text": "لمؤسسة التأمين الوطني",
+   "language": "ar",
+   "matches": [
+    {
+     "start": 0,
+     "end": 21,
+     "text": "لمؤسسة التأمين الوطني",
+     "conj": "",
+     "prep": "ل",
+     "fused_article": false,
+     "variant": "لمؤسسة التأمين الوطني",
+     "replacement": "للتأمين الوطني"
+    }
+   ]
+  },
+  {
+   "phrase": "مؤسسة التأمين الوطني",
+   "replace": "التأمين الوطني",
+   "text": "بمؤسسة التأمين الوطني",
+   "language": "ar",
+   "matches": [
+    {
+     "start": 0,
+     "end": 21,
+     "text": "بمؤسسة التأمين الوطني",
+     "conj": "",
+     "prep": "ب",
+     "fused_article": false,
+     "variant": "بمؤسسة التأمين الوطني",
+     "replacement": "بالتأمين الوطني"
+    }
+   ]
+  },
+  {
+   "phrase": "مؤسسة التأمين الوطني",
+   "replace": "التأمين الوطني",
+   "text": "كمؤسسة التأمين الوطني",
+   "language": "ar",
+   "matches": [
+    {
+     "start": 0,
+     "end": 21,
+     "text": "كمؤسسة التأمين الوطني",
+     "conj": "",
+     "prep": "ك",
+     "fused_article": false,
+     "variant": "كمؤسسة التأمين الوطني",
+     "replacement": "كالتأمين الوطني"
+    }
+   ]
+  },
+  {
+   "phrase": "مؤسسة التأمين الوطني",
+   "replace": "التأمين الوطني",
+   "text": "ومؤسسة التأمين الوطني",
+   "language": "ar",
+   "matches": [
+    {
+     "start": 0,
+     "end": 21,
+     "text": "ومؤسسة التأمين الوطني",
+     "conj": "و",
+     "prep": "",
+     "fused_article": false,
+     "variant": "ومؤسسة التأمين الوطني",
+     "replacement": "والتأمين الوطني"
+    }
+   ]
+  },
+  {
+   "phrase": "مؤسسة التأمين الوطني",
+   "replace": "التأمين الوطني",
+   "text": "فمؤسسة التأمين الوطني",
+   "language": "ar",
+   "matches": [
+    {
+     "start": 0,
+     "end": 21,
+     "text": "فمؤسسة التأمين الوطني",
+     "conj": "ف",
+     "prep": "",
+     "fused_article": false,
+     "variant": "فمؤسسة التأمين الوطني",
+     "replacement": "فالتأمين الوطني"
+    }
+   ]
+  },
+  {
+   "phrase": "مؤسسة التأمين الوطني",
+   "replace": "التأمين الوطني",
+   "text": "ولمؤسسة التأمين الوطني",
+   "language": "ar",
+   "matches": [
+    {
+     "start": 0,
+     "end": 22,
+     "text": "ولمؤسسة التأمين الوطني",
+     "conj": "و",
+     "prep": "ل",
+     "fused_article": false,
+     "variant": "ولمؤسسة التأمين الوطني",
+     "replacement": "وللتأمين الوطني"
+    }
+   ]
+  },
+  {
+   "phrase": "مؤسسة التأمين الوطني",
+   "replace": "التأمين الوطني",
+   "text": "فبمؤسسة التأمين الوطني",
+   "language": "ar",
+   "matches": [
+    {
+     "start": 0,
+     "end": 22,
+     "text": "فبمؤسسة التأمين الوطني",
+     "conj": "ف",
+     "prep": "ب",
+     "fused_article": false,
+     "variant": "فبمؤسسة التأمين الوطني",
+     "replacement": "فبالتأمين الوطني"
+    }
+   ]
+  },
+  {
+   "phrase": "مؤسسة التأمين الوطني",
+   "replace": "التأمين الوطني",
+   "text": "تابع لمؤسسة التأمين الوطني في القدس",
+   "language": "ar",
+   "matches": [
+    {
+     "start": 5,
+     "end": 26,
+     "text": "لمؤسسة التأمين الوطني",
+     "conj": "",
+     "prep": "ل",
+     "fused_article": false,
+     "variant": "لمؤسسة التأمين الوطني",
+     "replacement": "للتأمين الوطني"
+    }
+   ]
+  },
+  {
+   "phrase": "مؤسسة التأمين الوطني",
+   "replace": "التأمين الوطني",
+   "text": "مؤسسات التأمين الوطني",
+   "language": "ar",
+   "matches": []
+  },
+  {
+   "phrase": "مؤسسة التأمين الوطني",
+   "replace": "التأمين الوطني",
+   "text": "المؤسسة التأمين الوطني",
+   "language": "ar",
+   "matches": []
+  },
+  {
+   "phrase": "مؤسسة التأمين الوطني",
+   "replace": "التأمين الوطني",
+   "text": "قانون التأمين الوطني",
+   "language": "ar",
+   "matches": []
+  },
+  {
+   "phrase": "مؤسسة التأمين الوطني",
+   "replace": "التأمين الوطني",
+   "text": "مؤسسة التأمين الوطنية",
+   "language": "ar",
+   "matches": []
+  },
+  {
+   "phrase": "مؤسسة التأمين الوطني",
+   "replace": "التأمين الوطني",
+   "text": "الموسد لبيطوح",
+   "language": "ar",
+   "matches": []
+  },
+  {
+   "phrase": "مؤسسة التأمين الوطني",
+   "replace": "التأمين الوطني",
+   "text": "המוסד לביטוח לאומי",
+   "language": "he",
+   "matches": []
+  },
+  {
+   "phrase": "التأمين الوطني",
+   "replace": "التأمين الوطني",
+   "text": "التأمين الوطني",
+   "language": "ar",
+   "matches": [
+    {
+     "start": 0,
+     "end": 14,
+     "text": "التأمين الوطني",
+     "conj": "",
+     "prep": "",
+     "fused_article": false,
+     "variant": "التأمين الوطني",
+     "replacement": "التأمين الوطني"
+    }
+   ]
+  },
+  {
+   "phrase": "التأمين الوطني",
+   "replace": "التأمين الوطني",
+   "text": "للتأمين الوطني",
+   "language": "ar",
+   "matches": [
+    {
+     "start": 0,
+     "end": 14,
+     "text": "للتأمين الوطني",
+     "conj": "",
+     "prep": "ل",
+     "fused_article": true,
+     "variant": "للتأمين الوطني",
+     "replacement": "للتأمين الوطني"
+    }
+   ]
+  },
+  {
+   "phrase": "التأمين الوطني",
+   "replace": "التأمين الوطني",
+   "text": "وللتأمين الوطني",
+   "language": "ar",
+   "matches": [
+    {
+     "start": 0,
+     "end": 15,
+     "text": "وللتأمين الوطني",
+     "conj": "و",
+     "prep": "ل",
+     "fused_article": true,
+     "variant": "وللتأمين الوطني",
+     "replacement": "وللتأمين الوطني"
+    }
+   ]
+  },
+  {
+   "phrase": "التأمين الوطني",
+   "replace": "التأمين الوطني",
+   "text": "بالتأمين الوطني",
+   "language": "ar",
+   "matches": [
+    {
+     "start": 0,
+     "end": 15,
+     "text": "بالتأمين الوطني",
+     "conj": "",
+     "prep": "ب",
+     "fused_article": false,
+     "variant": "بالتأمين الوطني",
+     "replacement": "بالتأمين الوطني"
+    }
+   ]
+  },
+  {
+   "phrase": "التأمين الوطني",
+   "replace": "التأمين الوطني",
+   "text": "فالتأمين الوطني",
+   "language": "ar",
+   "matches": [
+    {
+     "start": 0,
+     "end": 15,
+     "text": "فالتأمين الوطني",
+     "conj": "ف",
+     "prep": "",
+     "fused_article": false,
+     "variant": "فالتأمين الوطني",
+     "replacement": "فالتأمين الوطني"
+    }
+   ]
+  },
+  {
+   "phrase": "التأمين الوطني",
+   "replace": "التأمين الوطني",
+   "text": "كالتأمين الوطني",
+   "language": "ar",
+   "matches": [
+    {
+     "start": 0,
+     "end": 15,
+     "text": "كالتأمين الوطني",
+     "conj": "",
+     "prep": "ك",
+     "fused_article": false,
+     "variant": "كالتأمين الوطني",
+     "replacement": "كالتأمين الوطني"
+    }
+   ]
+  },
+  {
+   "phrase": "التأمين الوطني",
+   "replace": "التأمين الوطني",
+   "text": "قانون التأمين الوطني",
+   "language": "ar",
+   "matches": [
+    {
+     "start": 6,
+     "end": 20,
+     "text": "التأمين الوطني",
+     "conj": "",
+     "prep": "",
+     "fused_article": false,
+     "variant": "التأمين الوطني",
+     "replacement": "التأمين الوطني"
+    }
+   ]
+  },
+  {
+   "phrase": "التأمين الوطني",
+   "replace": "التأمين الوطني",
+   "text": "التأمينات الوطني",
+   "language": "ar",
+   "matches": []
+  }
+ ]
+}

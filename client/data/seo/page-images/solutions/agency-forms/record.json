@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "path": "/solutions/agency-forms",
+  "inputs": {
+    "content": "1b89b25fa5f5",
+    "renderer": "f1e1d5e72ee9",
+    "fan": "d5c8a019b68c",
+    "hero": "b3d1376bab38"
+  },
+  "card": {
+    "src": "/img/og/solutions/agency-forms.fe129cfc7cfe.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 90775,
+    "sourceType": "composite",
+    "alt": "קליטת לקוח, הצעת מחיר והסכם סודיות. פתרון של Formy, עם שלוש תבניות בטלפון: \"טופס קליטת לקוח חדש\", \"הצעת מחיר חדשה\" ו\"טופס בקשת הסכם סודיות (NDA)\".",
+    "previous": [
+      {
+        "src": "/img/og/solutions/agency-forms.b0a5a18282e9.jpg",
+        "bytes": 91779,
+        "until": "2027-05-31"
+      },
+      {
+        "src": "/img/og/solutions/agency-forms.423ec6c5c820.jpg",
+        "bytes": 92377,
+        "until": "2027-05-11"
+      },
+      {
+        "src": "/img/og/solutions/agency-forms.a2fb32ecec1b.jpg",
+        "bytes": 90702,
+        "until": "2027-05-11"
+      }
+    ]
+  },
+  "figures": [
+    {
+      "id": "hero",
+      "alt": "שלוש תבניות של Formy בטלפון: \"טופס קליטת לקוח חדש\", \"הצעת מחיר חדשה\" ו\"טופס בקשת הסכם סודיות (NDA)\"",
+      "caption": "כך נראות בטלפון התבניות האלה, עוד לפני שתשנו בהן משהו.",
+      "width": 1200,
+      "height": 900,
+      "sourceType": "composite",
+      "files": [
+        {
+          "src": "/img/figures/solutions/agency-forms-hero-800.dc519d166cc7.avif",
+          "type": "image/avif",
+          "width": 800,
+          "height": 600,
+          "bytes": 29173
+        },
+        {
+          "src": "/img/figures/solutions/agency-forms-hero-800.8aa1741cfaaf.webp",
+          "type": "image/webp",
+          "width": 800,
+          "height": 600,
+          "bytes": 41142
+        },
+        {
+          "src": "/img/figures/solutions/agency-forms-hero-1200.ef5fbf1a7509.avif",
+          "type": "image/avif",
+          "width": 1200,
+          "height": 900,
+          "bytes": 47444
+        },
+        {
+          "src": "/img/figures/solutions/agency-forms-hero-1200.845c64a183b0.webp",
+          "type": "image/webp",
+          "width": 1200,
+          "height": 900,
+          "bytes": 69544
+        }
+      ]
+    }
+  ]
+}
