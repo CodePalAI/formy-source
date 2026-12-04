@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "path": "/templates/test-drive-booking-form-template",
+  "inputs": {
+    "content": "de6ca5b6db99",
+    "page": "cdaf9e73c7e4",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/templates/test-drive-booking-form-template.8f6605d40e30.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 59419,
+    "sourceType": "composite",
+    "alt": "טופס תיאום נסיעת מבחן. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון.",
+    "previous": [
+      {
+        "src": "/img/og/templates/test-drive-booking-form-template.3d6ad20c4ce4.jpg",
+        "bytes": 57621,
+        "until": "2027-05-31"
+      }
+    ]
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "טופס תיאום נסיעת מבחן, עם השדות הרכב או הדגם המבוקש, רישיון נהיגה בתוקף, ותק נהיגה (שנים) ועוד",
+      "caption": "כך נראה \"טופס תיאום נסיעת מבחן\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/test-drive-booking-form-template-phone-390.e1789ed49ccf.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 13966
+        },
+        {
+          "src": "/img/figures/templates/test-drive-booking-form-template-phone-390.395c07d96d4f.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 20704
+        },
+        {
+          "src": "/img/figures/templates/test-drive-booking-form-template-phone-780.d6393b1d8605.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 21938
+        },
+        {
+          "src": "/img/figures/templates/test-drive-booking-form-template-phone-780.773776061008.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 41044
+        }
+      ]
+    }
+  ]
+}

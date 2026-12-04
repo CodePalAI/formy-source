@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "path": "/templates/employment-confirmation-letter-template",
+  "inputs": {
+    "content": "1cdc3de98ed4",
+    "page": "6f296b0a7265",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/templates/employment-confirmation-letter-template.059c54002614.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 62897,
+    "sourceType": "composite",
+    "alt": "מכתב אישור העסקה. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון.",
+    "previous": [
+      {
+        "src": "/img/og/templates/employment-confirmation-letter-template.66349a5fcef2.jpg",
+        "bytes": 63463,
+        "until": "2027-05-11"
+      },
+      {
+        "src": "/img/og/templates/employment-confirmation-letter-template.6945cad5c20f.jpg",
+        "bytes": 65253,
+        "until": "2027-05-08"
+      }
+    ]
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "מכתב אישור העסקה, עם השדות שם המעסיק או החברה, מספר ח.פ. או עוסק מורשה, כתובת המעסיק ועוד",
+      "caption": "כך נראה הטופס \"מכתב אישור העסקה\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/employment-confirmation-letter-template-phone-390.6b06a778db26.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 15104
+        },
+        {
+          "src": "/img/figures/templates/employment-confirmation-letter-template-phone-390.40c91b48550b.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 22578
+        },
+        {
+          "src": "/img/figures/templates/employment-confirmation-letter-template-phone-780.060a8cb98390.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 24428
+        },
+        {
+          "src": "/img/figures/templates/employment-confirmation-letter-template-phone-780.06c07389b36c.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 46230
+        }
+      ]
+    }
+  ]
+}

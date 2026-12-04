@@ -1,0 +1,26 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/guides/quote-to-invoice",
+    "cover": false,
+    "entry": {
+      "kicker": "מדריך",
+      "headline": "מהצעת מחיר לחשבונית",
+      "visual": {
+        "phone": "/templates/price-quote-form-template"
+      }
+    },
+    "names": [
+      "הצעת מחיר חדשה"
+    ]
+  },
+  "drawn": {
+    "kicker": "מדריך",
+    "headline": "מהצעת מחיר לחשבונית"
+  },
+  "lines": {
+    "headline": [
+      "מהצעת מחיר לחשבונית"
+    ]
+  }
+}

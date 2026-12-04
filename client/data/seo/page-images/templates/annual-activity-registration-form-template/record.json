@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "path": "/templates/annual-activity-registration-form-template",
+  "inputs": {
+    "content": "0af9318c7295",
+    "page": "97e1fb4e30b7",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/templates/annual-activity-registration-form-template.62675e921ff9.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 89737,
+    "sourceType": "composite",
+    "alt": "טופס הרשמה לחוג ולשנת הפעילות. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון."
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "הרשמה לשנת הפעילות, עם טקסט פתיחה ואחריו השאלה \"מי ממלא את הטופס?\"",
+      "caption": "כך נראה בטלפון העמוד הראשון של הטופס \"הרשמה לשנת הפעילות\", עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/annual-activity-registration-form-template-phone-390.71c7929652c5.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 27917
+        },
+        {
+          "src": "/img/figures/templates/annual-activity-registration-form-template-phone-390.4287f9536b1b.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 42576
+        },
+        {
+          "src": "/img/figures/templates/annual-activity-registration-form-template-phone-780.f2646091389e.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 40296
+        },
+        {
+          "src": "/img/figures/templates/annual-activity-registration-form-template-phone-780.ddabaa9f5998.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 104608
+        }
+      ]
+    }
+  ]
+}

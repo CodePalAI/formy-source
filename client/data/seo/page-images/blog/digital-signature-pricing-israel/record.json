@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "path": "/blog/digital-signature-pricing-israel",
+  "inputs": {
+    "content": "2421cc8f3157",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/blog/digital-signature-pricing-israel.6e8585d87792.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 41175,
+    "sourceType": "digitalCreation",
+    "alt": "כמה עולה חתימה דיגיטלית בישראל. ארבעה תרחישי שימוש, עם יחידת הספירה ותקופת החיוב של כל מחיר. מדריך בבלוג של Formy."
+  },
+  "figures": [
+    {
+      "id": "cover",
+      "alt": "כמה עולה חתימה דיגיטלית בישראל. ארבעה תרחישי שימוש, עם יחידת הספירה ותקופת החיוב של כל מחיר. מדריך בבלוג של Formy.",
+      "width": 1200,
+      "height": 630,
+      "sourceType": "digitalCreation",
+      "files": [
+        {
+          "src": "/img/figures/blog/digital-signature-pricing-israel-cover-480.d7b321174ba1.avif",
+          "type": "image/avif",
+          "width": 480,
+          "height": 252,
+          "bytes": 5802
+        },
+        {
+          "src": "/img/figures/blog/digital-signature-pricing-israel-cover-480.a47bebefd11e.webp",
+          "type": "image/webp",
+          "width": 480,
+          "height": 252,
+          "bytes": 9896
+        },
+        {
+          "src": "/img/figures/blog/digital-signature-pricing-israel-cover-800.50827e30ef6a.avif",
+          "type": "image/avif",
+          "width": 800,
+          "height": 420,
+          "bytes": 9210
+        },
+        {
+          "src": "/img/figures/blog/digital-signature-pricing-israel-cover-800.f8c064fb8ebe.webp",
+          "type": "image/webp",
+          "width": 800,
+          "height": 420,
+          "bytes": 16126
+        },
+        {
+          "src": "/img/figures/blog/digital-signature-pricing-israel-cover-1200.49d0aea34358.avif",
+          "type": "image/avif",
+          "width": 1200,
+          "height": 630,
+          "bytes": 10898
+        },
+        {
+          "src": "/img/figures/blog/digital-signature-pricing-israel-cover-1200.424addf26e14.webp",
+          "type": "image/webp",
+          "width": 1200,
+          "height": 630,
+          "bytes": 25124
+        }
+      ]
+    }
+  ]
+}

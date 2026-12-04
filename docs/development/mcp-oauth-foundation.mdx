@@ -1,0 +1,787 @@
+---
+title: "MCP OAuth and consent foundation"
+description: "Dedicated OAuth identities, immutable browser consent, bounded credentials, and default-deny delegated authorization."
+---
+
+## Status
+
+This backend layer implements real OAuth authorization-code issuance, rotating
+refresh credentials, resource-token validation, browser consent, connection
+management, and common grant boundaries. Its standalone gates default off.
+Formy's production Terraform composition explicitly supplies the dedicated keys,
+reviewed clients, active policy initialization, protected resource, operation
+modules and frontend described in
+[MCP production operations](/development/mcp-production-operations).
+
+Use the locked Laravel MCP 1.0.0, Passport 13.7.6, League OAuth2 9.4.1 and Laravel
+graph with PHP 8.3. It was qualified on Laravel 12.66.0; the lock now holds
+12.70.2, re-qualified on its own. Passport stays excluded from Composer autodiscovery.
+`McpServiceProvider` calls `Passport::ignoreRoutes()` before explicitly
+registering Passport. Never enable stock Passport or `Mcp::oauthRoutes()`.
+Existing provider-login endpoints, JWT `auth:api`, User's Sanctum trait, and PAT
+eligibility remain unchanged.
+
+## Native authentication provenance prerequisite
+
+The additive native-writer prerequisite is **qualified in isolated SQLite and
+owned PostgreSQL, not activated**. Its migration is
+`2026_09_23_090000_add_native_oauth_authentication_provenance.php`;
+`2026_10_11_090000_admit_apple_to_native_oauth_provenance.php` widens its
+provider checks to Apple under the same names. Namespace
+revision configuration defaults to unavailable. It does not implement a Google
+recent-authentication verifier, SSO, an MCP action continuation or passwordless
+approval; the existing password/current-MFA requirement is not relaxed.
+
+Authentication provenance lives on the existing `oauth_providers` row, not a
+parallel account identity. `identity_key` is a unique structural tuple hash.
+The all-or-none enrollment fields are a unique `authentication_binding_id`,
+namespace revision/key and `authentication_enrolled_at`. They are hidden and
+guarded. There is no legacy backfill or migration-time configuration read.
+Google and Google One Tap share the native Google tuple; Facebook and Apple
+each have their own namespace. Neither owner nor subject can be changed in place.
+
+| Storage | Purpose and lifetime |
+| --- | --- |
+| `oauth_identity_mutexes` | Hash-only mutex for an exact native provider/subject, including a previously absent tuple. Retain after unlink and user deletion so new writers cannot split serialization across old/new rows. It stores no owner, subject, credentials or authentication evidence; no automatic purge is installed. |
+| `oauth_authentication_namespaces` | Explicit nonsecret provider/authority/client/enrollment-policy namespace and monotonic revision. Deployment writer owns an exclusive namespace-only transaction; native consumers acquire a shared namespace lock after their actor lock. No automatic creation or revision reuse. |
+| `oauth_login_provenance_attempts` | Server-owned native row/actor/method/namespace/security-revision/MFA facts, original ten-minute expiry, one-use consumption and a hash of the pending MFA token. No provider credentials, recovery values, profile or fresh-authentication assertion. User/provider deletion cascades candidates. |
+
+The writer retains existing lifecycle prefixes, then takes the canonical
+`UserAuthorizationLock`, namespace share lock when required, exact identity
+mutex, provider and candidate row locks. Cross-actor ownership conflicts are
+denied without locking or adopting the other actor. Under the mutex, a binary
+tuple lookup reads at most two rows across owners and nullable legacy keys.
+One matching owner row is reused; zero creates a native row; two return fixed
+`oauth_identity_ambiguous`; a foreign owner retains
+`oauth_provider_already_linked`. A sole legacy row may acquire a structural key
+without acquiring authentication provenance.
+
+`OAuthFlowOrchestrator` captures server-only method/namespace context before
+native provider extraction and rechecks it afterward. Existing legacy contexts
+and unavailable namespaces take the ordinary login path without enrollment.
+Integration and forms-import callbacks use the same serialized row writer but
+create no login candidate. Provider credential refresh remains ordinary
+maintenance. The widget path uses its verified invocation's local namespace,
+not the shared widget cache as identity evidence.
+
+For a real candidate, `ManagesJWT` and `TwoFactorVerificationController` complete
+only at database depth zero and use an outermost transaction. They reload the
+canonical actor, enforce current block/history/namespace/row identity, and read
+at most two rows from the real native MFA morph relation. Ambiguity is denial;
+pending MFA cannot downgrade to a no-MFA login. Genuine factor validation,
+enrollment, candidate consumption and ordinary JWT minting share the transaction.
+The deadline is rechecked before returning. The JWT response and the existing
+non-MFA `Login` event are exposed after commit; no new MFA `Login` event is added.
+Native registration and MFA behavior otherwise remain unchanged.
+
+A present server-cache candidate marker with a missing, expired, consumed,
+malformed or stale database candidate **never falls back to legacy completion**.
+The database pending-token hash and actor/method binding remain authoritative
+when cache entries are copied, retained or concurrently read. Invalid factors
+keep native retry/rate-limit behavior. Failed completion rolls back factor use,
+enrollment, security history and consumption together; the HTTP call sites clear
+the request guard on failure.
+
+First enrollment, namespace re-enrollment and enrolled unlink use the existing
+monotonic `security_revision`, re-reading it after native MFA before advancement.
+This retires **all prior same-actor policy-3 consents**, including other clients,
+read grants and consents originally approved with a password. No immutable stamp
+is rebased and no `revoked_at` is fabricated. Identical login, credential refresh,
+integration-only create/delete and unrelated actors are unchanged. Namespace
+publication alone invalidates namespace-bound candidates and future proofs, not
+existing policy-3 consents whose stamp contains no global provider namespace.
+
+Deployment must fence and drain older binaries, publish each transition with
+`native-oauth:namespace`, and distribute the matching nonsecret runtime revision.
+The writer deliberately acquires no user locks. An unobserved configuration
+rollback cannot be detected by a digest or environment variable alone. Keep
+the coarse native provider/subject ownership boundary across client changes.
+See [operator configuration](/configuration/oauth-setup#native-authentication-provenance).
+
+`native-oauth:prune-logins` uses the existing monitored scheduler with
+`withoutOverlapping`, every 15 minutes, a maximum batch of 1,000, and retention
+until 24 hours after original expiry. It prunes expired pending and consumed
+candidates alike, but not identity mutexes or namespaces. Pruning cannot turn a
+surviving cache token into legacy authority.
+
+For separately scheduled qualification, use PHP 8.3 and installed local
+PostgreSQL through the owned launcher, from the repository root:
+
+```bash
+php scripts/test-mcp-oauth-postgres.php --suite=native-oauth-provenance --backend=local
+```
+
+This selector runs only `tests/Postgres/NativeOAuthProvenanceTest.php`. The
+default `auth` suite, isolated bootstrap, privacy guards and 180-second test
+budget are unchanged. Importing the selector does not qualify the native cases
+or authorize execution while a runtime hold is active. Its independent
+source-only check does not start PHP or PostgreSQL:
+
+```bash
+node --test scripts/mcp-native/test/oauth-provenance-selector.test.mjs
+```
+
+CI's `Postgres tests (schema)` job, which the `Migrations (Postgres)` check
+requires, also runs this complete selector in its own nonoptional eight-minute
+step, after the existing isolated OAuth check. It has
+no method filter or success fallback and retains the launcher's 180-second
+test-process limit. The source check verifies this wiring; local qualification
+does not establish hosted-runner timing or a completed hosted CI run.
+
+Qualification on 2026-09-21 used PHP 8.3.30 and PostgreSQL 16.14. The selected
+native runtime coverage is **108 tests / 798 assertions**:
+
+| Cohort | Result |
+| --- | --- |
+| `Feature/Auth/NativeOAuthProvenanceTest.php` | 23 tests / 334 assertions, isolated committed SQLite |
+| Selected ordinary login, MFA, OAuth template-intent, Facebook and OAuth-localization regressions | 76 tests / 287 assertions, isolated SQLite |
+| `Postgres/NativeOAuthProvenanceTest.php` | 9 tests / 177 assertions, maintained owned launcher |
+
+All runs used their strict warning/deprecation flags. The PostgreSQL cohort
+observed separate backend processes blocked on real actor, identity and
+namespace locks, and retained the original 180-second launcher budget. Its
+owned server stopped and runtime files were removed. The imported shared
+subprocess barrier controls separately passed 28 tests / 122 assertions without
+booting Laravel or PostgreSQL.
+
+The first SQLite run's 18 passes / five fixture failures are retained separately.
+The additive correction changed only the owned test's stale avatar fixture,
+cache-manager mock and missing `mcp:use` scope. No production writer or assertion
+was changed to make the runs pass. The original source-only checkpoint and older
+SDK/account/Auth receipts keep their historical meaning.
+
+These tests use genuine native model/history events and factor validation with
+controlled provider-response fixtures. They do not qualify remote provider
+authentication, fresh-action proof, production configuration or MySQL/MariaDB
+runtime behavior. No provider call, deployment migration or namespace activation
+was performed outside the owned tests.
+
+The next separate proof consumer must still establish genuine recent signed
+provider authentication and the exact MCP actor/browser/purpose/action binding.
+Enrollment time, email equality, account selection, provider consent, a login
+JWT, refresh, cookies, and merely requesting `prompt=login` do not do that.
+Google does not provide forced account reauthentication; any later verifier is
+conditional on supported, recent signed evidence. No such verifier or
+`passwordless_supported` enablement is included here.
+
+## Configuration and finite limits
+
+Set `FORMY_MCP_OAUTH_ENABLED` only after configuring the first-party consent
+surface, keys, canonical URLs and reviewed client profiles. This gate registers
+the issuer/control APIs only. `mcp.formy.enabled` remains false and no
+`mcp.resource` route is installed. Every plan can consent independently of PAT
+eligibility; operation policies must still enforce current domain entitlements.
+
+| Setting | Contract |
+| --- | --- |
+| `FORMY_MCP_ISSUER` | Canonical HTTPS **origin**, no path/query/fragment or trailing slash. Root `/mcp/oauth/*` routes must be reachable there. Never derive it from Host headers. |
+| `FORMY_MCP_RESOURCE_URL` | Fixed canonical HTTPS protected-resource URI, normally the same origin plus `/mcp`. Not the OAuth client ID. |
+| `FORMY_MCP_CONSENT_URL` | First-party HTTPS UI URL outside `/mcp/*`, for example `/settings/mcp/consent`. Its origin authenticates browser mutations. |
+| `FORMY_MCP_PRIVATE_KEY`, `FORMY_MCP_PUBLIC_KEY` | Dedicated RSA signing keys, PEM or maintained League-supported key path. Provision outside source control and logs. |
+| `FORMY_MCP_ENCRYPTION_KEY` | Independent secret of at least 32 bytes for League credentials and security-stamp HMACs. Do not reuse test values. |
+| `FORMY_MCP_OAUTH_ISSUANCE_ENABLED` | Stops new authorization/issuance/refresh when false; existing installed browser disconnect and protocol revocation stay available. |
+| `FORMY_MCP_CLIENT_PROFILES` | Explicit JSON list of reviewed managed profiles, each with an explicit scope ceiling. Unset means uninstalled; `[]` is a closed installed selection. Required for OAuth/resource/artifact exposure and retained operation modules. |
+| `FORMY_MCP_CLIENT_CACHE_STORE` | Explicit configured Database, Redis or Memcached store; no application-cache fallback. Provision finite backend I/O bounds separately. |
+| `FORMY_MCP_OAUTH_REGISTRATION_ENABLED` | Default false outside the production composition. Enables controlled DCR only for explicitly reviewed profiles. |
+
+Defaults are 300-second access tokens, 60-second authorization codes, 600-second
+pending consent requests, seven-day refresh inactivity, 30-day absolute refresh
+families, 90-day consents, and 365-day confidential-client secrets. Configuration
+rejects missing, zero, negative, noninteger, or excessive lifetimes. A refresh
+cannot extend its family past the absolute deadline or consent expiry.
+
+Defaults cap active connections at 25 per user, pending requests at 1,000,
+registered clients at 1,000, workspaces at 25 per consent, forms at 100 per
+workspace, and field IDs at 200 per form. Registration profiles also have
+independent quotas. Database rows serialize quota checks; Redis is not a
+correctness prerequisite. Pending-request and client limits are global within
+the installation, not per worker.
+
+Control-plane bodies and queries are independently capped at 32 KiB, with JSON
+depth 32. Configuration ceilings are 64 KiB and depth 64. See
+[the HTTP boundary](/configuration/mcp-http-boundaries) for pre-PHP ingress
+limits, exact-value normalization exclusions and sanitized unexpected errors.
+Credential lifetimes do not imply automatic data deletion: operational
+pruning/retention must preserve consumed refresh rows for their family's replay
+window and immutable consent/audit evidence. Do not run stock Passport purge
+commands as a replacement for an application-reviewed retention policy.
+
+## Clients and protocol endpoints
+
+After explicit module composition and policy publication, pre-register using
+`McpProfileClientRegistration::register(metadata, PreRegistered, profileId: ...)`.
+`McpClientRegistration` remains the explicit legacy UUID enrollment seam; it
+does not turn an old profile name into managed metadata provenance.
+Reviewed profiles specify exact redirect URIs, `web` or `native` application
+type, actual token authentication method, `dynamic` permission and finite
+`max_clients`. Application configuration requires `scope_ceiling`: a nonempty,
+unique list of server-known scopes including `mcp:use`. The lower-level legacy
+and component DTO seams retain their optional all-known default for isolated
+callers; production bootstrap never selects it implicitly. Malformed ceilings
+fail closed instead of falling back to a default. Client metadata accepts only `client_name`, `redirect_uris`,
+`token_endpoint_auth_method`, `application_type`, `grant_types` and
+`response_types`, plus optional standard `scope`. Only authorization-code and
+refresh grants are available.
+
+`scope` is an exact, at-most-4,096-byte string of unique server-known scopes,
+separated by single ASCII spaces and including `mcp:use`. Every value must also
+belong to the selected reviewed profile's ceiling. Unknown, duplicate, malformed
+or unapproved values produce fixed `invalid_client_metadata` errors; the server
+does not trim, silently drop or auto-add scopes. A provided value narrows the new
+client's persisted ceiling. Omission uses the reviewed profile default; the
+registration response returns the actual registered `scope`.
+
+This supports maintained SDKs that include requested scopes in their RFC 7591
+registration metadata. Registration remains **not consent or domain authority**:
+authorization, fresh user consent, token issuance and each operation still
+enforce their existing bounds. A client cannot authorize or refresh beyond its
+stored ceiling. Managed profiles use the optional `scopeCeiling` constructor
+argument; the ceiling is included in immutable profile provenance. Managed DCR
+uses the same canonical validator and returns the actual persisted scope.
+When the managed module is installed, the DCR route never falls back to the
+legacy matcher after a managed-profile failure.
+
+Public clients use `none`; confidential clients use their actual
+`client_secret_basic` or `client_secret_post` method. Native clients do not get
+invented secrets. A confidential secret is hashed and returned only in the
+one-time registration protocol response. No client secret appears in a
+connection summary.
+
+Redirects are exact except standards-defined native loopback port variation on
+`http://127.0.0.1` and `http://[::1]`. Reviewed reverse-domain custom schemes are
+supported for native public clients. `localhost` additionally requires a genuine
+managed metadata version and an explicit public-native profile: fixed ports stay
+fixed unless `localhostPorts` is explicitly enabled. Code exchange still requires
+the exact original chosen URI. A legacy matching profile name is insufficient.
+Wildcard redirects, userinfo, fragments, reserved callback query keys and
+unreviewed callbacks are rejected. The
+[client-registration module](/development/mcp-client-registration) implements
+purpose-bound metadata fetching and the shared public-ID/internal-UUID bridge.
+Explicit composition is required before any Auth service is resolved. Only an
+installed module with reviewed CIMD profiles advertises
+`client_id_metadata_document_supported`. It never fetches icons or auxiliary
+URLs. Real required-host sign-ins and deployment remain release gates.
+
+| Method and path | Input and result |
+| --- | --- |
+| `GET /.well-known/oauth-authorization-server` | Canonical issuer/endpoints, code and refresh grants, S256 and actual auth methods. DCR endpoint is present only when enabled. |
+| `GET /.well-known/oauth-protected-resource/{resourcePath}` | Canonical protected resource, issuer and header-only bearer support. The suffix must equal the configured resource path; metadata is not a resource route. |
+| `GET /mcp/oauth/authorize` | Exact client/redirect, `response_type=code`, state, requested scopes including `mcp:use`, canonical `resource`, S256 challenge. An omitted or empty scope means the client's registered scopes (narrowed on consent) and an omitted resource means the one protected resource; supplied values are validated exactly. Unrecognized parameters are ignored and not stored (RFC 6749 section 3.1); duplicate and array-style keys are rejected. Redirects only to the configured first-party consent UI. |
+| `POST /mcp/oauth/token` | Form-encoded code/verifier exchange or refresh; actual client authentication required every time. A supplied resource must be canonical; an omitted one means the one protected resource. |
+| `POST /mcp/oauth/register` | Controlled JSON DCR, disabled by default. |
+| `POST /mcp/oauth/revoke` | Form-encoded client-authenticated token revocation; unknown or another client's token gets the same empty RFC 7009 response. |
+
+Token/revocation endpoints reject JSON, query parameters, duplicate form keys,
+and array-style keys. `plain` PKCE is never accepted. Code decryption, verifier
+checking, single-use completion and signing remain maintained League behavior.
+Application repositories serialize the relevant connection/code/family/token
+records. A failed verifier or recipient check cannot consume the code.
+
+Policy 3 uses one strict first-party JWT profile: `typ=at+jwt`, `alg=RS256`,
+`iss` exactly the configured issuer, and `aud` as **one JSON string exactly equal
+to the canonical protected resource**. `client_id` separately contains the exact
+public client identifier (UUID or approved CIMD URL); `sub` is the dedicated
+principal UUID, `jti` is the persisted token ID, dates are integers, and `scope`
+is the standard ordered space-delimited scope string. Legacy `scopes`, audience
+arrays, client-ID audiences, `azp` substitutes, mixed claims and missing fields
+are rejected. The response's `resource` property is informational, not bearer
+authority. Ordinary clients should treat access tokens as opaque.
+
+The dedicated Passport access-token entity uses maintained Lcobucci signing.
+The supported League ResourceServer validator checks the raw claim types before
+Lcobucci normalization, then signature/time and exact persisted client identity.
+It supplies the **internal UUID** as trusted `oauth_client_id`; it does not use
+League's stock `aud[0]` client derivation. Formy subsequently checks the exact
+token/subject/client/scope rows, active principal, connection, immutable consent,
+resource/issuer, user security state and membership snapshot. Maintained League
+code/refresh payloads use the public client identifier while application
+repositories persist only internal UUID foreign keys.
+
+The global browser-JWT middleware skips only the canonical resource endpoint
+(alongside its existing artifact exception); the mandatory MCP bearer guard
+handles that token. Browser/control/non-MCP JWT paths are unchanged. A distinct
+revocation-only issuance proof can revoke an expired token or retired metadata
+version; it never creates a credential context or live/worker authority.
+
+Refresh consumes one credential atomically, revokes its old access token, and
+issues a bounded replacement in the same family. Replaying a consumed refresh
+credential revokes the family in a **separate transaction after the failed
+exchange rolls back**, so rollback cannot restore authority. Explicit connection
+revocation or consent reduction invalidates all old principals, codes, access
+tokens, refresh tokens and families.
+Replay qualification covers encrypted credentials within their lifetime;
+League rejects an already-expired encrypted refresh credential before invoking
+the repository's replay hook.
+
+## Explicit policy 3 provisioning and cutover
+
+The `mcp_oauth_policy_state` migration creates storage, **not active authority**.
+Missing, unpublished, quiesced or mismatched issuer/resource/profile state fails
+closed. Credential readers never create state, publish profiles or upgrade a
+Client shared lock to retirement.
+
+Declare the exact reviewed profiles, finite metadata limits and explicit shared
+cache through [application configuration](/development/mcp-client-registration#application-installation).
+The ordinary provider invokes `McpClientsRegistration::register(...)` once before
+resolving Auth services; console and retained workers use the same bootstrap.
+The operator command refuses an uninstalled module. Provision canonical URLs,
+signing/encryption keys and database/cache prerequisites independently. Neither
+provider boot nor configuration caching initializes or publishes issuer policy.
+
+For a genuinely empty installation, explicitly run
+`php artisan mcp:oauth-policy initialize-empty` **before any enrollment**. It
+publishes the exact configured profile map and initializes issuer policy 3 only
+when clients, connections, principals and pending requests are absent. Then use
+the managed enrollment seam. This is an operator/test provisioning ceremony, not
+a provider boot or request-reader side effect.
+
+Existing installations must first fence incoming traffic and drain older
+application/worker binaries at deployment level. Older binaries do not implement
+this gate. Keep them fenced during cutover and rollback. On the new code, run:
+
+```bash
+php artisan mcp:oauth-policy quiesce
+php artisan mcp:oauth-policy publish-profiles
+php artisan mcp:oauth-policy retire-authority --batch=100
+php artisan mcp:oauth-policy activate
+```
+
+Quiesce persists `quiescing` before waiting for admitted Client-share holders.
+It releases those Client locks before consuming live pending rows, preserving
+the browser's pending-to-Client order. Encrypted bytes remain unchanged; expired
+pending rows cannot regain authority because their policy revision is stale. A crash
+leaves the issuer closed; repeat quiesce to finish its drain. Profile publication
+takes quota, identity and exclusive Client locks, permanently retiring changed
+or removed managed versions. Reverting configuration requires another explicit
+publication and fresh version; it never revives retired UUIDs. Unpublished
+configuration is not authority.
+
+Retirement uses bounded keyset discovery batches and canonical per-connection user
+locks; it revokes connections, principals, codes, access/refresh families and
+delegated grants through the existing lifecycle. A crash remains in `retiring`;
+resume the same action. Activation refuses any unretired older-policy or
+wrong-recipient principal. Consent/proposal bytes, hashes, witnesses and expiry
+are not retrofitted. Policy-2 authority needs fresh first-party consent.
+Unchanged-policy/profile-only maintenance may omit whole-source retirement
+after the explicit quiesce/publication procedure; affected client versions still
+retire. Native capability generations and all public exposure settings remain
+unchanged by these commands.
+
+New pending requests freeze policy version/revision and a data-only
+`McpClientBinding`; browser bind/decision recheck it without network. Only outer
+authorization/code/refresh preflight may resolve CIMD, at database depth zero
+and outside any native entitlement scope. Bearer, browser control, saved
+reference, retained worker/result and revocation paths are DB-only. Metadata
+freshness gates new acquisition/issuance, not existing credential lifetimes.
+
+## Browser consent and connection contract
+
+The redirect is
+`consent_url?request_id=<uuid>#handoff=<single-use-secret>`. The trusted UI removes
+the fragment before telemetry and keeps secrets only in transient memory.
+Unauthenticated users complete ordinary Formy login/MFA. There is no resume
+cookie or persistent secret-storage shortcut. Expiry, reload, rebound session,
+or JWT renewal after binding requires an explicit OAuth restart.
+
+All browser control APIs require a real JWT bearer, never a PAT, MCP credential,
+cookie-only session, cached/local actor or impersonation token. Mutations
+additionally require JSON and the exact configured first-party Origin. Safe GETs
+allow absent Origin; any supplied nonmatching Origin is denied. JWT login
+retains existing MFA/SSO behavior. JWT `iat` is not a new operation-reauth proof.
+
+| Method and path | Contract |
+| --- | --- |
+| `POST /mcp/consent-requests/{uuid}/bind` | `{handoff}`. Returns request/expiry, safe actor/client metadata, resource/issuer, exact chosen `redirect_uri`, requested scopes, canonical `requested_grants`, empty `default_authority`, `consent_is_operation_approval:false`, and a one-use `decision_token`. |
+| `POST /mcp/consent-requests/{uuid}/decision` | `{decision:"approve"|"deny", decision_token, authority?}`; optional `connection_id` plus required `consent_version` replaces that exact owner/client connection. Returns `{redirect_url,connection_id}`. Approval contains a code; denial contains only the fixed error fields below. Both callbacks are a **trusted browser handoff**, never tool data. |
+| `GET /mcp/connections?page=N` | `{connections:[summary],has_more:boolean}`, stable pages of 25. |
+| `GET /mcp/connections/{uuid}` | Owner-only `summary`. |
+| `PUT /mcp/connections/{uuid}/grants` | `{consent_version,authority}`. Subset only, new immutable consent version, old credentials revoked, reauthorization required. |
+| `DELETE /mcp/connections/{uuid}` | Owner-only idempotent disconnect, 204. |
+
+Bind is serialized and tied to the canonical user and a hash of that exact JWT.
+Each decision is single-use and rechecks the original encrypted authorization
+request. Concurrent decisions and concurrent reconsents cannot overwrite the
+same expected version.
+
+A genuine denial consumes the request without issuing a connection, consent,
+principal or credential. Its exact validated chosen callback (including native
+loopback port and registered query bytes) receives only `error=access_denied`,
+`error_description=The authorization request was denied.`, the original `state`
+and canonical `iss`. Vendor `hint` or other exception payload fields are never
+forwarded. The UI must retain its strict callback parameter allowlist.
+
+A summary contains only `id`, safe `client` metadata, `consent_version`,
+`authority`, consent/expiry/revocation timestamps, `last_used_at` and
+`reauthorization_required`. Client names are untrusted text, not HTML. Access
+expiry alone does not require browser reauthorization while a usable refresh
+family remains. The `last_used_at` value records successful protected requests.
+
+`requested_grants` derives from actual requested canonical `Grant` cases:
+`{value,category,default_granted:false}`. There is no second grant enum or
+applicability catalog in this layer. Use existing authenticated browser
+workspace/form/field queries for selection; do not invent a parallel metadata
+route or assume registry planning metadata means an implemented operation.
+
+The consent page (`client/pages/settings/mcp/consent.vue`) opens on one
+read-only choice that `client/lib/mcp/simple-consent.js` builds from the
+requested grants: form structure (`context.read`, `workspaces.read`,
+`forms.metadata.read`), or structure and responses (adding `submissions.read`,
+`submissions.aggregate` and `data.sensitive.read`), over the forms the owner
+ticks (each with `field_ids:null`) or a whole workspace (`forms:null`). A level
+is offered only when the request asked for every grant it needs, and only
+requested grants are sent. The full editor (`McpAuthorityEditor`) is its
+advanced settings. The preselected level is page state only: every grant is
+still `default_granted:false`, and nothing is granted until the owner approves.
+
+Known failures have `{error,error_description}` with fixed safe strings.
+Pre-route failures may add an opaque `error_reference`. Important statuses are
+401 invalid browser/bearer/client credentials, 403 denied authority, 409
+`consent_conflict`, 400 `invalid_scope` or `invalid_target`, 422 invalid consent
+shape, 429 configured limits and 503 issuance/configuration unavailable.
+`McpOAuthException` implements the reviewed `McpSafeHttpException` marker;
+arbitrary exception messages never become safe just by suppressing reporting.
+Resource lifecycle failures discovered after the initial bearer guard are also
+`invalid_token` 401 responses with the canonical protected-resource metadata in
+`WWW-Authenticate`. Token endpoint failures remain `invalid_grant` 400; domain
+grant denials remain 403. Invalid issuer/resource configuration remains a safe
+503, not a fabricated authentication challenge.
+
+## Immutable authority and domain integration
+
+Authority has this explicit shape:
+
+```json
+{
+  "account_grants": ["account.read"],
+  "workspaces": [{
+    "workspace_id": 12,
+    "grants": ["forms.metadata.read", "submissions.read"],
+    "forms": [{"form_id": 42, "field_ids": ["field-a", "group", "group::child"]}]
+  }]
+}
+```
+
+`forms:null` explicitly grants the workspace's object scope for the selected
+grants. An array bounds existing form IDs; it never authorizes workspace-level
+creation/import, administration or a move destination. The two explicit metadata
+collection scopes below support bounded form listing and selected-workspace
+navigation without granting ordinary workspace authority.
+`field_ids:null` explicitly selects all fields; an array is a strict allowlist.
+An empty list is an explicit "nothing", never a wildcard: `grants:[]` binds the
+workspace with no grants, `forms:[]` selects no form, and `field_ids:[]` keeps
+the form in scope with none of its fields. The consent page sends one for
+whatever the owner leaves unselected. Until 2026-10-17 the server required at
+least one entry and refused the whole consent with `invalid_scope`, which is how
+the first real Claude connection failed
+(`tests/Feature/Mcp/Clients/McpHostedConsentTest.php`). Only `null` widens.
+Repeaters use canonical `group::child` IDs. A domain data policy must authorize
+the parent group and explicit child; a group alone does not grant siblings.
+Consent and immutable proposal field IDs share `Scalars::field()`'s 202-character
+ceiling, including two full 100-character repeater components. Existing stored
+identifier grammar remains readable; no missing or empty selector becomes a wildcard.
+Historical, query, sort, group, count and output fields use the same bounds.
+Account-scoped workspace creation never silently enrolls the new workspace.
+
+`McpConsent` is append-only at the application model boundary. Each version has
+its own `McpOAuthPrincipal`, bound to canonical user/client/connection/resource.
+Exact consent-time membership row ID, role, authorization revision and update
+timestamp are recorded.
+Removal/rejoin, role reduction **or expansion**, actor block/deletion,
+password/email/MFA enrollment changes, client revocation, consent replacement,
+policy version changes and recipient mismatch invalidate old authority.
+
+`McpCredentialContext::fromRequest()` returns the immutable request identity and
+grant snapshot. `actor()` exposes a cloned canonical User only for shared domain
+operations; it is **not** delegated authorization. Do not fall through to browser
+privilege because `currentAccessToken()` is null. The guard's user is the
+dedicated principal; request state is not cached across requests.
+
+`McpPolicyContext` is a narrow policy-facing interface exposing `actor()`,
+`identifiers()`, `grants()`, `scopeCeiling()` and `authorityFingerprint()`.
+`McpCredentialContext` implements it without changing its public token fields;
+`scopeCeiling()` returns the validated OAuth scope ceiling. A policy view is not
+authentication or approval. The live authorizer entry points still require a
+real `McpCredentialContext`; no worker authority or expiry exception is created
+by implementing the interface.
+
+Use these seams:
+
+- `McpCredentialValidator::revalidate(context)` reloads current authority.
+- `McpCredentialReference::fromContext(context)` stores nonsecret identity,
+  token/family IDs, token scopes and fingerprint in trusted server persistence.
+  `fromReference(reference)` requires the **original access token still valid**.
+  References normalize the exact identifier key set with strict scalar types;
+  JSON object key order is not identity. Missing/extra keys, type coercion,
+  changed values, scopes, family or fingerprint are rejected.
+  Never accept this reference from request arguments or use it to fake a
+  context. The distinct operation-bound execution grant is described in
+  [durable operations](/development/mcp-durable-operations); it does not weaken
+  this original-live-token reference.
+- `McpCredentialValidator::withLocked(context, callback)` locks User then
+  Connection then the active Client in shared mode and supplies fresh context.
+  The callback must still authorize the
+  operation and its independent approval proof.
+- `McpOperationPolicies::register(id, policy)` explicitly associates a canonical
+  operation with a domain policy. `has(id)` is presence only; `forOperation(id)`
+  returns that exact policy. No production policy is registered here.
+- `McpGrantAuthorizer::authorize(context,id,args)` ANDs action, disclosure,
+  conditional sensitive and domain-added grants on **every** returned target.
+  It returns targets/risks, not permission to execute consequential effects.
+- `authorizeDirect()` also denies canonical approval-gated operations and
+  domain risk upgrades. `executeDirect(context,id,args,callback)` holds the
+  lifecycle locks through live policy authorization and the shared operation.
+  Domain locks follow User → Connection → Client → Workspace(s) → Form/object(s).
+  The shared `UserAuthorizationLock` requires an active transaction and uses
+  PostgreSQL `FOR NO KEY UPDATE`: actor updates/deletion remain excluded without
+  blocking unrelated foreign-key references acquired after workspace/form locks.
+  MySQL/MariaDB/SQLite use their supported `FOR UPDATE` query grammar; unknown
+  drivers fail closed. This mutex is not itself authentication or authorization.
+
+Domain policies implement
+`McpOperationPolicy::authorize(context,OperationContract,args)` and return
+`McpOperationAuthorization(targets,usesSensitiveData,requiresApproval,additionalGrants)`.
+Targets are `account()`, `workspace(model)` or `form(model,fieldIds)`. Policies
+must load current objects, apply real Gate/role/entitlement rules, enumerate
+source **and destination** authority, derive sensitivity and risk from server
+data, and deny omitted/unimplemented logic. Every form/workspace/data/contact/
+sending/signing/integration/finance/billing/account/audit/job policy remains its
+own implementation gate; there is no generic admin or plan-based allow.
+
+### Source-read export role boundary
+
+A reviewed `McpSourceReadExportPolicy` extends the existing execution-policy
+contract. The common authorizer honors it only for canonical
+`submissions.export` version 1 with its unchanged export risk, mutating
+artifact effects, fresh approval, frozen selection and required revision.
+It does not mark export direct or authorize source writes.
+
+This exact operation can retain native readonly members' Form `view` access.
+Every target must be a live native form with a nonempty explicit field-ID set;
+account, whole-workspace, collection and missing-field targets are rejected.
+Current native `view`, membership, token scopes and consent bounds still apply.
+Export, submission-read, artifact disclosure, conditional sensitive and
+`JobsRead` grants are ANDed on every original target. All other readonly
+mutations retain their existing denial, including a marker misapplied to
+another operation. No export policy or handler is registered by this layer.
+
+`authorizeResult(context,id,args)` reuses that same evaluator and additionally
+requires current `JobsRead` on the original targets, not merely an account or
+another workspace. It does not attest to artifact readiness. Retained content
+also requires the operation-bound result check described in
+[durable operations](/development/mcp-durable-operations#retained-result-authority).
+
+`authorityFingerprint()` is a SHA-256 hash of safe identifiers, immutable
+grant/membership bounds and token scopes, not credential values or token IDs.
+Revalidate immediately before deriving it for a cursor, and bind the cursor to
+the same live field selection/query/schema revision. Connection lifecycle
+changes dispatch `McpConnectionRevoked` after commit; future jobs/approvals must
+observe it and independently revalidate.
+
+### Explicit metadata read collections
+
+Only canonical `forms.list` / `form_collection` and `workspaces.read` /
+`workspace_navigation` use these scopes. Both are direct, read-only, provider-
+and job-free, with a frozen selection and their exact existing metadata grant.
+No grant vocabulary was added or widened.
+
+`McpAuthorizationTarget::formCollection(Workspace $workspace, array $formIds)`
+binds a real selected workspace to the exact server-resolved returned **and
+lookahead** form IDs. `workspaceNavigation(array $workspaceIds)` binds the exact
+navigation result/lookahead workspace IDs. Alongside existing target properties,
+both expose readonly `collectionKind` and `collectionIds`. IDs must be a list of
+unique positive integers, with a hard maximum of 1,000. These factories describe
+server policy results, never request-supplied authority.
+
+The common authorizer rechecks current membership, object existence, form-to-
+workspace binding, each object's existing `view` Gate, exact selected grants and
+token scope. `McpGrantSet::allowsFormCollection(workspaceId, formIds)` and
+`workspaceNavigationIds()` are narrowly named metadata predicates; token scope
+and live revalidation are still separate requirements. Ordinary
+`allowsWorkspace(grant, workspaceId, null)` remains strict under form-limited
+consent. Creation, import, moves, administration, sensitive disclosure and other
+operations cannot substitute a collection target.
+
+Collection Gate checks select only form `id` / `workspace_id` and workspace `id`;
+they do not hydrate stored definitions or settings. Domain read adapters must
+separately bound and project their selected metadata before JSON hydration.
+
+A resolved form ID list may be empty inside an explicitly granted workspace,
+including when its formerly granted forms have disappeared. An empty navigation
+page still requires a nonempty explicitly selected `workspaces.read` workspace
+universe; account-level scope alone is insufficient. Missing permission is a
+denial, not an empty successful response. Stored consent `forms:[]` remains
+invalid; it is distinct from an empty server-resolved page.
+
+The operation adapter must derive eligible query bounds from live consent and
+Gates **before** applying caller filters, sorting, counting or pagination. Freeze
+result and lookahead IDs in the target, then constrain execution/projection to
+those exact IDs. Empty scopes must not fall back to all forms, synthetic anchor
+objects, excluded-row counts or an unscoped `has_more`. This layer authorizes
+those frozen bounds; it does not implement or certify the adapter's queries.
+
+### Native history and deletion order
+
+The native revision migration backfills `users.security_revision` and
+`user_workspace.authorization_revision` to 1. They are positive finite native
+integers capped at 2,147,483,647. Missing, invalid or exhausted counters fail
+closed; they do not wrap or fall back to timestamps. Policy version 2 requires
+these histories, so policy-1 consents need fresh browser consent. Do not rewrite
+old immutable operation hashes, authority versions or consent records.
+
+Canonical User saves serialize genuine password, email, email-verification and
+blocked-state changes and advance the security revision. The native MFA wrapper
+uses the same actor mutex for enrollment, enable/disable, confirmation,
+verification and recovery regeneration. Configuration/code-identity changes
+advance the revision once; using a recovery code or editing an ordinary profile
+timestamp does not. Nested native MFA calls retain their unsaved state, while
+the outer call reloads state after taking the lock. MFA on/off, block/unblock,
+password restoration and stale cached recovery proof cannot revive old consent.
+
+`WorkspaceMemberships` serializes existing direct add/remove/leave/role writers,
+default workspace creation, guest removal and admin succession. Existing native
+Gates, seat rules and last-admin checks still run under those locks. Genuine
+role changes advance the membership revision, including reduction followed by
+restoration in one clock instant; remove/re-add also changes the membership ID.
+Signup creates User before invitation consumption. Invitation acceptance locks
+and rechecks Workspace before Invite, including the current exact token/email;
+billing dispatch waits for commit.
+
+Canonical User deletion first discovers affected member/creator workspaces and
+locks sorted Users: the deleted user with a strong row lock, affected peers with
+the normal no-key-update mutex. It then locks sorted Workspaces/Forms and
+rechecks the root set. Bounded prefix retries run no cleanup callback or external
+effect. A changed prefix inside an outer transaction returns a conflict instead
+of retrying under incompatible locks. Native callbacks clean provider/journey
+records, memberships and creator-owned forms even in shared/former workspaces.
+Cancelled deletion rolls back cleanup; it cannot return an HTTP success.
+
+Exactly five model observers (User, Workspace, Form, FormIntegration,
+FormSubmission) use `AuditLogger::recordAfterCommit`. They freeze an existing
+redacted scalar snapshot bounded to 64 KiB/depth 32, not a Request/model graph.
+After the outer commit, a short ordered key-share lookup protects both optional
+actor and impersonator FKs. Deleted identities retain safe snapshots with null
+FKs. Rollback discards callbacks; private-origin callbacks reenter private
+execution for delayed persistence failures. Existing synchronous `record()`
+callers retain their original API.
+
+Fresh native MCP execution supplies audit identity explicitly, without changing
+`auth:api`, the default guard or the dedicated Passport principal.
+`AuditLogger::withMcpActor(actor, kind, callback)` freezes only the canonical
+actor ID and existing bounded name/email/type/role fields in the registered
+`McpAuditActorScope`. Its closed scalar snapshot is at most 2 KiB; no Request,
+credential, User model or callback is retained in the scoped binding.
+
+Only the authorized `executeDirect` callback, real ledger adapter commit and
+revalidated durable `withLocked` callback enter this scope. Audit metadata adds
+`mcp_execution:{kind:"live"|"durable",actor_id:int}`. Explicit per-record actor
+overrides, including null, keep their existing meaning; MCP attribution never
+creates an impersonator. The scope restores its previous value in `finally`,
+including nested failures and rollbacks. Model observers capture identity
+before it ends, so the deferred append retains attribution after the outer
+commit. Scoped-origin append failures remain private even after that scope and
+the original request have ended.
+
+The privacy wrapper alone never supplies an end-customer identity. Independent
+operator/system jobs and later ordinary requests retain their own attribution.
+Audit identity is not a credential or an authorization decision.
+
+These audit appends are best-effort: a process crash between domain commit and
+append can leave a missing audit row. They are not durable consent, approval or
+execution evidence. The native writer inventory is not arbitrary SQL
+interception or universal third-party/FK-writer certification. Operator-derived
+roles/configuration, entitlement witnesses and deployment/rollback epochs need
+explicit policy/drain handling; a configuration value returning to its old
+value is not monotonic history.
+
+## Qualification and remaining release gates
+
+PHP 8.3 strict qualification covers real browser login, S256 code issuance,
+League bearer validation, actual public/Basic/Post methods, native loopback
+callbacks, client/provider/principal/resource/consent mismatches, JWT/PAT/cookie/
+local isolation, refresh attenuation/rotation/replay, expiry, account/session
+switches, immutable consent reductions, current membership and canonical
+grant/object/field checks. All use synthetic data and locally generated,
+uncommitted RSA keys.
+
+Run focused feature checks using this checkout's SQLite-memory test environment:
+
+```bash
+cd api
+php -d memory_limit=-1 vendor/bin/pest \
+  tests/Feature/Mcp/McpOAuthFlowTest.php \
+  tests/Feature/Mcp/McpOAuthLifecycleTest.php \
+  tests/Feature/Mcp/McpOAuthClientTest.php \
+  tests/Feature/Mcp/McpConsentTest.php \
+  tests/Feature/Mcp/McpGrantsTest.php \
+  tests/Feature/Mcp/McpAuthorizationIntegrationTest.php \
+  tests/Feature/Mcp/McpReadCollectionAuthorizationTest.php \
+  --fail-on-deprecation --fail-on-phpunit-deprecation \
+  --fail-on-warning --fail-on-notice --fail-on-risky
+```
+
+For real database-lock qualification, run from the repository root with PHP 8.3,
+PDO PostgreSQL, Docker and an already installed `postgres:16-alpine` image:
+
+```bash
+php -d memory_limit=-1 scripts/test-mcp-oauth-postgres.php
+```
+
+When `postgres` and `initdb` are already installed, `--backend=local` creates a
+new private cluster rather than using Docker or an existing PostgreSQL service:
+
+```bash
+php -d memory_limit=-1 scripts/test-mcp-oauth-postgres.php --backend=local
+```
+
+The local backend uses a random loopback-only port, SCRAM credentials and no Unix
+socket. It verifies the owned data directory before creating its database, keeps
+the foreground server attached to the launcher, and stops it before cleanup.
+The server's output goes to `/dev/null` and its logging is off, as in the MCP
+native and live harnesses. Nothing reads that output while the tests run, and
+through a pipe the server's log (checkpoints, terminated connections, the errors
+tests provoke) would fill it: the next backend to log a line would then block
+with its transaction open and stall the suite until its timeout.
+Its server deliberately uses `Asia/Jerusalem`; Laravel's primary and readonly
+PostgreSQL sessions are pinned to the application's UTC clock. This verifies
+that zone-less Eloquent writes and time-bound query parameters do not shift
+`timestampTz` deadlines or schedules. Existing stored instants and hashes are
+not rewritten. Access, family, idle and consent authority end at the exact
+cutoff, not one instant after it.
+Both backends support `--suite=auth` (default), `--suite=operations`, and, when its
+workstream is integrated, `--suite=runtime`.
+
+The launcher creates its own ephemeral PostgreSQL container and database,
+verifies run marker/OID/owner/loopback/driver, isolates Laravel caches, migrates
+the new database, and cleans only its own container/runtime. It never borrows
+another worktree's vendor or application database. Tests observe distinct
+PostgreSQL backend PIDs blocked on real locks before releasing code, refresh,
+consent, quota and execution/revocation races; they also exercise unique,
+non-null and foreign-key constraints. Shell `DB_CONNECTION=pgsql` alone is not
+evidence: the ordinary PHPUnit configuration pins SQLite.
+
+CI runs this launcher in the PostgreSQL job after pulling its fixed image tag.
+It still creates a separate marked container rather than reusing the email
+test service. The existing full backend job also runs the OAuth, grant and
+strict-contract regression tests.
+
+The actor-lock follow-up additionally demonstrates a real user foreign-key
+insert completing while live authorization holds its mutex, a conflicting user
+update waiting and invalidating the next authorization after commit, and two
+authorization mutexes excluding one another. PostgreSQL 16.14 qualification
+passes **10 tests / 106 assertions**; SQLite is not concurrency evidence.
+
+Recorded integrated checks: **131 OAuth/grant tests / 1,309 assertions**,
+**7 PostgreSQL tests / 80 assertions**, and a combined **1,072 tests /
+9,872 assertions** across MCP, executable schemas/projections, canonical read
+collections and existing JWT/PAT/provider/MFA/route regressions. The 39 follow-up
+tests cover frozen read collections, post-guard safe authentication failures,
+strict order-independent references and order-independent primary targets. The
+ordinary Docker API wrapper was unavailable in this worktree, so the broad
+suite used PHP 8.3 with SQLite memory; the PostgreSQL launcher is independent.
+
+Production release still requires complete guarded resource/dispatcher wiring,
+real domain policies/schemas/projections, fresh operation-specific first-party
+approval, explicit durable execution grants for scheduled/asynchronous work,
+finished consent UI/onboarding, reviewed retention, required-host CIMD/DCR and
+OAuth interoperability, secret-safe observability, deployment ingress and real
+disconnect/conformance evidence. OAuth consent is never operation approval.

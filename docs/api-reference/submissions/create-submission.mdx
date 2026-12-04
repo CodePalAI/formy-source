@@ -1,0 +1,134 @@
+---
+title: "Submit a form response"
+description: "Create, resume or edit a public response using its reviewed source versions."
+openapi: post /api/forms/{slug}/answer
+---
+
+Submit answers against the form definition you reviewed. This public operation
+retains the form's publication, password, captcha, validation, feature, quota
+and signing-identity restrictions. An API token does not bypass them.
+
+## Request
+
+Read the accessible public form first and retain its `definition_revision`
+together with the draft. Use the actual field IDs from that same definition.
+
+```http
+POST /api/forms/customer-feedback/answer HTTP/1.1
+Host: formy.co.il
+Content-Type: application/json
+
+{
+  "expected_form_revision": 8,
+  "completion_time": 10,
+  "3700d380-197b-47b9-a008-3acc31bbd506": "Alice",
+  "12461db5-0c19-429e-840b-8de1e359c42f": "alice@example.com"
+}
+```
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `expected_form_revision` | positive integer | Required reviewed form version, not a version fetched automatically at submit time. |
+| Form field IDs | field-specific | Validated strings, numbers, booleans or arrays. |
+| `completion_time` | integer | Optional elapsed seconds. |
+| `is_partial` | boolean | Save a draft only when partial collection is enabled and entitled. |
+| `submission_hash` or `submission_id` | UUID string | An existing respondent capability returned by a saved response. Never a numeric internal ID or a legacy hashid. |
+| `expected_submission_revision` | positive integer | Required for an existing target unless its exact strong public `If-Match` is sent. |
+
+For an existing response, the public header is
+`If-Match: "response-128ecdb3-5ebd-42b7-9525-cc4e343958d9-v3"`.
+It is not interchangeable with an owner response ETag. If you also send the
+body version, the two must agree.
+
+## Honest creation receipts
+
+Some new complete responses are queued. `200 OK` with
+`processing_status: "accepted"` acknowledges admission for processing, **not**
+an already saved response. It contains no invented row ID, revision or ETag:
+
+```json
+{
+  "type": "success",
+  "message": "Form submission accepted for processing.",
+  "is_first_submission": true,
+  "processing_status": "accepted",
+  "form_revision": 8,
+  "redirect": false
+}
+```
+
+Synchronous saves report their actual committed response:
+
+```json
+{
+  "type": "success",
+  "message": "Form submission saved.",
+  "processing_status": "saved",
+  "submission_target": "explicit",
+  "submission_status": "completed",
+  "form_revision": 8,
+  "submission_id": "128ecdb3-5ebd-42b7-9525-cc4e343958d9",
+  "submission_hash": "128ecdb3-5ebd-42b7-9525-cc4e343958d9",
+  "submission_revision": 3,
+  "etag": "\"response-128ecdb3-5ebd-42b7-9525-cc4e343958d9-v3\"",
+  "submission_editable": true,
+  "is_first_submission": true,
+  "redirect": false
+}
+```
+
+`submission_editable` is `false` for a completed response that carries a
+signature: its respondent can no longer edit it, so do not offer an edit.
+
+Use returned versions, not an assumed increment. Signing transitions can
+advance the semantic response version more than once during a transaction.
+`is_first_submission` is the admission-time observation, not a unique-event
+receipt or a concurrency guarantee.
+
+## Draft continuation and editing
+
+A partial save uses the same synchronous acknowledgement with
+`submission_status: "partial"`. Retain its UUID, row version and original form
+version with the local draft. Each continuation must use the latest
+**acknowledged** row version for that same draft; serialize autosaves so an
+older response cannot overwrite a newer acknowledged base.
+
+Send `is_partial: false` with the same capability and versions to complete that
+draft. A completed response cannot be changed back into a partial response.
+A later completed-response edit also requires the editable-submissions feature,
+and is refused for a signed response with `403` and
+`"code": "signed_response_locked"`; the UUID fetch refuses it the same way. A
+draft is not signed until it is completed, so it can still be finished.
+
+There is no new public partial-response reader. The existing UUID fetch is
+available only for an entitled editable completed response. If a partial-only
+draft conflicts or has no retained version, keep the local answers and stop;
+do not fetch a fresh version and overwrite blindly. Starting a separate new
+response is an explicit user choice.
+
+## Configured value matching
+
+When the owner enables eligible `database_fields_update` fields, the server
+resolves the match atomically under the form/response transaction. Matching is
+not permission to read or edit an arbitrary row. A matched acknowledgement has
+`submission_target: "matched"` and does **not** disclose the target UUID, row
+revision, ETag, previous answers or PDF. Invalid or ambiguous matching fails
+closed instead of selecting an arbitrary row. The existing signing-lock
+behavior can create a separate response rather than overwrite a routed one.
+A match onto a completed signed response, complete or partial, is refused with
+`403` and `"code": "signed_response_locked"`, and nothing is written.
+
+## Errors
+
+| Status | Meaning |
+| --- | --- |
+| `403` | Answer/edit/partial capability or feature is unavailable. A refusal by the owner's plan (`type: "plan_limit"`, with `code` `signed_submissions` or `workspace_storage`) carries only `type`, `code` and a message for the respondent, never the owner's limit, usage or plan. |
+| `404` | The form or addressed response is unavailable. |
+| `409` | The response revision counter is exhausted. |
+| `412` | The reviewed form or response changed. Retain local work and review before retrying. |
+| `422` | Invalid answers, preconditions, matching configuration or a completed-to-partial request. |
+| `423` | The existing response is locked for signing. |
+| `428` | The original form or existing-response version is missing. |
+
+These preconditions also apply to programmatic clients. Updating a request with
+the newest version automatically is not conflict recovery.

@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "path": "/blog/google-forms-rtl-guide",
+  "inputs": {
+    "content": "b30b8eb04979",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/blog/google-forms-rtl-guide.d3d0ecae5bbe.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 45348,
+    "sourceType": "digitalCreation",
+    "alt": "טופס בעברית: מה לבדוק לפני ששולחים. פותחים את קישור המילוי כמו נמען, במחשב ובטלפון, ובודקים יישור והודעות. מדריך בבלוג של Formy.",
+    "previous": [
+      {
+        "src": "/img/og/blog/google-forms-rtl-guide.3673c6da0c9c.jpg",
+        "bytes": 45961,
+        "until": "2027-05-20"
+      }
+    ]
+  },
+  "figures": [
+    {
+      "id": "cover",
+      "alt": "טופס בעברית: מה לבדוק לפני ששולחים. פותחים את קישור המילוי כמו נמען, במחשב ובטלפון, ובודקים יישור והודעות. מדריך בבלוג של Formy.",
+      "width": 1200,
+      "height": 630,
+      "sourceType": "digitalCreation",
+      "files": [
+        {
+          "src": "/img/figures/blog/google-forms-rtl-guide-cover-480.80acc52e87c0.avif",
+          "type": "image/avif",
+          "width": 480,
+          "height": 252,
+          "bytes": 6220
+        },
+        {
+          "src": "/img/figures/blog/google-forms-rtl-guide-cover-480.d93ea48f936f.webp",
+          "type": "image/webp",
+          "width": 480,
+          "height": 252,
+          "bytes": 10522
+        },
+        {
+          "src": "/img/figures/blog/google-forms-rtl-guide-cover-800.0c5a58fd76c6.avif",
+          "type": "image/avif",
+          "width": 800,
+          "height": 420,
+          "bytes": 9700
+        },
+        {
+          "src": "/img/figures/blog/google-forms-rtl-guide-cover-800.151468bd4a19.webp",
+          "type": "image/webp",
+          "width": 800,
+          "height": 420,
+          "bytes": 17834
+        },
+        {
+          "src": "/img/figures/blog/google-forms-rtl-guide-cover-1200.c666b346a10f.avif",
+          "type": "image/avif",
+          "width": 1200,
+          "height": 630,
+          "bytes": 11921
+        },
+        {
+          "src": "/img/figures/blog/google-forms-rtl-guide-cover-1200.070079a4bfbe.webp",
+          "type": "image/webp",
+          "width": 1200,
+          "height": 630,
+          "bytes": 27610
+        }
+      ]
+    }
+  ]
+}

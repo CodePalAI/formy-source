@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/help/add-signature-and-stamp",
+  "inputs": {
+    "content": "b17a634228b0",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/help/add-signature-and-stamp.0679828671d8.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 61244,
+    "sourceType": "composite",
+    "alt": "איך מוסיפים לטופס חתימה וחותמת. מאמר במרכז העזרה של Formy, עם צילום מסך של חתימה בדיו שחורה מעל חותמת מלבנית כחולה של חברה בדויה, בשדה \"חתימה וחותמת של החברה\"."
+  },
+  "figures": []
+}

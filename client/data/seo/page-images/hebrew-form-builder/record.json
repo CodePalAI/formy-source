@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "path": "/hebrew-form-builder",
+  "inputs": {
+    "content": null,
+    "page": null
+  },
+  "figures": [],
+  "pending": {
+    "reason": "New English page of 2026-11-26; its card is rendered once the page is live"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "facts": {
+    "name": "פנייה לשכירת דירה",
+    "government": false,
+    "withShot": true,
+    "form": {
+      "title": null,
+      "formTitle": "פנייה לשכירת דירה",
+      "labels": [
+        "מזהה הנכס או המודעה",
+        "כתובת הנכס או האזור",
+        "שם הפונה",
+        "דוא\"ל",
+        "טלפון",
+        "איך עדיף לחזור אליכם"
+      ],
+      "titleBelowField": false,
+      "introShare": 0.16,
+      "fieldCount": 5,
+      "multiPage": false
+    }
+  },
+  "drawn": {
+    "kicker": "תבנית טופס",
+    "headline": "פנייה לשכירת דירה"
+  },
+  "lines": {
+    "headline": [
+      "פנייה לשכירת דירה"
+    ]
+  }
+}
