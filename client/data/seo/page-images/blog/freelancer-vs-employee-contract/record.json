@@ -1,0 +1,126 @@
+{
+  "schema": 1,
+  "path": "/blog/freelancer-vs-employee-contract",
+  "inputs": {
+    "content": "83791abca648",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/blog/freelancer-vs-employee-contract.fc38688ea67c.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 64288,
+    "sourceType": "composite",
+    "alt": "הסכם עבודה עם חשבונית: עצמאי מול שכיר. מדריך בבלוג של Formy, עם צילום מסך של התבנית \"הסכם התקשרות למתן שירותים\" בטלפון."
+  },
+  "figures": [
+    {
+      "id": "cover",
+      "alt": "הסכם עבודה עם חשבונית: עצמאי מול שכיר. מדריך בבלוג של Formy, עם צילום מסך של התבנית \"הסכם התקשרות למתן שירותים\" בטלפון.",
+      "width": 1200,
+      "height": 630,
+      "sourceType": "composite",
+      "files": [
+        {
+          "src": "/img/figures/blog/freelancer-vs-employee-contract-cover-480.ab4253271c07.avif",
+          "type": "image/avif",
+          "width": 480,
+          "height": 252,
+          "bytes": 7305
+        },
+        {
+          "src": "/img/figures/blog/freelancer-vs-employee-contract-cover-480.9f12e548112c.webp",
+          "type": "image/webp",
+          "width": 480,
+          "height": 252,
+          "bytes": 11218
+        },
+        {
+          "src": "/img/figures/blog/freelancer-vs-employee-contract-cover-800.e7908ec687ac.avif",
+          "type": "image/avif",
+          "width": 800,
+          "height": 420,
+          "bytes": 12219
+        },
+        {
+          "src": "/img/figures/blog/freelancer-vs-employee-contract-cover-800.87b33db49d99.webp",
+          "type": "image/webp",
+          "width": 800,
+          "height": 420,
+          "bytes": 20182
+        },
+        {
+          "src": "/img/figures/blog/freelancer-vs-employee-contract-cover-1200.12cbcff372ac.avif",
+          "type": "image/avif",
+          "width": 1200,
+          "height": 630,
+          "bytes": 16820
+        },
+        {
+          "src": "/img/figures/blog/freelancer-vs-employee-contract-cover-1200.cfee30ce5b4e.webp",
+          "type": "image/webp",
+          "width": 1200,
+          "height": 630,
+          "bytes": 32238
+        }
+      ]
+    },
+    {
+      "id": "freelance-round-provider-step",
+      "kind": "capture",
+      "source": "freelance-round-step",
+      "section": "איך מכינים וחותמים הסכם התקשרות אונליין",
+      "alt": "הגדרות סבב החתימות ב-Formy: בסדר הסבב, אחרי משיב הטופס, בא השלב \"חתימת נותן השירות\". בשלב נדרשת חתימה בלי חותמת, והנמען נקבע לפי תשובה בטופס, בשדה \"אימייל נותן השירות\"",
+      "caption": "צילום מסך מ-13.11.2026 של סבב החתימות בטופס לדוגמה שנוצר מהתבנית \"הסכם התקשרות למתן שירותים\": בשלב \"חתימת נותן השירות\" שנוסף לו נשלחת בקשת חתימה לכתובת שממלא הטופס מזין בשדה \"אימייל נותן השירות\".",
+      "width": 1072,
+      "height": 1048,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/blog/freelancer-vs-employee-contract-freelance-round-provider-step-536.bbd7ec829b51.avif",
+          "type": "image/avif",
+          "width": 536,
+          "height": 524,
+          "bytes": 9249
+        },
+        {
+          "src": "/img/figures/blog/freelancer-vs-employee-contract-freelance-round-provider-step-536.9dfbc5d9b2a7.webp",
+          "type": "image/webp",
+          "width": 536,
+          "height": 524,
+          "bytes": 13794
+        },
+        {
+          "src": "/img/figures/blog/freelancer-vs-employee-contract-freelance-round-provider-step-1072.33ca3717ae11.avif",
+          "type": "image/avif",
+          "width": 1072,
+          "height": 1048,
+          "bytes": 15318
+        },
+        {
+          "src": "/img/figures/blog/freelancer-vs-employee-contract-freelance-round-provider-step-1072.febe995ae032.webp",
+          "type": "image/webp",
+          "width": 1072,
+          "height": 1048,
+          "bytes": 28160
+        }
+      ],
+      "crop": {
+        "x": 50,
+        "y": 181,
+        "width": 536,
+        "height": 524
+      },
+      "capturedAt": "2026-11-13",
+      "stackCommit": "15de4b7102e9117841ab99797b8693aaadc10294",
+      "captureRun": "20261113-121428",
+      "inputs": {
+        "content": "9a3a91744c57",
+        "image": "3f0b5ef73345",
+        "scene": "7691cbe56686",
+        "encoder": "60894305004d"
+      }
+    }
+  ]
+}

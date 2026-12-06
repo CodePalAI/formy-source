@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/compare/signflow",
+  "inputs": {
+    "content": "6b27cc3178ca",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/compare/signflow.e148d33b74d7.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 41636,
+    "sourceType": "digitalCreation",
+    "alt": "Formy מול SignFlow. איך כל מערכת מתמחרת: קרדיטים, מנוי ותוספות, ומתי להישאר עם SignFlow. השוואה של Formy."
+  },
+  "figures": []
+}

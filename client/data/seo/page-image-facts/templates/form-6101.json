@@ -1,0 +1,28 @@
+{
+  "facts": {
+    "name": "שאלון הכנה לטופס 6101 (דין וחשבון רב שנתי)",
+    "government": true,
+    "withShot": true,
+    "form": {
+      "title": null,
+      "formTitle": "שאלון הכנה לטופס 6101",
+      "labels": [
+        "מה צריך לעשות בביטוח הלאומי?"
+      ],
+      "titleBelowField": false,
+      "introShare": 0.19,
+      "fieldCount": 1,
+      "multiPage": true
+    }
+  },
+  "drawn": {
+    "kicker": "טפסים ממשלתיים",
+    "headline": "שאלון הכנה לטופס 6101 (דין וחשבון רב שנתי)"
+  },
+  "lines": {
+    "headline": [
+      "שאלון הכנה לטופס 6101",
+      "(דין וחשבון רב שנתי)"
+    ]
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "ResponseCode": 5096,
+  "Description": "עסקה ממתינה או לא נמצאה",
+  "TerminalNumber": 0,
+  "LowProfileId": "00000000-0000-0000-0000-000000000000",
+  "TranzactionId": 0,
+  "ReturnValue": null,
+  "Operation": null,
+  "UIValues": {
+    "CardOwnerEmail": "",
+    "CardOwnerName": "",
+    "CardOwnerPhone": "",
+    "CardOwnerIdentityNumber": "",
+    "NumOfPayments": 0,
+    "CardYear": 0,
+    "CardMonth": 0,
+    "CustomFields": [],
+    "IsAbroadCard": false
+  },
+  "DocumentInfo": null,
+  "TokenInfo": null,
+  "SuspendedInfo": null,
+  "TranzactionInfo": null,
+  "ExternalPaymentVector": null,
+  "Country": null,
+  "UTM": null,
+  "IssuerAuthCodeDescription": null,
+  "AccountId": null
+}

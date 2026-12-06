@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "path": "/templates/health-declaration-form-template",
+  "inputs": {
+    "content": "b20ea127e6b7",
+    "page": "ef8bb5ad53c5",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/templates/health-declaration-form-template.be493c5c7682.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 80899,
+    "sourceType": "composite",
+    "alt": "הצהרת בריאות לחוגים, קייטנות ואירועים. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון.",
+    "previous": [
+      {
+        "src": "/img/og/templates/health-declaration-form-template.b849b59db70c.jpg",
+        "bytes": 80944,
+        "until": "2027-05-08"
+      }
+    ]
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "הצהרת בריאות לחוגים, קייטנות ואירועים, עם טקסט פתיחה ואחריו השדות מועד הפעילות או טווח התאריכים, קבוצה או מקום הפעילות ועוד",
+      "caption": "כך נראה הטופס \"הצהרת בריאות לחוגים, קייטנות ואירועים\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/health-declaration-form-template-phone-390.7d2e4ea44955.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 20316
+        },
+        {
+          "src": "/img/figures/templates/health-declaration-form-template-phone-390.60fd5e258f75.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 33696
+        },
+        {
+          "src": "/img/figures/templates/health-declaration-form-template-phone-780.31d9832daa5c.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 31083
+        },
+        {
+          "src": "/img/figures/templates/health-declaration-form-template-phone-780.204ea0f61b95.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 69092
+        }
+      ]
+    }
+  ]
+}

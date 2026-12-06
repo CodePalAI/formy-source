@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/developers/webhooks",
+  "inputs": {
+    "content": "6a17e93cd440",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/developers/webhooks.53d1b91dde7c.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 53026,
+    "sourceType": "digitalCreation",
+    "alt": "Formy webhooks: payload and signature. Formy developer docs, with the X-Formy-Signature header over the start of a webhook body: the form ID, title and slug."
+  },
+  "figures": []
+}

@@ -1,0 +1,8 @@
+{
+  "schema": "formy.lastmod-neutral-manifest/v1",
+  "name": "template-video-descriptions-2026-11-15",
+  "description": "A hub dated from a whole data directory, in the commit that carries \"Lastmod-Neutral-Manifest: client/data/seo/lastmod-neutral-manifests/template-video-descriptions-2026-11-15.json\". That commit changes the description of fifteen template videos in client/data/templates/videos/. /videos renders each template video's title, duration and poster, and its JSON-LD lists each watch page's path and title; it renders no template video's description, so it did not change and generate-sitemap-lastmod.mjs keeps its date. The fifteen template pages are not listed: each renders its video's description under the player and in its VideoObject. Written by hand for one commit, not by lastmod-squash-manifest.mjs; the batch is in docs/seo/decision-log/2026-11-15-other-plan-gates-named.md.",
+  "urls": [
+    "/videos"
+  ]
+}
