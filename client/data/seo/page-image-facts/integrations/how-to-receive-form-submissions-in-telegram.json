@@ -1,0 +1,28 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/integrations/how-to-receive-form-submissions-in-telegram",
+    "cover": false,
+    "entry": {
+      "kicker": "אינטגרציות",
+      "headline": "קבלת תגובות לטופס ב-Telegram",
+      "sub": "מחברים חשבון Telegram דרך הבוט של Formy ומקבלים כל תגובה חדשה"
+    },
+    "names": []
+  },
+  "drawn": {
+    "kicker": "אינטגרציות",
+    "headline": "קבלת תגובות לטופס ב-Telegram",
+    "sub": "מחברים חשבון Telegram דרך הבוט של Formy ומקבלים כל תגובה חדשה"
+  },
+  "lines": {
+    "headline": [
+      "קבלת תגובות",
+      "לטופס ב-Telegram"
+    ],
+    "sub": [
+      "מחברים חשבון Telegram דרך הבוט",
+      "של Formy ומקבלים כל תגובה חדשה"
+    ]
+  }
+}

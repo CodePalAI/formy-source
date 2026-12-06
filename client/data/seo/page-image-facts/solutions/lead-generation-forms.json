@@ -1,0 +1,27 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/solutions/lead-generation-forms",
+    "cover": false,
+    "entry": {
+      "kicker": "לידים ופניות",
+      "headline": "איסוף לידים והכנה לשיחת המשך",
+      "visual": {
+        "phone": "/templates/sales-lead-capture-form-template"
+      }
+    },
+    "names": [
+      "טופס לידים למכירות"
+    ]
+  },
+  "drawn": {
+    "kicker": "לידים ופניות",
+    "headline": "איסוף לידים והכנה לשיחת המשך"
+  },
+  "lines": {
+    "headline": [
+      "איסוף לידים",
+      "והכנה לשיחת המשך"
+    ]
+  }
+}
