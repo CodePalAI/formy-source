@@ -1,0 +1,325 @@
+{
+  "_contract": "Shared by api/tests/Feature/Forms/LogicHiddenAnswersTest.php (LogicHiddenAnswers, the submit path, the email's FormSubmissionFormatter) and client/test/unit/logic-hidden-parity.test.ts (logic-hidden-answers.js, the PDF's buildPdfBlocks). `answers` is what the browser sends, or for a case that is not submitted, a response already stored. `hidden_by_rules` is every field whose own rule hides it for those answers, re-evaluated without hidden answers until nothing more hides. `stored` is what the server keeps. `shown` is the answered fields the email and the PDF both print for `stored`; `shown_with_hidden` is the same with hidden fields included (email showHiddenFields, pdf_settings.include_hidden_fields).",
+  "properties": [
+    {
+      "id": "car",
+      "name": "יש לך רכב?",
+      "type": "select",
+      "hidden": false,
+      "required": false,
+      "select": {
+        "options": [
+          { "id": "car-yes", "name": "כן" },
+          { "id": "car-no", "name": "לא" }
+        ]
+      }
+    },
+    {
+      "id": "plate",
+      "name": "מספר רישוי",
+      "type": "text",
+      "hidden": true,
+      "required": false,
+      "logic": {
+        "conditions": {
+          "operatorIdentifier": "and",
+          "children": [
+            { "identifier": "car", "value": { "operator": "equals", "property_meta": { "id": "car", "type": "select" }, "value": "כן" } }
+          ]
+        },
+        "actions": ["show-block"]
+      }
+    },
+    {
+      "id": "model",
+      "name": "דגם",
+      "type": "text",
+      "hidden": false,
+      "required": false,
+      "logic": {
+        "conditions": {
+          "operatorIdentifier": "and",
+          "children": [
+            { "identifier": "car", "value": { "operator": "equals", "property_meta": { "id": "car", "type": "select" }, "value": "לא" } }
+          ]
+        },
+        "actions": ["hide-block"]
+      }
+    },
+    {
+      "id": "color",
+      "name": "צבע",
+      "type": "text",
+      "required": false,
+      "logic": {
+        "conditions": {
+          "operatorIdentifier": "and",
+          "children": [
+            { "identifier": "car", "value": { "operator": "equals", "property_meta": { "id": "car", "type": "select" }, "value": "לא" } }
+          ]
+        },
+        "actions": ["hide-block"]
+      }
+    },
+    {
+      "id": "parking",
+      "name": "צריך חניה?",
+      "type": "text",
+      "hidden": true,
+      "required": false,
+      "logic": {
+        "conditions": {
+          "operatorIdentifier": "and",
+          "children": [
+            { "identifier": "plate", "value": { "operator": "is_not_empty", "property_meta": { "id": "plate", "type": "text" }, "value": true } }
+          ]
+        },
+        "actions": ["show-block"]
+      }
+    },
+    {
+      "id": "utm",
+      "name": "מקור",
+      "type": "text",
+      "hidden": true,
+      "required": false
+    },
+    {
+      "id": "notes",
+      "name": "הערות",
+      "type": "text",
+      "hidden": false,
+      "required": false
+    },
+    {
+      "id": "nights",
+      "name": "מספר לילות",
+      "type": "number",
+      "hidden": false,
+      "required": false
+    },
+    {
+      "id": "late_checkout",
+      "name": "שעת עזיבה מאוחרת",
+      "type": "text",
+      "hidden": true,
+      "required": false,
+      "logic": {
+        "conditions": {
+          "operatorIdentifier": "and",
+          "children": [
+            { "identifier": "nights", "value": { "operator": "greater_than", "property_meta": { "id": "nights", "type": "number" }, "value": 3 } }
+          ]
+        },
+        "actions": ["show-block"]
+      }
+    }
+  ],
+  "cases": [
+    {
+      "name": "a choice changed back to no drops what it hid, and what that had revealed",
+      "submit": true,
+      "answers": { "car": "לא", "plate": "12-345-67", "model": "Mazda 3", "color": "אדום", "parking": "כן", "utm": "newsletter", "notes": "שלום", "nights": 2, "late_checkout": "14:00" },
+      "hidden_by_rules": ["plate", "model", "color", "parking", "late_checkout"],
+      "stored": { "car": "לא", "utm": "newsletter", "notes": "שלום", "nights": 2 },
+      "shown": ["car", "notes", "nights"],
+      "shown_with_hidden": ["car", "utm", "notes", "nights"]
+    },
+    {
+      "name": "answers a choice revealed are kept",
+      "submit": true,
+      "answers": { "car": "כן", "plate": "12-345-67", "model": "Mazda 3", "color": "אדום", "parking": "כן", "utm": "newsletter", "nights": 5, "late_checkout": "14:00" },
+      "hidden_by_rules": [],
+      "stored": { "car": "כן", "plate": "12-345-67", "model": "Mazda 3", "color": "אדום", "parking": "כן", "utm": "newsletter", "nights": 5, "late_checkout": "14:00" },
+      "shown": ["car", "plate", "model", "color", "parking", "nights", "late_checkout"],
+      "shown_with_hidden": ["car", "plate", "model", "color", "parking", "utm", "nights", "late_checkout"]
+    },
+    {
+      "name": "a rule on a number drops only its own answer",
+      "submit": true,
+      "answers": { "car": "כן", "model": "Mazda 3", "nights": 3, "late_checkout": "14:00" },
+      "hidden_by_rules": ["parking", "late_checkout"],
+      "stored": { "car": "כן", "model": "Mazda 3", "nights": 3 },
+      "shown": ["car", "model", "nights"],
+      "shown_with_hidden": ["car", "model", "nights"]
+    },
+    {
+      "name": "a response stored before the fix keeps its stale answers out of both documents",
+      "submit": false,
+      "answers": { "car": "לא", "plate": "12-345-67", "model": "Mazda 3", "utm": "newsletter" },
+      "hidden_by_rules": ["plate", "model", "color", "parking", "late_checkout"],
+      "stored": { "car": "לא", "plate": "12-345-67", "model": "Mazda 3", "utm": "newsletter" },
+      "shown": ["car"],
+      "shown_with_hidden": ["car", "plate", "model", "utm"]
+    },
+    {
+      "name": "a choice stored as the option's id reads as its name",
+      "submit": false,
+      "answers": { "car": "car-yes", "plate": "12-345-67", "model": "Mazda 3", "nights": 4, "late_checkout": "14:00" },
+      "hidden_by_rules": [],
+      "stored": { "car": "car-yes", "plate": "12-345-67", "model": "Mazda 3", "nights": 4, "late_checkout": "14:00" },
+      "shown": ["car", "plate", "model", "nights", "late_checkout"],
+      "shown_with_hidden": ["car", "plate", "model", "nights", "late_checkout"]
+    }
+  ],
+  "counted": {
+    "_contract": "Shared by LogicHiddenAnswersTest.php (LogicHiddenAnswers::resolve and the submit path) and logic-hidden-parity.test.ts (countedResponse, which the form manager shows). `excluded` is every field the respondent's final path hid or skipped, answered or not: an answer to one is neither stored nor counted. `computed` is the totals of the answers kept, which the respondent's screen shows and the server stores. `stored` is the answers the server keeps; with `submit` the case is also posted to the server.",
+    "properties": [
+      { "id": "route", "name": "סוג לקוח", "type": "select", "hidden": false, "select": { "options": [ { "id": "route-business", "name": "עסקי" }, { "id": "route-private", "name": "פרטי" } ] } },
+      { "id": "extras", "name": "להוסיף תוספות?", "type": "select", "hidden": false, "select": { "options": [ { "id": "extras-yes", "name": "כן" }, { "id": "extras-no", "name": "לא" } ] } },
+      { "id": "qty", "name": "כמה תוספות", "type": "number", "hidden": true, "prefill": 0, "logic": { "conditions": { "operatorIdentifier": "and", "children": [ { "identifier": "extras", "value": { "operator": "equals", "property_meta": { "id": "extras", "type": "select" }, "value": "כן" } } ] }, "actions": ["show-block"] } },
+      { "id": "price", "name": "מחיר בסיס", "type": "number", "hidden": false },
+      { "id": "break_company", "name": "פרטי החברה", "type": "nf-page-break", "logic": { "conditions": { "operatorIdentifier": "and", "children": [ { "identifier": "route", "value": { "operator": "equals", "property_meta": { "id": "route", "type": "select" }, "value": "פרטי" } } ] }, "actions": ["skip-to-page"], "skipTo": "break_gift" } },
+      { "id": "company", "name": "שם החברה", "type": "text", "hidden": false },
+      { "id": "employees", "name": "מספר עובדים", "type": "number", "hidden": false },
+      { "id": "break_gift", "name": "מתנה", "type": "nf-page-break", "logic": { "conditions": { "operatorIdentifier": "and", "children": [ { "identifier": "total", "value": { "operator": "less_than", "property_meta": { "id": "total", "type": "computed" }, "value": 60 } } ] }, "actions": ["skip-to-page"], "skipTo": "break_end" } },
+      { "id": "gift", "name": "בחירת מתנה", "type": "text", "hidden": false },
+      { "id": "break_end", "name": "סיום", "type": "nf-page-break" },
+      { "id": "notes", "name": "הערות", "type": "text", "hidden": false },
+      { "id": "total", "name": "סך הכל", "type": "computed", "formula": "{price} + {qty} * 10" }
+    ],
+    "cases": [
+      {
+        "name": "a business customer with extras walks every page",
+        "submit": true,
+        "answers": { "route": "עסקי", "extras": "כן", "qty": 3, "price": 50, "company": "אקמה", "employees": 12, "gift": "ספל", "notes": "תודה" },
+        "excluded": [],
+        "computed": { "total": 80 },
+        "stored": { "route": "עסקי", "extras": "כן", "qty": 3, "price": 50, "company": "אקמה", "employees": 12, "gift": "ספל", "notes": "תודה" }
+      },
+      {
+        "name": "a private customer skips the company page, and its answers go",
+        "submit": true,
+        "answers": { "route": "פרטי", "extras": "כן", "qty": 3, "price": 50, "company": "אקמה", "employees": 12, "gift": "ספל", "notes": "תודה" },
+        "excluded": ["company", "employees"],
+        "computed": { "total": 80 },
+        "stored": { "route": "פרטי", "extras": "כן", "qty": 3, "price": 50, "gift": "ספל", "notes": "תודה" }
+      },
+      {
+        "name": "dropping the extras takes their quantity out of the total, and the page that total opened",
+        "submit": true,
+        "answers": { "route": "עסקי", "extras": "לא", "qty": 3, "price": 50, "company": "אקמה", "employees": 12, "gift": "ספל", "notes": "תודה" },
+        "excluded": ["gift", "qty"],
+        "computed": { "total": 50 },
+        "stored": { "route": "עסקי", "extras": "לא", "price": 50, "company": "אקמה", "employees": 12, "notes": "תודה" }
+      },
+      {
+        "name": "a choice stored as the option's id routes as its name",
+        "submit": false,
+        "answers": { "route": "route-private", "extras": "extras-no", "qty": 3, "price": 50, "company": "אקמה", "notes": "תודה" },
+        "excluded": ["company", "employees", "qty"],
+        "computed": { "total": 50 },
+        "stored": { "route": "route-private", "extras": "extras-no", "price": 50, "notes": "תודה" }
+      }
+    ]
+  },
+  "routes": {
+    "_contract": "Shared by FormPageReachabilityTest.php (FormPageReachability) and logic-hidden-parity.test.ts (page-reachability.js): the fields on pages the browser's route never reaches, for `values`.",
+    "cases": [
+      {
+        "name": "a skip on a page that shows nothing is never taken",
+        "properties": [
+          { "id": "a", "type": "text" },
+          { "id": "b0", "type": "nf-page-break" },
+          { "id": "x", "type": "text", "hidden": true },
+          { "id": "b1", "type": "nf-page-break", "logic": { "conditions": { "operatorIdentifier": "and", "children": [ { "identifier": "a", "value": { "operator": "equals", "property_meta": { "id": "a", "type": "text" }, "value": "go" } } ] }, "actions": ["skip-to-page"], "skipTo": "b2" } },
+          { "id": "y", "type": "text" },
+          { "id": "b2", "type": "nf-page-break" },
+          { "id": "z", "type": "text" }
+        ],
+        "values": { "a": "go" },
+        "unreached": ["b1", "x"]
+      },
+      {
+        "name": "a skip to a page that shows nothing lands on the next one that does",
+        "properties": [
+          { "id": "a", "type": "text" },
+          { "id": "b0", "type": "nf-page-break", "logic": { "conditions": { "operatorIdentifier": "and", "children": [ { "identifier": "a", "value": { "operator": "equals", "property_meta": { "id": "a", "type": "text" }, "value": "go" } } ] }, "actions": ["skip-to-page"], "skipTo": "b1" } },
+          { "id": "m", "type": "text" },
+          { "id": "b1", "type": "nf-page-break" },
+          { "id": "h", "type": "text", "hidden": true },
+          { "id": "b2", "type": "nf-page-break" },
+          { "id": "z", "type": "text" }
+        ],
+        "values": { "a": "go" },
+        "unreached": ["b1", "b2", "h", "m"]
+      },
+      {
+        "name": "a skip to a break with nothing after it before the next break goes nowhere",
+        "properties": [
+          { "id": "a", "type": "text" },
+          { "id": "b0", "type": "nf-page-break", "logic": { "conditions": { "operatorIdentifier": "and", "children": [ { "identifier": "a", "value": { "operator": "equals", "property_meta": { "id": "a", "type": "text" }, "value": "go" } } ] }, "actions": ["skip-to-page"], "skipTo": "b1" } },
+          { "id": "b1", "type": "nf-page-break" },
+          { "id": "m", "type": "text" },
+          { "id": "b2", "type": "nf-page-break" },
+          { "id": "z", "type": "text" }
+        ],
+        "values": { "a": "go" },
+        "unreached": []
+      },
+      {
+        "name": "a hidden page break splits nothing, so its skip goes nowhere",
+        "properties": [
+          { "id": "a", "type": "text" },
+          { "id": "b0", "type": "nf-page-break", "hidden": true, "logic": { "conditions": { "operatorIdentifier": "and", "children": [ { "identifier": "a", "value": { "operator": "equals", "property_meta": { "id": "a", "type": "text" }, "value": "go" } } ] }, "actions": ["skip-to-page"], "skipTo": "b1" } },
+          { "id": "m", "type": "text" },
+          { "id": "b1", "type": "nf-page-break" },
+          { "id": "z", "type": "text" }
+        ],
+        "values": { "a": "go" },
+        "unreached": []
+      },
+      {
+        "name": "a classic form follows the skip",
+        "properties": [
+          { "id": "a", "type": "text" },
+          { "id": "b0", "type": "nf-page-break", "logic": { "conditions": { "operatorIdentifier": "and", "children": [ { "identifier": "a", "value": { "operator": "equals", "property_meta": { "id": "a", "type": "text" }, "value": "go" } } ] }, "actions": ["skip-to-page"], "skipTo": "b1" } },
+          { "id": "m", "type": "text" },
+          { "id": "b1", "type": "nf-page-break" },
+          { "id": "z", "type": "text" }
+        ],
+        "values": { "a": "go" },
+        "unreached": ["b1", "m"]
+      },
+      {
+        "name": "a focused form asks every question, so it skips none",
+        "presentation_style": "focused",
+        "properties": [
+          { "id": "a", "type": "text" },
+          { "id": "b0", "type": "nf-page-break", "logic": { "conditions": { "operatorIdentifier": "and", "children": [ { "identifier": "a", "value": { "operator": "equals", "property_meta": { "id": "a", "type": "text" }, "value": "go" } } ] }, "actions": ["skip-to-page"], "skipTo": "b1" } },
+          { "id": "m", "type": "text" },
+          { "id": "b1", "type": "nf-page-break" },
+          { "id": "z", "type": "text" }
+        ],
+        "values": { "a": "go" },
+        "unreached": []
+      },
+      {
+        "name": "a focused form with a document is shown in pages, and follows the skip",
+        "presentation_style": "focused",
+        "document_template": { "revision_hash": "fixture" },
+        "properties": [
+          { "id": "a", "type": "text" },
+          { "id": "b0", "type": "nf-page-break", "logic": { "conditions": { "operatorIdentifier": "and", "children": [ { "identifier": "a", "value": { "operator": "equals", "property_meta": { "id": "a", "type": "text" }, "value": "go" } } ] }, "actions": ["skip-to-page"], "skipTo": "b1" } },
+          { "id": "m", "type": "text" },
+          { "id": "b1", "type": "nf-page-break" },
+          { "id": "z", "type": "text" }
+        ],
+        "values": { "a": "go" },
+        "unreached": ["b1", "m"]
+      },
+      {
+        "name": "a choice answered with an option's id routes as its name",
+        "properties": [
+          { "id": "route", "type": "select", "select": { "options": [ { "id": "route-private", "name": "פרטי" }, { "id": "route-business", "name": "עסקי" } ] } },
+          { "id": "b0", "type": "nf-page-break", "logic": { "conditions": { "operatorIdentifier": "and", "children": [ { "identifier": "route", "value": { "operator": "equals", "property_meta": { "id": "route", "type": "select" }, "value": "פרטי" } } ] }, "actions": ["skip-to-page"], "skipTo": "b1" } },
+          { "id": "m", "type": "text" },
+          { "id": "b1", "type": "nf-page-break" },
+          { "id": "z", "type": "text" }
+        ],
+        "values": { "route": "route-private" },
+        "unreached": ["b1", "m"]
+      }
+    ]
+  }
+}

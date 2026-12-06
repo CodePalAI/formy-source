@@ -1,0 +1,32 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/features/digital-signature",
+    "cover": false,
+    "entry": {
+      "kicker": "חתימה דיגיטלית",
+      "headline": "הלקוח חותם מהנייד על טופס או על PDF",
+      "visual": {
+        "shot": "/img/product/signature-form-signed-he.jpg",
+        "alt": "שדה חתימת הלקוח בטופס אישור ביצוע עבודה, עם חתימה מצוירת וכפתור אישור וסיום",
+        "crop": [
+          170,
+          445,
+          860,
+          455
+        ]
+      }
+    },
+    "names": []
+  },
+  "drawn": {
+    "kicker": "חתימה דיגיטלית",
+    "headline": "הלקוח חותם מהנייד על טופס או על PDF"
+  },
+  "lines": {
+    "headline": [
+      "הלקוח חותם מהנייד",
+      "על טופס או על PDF"
+    ]
+  }
+}

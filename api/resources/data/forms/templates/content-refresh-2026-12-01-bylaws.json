@@ -1,0 +1,661 @@
+{
+    "templates": [
+        {
+            "id": 7,
+            "slug": "committee-election-protocol-form-template",
+            "columns": {
+                "short_description": "Record the general meeting that elects a house committee (ועד בית): when the notice was delivered, the quorum or the alternative hour, the votes for each candidate and the elected members, signed by the meeting's chair and secretary.",
+                "description": "<h1>House Committee Election Protocol</h1><p>A protocol for the general meeting at which apartment owners elect the building's representation (נציגות הבית המשותף, commonly called ועד בית). It records when the notice was delivered and whether the election was on the agenda, whether the meeting had a quorum or opened at the alternative hour the notice set, how the owners voted, the votes for each candidate, the elected members and the treasurer, with separate signature fields for the meeting's chair and secretary.</p><p>The fields follow the standard bylaws in the schedule to the Land Law, 1969, which apply unless the building registered bylaws of its own. The template helps document the meeting and is not legal advice.</p>",
+                "questions": [
+                    {
+                        "question": "מי יכול להיבחר לוועד בית, וכמה חברים יש בו?",
+                        "answer": "התקנון המצוי שבתוספת לחוק המקרקעין לא קובע תנאים למי שנבחר לנציגות. הוא קובע שהאסיפה הכללית הרגילה בוחרת נציגות של חבר אחד עד חמישה חברים, ושבנציגות של יותר מחבר אחד נבחר אחד החברים לגזבר (סעיף 15(א)). תקנון רשום של הבניין יכול לקבוע תנאים או מספר חברים אחרים, ולכן כדאי לבדוק אותו לפני האסיפה."
+                    },
+                    {
+                        "question": "כמה זמן מראש צריך להודיע על אסיפה לבחירת ועד בית?",
+                        "answer": "ההודעה על מועד האסיפה ומקומה נמסרת לבעלי כל הדירות ארבעה ימים לפחות לפני האסיפה (סעיף 7(א) לתקנון המצוי). הודעה שנתלתה במקום בולט בבניין נחשבת כנמסרה יום אחד אחרי שנתלתה (סעיף 7(ב)), ולכן תולים אותה חמישה ימים לפחות לפני האסיפה. ההודעה מפרטת את סדר היום, והאסיפה לא דנה בנושא שלא נכלל בו אלא אם כל בעלי הדירות הסכימו (סעיף 9), כך שבחירת הנציגות צריכה להופיע בסדר היום."
+                    },
+                    {
+                        "question": "מה זה מניין חוקי, ומה קורה כשאין מניין?",
+                        "answer": "אסיפה כללית חוקית אם ההודעה עליה נמסרה כדין ואם השתתפו בה בעלי מחצית הדירות לפחות, בעצמם או באמצעות באי-כוח (סעיף 8(א) לתקנון המצוי). ההודעה יכולה לקבוע שאם לא יהיה מניין בשעת הפתיחה, האסיפה תתקיים בשעה אחרת באותו יום, ובשעה הזו היא חוקית בכל מספר משתתפים (סעיף 8(ב)). אם ההודעה לא קבעה שעה חלופית, אסיפה בלי מניין אינה חוקית, וצריך לכנס אסיפה חדשה בהודעה חדשה. אין בתקנון המצוי כלל של המתנה של חצי שעה."
+                    },
+                    {
+                        "question": "האם בעל דירה אחד יכול לדרוש הצבעה חשאית?",
+                        "answer": "רק אם הוא לפחות רבע מהנוכחים. לפי סעיף 13(א) לתקנון המצוי ההצבעה היא בהרמת ידיים, ותתקיים הצבעה בקלפי אם דרשו זאת לפחות רבע מבעלי הדירות הנוכחים. כשנכחו בעלי 8 דירות, למשל, די בדרישה של 2 מהם. אם דרישה כזו הוגשה והאסיפה המשיכה בהרמת ידיים, בעל דירה יכול להביא את המחלוקת להכרעת המפקח על רישום המקרקעין (סעיפים 72 ו-73 לחוק המקרקעין)."
+                    },
+                    {
+                        "question": "אפשר להצביע באסיפה באמצעות ייפוי כוח?",
+                        "answer": "כן. כל בעל דירה רשאי להשתתף באסיפה ולהצביע בעצמו או באמצעות בא-כוח, ובא-הכוח מביא לנציגות, סמוך לפתיחת האסיפה, כתב מינוי חתום בידי בעל הדירה (סעיף 14 לתקנון המצוי). לדירה שיש לה כמה בעלים ממנים בא-כוח אחד, בכתב מינוי חתום בידי כולם. לכל דירה יש קול אחד (סעיף 13(ב)). שוכר אינו בעל דירה, אבל הוא יכול להצביע כבא-כוח של בעל הדירה."
+                    },
+                    {
+                        "question": "לכמה זמן נבחר ועד בית?",
+                        "answer": "לפי סעיף 15(ג) לתקנון המצוי, הנציגות מכהנת עד שנבחרת נציגות חדשה באסיפה הכללית הרגילה הבאה. האסיפה הרגילה מתקיימת אחת לשנה, ולא יאוחר מ-15 חודשים אחרי הקודמת (סעיף 5). חברים שנבחרו באמצע הכהונה, כדי להחליף את הנציגות או להשלים אותה, מכהנים עד אותו מועד. תקנון רשום של הבניין יכול לקבוע אחרת."
+                    },
+                    {
+                        "question": "איך מחליפים ועד בית באמצע הכהונה?",
+                        "answer": "אסיפה כללית שלא מן המניין רשאית להחליף את הנציגות, לשנות את הרכבה או להשלים אותה (סעיף 15(ב) לתקנון המצוי). הנציגות חייבת לכנס אסיפה כזו אם דרשו זאת בעלי שליש מהדירות לפחות, ואם לא כינסה אותה תוך 14 יום, בעלי הדירות שדרשו רשאים לכנס אותה בעצמם (סעיף 6). ההחלפה צריכה להופיע בסדר היום שבהודעה (סעיף 9(ג)). אם מספר חברי הנציגות ירד מתחת למספר שנקבע, החברים שנשארו מכנסים תוך עשרה ימים אסיפה שלא מן המניין כדי להשלים את ההרכב (סעיף 15(ב))."
+                    },
+                    {
+                        "question": "מה עושים אם אף אחד לא מוכן לכהן בוועד?",
+                        "answer": "חוק המקרקעין מציע שתי דרכים. הראשונה היא מתחזק, כמו חברת ניהול: בעלי הדירות רשאים לקבוע, בתקנון או בהחלטה של בעלי דירות ששני שלישים מהרכוש המשותף צמודים לדירותיהם, שהניהול וההחזקה של הרכוש המשותף יימסרו למתחזק. את המתחזק המסוים בוחרים או מחליפים בעלי דירות שיותר ממחצית הרכוש המשותף צמוד לדירותיהם (סעיף 71(ב)), ושכרו הוא הוצאה שבעלי הדירות משתתפים בה (סעיף 71(ג)). השנייה היא מינוי בידי המפקח על רישום המקרקעין: אם לא נבחרה נציגות, או שהנציגות אינה פועלת, הוא רשאי למנות נציגות, מבין בעלי הדירות או מבחוץ אם אין לכך אפשרות מעשית, ולקבוע לה שכר שבעלי הדירות משלמים (סעיפים 66 ו-67). כשהתקנון קובע בחירה באסיפה, המפקח ממנה נציגות רק אחרי שכינס אסיפה לבחירה והנציגות לא נבחרה בה, או כשכינוס כזה לא מעשי (סעיף 67(ב))."
+                    },
+                    {
+                        "question": "מה הבנק צריך כדי להחליף מורשי חתימה אחרי בחירת ועד?",
+                        "answer": "כל בנק קובע אילו מסמכים הוא מבקש כדי להחליף את מורשי החתימה בחשבון הבית, ולכן כדאי לברר בסניף לפני האסיפה מה להביא. הפרוטוקול מהטופס כולל את פרטי הבחירה: מועד האסיפה, המניין, תוצאות ההצבעה, ושם, מספר תעודת זהות ומספר דירה של כל חבר שנבחר. אם הבנק מבקש גם רשימת נוכחות חתומה או עותק מההודעה על האסיפה, כדאי להכין אותם מראש. לפי התקנון המצוי, הגזבר מפקיד את ההכנסות של הבית בחשבון בנק על שם הבית המשותף (סעיף 16(ד))."
+                    },
+                    {
+                        "question": "אפשר לקיים את האסיפה בזום או לבחור ועד בהצבעה בכתב?",
+                        "answer": "התקנון המצוי מדבר על אסיפה כללית שבעלי הדירות משתתפים בה בעצמם או באמצעות באי-כוח (סעיף 14), ואינו מזכיר אסיפה בווידאו או הצבעה בכתב. אם שוקלים אחת מהן, בדקו מה קובע התקנון הרשום של הבניין והתייעצו עם עורך דין. הדרך שהתקנון המצוי מתאר היא אסיפה שכונסה בהודעה, עם מניין חוקי או בשעה החלופית שנקבעה בהודעה."
+                    },
+                    {
+                        "question": "אפשר לחתום דיגיטלית על פרוטוקול בחירת ועד בית?",
+                        "answer": "התקנון המצוי לא קובע מי חותם על הפרוטוקול או באיזו צורה. בטופס יש שדה חתימה ליושב ראש האסיפה ושדה נפרד למזכיר/ת האסיפה, וחותמים בהם באצבע או בעכבר בסוף האסיפה, באותו מכשיר. אחרי השליחה אפשר להוריד את הפרוטוקול כקובץ PDF מעמוד התודה. אם הבנק מבקש חתימה בעט, מדפיסים את ה-PDF וחותמים עליו."
+                    }
+                ],
+                "structure": {
+                    "color": "#2C6E49",
+                    "title": "House Committee Election Protocol",
+                    "layout_rtl": false,
+                    "properties": [
+                        {
+                            "id": "c3f2e4d6-0001-4a10-9b21-300000000001",
+                            "name": "Title",
+                            "type": "nf-text",
+                            "align": "left",
+                            "content": "<h1>House Committee Election Protocol</h1>"
+                        },
+                        {
+                            "id": "c3f2e4d6-0002-4a10-9b21-300000000002",
+                            "help": null,
+                            "name": "Building Name or Address",
+                            "type": "text",
+                            "hidden": false,
+                            "required": true,
+                            "placeholder": "12 Herzl St, Tel Aviv"
+                        },
+                        {
+                            "id": "c3f2e4d6-0003-4a10-9b21-300000000003",
+                            "help": "The quorum is the owners of at least half the apartments.",
+                            "name": "Number of Apartments in Building",
+                            "type": "number",
+                            "hidden": false,
+                            "required": false,
+                            "placeholder": "12"
+                        },
+                        {
+                            "id": "c3f2e4d6-0004-4a10-9b21-300000000004",
+                            "help": null,
+                            "name": "Meeting Date",
+                            "type": "date",
+                            "hidden": false,
+                            "required": true,
+                            "placeholder": null
+                        },
+                        {
+                            "id": "c3f2e4d6-0005-4a10-9b21-300000000005",
+                            "help": null,
+                            "name": "Meeting Start Time",
+                            "type": "text",
+                            "hidden": false,
+                            "required": false,
+                            "placeholder": "19:00"
+                        },
+                        {
+                            "id": "c3f2e4d6-0020-4a10-9b21-300000000020",
+                            "help": "If the notice set another hour the same day in case there is no quorum at the opening (standard bylaws, s. 8(b)). Leave empty if none was set.",
+                            "name": "Alternative Hour Set in the Notice",
+                            "type": "text",
+                            "hidden": false,
+                            "required": false,
+                            "placeholder": "19:30"
+                        },
+                        {
+                            "id": "c3f2e4d6-0006-4a10-9b21-300000000006",
+                            "help": null,
+                            "name": "Meeting Location",
+                            "type": "text",
+                            "hidden": false,
+                            "required": false,
+                            "placeholder": "Building lobby"
+                        },
+                        {
+                            "id": "c3f2e4d6-0007-4a10-9b21-300000000007",
+                            "help": "The annual meeting is held once a year (s. 5). An extraordinary meeting can be convened at any time, and can replace or complete the committee (ss. 6 and 15(b) of the standard bylaws).",
+                            "name": "Meeting Type",
+                            "type": "select",
+                            "hidden": false,
+                            "select": {
+                                "options": [
+                                    {
+                                        "name": "Annual general meeting",
+                                        "value": "annual"
+                                    },
+                                    {
+                                        "name": "Extraordinary meeting",
+                                        "value": "extraordinary"
+                                    },
+                                    {
+                                        "name": "First meeting after the building's registration",
+                                        "value": "first"
+                                    }
+                                ]
+                            },
+                            "required": false,
+                            "placeholder": null
+                        },
+                        {
+                            "id": "c3f2e4d6-0021-4a10-9b21-300000000021",
+                            "help": "Notice goes to all owners at least four days before the meeting. A notice posted in a prominent place in the building counts as delivered one day after posting (standard bylaws, s. 7).",
+                            "name": "Date the Notice Was Delivered",
+                            "type": "date",
+                            "hidden": false,
+                            "required": false,
+                            "placeholder": null
+                        },
+                        {
+                            "id": "c3f2e4d6-0022-4a10-9b21-300000000022",
+                            "help": "The meeting may not discuss an item that was not on the agenda in the notice, unless all owners agree (standard bylaws, s. 9(c)).",
+                            "name": "The Committee Election Was on the Agenda in the Notice",
+                            "type": "checkbox",
+                            "hidden": false,
+                            "required": false
+                        },
+                        {
+                            "id": "c3f2e4d6-0008-4a10-9b21-300000000008",
+                            "help": null,
+                            "name": "Meeting Chairperson",
+                            "type": "text",
+                            "hidden": false,
+                            "required": true,
+                            "placeholder": "Full name"
+                        },
+                        {
+                            "id": "c3f2e4d6-0009-4a10-9b21-300000000009",
+                            "help": null,
+                            "name": "Meeting Secretary (Minutes Recorder)",
+                            "type": "text",
+                            "hidden": false,
+                            "required": true,
+                            "placeholder": "Full name"
+                        },
+                        {
+                            "id": "c3f2e4d6-0010-4a10-9b21-300000000010",
+                            "help": "In person or through a proxy who brought an appointment letter signed by the owner (standard bylaws, s. 14).",
+                            "name": "Apartment Owners Present",
+                            "type": "number",
+                            "hidden": false,
+                            "required": false,
+                            "placeholder": "5"
+                        },
+                        {
+                            "id": "c3f2e4d6-0011-4a10-9b21-300000000011",
+                            "help": "A meeting is lawful when owners of at least half the apartments take part (s. 8(a)). Without a quorum it is lawful only at an alternative hour the notice set in advance (standard bylaws, s. 8(b)).",
+                            "name": "Quorum",
+                            "type": "select",
+                            "hidden": false,
+                            "select": {
+                                "options": [
+                                    {
+                                        "name": "Yes - owners of at least half the apartments were present",
+                                        "value": "quorum"
+                                    },
+                                    {
+                                        "name": "No - the meeting opened at the alternative hour set in the notice",
+                                        "value": "alternative_hour"
+                                    }
+                                ]
+                            },
+                            "required": false,
+                            "placeholder": null
+                        },
+                        {
+                            "id": "c3f2e4d6-0012-4a10-9b21-300000000012",
+                            "help": "Voting is by show of hands, and by ballot if at least a quarter of the owners present demand it (standard bylaws, s. 13(a)).",
+                            "name": "Voting Method",
+                            "type": "select",
+                            "hidden": false,
+                            "select": {
+                                "options": [
+                                    {
+                                        "name": "Show of hands",
+                                        "value": "open"
+                                    },
+                                    {
+                                        "name": "Ballot (paper slips)",
+                                        "value": "secret"
+                                    }
+                                ]
+                            },
+                            "required": false,
+                            "placeholder": null
+                        },
+                        {
+                            "id": "c3f2e4d6-0013-4a10-9b21-300000000013",
+                            "help": "Everyone who stood for the committee.",
+                            "name": "Candidates",
+                            "type": "text",
+                            "hidden": false,
+                            "required": false,
+                            "multi_lines": true,
+                            "placeholder": "Name and apartment number, one per line"
+                        },
+                        {
+                            "id": "c3f2e4d6-0014-4a10-9b21-300000000014",
+                            "help": "The number of votes each candidate received.",
+                            "name": "Voting Results",
+                            "type": "text",
+                            "hidden": false,
+                            "required": true,
+                            "multi_lines": true,
+                            "placeholder": "e.g. Israel Cohen (apt 5): 5 votes"
+                        },
+                        {
+                            "id": "c3f2e4d6-0015-4a10-9b21-300000000015",
+                            "help": "Full name, ID number and apartment of each elected member.",
+                            "name": "Elected Committee Members",
+                            "type": "text",
+                            "hidden": false,
+                            "required": true,
+                            "multi_lines": true,
+                            "placeholder": "Full name, ID number, apartment"
+                        },
+                        {
+                            "id": "c3f2e4d6-0016-4a10-9b21-300000000016",
+                            "help": "A committee of more than one member elects one of them as treasurer (standard bylaws, s. 15(a)).",
+                            "name": "Elected Treasurer",
+                            "type": "text",
+                            "hidden": false,
+                            "required": false,
+                            "placeholder": "Full name"
+                        },
+                        {
+                            "id": "c3f2e4d6-0017-4a10-9b21-300000000017",
+                            "help": "Under the standard bylaws the committee serves until a new one is elected at the next annual meeting (s. 15(c)). Registered bylaws may differ.",
+                            "name": "Term of Office",
+                            "type": "select",
+                            "hidden": false,
+                            "select": {
+                                "options": [
+                                    {
+                                        "name": "Until a new committee is elected at the next annual meeting",
+                                        "value": "until_next"
+                                    },
+                                    {
+                                        "name": "Other, per the building's registered bylaws",
+                                        "value": "other"
+                                    }
+                                ]
+                            },
+                            "required": false,
+                            "placeholder": null
+                        },
+                        {
+                            "id": "c3f2e4d6-0018-4a10-9b21-300000000018",
+                            "help": null,
+                            "name": "Additional Decisions and Notes",
+                            "type": "text",
+                            "hidden": false,
+                            "required": false,
+                            "multi_lines": true,
+                            "placeholder": "Optional: a ballot demand, proxies, signatory changes, other decisions"
+                        },
+                        {
+                            "id": "c3f2e4d6-0019-4a10-9b21-300000000019",
+                            "name": "Meeting Chair's Signature",
+                            "type": "signature",
+                            "hidden": false,
+                            "required": false
+                        },
+                        {
+                            "id": "c3f2e4d6-0023-4a10-9b21-300000000023",
+                            "name": "Meeting Secretary's Signature",
+                            "type": "signature",
+                            "hidden": false,
+                            "required": false
+                        }
+                    ],
+                    "pdf_settings": {
+                        "enabled": true,
+                        "show_on_thank_you": true
+                    }
+                }
+            },
+            "expected_before": {
+                "short_description": "62919a055973454bf291ceddf0388ac393ccbf5d5d569817244dc53727f83d2a",
+                "description": "5afee408248673915c02aebdc9b19040a0cc220afe186ea0db4ce63fcfb22caa",
+                "questions": "ce44dc708868817dac866e057db6669b76255d1149896dd338bc7720d133c15b",
+                "structure": "1f249da6ed4e778922154703811f30935378e6a196f9f8c20d3bfc067378e40c"
+            }
+        },
+        {
+            "id": 37,
+            "slug": "residents-meeting-protocol-form-template",
+            "columns": {
+                "short_description": "Record a general meeting of apartment owners: when the notice was delivered, the quorum or the alternative hour, proxies, each decision and its vote, and follow-up tasks, signed by the meeting's chair and secretary.",
+                "description": "<h1>Residents Meeting Protocol</h1><p>A protocol for a general meeting of the apartment owners in a condominium (בית משותף). It records when the notice was delivered and what was on the agenda, whether the meeting had a quorum or opened at the alternative hour the notice set, the owners and proxies present, each decision with its vote, the accounts and budget, and the follow-up tasks, with separate signature fields for the meeting's chair and secretary.</p><p>The fields follow the standard bylaws in the schedule to the Land Law, 1969, which apply unless the building registered bylaws of its own. The template helps document the meeting and is not legal advice.</p>",
+                "questions": [
+                    {
+                        "question": "מתי משתמשים בטופס פרוטוקול אסיפת דיירים?",
+                        "answer": "בכל אסיפה כללית של בעלי הדירות: באסיפה הרגילה השנתית, שבה מאשרים את החשבונות ואת התקציב ובוחרים נציגות, ובאסיפה שלא מן המניין שכונסה לנושא מסוים, כמו תיקון ברכוש המשותף או החלפת הוועד. ממלאים את הטופס בזמן האסיפה, ובסופה יושב הראש והמזכיר/ה חותמים. אחר כך רושמים את ההחלטות בספר ההחלטות."
+                    },
+                    {
+                        "question": "כמה זמן מראש צריך להודיע על אסיפת דיירים?",
+                        "answer": "לפי התקנון המצוי, ההודעה על מועד האסיפה ומקומה נמסרת לבעלי כל הדירות ארבעה ימים לפחות לפני האסיפה (סעיף 7(א)). הודעה שנתלתה במקום בולט בבניין נחשבת כאילו נמסרה יום אחד אחרי שנתלתה (סעיף 7(ב)), ולכן כדאי לתלות אותה חמישה ימים לפחות מראש. ההודעה צריכה לפרט את סדר היום (סעיף 9(א)). אם לבניין יש תקנון רשום, בדקו מה הוא קובע."
+                    },
+                    {
+                        "question": "מה כולל סדר יום לאסיפת דיירים?",
+                        "answer": "בדרך כלל: בחירת יושב ראש ומזכיר לאסיפה, דוח הגזבר ואישור החשבונות, התקציב ודמי הוועד, תחזוקה ותיקונים, בחירת הנציגות באסיפה השנתית, ונושאים שבעלי דירות הוסיפו. בעל דירה רשאי להוסיף נושא אם מסר על כך הודעה לבעלי כל הדירות יומיים לפחות לפני האסיפה (סעיף 9(ב) לתקנון המצוי). באסיפה לא דנים בנושא שלא הופיע בסדר היום, אלא אם כל בעלי הדירות הסכימו (סעיף 9(ג)), ולכן \"שונות\" לא מאפשר להעלות נושא חדש."
+                    },
+                    {
+                        "question": "כמה בעלי דירות צריכים להגיע כדי שהאסיפה תהיה חוקית?",
+                        "answer": "בעלי מחצית הדירות לפחות, בעצמם או על ידי באי-כוח, באסיפה שההודעה עליה נמסרה כדין (סעיף 8(א) לתקנון המצוי). בבניין של 12 דירות צריך שיהיו מיוצגות 6 דירות לפחות. אם ההודעה קבעה שעה חלופית באותו יום למקרה שלא יהיה מניין, האסיפה שנפתחת בשעה החלופית חוקית בכל מספר משתתפים (סעיף 8(ב)). בלי שעה חלופית בהודעה, מכנסים אסיפה חדשה."
+                    },
+                    {
+                        "question": "איך מתעדים הצבעה והחלטות באסיפת דיירים?",
+                        "answer": "רושמים כל החלטה בשורה נפרדת, ולצידה כמה הצביעו בעד, נגד ונמנעו. ההחלטות מתקבלות ברוב דעות (סעיף 12(א) לתקנון המצוי), לכל דירה קול אחד, וכשהקולות שקולים מכריע יושב ראש האסיפה (סעיף 13). ההצבעה בהרמת ידיים, אבל אם לפחות רבע מבעלי הדירות הנוכחים דורשים קלפי, מצביעים בקלפי (סעיף 13(א)), וגם את זה רושמים בפרוטוקול."
+                    },
+                    {
+                        "question": "אפשר להצביע באסיפת דיירים באמצעות ייפוי כוח?",
+                        "answer": "כן. בעל דירה רשאי להשתתף ולהצביע בעצמו או על ידי בא-כוח (סעיף 14(א) לתקנון המצוי). בא-הכוח מביא לנציגות, סמוך לפתיחת האסיפה, כתב מינוי חתום בידי בעל הדירה (סעיף 14(ב)), ובדירה של כמה בעלים כתב המינוי חתום בידי כולם (סעיף 14(ד)). שוכר מצביע רק אם בעל הדירה מינה אותו לבא-כוחו. התקנון המצוי לא מזכיר הצבעה מראש או בכתב, ולכן מי שלא יכול להגיע ממנה בא-כוח. בטופס רושמים את באי-הכוח ואת בעלי הדירות שמינו אותם."
+                    },
+                    {
+                        "question": "האם פרוטוקול אסיפת דיירים מחייב מבחינה משפטית?",
+                        "answer": "מה שמחייב הוא ההחלטה: החלטה של בעלי הדירות שהתקבלה לפי התקנון ונרשמה בספר ההחלטות מחייבת כל בעל דירה, גם מי שנעשה בעל דירה אחריה (סעיף 71(א) לחוק המקרקעין). לפי התקנון המצוי, החלטה מתקבלת כדין באסיפה שההודעה עליה נמסרה כדין ושהיה בה מניין חוקי, ברוב דעות, והפרוטוקול מתעד שכל אלה התקיימו. החלטה שמטילה על בעל דירה חובות או תשלומים שלא פורשו בפרק ו' לחוק המקרקעין או בתקנון, או שמשנה את זכויותיו, לא תחול עליו בלי הסכמתו (סעיף 12(ב) לתקנון המצוי). לפני החלטה מהותית או יקרה כדאי להתייעץ עם עורך דין."
+                    },
+                    {
+                        "question": "מי חותם על הפרוטוקול, ואפשר לחתום דיגיטלית?",
+                        "answer": "התקנון המצוי לא קובע מי חותם על הפרוטוקול או באיזו צורה. נהוג שיושב ראש האסיפה ומזכיר/ת האסיפה חותמים. בטופס יש שדה חתימה לכל אחד מהם: חותמים באצבע או בעכבר בסוף האסיפה, באותו מכשיר, ואחרי השליחה מורידים את הפרוטוקול כקובץ PDF מעמוד התודה. אם מישהו מבקש חתימה בעט, מדפיסים את ה-PDF וחותמים עליו."
+                    },
+                    {
+                        "question": "איך מודיעים לבעלי הדירות שלא הגיעו על ההחלטות?",
+                        "answer": "שולחים להם את ה-PDF של הפרוטוקול במייל או בקבוצת הבניין, ותולים עותק בלוח המודעות. ההחלטות מחייבות גם את מי שלא נכח, אם התקבלו לפי התקנון ונרשמו בספר ההחלטות, וכל בעל דירה רשאי לעיין בספר ההחלטות בכל עת סבירה (סעיף 71(א) לחוק המקרקעין)."
+                    },
+                    {
+                        "question": "איך כותבים סיכום אסיפת דיירים?",
+                        "answer": "הסיכום מרכז את ההחלטות, את תוצאות ההצבעה ואת המשימות, עם אחראי ומועד לכל משימה. בטופס הוא נבנה תוך כדי האסיפה: כל החלטה בשורה נפרדת, ותוצאות ההצבעה והמשימות בשדות משלהן. אחרי השליחה מורידים PDF ושולחים אותו כסיכום לכל בעלי הדירות."
+                    },
+                    {
+                        "question": "איפה אפשר להוריד או להדפיס פרוטוקול אסיפת דיירים?",
+                        "answer": "ממלאים את הפרוטוקול בטופס הזה, ואחרי השליחה מורידים אותו כקובץ PDF מעמוד התודה, מדפיסים או שולחים. כל אסיפה נשמרת גם כתגובה נפרדת בתגובות של הטופס, כך שהפרוטוקולים של הבניין נשמרים במקום אחד."
+                    },
+                    {
+                        "question": "אפשר להתאים את הטופס לבניין שלי?",
+                        "answer": "כן. אפשר להוסיף או להסיר שדות, לשנות את הניסוח ולהוסיף נושאים קבועים כמו ניקיון, גינון או חניה. אם לבניין יש תקנון רשום שקובע כללים אחרים, למשל מניין או מועד הודעה אחרים, התאימו את ההסברים שבשדות לתקנון שלו."
+                    },
+                    {
+                        "question": "מה ההבדל בין פרוטוקול לבין סקר או עצומת דיירים?",
+                        "answer": "פרוטוקול מתעד אסיפה ואת ההחלטות שהתקבלו בה. סקר או עצומה אוספים עמדות או חתימות, לפעמים גם ממי שלא יגיע לאסיפה, אבל הם לא הצבעה באסיפה. אפשר לשלב: סקר לפני האסיפה כדי להבין מה בעלי הדירות חושבים, והחלטה באסיפה שכונסה כדין."
+                    }
+                ],
+                "structure": {
+                    "color": "#2C6E49",
+                    "title": "Residents Meeting Protocol",
+                    "layout_rtl": false,
+                    "properties": [
+                        {
+                            "id": "a1f0c2d4-0001-4a10-9b21-100000000001",
+                            "name": "Title",
+                            "type": "nf-text",
+                            "align": "left",
+                            "content": "<h1>Residents Meeting Protocol</h1>"
+                        },
+                        {
+                            "id": "a1f0c2d4-0002-4a10-9b21-100000000002",
+                            "help": null,
+                            "name": "Building Address",
+                            "type": "text",
+                            "hidden": false,
+                            "required": true,
+                            "placeholder": "12 Herzl St, Tel Aviv"
+                        },
+                        {
+                            "id": "a1f0c2d4-0003-4a10-9b21-100000000003",
+                            "help": null,
+                            "name": "Meeting Date",
+                            "type": "date",
+                            "hidden": false,
+                            "required": true,
+                            "placeholder": null
+                        },
+                        {
+                            "id": "a1f0c2d4-0004-4a10-9b21-100000000004",
+                            "help": null,
+                            "name": "Meeting Time",
+                            "type": "text",
+                            "hidden": false,
+                            "required": false,
+                            "placeholder": "19:00"
+                        },
+                        {
+                            "id": "a1f0c2d4-0005-4a10-9b21-100000000005",
+                            "help": null,
+                            "name": "Meeting Location",
+                            "type": "text",
+                            "hidden": false,
+                            "required": false,
+                            "placeholder": "Building lobby"
+                        },
+                        {
+                            "id": "a1f0c2d4-0006-4a10-9b21-100000000006",
+                            "help": "An ordinary general meeting is held once a year; any other meeting is an extraordinary general meeting (standard bylaws, ss.5 and 6).",
+                            "name": "Meeting Type",
+                            "type": "select",
+                            "hidden": false,
+                            "select": {
+                                "options": [
+                                    {
+                                        "name": "Ordinary (annual) general meeting",
+                                        "value": "annual"
+                                    },
+                                    {
+                                        "name": "Extraordinary general meeting",
+                                        "value": "extraordinary"
+                                    }
+                                ]
+                            },
+                            "required": false,
+                            "placeholder": null
+                        },
+                        {
+                            "id": "a1f0c2d4-0018-4a10-9b21-100000000018",
+                            "help": "Notice is delivered at least four days before the meeting. A notice posted in a prominent place in the building counts as delivered one day after it was posted (standard bylaws, s.7).",
+                            "name": "Date the Notice Was Delivered",
+                            "type": "date",
+                            "hidden": false,
+                            "required": false,
+                            "placeholder": null
+                        },
+                        {
+                            "id": "a1f0c2d4-0019-4a10-9b21-100000000019",
+                            "help": "If the notice set another hour the same day, in case there is no quorum at the opening hour, enter it here (standard bylaws, s.8(b)).",
+                            "name": "Alternative Hour Set in the Notice",
+                            "type": "text",
+                            "hidden": false,
+                            "required": false,
+                            "placeholder": "e.g. 20:30"
+                        },
+                        {
+                            "id": "a1f0c2d4-0020-4a10-9b21-100000000020",
+                            "help": "The meeting elects a chair and a secretary when it opens (standard bylaws, s.10).",
+                            "name": "Meeting Chair",
+                            "type": "text",
+                            "hidden": false,
+                            "required": true,
+                            "placeholder": "Full name"
+                        },
+                        {
+                            "id": "a1f0c2d4-0017-4a10-9b21-100000000017",
+                            "help": "Whoever the meeting chose to record the protocol (standard bylaws, s.10).",
+                            "name": "Meeting Secretary",
+                            "type": "text",
+                            "hidden": false,
+                            "required": true,
+                            "placeholder": "Full name"
+                        },
+                        {
+                            "id": "a1f0c2d4-0007-4a10-9b21-100000000007",
+                            "help": null,
+                            "name": "Committee Members Present",
+                            "type": "text",
+                            "hidden": false,
+                            "required": false,
+                            "multi_lines": true,
+                            "placeholder": "One name per line"
+                        },
+                        {
+                            "id": "a1f0c2d4-0008-4a10-9b21-100000000008",
+                            "help": "The vote belongs to the apartment's owner, one vote per apartment (standard bylaws, s.13(b)). A tenant votes only as the owner's proxy.",
+                            "name": "Owners Present in Person",
+                            "type": "text",
+                            "hidden": false,
+                            "required": false,
+                            "multi_lines": true,
+                            "placeholder": "Name and apartment number, one line per apartment"
+                        },
+                        {
+                            "id": "a1f0c2d4-0021-4a10-9b21-100000000021",
+                            "help": "The proxy's name, the apartment number and the owner who appointed them. A proxy brings the committee, near the meeting's opening, a letter of appointment signed by the owner (standard bylaws, s.14(b)).",
+                            "name": "Proxies Present",
+                            "type": "text",
+                            "hidden": false,
+                            "required": false,
+                            "multi_lines": true,
+                            "placeholder": "e.g. Moshe Levi, apartment 4, for Rachel Cohen"
+                        },
+                        {
+                            "id": "a1f0c2d4-0009-4a10-9b21-100000000009",
+                            "help": "In person or by proxy. The quorum is at least half the apartments (standard bylaws, s.8(a)).",
+                            "name": "Apartments Represented",
+                            "type": "number",
+                            "hidden": false,
+                            "required": false,
+                            "placeholder": "9"
+                        },
+                        {
+                            "id": "a1f0c2d4-0022-4a10-9b21-100000000022",
+                            "help": "Without a quorum, and without an alternative hour set in the notice, the meeting is not lawful and a new meeting has to be convened (standard bylaws, s.8).",
+                            "name": "Was There a Quorum at the Opening Hour?",
+                            "type": "select",
+                            "hidden": false,
+                            "select": {
+                                "options": [
+                                    {
+                                        "name": "Yes, at least half the apartments were represented",
+                                        "value": "quorum"
+                                    },
+                                    {
+                                        "name": "No, the meeting opened at the alternative hour set in the notice",
+                                        "value": "alternative_hour"
+                                    }
+                                ]
+                            },
+                            "required": false,
+                            "placeholder": null
+                        },
+                        {
+                            "id": "a1f0c2d4-0010-4a10-9b21-100000000010",
+                            "help": "The meeting may not discuss an item that was not on the agenda unless all the owners agree (standard bylaws, s.9(c)).",
+                            "name": "Agenda as Set Out in the Notice",
+                            "type": "text",
+                            "hidden": false,
+                            "required": true,
+                            "multi_lines": true,
+                            "placeholder": "One agenda item per line"
+                        },
+                        {
+                            "id": "a1f0c2d4-0011-4a10-9b21-100000000011",
+                            "help": null,
+                            "name": "Discussion Summary",
+                            "type": "text",
+                            "hidden": false,
+                            "required": false,
+                            "multi_lines": true,
+                            "placeholder": "Summarize the main points raised"
+                        },
+                        {
+                            "id": "a1f0c2d4-0012-4a10-9b21-100000000012",
+                            "help": "Record each decision on its own line, worded as it will be entered in the decisions book.",
+                            "name": "Decisions Made",
+                            "type": "text",
+                            "hidden": false,
+                            "required": true,
+                            "multi_lines": true,
+                            "placeholder": "One decision per line"
+                        },
+                        {
+                            "id": "a1f0c2d4-0013-4a10-9b21-100000000013",
+                            "help": "For each decision: for, against and abstaining, and whether the vote was by ballot. One vote per apartment; in a tie the chair decides (standard bylaws, s.13).",
+                            "name": "Voting Results",
+                            "type": "text",
+                            "hidden": false,
+                            "required": false,
+                            "multi_lines": true,
+                            "placeholder": "e.g. 2026 budget approved: 8 for, 1 against"
+                        },
+                        {
+                            "id": "a1f0c2d4-0014-4a10-9b21-100000000014",
+                            "help": "Record whether the meeting approved the accounts the treasurer brought (standard bylaws, s.16(a)), and the budget and monthly fees it set.",
+                            "name": "Finances: Accounts, Budget and Fees",
+                            "type": "text",
+                            "hidden": false,
+                            "required": false,
+                            "multi_lines": true,
+                            "placeholder": "e.g. Monthly fee set at 200 NIS"
+                        },
+                        {
+                            "id": "a1f0c2d4-0015-4a10-9b21-100000000015",
+                            "help": "List tasks, who is responsible, and the target date.",
+                            "name": "Action Items and Responsibilities",
+                            "type": "text",
+                            "hidden": false,
+                            "required": false,
+                            "multi_lines": true,
+                            "placeholder": "Task — responsible person — due date"
+                        },
+                        {
+                            "id": "a1f0c2d4-0016-4a10-9b21-100000000016",
+                            "help": null,
+                            "name": "Next Meeting Date",
+                            "type": "date",
+                            "hidden": false,
+                            "required": false,
+                            "placeholder": null
+                        },
+                        {
+                            "id": "a1f0c2d4-0023-4a10-9b21-100000000023",
+                            "name": "Meeting Chair's Signature",
+                            "type": "signature",
+                            "hidden": false,
+                            "required": false
+                        },
+                        {
+                            "id": "a1f0c2d4-0024-4a10-9b21-100000000024",
+                            "name": "Meeting Secretary's Signature",
+                            "type": "signature",
+                            "hidden": false,
+                            "required": false
+                        }
+                    ],
+                    "description": "<p>Record the meeting and its notice, attendance, decisions and votes. At the end the meeting's chair and secretary sign, and after submitting you can download the protocol as a PDF.</p>",
+                    "re_fillable": false,
+                    "use_captcha": false,
+                    "redirect_url": null,
+                    "submitted_text": "<p>The protocol has been saved. Download it as a PDF, send it to the apartment owners and enter the decisions in the decisions book.</p>",
+                    "uppercase_labels": false,
+                    "submit_button_text": "Save Protocol",
+                    "re_fill_button_text": "Record Another Meeting",
+                    "pdf_settings": {
+                        "enabled": true,
+                        "show_on_thank_you": true
+                    }
+                }
+            },
+            "expected_before": {
+                "short_description": "5d2b54eab0caf0e8014764b279864dc3e0d786205cb619f191e3a710ff0937ac",
+                "description": "c33bc8e673dd4a750a84790ff56680338db3a92f7f334305621b9cab23de18be",
+                "questions": "bf4c06e3b5adfccebf35d5daa8dae2eb12c71df8e99ea57047016e4ac4e5a3da",
+                "structure": "2011a85032147bc291cca855dbf431cbb75902a24c93956c93cf039df25a34ed"
+            }
+        }
+    ]
+}

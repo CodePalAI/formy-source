@@ -1,0 +1,47 @@
+:where(.users-console, .user-inspector) {
+  --ui-primary: var(--color-primary-700);
+  --ui-secondary: var(--color-cyan-700);
+  --ui-success: var(--color-green-800);
+  --ui-warning: var(--color-amber-800);
+  --ui-error: var(--color-red-700);
+  --ui-info: var(--color-sky-700);
+  font-variant-numeric: tabular-nums;
+}
+
+.dark :where(.users-console, .user-inspector) {
+  --ui-primary: var(--color-primary-300);
+  --ui-secondary: var(--color-cyan-300);
+  --ui-success: var(--color-green-300);
+  --ui-warning: var(--color-amber-300);
+  --ui-error: var(--color-red-300);
+  --ui-info: var(--color-sky-300);
+}
+
+:where(.users-console, .user-inspector) .text-neutral-400 {
+  color: var(--color-neutral-500);
+}
+
+.dark :where(.users-console, .user-inspector) :is(.text-neutral-400, .text-neutral-500) {
+  color: var(--color-neutral-400);
+}
+
+:where(.users-console, .user-inspector) input {
+  caret-color: var(--color-brand-600);
+}
+
+:where(.users-console, .user-inspector) ::selection {
+  background: var(--color-brand-100);
+  color: var(--color-ink-900);
+}
+
+:where(.users-console, .user-inspector) * {
+  scrollbar-color: var(--color-ink-300) transparent;
+}
+
+.users-console tbody tr:focus-within {
+  background: var(--color-brand-50);
+}
+
+.dark .users-console tbody tr:focus-within {
+  background: var(--color-neutral-800);
+}

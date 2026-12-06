@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "path": "/templates/hr-policy-acknowledgment-form-template",
+  "inputs": {
+    "content": "2cd0297a5356",
+    "page": "84bc9bf69306",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/templates/hr-policy-acknowledgment-form-template.08805b22e84a.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 68082,
+    "sourceType": "composite",
+    "alt": "טופס אישור קריאת מדיניות משאבי אנוש. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון.",
+    "previous": [
+      {
+        "src": "/img/og/templates/hr-policy-acknowledgment-form-template.5f3417540d94.jpg",
+        "bytes": 68130,
+        "until": "2027-05-31"
+      }
+    ]
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "טופס אישור קריאת מדיניות משאבי אנוש, עם השדות אימייל ארגוני, מחלקה, מספר עובד ועוד",
+      "caption": "כך נראה \"טופס אישור קריאת מדיניות משאבי אנוש\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/hr-policy-acknowledgment-form-template-phone-390.6ead17f5371e.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 16569
+        },
+        {
+          "src": "/img/figures/templates/hr-policy-acknowledgment-form-template-phone-390.62ef82495bad.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 25914
+        },
+        {
+          "src": "/img/figures/templates/hr-policy-acknowledgment-form-template-phone-780.ed395a902b2f.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 26594
+        },
+        {
+          "src": "/img/figures/templates/hr-policy-acknowledgment-form-template-phone-780.1aedacf0480a.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 52552
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/features/zapier-make-integration",
+    "cover": false,
+    "entry": {
+      "kicker": "אוטומציות",
+      "headline": "מה נתמך בחיבור ל-Zapier, Make ו-n8n",
+      "visual": {
+        "shot": "/img/product/feature-make-integration-he.jpg",
+        "alt": "חלון החיבור ל-Make: ארבעה שלבים להשגת כתובת ה-Webhook מהתרחיש",
+        "crop": [
+          315,
+          490,
+          840,
+          462
+        ]
+      }
+    },
+    "names": []
+  },
+  "drawn": {
+    "kicker": "אוטומציות",
+    "headline": "מה נתמך בחיבור ל-Zapier, Make ו-n8n"
+  },
+  "lines": {
+    "headline": [
+      "מה נתמך בחיבור",
+      "ל-Zapier, Make ו-n8n"
+    ]
+  }
+}

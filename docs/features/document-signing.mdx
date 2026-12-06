@@ -1,0 +1,241 @@
+---
+title: "Signing an original PDF"
+description: "Place form answers and ordinary electronic signatures on an uploaded PDF while retaining its original pages."
+---
+
+## Prepare a document
+
+Save a form, add its fields, and open the original-PDF section in the editor's
+submission settings. Upload the unsigned PDF, select an existing field, and
+place its area on the appropriate page. Adjust the position, size and font
+size before saving the placements. One field can appear in several places.
+Use a required signature field when the respondent must sign.
+
+This mode uses the classic form layout. Remove a field's placements before
+deleting it, hiding it, marking it web-only or changing it to an unsupported
+type. Ordinary form updates cannot replace the server-owned source metadata.
+
+Supported placements are text, email, phone number, number, date, URL, select,
+multi-select, checkbox and signature. Other form fields cannot be placed on
+the original pages.
+
+The source limit is 10 MiB and 30 pages, with up to 200 placements. Each visible
+page dimension must be between 72 and 2,000 PDF points. Font sizes range from
+6 to 36 points. Page rotation and crop boxes are accounted for when placing
+fields. Encrypted PDFs, PDFs containing digital signatures and unsupported
+interactive documents are rejected. Keep digitally signed originals in a
+workflow that can preserve and validate their existing signatures.
+
+## Review and sign
+
+The respondent sees the original document above the form fields, with page
+navigation, a text-reading view and an original-file download. The browser
+checks the complete source's SHA-256 digest before enabling document
+submission. This requires a secure browser context, normally HTTPS.
+
+The signing controls support Hebrew with right-to-left layout and English.
+They follow the existing form-language resolution, which can infer Hebrew or
+English from the form's authored text. Routed participants use their saved
+invitation language. Uploaded PDFs, field labels and custom thank-you messages
+are preserved as authored, not automatically translated.
+
+Signed responses require explicit electronic-signature consent. Drawn
+signatures and PNG/JPEG signature images are supported. Uploading another
+PDF as a signature image is not supported in this mode.
+
+The submission includes the document definition's revision hash. A missing
+or stale revision, missing source or changed source bytes prevents acceptance.
+If the owner changes the document or its field definitions, the respondent
+must load the current version before submitting. A matching revision identifies
+the definition used by the client; it does not prove that a person read it.
+
+Routed participants receive the source and field definitions frozen for their
+signing round. Approvals must identify that same revision. Declining or
+requesting a correction does not require approving the source. Optional mapped
+fields can remain blank without blocking the next signer.
+
+<Warning>
+These are ordinary electronic signatures. Source hashes, recorded consent,
+server-authenticated evidence and a completed PDF do not provide certified
+signing, independently established identity or an independently trusted
+timestamp. Optional email-code verification establishes access to the mailbox.
+It does not establish a person's legal identity or authority.
+</Warning>
+
+## Optional signers and shared addresses in a signing round
+
+These rules apply to every signing round, whether or not the form uses an
+original PDF.
+
+### Optional steps
+
+A step that takes its address from an email field in the form can be marked
+optional (**שלב רשות**, `is_optional`). When that field is blank in a response,
+the step is skipped and the round continues with the next step. Use it for a
+person who is not always there: a second buyer, a second parent, a third owner.
+
+- Only steps whose address comes from a form field can be optional. A fixed
+  address or a bulk-send recipient is never blank, so the API rejects the flag
+  on those steps.
+- If the chosen email field is required in the form, it can never be blank,
+  and the editor says the step will never be skipped.
+- Only a blank answer skips the step. A mistyped address is an answer: the
+  round does not start, exactly as it does when a step that is not optional
+  has no usable address. A typo never silently drops the person it was meant
+  for.
+- If every step that asks someone to act would be skipped, the round does not
+  start.
+- A skipped step invites nobody and does not count toward the signed-documents
+  allowance. The response's signing timeline shows it as skipped, and the
+  authenticated evidence and the completion certificate list it with the
+  reason.
+
+### Several signers who share one email address
+
+Two or more steps can reach the same address, for example spouses or
+co-owners who use one mailbox. Each signer still gets a personal link and
+acts separately, in the round's order.
+
+- One-time codes, resend waits and wrong-attempt counts belong to each
+  participant, not to the mailbox. One signer's code never confirms another
+  signer, and one signer's resend wait never blocks another.
+- Before deciding, each of them states who is signing: they type their full
+  name and confirm that they are that person and are signing themselves. A
+  copy-only step is not asked. A name that differs from the name set on the
+  step is recorded as different, not refused.
+- If the step asks for a code and Formy holds that signer's own mobile number
+  (from the step's phone setting, or in a bulk send from that signer's row),
+  the code is sent to that number by SMS, using messaging credits. Without
+  such a number, or if the SMS cannot be sent, the code goes to the shared
+  mailbox and the signing page says so.
+
+<Warning>
+A typed name is the signer's own statement, not proof of identity. A code
+delivered to a mailbox several people share shows only that someone with
+access to that mailbox took part. It does not show which of them signed. The
+evidence and the certificate record this rather than resolving it.
+</Warning>
+
+### When the round ends
+
+When the last step acts, everyone the round invited (signers, approvers and
+copy recipients), the form owner and the person who filled the form get an
+email with the outcome. The round's **בסיום הסבב** card holds the settings;
+they are stored in `signing_flow_settings` and work on every plan.
+
+- **שליחת ה-PDF החתום לכל הצדדים** (`send_signed_copy`, on by default). When
+  everyone has signed, the email carries the signed PDF: the response, every
+  signature and, when enabled, the completion certificate. It is the recorded
+  file the dashboard serves. A file over the attachment limit (7 MiB by
+  default, `FORMY_PDF_EMAIL_ATTACHMENT_MAX_BYTES`) arrives as a download link
+  instead, valid as long as other PDF download links (7 days by default). If
+  the PDF still cannot be produced after retries, the email carries that link,
+  which renders the PDF when it is opened. When the setting is off, the PDF
+  service is off, or the answers were changed after signing, the email says
+  where the signed copy is kept instead.
+- **לעדכן גם את משיב הטופס** (`respondent_outcome_email`, on by default). The
+  person who filled the form is not a step, so Formy looks for their address
+  in this order: the address the response was sent to for signing (a bulk send
+  or an integration's signing request); the email answer chosen in **לאיזו
+  כתובת לשלוח?** (`respondent_email_field_id`); the address they confirmed
+  with a one-time code when they signed; and otherwise the first answered
+  email question in the form. Without an address they get no email, and none
+  is sent while **יידוע משיב הטופס על סבב החתימות** is off.
+- An address that belongs to several parties gets one email.
+- When someone declines, the same people get an email at once, without a PDF.
+  An email that goes only to the respondent leaves out the reason the
+  decliner wrote.
+
+Some parties get the email without the PDF:
+
+- the respondent, when the PDF prints hidden fields (`include_hidden_fields`)
+  and one of them is answered, since the form never showed them those fields;
+- everyone, on a form with the **שאלון מוגן** preset, which keeps answers out
+  of email.
+
+The form owner gets the PDF whenever one is sent.
+
+## Completed PDFs and retained evidence
+
+The completed PDF combines the original pages with the mapped answers and
+the existing completion-certificate pages when enabled. Original text and
+vector content are retained rather than replacing the document with a
+reconstructed form. The source file itself remains unchanged in private
+storage; the completed PDF is a different file with its own checksum.
+
+Signed responses and routed signing rounds preserve their source descriptor,
+placements and form wording in authenticated snapshots. Later template edits
+do not change those records. Starting routing on a historical signed response
+does not attach a PDF uploaded after that signature. Ordinary unsigned responses
+retain the existing unsigned submission export and editing behavior.
+
+A respondent cannot edit a completed signed response: the edit is refused and
+never offered (see [Editable submissions](/features/editable-submissions)).
+When the owner changes a signed response's answers, its signature evidence
+still names the answers that were signed, and signature verification reports
+the document integrity as failed. The same holds for a routed response changed
+after its signers signed, until the next round is signed. No signed PDF is
+produced from the changed answers: the dashboard's PDF download explains that
+the response was edited after signing instead of printing the changed answers
+beside the signature, the thank-you page's PDF link opens a page saying the
+same in the form's language, and a PDF archive lists the response as
+`pdf_withheld` with `edited_after_signing`.
+
+An answer that does not fit its placement, a failed image or incomplete
+rendering causes an export error instead of silent clipping or an A4 fallback.
+Test the layout with representative answer lengths before collecting
+signatures. Changing the live layout cannot repair a previously signed
+snapshot or replace an already preserved PDF.
+
+Signing archives include the original source PDFs referenced by authenticated
+snapshots, alongside the generated document versions and their checksum
+manifest. [The Formy record check](/features/signature-verification) compares
+an uploaded completed PDF with its archived rendition. The original source's
+checksum is separate; selecting the unfilled source for that comparison is
+not a match.
+
+Replacing or detaching a PDF retains previous originals because signed records
+and version history can reference them. Retained originals count toward the
+workspace's storage usage. Duplicating a form copies its source into the new
+form's ownership. Permanent form deletion stages all its originals for the
+existing retryable file-deletion queue; moving a form to the trash does not
+delete its files.
+
+Moving a form to another workspace also transfers its retained originals'
+storage charges and checks the destination's quota. Version restoration
+restores content and settings without reverting workspace ownership.
+
+Source URLs expire after 15 minutes. They are bearer links: a person who
+receives one can read that source until expiry. Password-protected forms do not
+issue them before access is granted, and closed public forms do not issue new
+ones to guests. Previously issued links can remain valid until they expire.
+Reload an authorized view to obtain a new link.
+
+## Runtime requirements
+
+Run the database migrations, configure a real Browsershot/Chromium renderer,
+and enable `FORMY_PDF_ENABLED`. Set `FORMY_PDF_SIGNING_SECRET` on the API and
+the same value as `NUXT_FORMY_PDF_SIGNING_SECRET` on a prebuilt Nuxt server.
+The `NUXT_` prefix is required for runtime configuration overrides; the
+unprefixed variable is read only when Nuxt loads its build/dev configuration.
+Production Terraform already connects both services to the same secret.
+The backend also needs the existing
+`FORMY_SIGNING_EVIDENCE_SECRET`, containing at least 32 random bytes, to
+authenticate signing records. Back up the evidence keys and original files
+with the database.
+
+`FORMY_PDF_NUXT_INTERNAL_BASE` supplies the default internal render, inspection
+and composition URLs. `FORMY_PDF_DOCUMENT_SERVICE_URL` can override the
+`/__pdf/document` base independently. These internal endpoints use the
+existing short-lived render tokens and bounded payloads.
+
+`FORMY_PDF_NODE_BINARY`, `FORMY_PDF_NPM_BINARY` and `FORMY_PDF_CHROME_PATH`
+select local runtimes. Set `FORMY_PDF_NODE_MODULE_PATH` when Puppeteer is
+installed outside Node's default module location. New source files use
+`FORMY_PDF_DISK`; their recorded storage disks must remain available for
+historical downloads and deletion jobs.
+
+The internal renderer must return a marked document overlay. Chromium waits
+for its layout and assets to succeed, uses each original page's CSS size and
+omits the default white background. An error page or failed overlay cannot be
+used as a successful document export.

@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/refund-policy",
+  "inputs": {
+    "content": "4fb5bc2063f0",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/refund-policy/index.14fbbac9655d.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 36372,
+    "sourceType": "digitalCreation",
+    "alt": "מדיניות החזר כספי. המדיניות חלה על כל הלקוחות שרוכשים מנוי בתשלום. מסמך משפטי של Formy."
+  },
+  "figures": []
+}

@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "path": "/templates/industries/manufacturing_forms",
+  "inputs": {
+    "content": "475d4917a9a3",
+    "renderer": "f1e1d5e72ee9",
+    "fan": "d5c8a019b68c"
+  },
+  "card": {
+    "src": "/img/og/templates/industries--manufacturing-forms.23ce3f0e78c1.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 77816,
+    "sourceType": "composite",
+    "alt": "טפסים לתעשייה ולייצור. אוסף תבניות של Formy, עם שלוש תבניות בטלפון: \"ביקורת קבלה של חומר נכנס\", \"יומן טיפולים ותחזוקת ציוד\" ו\"טופס יומן עבודה\".",
+    "previous": [
+      {
+        "src": "/img/og/templates/industries--manufacturing-forms.f13d706aeb48.jpg",
+        "bytes": 78757,
+        "until": "2027-05-11"
+      }
+    ]
+  },
+  "figures": []
+}

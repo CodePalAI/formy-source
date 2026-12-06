@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "path": "/templates/residents-meeting-protocol-form-template",
+  "inputs": {
+    "content": "49d96647f3c9",
+    "page": "ecdf08393cb7",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/templates/residents-meeting-protocol-form-template.0906f35f1804.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 60640,
+    "sourceType": "composite",
+    "alt": "טופס פרוטוקול אסיפת דיירים וועד בית. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון.",
+    "previous": [
+      {
+        "src": "/img/og/templates/residents-meeting-protocol-form-template.566e595ff72f.jpg",
+        "bytes": 60573,
+        "until": "2027-05-08"
+      }
+    ]
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "פרוטוקול אסיפת דיירים, עם השדות כתובת הבניין, תאריך האסיפה, שעת האסיפה, מקום האסיפה ועוד",
+      "caption": "כך נראה הטופס \"פרוטוקול אסיפת דיירים\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/residents-meeting-protocol-form-template-phone-390.c678913b1a12.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 15292
+        },
+        {
+          "src": "/img/figures/templates/residents-meeting-protocol-form-template-phone-390.da65000d0f3c.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 23100
+        },
+        {
+          "src": "/img/figures/templates/residents-meeting-protocol-form-template-phone-780.494ec1e702c6.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 24954
+        },
+        {
+          "src": "/img/figures/templates/residents-meeting-protocol-form-template-phone-780.58a78382c7f4.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 47168
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+---
+openapi: delete /open/workspaces/{workspaceId}/users/{userId}/remove
+---
+
+# Remove Workspace User
+
+Kick a member out of a workspace. If the removed user has no remaining workspaces, a personal workspace will be automatically created.
+
+## Authentication & Scope
+
+Requires a signed-in session with **admin** privileges in the workspace. **Personal Access Tokens cannot call this endpoint**: membership changes are left to a signed-in session, so a token gets `404`, whatever its abilities.
+
+<Note>
+  Corrected on 2026-10-17 (SEO #32) against `api/config/sanctum-routes.php`, which opens no member or invite change to tokens; this page used to name the `workspace-users-write` ability, which no route checks. The public reference is [formy.co.il/developers/api](https://formy.co.il/developers/api#not-available).
+</Note>
+
+## Request
+
+```http
+DELETE /open/workspaces/{workspaceId}/users/{userId}/remove HTTP/1.1
+Host: formy.co.il
+Authorization: Bearer <token>
+```
+
+### Path Parameters
+
+| Parameter   | Type   | Description                       |
+|-------------|--------|-----------------------------------|
+| workspaceId | number | ID of the workspace.              |
+| userId      | number | ID of the user to remove.         |
+
+## Response
+
+`200 OK` – Confirmation message.
+
+```json
+{
+  "message": "User removed from workspace successfully."
+}
+```
+
+`403 Forbidden` – Token lacks `workspace-users-write` or insufficient privileges.

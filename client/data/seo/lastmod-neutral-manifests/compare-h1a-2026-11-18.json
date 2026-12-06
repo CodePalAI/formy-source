@@ -1,0 +1,23 @@
+{
+  "schema": "formy.lastmod-neutral-manifest/v1",
+  "name": "compare-h1a-2026-11-18",
+  "description": "URLs whose words changed only presentationally, or are left undated on purpose, in the commit that carries \"Lastmod-Neutral-Manifest: client/data/seo/lastmod-neutral-manifests/compare-h1a-2026-11-18.json\" (lane H, batch H1a; the coordinator's ruling of 2026-11-18, 15:48, item 6). /compare: the hub's card label, its cost answer and its trial line changed only in the plan labels and the term \"שליחה מרוכזת\". /compare/jotform, /compare/powerdoc, /compare/tofsy and /compare/pandadoc: only Formy's plans by their Hebrew labels, that term, Formy in the feminine, titles that name the same comparison, the note giving the rival's read dates, the rival's own links moved into the dated sources note, and PowerDoc linked at its home page instead of its pricing page; no claim changed. The eleven pages whose rival may not be described (typeform, microsoft-forms, surveymonkey, wix, fillout, docusign, docusign-alternatives-israel, easydo, iforms, isign, 2sign) changed in Formy's own lines too, but leave the sitemap and the index in the next batch, H1b, so their dates are kept on purpose: the ruling allows either treatment, and a new date now would only announce pages that are about to leave the index. Every other compare page this commit changes is dated by it: its claims changed. Written by hand for one commit, not by lastmod-squash-manifest.mjs; the batch is in docs/seo/decision-log/2026-11-18-compare-h1a-words-and-plans.md.",
+  "urls": [
+    "/compare",
+    "/compare/2sign",
+    "/compare/docusign",
+    "/compare/docusign-alternatives-israel",
+    "/compare/easydo",
+    "/compare/fillout",
+    "/compare/iforms",
+    "/compare/isign",
+    "/compare/jotform",
+    "/compare/microsoft-forms",
+    "/compare/pandadoc",
+    "/compare/powerdoc",
+    "/compare/surveymonkey",
+    "/compare/tofsy",
+    "/compare/typeform",
+    "/compare/wix"
+  ]
+}

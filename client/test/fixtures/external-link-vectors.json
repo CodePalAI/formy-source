@@ -1,0 +1,525 @@
+{
+  "_about": "ExternalLinkSanitizer::url() and ::email() (api) and externalLinkUrl() and externalLinkEmail() (client/lib/forms/external-link-url.js) must both return `expected` for `input`, except where a vector sets `client_expected`: the client is stricter there, and `client_why` says why. The server still returns `expected`. Read by api/tests/Unit/Service/Forms/ExternalLinkSanitizerTest.php and client/test/unit/external-link-url.test.ts.",
+  "url": [
+    {
+      "name": "a plain https URL",
+      "input": "https://example.com/page?q=1",
+      "expected": "https://example.com/page?q=1"
+    },
+    {
+      "name": "http",
+      "input": "http://example.com",
+      "expected": "http://example.com"
+    },
+    {
+      "name": "an upper-case scheme and host",
+      "input": "HTTPS://Example.COM/Path",
+      "expected": "https://example.com/Path"
+    },
+    {
+      "name": "a www address",
+      "input": "www.example.com",
+      "expected": "https://www.example.com"
+    },
+    {
+      "name": "a bare host with a path",
+      "input": "www.example.co.il/form",
+      "expected": "https://www.example.co.il/form"
+    },
+    {
+      "name": "surrounding spaces and a tab",
+      "input": "  https://example.com \t",
+      "expected": "https://example.com"
+    },
+    {
+      "name": "a leading newline before a web address",
+      "input": "\nhttps://example.com",
+      "expected": "https://example.com"
+    },
+    {
+      "name": "an explicit port",
+      "input": "https://example.com:8080/a",
+      "expected": "https://example.com:8080/a"
+    },
+    {
+      "name": "a port with leading zeros",
+      "input": "https://example.com:0080",
+      "expected": "https://example.com:80"
+    },
+    {
+      "name": "an at-sign in the path",
+      "input": "https://example.com/@handle",
+      "expected": "https://example.com/@handle"
+    },
+    {
+      "name": "an empty query and fragment",
+      "input": "https://example.com/?#",
+      "expected": "https://example.com/"
+    },
+    {
+      "name": "an IPv6 literal with a port",
+      "input": "http://[::1]:8080/x",
+      "expected": "http://[::1]:8080/x"
+    },
+    {
+      "name": "an IPv6 literal with an IPv4 tail",
+      "input": "http://[::ffff:192.0.2.1]/",
+      "expected": "http://[::ffff:192.0.2.1]/"
+    },
+    {
+      "name": "an upper-case IPv6 literal",
+      "input": "http://[::A]/",
+      "expected": "http://[::a]/"
+    },
+    {
+      "name": "a Hebrew path",
+      "input": "https://example.co.il/טופס-הרשמה",
+      "expected": "https://example.co.il/טופס-הרשמה"
+    },
+    {
+      "name": "a Hebrew host",
+      "input": "https://דוגמה.co.il",
+      "expected": "https://דוגמה.co.il"
+    },
+    {
+      "name": "a Hebrew host without a scheme",
+      "input": "דוגמה.co.il/טופס",
+      "expected": "https://דוגמה.co.il/טופס"
+    },
+    {
+      "name": "javascript:",
+      "input": "javascript:alert(1)",
+      "expected": null
+    },
+    {
+      "name": "mixed-case javascript:",
+      "input": "JaVaScRiPt:alert(1)",
+      "expected": null
+    },
+    {
+      "name": "javascript: after a space",
+      "input": " javascript:alert(1)",
+      "expected": null
+    },
+    {
+      "name": "javascript: after a tab",
+      "input": "\tjavascript:alert(1)",
+      "expected": null
+    },
+    {
+      "name": "javascript: after a newline",
+      "input": "\njavascript:alert(1)",
+      "expected": null
+    },
+    {
+      "name": "a tab inside the scheme",
+      "input": "java\tscript:alert(1)",
+      "expected": null
+    },
+    {
+      "name": "a newline inside the scheme",
+      "input": "java\nscript:alert(1)",
+      "expected": null
+    },
+    {
+      "name": "javascript: after a control character",
+      "input": "\u0001javascript:alert(1)",
+      "expected": null
+    },
+    {
+      "name": "javascript: with an authority",
+      "input": "javascript://example.com/%0Aalert(1)",
+      "expected": null
+    },
+    {
+      "name": "data:text/html",
+      "input": "data:text/html,<p>fake</p>",
+      "expected": null
+    },
+    {
+      "name": "vbscript:",
+      "input": "vbscript:msgbox(1)",
+      "expected": null
+    },
+    {
+      "name": "file:",
+      "input": "file:///etc/hosts",
+      "expected": null
+    },
+    {
+      "name": "mailto:",
+      "input": "mailto:dana@example.com",
+      "expected": null
+    },
+    {
+      "name": "ftp:",
+      "input": "ftp://example.com/file.txt",
+      "expected": null
+    },
+    {
+      "name": "a user part that reads as another host",
+      "input": "https://formy.co.il@evil.com",
+      "expected": null
+    },
+    {
+      "name": "a user part without a scheme",
+      "input": "formy.co.il@evil.com",
+      "expected": null
+    },
+    {
+      "name": "a right-to-left override in the label",
+      "input": "https://example.com/\u202egnp.exe",
+      "expected": null
+    },
+    {
+      "name": "a right-to-left override before the scheme",
+      "input": "\u202ehttps://example.com",
+      "expected": null
+    },
+    {
+      "name": "a zero-width space",
+      "input": "https://example.com/\u200bx",
+      "expected": null
+    },
+    {
+      "name": "a non-breaking space",
+      "input": "https://example\u00a0.com",
+      "expected": null
+    },
+    {
+      "name": "a host and port without a scheme",
+      "input": "example.com:8080/a",
+      "expected": null
+    },
+    {
+      "name": "a protocol-relative reference",
+      "input": "//evil.com",
+      "expected": null
+    },
+    {
+      "name": "a path",
+      "input": "/just/a/path",
+      "expected": null
+    },
+    {
+      "name": "prose",
+      "input": "not a url",
+      "expected": null
+    },
+    {
+      "name": "an address typed up to the dot",
+      "input": "www.",
+      "expected": null
+    },
+    {
+      "name": "a scheme with no host",
+      "input": "https://",
+      "expected": null
+    },
+    {
+      "name": "an empty label",
+      "input": "https://example..com",
+      "expected": null
+    },
+    {
+      "name": "a host starting with a hyphen",
+      "input": "https://-example.com",
+      "expected": null
+    },
+    {
+      "name": "port zero",
+      "input": "https://example.com:0",
+      "expected": null
+    },
+    {
+      "name": "a port above 65535",
+      "input": "https://example.com:65536",
+      "expected": null
+    },
+    {
+      "name": "an unclosed IPv6 literal",
+      "input": "http://[::1",
+      "expected": null
+    },
+    {
+      "name": "a non-hex IPv6 literal",
+      "input": "http://[g::1]/",
+      "expected": null
+    },
+    {
+      "name": "empty",
+      "input": "",
+      "expected": null
+    },
+    {
+      "name": "only spaces",
+      "input": "   ",
+      "expected": null
+    },
+    {
+      "name": "null",
+      "input": null,
+      "expected": null
+    },
+    {
+      "name": "true",
+      "input": true,
+      "expected": null
+    },
+    {
+      "name": "a list",
+      "input": [
+        "https://example.com"
+      ],
+      "expected": null
+    },
+    {
+      "name": "every PHP trim character on both ends",
+      "input": " \t\n\r\u0000\u000bhttps://example.com/a \t\n\r\u0000\u000b",
+      "expected": "https://example.com/a"
+    }
+  ],
+  "email": [
+    {
+      "name": "a valid address",
+      "input": "dana@example.com",
+      "expected": "dana@example.com"
+    },
+    {
+      "name": "a plus tag and a subdomain",
+      "input": "dana+forms@mail.example.co.il",
+      "expected": "dana+forms@mail.example.co.il"
+    },
+    {
+      "name": "upper case is kept",
+      "input": "Dana@Example.COM",
+      "expected": "Dana@Example.COM"
+    },
+    {
+      "name": "surrounding spaces are trimmed",
+      "input": "  dana@example.com  ",
+      "expected": "dana@example.com"
+    },
+    {
+      "name": "a trailing CRLF is trimmed",
+      "input": "dana@example.com\r\n",
+      "expected": "dana@example.com"
+    },
+    {
+      "name": "a quoted local part",
+      "input": "\"dana\"@example.com",
+      "expected": "\"dana\"@example.com",
+      "client_expected": null,
+      "client_why": "A quote or a backslash gives the email regex more than one way to read the local part, which V8 backtracks through exponentially; the client keeps such an address as text."
+    },
+    {
+      "name": "an escaped quote in a quoted local part",
+      "input": "\"da\\\"na\"@example.com",
+      "expected": "\"da\\\"na\"@example.com",
+      "client_expected": null,
+      "client_why": "A quote or a backslash gives the email regex more than one way to read the local part, which V8 backtracks through exponentially; the client keeps such an address as text."
+    },
+    {
+      "name": "an IPv4 literal domain",
+      "input": "dana@[192.0.2.1]",
+      "expected": "dana@[192.0.2.1]"
+    },
+    {
+      "name": "a cc parameter",
+      "input": "dana@example.com?cc=boss@example.com",
+      "expected": null
+    },
+    {
+      "name": "a body parameter",
+      "input": "dana@example.com&body=fake",
+      "expected": null
+    },
+    {
+      "name": "a bcc after a question mark",
+      "input": "dana@example.com?bcc=x@evil.com",
+      "expected": null
+    },
+    {
+      "name": "a CRLF header injection",
+      "input": "dana@example.com\r\nBcc: x@evil.com",
+      "expected": null
+    },
+    {
+      "name": "a newline inside",
+      "input": "dana@exa\nmple.com",
+      "expected": null
+    },
+    {
+      "name": "a tab inside",
+      "input": "dana@exa\tmple.com",
+      "expected": null
+    },
+    {
+      "name": "a control character",
+      "input": "\u0001dana@example.com",
+      "expected": null
+    },
+    {
+      "name": "a right-to-left override",
+      "input": "dana@example.com\u202e",
+      "expected": null
+    },
+    {
+      "name": "a zero-width space",
+      "input": "dana@exa\u200bmple.com",
+      "expected": null
+    },
+    {
+      "name": "a non-breaking space",
+      "input": "dana@\u00a0example.com",
+      "expected": null
+    },
+    {
+      "name": "a space inside",
+      "input": "dana smith@example.com",
+      "expected": null
+    },
+    {
+      "name": "a mailto prefix",
+      "input": "mailto:dana@example.com",
+      "expected": null
+    },
+    {
+      "name": "a javascript: value",
+      "input": "javascript:alert(1)//@example.com",
+      "expected": null
+    },
+    {
+      "name": "angle brackets",
+      "input": "<dana@example.com>",
+      "expected": null
+    },
+    {
+      "name": "a quote breaking out of an attribute",
+      "input": "dana@example.com\"onmouseover=\"x",
+      "expected": null
+    },
+    {
+      "name": "no domain dot",
+      "input": "dana@localhost",
+      "expected": null
+    },
+    {
+      "name": "no at sign",
+      "input": "dana.example.com",
+      "expected": null
+    },
+    {
+      "name": "two at signs",
+      "input": "dana@x@example.com",
+      "expected": null
+    },
+    {
+      "name": "a Hebrew local part",
+      "input": "דנה@example.com",
+      "expected": null
+    },
+    {
+      "name": "a Hebrew domain",
+      "input": "dana@דוגמה.co.il",
+      "expected": null
+    },
+    {
+      "name": "a hyphenated label",
+      "input": "dana@mail.ex--ample.co.il",
+      "expected": "dana@mail.ex--ample.co.il"
+    },
+    {
+      "name": "a punycode top-level domain",
+      "input": "dana@example.xn--p1ai",
+      "expected": "dana@example.xn--p1ai"
+    },
+    {
+      "name": "a numeric label",
+      "input": "dana@1.example.com",
+      "expected": "dana@1.example.com"
+    },
+    {
+      "name": "a numeric top-level domain",
+      "input": "dana@example.1",
+      "expected": null
+    },
+    {
+      "name": "a label starting with a hyphen",
+      "input": "dana@-example.com",
+      "expected": null
+    },
+    {
+      "name": "a label ending with a hyphen",
+      "input": "dana@example-.com",
+      "expected": null
+    },
+    {
+      "name": "an empty label",
+      "input": "dana@example..com",
+      "expected": null
+    },
+    {
+      "name": "an xn-- label with nothing after it",
+      "input": "dana@xn--.com",
+      "expected": null
+    },
+    {
+      "name": "a 64-character local part",
+      "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx@example.com",
+      "expected": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx@example.com"
+    },
+    {
+      "name": "a 65-character local part",
+      "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx@example.com",
+      "expected": null
+    },
+    {
+      "name": "a backslash outside quotes",
+      "input": "dana\\@example.com",
+      "expected": null
+    },
+    {
+      "name": "every PHP trim character on both ends",
+      "input": " \t\n\r\u0000\u000bdana@example.com \t\n\r\u0000\u000b",
+      "expected": "dana@example.com"
+    },
+    {
+      "name": "a form feed is not trimmed",
+      "input": "dana@example.com\f",
+      "expected": null
+    },
+    {
+      "name": "a punycode domain",
+      "input": "dana@xn--4dbrk0ce.co.il",
+      "expected": "dana@xn--4dbrk0ce.co.il"
+    },
+    {
+      "name": "over 254 characters",
+      "input": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.com",
+      "expected": null
+    },
+    {
+      "name": "empty",
+      "input": "",
+      "expected": null
+    },
+    {
+      "name": "null",
+      "input": null,
+      "expected": null
+    },
+    {
+      "name": "true",
+      "input": true,
+      "expected": null
+    },
+    {
+      "name": "an array",
+      "input": [
+        "dana@example.com"
+      ],
+      "expected": null
+    }
+  ]
+}

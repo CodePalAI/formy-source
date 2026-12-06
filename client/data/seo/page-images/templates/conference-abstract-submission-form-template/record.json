@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "path": "/templates/conference-abstract-submission-form-template",
+  "inputs": {
+    "content": "0ca6787297d8",
+    "page": "207044964054",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/templates/conference-abstract-submission-form-template.1b538a390411.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 69994,
+    "sourceType": "composite",
+    "alt": "הגשת תקציר והצעה לכנס. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון."
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "הגשת תקציר והצעה לכנס, עם השדות סוג ההגשה, מזהה ההצעה המקורית ועוד",
+      "caption": "כך נראה הטופס \"הגשת תקציר והצעה לכנס\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/conference-abstract-submission-form-template-phone-390.b5a348f09b4f.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 18613
+        },
+        {
+          "src": "/img/figures/templates/conference-abstract-submission-form-template-phone-390.e209fdfbdac7.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 29510
+        },
+        {
+          "src": "/img/figures/templates/conference-abstract-submission-form-template-phone-780.33aa01d2168e.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 28402
+        },
+        {
+          "src": "/img/figures/templates/conference-abstract-submission-form-template-phone-780.a68ed4fa829b.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 61584
+        }
+      ]
+    }
+  ]
+}

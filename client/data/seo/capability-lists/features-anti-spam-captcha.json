@@ -1,0 +1,7 @@
+{
+  "route": "/features/anti-spam-captcha",
+  "capability": "bot-protection",
+  "templates": [
+    "vendor-registration-form-template"
+  ]
+}
