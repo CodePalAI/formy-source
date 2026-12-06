@@ -1,0 +1,32 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/features/form-analytics",
+    "cover": false,
+    "entry": {
+      "kicker": "אנליטיקה לטפסים",
+      "headline": "כמה צפו, כמה שלחו ומאיפה הגיעו",
+      "visual": {
+        "shot": "/img/product/feature-form-analytics-he.jpg",
+        "alt": "סיכום האנליטיקה של טופס לדוגמה: צפיות, תגובות ושיעור השלמה, מעל גרף הצפיות",
+        "crop": [
+          380,
+          50,
+          815,
+          430
+        ]
+      }
+    },
+    "names": []
+  },
+  "drawn": {
+    "kicker": "אנליטיקה לטפסים",
+    "headline": "כמה צפו, כמה שלחו ומאיפה הגיעו"
+  },
+  "lines": {
+    "headline": [
+      "כמה צפו, כמה שלחו",
+      "ומאיפה הגיעו"
+    ]
+  }
+}

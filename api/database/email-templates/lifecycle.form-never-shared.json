@@ -1,0 +1,59 @@
+{
+    "key": "lifecycle.form-never-shared",
+    "name": "טופס שפורסם ולא שותף",
+    "description": "יממה אחרי שהטופס פורסם לראשונה, כשאף אחד עוד לא פתח אותו. נשלח פעם אחת לכל טופס.",
+    "category": "lifecycle",
+    "trigger_key": "form.never_shared",
+    "body_format": "blocks",
+    "default_locale": "he",
+    "from_name": null,
+    "from_email": null,
+    "reply_to": null,
+    "is_system": true,
+    "content": {
+        "he": {
+            "subject": "הטופס \"{{ form.title }}\" פורסם, אבל עוד אף אחד לא פתח אותו",
+            "preheader": "שליחה אחת בוואטסאפ מספיקה כדי שהתשובות יתחילו להגיע",
+            "blocks": [
+                {
+                    "type": "heading",
+                    "text": "הטופס באוויר. עכשיו צריך לשלוח אותו"
+                },
+                {
+                    "type": "paragraph",
+                    "text": "שלום {{ user.first_name }}, הטופס \"{{ form.title }}\" פורסם לפני יממה, ועד עכשיו אף אחד לא פתח אותו. כנראה שהקישור עוד לא נשלח לאנשים שצריכים למלא אותו."
+                },
+                {
+                    "type": "paragraph",
+                    "text": "הדרך הכי מהירה: לשלוח את הקישור בוואטסאפ, לאדם אחד או לקבוצה. ההודעה כבר כתובה, רק צריך לבחור למי."
+                },
+                {
+                    "type": "button",
+                    "text": "שליחה בוואטסאפ",
+                    "url": "{{ form.whatsapp_share_url }}",
+                    "color": "#075E54"
+                },
+                {
+                    "type": "paragraph",
+                    "text": "הקישור לטופס, להעתקה ולשליחה בכל דרך אחרת: <a href=\"{{ form.url }}\">{{ form.url }}</a>"
+                },
+                {
+                    "type": "paragraph",
+                    "text": "בעמוד השיתוף יש עוד דרכים: קוד QR להדפסה, הטמעה באתר ושליחה במייל."
+                },
+                {
+                    "type": "button",
+                    "text": "לעמוד השיתוף",
+                    "url": "{{ form.share_url }}"
+                },
+                {
+                    "type": "divider"
+                },
+                {
+                    "type": "paragraph",
+                    "text": "כדי להפסיק לקבל עדכונים מסוג זה אפשר <a href=\"{{ unsubscribe_url }}\">להסיר את הכתובת מהרשימה</a> או <a href=\"{{ preferences_url }}\">לעדכן את העדפות הדיוור</a>."
+                }
+            ]
+        }
+    }
+}

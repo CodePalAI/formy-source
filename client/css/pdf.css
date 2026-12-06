@@ -1,0 +1,1436 @@
+/**
+ * pdf.css — shared print stylesheet.
+ *
+ * Used by:
+ *   - `PdfDocumentRenderer.vue` (live preview inside the editor)
+ *   - `usePdfExport.js`         (inlined into the print iframe via PDF_PRINT_STYLES)
+ *
+ * Both surfaces consume the same CSS so the on-screen preview is byte-for-byte
+ * identical to the printed/saved PDF — preview ≡ export by construction.
+ *
+ * Design language (Hebrew printable form):
+ *   - A4, generous margins, Rubik body face (Heebo fallback), charcoal #111 ink on warm white.
+ *   - Centered title with single separator rule, decorative top accent bar.
+ *   - Numbered fields (RTL-safe via `unicode-bidi: isolate`).
+ *   - Deterministic 12-column CSS grid; full-width fields span all 12.
+ *   - Section dividers double as labelled section headings.
+ *   - Native rendering for stars / scales / yes-no / dates / signatures.
+ *   - Print: A4 size, zero browser margins, `print-color-adjust: exact`
+ *     so filled checkboxes / accents / pills actually print solid.
+ */
+
+:root {
+  --pdf-page-width: 210mm;
+  --pdf-page-min-height: 297mm;
+  --pdf-page-padding-block: 18mm;
+  --pdf-page-padding-inline: 18mm;
+
+  --pdf-ink: #111111;
+  --pdf-ink-soft: #4b5563;
+  --pdf-muted: #6b7280;
+  --pdf-faint: #9ca3af;
+  --pdf-rule: #111111;
+  --pdf-rule-soft: #d1d5db;
+  --pdf-rule-hairline: #e5e7eb;
+  --pdf-paper: #ffffff;
+  --pdf-accent: #111111;
+  /* Text drawn on top of the accent (meta badges, active scale pills). A form
+     that opts into a brand accent overrides both together on `.pdf-document`,
+     because a pale accent needs dark text where near-black needs white. */
+  --pdf-accent-ink: #ffffff;
+  --pdf-required: #dc2626;
+
+  --pdf-row-gap: 14px;
+  --pdf-col-gap: 28px;
+
+  --pdf-base-size: 12px;
+  --pdf-line-height: 1.55;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: #ffffff;
+}
+
+/* Box-sizing reset is critical: A4 with padding overflows otherwise. */
+.pdf-document,
+.pdf-document *,
+.pdf-document *::before,
+.pdf-document *::after {
+  box-sizing: border-box;
+  /* Force solid backgrounds / borders to print exactly as rendered.
+     Without this filled checkboxes & dark accent bars become outlines. */
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.pdf-document {
+  /* 'Noto Sans Hebrew' is installed in the api container (docker/Dockerfile.api),
+     so when the Rubik/Heebo webfont cannot be fetched the export still falls
+     back to a real Hebrew face instead of whatever `system-ui` happens to
+     resolve to inside headless Chromium. Keep this stack byte-identical to
+     `PDF_PRINT_STYLES` in buildPdfHtml.js — `pdf-renderer-parity.test.ts`
+     enforces it, because a different face means different advance widths,
+     different wrapping, and different pagination. */
+  font-family: 'Rubik', 'Heebo', 'Inter', 'Noto Sans Hebrew', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: var(--pdf-ink);
+  background: var(--pdf-paper);
+  line-height: var(--pdf-line-height);
+  font-size: var(--pdf-base-size);
+  font-feature-settings: 'kern' 1, 'liga' 1, 'calt' 1, 'ss01' 1;
+  font-variant-ligatures: common-ligatures;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  /* Hebrew typography — slightly tighter word spacing reads more like print. */
+  word-spacing: -0.01em;
+  /* Containing block for offstage pages in the editor's paged preview. */
+  position: relative;
+}
+
+.pdf-document[dir='rtl'] {
+  text-align: right;
+}
+
+/* ------------------------------------------------------------------ Page  */
+
+.pdf-page {
+  position: relative;
+  width: var(--pdf-page-width);
+  min-height: var(--pdf-page-min-height);
+  /* A letterhead sets its own top and bottom margins on the page (see
+     `pdfPageSurfaceStyle` in letterhead.js). */
+  padding-block-start: var(--pdf-page-padding-top, var(--pdf-page-padding-block));
+  padding-block-end: var(--pdf-page-padding-bottom, var(--pdf-page-padding-block));
+  padding-inline: var(--pdf-page-padding-inline);
+  margin-inline: auto;
+  margin-block-end: 14px;
+  background: #ffffff;
+  border-radius: 4px;
+  page-break-after: always;
+  break-after: page;
+  display: flex;
+  flex-direction: column;
+}
+
+.pdf-page:last-child {
+  page-break-after: auto;
+  break-after: auto;
+}
+
+/* A page the editor is not currently showing. Every page is always rendered,
+   because pagination is corrected by measuring the laid-out document and a page
+   that was never laid out cannot be measured. `visibility: hidden` keeps the
+   layout while removing the page from hit-testing, the tab order and the
+   accessibility tree; `.pdf-page` is a fixed 210mm × 297mm box, so taking it out
+   of flow does not change how its content wraps. */
+.pdf-page--offstage {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  visibility: hidden;
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* A block taller than a whole sheet — a single enormous paragraph, or a photo
+   gallery — cannot be paginated around. `break-inside: avoid` would bounce it
+   whole onto the next sheet and leave the one before it near-empty, which is
+   worse than letting it flow. Measured pagination marks the page it lands on so
+   the browser may split it instead. */
+.pdf-page--overflowing,
+.pdf-page--overflowing .pdf-block,
+.pdf-page--overflowing .pdf-block > * {
+  page-break-inside: auto;
+  break-inside: auto;
+}
+
+/* Top accent bar — anchors the page visually & prints solid. */
+.pdf-page::before {
+  content: '';
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  inset-inline-end: 0;
+  height: 4px;
+  background: var(--pdf-accent);
+}
+
+/* ----------------------------------------------------------- Letterhead  */
+
+/* The organisation's paper (`letterhead.js`): its margins arrive as the page's
+   padding variables and its artwork as the page's background. The accent bar
+   gives way to it, because the letterhead is the page's identity now. */
+.pdf-page--letterhead::before {
+  content: none;
+}
+
+/* A composed header and footer sit in the margins the letterhead reserved and
+   outside the flow, so measured pagination never counts them. */
+.pdf-letterhead {
+  position: absolute;
+  inset-inline: var(--pdf-page-padding-inline);
+  display: flex;
+  align-items: center;
+  gap: 4mm;
+  color: var(--pdf-ink-soft);
+}
+
+.pdf-letterhead--head {
+  inset-block-start: 10mm;
+  height: 16mm;
+}
+
+.pdf-letterhead--foot {
+  inset-block-end: 8mm;
+  min-height: 6mm;
+  font-size: 9.5px;
+  line-height: 1.45;
+  color: var(--pdf-muted);
+}
+
+.pdf-letterhead--start {
+  justify-content: flex-start;
+}
+
+.pdf-letterhead--center {
+  justify-content: center;
+  text-align: center;
+}
+
+.pdf-letterhead--end {
+  justify-content: flex-end;
+}
+
+.pdf-letterhead--head.pdf-letterhead--rule {
+  border-block-end: 0.6mm solid var(--pdf-letterhead-rule, var(--pdf-accent));
+}
+
+.pdf-letterhead--foot.pdf-letterhead--rule {
+  border-block-start: 0.6mm solid var(--pdf-letterhead-rule, var(--pdf-accent));
+  padding-block-start: 2mm;
+}
+
+.pdf-letterhead__logo {
+  display: block;
+  max-height: 12mm;
+  max-width: 48mm;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+.pdf-letterhead__name {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--pdf-ink);
+  overflow-wrap: anywhere;
+}
+
+.pdf-letterhead__contact {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+/* --------------------------------------------------------------- Header  */
+
+.pdf-page__header {
+  text-align: center;
+  margin-block-end: 22px;
+  padding-block-end: 14px;
+  border-block-end: 1.5px solid var(--pdf-rule);
+  position: relative;
+  page-break-after: avoid;
+  break-after: avoid;
+}
+
+/* Defense-in-depth: ensure no stale pseudo-element creates a double rule. */
+.pdf-page__header::after {
+  content: none !important;
+}
+
+.pdf-page__title {
+  font-size: 24px;
+  font-weight: 700;
+  margin: 0;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+/* Form branding (cover banner + logo), mirrored from the live web form so a
+   printed copy carries the same identity. */
+.pdf-page__brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin-block-end: 12px;
+}
+
+.pdf-page__cover-frame {
+  position: relative;
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 3px;
+}
+
+.pdf-page__cover {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Author-set tint, drawn over the cover so a title printed on top of a busy
+   photo stays readable on paper as it does on screen. */
+.pdf-page__cover-tint {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
+.pdf-page__logo {
+  display: block;
+  max-height: 20mm;
+  max-width: 60mm;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+.pdf-page__description {
+  font-size: 12px;
+  color: var(--pdf-ink-soft);
+  margin: 8px auto 0;
+  max-width: 80%;
+  line-height: 1.55;
+  font-weight: 400;
+}
+
+.pdf-page__description > :first-child { margin-block-start: 0; }
+.pdf-page__description > :last-child { margin-block-end: 0; }
+
+:is(.pdf-page__description, .pdf-block__static, .pdf-block__help, .pdf-block__section-help) table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-block: 6px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+:is(.pdf-page__description, .pdf-block__static, .pdf-block__help, .pdf-block__section-help) :is(th, td) {
+  border: 1px solid var(--pdf-rule-soft);
+  padding: 4px 6px;
+  text-align: inherit;
+  vertical-align: top;
+}
+
+.pdf-page__description p { margin: 4px 0; }
+.pdf-page__description h1,
+.pdf-page__description h2,
+.pdf-page__description h3,
+.pdf-page__description h4,
+.pdf-page__description h5,
+.pdf-page__description h6 {
+  margin: 4px 0;
+  font-size: inherit;
+  font-weight: 600;
+  color: var(--pdf-ink);
+  line-height: 1.3;
+}
+.pdf-page__description ul,
+.pdf-page__description ol {
+  margin: 4px 0;
+  padding-inline-start: 1.4em;
+  text-align: start;
+  display: inline-block;
+}
+.pdf-page__description a {
+  color: var(--pdf-ink);
+  text-decoration: underline;
+}
+
+.pdf-page__meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 9.5px;
+  color: var(--pdf-muted);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-block-end: 10px;
+  font-variant-numeric: tabular-nums;
+}
+
+.pdf-page__meta-id {
+  font-family: 'JetBrains Mono', 'Menlo', ui-monospace, monospace;
+  letter-spacing: 0.06em;
+}
+
+.pdf-page__meta-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 7px;
+  border: 1px solid var(--pdf-accent);
+  background: var(--pdf-accent);
+  color: var(--pdf-accent-ink);
+  border-radius: 999px;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.pdf-page__meta-submitted {
+  font-family: 'JetBrains Mono', 'Menlo', ui-monospace, monospace;
+  letter-spacing: 0.04em;
+  color: var(--pdf-ink-soft);
+  text-transform: none;
+}
+
+/* Hebrew has no uppercase / letter-spaced caps look — disable for RTL. */
+.pdf-document[dir='rtl'] .pdf-page__meta,
+.pdf-document[dir='rtl'] .pdf-page__footer,
+.pdf-document[dir='rtl'] .pdf-block__section-title,
+.pdf-document[dir='rtl'] .pdf-block__signature-caption,
+.pdf-document[dir='rtl'] .pdf-block__media-placeholder,
+.pdf-document[dir='rtl'] .pdf-block__barcode,
+.pdf-document[dir='rtl'] .pdf-page__meta-badge,
+.pdf-document[dir='rtl'] .pdf-certificate__label,
+.pdf-document[dir='rtl'] .pdf-certificate__hash-label,
+.pdf-document[dir='rtl'] .pdf-certificate__audit-label {
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+/* Localized stamps (Hebrew under he-IL) must not sit in a Latin monospace
+   stack or carry Latin letter-spacing — both break Hebrew word shaping.
+   These children re-declare the properties, so inheriting the reset from
+   `.pdf-page__meta` / `.pdf-page__footer` above is not enough. */
+.pdf-document[dir='rtl'] .pdf-certificate__audit-time,
+.pdf-document[dir='rtl'] .pdf-page__meta-submitted {
+  font-family: inherit;
+  letter-spacing: 0;
+}
+
+.pdf-document[dir='rtl'] .pdf-page__footer-title {
+  letter-spacing: 0;
+}
+
+/* ----------------------------------------------------------------- Body  */
+
+/* Deterministic 12-column grid.
+   This used to be `display: flex; flex-wrap: wrap` with `flex: 1 1 220px`
+   blocks, so which fields shared a row was an emergent property of their
+   content width — a long label silently orphaned the field after it, and a
+   tall cell left its neighbour's writing rule at a different height. A fixed
+   grid makes column packing an authoring decision instead of an accident. */
+.pdf-page__body {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: var(--pdf-col-gap);
+  row-gap: var(--pdf-row-gap);
+  flex: 1;
+  align-content: start;
+  align-items: start;
+}
+
+/* Empty-form fallback message — a bare paragraph placed directly on the grid. */
+.pdf-page__body > .pdf-block__help {
+  grid-column: span 12;
+}
+
+.pdf-page__footer {
+  margin-block-start: 20px;
+  padding-block-start: 8px;
+  border-block-start: 1px solid var(--pdf-rule-soft);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: baseline;
+  gap: 12px;
+  font-size: 9.5px;
+  color: var(--pdf-muted);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+}
+
+.pdf-page__footer-title {
+  font-weight: 600;
+  color: var(--pdf-ink-soft);
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pdf-page__footer-fingerprint {
+  text-align: center;
+  font-family: 'JetBrains Mono', 'Menlo', ui-monospace, monospace;
+  letter-spacing: 0.08em;
+  color: var(--pdf-faint);
+}
+
+.pdf-page__footer-pages {
+  text-align: end;
+  white-space: nowrap;
+}
+
+/* ---------------------------------------------------------------- Block  */
+
+/* Track wrapper. By default it disappears from layout (`display: contents`)
+   so the printed/exported PDF is byte-identical to before. The editor
+   preview opts into a real grid item via `.pdf-document--editable`, which
+   gives the wrapper a hit-target box, selection ring, and anchor for the
+   floating inline toolbar. */
+.pdf-block-track {
+  display: contents;
+}
+
+.pdf-document--editable .pdf-block-track {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  gap: 4px;
+  grid-column: span 6;
+  min-width: 0;
+  border-radius: 6px;
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  transition: outline-color 120ms ease, background-color 120ms ease;
+}
+
+/* When the track becomes the grid item it has to adopt the same span as the
+   inner .pdf-block — otherwise the wrapper's default span would decide the
+   column packing and the editor preview would stop matching the export. */
+.pdf-document--editable .pdf-block-track--span-1 { grid-column: span 1; }
+.pdf-document--editable .pdf-block-track--span-2 { grid-column: span 2; }
+.pdf-document--editable .pdf-block-track--span-3 { grid-column: span 3; }
+.pdf-document--editable .pdf-block-track--span-4 { grid-column: span 4; }
+.pdf-document--editable .pdf-block-track--span-5 { grid-column: span 5; }
+.pdf-document--editable .pdf-block-track--span-6 { grid-column: span 6; }
+.pdf-document--editable .pdf-block-track--span-7 { grid-column: span 7; }
+.pdf-document--editable .pdf-block-track--span-8 { grid-column: span 8; }
+.pdf-document--editable .pdf-block-track--span-9 { grid-column: span 9; }
+.pdf-document--editable .pdf-block-track--span-10 { grid-column: span 10; }
+.pdf-document--editable .pdf-block-track--span-11 { grid-column: span 11; }
+.pdf-document--editable .pdf-block-track--span-12 { grid-column: span 12; }
+
+.pdf-document--editable .pdf-block-track--selectable {
+  cursor: pointer;
+}
+
+.pdf-document--editable .pdf-block-track--selectable:hover {
+  background: rgba(15, 23, 42, 0.04);
+  outline-color: rgba(15, 23, 42, 0.18);
+}
+
+.pdf-document--editable .pdf-block-track--selectable:focus-visible {
+  outline-color: rgba(99, 102, 241, 0.6);
+}
+
+.pdf-document--editable .pdf-block-track--selected {
+  background: rgba(99, 102, 241, 0.06);
+  outline-color: var(--color-primary-500, #6366f1);
+}
+
+/* When the track owns the grid sizing, the inner block resets to a plain
+   column so the track box is the addressable hit/selection target. */
+.pdf-document--editable .pdf-block-track > .pdf-block,
+.pdf-document--editable .pdf-block-track > .pdf-block__section,
+.pdf-document--editable .pdf-block-track > .pdf-block__divider {
+  grid-column: auto;
+  width: 100%;
+}
+
+.pdf-block-track__toolbar {
+  position: absolute;
+  inset-inline-end: 0;
+  /* Float above the block so it never overlaps the field label / input.
+     The page has 18mm of padding so the negative offset comfortably fits
+     inside the page boundary even for the first block on a page. */
+  inset-block-start: -32px;
+  display: inline-flex;
+  gap: 2px;
+  background: white;
+  border: 1px solid var(--pdf-rule-soft, rgba(15, 23, 42, 0.12));
+  border-radius: 8px;
+  padding: 3px;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.14);
+  z-index: 10;
+  cursor: default;
+}
+
+.pdf-block-track__btn {
+  appearance: none;
+  background: transparent;
+  border: none;
+  border-radius: 5px;
+  padding: 2px 7px;
+  font-size: 13px;
+  line-height: 1;
+  color: var(--pdf-ink-soft, #1f2937);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+
+.pdf-block-track__btn:hover {
+  background: rgba(15, 23, 42, 0.08);
+  color: var(--pdf-ink, #0f172a);
+}
+
+.pdf-block-track__btn:focus-visible {
+  outline: 2px solid var(--color-primary-500, #6366f1);
+  outline-offset: 1px;
+}
+
+.pdf-block-track__btn[disabled] {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.pdf-block-track__btn--danger:hover:not([disabled]) {
+  background: rgba(220, 38, 38, 0.12);
+  color: rgb(185, 28, 28);
+}
+
+.pdf-block {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  break-inside: avoid;
+  page-break-inside: avoid;
+  min-width: 0;
+  /* Grid item. The span class below is always emitted by
+     `pdfBlockWidthClass()`, so this is only the safety default. */
+  grid-column: span 6;
+}
+
+/* Grid spans. `pdfBlockWidthClass()` in PdfDocumentModel.js is the single
+   source of truth for which one a block gets, so the Vue preview and the
+   Browsershot export emit byte-identical markup. Author-facing widths map as
+   full → 12, 3/4 → 9, 2/3 → 8, 1/2 → 6, 1/3 → 4, 1/4 → 3; an inline input the
+   author left alone takes half the row. */
+.pdf-block--span-1 { grid-column: span 1; }
+.pdf-block--span-2 { grid-column: span 2; }
+.pdf-block--span-3 { grid-column: span 3; }
+.pdf-block--span-4 { grid-column: span 4; }
+.pdf-block--span-5 { grid-column: span 5; }
+.pdf-block--span-6 { grid-column: span 6; }
+.pdf-block--span-7 { grid-column: span 7; }
+.pdf-block--span-8 { grid-column: span 8; }
+.pdf-block--span-9 { grid-column: span 9; }
+.pdf-block--span-10 { grid-column: span 10; }
+.pdf-block--span-11 { grid-column: span 11; }
+.pdf-block--span-12 { grid-column: span 12; }
+
+/* Authored text alignment.
+ *
+ * `BlockOptions.vue` has always written `align` on nf-text / nf-image /
+ * nf-video and the web renderer has always honoured it, but nothing on the PDF
+ * side read it — so the control moved the web preview and did nothing at all
+ * to the PDF preview, the PDF download or an emailed copy. `pdfBlockAlignClass()`
+ * emits nothing for a block the author never aligned, which is what keeps such
+ * a block inheriting `.pdf-document`'s own direction. */
+.pdf-block--align-left { text-align: left; }
+.pdf-block--align-center { text-align: center; }
+.pdf-block--align-right { text-align: right; }
+.pdf-block--align-justify { text-align: justify; }
+
+/* Outside list markers hang away from centred text and read as stray dots.
+   The web renderer already sets `list-style-inside` on `.nf-text` lists. */
+.pdf-block--align-center .pdf-block__static ul,
+.pdf-block--align-center .pdf-block__static ol {
+  list-style-position: inside;
+  padding-inline-start: 0;
+}
+
+/* `.pdf-block__media` is a flex column pinned to `align-items: center`, which
+   `text-align` cannot move. The figure *is* the block in `buildPdfHtml.js` and
+   a child of it in this preview, hence the doubled selectors. `justify` means
+   nothing to a figure and keeps the centred default. */
+.pdf-block--align-left.pdf-block__media,
+.pdf-block--align-left .pdf-block__media {
+  align-items: flex-start;
+}
+
+.pdf-block--align-right.pdf-block__media,
+.pdf-block--align-right .pdf-block__media {
+  align-items: flex-end;
+}
+
+/* The label + writing rule. `flex-wrap` is the failsafe behind the model's
+   `labelLayout` decision: if a label still cannot share a line with its rule,
+   the rule drops to its own line rather than collapsing to `min-width`. */
+.pdf-block__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px;
+  width: 100%;
+  min-width: 0;
+}
+
+.pdf-block__label {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--pdf-ink);
+  margin: 0;
+  white-space: nowrap;
+  flex-shrink: 0;
+  letter-spacing: -0.005em;
+}
+
+/* `labelLayout: 'stacked'` — the label takes the whole first line of the row
+   and the writing rule takes the next, so a label too wide to share a line
+   with its answer never squeezes the rule down to nothing. */
+.pdf-block__label--wrap {
+  flex: 1 1 100%;
+  white-space: normal;
+}
+
+.pdf-block__label--stacked {
+  white-space: normal;
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.pdf-block__required {
+  color: var(--pdf-required);
+  margin-inline-start: 2px;
+  font-weight: 700;
+}
+
+/* Marks the tail of an answer that was too tall for one sheet, so a reader can
+   tell a continuation apart from the same question being answered twice. */
+.pdf-block__label-continued {
+  color: var(--pdf-muted);
+  margin-inline-start: 4px;
+  font-weight: 400;
+}
+
+.pdf-block__help {
+  font-size: 9.5px;
+  color: var(--pdf-muted);
+  margin: 1px 0 0;
+  line-height: 1.45;
+  font-style: italic;
+}
+
+/* Help text is rich text (Quill `<p>…</p>`), so tame the inner block tags. */
+.pdf-block__help > :first-child { margin-block-start: 0; }
+.pdf-block__help > :last-child { margin-block-end: 0; }
+.pdf-block__help p { margin: 2px 0; }
+.pdf-block__help h1,
+.pdf-block__help h2,
+.pdf-block__help h3,
+.pdf-block__help h4,
+.pdf-block__help h5,
+.pdf-block__help h6 {
+  margin: 2px 0;
+  font-size: inherit;
+  font-weight: 600;
+}
+.pdf-block__help ul,
+.pdf-block__help ol {
+  margin: 2px 0;
+  padding-inline-start: 1.4em;
+}
+.pdf-block__help a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+/* Underline that doubles as the input. Aligns to baseline regardless of
+   surrounding label width thanks to flex + align-self. */
+.pdf-block__line {
+  /* Multi-line answers render this as a `<p>`, which the UA gives `margin: 1em 0`.
+     That would inject ~12px of dead space between a stacked label and its first
+     answer line, and make a filled block taller than the blank one it paginates
+     against. Everything else here is a `<span>`, so zeroing it is inert. */
+  margin-block: 0;
+  flex: 1 1 auto;
+  min-width: 30px;
+  border-block-end: 1px solid var(--pdf-rule);
+  height: 1.3em;
+  align-self: flex-end;
+  display: inline-block;
+  position: relative;
+}
+
+.pdf-block__line--filled {
+  font-size: 12px;
+  color: var(--pdf-ink);
+  font-weight: 500;
+  white-space: pre-wrap;
+  /* `word-break: break-word` is non-standard and breaks Hebrew words mid-word;
+     `overflow-wrap: anywhere` only breaks a run that cannot fit at all. */
+  overflow-wrap: anywhere;
+  padding-inline: 6px;
+  padding-block-end: 1px;
+  height: auto;
+  min-height: 1.3em;
+}
+
+/* One physical line of a multi-line answer. Each line resolves its own
+   direction (`dir="auto"`), so a Hebrew line following an English one is not
+   dragged into the wrong paragraph direction. */
+.pdf-block__answer-line {
+  display: block;
+  /* Keeps a deliberately blank line in a multi-line answer exactly one line
+     tall instead of collapsing to zero. */
+  min-height: calc(1em * var(--pdf-line-height));
+}
+
+/* "Not answered" marker. Only appears on submission copies — a blank printable
+   form keeps its writing lines so the field can actually be filled by hand. */
+.pdf-block__empty {
+  color: var(--pdf-muted);
+  font-size: 11.5px;
+  font-weight: 400;
+}
+
+.pdf-block__lines {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  width: 100%;
+  margin-block-start: 4px;
+}
+
+.pdf-block__lines .pdf-block__line {
+  align-self: stretch;
+}
+
+/* Choice / checkbox lists. */
+.pdf-block__choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px 20px;
+  margin-block-start: 4px;
+}
+
+/* Printed single-choice controls are easier to fill when stacked vertically. */
+.pdf-block__choices--single {
+  flex-direction: column;
+  flex-wrap: nowrap;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.pdf-block__choice {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  line-height: 1.3;
+}
+
+.pdf-block__choice-mark {
+  /* `width`/`height` do not apply to a non-replaced inline element. The
+     choice and boolean rows are inline-flex so their children are blockified
+     anyway, but inside a matrix `<td>` the mark stayed inline and collapsed
+     to a 2px sliver. Declare the display here so the box applies everywhere. */
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border: 1.35px solid var(--pdf-accent);
+  border-radius: 2px;
+  background: #ffffff;
+  flex-shrink: 0;
+  position: relative;
+}
+
+.pdf-block__choice-mark--radio {
+  border-radius: 50%;
+}
+
+.pdf-block__choice-mark--checked {
+  background: var(--pdf-accent);
+}
+
+.pdf-block__choice-mark--checked::after {
+  content: '';
+  position: absolute;
+  inset: 2.25px;
+  background: #ffffff;
+  border-radius: inherit;
+}
+
+.pdf-block__choice-mark--radio.pdf-block__choice-mark--checked::after {
+  inset: 3px;
+  background: var(--pdf-accent);
+  border: 1.6px solid #ffffff;
+}
+
+/* Yes / No (boolean) — two pill boxes, mirrors choice mark style. */
+.pdf-block__boolean {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  margin-block-start: 0;
+  flex-shrink: 0;
+}
+
+.pdf-block__boolean-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  line-height: 1.3;
+}
+
+.pdf-block__boolean-option .pdf-block__choice-mark {
+  width: 13px;
+  height: 13px;
+}
+
+/* Scale pills (1–10 style). */
+.pdf-block__scale {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-block-start: 4px;
+}
+
+.pdf-block__scale-pill {
+  border: 1px solid var(--pdf-rule-soft);
+  border-radius: 999px;
+  padding: 1px 10px;
+  font-size: 10.5px;
+  color: var(--pdf-muted);
+  min-width: 24px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.pdf-block__scale-pill--active {
+  border-color: var(--pdf-accent);
+  background: var(--pdf-accent);
+  color: var(--pdf-accent-ink);
+  font-weight: 600;
+}
+
+/* Endpoint captions ("not at all" … "very much"). The pill row is forced LTR
+   so the numbers read low-to-high; the captions share that track so the
+   minimum caption stays under the low end in a Hebrew document too, while
+   each caption resolves its own text direction. */
+.pdf-block__scale-endpoints {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-block-start: 3px;
+  font-size: 9.5px;
+  color: var(--pdf-muted);
+}
+
+.pdf-block__scale-endpoint {
+  max-width: 48%;
+  text-align: left;
+}
+
+.pdf-block__scale-endpoint--max {
+  text-align: right;
+}
+
+/* Star rating — outlined ★ glyphs with selected state filled. */
+.pdf-block__rating {
+  display: inline-flex;
+  gap: 4px;
+  margin-block-start: 0;
+  font-size: 18px;
+  line-height: 1;
+  unicode-bidi: isolate;
+  direction: ltr;
+}
+
+/* A PDF shows a rating only in stars, so an unchosen one is information:
+   --pdf-muted is 4.83:1 on the paper, where --pdf-rule-soft was 1.47:1. */
+.pdf-block__rating-star {
+  color: var(--pdf-muted);
+  font-weight: 400;
+}
+
+.pdf-block__rating-star--active {
+  color: var(--pdf-accent);
+}
+
+/* Date splitter — DD / MM / YYYY boxes. */
+.pdf-block__date {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  color: var(--pdf-ink);
+  font-variant-numeric: tabular-nums;
+  flex: 0 0 auto;
+  unicode-bidi: isolate;
+  direction: ltr;
+}
+
+.pdf-block__date-cell {
+  border-block-end: 1px solid var(--pdf-rule);
+  padding: 0 5px 1px;
+  min-width: 1.6em;
+  text-align: center;
+  font-weight: 500;
+  display: inline-block;
+}
+
+.pdf-block__date-cell--year {
+  min-width: 3em;
+}
+
+.pdf-block__date-sep {
+  color: var(--pdf-muted);
+  font-weight: 400;
+}
+
+/* Clock time beside the D / M / Y boxes for `with_time` date answers. */
+.pdf-block__date-time {
+  margin-inline-start: 4px;
+  font-weight: 500;
+}
+
+/* Static (non-input) markdown / image / code blocks. */
+.pdf-block__static {
+  font-size: 12px;
+  color: var(--pdf-ink);
+  margin: 0;
+  line-height: 1.55;
+}
+
+.pdf-block__static > :first-child { margin-block-start: 0; }
+.pdf-block__static > :last-child { margin-block-end: 0; }
+.pdf-block__static p { margin: 4px 0; }
+.pdf-block__static h1,
+.pdf-block__static h2,
+.pdf-block__static h3,
+.pdf-block__static h4,
+.pdf-block__static h5,
+.pdf-block__static h6 {
+  margin: 4px 0;
+  font-size: inherit;
+  font-weight: 600;
+  color: var(--pdf-ink);
+  line-height: 1.3;
+}
+.pdf-block__static ul,
+.pdf-block__static ol {
+  margin: 4px 0;
+  padding-inline-start: 1.4em;
+}
+.pdf-block__static a {
+  color: var(--pdf-ink);
+  text-decoration: underline;
+}
+
+/* Inline answer line for textual fields. */
+.pdf-block__line--ltr {
+  direction: ltr;
+  unicode-bidi: isolate;
+  text-align: start;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Code block (nf-code): monospace, soft tinted background, LTR. */
+.pdf-block__code {
+  flex: 1 1 100%;
+  width: 100%;
+  margin: 0;
+  padding: 8px 10px;
+  background: var(--pdf-tint, #f7f7f7);
+  border: 1px solid var(--pdf-rule-soft);
+  border-radius: 3px;
+  font-family: 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace;
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--pdf-ink);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  direction: ltr;
+}
+
+.pdf-block__code code {
+  font: inherit;
+  background: transparent;
+  padding: 0;
+}
+
+/* Plain divider rule. Rendered as a direct grid child (no `.pdf-block`
+   wrapper), so it carries its own full-row span. */
+.pdf-block__divider {
+  grid-column: span 12;
+  width: 100%;
+  border: 0;
+  border-block-end: 1px solid var(--pdf-rule-soft);
+  margin-block: 6px;
+}
+
+/* Section heading — a divider with a name becomes a labeled section.
+   `break-after: avoid` keeps the header glued to its first field. Also a
+   direct grid child. */
+.pdf-block__section {
+  grid-column: span 12;
+  width: 100%;
+  margin-block: 4px 2px;
+  padding-block-end: 4px;
+  border-block-end: 1px solid var(--pdf-rule);
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+.pdf-block__section-title {
+  margin: 0;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--pdf-ink);
+}
+
+.pdf-block__section-help {
+  margin: 2px 0 0;
+  font-size: 10px;
+  color: var(--pdf-muted);
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+/* Signature / file dropzone — full-width tall line + caption. */
+.pdf-block__signature {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-block-start: 4px;
+}
+
+.pdf-block__signature-line {
+  border-block-end: 1.5px solid var(--pdf-rule);
+  height: 56px;
+  width: 100%;
+}
+
+.pdf-block__signature-image {
+  display: block;
+  height: 56px;
+  width: auto;
+  max-width: 60%;
+  object-fit: contain;
+  border-block-end: 1.5px solid var(--pdf-rule);
+  padding-block-end: 2px;
+}
+
+.pdf-block__signature-file {
+  display: flex;
+  align-items: center;
+  height: 56px;
+  width: 100%;
+  border-block-end: 1.5px solid var(--pdf-rule);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--pdf-ink-soft);
+  word-break: break-all;
+}
+
+/* "חתימה וחותמת": the signer's sheet at its own 5:2 proportions, about
+   10 cm wide. A narrower column shrinks it; nothing enlarges it. */
+.pdf-block__stamp-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 378px;
+  aspect-ratio: 5 / 2;
+  border-block-end: 1.5px solid var(--pdf-rule);
+}
+
+.pdf-block__stamp-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+
+.pdf-block__stamp-box--blank {
+  border: 1px dashed var(--pdf-rule-soft);
+  border-block-end: 1.5px solid var(--pdf-rule);
+  border-start-start-radius: 6px;
+  border-start-end-radius: 6px;
+}
+
+.pdf-block__stamp-hint {
+  font-size: 9.5px;
+  color: var(--pdf-muted);
+}
+
+.pdf-block__signature-caption {
+  display: flex;
+  justify-content: space-between;
+  font-size: 9.5px;
+  color: var(--pdf-muted);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* File slot — single dashed box with an icon (used for `files` field). */
+.pdf-block__file-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.pdf-block__file {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-block-start: 4px;
+  padding: 8px 10px;
+  border: 1px dashed var(--pdf-rule-soft);
+  border-radius: 3px;
+  font-size: 11px;
+  color: var(--pdf-muted);
+  min-height: 28px;
+}
+
+.pdf-block__file-icon {
+  font-size: 14px;
+  color: var(--pdf-faint);
+  flex-shrink: 0;
+}
+
+.pdf-block__file-label {
+  flex: 1 1 auto;
+  overflow-wrap: anywhere;
+}
+
+/* Uploaded photos, embedded into the document itself. Every figure is capped
+   at the same height so the row count — and therefore the pagination weight
+   in `PdfDocumentModel.layoutWeight` — is deterministic rather than a
+   function of whatever aspect ratio the respondent's camera produced. */
+.pdf-block__file-gallery {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-block-start: 4px;
+}
+
+.pdf-block__file-figure {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  max-width: 100%;
+}
+
+.pdf-block__file-figure--split {
+  max-width: calc(50% - 4px);
+}
+
+/* A photo-heavy submission packs three to a row so the set still lands on one
+   sheet. `pdfFileGalleryLayout` picks the modifier and charges the matching
+   row height, so the drawn and charged row counts cannot disagree. */
+.pdf-block__file-figure--grid {
+  max-width: calc(33.333% - 6px);
+}
+
+.pdf-block__file-image {
+  display: block;
+  max-width: 100%;
+  max-height: 210px;
+  border: 1px solid var(--pdf-rule-hairline);
+  border-radius: 3px;
+}
+
+.pdf-block__file-figure--grid .pdf-block__file-image {
+  max-height: 150px;
+}
+
+/* Matrix grid (rows x columns of radio circles). */
+.pdf-block__matrix {
+  width: 100%;
+  border-collapse: collapse;
+  margin-block-start: 4px;
+  font-size: 10.5px;
+}
+
+.pdf-block__matrix th,
+.pdf-block__matrix td {
+  border: 1px solid var(--pdf-rule-hairline);
+  padding: 4px 6px;
+  text-align: center;
+  vertical-align: middle;
+  color: var(--pdf-ink-soft);
+  font-weight: 500;
+}
+
+.pdf-block__matrix thead th {
+  background: var(--pdf-rule-hairline);
+  font-weight: 600;
+  color: var(--pdf-ink);
+  letter-spacing: 0.02em;
+}
+
+.pdf-block__matrix tbody th[scope='row'] {
+  text-align: start;
+  font-weight: 600;
+  color: var(--pdf-ink);
+  background: #fafafa;
+}
+
+.pdf-block__matrix td .pdf-block__choice-mark {
+  margin: 0 auto;
+}
+
+/* Payment block — printable placeholder note (cannot be paid on paper). */
+.pdf-block__payment {
+  margin-block-start: 4px;
+  padding: 10px 12px;
+  border: 1px dashed var(--pdf-rule-soft);
+  border-radius: 3px;
+  text-align: center;
+}
+
+.pdf-block__payment-label {
+  margin: 0;
+  font-size: 11px;
+  color: var(--pdf-muted);
+  font-style: italic;
+}
+
+/* Barcode / QR placeholder — empty box where the user would scan. */
+.pdf-block__barcode {
+  margin-block-start: 4px;
+  padding: 18px 12px;
+  border: 1.5px dashed var(--pdf-rule-soft);
+  border-radius: 3px;
+  text-align: center;
+  font-size: 10px;
+  color: var(--pdf-muted);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.pdf-block__barcode-label {
+  display: inline-block;
+}
+
+/* Image / video media block. */
+.pdf-block__media {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: center;
+}
+
+.pdf-block__media-image {
+  max-width: 100%;
+  max-height: 220px;
+  display: block;
+}
+
+.pdf-block__media-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 90px;
+  border: 1px dashed var(--pdf-rule-soft);
+  border-radius: 3px;
+  background: #fafafa;
+  font-size: 10.5px;
+  color: var(--pdf-muted);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.pdf-block__media-placeholder--video {
+  min-height: 120px;
+}
+
+.pdf-block__media-icon {
+  font-size: 16px;
+  color: var(--pdf-faint);
+}
+
+.pdf-block__media-caption {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 10px;
+  color: var(--pdf-muted);
+  text-align: center;
+}
+
+.pdf-block__media-url {
+  font-family: 'JetBrains Mono', 'Menlo', ui-monospace, monospace;
+  font-size: 9px;
+  color: var(--pdf-faint);
+  word-break: break-all;
+}
+
+/* ----------------------------------------------------------------- Print */
+@media print {
+  html, body {
+    background: #ffffff;
+  }
+  /* Offstage is an editor affordance; nothing offstage belongs in a print run. */
+  .pdf-page--offstage {
+    display: none !important;
+  }
+  .pdf-page {
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    margin: 0 !important;
+  }
+  /* Headings / sections never strand at the very bottom of a printed page. */
+  .pdf-block__section,
+  .pdf-page__header {
+    page-break-after: avoid;
+    break-after: avoid;
+  }
+  .pdf-block,
+  .pdf-block__lines,
+  .pdf-block__choices,
+  .pdf-block__signature,
+  .pdf-block__file,
+  .pdf-block__file-figure,
+  .pdf-block__matrix,
+  .pdf-block__payment,
+  .pdf-block__barcode,
+  .pdf-block__media,
+  .pdf-block__rating,
+  .pdf-block__scale,
+  .pdf-block__date {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+  @page {
+    size: A4;
+    margin: 0;
+  }
+}

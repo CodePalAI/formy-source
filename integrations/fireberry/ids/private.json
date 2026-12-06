@@ -1,0 +1,9 @@
+{
+  "app": "4d623cfb-f954-426c-9070-74e244fb54a5",
+  "components": {
+    "side": "9ca96a9b-acf9-4a8c-9a66-f1e52dec0d9b",
+    "record-account": "c35f8c6e-ccc1-409c-b676-010e261f8934",
+    "record-opportunity": "f66367c9-d5ad-4bb4-b4ee-641dcc042bde",
+    "global": "21fd4834-d510-400e-a5b7-82f2bb75fe6d"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "path": "/templates/two-party-agreement-form-template",
+  "inputs": {
+    "content": "24517604c96f",
+    "page": "8afbd4ff614f",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/templates/two-party-agreement-form-template.d77cb4df427a.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 75210,
+    "sourceType": "composite",
+    "alt": "הסכם בין שני צדדים. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון."
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "הסכם בין שני צדדים, עם טקסט פתיחה ואחריו השדות תאריך ההסכם, צד ב' הוא, ושם מלא או שם החברה. בכותרת יש מקום לשם ההסכם, למשל \"הסכם לאירוח ערב השקה\"",
+      "caption": "כך נראה בטלפון העמוד הראשון של הטופס \"הסכם בין שני צדדים\", עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/two-party-agreement-form-template-phone-390.7d3e9c436228.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 21853
+        },
+        {
+          "src": "/img/figures/templates/two-party-agreement-form-template-phone-390.2613c9929916.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 34760
+        },
+        {
+          "src": "/img/figures/templates/two-party-agreement-form-template-phone-780.f513f155ac6f.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 31070
+        },
+        {
+          "src": "/img/figures/templates/two-party-agreement-form-template-phone-780.f9d06650f926.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 71422
+        }
+      ]
+    }
+  ]
+}

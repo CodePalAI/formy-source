@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "path": "/templates/simple-contact-form-template",
+  "inputs": {
+    "content": "ef8143efbcf1",
+    "page": "224f7f593147",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/templates/simple-contact-form-template.58b203ac4ea0.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 56024,
+    "sourceType": "composite",
+    "alt": "טופס יצירת קשר. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון."
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "טופס יצירת קשר, עם השדות טלפון, נושא הפנייה, הודעה ועוד",
+      "caption": "כך נראה \"טופס יצירת קשר\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/simple-contact-form-template-phone-390.fcb6ccee5b47.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 12561
+        },
+        {
+          "src": "/img/figures/templates/simple-contact-form-template-phone-390.079a119f8429.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 17616
+        },
+        {
+          "src": "/img/figures/templates/simple-contact-form-template-phone-780.7ab5f03cd265.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 21202
+        },
+        {
+          "src": "/img/figures/templates/simple-contact-form-template-phone-780.a7fa93b01537.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 37590
+        }
+      ]
+    }
+  ]
+}
