@@ -1,0 +1,846 @@
+{
+  "_comment": "Shared contract between client/lib/forms/computed/formatDuration.js and api/app/Service/Forms/Computed/DurationFormatter.php. Asserted by client/test/unit/format-duration.test.ts (Vitest) and api/tests/Unit/Service/Forms/Computed/DurationFormatterParityTest.php (Pest). Add a case here and BOTH suites pick it up, so the two implementations cannot drift.",
+  "cases": [
+    {
+      "name": "customer scenario: 3h30m, Hebrew long",
+      "seconds": 12600,
+      "options": {
+        "format": "hours_minutes",
+        "style": "long",
+        "locale": "he"
+      },
+      "expected": "3 שעות ו-30 דקות"
+    },
+    {
+      "name": "Hebrew dual: exactly two hours reads שעתיים, not 2 שעות",
+      "seconds": 7200,
+      "options": {
+        "format": "hours_minutes",
+        "style": "long",
+        "locale": "he"
+      },
+      "expected": "שעתיים"
+    },
+    {
+      "name": "Hebrew dual with minutes joins with hyphenated vav before a numeral",
+      "seconds": 9000,
+      "options": {
+        "format": "hours_minutes",
+        "style": "long",
+        "locale": "he"
+      },
+      "expected": "שעתיים ו-30 דקות"
+    },
+    {
+      "name": "Hebrew singular hour and singular minute join with attached vav",
+      "seconds": 3660,
+      "options": {
+        "format": "hours_minutes",
+        "style": "long",
+        "locale": "he"
+      },
+      "expected": "שעה ודקה"
+    },
+    {
+      "name": "Hebrew has no living dual for minute, so 2 spells out",
+      "seconds": 3720,
+      "options": {
+        "format": "hours_minutes",
+        "style": "long",
+        "locale": "he"
+      },
+      "expected": "שעה ושתי דקות"
+    },
+    {
+      "name": "zero units hidden by default drops the empty minute component",
+      "seconds": 10800,
+      "options": {
+        "format": "hours_minutes",
+        "style": "long",
+        "locale": "he"
+      },
+      "expected": "3 שעות"
+    },
+    {
+      "name": "hideZeroUnits false keeps the empty minute component",
+      "seconds": 10800,
+      "options": {
+        "format": "hours_minutes",
+        "style": "long",
+        "locale": "he",
+        "hideZeroUnits": false
+      },
+      "expected": "3 שעות ו-0 דקות"
+    },
+    {
+      "name": "under an hour drops the empty hour component",
+      "seconds": 1800,
+      "options": {
+        "format": "hours_minutes",
+        "style": "long",
+        "locale": "he"
+      },
+      "expected": "30 דקות"
+    },
+    {
+      "name": "zero duration still reads as a duration, never as an empty label",
+      "seconds": 0,
+      "options": {
+        "format": "hours_minutes",
+        "style": "long",
+        "locale": "he"
+      },
+      "expected": "0 דקות"
+    },
+    {
+      "name": "minutes granularity: sub-minute rounds to zero, no seconds component",
+      "seconds": 2,
+      "options": {
+        "format": "hours_minutes",
+        "style": "long",
+        "locale": "he"
+      },
+      "expected": "0 דקות"
+    },
+    {
+      "name": "minutes granularity: 90 seconds rounds up to two minutes",
+      "seconds": 90,
+      "options": {
+        "format": "hours_minutes",
+        "style": "long",
+        "locale": "he"
+      },
+      "expected": "שתי דקות"
+    },
+    {
+      "name": "Hebrew short style abbreviates and joins with a space",
+      "seconds": 12600,
+      "options": {
+        "format": "hours_minutes",
+        "style": "short",
+        "locale": "he"
+      },
+      "expected": "3 שע׳ 30 דק׳"
+    },
+    {
+      "name": "Hebrew short style does not use the dual form",
+      "seconds": 7200,
+      "options": {
+        "format": "hours_minutes",
+        "style": "short",
+        "locale": "he"
+      },
+      "expected": "2 שע׳"
+    },
+    {
+      "name": "English long pluralises and joins with and",
+      "seconds": 12600,
+      "options": {
+        "format": "hours_minutes",
+        "style": "long",
+        "locale": "en"
+      },
+      "expected": "3 hours and 30 minutes"
+    },
+    {
+      "name": "English long singular",
+      "seconds": 3660,
+      "options": {
+        "format": "hours_minutes",
+        "style": "long",
+        "locale": "en"
+      },
+      "expected": "1 hour and 1 minute"
+    },
+    {
+      "name": "English short",
+      "seconds": 12600,
+      "options": {
+        "format": "hours_minutes",
+        "style": "short",
+        "locale": "en"
+      },
+      "expected": "3h 30m"
+    },
+    {
+      "name": "unsupported locale falls back to English rather than emitting nothing",
+      "seconds": 12600,
+      "options": {
+        "format": "hours_minutes",
+        "style": "long",
+        "locale": "fr"
+      },
+      "expected": "3 hours and 30 minutes"
+    },
+    {
+      "name": "days_hours Hebrew dual for days",
+      "seconds": 176400,
+      "options": {
+        "format": "days_hours",
+        "style": "long",
+        "locale": "he"
+      },
+      "expected": "יומיים ושעה"
+    },
+    {
+      "name": "days_hours carries the minutes instead of silently dropping them",
+      "seconds": 181800,
+      "options": {
+        "format": "days_hours",
+        "style": "long",
+        "locale": "he"
+      },
+      "expected": "יומיים, שעתיים ו-30 דקות"
+    },
+    {
+      "name": "days_hours English",
+      "seconds": 273600,
+      "options": {
+        "format": "days_hours",
+        "style": "long",
+        "locale": "en"
+      },
+      "expected": "3 days and 4 hours"
+    },
+    {
+      "name": "days_hours under an hour reads as minutes, never as \"0 שעות\"",
+      "seconds": 1800,
+      "options": {
+        "format": "days_hours",
+        "style": "long",
+        "locale": "he"
+      },
+      "expected": "30 דקות"
+    },
+    {
+      "name": "days_hours reads as a Hebrew list once all three units are present",
+      "seconds": 185400,
+      "options": {
+        "format": "days_hours",
+        "style": "long",
+        "locale": "he"
+      },
+      "expected": "יומיים, 3 שעות ו-30 דקות"
+    },
+    {
+      "name": "English days_hours reads as a list too",
+      "seconds": 185400,
+      "options": {
+        "format": "days_hours",
+        "style": "long",
+        "locale": "en"
+      },
+      "expected": "2 days, 3 hours and 30 minutes"
+    },
+    {
+      "name": "Hebrew short style spells days out: there is no accepted abbreviation",
+      "seconds": 185400,
+      "options": {
+        "format": "days_hours",
+        "style": "short",
+        "locale": "he"
+      },
+      "expected": "יומיים 3 שע׳ 30 דק׳"
+    },
+    {
+      "name": "Hebrew short style keeps the plural for three days and up",
+      "seconds": 273600,
+      "options": {
+        "format": "days_hours",
+        "style": "short",
+        "locale": "he"
+      },
+      "expected": "3 ימים 4 שע׳"
+    },
+    {
+      "name": "Hebrew short style keeps the singular for a single day",
+      "seconds": 86400,
+      "options": {
+        "format": "days_hours",
+        "style": "short",
+        "locale": "he"
+      },
+      "expected": "יום"
+    },
+    {
+      "name": "clock format zero pads both components",
+      "seconds": 12600,
+      "options": {
+        "format": "clock",
+        "style": "long",
+        "locale": "he"
+      },
+      "expected": "03:30"
+    },
+    {
+      "name": "clock format does not roll over past 24 hours",
+      "seconds": 99000,
+      "options": {
+        "format": "clock",
+        "style": "long",
+        "locale": "he"
+      },
+      "expected": "27:30"
+    },
+    {
+      "name": "clock format is locale independent",
+      "seconds": 12600,
+      "options": {
+        "format": "clock",
+        "style": "short",
+        "locale": "en"
+      },
+      "expected": "03:30"
+    },
+    {
+      "name": "minutes format totals rather than splitting",
+      "seconds": 12600,
+      "options": {
+        "format": "minutes",
+        "style": "long",
+        "locale": "he"
+      },
+      "expected": "210 דקות"
+    },
+    {
+      "name": "decimal hours trims trailing zeros",
+      "seconds": 12600,
+      "options": {
+        "format": "decimal_hours",
+        "style": "long",
+        "locale": "he"
+      },
+      "expected": "3.5 שעות"
+    },
+    {
+      "name": "decimal hours on a whole number stays whole and uses the dual",
+      "seconds": 7200,
+      "options": {
+        "format": "decimal_hours",
+        "style": "long",
+        "locale": "he"
+      },
+      "expected": "שעתיים"
+    },
+    {
+      "name": "decimal hours English",
+      "seconds": 5400,
+      "options": {
+        "format": "decimal_hours",
+        "style": "long",
+        "locale": "en"
+      },
+      "expected": "1.5 hours"
+    },
+    {
+      "name": "negative duration is signed, magnitude formatted normally",
+      "seconds": -12600,
+      "options": {
+        "format": "hours_minutes",
+        "style": "long",
+        "locale": "he"
+      },
+      "expected": "-3 שעות ו-30 דקות"
+    },
+    {
+      "name": "negative clock is signed",
+      "seconds": -12600,
+      "options": {
+        "format": "clock",
+        "style": "long",
+        "locale": "he"
+      },
+      "expected": "-03:30"
+    },
+    {
+      "name": "numeric string input is accepted",
+      "seconds": "12600",
+      "options": {
+        "format": "hours_minutes",
+        "style": "long",
+        "locale": "he"
+      },
+      "expected": "3 שעות ו-30 דקות"
+    },
+    {
+      "name": "unknown format falls back to hours_minutes",
+      "seconds": 12600,
+      "options": {
+        "format": "nonsense",
+        "style": "long",
+        "locale": "he"
+      },
+      "expected": "3 שעות ו-30 דקות"
+    },
+    {
+      "name": "unknown style falls back to long",
+      "seconds": 7200,
+      "options": {
+        "format": "hours_minutes",
+        "style": "nonsense",
+        "locale": "he"
+      },
+      "expected": "שעתיים"
+    },
+    {
+      "name": "null input yields no string at all",
+      "seconds": null,
+      "options": {
+        "format": "hours_minutes",
+        "style": "long",
+        "locale": "he"
+      },
+      "expected": null
+    },
+    {
+      "name": "empty string input yields no string at all",
+      "seconds": "",
+      "options": {
+        "format": "hours_minutes",
+        "style": "long",
+        "locale": "he"
+      },
+      "expected": null
+    },
+    {
+      "name": "non numeric input yields no string at all",
+      "seconds": "abc",
+      "options": {
+        "format": "hours_minutes",
+        "style": "long",
+        "locale": "he"
+      },
+      "expected": null
+    }
+  ],
+  "_display_comment": "Shared contract for resolveComputedDisplay (client/lib/forms/computed/timeDifference.js) and ComputedDisplay::text (api/app/Service/Forms/Computed/ComputedDisplay.php). These cover the negative and empty branches, which decide what a respondent reads when the fields are filled in reverse or not yet filled at all.",
+  "display_cases": [
+    {
+      "name": "customer scenario renders the humanised duration",
+      "property": {
+        "type": "computed",
+        "mode": "time_difference",
+        "output_format": "hours_minutes",
+        "duration_style": "long",
+        "hide_zero_units": true
+      },
+      "value": 12600,
+      "locale": "he",
+      "expected": "3 שעות ו-30 דקות"
+    },
+    {
+      "name": "value as a numeric string is accepted",
+      "property": {
+        "type": "computed",
+        "mode": "time_difference",
+        "output_format": "hours_minutes",
+        "duration_style": "long",
+        "hide_zero_units": true
+      },
+      "value": "12600",
+      "locale": "he",
+      "expected": "3 שעות ו-30 דקות"
+    },
+    {
+      "name": "zero seconds is a real answer, not an empty one",
+      "property": {
+        "type": "computed",
+        "mode": "time_difference",
+        "output_format": "hours_minutes",
+        "duration_style": "long",
+        "hide_zero_units": true
+      },
+      "value": 0,
+      "locale": "he",
+      "expected": "0 דקות"
+    },
+    {
+      "name": "missing value falls back to the authored empty text",
+      "property": {
+        "type": "computed",
+        "mode": "time_difference",
+        "output_format": "hours_minutes",
+        "duration_style": "long",
+        "hide_zero_units": true,
+        "empty_text": "נא למלא את שני השדות"
+      },
+      "value": null,
+      "locale": "he",
+      "expected": "נא למלא את שני השדות"
+    },
+    {
+      "name": "missing value with no empty text renders nothing",
+      "property": {
+        "type": "computed",
+        "mode": "time_difference",
+        "output_format": "hours_minutes",
+        "duration_style": "long",
+        "hide_zero_units": true
+      },
+      "value": null,
+      "locale": "he",
+      "expected": ""
+    },
+    {
+      "name": "non numeric value is treated as missing",
+      "property": {
+        "type": "computed",
+        "mode": "time_difference",
+        "output_format": "hours_minutes",
+        "duration_style": "long",
+        "hide_zero_units": true,
+        "empty_text": "—"
+      },
+      "value": "abc",
+      "locale": "he",
+      "expected": "—"
+    },
+    {
+      "name": "negative defaults to the authored explanation",
+      "property": {
+        "type": "computed",
+        "mode": "time_difference",
+        "output_format": "hours_minutes",
+        "duration_style": "long",
+        "hide_zero_units": true,
+        "negative_text": "שעת היציאה מוקדמת משעת הכניסה"
+      },
+      "value": -3600,
+      "locale": "he",
+      "expected": "שעת היציאה מוקדמת משעת הכניסה"
+    },
+    {
+      "name": "negative with behavior hide renders nothing",
+      "property": {
+        "type": "computed",
+        "mode": "time_difference",
+        "output_format": "hours_minutes",
+        "duration_style": "long",
+        "hide_zero_units": true,
+        "negative_behavior": "hide",
+        "negative_text": "ignored"
+      },
+      "value": -3600,
+      "locale": "he",
+      "expected": ""
+    },
+    {
+      "name": "negative with behavior show renders a signed duration",
+      "property": {
+        "type": "computed",
+        "mode": "time_difference",
+        "output_format": "hours_minutes",
+        "duration_style": "long",
+        "hide_zero_units": true,
+        "negative_behavior": "show"
+      },
+      "value": -12600,
+      "locale": "he",
+      "expected": "-3 שעות ו-30 דקות"
+    },
+    {
+      "name": "negative with behavior text but no authored text renders nothing",
+      "property": {
+        "type": "computed",
+        "mode": "time_difference",
+        "output_format": "hours_minutes",
+        "duration_style": "long",
+        "hide_zero_units": true,
+        "negative_behavior": "text"
+      },
+      "value": -3600,
+      "locale": "he",
+      "expected": ""
+    },
+    {
+      "name": "english locale uses english plurals",
+      "property": {
+        "type": "computed",
+        "mode": "time_difference",
+        "output_format": "hours_minutes",
+        "duration_style": "long",
+        "hide_zero_units": true
+      },
+      "value": 12600,
+      "locale": "en",
+      "expected": "3 hours and 30 minutes"
+    },
+    {
+      "name": "clock format is respected",
+      "property": {
+        "type": "computed",
+        "mode": "time_difference",
+        "output_format": "clock",
+        "duration_style": "long",
+        "hide_zero_units": true
+      },
+      "value": 12600,
+      "locale": "he",
+      "expected": "03:30"
+    },
+    {
+      "name": "number mode passes the raw value through",
+      "property": {
+        "type": "computed",
+        "mode": "number"
+      },
+      "value": 42,
+      "locale": "he",
+      "expected": "42"
+    },
+    {
+      "name": "number mode with no value renders nothing",
+      "property": {
+        "type": "computed",
+        "mode": "number"
+      },
+      "value": null,
+      "locale": "he",
+      "expected": ""
+    },
+    {
+      "name": "display template wraps the duration in the author's sentence",
+      "property": {
+        "type": "computed",
+        "mode": "time_difference",
+        "output_format": "hours_minutes",
+        "duration_style": "long",
+        "hide_zero_units": true,
+        "display_template": "שהיתם אצלנו {value}"
+      },
+      "value": 12600,
+      "locale": "he",
+      "expected": "שהיתם אצלנו 3 שעות ו-30 דקות"
+    },
+    {
+      "name": "display template applies to every occurrence of the token",
+      "property": {
+        "type": "computed",
+        "mode": "time_difference",
+        "output_format": "hours_minutes",
+        "duration_style": "long",
+        "hide_zero_units": true,
+        "display_template": "{value} — כלומר {value}"
+      },
+      "value": 12600,
+      "locale": "he",
+      "expected": "3 שעות ו-30 דקות — כלומר 3 שעות ו-30 דקות"
+    },
+    {
+      "name": "a template without the token is ignored so the value is never lost",
+      "property": {
+        "type": "computed",
+        "mode": "time_difference",
+        "output_format": "hours_minutes",
+        "duration_style": "long",
+        "hide_zero_units": true,
+        "display_template": "שהיתם אצלנו"
+      },
+      "value": 12600,
+      "locale": "he",
+      "expected": "3 שעות ו-30 דקות"
+    },
+    {
+      "name": "an empty template falls back to the bare duration",
+      "property": {
+        "type": "computed",
+        "mode": "time_difference",
+        "output_format": "hours_minutes",
+        "duration_style": "long",
+        "hide_zero_units": true,
+        "display_template": ""
+      },
+      "value": 12600,
+      "locale": "he",
+      "expected": "3 שעות ו-30 דקות"
+    },
+    {
+      "name": "empty_text is not wrapped: it is already a whole sentence",
+      "property": {
+        "type": "computed",
+        "mode": "time_difference",
+        "output_format": "hours_minutes",
+        "duration_style": "long",
+        "hide_zero_units": true,
+        "display_template": "שהיתם אצלנו {value}",
+        "empty_text": "יש למלא את שני השדות"
+      },
+      "value": null,
+      "locale": "he",
+      "expected": "יש למלא את שני השדות"
+    },
+    {
+      "name": "negative_text is not wrapped either",
+      "property": {
+        "type": "computed",
+        "mode": "time_difference",
+        "output_format": "hours_minutes",
+        "duration_style": "long",
+        "hide_zero_units": true,
+        "display_template": "שהיתם אצלנו {value}",
+        "negative_behavior": "text",
+        "negative_text": "שעת הסיום מוקדמת משעת ההתחלה"
+      },
+      "value": -3600,
+      "locale": "he",
+      "expected": "שעת הסיום מוקדמת משעת ההתחלה"
+    },
+    {
+      "name": "a shown negative duration is wrapped like any other duration",
+      "property": {
+        "type": "computed",
+        "mode": "time_difference",
+        "output_format": "hours_minutes",
+        "duration_style": "long",
+        "hide_zero_units": true,
+        "display_template": "שהיתם אצלנו {value}",
+        "negative_behavior": "show"
+      },
+      "value": -12600,
+      "locale": "he",
+      "expected": "שהיתם אצלנו -3 שעות ו-30 דקות"
+    },
+    {
+      "name": "hidden negatives stay empty even with a template",
+      "property": {
+        "type": "computed",
+        "mode": "time_difference",
+        "output_format": "hours_minutes",
+        "duration_style": "long",
+        "hide_zero_units": true,
+        "display_template": "שהיתם אצלנו {value}",
+        "negative_behavior": "hide"
+      },
+      "value": -12600,
+      "locale": "he",
+      "expected": ""
+    },
+    {
+      "name": "number mode wraps the raw value",
+      "property": {
+        "type": "computed",
+        "mode": "number",
+        "display_template": "סה”כ לתשלום: {value} ₪"
+      },
+      "value": 250,
+      "locale": "he",
+      "expected": "סה”כ לתשלום: 250 ₪"
+    },
+    {
+      "name": "number mode with no value renders nothing, not a hollow sentence",
+      "property": {
+        "type": "computed",
+        "mode": "number",
+        "display_template": "סה”כ לתשלום: {value} ₪"
+      },
+      "value": null,
+      "locale": "he",
+      "expected": ""
+    },
+    {
+      "name": "clock format inside a template keeps its digits",
+      "property": {
+        "type": "computed",
+        "mode": "time_difference",
+        "output_format": "clock",
+        "duration_style": "long",
+        "hide_zero_units": true,
+        "display_template": "משך: {value}"
+      },
+      "value": 12600,
+      "locale": "he",
+      "expected": "משך: 03:30"
+    },
+    {
+      "name": "overnight reads a 22:00 to 06:00 clock pair as eight hours, not minus sixteen",
+      "property": {
+        "type": "computed",
+        "mode": "time_difference",
+        "output_format": "hours_minutes",
+        "duration_style": "long",
+        "hide_zero_units": true,
+        "negative_behavior": "overnight",
+        "negative_text": "שעת היציאה מוקדמת משעת הכניסה"
+      },
+      "value": -57600,
+      "locale": "he",
+      "expected": "8 שעות"
+    },
+    {
+      "name": "overnight leaves a same-day duration alone",
+      "property": {
+        "type": "computed",
+        "mode": "time_difference",
+        "output_format": "hours_minutes",
+        "duration_style": "long",
+        "hide_zero_units": true,
+        "negative_behavior": "overnight",
+        "negative_text": "שעת היציאה מוקדמת משעת הכניסה"
+      },
+      "value": 30600,
+      "locale": "he",
+      "expected": "8 שעות ו-30 דקות"
+    },
+    {
+      "name": "overnight falls back to the explanation beyond a full day, where it cannot be a midnight crossing",
+      "property": {
+        "type": "computed",
+        "mode": "time_difference",
+        "output_format": "hours_minutes",
+        "duration_style": "long",
+        "hide_zero_units": true,
+        "negative_behavior": "overnight",
+        "negative_text": "שעת היציאה מוקדמת משעת הכניסה"
+      },
+      "value": -90000,
+      "locale": "he",
+      "expected": "שעת היציאה מוקדמת משעת הכניסה"
+    },
+    {
+      "name": "overnight wraps exactly one minute before midnight",
+      "property": {
+        "type": "computed",
+        "mode": "time_difference",
+        "output_format": "hours_minutes",
+        "duration_style": "long",
+        "hide_zero_units": true,
+        "negative_behavior": "overnight",
+        "negative_text": "שעת היציאה מוקדמת משעת הכניסה"
+      },
+      "value": -60,
+      "locale": "en",
+      "expected": "23 hours and 59 minutes"
+    },
+    {
+      "name": "overnight wraps inside the author's sentence",
+      "property": {
+        "type": "computed",
+        "mode": "time_difference",
+        "output_format": "hours_minutes",
+        "duration_style": "long",
+        "hide_zero_units": true,
+        "negative_behavior": "overnight",
+        "negative_text": "שעת היציאה מוקדמת משעת הכניסה",
+        "display_template": "שהיתם אצלנו {value}"
+      },
+      "value": -57600,
+      "locale": "he",
+      "expected": "שהיתם אצלנו 8 שעות"
+    },
+    {
+      "name": "overnight on a clock format renders the wrapped value",
+      "property": {
+        "type": "computed",
+        "mode": "time_difference",
+        "output_format": "clock",
+        "duration_style": "long",
+        "hide_zero_units": true,
+        "negative_behavior": "overnight",
+        "negative_text": "שעת היציאה מוקדמת משעת הכניסה"
+      },
+      "value": -57600,
+      "locale": "he",
+      "expected": "08:00"
+    }
+  ]
+}

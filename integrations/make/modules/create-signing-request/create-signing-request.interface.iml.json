@@ -1,0 +1,7 @@
+[
+    { "name": "id", "label": "Submission ID", "type": "number" },
+    { "name": "status", "label": "Routing status", "type": "text" },
+    { "name": "form_slug", "label": "Form slug", "type": "text" },
+    { "name": "email", "label": "Signer email", "type": "email" },
+    { "name": "data", "label": "Prefilled answers", "type": "collection" }
+]

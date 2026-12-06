@@ -1,0 +1,7 @@
+{
+  "route": "/features/prefilled-links",
+  "capability": "read-only-prefill",
+  "templates": [
+    "price-quote-form-template"
+  ]
+}

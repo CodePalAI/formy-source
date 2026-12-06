@@ -1,0 +1,270 @@
+{
+ "to": null,
+ "from": null,
+ "intro": null,
+ "title": "בקשה לעבודה היברידית",
+ "sections": [
+  {
+   "n": 1,
+   "rows": [
+    [
+     {
+      "type": "text",
+      "label": "שם מלא",
+      "width": "half",
+      "options": [],
+      "check_digit": null
+     },
+     {
+      "type": "id_number",
+      "label": "מספר זהות",
+      "width": "half",
+      "options": [],
+      "check_digit": true
+     }
+    ],
+    [
+     {
+      "type": "text",
+      "label": "מספר עובד",
+      "width": "third",
+      "options": [],
+      "check_digit": null
+     },
+     {
+      "type": "text",
+      "label": "אגף או יחידה",
+      "width": "third",
+      "options": [],
+      "check_digit": null
+     },
+     {
+      "type": "text",
+      "label": "תפקיד",
+      "width": "third",
+      "options": [],
+      "check_digit": null
+     }
+    ],
+    [
+     {
+      "type": "phone",
+      "label": "טלפון",
+      "width": "half",
+      "options": [],
+      "check_digit": null
+     },
+     {
+      "type": "email",
+      "label": "דואר אלקטרוני",
+      "width": "half",
+      "options": [],
+      "check_digit": null
+     }
+    ]
+   ],
+   "title": "פרטי העובד"
+  },
+  {
+   "n": 2,
+   "rows": [
+    [
+     {
+      "type": "checkbox",
+      "label": "יום ראשון",
+      "width": "third",
+      "options": [],
+      "check_digit": null
+     },
+     {
+      "type": "checkbox",
+      "label": "יום שני",
+      "width": "third",
+      "options": [],
+      "check_digit": null
+     },
+     {
+      "type": "checkbox",
+      "label": "יום שלישי",
+      "width": "third",
+      "options": [],
+      "check_digit": null
+     }
+    ],
+    [
+     {
+      "type": "checkbox",
+      "label": "יום רביעי",
+      "width": "half",
+      "options": [],
+      "check_digit": null
+     },
+     {
+      "type": "checkbox",
+      "label": "יום חמישי",
+      "width": "half",
+      "options": [],
+      "check_digit": null
+     }
+    ],
+    [
+     {
+      "type": "textarea",
+      "label": "הערות לבקשה",
+      "width": "full",
+      "options": [],
+      "check_digit": null
+     }
+    ]
+   ],
+   "title": "ימים מבוקשים לעבודה מרחוק"
+  },
+  {
+   "n": 3,
+   "rows": [
+    [
+     {
+      "type": "text",
+      "label": "שם הבנק",
+      "width": "half",
+      "options": [],
+      "check_digit": null
+     },
+     {
+      "type": "text",
+      "label": "מספר הבנק",
+      "width": "half",
+      "options": [],
+      "check_digit": null
+     }
+    ],
+    [
+     {
+      "type": "text",
+      "label": "מספר הסניף",
+      "width": "half",
+      "options": [],
+      "check_digit": null
+     },
+     {
+      "type": "text",
+      "label": "מספר החשבון",
+      "width": "half",
+      "options": [],
+      "check_digit": null
+     }
+    ],
+    [
+     {
+      "type": "text",
+      "label": "שם בעל החשבון",
+      "width": "full",
+      "options": [],
+      "check_digit": null
+     }
+    ]
+   ],
+   "title": "פרטי בנק"
+  },
+  {
+   "n": 4,
+   "rows": [
+    [
+     {
+      "type": "text",
+      "label": "שם הממונה הישיר",
+      "width": "half",
+      "options": [],
+      "check_digit": null
+     },
+     {
+      "type": "date",
+      "label": "תאריך",
+      "width": "half",
+      "options": [],
+      "check_digit": null
+     }
+    ],
+    [
+     {
+      "type": "choice",
+      "label": "החלטה",
+      "width": "full",
+      "options": [
+       "מאושר",
+       "לא מאושר"
+      ],
+      "check_digit": null
+     }
+    ],
+    [
+     {
+      "type": "textarea",
+      "label": "ימים מאושרים והערות",
+      "width": "full",
+      "options": [],
+      "check_digit": null
+     }
+    ]
+   ],
+   "title": "אישור ממונה ישיר"
+  },
+  {
+   "n": 5,
+   "rows": [
+    [
+     {
+      "type": "text",
+      "label": "שם מנהל האגף",
+      "width": "half",
+      "options": [],
+      "check_digit": null
+     },
+     {
+      "type": "date",
+      "label": "תאריך",
+      "width": "half",
+      "options": [],
+      "check_digit": null
+     }
+    ],
+    [
+     {
+      "type": "choice",
+      "label": "החלטה",
+      "width": "full",
+      "options": [
+       "מאושר",
+       "לא מאושר"
+      ],
+      "check_digit": null
+     }
+    ],
+    [
+     {
+      "type": "textarea",
+      "label": "ימים מאושרים והערות",
+      "width": "full",
+      "options": [],
+      "check_digit": null
+     }
+    ]
+   ],
+   "title": "אישור מנהל אגף"
+  }
+ ],
+ "form_code": null,
+ "signatures": [
+  {
+   "role": "המבקש"
+  },
+  {
+   "role": "ממונה ישיר"
+  },
+  {
+   "role": "מנהל אגף"
+  }
+ ],
+ "declaration": "default",
+ "version_label": "10.2026"
+}

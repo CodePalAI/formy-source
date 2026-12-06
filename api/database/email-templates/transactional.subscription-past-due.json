@@ -1,0 +1,42 @@
+{
+    "key": "transactional.subscription-past-due",
+    "name": "גבייה נכשלה",
+    "description": "ננסה שוב אוטומטית בימים הקרובים.",
+    "category": "transactional",
+    "trigger_key": "subscription.past_due",
+    "body_format": "blocks",
+    "default_locale": "he",
+    "from_name": null,
+    "from_email": null,
+    "reply_to": null,
+    "is_system": true,
+    "content": {
+        "he": {
+            "subject": "התשלום ל{{ app.name }} לא עבר",
+            "preheader": "עדכון אמצעי תשלום לוקח דקה",
+            "blocks": [
+                {
+                    "type": "heading",
+                    "text": "לא הצלחנו לחייב את אמצעי התשלום"
+                },
+                {
+                    "type": "paragraph",
+                    "text": "שלום {{ user.first_name }}, החיוב עבור תוכנית {{ subscription.plan }} נכשל. אפשר לעדכן את אמצעי התשלום ולהמשיך כרגיל."
+                },
+                {
+                    "type": "panel",
+                    "text": "תוכנית: {{ subscription.plan }}{% if subscription.amount %} · סכום: {{ subscription.amount }}{% endif %}"
+                },
+                {
+                    "type": "button",
+                    "text": "עדכון אמצעי תשלום",
+                    "url": "{{ subscription.update_url }}"
+                },
+                {
+                    "type": "paragraph",
+                    "text": "ננסה שוב אוטומטית בימים הקרובים."
+                }
+            ]
+        }
+    }
+}

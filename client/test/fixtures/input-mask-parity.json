@@ -1,0 +1,15 @@
+[
+  { "mask": "999-999-9999", "typed": "0521234567", "stored": "052-123-4567", "display": "052-123-4567", "accepted": true },
+  { "mask": "99-999-9999", "typed": "031234567", "stored": "03-123-4567", "display": "03-123-4567", "accepted": true },
+  { "mask": "99-999-9999?", "typed": "03123456", "stored": "03-123-456", "display": "03-123-456_", "accepted": true },
+  { "mask": "999?999", "typed": "12345", "stored": "12345", "display": "12345", "accepted": true },
+  { "mask": "99?9-9999", "typed": "123456", "stored": "12-3456", "display": "12-3456", "accepted": true },
+  { "mask": "99?9-9999", "typed": "1234567", "stored": "123-4567", "display": "123-4567", "accepted": true },
+  { "mask": "999?-999-9999", "typed": "021234567", "stored": "02-123-4567", "display": "02-123-4567", "accepted": true },
+  { "mask": "999?-999-9999", "typed": "0501234567", "stored": "050-123-4567", "display": "050-123-4567", "accepted": true },
+  { "mask": "999?-999-9999", "typed": "0212", "stored": "021-2", "display": "021-2__-____", "accepted": false },
+  { "mask": "(99?) 999-9999", "typed": "68882484", "stored": "(6) 888-2484", "display": "(6) 888-2484", "accepted": true },
+  { "mask": "(99?) 999-9999", "typed": "688824840", "stored": "(68) 882-4840", "display": "(68) 882-4840", "accepted": true },
+  { "mask": "9?9?9", "typed": "12", "stored": "12", "display": "12", "accepted": true },
+  { "mask": "a?9-99?9", "typed": "1234", "stored": "1-234", "display": "1-234", "accepted": true }
+]
