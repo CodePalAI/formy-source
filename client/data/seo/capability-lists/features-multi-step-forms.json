@@ -1,0 +1,14 @@
+{
+  "route": "/features/multi-step-forms",
+  "capability": "form-styles-and-pages",
+  "templates": [
+    "annual-activity-registration-form-template",
+    "contract-addendum-form-template",
+    "disc-survey-form-template",
+    "employment-agreement-form-template",
+    "form-5329",
+    "form-6101",
+    "subcontractor-agreement-form-template",
+    "two-party-agreement-form-template"
+  ]
+}

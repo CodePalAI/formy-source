@@ -1,0 +1,33 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/features/qr-code-forms",
+    "cover": false,
+    "entry": {
+      "kicker": "קוד QR לטופס",
+      "headline": "הלקוח סורק QR בטלפון וממלא את הטופס",
+      "visual": {
+        "shot": "/img/product/feature-qr-code-forms-he.jpg",
+        "alt": "חלון קוד ה-QR של הטופס, עם הקוד לסריקה וכפתור להעתקת התמונה",
+        "crop": [
+          611,
+          240,
+          500,
+          369
+        ]
+      }
+    },
+    "names": []
+  },
+  "drawn": {
+    "kicker": "קוד QR לטופס",
+    "headline": "הלקוח סורק QR בטלפון וממלא את הטופס"
+  },
+  "lines": {
+    "headline": [
+      "הלקוח סורק",
+      "QR בטלפון",
+      "וממלא את הטופס"
+    ]
+  }
+}

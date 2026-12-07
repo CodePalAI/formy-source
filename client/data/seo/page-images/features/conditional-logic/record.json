@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/features/conditional-logic",
+  "inputs": {
+    "content": "942f35261e72",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/features/conditional-logic.36f77dc481dd.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 61650,
+    "sourceType": "composite",
+    "alt": "מציגים ומסתירים שדות לפי התשובות. יכולת של Formy, עם צילום מסך של הגדרת לוגיקה לשדה: כשסוג הפנייה שווה לתלונה, השדה מוצג והופך לחובה."
+  },
+  "figures": []
+}

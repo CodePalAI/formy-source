@@ -1,0 +1,211 @@
+{
+  "schema": 1,
+  "origin": "formy",
+  "replaced": "formy_db",
+  "revamped_at": "2026-11-21",
+  "template": {
+    "slug": "hr-policy-acknowledgment-form-template",
+    "name": "תבנית לטופס אישור קריאת מדיניות משאבי אנוש",
+    "seo_title": "טופס אישור קריאת נוהל לעובדים, עם חתימה",
+    "seo_description": "טופס אישור קריאת מדיניות HR: קישור ממולא מראש לכל נוהל, חתימה לפי הצורך, מעקב אחרי מי שעוד לא אישר, ומה סעיף 7 לחוק למניעת הטרדה מינית מחייב.",
+    "short_description": "אישור דיגיטלי שעובד קיבל, קרא והבין נוהל או מדיניות: קישור ממולא מראש לכל נוהל, חתימה לפי הצורך ומעקב אחרי מי שעוד לא אישר.",
+    "description": "<h2 id=\"hr-policy-overview\">טופס אישור קריאת נוהל: מי קיבל, איזו גרסה ומתי</h2><p>התבנית מיועדת למעסיק שמפרסם נוהל, ספר נהלים או מדיניות ורוצה רשומה של כל עובד שאישר שקיבל, קרא והבין אותם. העובד ממלא שם, אימייל ארגוני, מחלקה ומספר עובד, בוחר את המסמך ואת הגרסה, יכול לשאול שאלה, מסמן את האישור ואם ביקשתם, גם חותם. כל אישור נשמר כתגובה נפרדת עם השעה שבה נשלח, ולכן אין בטופס שדה תאריך שהעובד ממלא בעצמו.</p><h2 id=\"hr-policy-prefilled-link\">קישור אחד לכל נוהל, עם הנוהל והגרסה כבר בפנים</h2><p>כדי שעובדים לא יבחרו מסמך לא נכון או יקלידו גרסה, יוצרים לכל נוהל <a href=\"/features/prefilled-links\">קישור ממולא מראש</a>: הקישור פותח את הטופס כשהמדיניות והגרסה כבר מסומנות, ואפשר גם לנעול את השדות האלה כדי שלא ישונו בטעות. את הקישור למסמך עצמו מדביקים בפסקת הפתיחה של הטופס, במקום שמסומן לכך, כדי שהעובד יקרא את הגרסה שהוא מאשר.</p><h2 id=\"hr-policy-who-has-not-confirmed\">איך יודעים מי עוד לא אישר</h2><p>קישור ששולחים בקבוצת וואטסאפ או במייל מראה רק מי מילא. כדי לראות גם מי לא, שולחים את הטופס כבקשת חתימה ב<a href=\"/features/send-for-signature\">שליחה מרוכזת</a> לרשימת העובדים, ממסלול לייט ומעלה (לא בתקופת הניסיון). כל בקשה מופיעה עם המצב שלה, ומי שעוד לא פעל מקבל תזכורת אוטומטית כל 72 שעות, עד 3 תזכורות.</p><p>כל אישור חתום נספר כמסמך חתום אחד: במסלול החינמי כלולים 5 מסמכים חתומים בחודש קלנדרי, בלייט 25 ובבייסיק 150 לתקופת חיוב חודשית, פי 12 לתקופה שנתית (<a href=\"/pricing\">המסלולים והמגבלות</a>). אישור בלי חתימה, רק בסימון התיבה, לא נספר.</p><h2 id=\"hr-policy-sexual-harassment\">כשהנוהל הוא תקנון למניעת הטרדה מינית</h2><p>לפי <a href=\"https://he.wikisource.org/wiki/חוק_למניעת_הטרדה_מינית#סעיף_7\">סעיף 7(ב) לחוק למניעת הטרדה מינית</a>, מעסיק שיש לו יותר מ-25 עובדים חייב לקבוע תקנון שמביא את עיקרי הוראות החוק ומפרט איך מגישים תלונה ואיך מטפלים בה, ולפרסם אותו בין עובדיו. החוק לא מחייב לקבל מכל עובד אישור קריאה, אבל אישור חתום מתעד שהתקנון הגיע לעובד. את הסעיף קראנו בנוסח המאוחד בוויקיטקסט, שאינו נוסח רשמי (גרסה 2901914, נבדק ב-21.11.2026).</p><h2 id=\"hr-policy-plans\">מה זמין בכל מסלול</h2><p>הטופס, הקישורים הממולאים מראש והחתימה עובדים במסלול החינמי, עד מכסת המסמכים החתומים. שליחה מרוכזת עם מעקב ותזכורות דורשת מסלול לייט ומעלה.</p>",
+    "questions": [
+      {
+        "question": "למה אין בטופס שדה לתאריך האישור?",
+        "answer": "כל תגובה נשמרת עם השעה שבה נשלחה, ולכן תאריך שהעובד מקליד בעצמו מיותר ויכול רק לטעות. את תאריך האישור רואים בטבלת התגובות."
+      },
+      {
+        "question": "איך שולחים לכל נוהל קישור משלו?",
+        "answer": "יוצרים קישור ממולא מראש לכל נוהל, עם המדיניות והגרסה כבר מסומנות, ושולחים לעובדים את הקישור של הנוהל שהם צריכים לאשר. אפשר לנעול את השדות כדי שלא ישונו בטעות."
+      },
+      {
+        "question": "איך רואים מי עוד לא אישר?",
+        "answer": "שולחים את הטופס כבקשת חתימה בשליחה מרוכזת לרשימת העובדים, ממסלול לייט (לא בתקופת הניסיון). כל בקשה מופיעה עם המצב שלה, ומי שלא פעל מקבל תזכורת כל 72 שעות, עד 3 תזכורות."
+      },
+      {
+        "question": "החוק מחייב לקבל אישור קריאה של תקנון הטרדה מינית?",
+        "answer": "לא. סעיף 7(ב) לחוק למניעת הטרדה מינית מחייב מעסיק של יותר מ-25 עובדים לקבוע תקנון ולפרסם אותו בין עובדיו. אישור חתום מתעד שהתקנון הגיע לעובד, אבל החוק לא דורש אותו."
+      },
+      {
+        "question": "עובד יכול לשאול שאלה לפני שהוא מאשר?",
+        "answer": "כן. יש בטופס שדה לשאלות או הערות ל-HR, והתשובה מגיעה אליכם בתגובה יחד עם האישור."
+      }
+    ],
+    "types": [
+      "authorization_forms"
+    ],
+    "industries": [
+      "human_resources_forms"
+    ],
+    "related_templates": [
+      "employee-feedback-and-satisfaction-survey-template",
+      "employee-benefits-enrollment-form-template",
+      "training-and-development-needs-assessment-form-template",
+      "employee-exit-interview-form-template",
+      "leave-request-form-template"
+    ],
+    "structure": {
+      "color": "#64748b",
+      "re_fillable": false,
+      "use_captcha": false,
+      "redirect_url": null,
+      "uppercase_labels": false,
+      "layout_rtl": true,
+      "title": "טופס אישור קריאת מדיניות משאבי אנוש",
+      "description": "<p>מלאו את הטופס כדי לאשר שקיבלתם, קראתם והבנתם את מסמך המדיניות הרלוונטי.</p>",
+      "submit_button_text": "שליחת האישור",
+      "re_fill_button_text": "שליחת אישור נוסף",
+      "submitted_text": "<p>תודה, האישור שלכם נקלט בהצלחה והועבר לתיעוד מול צוות משאבי האנוש.</p>",
+      "language": "he",
+      "properties": [
+        {
+          "id": "hr-policy-acknowledgment-header",
+          "type": "nf-text",
+          "width": "full",
+          "hidden": false,
+          "required": false,
+          "name": "פתיח הטופס",
+          "align": "right",
+          "content": "<h1>טופס אישור קריאת מדיניות משאבי אנוש</h1><p>קראו את המסמך: [הדביקו כאן קישור למסמך המדיניות]. אחר כך מלאו את הפרטים וסמנו שקיבלתם, קראתם והבנתם אותו.</p>"
+        },
+        {
+          "id": "hr-policy-acknowledgment-full-name",
+          "type": "text",
+          "width": "1/2",
+          "hidden": false,
+          "required": true,
+          "multi_lines": false,
+          "generates_uuid": false,
+          "max_char_limit": 250,
+          "hide_field_name": false,
+          "show_char_limit": false,
+          "name": "שם מלא",
+          "placeholder": "למשל: נועה לוי"
+        },
+        {
+          "id": "hr-policy-acknowledgment-work-email",
+          "type": "email",
+          "width": "1/2",
+          "hidden": false,
+          "required": true,
+          "max_char_limit": 320,
+          "name": "אימייל ארגוני",
+          "placeholder": "name@company.co.il"
+        },
+        {
+          "id": "hr-policy-acknowledgment-department",
+          "type": "text",
+          "width": "1/2",
+          "hidden": false,
+          "required": true,
+          "multi_lines": false,
+          "generates_uuid": false,
+          "max_char_limit": 250,
+          "hide_field_name": false,
+          "show_char_limit": false,
+          "name": "מחלקה",
+          "placeholder": "למשל: תפעול"
+        },
+        {
+          "id": "hr-policy-acknowledgment-employee-id",
+          "type": "text",
+          "width": "1/2",
+          "hidden": false,
+          "required": false,
+          "multi_lines": false,
+          "generates_uuid": false,
+          "max_char_limit": 120,
+          "hide_field_name": false,
+          "show_char_limit": false,
+          "name": "מספר עובד/ת",
+          "placeholder": "למשל: EMP-2048"
+        },
+        {
+          "id": "hr-policy-acknowledgment-policy-document",
+          "type": "select",
+          "width": "full",
+          "hidden": false,
+          "select": {
+            "options": [
+              {
+                "id": "employee-handbook",
+                "name": "ספר נהלים לעובד/ת"
+              },
+              {
+                "id": "code-of-conduct",
+                "name": "קוד אתי והתנהגות"
+              },
+              {
+                "id": "remote-work-policy",
+                "name": "מדיניות עבודה מרחוק"
+              },
+              {
+                "id": "privacy-security-policy",
+                "name": "מדיניות פרטיות ואבטחת מידע"
+              },
+              {
+                "id": "anti-harassment-policy",
+                "name": "מדיניות מניעת הטרדה והתנכלות"
+              }
+            ]
+          },
+          "required": true,
+          "without_dropdown": false,
+          "help": "אם הגעתם מקישור שקיבלתם מ-HR, המדיניות כבר מסומנת.",
+          "name": "איזו מדיניות אתם מאשרים?",
+          "placeholder": "בחרו מסמך מדיניות"
+        },
+        {
+          "id": "hr-policy-acknowledgment-policy-version",
+          "type": "text",
+          "width": "1/2",
+          "hidden": false,
+          "required": true,
+          "multi_lines": false,
+          "generates_uuid": false,
+          "max_char_limit": 120,
+          "hide_field_name": false,
+          "show_char_limit": false,
+          "help": "אם הגעתם מקישור שקיבלתם מ-HR, הגרסה כבר ממולאת. אחרת, העתיקו אותה מהמסמך.",
+          "name": "גרסת המדיניות",
+          "placeholder": "למשל: v2026.1"
+        },
+        {
+          "id": "hr-policy-acknowledgment-comments",
+          "type": "text",
+          "width": "full",
+          "hidden": false,
+          "required": false,
+          "multi_lines": true,
+          "generates_uuid": false,
+          "max_char_limit": 1000,
+          "hide_field_name": false,
+          "show_char_limit": true,
+          "help": "יש לכם שאלה, בקשת הבהרה או הערה לצוות HR? כתבו אותה כאן כדי שנוכל לחזור אליכם בצורה מסודרת.",
+          "name": "שאלות או הערות ל-HR",
+          "placeholder": "כתבו כאן שאלה, הבהרה נדרשת או הערה נוספת"
+        },
+        {
+          "id": "hr-policy-acknowledgment-confirmation",
+          "type": "checkbox",
+          "width": "full",
+          "hidden": false,
+          "required": true,
+          "help": "סימון התיבה מהווה אישור לכך שקיבלתם, קראתם והבנתם את המדיניות שסומנה בטופס.",
+          "name": "אני מאשר/ת שקיבלתי, קראתי והבנתי את המדיניות המסומנת לעיל"
+        },
+        {
+          "id": "hr-policy-acknowledgment-signature",
+          "type": "signature",
+          "width": "full",
+          "hidden": false,
+          "required": false,
+          "name": "חתימה",
+          "help": "אופציונלי. אם הארגון ביקש חתימה, חתמו כאן."
+        }
+      ]
+    }
+  },
+  "local_order": 92
+}
