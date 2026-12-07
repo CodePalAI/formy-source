@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/integrations/how-to-receive-form-submissions-in-telegram",
+  "inputs": {
+    "content": "27a717b7abf3",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/integrations/how-to-receive-form-submissions-in-telegram.d3a15bcb7ea2.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 44744,
+    "sourceType": "digitalCreation",
+    "alt": "קבלת תגובות לטופס ב-Telegram. מחברים חשבון Telegram דרך הבוט של Formy ומקבלים כל תגובה חדשה. מדריך חיבור של Formy."
+  },
+  "figures": []
+}

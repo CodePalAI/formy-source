@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "path": "/templates/customer-feedback-and-survey-form-template",
+  "inputs": {
+    "content": "bd6c9bae2b4d",
+    "page": "03b3a524bc48",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/templates/customer-feedback-and-survey-form-template.eac81cc5cef6.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 62532,
+    "sourceType": "composite",
+    "alt": "טופס משוב לדוגמה וסקר שביעות רצון. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון."
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "טופס משוב לקוחות וסקר שביעות רצון, עם השדות שם מלא, אימייל, מספר טלפון ועוד",
+      "caption": "כך נראה \"טופס משוב לקוחות וסקר שביעות רצון\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/customer-feedback-and-survey-form-template-phone-390.265d5832e71d.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 13955
+        },
+        {
+          "src": "/img/figures/templates/customer-feedback-and-survey-form-template-phone-390.2cb61dc57731.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 20540
+        },
+        {
+          "src": "/img/figures/templates/customer-feedback-and-survey-form-template-phone-780.53eba0d898bf.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 22583
+        },
+        {
+          "src": "/img/figures/templates/customer-feedback-and-survey-form-template-phone-780.afe1dc180072.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 41404
+        }
+      ]
+    }
+  ]
+}

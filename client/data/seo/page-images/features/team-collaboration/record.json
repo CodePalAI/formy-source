@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/features/team-collaboration",
+  "inputs": {
+    "content": "c5bb3df6b49b",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/features/team-collaboration.9cac89029a90.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 49949,
+    "sourceType": "composite",
+    "alt": "סביבת עבודה משותפת, עם שלושה תפקידים. יכולת של Formy, עם צילום מסך של חברי סביבת העבודה: שלושה אנשים בתפקידים מנהל, חבר וקריאה בלבד."
+  },
+  "figures": []
+}

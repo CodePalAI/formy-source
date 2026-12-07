@@ -1,0 +1,56 @@
+---
+title: "Prepare a quotation and request customer acceptance"
+description: "Configure a separate customer step without confusing a submitted quotation, a PDF download or a payment with customer acceptance."
+---
+
+## Choose the workflow you need
+
+The [free quotation generator](https://formy.co.il/tools/price-quote-generator) calculates totals and lets you print or save a PDF without an account. Keep using it if you only need a downloadable quotation.
+
+For repeated customer decisions, configure a separate Formy form and a customer signing round. The generator does not transfer its values or PDF into that form. This is not an import-and-sign workflow for an existing PDF, and the resulting submission PDF is not a preserved copy of the generator's document.
+
+The [quotation template](https://formy.co.il/templates/price-quote-form-template) calculates VAT and the total from the price, the VAT rate and the customer type. It has no signature field, and a template cannot carry a signing round: the customer signs or approves in the customer step you add. A submitted quotation is not customer acceptance.
+
+## Configure your owned copy
+
+1. Open a copy of the quotation template and update the business details. Do not add a field that implies the customer signed.
+2. The customer **email** field (״מייל״) is already required. Choose it as the recipient source for the customer step.
+3. Save the form and open its signing-round settings. Enable the round, add a customer step and choose the recipient **from the customer email field**. Do not leave a previous customer's fixed address on a reusable workflow.
+4. Choose **sign** when a customer signature is required, or **approve** for an approval without a signature. An approve step never counts against the plan's signed documents. Change requests are allowed by default, and the one-time code is off by default; both are per-step settings, as is the link expiry. Reminders are not: whoever the round waits on is reminded automatically every 72 hours, at most three times, and every reminder sends a new link that runs for the step's expiry again.
+5. The completion certificate is on by default for new forms and in the template's PDF settings; keep it on if you need the signing-round evidence in your submission PDF. Complete a trial and inspect the actual PDF before using it for business records.
+
+Free has unlimited forms and ordinary unsigned responses, with five signed documents per calendar month. One document counts once regardless of the number of signers. A pending signing document can reserve a unit before the customer acts. A supplier-signed document remains counted even if the customer declines. Do not add an unnecessary signature just to create a paid workflow; check the [current plans](https://formy.co.il/pricing) for actual limits.
+
+## Prepare and send each quotation
+
+Enter and check the supplier and customer details, quote number, dates, scope, price, VAT rate and terms. Transfer anything you need from the free calculator manually and check the result. A validity date written in the quote does not automatically expire a signing link: when a quote lapses unanswered, cancel its round from the response's signing-round panel.
+
+Submit the prepared quote to start its configured round. The customer receives a personal signing invitation that displays the submitted answer snapshot for review. The customer does not edit the quotation amounts in that signing view.
+
+Do not send the customer the original preparation-form link instead of the invitation. That form is an editable input surface, not an owner-only document editor. Treat access to the preparation form separately from access to the customer's personal invitation.
+
+Check the customer's decision and the round's status. An invitation, an opened link, a submitted quotation or a generated PDF alone does not establish that the customer completed their action.
+
+## Start fresh for the next customer
+
+Create a new submission with the next customer's address, quote number, values and terms. Do not overwrite an accepted quotation or reuse a completed customer signature. Retain the first submission and its downloaded document separately.
+
+A signing participant sees the captured answer snapshot. This does not promise that later changes to your form's layout will leave the appearance of every regenerated historical PDF unchanged. Preserve the completed downloaded document you need for your records.
+
+## Run a two-customer trial
+
+Use synthetic data and separate customer contexts, not the account owner's session. Do not send test invitations through a real delivery provider.
+
+1. Prepare quote A with an explicit reference, totals and customer A's email. Confirm the customer is different from the owner and has not already signed.
+2. Open A's personal invitation as a guest. Check the exact terms and amounts, complete the chosen customer action and verify both participant completion and completed routing.
+3. Download the actual submission PDF. Inspect its Hebrew/RTL layout, quote reference, amounts and customer completion evidence. A test that only checks a PDF filename or HTTP status is insufficient.
+4. Prepare quote B with a different reference, values and customer B. Confirm it contains no A signature or completed decision. Complete B in a separate guest context and inspect its distinct PDF.
+5. Reopen A's stored record and original downloaded PDF. Confirm B did not overwrite its values, customer decision or signature.
+
+Exercise the workflow as the template ships, with no supplier signature, when the business only needs the customer's signature. Do not require an unnecessary supplier signature to make a PDF certificate appear. If the generated PDF lacks the completed customer's evidence, treat the PDF workflow as unverified and resolve the missing evidence before relying on it.
+
+## Keep payment and accounting separate
+
+Acceptance is not payment, capture or settlement. This procedure does not charge a deposit, generate an invoice or receipt, or automatically transfer data to accounting software. A payment field or an integration needs its own configuration and verification.
+
+Electronic-signature evidence is not a guarantee of contract enforceability or a certified-signature claim. Get appropriate professional advice for your document and legal requirements.

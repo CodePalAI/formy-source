@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/help/add-meta-pixel-or-ga4",
+  "inputs": {
+    "content": "ac8e72aca72b",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/help/add-meta-pixel-or-ga4.1b21b2dfcbda.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 62068,
+    "sourceType": "composite",
+    "alt": "איך מוסיפים פיקסל של מטא או GA4 לטופס. מאמר במרכז העזרה של Formy, עם צילום מסך של בחירת מערכת האנליטיקה של הטופס: Google Analytics מסומן, ומתחתיו מזהה המדידה."
+  },
+  "figures": []
+}

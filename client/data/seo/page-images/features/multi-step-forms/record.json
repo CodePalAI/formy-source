@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/features/multi-step-forms",
+  "inputs": {
+    "content": "981118b7f9e6",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/features/multi-step-forms.bff0d824e272.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 62373,
+    "sourceType": "composite",
+    "alt": "טופס בכמה עמודים, עם פס התקדמות. יכולת של Formy, עם צילום מסך של עמוד שכר ופנסיה בטופס רב-שלבי, עם פס התקדמות למעלה וכפתורי הקודם והבא."
+  },
+  "figures": []
+}

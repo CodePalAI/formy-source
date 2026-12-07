@@ -1,0 +1,94 @@
+---
+title: "Update submission"
+description: "Replace reviewed native response answers without overwriting another edit."
+openapi: put /open/forms/{id}/submissions/{submission_id}
+---
+
+Update an existing response using the form and response versions you reviewed.
+This is the native answer-replacement operation, not an arbitrary model patch.
+Send the complete current answer payload required by the form's validation.
+
+## Authentication
+
+This endpoint requires a signed-in native session and permission to update the
+response. **Personal Access Tokens cannot reach it**, including tokens with
+`forms-write`; the token boundary returns `404`. This revision migration does
+not expand token eligibility or implement an MCP response-mutation tool.
+
+Read the response with
+`GET /open/forms/{id}/submissions/{submission_id}` before editing. The scoped
+native read returns the same response resource, `form_revision`,
+`submission_revision` and `etag`, plus an `ETag` header. It is also session-only.
+
+## Request
+
+```http
+PUT /open/forms/99/submissions/17 HTTP/1.1
+Host: formy.co.il
+Content-Type: application/json
+If-Match: "submission-99-17-v4"
+
+{
+  "expected_form_revision": 8,
+  "field_name": "Alice",
+  "field_email": "alice@example.com",
+  "completion_time": 125
+}
+```
+
+Use your authenticated native session. The numeric path IDs must identify the
+same form and response you reviewed.
+
+| Field | Type | Requirement |
+| --- | --- | --- |
+| `expected_form_revision` | positive integer | Required. The reviewed form's `definition_revision`. |
+| `expected_submission_revision` | positive integer | Required unless you send the exact strong response `If-Match` header. |
+| Form field IDs | field-specific | Current validated answers. Do not copy resource metadata into these answers. |
+| `completion_time` | integer | Optional completion duration in seconds. Omission preserves an existing duration. |
+
+When both row preconditions are present, they must agree. Weak tags, `*`,
+multiple tags, another response's tag, null and zero are invalid. Do not use the
+signing round's separate `revision` as an answer version.
+
+## Response and conflict recovery
+
+`200 OK` returns the actual committed resource and its strong ETag. A semantic
+no-op retains its version and does not resend submission events.
+
+```json
+{
+  "type": "success",
+  "message": "Record successfully updated.",
+  "data": {
+    "id": 17,
+    "form_id": 99,
+    "form_revision": 8,
+    "submission_revision": 5,
+    "etag": "\"submission-99-17-v5\"",
+    "submission_id": "128ecdb3-5ebd-42b7-9525-cc4e343958d9",
+    "completion_time": 125,
+    "data": {
+      "field_name": "Alice",
+      "field_email": "alice@example.com",
+      "status": "completed"
+    }
+  }
+}
+```
+
+The example omits other native resource metadata. Versions live outside the
+answer `data` object; never calculate the next version yourself.
+
+| Status | Meaning |
+| --- | --- |
+| `403` | The native actor cannot update this response. |
+| `404` | The form/response is absent or outside the requested form, or a PAT cannot reach this operation. |
+| `409` | The bounded revision counter is exhausted. |
+| `412` | The reviewed form or response changed; nothing is overwritten. |
+| `422` | Invalid preconditions or invalid answers, including an ambiguous precision-losing edit. |
+| `423` | The response is locked for signing. |
+| `428` | A required reviewed form or response precondition is missing. |
+
+On conflict, preserve your local work, fetch the latest form and response, and
+review the differences. Explicitly choose the new base before resubmitting.
+Do not automatically retry with a freshly fetched version.

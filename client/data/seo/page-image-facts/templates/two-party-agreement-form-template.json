@@ -1,0 +1,29 @@
+{
+  "facts": {
+    "name": "הסכם בין שני צדדים",
+    "government": false,
+    "withShot": true,
+    "form": {
+      "title": "[להשלמה: שם ההסכם, למשל \"הסכם לאירוח ערב השקה\"]",
+      "formTitle": "הסכם בין שני צדדים",
+      "labels": [
+        "תאריך ההסכם",
+        "צד ב' הוא",
+        "שם מלא או שם החברה"
+      ],
+      "titleBelowField": false,
+      "introShare": 0.43,
+      "fieldCount": 1,
+      "multiPage": true
+    }
+  },
+  "drawn": {
+    "kicker": "תבנית טופס",
+    "headline": "הסכם בין שני צדדים"
+  },
+  "lines": {
+    "headline": [
+      "הסכם בין שני צדדים"
+    ]
+  }
+}

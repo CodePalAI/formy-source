@@ -1,0 +1,41 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/solutions/field-service-forms",
+    "cover": false,
+    "entry": {
+      "kicker": "בעלי מקצוע ושירות בשטח",
+      "headline": "דיווח שטח ואישור לקוח מהנייד",
+      "visual": {
+        "phones": [
+          "/templates/work-completion-confirmation-form-template",
+          "/templates/work-log-form-template"
+        ]
+      },
+      "hero": {
+        "phones": [
+          "/templates/work-completion-confirmation-form-template",
+          "/templates/work-log-form-template"
+        ]
+      }
+    },
+    "names": [
+      "טופס אישור על ביצוע עבודה",
+      "טופס יומן עבודה"
+    ],
+    "heroNames": [
+      "טופס אישור על ביצוע עבודה",
+      "טופס יומן עבודה"
+    ]
+  },
+  "drawn": {
+    "kicker": "בעלי מקצוע ושירות בשטח",
+    "headline": "דיווח שטח ואישור לקוח מהנייד"
+  },
+  "lines": {
+    "headline": [
+      "דיווח שטח",
+      "ואישור לקוח מהנייד"
+    ]
+  }
+}

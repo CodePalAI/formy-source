@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/help/set-up-brand-and-letterhead",
+  "inputs": {
+    "content": "b22a392e348e",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/help/set-up-brand-and-letterhead.ee4e08d531cc.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 46996,
+    "sourceType": "composite",
+    "alt": "איך מגדירים מיתוג ונייר מכתבים לכל הטפסים. מאמר במרכז העזרה של Formy, עם צילום מסך של הלוגו והצבע המודגש של עסק לדוגמה בהגדרות המיתוג."
+  },
+  "figures": []
+}

@@ -1,0 +1,32 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/help/add-signature-and-stamp",
+    "cover": false,
+    "entry": {
+      "kicker": "מרכז העזרה",
+      "headline": "איך מוסיפים לטופס חתימה וחותמת",
+      "visual": {
+        "shot": "/img/product/help-signature-stamp-sheet-he.jpg",
+        "alt": "חתימה בדיו שחורה מעל חותמת מלבנית כחולה של חברה בדויה, בשדה \"חתימה וחותמת של החברה\"",
+        "crop": [
+          0,
+          0,
+          585,
+          505
+        ]
+      }
+    },
+    "names": []
+  },
+  "drawn": {
+    "kicker": "מרכז העזרה",
+    "headline": "איך מוסיפים לטופס חתימה וחותמת"
+  },
+  "lines": {
+    "headline": [
+      "איך מוסיפים לטופס",
+      "חתימה וחותמת"
+    ]
+  }
+}

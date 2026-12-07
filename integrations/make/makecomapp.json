@@ -1,0 +1,226 @@
+{
+    "fileVersion": 1,
+    "generalCodeFiles": {
+        "base": "general/base.iml.json",
+        "common": null,
+        "readme": "README.md",
+        "groups": "general/groups.json"
+    },
+    "components": {
+        "connection": {
+            "apiKey": {
+                "label": "Formy API token",
+                "connectionType": "basic",
+                "codeFiles": {
+                    "communication": "connections/api-key/api-key.communication.iml.json",
+                    "params": "connections/api-key/api-key.params.iml.json"
+                }
+            }
+        },
+        "webhook": {
+            "watchFormSubmissions": {
+                "label": "Form submission",
+                "webhookType": "web",
+                "connection": "apiKey",
+                "codeFiles": {
+                    "communication": "webhooks/watch-form-submissions/watch-form-submissions.communication.iml.json",
+                    "params": "webhooks/watch-form-submissions/watch-form-submissions.params.iml.json",
+                    "attach": "webhooks/watch-form-submissions/watch-form-submissions.attach.iml.json",
+                    "detach": "webhooks/watch-form-submissions/watch-form-submissions.detach.iml.json"
+                }
+            }
+        },
+        "module": {
+            "watchFormSubmissions": {
+                "label": "Watch form submissions",
+                "description": "Triggers immediately when a form receives a submission.",
+                "moduleType": "instant_trigger",
+                "connection": "apiKey",
+                "altConnection": null,
+                "webhook": "watchFormSubmissions",
+                "codeFiles": {
+                    "communication": "modules/watch-form-submissions/watch-form-submissions.communication.iml.json",
+                    "interface": "modules/watch-form-submissions/watch-form-submissions.interface.iml.json",
+                    "samples": "modules/watch-form-submissions/watch-form-submissions.samples.iml.json"
+                }
+            },
+            "getSubmissionSample": {
+                "label": "[DO NOT USE] Get a submission sample",
+                "description": "Returns the form's newest submission, or generated sample answers if it has none yet, in the exact shape the trigger delivers.",
+                "moduleType": "action",
+                "actionCrud": "read",
+                "connection": "apiKey",
+                "altConnection": null,
+                "codeFiles": {
+                    "communication": "modules/get-submission-sample/get-submission-sample.communication.iml.json",
+                    "mappableParams": "modules/get-submission-sample/get-submission-sample.mappable-params.iml.json",
+                    "interface": "modules/get-submission-sample/get-submission-sample.interface.iml.json",
+                    "samples": "modules/get-submission-sample/get-submission-sample.samples.iml.json"
+                }
+            },
+            "listForms": {
+                "label": "List forms",
+                "description": "Returns a list of forms in a specific workspace.",
+                "moduleType": "search",
+                "connection": "apiKey",
+                "altConnection": null,
+                "codeFiles": {
+                    "communication": "modules/list-forms/list-forms.communication.iml.json",
+                    "mappableParams": "modules/list-forms/list-forms.mappable-params.iml.json",
+                    "interface": "modules/list-forms/list-forms.interface.iml.json",
+                    "samples": "modules/list-forms/list-forms.samples.iml.json"
+                }
+            },
+            "createSigningRequest": {
+                "label": "Create a signing request",
+                "description": "Creates a signing request that sends one prefilled document to one person for signature.",
+                "moduleType": "action",
+                "actionCrud": "create",
+                "connection": "apiKey",
+                "altConnection": null,
+                "codeFiles": {
+                    "communication": "modules/create-signing-request/create-signing-request.communication.iml.json",
+                    "mappableParams": "modules/create-signing-request/create-signing-request.mappable-params.iml.json",
+                    "interface": "modules/create-signing-request/create-signing-request.interface.iml.json",
+                    "samples": "modules/create-signing-request/create-signing-request.samples.iml.json"
+                }
+            },
+            "makeApiCall": {
+                "label": "Make an API call",
+                "description": "Performs an arbitrary authorized API call.",
+                "moduleType": "universal",
+                "connection": "apiKey",
+                "altConnection": null,
+                "codeFiles": {
+                    "communication": "modules/make-api-call/make-api-call.communication.iml.json",
+                    "mappableParams": "modules/make-api-call/make-api-call.mappable-params.iml.json",
+                    "interface": "modules/make-api-call/make-api-call.interface.iml.json",
+                    "samples": "modules/make-api-call/make-api-call.samples.iml.json"
+                }
+            }
+        },
+        "rpc": {
+            "listWorkspaces": {
+                "label": "List workspaces",
+                "connection": "apiKey",
+                "codeFiles": {
+                    "communication": "rpcs/list-workspaces/list-workspaces.communication.iml.json",
+                    "params": "rpcs/list-workspaces/list-workspaces.params.iml.json"
+                }
+            },
+            "listForms": {
+                "label": "List forms",
+                "connection": "apiKey",
+                "codeFiles": {
+                    "communication": "rpcs/list-forms/list-forms.communication.iml.json",
+                    "params": "rpcs/list-forms/list-forms.params.iml.json"
+                }
+            },
+            "listFormFields": {
+                "label": "List form fields",
+                "connection": "apiKey",
+                "codeFiles": {
+                    "communication": "rpcs/list-form-fields/list-form-fields.communication.iml.json",
+                    "params": "rpcs/list-form-fields/list-form-fields.params.iml.json"
+                }
+            },
+            "getAnswersInterface": {
+                "label": "Get answers interface",
+                "connection": "apiKey",
+                "codeFiles": {
+                    "communication": "rpcs/get-answers-interface/get-answers-interface.communication.iml.json",
+                    "params": "rpcs/get-answers-interface/get-answers-interface.params.iml.json"
+                }
+            }
+        },
+        "function": {
+            "parsePayment": {
+                "codeFiles": {
+                    "code": "functions/parse-payment/parse-payment.code.js",
+                    "test": "functions/parse-payment/parse-payment.test.js"
+                }
+            },
+            "withParsedPayment": {
+                "codeFiles": {
+                    "code": "functions/with-parsed-payment/with-parsed-payment.code.js",
+                    "test": "functions/with-parsed-payment/with-parsed-payment.test.js"
+                }
+            }
+        },
+        "endpoint": {}
+    },
+    "origins": [
+        {
+            "label": "Formy production",
+            "baseUrl": "https://eu1.make.com/api",
+            "appId": "formy-xw9bw7",
+            "appVersion": 1,
+            "apikeyFile": "../../.secrets/apikey",
+            "idMapping": {
+                "connection": [
+                    {
+                        "local": "apiKey",
+                        "remote": "formy-xw9bw7"
+                    }
+                ],
+                "endpoint": [],
+                "function": [
+                    {
+                        "local": "parsePayment",
+                        "remote": "parsePayment"
+                    },
+                    {
+                        "local": "withParsedPayment",
+                        "remote": "withParsedPayment"
+                    }
+                ],
+                "module": [
+                    {
+                        "local": "watchFormSubmissions",
+                        "remote": "watchFormSubmissions"
+                    },
+                    {
+                        "local": "getSubmissionSample",
+                        "remote": "getSubmissionSample"
+                    },
+                    {
+                        "local": "listForms",
+                        "remote": "listForms"
+                    },
+                    {
+                        "local": "createSigningRequest",
+                        "remote": "createSigningRequest"
+                    },
+                    {
+                        "local": "makeApiCall",
+                        "remote": "makeApiCall"
+                    }
+                ],
+                "rpc": [
+                    {
+                        "local": "listWorkspaces",
+                        "remote": "listWorkspaces"
+                    },
+                    {
+                        "local": "listForms",
+                        "remote": "listForms"
+                    },
+                    {
+                        "local": "listFormFields",
+                        "remote": "listFormFields"
+                    },
+                    {
+                        "local": "getAnswersInterface",
+                        "remote": "getAnswersInterface"
+                    }
+                ],
+                "webhook": [
+                    {
+                        "local": "watchFormSubmissions",
+                        "remote": "formy-xw9bw7"
+                    }
+                ]
+            }
+        }
+    ]
+}
