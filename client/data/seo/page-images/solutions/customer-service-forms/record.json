@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "path": "/solutions/customer-service-forms",
+  "inputs": {
+    "content": "d191cc5290d8",
+    "renderer": "f1e1d5e72ee9",
+    "fan": "d5c8a019b68c",
+    "hero": "b3d1376bab38"
+  },
+  "card": {
+    "src": "/img/og/solutions/customer-service-forms.d65b611d7e8f.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 85611,
+    "sourceType": "composite",
+    "alt": "פניות, תלונות ומשוב במקום אחד. פתרון של Formy, עם שלוש תבניות בטלפון: \"טופס פנייה לתמיכה ולבירורים\", \"טופס תלונת לקוח\" ו\"טופס משוב לקוחות וסקר שביעות רצון\".",
+    "previous": [
+      {
+        "src": "/img/og/solutions/customer-service-forms.9793e11b660d.jpg",
+        "bytes": 86392,
+        "until": "2027-05-11"
+      },
+      {
+        "src": "/img/og/solutions/customer-service-forms.3517a7dfa0a2.jpg",
+        "bytes": 83779,
+        "until": "2027-05-11"
+      }
+    ]
+  },
+  "figures": [
+    {
+      "id": "hero",
+      "alt": "שלוש תבניות של Formy בטלפון: \"טופס פנייה לתמיכה ולבירורים\", \"טופס תלונת לקוח\" ו\"טופס משוב לקוחות וסקר שביעות רצון\"",
+      "caption": "כך נראות בטלפון התבניות האלה, עוד לפני שתשנו בהן משהו.",
+      "width": 1200,
+      "height": 900,
+      "sourceType": "composite",
+      "files": [
+        {
+          "src": "/img/figures/solutions/customer-service-forms-hero-800.ccc29186bb44.avif",
+          "type": "image/avif",
+          "width": 800,
+          "height": 600,
+          "bytes": 24524
+        },
+        {
+          "src": "/img/figures/solutions/customer-service-forms-hero-800.03452b500ac3.webp",
+          "type": "image/webp",
+          "width": 800,
+          "height": 600,
+          "bytes": 34850
+        },
+        {
+          "src": "/img/figures/solutions/customer-service-forms-hero-1200.b1e9a89ec293.avif",
+          "type": "image/avif",
+          "width": 1200,
+          "height": 900,
+          "bytes": 38910
+        },
+        {
+          "src": "/img/figures/solutions/customer-service-forms-hero-1200.06bb8fbe9d3e.webp",
+          "type": "image/webp",
+          "width": 1200,
+          "height": 900,
+          "bytes": 56072
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,405 @@
+---
+title: 'Executable MCP safe contracts'
+description: 'Strict operation schemas, bounded results, safe projections and authority-bound cursors for the first MCP adapter layer.'
+---
+
+This layer implements executable input and output contracts for **23 operations
+with explicitly limited variants**. It also implements pure safe projections and
+encrypted pagination cursors. It does **not** register handlers or tools, grant
+authority, run queries, mutate models, implement approvals/jobs, or complete
+production MCP.
+
+The [coverage registry](/development/mcp-operation-contracts) still describes the
+complete intended customer surface. Its `PlannedSchema` records remain planning
+obligations. Use the separate `OperationSchemaRegistry` for executable contract
+support; neither registry alone establishes runtime availability.
+
+## Registry and validation
+
+Code lives in `api/app/Service/Mcp/Schemas` and `Projections`. You can construct
+the registry without booting Laravel:
+
+```php
+use App\Service\Mcp\Schemas\OperationSchemaRegistry;
+use App\Service\Mcp\Schemas\SafeContractValidator;
+
+$schemas = OperationSchemaRegistry::fromDirectories(
+    $apiRoot.'/resources/mcp',
+    $apiRoot.'/resources/data/forms',
+);
+$validator = new SafeContractValidator($schemas);
+
+$schema = $schemas->get('forms.read');
+$inputSchema = $schema->inputJsonSchema();
+$outputSchema = $schema->outputJsonSchema();
+$readiness = $schemas->readiness('forms.read');
+```
+
+In an application, use `OperationSchemaRegistry::application()`. `all()` returns
+`array<string, OperationSchema>`. Each readonly descriptor has `operationId`,
+`version`, `input`, `output`, `variants`, and `requiresFields`.
+Unknown or unimplemented contracts fail with `unsupported_contract`.
+`readiness()` always distinguishes contract support from this layer's
+`handler: not_implemented` and `production_ready: false`.
+
+Use this sequence in a separately implemented authorized handler:
+
+1. Obtain untouched arguments from
+   `McpRequestValidator::toolArguments(Request)` in the transport layer.
+   Do not use SDK associative arguments or Laravel `request()->input()`, which
+   can lose object/list distinctions and transform empty strings.
+2. Call `inputShape($operationId, $rawArguments)` before concealed target
+   resolution. This validates structure only; it grants no authority.
+3. Revalidate the credential and resolve the current actor, tenant, policy,
+   entitlements, object revision, and complete referenced field bounds.
+4. Call `input($operationId, $rawArguments, $fieldSelection)` for authoritative
+   field/type/scope checks. A missing selection never becomes a wildcard.
+5. Use the existing authorized domain operation and its business validation.
+   A schema check does not prove draft state, feature eligibility, an atomic
+   save, valid dependencies, provider success, or human approval.
+6. Project actual data, then validate the complete result with
+   `output($operationId, $result, $fieldSelection, $validatedArguments)`.
+   Passing arguments binds IDs, limits, requested fields, revision receipts and
+   query output shape. It is required for runtime results.
+
+Only `forms.read` and `forms.fields.inspect` among the first eight reads require
+`FieldSelection`. All four draft contracts and all four submission contracts
+require it. Other operations still require their separately registered domain
+policy; a schema without field selection is not an authorization shortcut.
+
+## Supported operations and limits
+
+| Operations | Executable contract | Still unsupported in this layer |
+| --- | --- | --- |
+| `context.current` | Safe actor/connection IDs and explicit grant selection | Tokens, whole user resources, capability/entitlement discovery |
+| `account.profile.read` | Empty closed input; six-field canonical self-profile and native verification/security status DTO | Other users, selectors, workspace/plan data, credential inventory, account mutation or security management |
+| `workspaces.read` | Bounded workspace ID/name/current-role pages | Shared settings, membership lists, implicit tenant selection |
+| `workspaces.folders.read` | Whole-workspace folder ID/name/native-color/position pages, limit 1–50 and authenticated ID-order cursors | Form-/field-limited folder inventory, contained forms or counts, filters, sorting, tags and folder writes |
+| `forms.list` | One granted workspace, safe summary pages | Search, folders, tags, arbitrary sorting, all-workspace search |
+| `forms.read` | `safe_definition_v1`: summary, selected basic field metadata, 19 scalar settings | Raw or round-trip editable definitions, defaults, custom code, raw logic, URLs and rich settings |
+| `forms.fields.inspect` | Selected current metadata and scoped active/archived repeater children | A proxy to the external automation mapping API |
+| `forms.history.read` | Version ID/form ID/time/creator ID metadata | Raw snapshots and diffs; partial-field history inference must be denied by policy |
+| `integrations.read` | Integration ID/form ID/canonical type/active status inventory | Provider configuration, credentials, destinations, webhook/scenario URLs, delivery bodies |
+| `forms.fields.draft` | Add/update/remove/move explicit stable IDs for text, number, date, email, phone, URL, checkbox and select fields; optional complete select option-list replacement | Other field kinds, defaults, secret/upload configuration, option images/scores, duplicate commands, generated aliases |
+| `forms.settings.draft` | 19 fully qualified scalar keys derived from `FormSettingsCatalog` and the direct-operation allowlist | Rich/URL values and access/privacy/document/retention keys |
+| `forms.calculations.draft` | Existing computed-field formula updates using `FormulaValidator` | Variable creation, arbitrary evaluation, full dependency/cycle validation |
+| `forms.logic.draft` | Existing-field IDs with optional closed typed conditions/native actions; omit `logic` to retain the old clear behavior | Live/repeater/secret/upload/provider variants, regex/submission predicates, dynamic inline references, arbitrary native metadata |
+| `submissions.query`, `submissions.detail` | Actual completed/partial selected answers, missing/null distinction, historical repeater output | Global text search, unsupported value kinds, repeated-item filter/order/aggregate quantifiers |
+| `submissions.analytics` | Explicit top-level field metrics, groups, filters, denominators, UTC windows and an exclusive content-free records count | Traffic/trend queries, averages, mixed content-free/field queries, repeated-item aggregation |
+| `submissions.export` | Explicit frozen ID/field/format proposal input and `awaiting_approval` receipt | Executing exports, downloads, automatic approval or pretending a file exists |
+| `artifacts.redeem` | Authorized opaque reference metadata | Byte retrieval or signed bearer URLs |
+| `operations.status`, `operations.result` | Closed canonical operation ID/version and lifecycle receipts | Durable storage, polling queries, retries, cancellation or provider execution |
+
+Page inputs require `limit` (1–50) and explicit `cursor: null` for a first page.
+The adapter chooses a documented stable ordering with an ID tie-break, and
+includes that ordering policy in cursor binding. No hidden sorting defaults
+are supplied by the validator. The separate
+[submission read module](/development/mcp-submission-reads) implements the
+query/detail/summary subset with live authority and PostgreSQL-native execution;
+this schema registry still does not determine runtime readiness.
+
+Draft inputs require `expected_revision` and a UUID `idempotency_key`.
+Field commands use `before_field_id: null` to append. A narrow adapter can map
+`remove` to domain `delete`, and `before_field_id` to `before_id`; it must not
+invert the anchor or pass unrestricted model properties. Select creation
+requires an explicit `options` list. An update can optionally supply the same
+closed list in `patch.options`: 1-100 exact `{id,name}` records, stable unique
+1-100-character reference IDs and 1-200-character Unicode names. Omission
+leaves options unchanged; null, empty, unknown shapes, and nonselect targets
+are invalid. The authoritative target must be a currently selected select
+or a select added earlier in that batch. This is complete ordered list
+replacement, not index merging or an arbitrary field-definition object.
+ID uniqueness across different labels is a PHP semantic check in addition
+to JSON Schema `uniqueItems`; native validation separately rejects blank
+labels and incompatible preserved rules. See
+[select option replacement](/development/mcp-form-authoring#replacing-select-options)
+for the unchanged native validation, authority, approval, history, and
+receipt boundary.
+New explicit IDs remain subject to active/historical collision checks in the
+domain service. All-writer revision/ETag migration remains a release gate.
+
+The [draft logic contract](/development/mcp-form-authoring#assigning-existing-field-conditional-logic)
+adds no required discriminator to old calls and changes no v1 result/preview
+shape. It bounds explicit groups, typed literals, and native actions, derives
+property metadata only after authorization, and retains the existing real
+native validator/CAS/approval path. Total-node and encoded-byte budgets and
+current field/option/reference checks are additional semantics beyond the
+unmodified emitted JSON Schema.
+
+## Strict value contracts
+
+`ValueSchema` is a closed, code-authored type algebra, **not an incomplete
+general JSON Schema interpreter**. Its reviewed constructors cover objects,
+lists, strings, integers, finite numbers, booleans, enums, tagged object
+variants and explicit nullability. There is no arbitrary schema parser, `$ref`
+resolver, generic action/JSON command, or silently ignored keyword.
+
+Tagged variants compact only exact-equivalent closed object subgroups. The
+emitter substitutes the first case's discriminator schema for comparison and
+groups complete byte-identical JSON representations; it does not approximate
+equivalent patterns, reorder properties or required keys, drop keywords, or
+merge properties. A grouped case keeps its first complete shape and replaces
+only the required discriminator with the group's ordered enum. Group order
+and tag order follow their first appearance, and singleton cases stay intact.
+Distinct required tags keep the remaining `oneOf` branches exclusive.
+
+This applies inside mixed variants, such as the seven identical basic field
+creation shapes beside the distinct select shape. A single group retains the
+existing direct-object representation; all-distinct variants retain their
+original `oneOf`. If any case or its discriminator is nullable, the entire
+variant keeps its conservative original union instead of partially grouping.
+Outer variant nullability is unchanged. This is a smaller canonical wire
+representation, not a new accepted value, type, limit, operation, or format.
+Validate fresh raw captures rather than rewriting old schemas or treating an
+old descriptor hash as the new representation.
+
+`ValueSchemaVariantTest` covers mixed groups, deterministic order, nullable
+fallbacks, nested paths and exact keyword differences. You can capture the
+unmodified emitted schemas and synthetic PHP outcomes for independent
+JSON Schema validation:
+
+```bash
+cd api
+MCP_VARIANT_CONTRACT_ARTIFACT=/absolute/owned/path/variant-contract.json \
+  php -d memory_limit=-1 vendor/bin/pest \
+  tests/Unit/Service/Mcp/VariantSchemaContractExportTest.php
+```
+
+The vectors explicitly label inherited integral-float and nullable-case/tag
+differences between PHP validation and JSON Schema. Compaction changes neither
+side's acceptance and does not turn schema validation into runtime authority.
+The existing owned first-provider catalog test also uses
+`MCP_LOGIC_DESCRIPTOR_DIRECTORY` to capture complete real SDK descriptors and
+unmodified `mcp-authoring-page-{protocol}-{page}.json` responses in all three
+protocol eras, with every page measured against the unchanged 65,536-byte cap.
+
+`SchemaValidator` checks exact JSON tree types and budgets, then uses installed
+Laravel primitive validators for scalar size, numeric ranges, patterns and
+real calendar dates. It returns a detached validated tree, without coercion.
+Objects are exact `stdClass`; arrays are PHP lists. Missing fields, null,
+empty strings, whitespace, zero and false remain distinct. Unknown properties
+fail on both inputs and outputs, including secret-bearing properties and
+arbitrary `_meta`.
+
+Published JSON Schema mirrors the supported value constraints. Runtime adds
+strict decoded integer types (no integral-float or numeric-string coercion),
+safe JSON integer bounds and aggregate tree/UTF-8 byte budgets. Dates are
+`YYYY-MM-DD`; timestamps are UTC `YYYY-MM-DDTHH:MM:SSZ`, without year zero,
+fractional seconds, timezone offsets or invalid calendar dates. Decimal values
+are strings with at most 18 integer digits and 6 fractional digits; exponent
+notation is not accepted. Stored numeric projection uses Brick Math and rejects
+unrepresentable values instead of substituting sample data. Aggregate results
+alone widen the integer precision to 22 digits. Optional submission
+`created_at` windows use a separate offset-bearing timestamp contract with up
+to six fractional digits, strict calendar/offset checks, UTC normalization and
+inclusive-lower/exclusive-upper bounds. They do not relax ordinary timestamps.
+
+| Budget | Input default | Output default |
+| --- | --- | --- |
+| Encoded JSON bytes | 65,536 | 262,144 |
+| Depth | 16 | 16 |
+| Visited nodes, including object keys | 10,000 | 10,000 |
+| Items in any list | 1,000 | 1,000 |
+| Properties in any object | 256 | 256 |
+| UTF-8 bytes in one string | 16,384 | 16,384 |
+
+Operation-specific bounds are usually smaller. `ContractLimits` permits only
+reviewed finite ceilings, not unlimited caller overrides. Invalid UTF-8,
+resources, arbitrary objects, object cycles, recursive arrays, nonfinite
+numbers, excessive depth and oversized encoded escapes fail explicitly.
+
+## Safe projection inputs
+
+`MetadataProjector($registry)` implements `context`, `account`, `workspace`, `folder`, `formSummary`,
+`form`, `fields`, `history`, `integration` and `artifact`. These accept detached
+arrays of known data, not Eloquent models or resource instances. Required
+missing data raises an error. Supply canonical UTC timestamps and map the
+persisted form definition revision explicitly to `revision`; never invent one.
+`account($row, $userId)` additionally requires the trusted expected canonical user
+ID. A schema-valid foreign ID is not authority; the projector rejects it. Its
+six scalar inputs come from the separately authorized, bounded
+[self-account source](/development/mcp-read-runtime#current-self-account-metadata),
+not a serialized User.
+
+`settingSources()` returns
+`array<string, array{container: ?string, key: string}>` for the 19 implemented
+settings. Use it to read only reviewed attributes/container keys. It is derived
+from the canonical catalog and executable allowlist, not another settings
+schema. The existing Sheets internal protocol identity is projected through
+its canonical `google_sheets` alias.
+
+Construct `FieldDefinition::fromStored($field, $sensitive, $groupId)` from
+current or authoritative historical definitions. Its readonly fields are
+`id`, `type`, `sensitive`, `secret` and `uploads`.
+Present `secret_input` and `file_upload` flags must be booleans, including
+when reading stored definitions. Explicit null is invalid, not an implicit
+false value. Omitted flags remain omitted; SQL metadata projections must
+preserve that distinction instead of synthesizing null-valued optional keys.
+Then construct:
+
+```php
+new FieldSelection(
+    workspaceId: $workspaceId,
+    formId: $formId,
+    schemaRevision: $currentRevision,
+    fields: $authorizedDefinitions,
+    sensitiveReadAllowed: $currentSensitiveAuthority,
+    mayAddFields: $explicitCreationAuthority,
+);
+```
+
+The selection contains complete output, filter, ordering, grouping, formula
+reference and count/metric IDs. It is a caller-derived boundary, not an auth
+DTO or durable authority. No empty/missing/null selection means “all.”
+Secret-input/password values are never allowed. Metadata callers deliberately
+exclude secret and ungranted fields before constructing their selection.
+An explicitly requested denied field fails rather than silently disappearing.
+
+Repeater children use the existing `SubmissionRowExpander` identity
+`group::child`. A child requires its explicitly authorized parent descriptor;
+granting the parent never grants all children. Archived children retain that
+group-local identity. Selecting a child in consent UI must make parent metadata
+authority explicit rather than silently expanding the connection.
+
+`SubmissionProjector::submission($row, $currentProperties, $removedProperties,
+$selection, $selectedFieldIds, $artifactIds)` projects actual stored answers.
+The detached row requires `id`, `workspace_id`, `form_id`, `status`,
+`created_at`, `data`, and `meta` (an empty array if genuinely absent).
+Response values are tagged `missing`, `null`, `text`, `decimal`, `boolean`,
+`date`, `timestamp`, `choices`, `artifacts`, `redacted`, or `repeater`.
+
+Historical repeater labels come from `RepeaterSnapshot`; absent snapshots use
+current/archived definitions with explicit `current_fallback` provenance.
+Malformed or unsupported snapshots do not silently fall back. Removed fields
+remain distinguishable, unauthorized children are not returned, and canonical
+repeater row/cell limits apply. A later child absent from a captured snapshot
+can use fallback metadata for a missing value only when no stored entry
+contains that child's value.
+
+Files, signatures and URL-upload fields normally require caller-resolved
+authorized artifact UUID references. An explicit final
+`redactUnavailableArtifacts: true` projector argument instead emits
+`{"kind":"redacted","reason":"artifact_reference_unavailable"}` without inventing
+references. It is legal only for upload-like fields, and the strict default
+is unchanged. Raw filenames, signed URLs, storage paths, inline
+signature bytes, respondent tokens, IP/attribution and signing proof are not
+projected. Do not pass `FormSubmissionResource`: it has broader disclosure and
+can query relations, backfill data and mint URLs.
+
+## Results, errors and lifecycle receipts
+
+`ResultEnvelope($registry, $validator)->make(...)` validates before returning:
+
+```json
+{
+  "kind": "result",
+  "operation": "forms.fields.draft",
+  "version": 1,
+  "state": "saved",
+  "data": {
+    "workspace_id": 12,
+    "form_id": 42,
+    "previous_revision": 7,
+    "revision": 8,
+    "idempotency_key": "01900000-0000-7000-8000-000000000001",
+    "changed_field_ids": ["name"],
+    "changed_settings": []
+  }
+}
+```
+
+`unchanged` requires an unchanged revision and empty change sets.
+`awaiting_approval` includes an opaque approval ID, expiry, bounded selection,
+`effect: not_executed` and `continuation: fresh_confirmation_in_formy`.
+An export proposal cannot return `saved`.
+
+Job receipts use canonical operation IDs and versions, not route/provider
+aliases. `JobState` distinguishes `accepted` from `delivered` and `succeeded`,
+as well as awaiting approval, queued, running, partial success, failure,
+cancellation, uncertainty, expiry, denial, revocation and stale proposals.
+Counters include `total`, `completed`, `failed`, `accepted`, `uncertain`,
+and a separate `cancel_requested` boolean. Acceptance is not completion.
+Partial success requires some but not all items completed, no outstanding
+accepted/uncertain count, and either failures or requested cancellation.
+Cancelled items are not failed items; a truthful partial-cancellation receipt
+may have `failed: 0`, including when the cancelled ordinal is outside the
+bounded outcome list.
+At most 100 item outcomes expose only 1-based frozen ordinals, closed states and
+nullable `ItemOutcomeCode`; they never expose recipients or provider bodies.
+These are validated receipt contracts, not a state-machine implementation.
+
+Expected failures use `ContractViolation(ErrorCode, list<ValidationIssue>)`.
+`ErrorEnvelope::fromViolation()` returns a validated `kind: error` object with
+a fixed message, `retryable: false` and at most 16 value-free structural
+issues. Invalid property names, submitted values and raw exception messages
+are not echoed. Domain adapters can use fixed `NotFound`, `Forbidden`,
+`EntitlementRequired` and `OperationUnavailable` errors.
+
+Advertised `outputJsonSchema()` includes both result and error alternatives.
+`SafeContractValidator::output()` accepts results only; build errors through
+`ErrorEnvelope` and set MCP `isError: true` in the separately owned transport.
+Do not convert failure into an empty successful page.
+
+## Authority-bound cursors
+
+`CursorCodec` requires an injected **dedicated random 32-byte secret** and a
+closure returning an integer Unix timestamp. There is no application-key or
+development-key fallback. It uses Laravel AES-256-GCM with a purpose-derived
+HKDF key, validates the authenticated payload and canonical encryption wrapper,
+and never PHP-unserializes data.
+
+```php
+$binding = new CursorBinding(
+    $operationId,
+    $operationVersion,
+    $liveCredentialContext->authorityFingerprint(),
+    $validatedQueryWithoutCursor,
+    $fieldSelection,
+);
+$position = new CursorPosition($lastRowId, $typedOrderingKeys);
+$token = $codec->encode($binding, $position, ttlSeconds: 300);
+$nextPosition = $codec->decode($token, $binding);
+```
+
+Call `McpCredentialValidator::revalidate($context)` immediately before producing
+or consuming its fingerprint. Bind the complete validated query, including
+scope, fields, filters, ordering policy, status, explicit time window and page size. The cursor
+includes a fingerprint of the explicit field selection and schema revision.
+Changing authority, consent/policy versions, tenant/form, field bounds, query
+or operation/version invalidates it.
+
+Tokens are at most 4,096 bytes with a 1–900 second lifetime. The keyset position
+has a required positive row ID and at most three tagged scalar ordering keys;
+text keys are at most 256 characters. Respondent values are encrypted, not
+plaintext HMAC claims. Tampering, alternate encodings, unknown properties,
+wrong keys, future issue times and expiry are rejected.
+
+`JsonValue::canonical()` validates a bounded tree and sorts only object keys.
+It preserves object/list distinctions, list order, scalar types, null and
+missing fields, including `1` versus `1.0`. It is suitable for exact typed
+argument hashing, not coercive normalization of arbitrary model resources.
+
+## Validation and remaining work
+
+Run the focused DB-independent suite using PHP 8.3:
+
+```bash
+cd api
+php -d memory_limit=-1 vendor/bin/pest tests/Unit/Service/Mcp \
+  --compact --fail-on-warning --fail-on-risky --fail-on-deprecation
+```
+
+Tests exercise strict scalar/shape/schema parity, byte/depth/array bounds,
+unknown secrets, every executable input, read/draft/export/job outputs,
+query-oracle authority, actual historical repeaters, value-free errors and
+encrypted cursor tampering/expiry/binding. They do not inherit
+`Tests\TestCase`/`RefreshDatabase` or access a shared database.
+
+Remaining work includes contracts for other operations/variants, real
+application adapters and policies, approved OAuth/transport wiring, approval
+and durable-job execution, coordinated all-writer rollout, provider
+qualification, artifact redemption and required-client testing.
+The separately qualified [native response boundary](/development/submission-revisions)
+adds response CAS and browser migration, not MCP mutation registration or
+complete entitlement/storage qualification. OIDC remains unavailable;
+legacy import gaps, licensing and underlying plan/usage limits are unchanged.

@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/compare/adobe-sign",
+  "inputs": {
+    "content": "5ae78ef7f587",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/compare/adobe-sign.74d43ae1ec80.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 41932,
+    "sourceType": "digitalCreation",
+    "alt": "Formy מול Adobe Acrobat Sign. להתחיל מטופס או מ-PDF קיים, תיעוד החתימה ומתי להישאר עם Acrobat Sign. השוואה של Formy."
+  },
+  "figures": []
+}

@@ -1,0 +1,33 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/help/save-and-continue-later",
+    "cover": false,
+    "entry": {
+      "kicker": "מרכז העזרה",
+      "headline": "איך מאפשרים למשיבים לשמור ולהמשיך אחר כך",
+      "visual": {
+        "shot": "/img/product/feature-save-and-resume-settings-he.jpg",
+        "alt": "הלשונית \"שליחה ותגובות\" בהגדרות הטופס, ובה המתג \"שמירה והמשך אחר כך\" פועל",
+        "crop": [
+          28,
+          0,
+          1144,
+          660
+        ]
+      }
+    },
+    "names": []
+  },
+  "drawn": {
+    "kicker": "מרכז העזרה",
+    "headline": "איך מאפשרים למשיבים לשמור ולהמשיך אחר כך"
+  },
+  "lines": {
+    "headline": [
+      "איך מאפשרים",
+      "למשיבים לשמור",
+      "ולהמשיך אחר כך"
+    ]
+  }
+}

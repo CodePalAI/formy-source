@@ -1,0 +1,17 @@
+<?php
+
+it('rejects destroyMulti submission ids that do not belong to the target form', function () {
+    $user = $this->actingAsProUser();
+    $workspace = $this->createUserWorkspace($user);
+    $formA = $this->createForm($user, $workspace);
+    $formB = $this->createForm($user, $workspace);
+
+    $foreignSubmission = $formB->submissions()->create();
+
+    $this->postJson(route('open.forms.submissions.destroy-multi', $formA), [
+        'submissionIds' => [$foreignSubmission->id],
+        'expected_form_revision' => $formA->definition_revision,
+        'expected_submission_revisions' => [$foreignSubmission->id => $foreignSubmission->submission_revision],
+    ])->assertNotFound();
+    expect($foreignSubmission->fresh())->not->toBeNull();
+});

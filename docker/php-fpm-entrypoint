@@ -1,0 +1,504 @@
+#!/bin/bash
+
+main() {
+    local COMMAND_AS_STRING="$*"
+    local ROLE="api" # Default role
+
+    case "$COMMAND_AS_STRING" in
+        *"artisan queue:work"*)
+            ROLE="worker"
+            ;;
+        *"artisan schedule:work"*)
+            ROLE="scheduler"
+            ;;
+        *)
+            # Defaults to "api" for any other command (e.g., php-fpm)
+            ROLE="api"
+            ;;
+    esac
+
+    echo "Determined role: $ROLE for command: $COMMAND_AS_STRING"
+
+    apply_php_configuration "$ROLE"
+    prep_file_permissions 
+    prep_storage          
+    ensure_dependencies   
+    wait_for_db           
+
+    if [ "$ROLE" = "api" ]; then
+        echo "Running setup for API role..."
+        apply_db_migrations
+        initialize_email_system
+        optimize_application
+        echo "Starting server for API role with command: $@"
+        exec "$@"
+    elif [ "$ROLE" = "scheduler" ]; then
+        echo "Running setup for Scheduler role..."
+        require_no_pending_migrations
+        initialize_email_system
+        release_orphaned_schedule_mutexes
+        echo "Initializing scheduler status for first run (entrypoint)"
+        php ./artisan app:scheduler-status --mode=record
+        check_native_entitlement_state
+        echo "Starting scheduler with command: $@"
+        exec "$@"
+    elif [ "$ROLE" = "worker" ]; then
+        echo "Running setup for Worker role..."
+        require_no_pending_migrations
+        initialize_email_system
+        echo "Starting worker with command: $@"
+        exec "$@"
+    else
+        # This case should ideally not be reached if ROLE defaults to "api"
+        echo "Error: Unknown role '$ROLE' determined from command '$COMMAND_AS_STRING'. Exiting."
+        exit 1
+    fi
+}
+
+apply_php_configuration() {
+    echo "Applying PHP configuration from environment variables"
+    
+    # Create custom PHP config file
+    PHP_CUSTOM_CONFIG_FILE="/usr/local/etc/php/conf.d/99-custom.ini"
+    
+    # Apply memory limit if provided, otherwise default to 1G
+    if [ -n "$PHP_MEMORY_LIMIT" ]; then
+        echo "memory_limit = $PHP_MEMORY_LIMIT" >> $PHP_CUSTOM_CONFIG_FILE
+    else
+        echo "memory_limit = 1G" >> $PHP_CUSTOM_CONFIG_FILE
+    fi
+    
+    # Apply max execution time if provided, otherwise default to 300s
+    if [ -n "$PHP_MAX_EXECUTION_TIME" ]; then
+        echo "max_execution_time = $PHP_MAX_EXECUTION_TIME" >> $PHP_CUSTOM_CONFIG_FILE
+    else
+        echo "max_execution_time = 300" >> $PHP_CUSTOM_CONFIG_FILE
+    fi
+    
+    # Transport headroom; application form/field/asset limits remain authoritative.
+    if [ -n "$PHP_UPLOAD_MAX_FILESIZE" ]; then
+        echo "upload_max_filesize = $PHP_UPLOAD_MAX_FILESIZE" >> $PHP_CUSTOM_CONFIG_FILE
+    else
+        echo "upload_max_filesize = 128M" >> $PHP_CUSTOM_CONFIG_FILE
+    fi
+    
+    # Allow multipart framing above the largest configured 100 MB form upload.
+    if [ -n "$PHP_POST_MAX_SIZE" ]; then
+        echo "post_max_size = $PHP_POST_MAX_SIZE" >> $PHP_CUSTOM_CONFIG_FILE
+    else
+        echo "post_max_size = 128M" >> $PHP_CUSTOM_CONFIG_FILE
+    fi
+
+    # Formy: leave argument values out of exception traces. They carry
+    # respondent PII (names, ID numbers, phone numbers, signature images),
+    # emails and passwords, and Sentry copies every frame's arguments into the
+    # event, as does the stack trace in the stderr log. Sentry still gets each
+    # frame's file, line and function. Every role (php-fpm, queue workers, the
+    # scheduler and the php-cli processes it starts) reads this conf.d file,
+    # and the image ships no php.ini, so without this line PHP's built-in
+    # default (Off) would apply.
+    echo "zend.exception_ignore_args = On" >> $PHP_CUSTOM_CONFIG_FILE
+
+    # Formy: don't announce the PHP version in an X-Powered-By header.
+    echo "expose_php = Off" >> $PHP_CUSTOM_CONFIG_FILE
+
+    apply_opcache_configuration "$1"
+    apply_php_fpm_pool_configuration
+
+    # Log applied configuration
+    echo "Applied PHP configuration:"
+    cat $PHP_CUSTOM_CONFIG_FILE
+}
+
+# Formy: the php-fpm base image ships pm.max_children = 5, which caps the whole
+# API container at 5 concurrent PHP requests regardless of how much CPU or
+# memory the task has. Anything past that queues in the listen backlog and
+# shows up to users as latency.
+#
+# Sized against api_memory (2048MB in infra/terraform/variables.tf): a Laravel
+# request is well under 128MB in practice, so 10 workers leaves comfortable
+# headroom. Everything is env-tunable so the pool can be raised alongside
+# api_cpu/api_memory without rebuilding the image.
+apply_php_fpm_pool_configuration() {
+    # Loaded after zz-docker.conf, so these win for the [www] pool.
+    local POOL_FILE="/usr/local/etc/php-fpm.d/zzz-formy-pool.conf"
+
+    {
+        echo "[www]"
+        echo "pm = ${PHP_FPM_PM:-dynamic}"
+        echo "pm.max_children = ${PHP_FPM_MAX_CHILDREN:-10}"
+        echo "pm.start_servers = ${PHP_FPM_START_SERVERS:-3}"
+        echo "pm.min_spare_servers = ${PHP_FPM_MIN_SPARE_SERVERS:-2}"
+        echo "pm.max_spare_servers = ${PHP_FPM_MAX_SPARE_SERVERS:-6}"
+        # Recycle workers periodically so a slow leak in a long-lived worker
+        # can't accumulate across the life of the task.
+        echo "pm.max_requests = ${PHP_FPM_MAX_REQUESTS:-500}"
+        # Ends a request stuck past nginx's fastcgi_read_timeout (120s in
+        # docker/nginx.prod.conf). By then nginx has answered 504 and will
+        # read nothing more, but the worker would block on (say) a slow
+        # outside host for good: max_execution_time counts CPU time on Linux,
+        # and the health check has its own pool, so the load balancer would
+        # never replace a task whose every worker hangs. No route works on
+        # after nginx gives up; long work runs on the queue.
+        echo "request_terminate_timeout = ${PHP_FPM_REQUEST_TERMINATE_TIMEOUT:-150s}"
+    } > $POOL_FILE
+
+    echo "php-fpm pool: $(grep -E 'max_children|request_terminate_timeout' $POOL_FILE | paste -sd ' ' -)"
+
+    apply_php_fpm_health_pool_configuration
+}
+
+# Formy: the load balancer's health check (/api/healthcheck, every 10 s with a
+# 5 s timeout, infra/terraform/alb.tf) gets a small pool of its own on
+# 127.0.0.1:9001, which docker/nginx.prod.conf routes it to. A burst that fills
+# every [www] worker (an MCP client's nightly run did, briefly) then queues
+# ordinary requests but never the check, so a busy task is not mistaken for a
+# dead one. Static and tiny: the check is a database and Redis ping.
+apply_php_fpm_health_pool_configuration() {
+    local POOL_FILE="/usr/local/etc/php-fpm.d/zzz-formy-health-pool.conf"
+
+    {
+        echo "[health]"
+        echo "user = www-data"
+        echo "group = www-data"
+        echo "listen = 127.0.0.1:9001"
+        echo "pm = static"
+        echo "pm.max_children = ${PHP_FPM_HEALTH_CHILDREN:-2}"
+        echo "pm.max_requests = ${PHP_FPM_MAX_REQUESTS:-500}"
+        # A stuck check must not hold a worker past the load balancer's wait.
+        echo "request_terminate_timeout = 10s"
+        # Same environment and error output as [www] (docker.conf sets these there only).
+        echo "clear_env = no"
+        echo "catch_workers_output = yes"
+        echo "decorate_workers_output = no"
+    } > $POOL_FILE
+
+    echo "php-fpm health pool: $(grep max_children $POOL_FILE)"
+
+    apply_php_fpm_mcp_pool_configuration
+}
+
+# Formy: the MCP surface (/mcp, /mcp/*, and the OAuth metadata under
+# /.well-known) gets a pool of its own on 127.0.0.1:9002, which
+# docker/nginx.prod.conf routes it to. A burst of MCP calls once took every
+# [www] worker, and ordinary requests queued behind them. Capped at two
+# workers, a burst now waits in this pool's own backlog while [www] keeps its
+# ten workers for the site and forms.
+# process.priority (a nice value, 10 by default) also lets [www] win the CPU
+# while both MCP workers are busy; MCP calls slow down only when the site is
+# busy too. PHP_FPM_MCP_CHILDREN and PHP_FPM_MCP_PRIORITY tune it without a
+# rebuild. No access.log, like [health]: nginx's mcp_safe line is the only
+# record of an MCP request.
+apply_php_fpm_mcp_pool_configuration() {
+    local POOL_FILE="/usr/local/etc/php-fpm.d/zzz-formy-mcp-pool.conf"
+
+    {
+        echo "[mcp]"
+        echo "user = www-data"
+        echo "group = www-data"
+        echo "listen = 127.0.0.1:9002"
+        echo "pm = static"
+        echo "pm.max_children = ${PHP_FPM_MCP_CHILDREN:-2}"
+        echo "pm.max_requests = ${PHP_FPM_MAX_REQUESTS:-500}"
+        echo "process.priority = ${PHP_FPM_MCP_PRIORITY:-10}"
+        # Same bound as [www]: nginx gives up on an MCP call after 120 s too.
+        echo "request_terminate_timeout = ${PHP_FPM_REQUEST_TERMINATE_TIMEOUT:-150s}"
+        # Same environment and error output as [www] (docker.conf sets these there only).
+        echo "clear_env = no"
+        echo "catch_workers_output = yes"
+        echo "decorate_workers_output = no"
+    } > $POOL_FILE
+
+    echo "php-fpm mcp pool: $(grep -E 'max_children|process.priority' $POOL_FILE | paste -sd ' ' -)"
+}
+
+# Formy: without OPcache every request re-parses and re-compiles the whole
+# Laravel bootstrap plus every class it touches. The extension is now baked
+# into docker/Dockerfile.api; this tunes it.
+#
+# The stock defaults are too small for a Laravel app (128 MB / 10k files) and
+# would thrash, so both are raised. `validate_timestamps` is the important one:
+# turning it off skips the per-request stat() of every cached file, which is
+# only safe when the code cannot change under a running php-fpm. Production
+# ships immutable per-SHA images, so it holds there — but docker-compose.dev.yml
+# bind-mounts ./api over the app directory, so dev must keep revalidating or
+# code edits would never take effect.
+apply_opcache_configuration() {
+    local role="$1"
+    local validate_timestamps=1
+    local enable_cli=0
+    local revalidate_freq="${PHP_OPCACHE_REVALIDATE_FREQ:-2}"
+    local opcache_file_cache="${PHP_OPCACHE_CLI_FILE_CACHE_DIR:-/tmp/php-opcache}"
+
+    case "$APP_ENV" in
+        production|staging)
+            validate_timestamps=0
+            ;;
+    esac
+
+    # Explicit escape hatch, e.g. to debug a deploy in production.
+    if [ -n "$PHP_OPCACHE_VALIDATE_TIMESTAMPS" ]; then
+        validate_timestamps="$PHP_OPCACHE_VALIDATE_TIMESTAMPS"
+    fi
+
+    # Formy: the scheduler's whole job is starting short `php artisan`
+    # processes (schedule:run plus every due command, about 16 a minute).
+    # Without a CLI cache each one compiles ~1,950 files from scratch, which
+    # kept the scheduler busy for most of every minute. A file-only cache
+    # (no shared memory segment per process) lets the next process load the
+    # compiled scripts instead. It revalidates every file against its mtime on
+    # each load, so it can never serve stale code. PHP_OPCACHE_CLI_FILE_CACHE=0
+    # turns it off.
+    if [ "$role" = "scheduler" ] && [ "${PHP_OPCACHE_CLI_FILE_CACHE:-1}" = "1" ]; then
+        enable_cli=1
+        validate_timestamps=1
+        revalidate_freq=0
+        mkdir -p "$opcache_file_cache"
+    fi
+
+    {
+        echo "opcache.enable = ${PHP_OPCACHE_ENABLE:-1}"
+        # Artisan runs during this entrypoint (optimize:clear / optimize) and
+        # rewrites bootstrap/cache. Keep CLI uncached so it never serves or
+        # writes stale compiled state. The scheduler role is the exception
+        # (see above): it never optimizes, and its cache revalidates.
+        echo "opcache.enable_cli = ${enable_cli}"
+        if [ "$enable_cli" = "1" ]; then
+            echo "opcache.file_cache = ${opcache_file_cache}"
+            echo "opcache.file_cache_only = 1"
+        fi
+        echo "opcache.memory_consumption = ${PHP_OPCACHE_MEMORY_CONSUMPTION:-256}"
+        echo "opcache.interned_strings_buffer = ${PHP_OPCACHE_INTERNED_STRINGS_BUFFER:-16}"
+        echo "opcache.max_accelerated_files = ${PHP_OPCACHE_MAX_ACCELERATED_FILES:-30000}"
+        echo "opcache.validate_timestamps = ${validate_timestamps}"
+        echo "opcache.revalidate_freq = ${revalidate_freq}"
+        echo "opcache.save_comments = 1"
+        echo "opcache.fast_shutdown = 1"
+        # Laravel resolves a lot of paths per request; the default 4k buckets
+        # overflow on a vendor tree this size.
+        echo "realpath_cache_size = ${PHP_REALPATH_CACHE_SIZE:-4096K}"
+        echo "realpath_cache_ttl = ${PHP_REALPATH_CACHE_TTL:-600}"
+    } >> $PHP_CUSTOM_CONFIG_FILE
+
+    echo "OPcache: enabled (validate_timestamps=${validate_timestamps}, cli=${enable_cli}, APP_ENV=${APP_ENV:-unset})"
+}
+
+prep_file_permissions() {
+    chmod a+x ./artisan
+}
+
+# Formy: in dev (docker-compose.dev.yml) the host's ./api is bind-mounted
+# over /usr/share/nginx/html, which masks the vendor/ baked into the
+# image. When composer.json/composer.lock change on the host (e.g. the
+# Paddle billing cutover) the running container ends up with stale or
+# missing PHP dependencies and every API request 500s with
+# "Class not found". To make that recovery automatic, run
+# `composer install` whenever vendor/autoload.php is missing or older
+# than composer.lock. In production there is no bind mount, the image
+# already ships a fresh vendor/, and composer.lock is older than the
+# autoload file baked at build time — so this is a near-instant no-op.
+ensure_dependencies() {
+    local autoload_file="vendor/autoload.php"
+    local lock_file="composer.lock"
+
+    if [ ! -f "$lock_file" ]; then
+        echo "ensure_dependencies: no composer.lock found, skipping"
+        return 0
+    fi
+
+    if [ -f "$autoload_file" ] && [ "$autoload_file" -nt "$lock_file" ]; then
+        return 0
+    fi
+
+    if ! command -v composer >/dev/null 2>&1; then
+        echo "ensure_dependencies: composer not installed in image; skipping"
+        return 0
+    fi
+
+    echo "ensure_dependencies: vendor/ missing or stale relative to composer.lock — running composer install"
+    COMPOSER_ALLOW_SUPERUSER=1 composer install \
+        --no-interaction \
+        --no-progress \
+        --optimize-autoloader \
+        --ignore-platform-req=ext-bcmath \
+        --ignore-platform-req=ext-gd \
+        || {
+            echo "ensure_dependencies: composer install failed"
+            return 1
+        }
+}
+
+prep_storage() {
+    local app_storage_path="/usr/share/nginx/html/storage"
+    local mcp_private_path="$app_storage_path/mcp-private"
+
+    # Create Laravel-specific directories directly in the mounted volume
+    mkdir -p "$app_storage_path/app/public"
+    mkdir -p "$app_storage_path/framework/cache/data"
+    mkdir -p "$app_storage_path/framework/sessions"
+    mkdir -p "$app_storage_path/framework/views"
+    mkdir -p "$app_storage_path/logs"
+    mkdir -p "$mcp_private_path"
+
+    # Keep the shared encrypted MCP filesystem private while retaining the
+    # existing writable Laravel storage permissions everywhere else.
+    chown www-data:www-data "$app_storage_path"
+    chmod 775 "$app_storage_path"
+    find "$app_storage_path" -mindepth 1 -maxdepth 1 ! -name mcp-private \
+        -exec chown -R www-data:www-data {} +
+    find "$app_storage_path" -mindepth 1 -maxdepth 1 ! -name mcp-private \
+        -exec chmod -R 775 {} +
+    # An EFS access point maps every NFS operation to www-data. That mapping
+    # can reject chown even when the visible ownership is already correct, so
+    # accept only that exact case; a genuinely foreign owner still fails boot
+    # (exit, not return: main does not check prep_storage's status).
+    if ! chown -R www-data:www-data "$mcp_private_path"; then
+        if find "$mcp_private_path" ! -user www-data -print -quit | grep -q .; then
+            echo "MCP private storage ownership could not be secured."
+            exit 1
+        fi
+    fi
+    find "$mcp_private_path" -type d -exec chmod 700 {} +
+    find "$mcp_private_path" -type f -exec chmod 600 {} +
+
+    touch /var/log/opnform.log
+    chown www-data /var/log/opnform.log
+
+    # Run Laravel's storage link command (ensure script is run from app root or adjust path to artisan)
+    echo "Creating public storage symlink"
+    php ./artisan storage:link
+}
+
+wait_for_db() {
+    echo "Waiting for DB to be ready"
+    until php ./artisan migrate:status 2>&1 | grep -q -E "(Migration table not found|Migration name)"; do
+        sleep 1
+    done
+}
+
+apply_db_migrations() {
+    echo "Running DB Migrations"
+    # --isolated takes an atomic cache lock (CACHE_STORE=redis in production)
+    # so that when more than one api task boots at once — api_desired_count is
+    # 2 in infra/terraform — exactly one of them runs the migrations. The
+    # others log "Another migration process is already running", exit 0, and
+    # continue booting instead of racing the same migration batch.
+    if ! php ./artisan migrate --force --isolated; then
+        echo "FATAL: database migrations failed. Refusing to serve traffic against a schema this build does not match." >&2
+        exit 1
+    fi
+
+    require_no_pending_migrations
+}
+
+# Serving traffic against a schema that is missing this build's migrations is
+# never acceptable, and a zero exit from the command above does not rule it out:
+#
+#   * `--isolated` returns SUCCESS when *another* task holds the lock, so this
+#     task reaches here having migrated nothing and with the real migration
+#     still in flight.
+#
+# The invariant worth enforcing is therefore not "the command succeeded" but
+# "there is nothing left to apply", which covers both cases: a task that skipped
+# waits for whoever holds the lock to finish, and any migration that failed
+# outright stays pending and takes the container down with it.
+#
+# Taking the container down is the point. An api task that cannot start keeps
+# ECS from stabilising, which fails the deploy and leaves the previous task set
+# serving — instead of the silent alternative, which this replaces: on
+# 2026-08-17 a seed migration failed on Postgres, every migration ordered after
+# it was skipped, and the containers booted and served anyway. Uploading a
+# document 500'd for three days, and the only symptom was in Sentry.
+require_no_pending_migrations() {
+    # A plain attempt counter rather than $SECONDS. Under supervisord this
+    # script's $SECONDS did not behave, so the bound evaluated false on the
+    # first pass and the "wait" returned instantly — the gate failed the boot
+    # without ever waiting. wait_for_db above loops the same portable way.
+    local attempt=0
+    local max_attempts=150 # 150 * 2s = 300s
+    local status
+    local pending
+
+    # Progress goes to stderr deliberately: in the api-web image this script
+    # runs as a supervisord program, and only stderr reaches the container log.
+    # On stdout these messages are invisible exactly when they are needed.
+    while [ "$attempt" -lt "$max_attempts" ]; do
+        # Check the command before counting. `grep -c` prints "0" for empty
+        # input, so piping a failed `migrate:status` straight into it reports
+        # "0 pending" and waves the container through — the precise failure
+        # this function exists to prevent.
+        if status="$(php ./artisan migrate:status 2>/dev/null)"; then
+            pending="$(printf '%s\n' "$status" | grep -cE 'Pending[[:space:]]*$')" || true
+
+            if [ "$pending" -eq 0 ]; then
+                echo "Schema is up to date" >&2
+                return 0
+            fi
+
+            echo "Waiting for migrations to finish ($pending pending)" >&2
+        else
+            echo "Waiting for migration status to become readable" >&2
+        fi
+
+        attempt=$((attempt + 1))
+        sleep 2
+    done
+
+    echo "FATAL: migrations still pending after 300s. Refusing to serve traffic against an out-of-date schema." >&2
+    php ./artisan migrate:status 2>&1 | grep -E 'Pending[[:space:]]*$' >&2 || true
+    exit 1
+}
+
+initialize_email_system() {
+    case "${FORMY_EMAIL_BOOTSTRAP_ENABLED:-false}" in
+        true|1)
+            if ! php ./artisan email:bootstrap --activate --no-interaction; then
+                echo "FATAL: email initialization failed. Refusing an incomplete rollout." >&2
+                exit 1
+            fi
+            ;;
+        false|0|"")
+            echo "Automatic email initialization is disabled."
+            ;;
+        *)
+            echo "FATAL: FORMY_EMAIL_BOOTSTRAP_ENABLED must be true or false." >&2
+            exit 1
+            ;;
+    esac
+}
+
+optimize_application() {
+    echo "Clearing application cache"
+    php ./artisan optimize:clear
+
+    echo "Optimizing application"
+    php ./artisan optimize
+}
+
+# A withoutOverlapping() mutex is held in the cache store for 24 hours and is
+# only released when its run finishes. A run that dies with its task (OOM, Spot
+# reclaim, deploy) leaves the mutex behind, and that command is silently skipped
+# until the expiry or the next API boot's optimize:clear — on 2026-09-23 the
+# every-minute MCP maintenance and email engine commands stalled this way. The
+# scheduler is a singleton that is replaced only after the old task has stopped,
+# so every mutex present at boot is orphaned. Not fatal: a scheduler that starts
+# with stale mutexes is still better than no scheduler.
+# Once per deploy, where the output reaches the container log: a scheduled
+# command's output goes to /dev/null, so CloudWatch only ever sees this run.
+# A stale state logs NativeEntitlementConfigStale, which the alarm in
+# infra/terraform/alarms.tf counts, unless a re-seal holds the entitlement
+# write freeze (then the stale state is that re-seal in progress). Not fatal:
+# the scheduler is needed either way, and re-sealing is an operator-run job.
+check_native_entitlement_state() {
+    echo "Checking native entitlement state"
+    php ./artisan native-entitlements:check \
+        || echo "Warning: native entitlement state is stale; see docs/development/mcp-durable-operations.mdx." >&2
+}
+
+release_orphaned_schedule_mutexes() {
+    echo "Releasing orphaned schedule mutexes"
+    php ./artisan schedule:clear-cache \
+        || echo "Warning: could not release schedule mutexes; guarded commands may be skipped until they expire." >&2
+}
+
+main "$@"

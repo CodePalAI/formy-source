@@ -1,0 +1,27 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/features/hebrew-rtl-forms",
+    "cover": false,
+    "entry": {
+      "kicker": "עברית ו-RTL",
+      "headline": "בדיקת טופס בעברית ו-RTL, מהעורך עד התשובה",
+      "visual": {
+        "phone": "/templates/client-inquiry-service-request-form-template"
+      }
+    },
+    "names": [
+      "טופס פניית לקוח ובקשת שירות"
+    ]
+  },
+  "drawn": {
+    "kicker": "עברית ו-RTL",
+    "headline": "בדיקת טופס בעברית ו-RTL, מהעורך עד התשובה"
+  },
+  "lines": {
+    "headline": [
+      "בדיקת טופס בעברית",
+      "ו-RTL, מהעורך עד התשובה"
+    ]
+  }
+}

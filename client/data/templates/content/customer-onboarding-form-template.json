@@ -1,0 +1,287 @@
+{
+  "schema": 1,
+  "origin": "formy",
+  "replaced": "formy_db",
+  "revamped_at": "2026-11-21",
+  "template": {
+    "slug": "customer-onboarding-form-template",
+    "name": "תבנית לטופס קליטת לקוח חדש",
+    "h1": "תבנית לטופס קליטת לקוח חדש",
+    "seo_title": "טופס קליטת לקוח חדש: פרטים לחשבונית ותנאי התקשרות",
+    "seo_description": "טופס קליטת לקוח חדש בעברית: פרטי קשר, סוג העסק ומספר עוסק לחשבונית, איש קשר לתשלומים, השירות המבוקש ואישור תנאי ההתקשרות.",
+    "short_description": "קליטת לקוח חדש בטופס אחד: פרטי קשר, סוג העסק ומספר עוסק לחשבונית, איש קשר לתשלומים, השירות המבוקש ואישור תנאי ההתקשרות.",
+    "description": "<h2 id=\"customer-onboarding-overview\">טופס קליטת לקוח: מה צריך כדי לפתוח תיק ולהוציא חשבונית</h2><p>התבנית מיועדת לנותן שירות, למשרד או לסוכנות שמתחילים לעבוד עם לקוח חדש ורוצים לקבל ממנו, בפעם אחת, את מה שצריך כדי לפתוח לו תיק: פרטי קשר, פרטי העסק לחשבונית, מי מטפל בתשלומים, מה הוא צריך, ואישור על תנאי ההתקשרות. שולחים ללקוח קישור, והתשובות מגיעות לטבלת התגובות עם התראה במייל.</p><h2 id=\"customer-onboarding-fields\">למה כל שדה</h2><ul><li><strong>שם, אימייל וטלפון:</strong> איש הקשר לעבודה עצמה.</li><li><strong>סוג העסק ומספר עוסק או ח.פ.:</strong> פרטים שמערכת הנהלת החשבונות שלכם עשויה לבקש כשפותחים בה לקוח. כשהם בטופס, לא צריך לבקש אותם שוב לפני החשבונית הראשונה.</li><li><strong>כתובת לחשבוניות ואיש קשר לתשלומים:</strong> לא תמיד מי שמזמין את העבודה הוא מי שמשלם. כך החשבונית מגיעה ישר למי שמטפל בה.</li><li><strong>תחום העיסוק, השירות המבוקש ואיך שמעו עליכם:</strong> כדי להתאים את ההצעה, ולדעת מאיפה מגיעים הלקוחות.</li><li><strong>מסמכים:</strong> צירוף קבצים בידי הלקוח דורש מסלול לייט ומעלה.</li><li><strong>תנאי ההתקשרות:</strong> מדביקים בבלוק הטקסט את התנאים שלכם, והלקוח מסמן שקרא ואישר. אם אתם רוצים גם חתימה, מוסיפים שדה חתימה בעורך. כל טופס חתום נספר ממכסת המסמכים החתומים: 5 בחודש קלנדרי במסלול החינמי, ובמסלולים בתשלום 25 בלייט ו-150 בבייסיק לתקופת חיוב חודשית, פי 12 לתקופה שנתית.</li></ul><h2 id=\"customer-onboarding-example\">דוגמה: משרד הנהלת חשבונות פותח תיק לעוסק מורשה</h2><p>משרד הנהלת חשבונות מקבל לקוח חדש, מעצב גרפי שהוא עוסק מורשה. המשרד שולח לו את הטופס, והוא מסמן \"עוסק מורשה\", כותב את מספר העוסק, נותן כתובת מייל לחשבוניות ומסמן שאשתו מטפלת בתשלומים, עם המייל שלה. בבלוק התנאים כתב המשרד מראש את שכר הטרחה ואת תנאי התשלום, שוטף+30. הלקוח מסמן שקרא ואישר, והמשרד פותח לו תיק ושולח את החשבונית הראשונה לכתובת שקיבל.</p><h2 id=\"customer-onboarding-limits\">מה הטופס לא עושה</h2><p>Formy שומרת את התשובות ושולחת התראה במייל, אבל לא פותחת את הלקוח בתוכנת הנהלת החשבונות או במערכת ניהול הלקוחות בעצמה. כדי שהפרטים יגיעו לשם, מחברים את הטופס ל-<a href=\"/features/google-sheets-integration\">Google Sheets</a> או שולחים כל תגובה ב-<a href=\"/features/webhooks\">Webhook</a> למערכת שלכם. לעדכון פרטים של לקוח קיים יש <a href=\"/templates/customer-information-update-form-template\">טופס עדכון פרטי לקוח</a>.</p>",
+    "questions": [
+      {
+        "question": "למה הטופס שואל על סוג העסק ומספר העוסק?",
+        "answer": "כי מערכת הנהלת החשבונות שלכם עשויה לבקש אותם כשפותחים בה לקוח. כשהם מגיעים בטופס הקליטה, לא צריך לבקש אותם שוב לפני החשבונית הראשונה."
+      },
+      {
+        "question": "Formy פותחת את הלקוח בתוכנת הנהלת החשבונות?",
+        "answer": "לא בעצמה. התשובות נשמרות בטבלת התגובות עם התראה במייל, ומשם אפשר לחבר את הטופס ל-Google Sheets או לשלוח כל תגובה ב-Webhook למערכת שלכם."
+      },
+      {
+        "question": "איך הלקוח מאשר את תנאי ההתקשרות?",
+        "answer": "מדביקים את התנאים שלכם בבלוק הטקסט שבסוף הטופס, והלקוח מסמן שקרא ואישר. אם צריך גם חתימה, מוסיפים שדה חתימה בעורך, וכל טופס חתום נספר ממכסת המסמכים החתומים של המסלול: 5 בחודש קלנדרי במסלול החינמי."
+      },
+      {
+        "question": "אפשר לבקש מהלקוח מסמכים?",
+        "answer": "כן, ממסלול לייט ומעלה. במסלול החינמי אפשר למחוק את שדה הקבצים ולבקש מהלקוח קישור למסמכים במקום."
+      }
+    ],
+    "types": [
+      "customer_information_forms",
+      "registration_forms",
+      "contact_forms"
+    ],
+    "industries": [
+      "customer_service_forms"
+    ],
+    "related_templates": [
+      "customer-information-update-form-template",
+      "customer-support-request-form-template",
+      "customer-feedback-and-survey-form-template",
+      "product-inquiry-and-quote-request-form-template"
+    ],
+    "structure": {
+      "color": "#0ea5e9",
+      "language": "he",
+      "layout_rtl": true,
+      "properties": [
+        {
+          "id": "a1f0c9d2-1111-4a01-9c01-onboard0title",
+          "type": "nf-text",
+          "align": "right",
+          "name": "פתיח הטופס",
+          "content": "<h1>טופס קליטת לקוח חדש</h1><p>נשמח להכיר אתכם. מלאו את הפרטים כדי שנוכל לקלוט אתכם בצורה מסודרת ולהתחיל לעבוד יחד. כל המידע נשמר אצלנו וישמש רק לצורך מתן השירות.</p>"
+        },
+        {
+          "id": "a1f0c9d2-2222-4a01-9c01-onboardname0",
+          "type": "text",
+          "hidden": false,
+          "required": true,
+          "name": "שם מלא",
+          "placeholder": "למשל: דנה כהן"
+        },
+        {
+          "id": "a1f0c9d2-3333-4a01-9c01-onboardcomp0",
+          "type": "text",
+          "hidden": false,
+          "required": false,
+          "name": "שם העסק או הארגון",
+          "placeholder": "למשל: סטודיו דנה עיצוב"
+        },
+        {
+          "id": "customer-onboarding-business-type",
+          "type": "select",
+          "hidden": false,
+          "required": false,
+          "name": "סוג העסק",
+          "help": "מערכת הנהלת החשבונות שלכם עשויה לבקש את סוג העסק כשפותחים בה לקוח.",
+          "select": {
+            "options": [
+              {
+                "id": "exempt",
+                "name": "עוסק פטור"
+              },
+              {
+                "id": "licensed",
+                "name": "עוסק מורשה"
+              },
+              {
+                "id": "company",
+                "name": "חברה בע\"מ"
+              },
+              {
+                "id": "nonprofit",
+                "name": "עמותה"
+              },
+              {
+                "id": "private",
+                "name": "לקוח פרטי"
+              }
+            ]
+          }
+        },
+        {
+          "id": "customer-onboarding-business-id",
+          "type": "text",
+          "hidden": false,
+          "required": false,
+          "name": "מספר עוסק או ח.פ.",
+          "help": "אם מערכת הנהלת החשבונות שלכם מבקשת אותו.",
+          "placeholder": "9 ספרות"
+        },
+        {
+          "id": "customer-onboarding-billing-address",
+          "type": "text",
+          "hidden": false,
+          "required": false,
+          "name": "כתובת למשלוח חשבוניות",
+          "placeholder": "כתובת מייל או כתובת דואר"
+        },
+        {
+          "id": "customer-onboarding-billing-contact",
+          "type": "text",
+          "hidden": false,
+          "required": false,
+          "name": "איש קשר לתשלומים",
+          "help": "מי מקבל את החשבוניות ומטפל בתשלום, אם זה לא אתם."
+        },
+        {
+          "id": "customer-onboarding-billing-email",
+          "type": "email",
+          "hidden": false,
+          "required": false,
+          "name": "אימייל לתשלומים"
+        },
+        {
+          "id": "a1f0c9d2-4444-4a01-9c01-onboardmail0",
+          "type": "email",
+          "hidden": false,
+          "required": true,
+          "name": "כתובת אימייל",
+          "placeholder": "name@example.com"
+        },
+        {
+          "id": "a1f0c9d2-5555-4a01-9c01-onboardphon0",
+          "type": "phone_number",
+          "hidden": false,
+          "required": true,
+          "name": "מספר טלפון",
+          "placeholder": "050-123-4567"
+        },
+        {
+          "id": "a1f0c9d2-6666-4a01-9c01-onboardfld0",
+          "type": "text",
+          "hidden": false,
+          "required": false,
+          "name": "תחום העיסוק",
+          "placeholder": "למשל: שיווק, נדל\"ן, ייעוץ, מסחר"
+        },
+        {
+          "id": "a1f0c9d2-7777-4a01-9c01-onboardsrv0",
+          "type": "select",
+          "hidden": false,
+          "select": {
+            "options": [
+              {
+                "id": "consulting",
+                "name": "ייעוץ"
+              },
+              {
+                "id": "service",
+                "name": "שירות מתמשך"
+              },
+              {
+                "id": "product",
+                "name": "רכישת מוצר"
+              },
+              {
+                "id": "other",
+                "name": "אחר"
+              }
+            ]
+          },
+          "required": false,
+          "without_dropdown": false,
+          "name": "השירות או המוצר המבוקש"
+        },
+        {
+          "id": "a1f0c9d2-8888-4a01-9c01-onboardsrc0",
+          "type": "select",
+          "hidden": false,
+          "select": {
+            "options": [
+              {
+                "id": "search",
+                "name": "חיפוש בגוגל"
+              },
+              {
+                "id": "social",
+                "name": "רשתות חברתיות"
+              },
+              {
+                "id": "referral",
+                "name": "המלצה מחבר או קולגה"
+              },
+              {
+                "id": "other",
+                "name": "אחר"
+              }
+            ]
+          },
+          "required": false,
+          "without_dropdown": false,
+          "name": "איך שמעתם עלינו?"
+        },
+        {
+          "id": "a1f0c9d2-9999-4a01-9c01-onboardcon0",
+          "type": "select",
+          "hidden": false,
+          "select": {
+            "options": [
+              {
+                "id": "phone",
+                "name": "טלפון"
+              },
+              {
+                "id": "email",
+                "name": "אימייל"
+              },
+              {
+                "id": "whatsapp",
+                "name": "וואטסאפ"
+              }
+            ]
+          },
+          "required": false,
+          "without_dropdown": false,
+          "name": "דרך התקשרות מועדפת"
+        },
+        {
+          "id": "a1f0c9d2-aaaa-4a01-9c01-onboardnote0",
+          "type": "text",
+          "hidden": false,
+          "required": false,
+          "multi_lines": true,
+          "max_char_limit": "2000",
+          "name": "פרטים נוספים",
+          "placeholder": "ספרו לנו בקצרה על הצורך שלכם או על כל דבר שחשוב שנדע"
+        },
+        {
+          "id": "a1f0c9d2-bbbb-4a01-9c01-onboardfile0",
+          "type": "files",
+          "hidden": false,
+          "required": false,
+          "name": "מסמכים רלוונטיים",
+          "help": "אפשר לצרף כאן מסמכים, קבצים או דוגמאות שיעזרו לנו להבין טוב יותר את הצורך שלכם."
+        },
+        {
+          "id": "customer-onboarding-terms-text",
+          "type": "nf-text",
+          "align": "right",
+          "name": "תנאי ההתקשרות",
+          "content": "<p><strong>תנאי ההתקשרות:</strong> [הדביקו כאן את תנאי ההתקשרות שלכם, או קישור אליהם]</p>"
+        },
+        {
+          "id": "customer-onboarding-terms-confirm",
+          "type": "checkbox",
+          "hidden": false,
+          "required": true,
+          "name": "קראתי ואני מאשר/ת את תנאי ההתקשרות"
+        }
+      ],
+      "re_fillable": false,
+      "use_captcha": false,
+      "redirect_url": null,
+      "uppercase_labels": false,
+      "title": "טופס קליטת לקוח חדש",
+      "description": "<p>מלאו את הפרטים הבאים כדי שנוכל לקלוט אתכם בצורה מהירה ומסודרת ולהתחיל לעבוד. ככל שהמידע יהיה מלא יותר, כך נוכל להתאים לכם מענה טוב יותר.</p>",
+      "submit_button_text": "שליחת הפרטים",
+      "re_fill_button_text": "מילוי טופס נוסף",
+      "submitted_text": "<p>תודה, קיבלנו את הפרטים שלכם. ניצור איתכם קשר בהקדם כדי להתחיל.</p>"
+    }
+  },
+  "local_order": 86
+}

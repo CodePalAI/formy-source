@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "slug": "disc-survey-form-template",
+  "intro": "שאלון DISC הוא שאלון קצר שבו אנשים מתארים את עצמם, והתשובות מסוכמות לארבעה סגנונות עבודה: דומיננטיות, השפעה, יציבות ודייקנות. בתבנית של Formy המשתתפים בוחרים ב-18 צמדי משפטים, רואים מיד את הניקוד שלהם בכל סגנון ומחליטים אם לשתף אותו בסדנה. זה כלי לשיחה בצוות. הוא לא עבר תיקוף ולא נועד לגיוס.",
+  "sources": [
+    {
+      "title": "חוק הגנת הפרטיות, התשמ״א-1981, סעיפים 3, 11, 13 ו-14: הגדרת מידע בעל רגישות מיוחדת, ההודעה למי שמתבקש למסור מידע, זכות העיון ותיקון מידע (נוסח עדכני ליום 11.10.2026)",
+      "url": "https://www.nevo.co.il/law_html/law00/71631.htm",
+      "publisher": "נבו",
+      "accessed": "2026-11-06"
+    },
+    {
+      "title": "חוק הגנת הפרטיות (תיקון מס׳ 13), התשפ״ד-2024, ספר החוקים 3287: סעיף 2, ההגדרה החדשה של מידע בעל רגישות מיוחדת בסעיף 3, וסעיף 8, ההודעה בסעיף 11",
+      "url": "https://fs.knesset.gov.il/25/law/25_lsr_4810658.pdf",
+      "publisher": "הכנסת",
+      "accessed": "2026-11-06"
+    },
+    {
+      "title": "מדריך מקצועי: תיקון מס׳ 13 לחוק הגנת הפרטיות",
+      "url": "https://www.gov.il/he/pages/guide_tikon13_professional",
+      "publisher": "הרשות להגנת הפרטיות",
+      "accessed": "2026-11-06"
+    },
+    {
+      "title": "חוק הפסיכולוגים, התשל״ז-1977, סעיף 1: הגדרת עיסוק בפסיכולוגיה (ספר החוקים התשל״ז, עמ׳ 158)",
+      "url": "https://fs.knesset.gov.il/8/law/8_lsr_211851.pdf",
+      "publisher": "הכנסת",
+      "accessed": "2026-11-06"
+    },
+    {
+      "title": "William Moulton Marston, Emotions of Normal People (1928)",
+      "url": "https://archive.org/details/emotionsofnormal032195mbp",
+      "publisher": "Internet Archive",
+      "accessed": "2026-10-14"
+    },
+    {
+      "title": "DISC assessment: history and research",
+      "url": "https://en.wikipedia.org/wiki/DISC_assessment",
+      "publisher": "Wikipedia",
+      "accessed": "2026-10-14"
+    },
+    {
+      "title": "MBTI Guide to Permissions and Trademarks",
+      "url": "https://www.myersbriggs.org/using-type-as-a-professional/mbti-permission-trademarks/",
+      "publisher": "Myers & Briggs Foundation",
+      "accessed": "2026-10-14"
+    }
+  ],
+  "keywords": [
+    "שאלון DISC",
+    "שאלון DISC בעברית",
+    "מודל DISC",
+    "מודל דיסק",
+    "שאלון סגנונות תקשורת",
+    "שאלון לסדנת צוות"
+  ],
+  "last_reviewed": "2026-11-06"
+}

@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "path": "/solutions/lead-generation-forms",
+  "inputs": {
+    "content": "5e57445eae6d",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/solutions/lead-generation-forms.fdd86d846d6c.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 64614,
+    "sourceType": "composite",
+    "alt": "איסוף לידים והכנה לשיחת המשך. פתרון של Formy, עם צילום מסך של התבנית \"טופס לידים למכירות\" בטלפון.",
+    "previous": [
+      {
+        "src": "/img/og/solutions/lead-generation-forms.4d0d66697200.jpg",
+        "bytes": 80862,
+        "until": "2027-05-27"
+      },
+      {
+        "src": "/img/og/solutions/lead-generation-forms.980137275347.jpg",
+        "bytes": 81442,
+        "until": "2027-05-11"
+      },
+      {
+        "src": "/img/og/solutions/lead-generation-forms.1297e38bb1d4.jpg",
+        "bytes": 83467,
+        "until": "2027-05-11"
+      }
+    ]
+  },
+  "figures": []
+}

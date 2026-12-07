@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "path": "/templates/contract-addendum-form-template",
+  "inputs": {
+    "content": "70b57c4f52f8",
+    "page": "b0434f909ed3",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/templates/contract-addendum-form-template.a3c246be099b.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 81573,
+    "sourceType": "composite",
+    "alt": "נספח או תוספת להסכם. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון."
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "נספח להסכם, עם טקסט פתיחה ואחריו השדות תאריך ההסכם המקורי, מספר הנספח, שם מלא או שם החברה ועוד",
+      "caption": "כך נראה בטלפון העמוד הראשון של הטופס \"נספח להסכם\", עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/contract-addendum-form-template-phone-390.0487931beabc.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 22678
+        },
+        {
+          "src": "/img/figures/templates/contract-addendum-form-template-phone-390.1c060eb36afe.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 38648
+        },
+        {
+          "src": "/img/figures/templates/contract-addendum-form-template-phone-780.135808659f6d.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 36063
+        },
+        {
+          "src": "/img/figures/templates/contract-addendum-form-template-phone-780.27c1cd740952.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 80874
+        }
+      ]
+    }
+  ]
+}
