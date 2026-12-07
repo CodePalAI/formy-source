@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "path": "/solutions/digital-forms",
+  "inputs": {
+    "content": "993160256afb",
+    "renderer": "f1e1d5e72ee9",
+    "fan": "d5c8a019b68c",
+    "hero": "b3d1376bab38"
+  },
+  "card": {
+    "src": "/img/og/solutions/digital-forms.ae8e4d4de7a5.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 88502,
+    "sourceType": "composite",
+    "alt": "טופס דיגיטלי עם חתימה דיגיטלית. פתרון של Formy, עם שלוש תבניות בטלפון: \"טופס יומן עבודה\", \"חוזה שכירות\" ו\"אישור איסוף ילד\".",
+    "previous": [
+      {
+        "src": "/img/og/solutions/digital-forms.7b8ebd424cfa.jpg",
+        "bytes": 85952,
+        "until": "2027-05-27"
+      },
+      {
+        "src": "/img/og/solutions/digital-forms.25fa888f34db.jpg",
+        "bytes": 86724,
+        "until": "2027-05-11"
+      },
+      {
+        "src": "/img/og/solutions/digital-forms.35c018bdc2af.jpg",
+        "bytes": 89599,
+        "until": "2027-05-11"
+      }
+    ]
+  },
+  "figures": [
+    {
+      "id": "hero",
+      "alt": "שלוש תבניות של Formy בטלפון: \"טופס יומן עבודה\", \"חוזה שכירות\" ו\"אישור איסוף ילד\"",
+      "caption": "כך נראות בטלפון התבניות האלה, עוד לפני שתשנו בהן משהו.",
+      "width": 1200,
+      "height": 900,
+      "sourceType": "composite",
+      "files": [
+        {
+          "src": "/img/figures/solutions/digital-forms-hero-800.c09e5486c275.avif",
+          "type": "image/avif",
+          "width": 800,
+          "height": 600,
+          "bytes": 27216
+        },
+        {
+          "src": "/img/figures/solutions/digital-forms-hero-800.668a3a0ee42a.webp",
+          "type": "image/webp",
+          "width": 800,
+          "height": 600,
+          "bytes": 39270
+        },
+        {
+          "src": "/img/figures/solutions/digital-forms-hero-1200.92efe52ca5b4.avif",
+          "type": "image/avif",
+          "width": 1200,
+          "height": 900,
+          "bytes": 45660
+        },
+        {
+          "src": "/img/figures/solutions/digital-forms-hero-1200.d3b877b833e7.webp",
+          "type": "image/webp",
+          "width": 1200,
+          "height": 900,
+          "bytes": 65776
+        }
+      ]
+    }
+  ]
+}

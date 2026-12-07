@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "path": "/help/choose-client-from-list",
+  "inputs": {
+    "content": null,
+    "page": null
+  },
+  "figures": [],
+  "pending": {
+    "reason": "new help article, not deployed yet; render its card once it is live"
+  }
+}

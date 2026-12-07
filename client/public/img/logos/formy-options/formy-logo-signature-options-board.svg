@@ -1,0 +1,29 @@
+<svg width="980" height="1120" viewBox="0 0 980 1120" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="980" height="1120" fill="#F8FAFC"/>
+  <text x="40" y="58" fill="#0F172A" font-family="'Manrope', 'Avenir Next', 'Segoe UI', sans-serif" font-size="32" font-weight="700">Formy Signature Logo Concepts</text>
+  <text x="40" y="90" fill="#64748B" font-family="'Manrope', 'Avenir Next', 'Segoe UI', sans-serif" font-size="18" font-weight="500">Small form + signature motif, subtle and clean</text>
+
+  <g transform="translate(30 126)">
+    <rect width="920" height="220" rx="20" fill="white" stroke="#E2E8F0"/>
+    <image href="formy-logo-option-5-signature-sheet.svg" x="0" y="0" width="920" height="220"/>
+    <text x="28" y="198" fill="#334155" font-family="'Manrope', 'Avenir Next', 'Segoe UI', sans-serif" font-size="18" font-weight="600">Option A: Signature Sheet</text>
+  </g>
+
+  <g transform="translate(30 376)">
+    <rect width="920" height="220" rx="20" fill="white" stroke="#E2E8F0"/>
+    <image href="formy-logo-option-6-signature-card.svg" x="0" y="0" width="920" height="220"/>
+    <text x="28" y="198" fill="#334155" font-family="'Manrope', 'Avenir Next', 'Segoe UI', sans-serif" font-size="18" font-weight="600">Option B: Signature Card</text>
+  </g>
+
+  <g transform="translate(30 626)">
+    <rect width="920" height="220" rx="20" fill="white" stroke="#E2E8F0"/>
+    <image href="formy-logo-option-7-signature-min.svg" x="0" y="0" width="920" height="220"/>
+    <text x="28" y="198" fill="#334155" font-family="'Manrope', 'Avenir Next', 'Segoe UI', sans-serif" font-size="18" font-weight="600">Option C: Signature Minimal</text>
+  </g>
+
+  <g transform="translate(30 876)">
+    <rect width="920" height="220" rx="20" fill="white" stroke="#E2E8F0"/>
+    <image href="formy-logo-option-8-signature-fold.svg" x="0" y="0" width="920" height="220"/>
+    <text x="28" y="198" fill="#334155" font-family="'Manrope', 'Avenir Next', 'Segoe UI', sans-serif" font-size="18" font-weight="600">Option D: Signature Fold</text>
+  </g>
+</svg>

@@ -1,0 +1,46 @@
+---
+title: "Editable submissions"
+description: "Let respondents change a response after sending it, and what happens when that response was signed."
+---
+
+With **editable submissions** on, a respondent can change a response after
+sending it. The thank-you page offers an edit button, labelled with the text
+you set, and the edit button in your notification emails, the edit links in
+your Slack, Discord and Telegram notifications and the webhook's `edit_link`
+open the same response again. Saving replaces the
+stored answers. If the response changed in the meantime, the edit is refused
+rather than overwriting the newer answers.
+
+Editable submissions cannot be turned on for a form that takes payments.
+
+An edit link changes a response that was already sent. To let respondents
+stop partway through a long form and finish it later from an emailed link,
+before they send it, use [Save and continue later](/features/save-and-continue).
+An edit link does not offer that action: it already leads to its own response.
+
+## Signed responses
+
+A completed response that carries a signature can no longer be edited by its
+respondent. What it says is what was signed: an edit would leave the signature
+over answers the signer never saw.
+
+- The thank-you page does not offer the edit button for a signed response.
+- Notification emails, Slack, Discord and Telegram notifications and webhooks
+  leave out its edit link.
+- An edit link sent earlier opens a page saying the response was signed and
+  can't be edited, and suggesting a new response or contacting the form's owner.
+- An edit sent to the API is refused with `403` and
+  `"code": "signed_response_locked"`, in the form's language.
+- On a form that updates a matching response (matched on the fields you chose),
+  a new submission that matches a signed response is refused the same way
+  instead of overwriting it.
+
+A draft (a partial submission) is not signed until it is completed, so its
+respondent can still finish it. A draft saved to continue later never keeps a
+signature: the respondent signs when they send it.
+
+As the form's owner you can still correct a signed response from the responses
+screen. Its signature evidence keeps naming the answers that were signed, so
+signature verification reports the document integrity as failed, and no signed
+PDF is produced from the corrected answers. See
+[Signing an original PDF](/features/document-signing).
