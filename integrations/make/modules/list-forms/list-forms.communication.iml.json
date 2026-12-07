@@ -1,0 +1,14 @@
+{
+    "url": "/external/forms",
+    "method": "GET",
+    "qs": {
+        "workspace_id": "{{parameters.workspaceId}}"
+    },
+    "response": {
+        "limit": "{{parameters.limit}}",
+        // Formy returns every form in the workspace in one response; there is
+        // no pagination to follow.
+        "iterate": "{{body}}",
+        "output": "{{item}}"
+    }
+}

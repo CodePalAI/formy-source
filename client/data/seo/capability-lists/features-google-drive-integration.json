@@ -1,0 +1,15 @@
+{
+  "route": "/features/google-drive-integration",
+  "capability": "file-upload",
+  "templates": [
+    "childcare-daily-parent-report-form-template",
+    "conference-abstract-submission-form-template",
+    "creative-project-brief-form-template",
+    "custom-print-order-brief-form-template",
+    "employee-equipment-handover-form-template",
+    "form-1345",
+    "personal-trainer-agreement-form-template",
+    "pest-control-log-form-template",
+    "vehicle-handover-form-template"
+  ]
+}

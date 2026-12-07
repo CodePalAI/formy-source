@@ -1,0 +1,8554 @@
+{
+  "cases": [
+    {
+      "formula": "{a}",
+      "value": 1000000000000000000,
+      "expected": 1000000000000000000
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 1000000000000000000,
+      "expected": -1000000000000000000
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 1000000000000000000,
+      "expected": 1000000000000000000
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 1000000000000000000,
+      "expected": 1000000000000000000
+    },
+    {
+      "formula": "( {a} )",
+      "value": 1000000000000000000,
+      "expected": 1000000000000000000
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 1000000000000000000,
+      "expected": 1000000000000000000
+    },
+    {
+      "formula": "{a}",
+      "value": 10000000000000000000,
+      "expected": 10000000000000000000
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 10000000000000000000,
+      "expected": -10000000000000000000
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 10000000000000000000,
+      "expected": 10000000000000000000
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 10000000000000000000,
+      "expected": 10000000000000000000
+    },
+    {
+      "formula": "( {a} )",
+      "value": 10000000000000000000,
+      "expected": 10000000000000000000
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 10000000000000000000,
+      "expected": 10000000000000000000
+    },
+    {
+      "formula": "{a}",
+      "value": 100000000000000000000,
+      "expected": 100000000000000000000
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 100000000000000000000,
+      "expected": -100000000000000000000
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 100000000000000000000,
+      "expected": 100000000000000000000
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 100000000000000000000,
+      "expected": 100000000000000000000
+    },
+    {
+      "formula": "( {a} )",
+      "value": 100000000000000000000,
+      "expected": 100000000000000000000
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 100000000000000000000,
+      "expected": 100000000000000000000
+    },
+    {
+      "formula": "{a}",
+      "value": 1e+21,
+      "expected": 1e+21
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 1e+21,
+      "expected": -1e+21
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 1e+21,
+      "expected": 1e+21
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 1e+21,
+      "expected": 1e+21
+    },
+    {
+      "formula": "( {a} )",
+      "value": 1e+21,
+      "expected": 1e+21
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 1e+21,
+      "expected": 1e+21
+    },
+    {
+      "formula": "{a}",
+      "value": -1e+21,
+      "expected": -1e+21
+    },
+    {
+      "formula": "0 - {a}",
+      "value": -1e+21,
+      "expected": 1e+21
+    },
+    {
+      "formula": "{a} * 1",
+      "value": -1e+21,
+      "expected": -1e+21
+    },
+    {
+      "formula": "1 * {a}",
+      "value": -1e+21,
+      "expected": -1e+21
+    },
+    {
+      "formula": "( {a} )",
+      "value": -1e+21,
+      "expected": -1e+21
+    },
+    {
+      "formula": "ABS({a})",
+      "value": -1e+21,
+      "expected": 1e+21
+    },
+    {
+      "formula": "{a}",
+      "value": 1.5e+21,
+      "expected": 1.5e+21
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 1.5e+21,
+      "expected": -1.5e+21
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 1.5e+21,
+      "expected": 1.5e+21
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 1.5e+21,
+      "expected": 1.5e+21
+    },
+    {
+      "formula": "( {a} )",
+      "value": 1.5e+21,
+      "expected": 1.5e+21
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 1.5e+21,
+      "expected": 1.5e+21
+    },
+    {
+      "formula": "{a}",
+      "value": 1e+22,
+      "expected": 1e+22
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 1e+22,
+      "expected": -1e+22
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 1e+22,
+      "expected": 1e+22
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 1e+22,
+      "expected": 1e+22
+    },
+    {
+      "formula": "( {a} )",
+      "value": 1e+22,
+      "expected": 1e+22
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 1e+22,
+      "expected": 1e+22
+    },
+    {
+      "formula": "{a}",
+      "value": 1e+30,
+      "expected": 1e+30
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 1e+30,
+      "expected": -1e+30
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 1e+30,
+      "expected": 1e+30
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 1e+30,
+      "expected": 1e+30
+    },
+    {
+      "formula": "( {a} )",
+      "value": 1e+30,
+      "expected": 1e+30
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 1e+30,
+      "expected": 1e+30
+    },
+    {
+      "formula": "{a}",
+      "value": -1e+30,
+      "expected": -1e+30
+    },
+    {
+      "formula": "0 - {a}",
+      "value": -1e+30,
+      "expected": 1e+30
+    },
+    {
+      "formula": "{a} * 1",
+      "value": -1e+30,
+      "expected": -1e+30
+    },
+    {
+      "formula": "1 * {a}",
+      "value": -1e+30,
+      "expected": -1e+30
+    },
+    {
+      "formula": "( {a} )",
+      "value": -1e+30,
+      "expected": -1e+30
+    },
+    {
+      "formula": "ABS({a})",
+      "value": -1e+30,
+      "expected": 1e+30
+    },
+    {
+      "formula": "{a}",
+      "value": 9223372036854776000,
+      "expected": 9223372036854776000
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 9223372036854776000,
+      "expected": -9223372036854776000
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 9223372036854776000,
+      "expected": 9223372036854776000
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 9223372036854776000,
+      "expected": 9223372036854776000
+    },
+    {
+      "formula": "( {a} )",
+      "value": 9223372036854776000,
+      "expected": 9223372036854776000
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 9223372036854776000,
+      "expected": 9223372036854776000
+    },
+    {
+      "formula": "{a}",
+      "value": -9223372036854776000,
+      "expected": -9223372036854776000
+    },
+    {
+      "formula": "0 - {a}",
+      "value": -9223372036854776000,
+      "expected": 9223372036854776000
+    },
+    {
+      "formula": "{a} * 1",
+      "value": -9223372036854776000,
+      "expected": -9223372036854776000
+    },
+    {
+      "formula": "1 * {a}",
+      "value": -9223372036854776000,
+      "expected": -9223372036854776000
+    },
+    {
+      "formula": "( {a} )",
+      "value": -9223372036854776000,
+      "expected": -9223372036854776000
+    },
+    {
+      "formula": "ABS({a})",
+      "value": -9223372036854776000,
+      "expected": 9223372036854776000
+    },
+    {
+      "formula": "{a}",
+      "value": 9007199254740992,
+      "expected": 9007199254740992
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 9007199254740992,
+      "expected": -9007199254740992
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 9007199254740992,
+      "expected": 9007199254740992
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 9007199254740992,
+      "expected": 9007199254740992
+    },
+    {
+      "formula": "( {a} )",
+      "value": 9007199254740992,
+      "expected": 9007199254740992
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 9007199254740992,
+      "expected": 9007199254740992
+    },
+    {
+      "formula": "{a}",
+      "value": -9007199254740992,
+      "expected": -9007199254740992
+    },
+    {
+      "formula": "0 - {a}",
+      "value": -9007199254740992,
+      "expected": 9007199254740992
+    },
+    {
+      "formula": "{a} * 1",
+      "value": -9007199254740992,
+      "expected": -9007199254740992
+    },
+    {
+      "formula": "1 * {a}",
+      "value": -9007199254740992,
+      "expected": -9007199254740992
+    },
+    {
+      "formula": "( {a} )",
+      "value": -9007199254740992,
+      "expected": -9007199254740992
+    },
+    {
+      "formula": "ABS({a})",
+      "value": -9007199254740992,
+      "expected": 9007199254740992
+    },
+    {
+      "formula": "{a}",
+      "value": 9007199254740994,
+      "expected": 9007199254740994
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 9007199254740994,
+      "expected": -9007199254740994
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 9007199254740994,
+      "expected": 9007199254740994
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 9007199254740994,
+      "expected": 9007199254740994
+    },
+    {
+      "formula": "( {a} )",
+      "value": 9007199254740994,
+      "expected": 9007199254740994
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 9007199254740994,
+      "expected": 9007199254740994
+    },
+    {
+      "formula": "{a}",
+      "value": 1.0000005,
+      "expected": 1.000001
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 1.0000005,
+      "expected": -1.000001
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 1.0000005,
+      "expected": 1.000001
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 1.0000005,
+      "expected": 1.000001
+    },
+    {
+      "formula": "( {a} )",
+      "value": 1.0000005,
+      "expected": 1.000001
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 1.0000005,
+      "expected": 1.000001
+    },
+    {
+      "formula": "{a}",
+      "value": -1.0000005,
+      "expected": -1.000001
+    },
+    {
+      "formula": "0 - {a}",
+      "value": -1.0000005,
+      "expected": 1.000001
+    },
+    {
+      "formula": "{a} * 1",
+      "value": -1.0000005,
+      "expected": -1.000001
+    },
+    {
+      "formula": "1 * {a}",
+      "value": -1.0000005,
+      "expected": -1.000001
+    },
+    {
+      "formula": "( {a} )",
+      "value": -1.0000005,
+      "expected": -1.000001
+    },
+    {
+      "formula": "ABS({a})",
+      "value": -1.0000005,
+      "expected": 1.000001
+    },
+    {
+      "formula": "{a}",
+      "value": 2.0000005,
+      "expected": 2.000001
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 2.0000005,
+      "expected": -2.000001
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 2.0000005,
+      "expected": 2.000001
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 2.0000005,
+      "expected": 2.000001
+    },
+    {
+      "formula": "( {a} )",
+      "value": 2.0000005,
+      "expected": 2.000001
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 2.0000005,
+      "expected": 2.000001
+    },
+    {
+      "formula": "{a}",
+      "value": 1.0000004,
+      "expected": 1
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 1.0000004,
+      "expected": -1
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 1.0000004,
+      "expected": 1
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 1.0000004,
+      "expected": 1
+    },
+    {
+      "formula": "( {a} )",
+      "value": 1.0000004,
+      "expected": 1
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 1.0000004,
+      "expected": 1
+    },
+    {
+      "formula": "{a}",
+      "value": 1.0000006,
+      "expected": 1.000001
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 1.0000006,
+      "expected": -1.000001
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 1.0000006,
+      "expected": 1.000001
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 1.0000006,
+      "expected": 1.000001
+    },
+    {
+      "formula": "( {a} )",
+      "value": 1.0000006,
+      "expected": 1.000001
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 1.0000006,
+      "expected": 1.000001
+    },
+    {
+      "formula": "{a}",
+      "value": 0.1234565,
+      "expected": 0.123456
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 0.1234565,
+      "expected": -0.123456
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 0.1234565,
+      "expected": 0.123456
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 0.1234565,
+      "expected": 0.123456
+    },
+    {
+      "formula": "( {a} )",
+      "value": 0.1234565,
+      "expected": 0.123456
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 0.1234565,
+      "expected": 0.123456
+    },
+    {
+      "formula": "{a}",
+      "value": 0.1234575,
+      "expected": 0.123457
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 0.1234575,
+      "expected": -0.123457
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 0.1234575,
+      "expected": 0.123457
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 0.1234575,
+      "expected": 0.123457
+    },
+    {
+      "formula": "( {a} )",
+      "value": 0.1234575,
+      "expected": 0.123457
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 0.1234575,
+      "expected": 0.123457
+    },
+    {
+      "formula": "{a}",
+      "value": 0.9999999,
+      "expected": 1
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 0.9999999,
+      "expected": -1
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 0.9999999,
+      "expected": 1
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 0.9999999,
+      "expected": 1
+    },
+    {
+      "formula": "( {a} )",
+      "value": 0.9999999,
+      "expected": 1
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 0.9999999,
+      "expected": 1
+    },
+    {
+      "formula": "{a}",
+      "value": -0.9999999,
+      "expected": -1
+    },
+    {
+      "formula": "0 - {a}",
+      "value": -0.9999999,
+      "expected": 1
+    },
+    {
+      "formula": "{a} * 1",
+      "value": -0.9999999,
+      "expected": -1
+    },
+    {
+      "formula": "1 * {a}",
+      "value": -0.9999999,
+      "expected": -1
+    },
+    {
+      "formula": "( {a} )",
+      "value": -0.9999999,
+      "expected": -1
+    },
+    {
+      "formula": "ABS({a})",
+      "value": -0.9999999,
+      "expected": 1
+    },
+    {
+      "formula": "{a}",
+      "value": 0.000001,
+      "expected": 0.000001
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 0.000001,
+      "expected": -0.000001
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 0.000001,
+      "expected": 0.000001
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 0.000001,
+      "expected": 0.000001
+    },
+    {
+      "formula": "( {a} )",
+      "value": 0.000001,
+      "expected": 0.000001
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 0.000001,
+      "expected": 0.000001
+    },
+    {
+      "formula": "{a}",
+      "value": -0.000001,
+      "expected": -0.000001
+    },
+    {
+      "formula": "0 - {a}",
+      "value": -0.000001,
+      "expected": 0.000001
+    },
+    {
+      "formula": "{a} * 1",
+      "value": -0.000001,
+      "expected": -0.000001
+    },
+    {
+      "formula": "1 * {a}",
+      "value": -0.000001,
+      "expected": -0.000001
+    },
+    {
+      "formula": "( {a} )",
+      "value": -0.000001,
+      "expected": -0.000001
+    },
+    {
+      "formula": "ABS({a})",
+      "value": -0.000001,
+      "expected": 0.000001
+    },
+    {
+      "formula": "{a}",
+      "value": 1e-7,
+      "expected": 0
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 1e-7,
+      "expected": 0
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 1e-7,
+      "expected": 0
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 1e-7,
+      "expected": 0
+    },
+    {
+      "formula": "( {a} )",
+      "value": 1e-7,
+      "expected": 0
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 1e-7,
+      "expected": 0
+    },
+    {
+      "formula": "{a}",
+      "value": -1e-7,
+      "expected": 0
+    },
+    {
+      "formula": "0 - {a}",
+      "value": -1e-7,
+      "expected": 0
+    },
+    {
+      "formula": "{a} * 1",
+      "value": -1e-7,
+      "expected": 0
+    },
+    {
+      "formula": "1 * {a}",
+      "value": -1e-7,
+      "expected": 0
+    },
+    {
+      "formula": "( {a} )",
+      "value": -1e-7,
+      "expected": 0
+    },
+    {
+      "formula": "ABS({a})",
+      "value": -1e-7,
+      "expected": 0
+    },
+    {
+      "formula": "{a}",
+      "value": 1e-15,
+      "expected": 0
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 1e-15,
+      "expected": 0
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 1e-15,
+      "expected": 0
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 1e-15,
+      "expected": 0
+    },
+    {
+      "formula": "( {a} )",
+      "value": 1e-15,
+      "expected": 0
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 1e-15,
+      "expected": 0
+    },
+    {
+      "formula": "{a}",
+      "value": 0,
+      "expected": 0
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 0,
+      "expected": 0
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 0,
+      "expected": 0
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 0,
+      "expected": 0
+    },
+    {
+      "formula": "( {a} )",
+      "value": 0,
+      "expected": 0
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 0,
+      "expected": 0
+    },
+    {
+      "formula": "{a}",
+      "value": 1,
+      "expected": 1
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 1,
+      "expected": -1
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 1,
+      "expected": 1
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 1,
+      "expected": 1
+    },
+    {
+      "formula": "( {a} )",
+      "value": 1,
+      "expected": 1
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 1,
+      "expected": 1
+    },
+    {
+      "formula": "{a}",
+      "value": -1,
+      "expected": -1
+    },
+    {
+      "formula": "0 - {a}",
+      "value": -1,
+      "expected": 1
+    },
+    {
+      "formula": "{a} * 1",
+      "value": -1,
+      "expected": -1
+    },
+    {
+      "formula": "1 * {a}",
+      "value": -1,
+      "expected": -1
+    },
+    {
+      "formula": "( {a} )",
+      "value": -1,
+      "expected": -1
+    },
+    {
+      "formula": "ABS({a})",
+      "value": -1,
+      "expected": 1
+    },
+    {
+      "formula": "{a}",
+      "value": 42,
+      "expected": 42
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 42,
+      "expected": -42
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 42,
+      "expected": 42
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 42,
+      "expected": 42
+    },
+    {
+      "formula": "( {a} )",
+      "value": 42,
+      "expected": 42
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 42,
+      "expected": 42
+    },
+    {
+      "formula": "{a}",
+      "value": -42,
+      "expected": -42
+    },
+    {
+      "formula": "0 - {a}",
+      "value": -42,
+      "expected": 42
+    },
+    {
+      "formula": "{a} * 1",
+      "value": -42,
+      "expected": -42
+    },
+    {
+      "formula": "1 * {a}",
+      "value": -42,
+      "expected": -42
+    },
+    {
+      "formula": "( {a} )",
+      "value": -42,
+      "expected": -42
+    },
+    {
+      "formula": "ABS({a})",
+      "value": -42,
+      "expected": 42
+    },
+    {
+      "formula": "{a}",
+      "value": 0.1,
+      "expected": 0.1
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 0.1,
+      "expected": -0.1
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 0.1,
+      "expected": 0.1
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 0.1,
+      "expected": 0.1
+    },
+    {
+      "formula": "( {a} )",
+      "value": 0.1,
+      "expected": 0.1
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 0.1,
+      "expected": 0.1
+    },
+    {
+      "formula": "{a}",
+      "value": 0.2,
+      "expected": 0.2
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 0.2,
+      "expected": -0.2
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 0.2,
+      "expected": 0.2
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 0.2,
+      "expected": 0.2
+    },
+    {
+      "formula": "( {a} )",
+      "value": 0.2,
+      "expected": 0.2
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 0.2,
+      "expected": 0.2
+    },
+    {
+      "formula": "{a}",
+      "value": 0.30000000000000004,
+      "expected": 0.3
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 0.30000000000000004,
+      "expected": -0.3
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 0.30000000000000004,
+      "expected": 0.3
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 0.30000000000000004,
+      "expected": 0.3
+    },
+    {
+      "formula": "( {a} )",
+      "value": 0.30000000000000004,
+      "expected": 0.3
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 0.30000000000000004,
+      "expected": 0.3
+    },
+    {
+      "formula": "{a}",
+      "value": 0.3333333333333333,
+      "expected": 0.333333
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 0.3333333333333333,
+      "expected": -0.333333
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 0.3333333333333333,
+      "expected": 0.333333
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 0.3333333333333333,
+      "expected": 0.333333
+    },
+    {
+      "formula": "( {a} )",
+      "value": 0.3333333333333333,
+      "expected": 0.333333
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 0.3333333333333333,
+      "expected": 0.333333
+    },
+    {
+      "formula": "{a}",
+      "value": 0.6666666666666666,
+      "expected": 0.666667
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 0.6666666666666666,
+      "expected": -0.666667
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 0.6666666666666666,
+      "expected": 0.666667
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 0.6666666666666666,
+      "expected": 0.666667
+    },
+    {
+      "formula": "( {a} )",
+      "value": 0.6666666666666666,
+      "expected": 0.666667
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 0.6666666666666666,
+      "expected": 0.666667
+    },
+    {
+      "formula": "{a}",
+      "value": 3.14159265358979,
+      "expected": 3.141593
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 3.14159265358979,
+      "expected": -3.141593
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 3.14159265358979,
+      "expected": 3.141593
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 3.14159265358979,
+      "expected": 3.141593
+    },
+    {
+      "formula": "( {a} )",
+      "value": 3.14159265358979,
+      "expected": 3.141593
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 3.14159265358979,
+      "expected": 3.141593
+    },
+    {
+      "formula": "{a}",
+      "value": 19.99,
+      "expected": 19.99
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 19.99,
+      "expected": -19.99
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 19.99,
+      "expected": 19.99
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 19.99,
+      "expected": 19.99
+    },
+    {
+      "formula": "( {a} )",
+      "value": 19.99,
+      "expected": 19.99
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 19.99,
+      "expected": 19.99
+    },
+    {
+      "formula": "{a}",
+      "value": -19.99,
+      "expected": -19.99
+    },
+    {
+      "formula": "0 - {a}",
+      "value": -19.99,
+      "expected": 19.99
+    },
+    {
+      "formula": "{a} * 1",
+      "value": -19.99,
+      "expected": -19.99
+    },
+    {
+      "formula": "1 * {a}",
+      "value": -19.99,
+      "expected": -19.99
+    },
+    {
+      "formula": "( {a} )",
+      "value": -19.99,
+      "expected": -19.99
+    },
+    {
+      "formula": "ABS({a})",
+      "value": -19.99,
+      "expected": 19.99
+    },
+    {
+      "formula": "{a}",
+      "value": 1234.56,
+      "expected": 1234.56
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 1234.56,
+      "expected": -1234.56
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 1234.56,
+      "expected": 1234.56
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 1234.56,
+      "expected": 1234.56
+    },
+    {
+      "formula": "( {a} )",
+      "value": 1234.56,
+      "expected": 1234.56
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 1234.56,
+      "expected": 1234.56
+    },
+    {
+      "formula": "{a}",
+      "value": 1000000,
+      "expected": 1000000
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 1000000,
+      "expected": -1000000
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 1000000,
+      "expected": 1000000
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 1000000,
+      "expected": 1000000
+    },
+    {
+      "formula": "( {a} )",
+      "value": 1000000,
+      "expected": 1000000
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 1000000,
+      "expected": 1000000
+    },
+    {
+      "formula": "{a}",
+      "value": 0.5,
+      "expected": 0.5
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 0.5,
+      "expected": -0.5
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 0.5,
+      "expected": 0.5
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 0.5,
+      "expected": 0.5
+    },
+    {
+      "formula": "( {a} )",
+      "value": 0.5,
+      "expected": 0.5
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 0.5,
+      "expected": 0.5
+    },
+    {
+      "formula": "{a}",
+      "value": -0.5,
+      "expected": -0.5
+    },
+    {
+      "formula": "0 - {a}",
+      "value": -0.5,
+      "expected": 0.5
+    },
+    {
+      "formula": "{a} * 1",
+      "value": -0.5,
+      "expected": -0.5
+    },
+    {
+      "formula": "1 * {a}",
+      "value": -0.5,
+      "expected": -0.5
+    },
+    {
+      "formula": "( {a} )",
+      "value": -0.5,
+      "expected": -0.5
+    },
+    {
+      "formula": "ABS({a})",
+      "value": -0.5,
+      "expected": 0.5
+    },
+    {
+      "formula": "{a}",
+      "value": 4313177180000000000,
+      "expected": 4313177180000000000
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 4313177180000000000,
+      "expected": -4313177180000000000
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 4313177180000000000,
+      "expected": 4313177180000000000
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 4313177180000000000,
+      "expected": 4313177180000000000
+    },
+    {
+      "formula": "( {a} )",
+      "value": 4313177180000000000,
+      "expected": 4313177180000000000
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 4313177180000000000,
+      "expected": 4313177180000000000
+    },
+    {
+      "formula": "{a}",
+      "value": 6.75797928e-20,
+      "expected": 0
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 6.75797928e-20,
+      "expected": 0
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 6.75797928e-20,
+      "expected": 0
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 6.75797928e-20,
+      "expected": 0
+    },
+    {
+      "formula": "( {a} )",
+      "value": 6.75797928e-20,
+      "expected": 0
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 6.75797928e-20,
+      "expected": 0
+    },
+    {
+      "formula": "{a}",
+      "value": -4.90069802e-21,
+      "expected": 0
+    },
+    {
+      "formula": "0 - {a}",
+      "value": -4.90069802e-21,
+      "expected": 0
+    },
+    {
+      "formula": "{a} * 1",
+      "value": -4.90069802e-21,
+      "expected": 0
+    },
+    {
+      "formula": "1 * {a}",
+      "value": -4.90069802e-21,
+      "expected": 0
+    },
+    {
+      "formula": "( {a} )",
+      "value": -4.90069802e-21,
+      "expected": 0
+    },
+    {
+      "formula": "ABS({a})",
+      "value": -4.90069802e-21,
+      "expected": 0
+    },
+    {
+      "formula": "{a}",
+      "value": 4.80948486e-10,
+      "expected": 0
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 4.80948486e-10,
+      "expected": 0
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 4.80948486e-10,
+      "expected": 0
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 4.80948486e-10,
+      "expected": 0
+    },
+    {
+      "formula": "( {a} )",
+      "value": 4.80948486e-10,
+      "expected": 0
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 4.80948486e-10,
+      "expected": 0
+    },
+    {
+      "formula": "{a}",
+      "value": -1.84472717e-11,
+      "expected": 0
+    },
+    {
+      "formula": "0 - {a}",
+      "value": -1.84472717e-11,
+      "expected": 0
+    },
+    {
+      "formula": "{a} * 1",
+      "value": -1.84472717e-11,
+      "expected": 0
+    },
+    {
+      "formula": "1 * {a}",
+      "value": -1.84472717e-11,
+      "expected": 0
+    },
+    {
+      "formula": "( {a} )",
+      "value": -1.84472717e-11,
+      "expected": 0
+    },
+    {
+      "formula": "ABS({a})",
+      "value": -1.84472717e-11,
+      "expected": 0
+    },
+    {
+      "formula": "{a}",
+      "value": -18477724.9,
+      "expected": -18477724.9
+    },
+    {
+      "formula": "0 - {a}",
+      "value": -18477724.9,
+      "expected": 18477724.9
+    },
+    {
+      "formula": "{a} * 1",
+      "value": -18477724.9,
+      "expected": -18477724.9
+    },
+    {
+      "formula": "1 * {a}",
+      "value": -18477724.9,
+      "expected": -18477724.9
+    },
+    {
+      "formula": "( {a} )",
+      "value": -18477724.9,
+      "expected": -18477724.9
+    },
+    {
+      "formula": "ABS({a})",
+      "value": -18477724.9,
+      "expected": 18477724.9
+    },
+    {
+      "formula": "{a}",
+      "value": 4.89804655e-10,
+      "expected": 0
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 4.89804655e-10,
+      "expected": 0
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 4.89804655e-10,
+      "expected": 0
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 4.89804655e-10,
+      "expected": 0
+    },
+    {
+      "formula": "( {a} )",
+      "value": 4.89804655e-10,
+      "expected": 0
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 4.89804655e-10,
+      "expected": 0
+    },
+    {
+      "formula": "{a}",
+      "value": -7.33278979e+21,
+      "expected": -7.33278979e+21
+    },
+    {
+      "formula": "0 - {a}",
+      "value": -7.33278979e+21,
+      "expected": 7.33278979e+21
+    },
+    {
+      "formula": "{a} * 1",
+      "value": -7.33278979e+21,
+      "expected": -7.33278979e+21
+    },
+    {
+      "formula": "1 * {a}",
+      "value": -7.33278979e+21,
+      "expected": -7.33278979e+21
+    },
+    {
+      "formula": "( {a} )",
+      "value": -7.33278979e+21,
+      "expected": -7.33278979e+21
+    },
+    {
+      "formula": "ABS({a})",
+      "value": -7.33278979e+21,
+      "expected": 7.33278979e+21
+    },
+    {
+      "formula": "{a}",
+      "value": 4.91934282e-7,
+      "expected": 0
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 4.91934282e-7,
+      "expected": 0
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 4.91934282e-7,
+      "expected": 0
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 4.91934282e-7,
+      "expected": 0
+    },
+    {
+      "formula": "( {a} )",
+      "value": 4.91934282e-7,
+      "expected": 0
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 4.91934282e-7,
+      "expected": 0
+    },
+    {
+      "formula": "{a}",
+      "value": 6.14069713e+23,
+      "expected": 6.14069713e+23
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 6.14069713e+23,
+      "expected": -6.14069713e+23
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 6.14069713e+23,
+      "expected": 6.14069713e+23
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 6.14069713e+23,
+      "expected": 6.14069713e+23
+    },
+    {
+      "formula": "( {a} )",
+      "value": 6.14069713e+23,
+      "expected": 6.14069713e+23
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 6.14069713e+23,
+      "expected": 6.14069713e+23
+    },
+    {
+      "formula": "{a}",
+      "value": -7.82554479e-20,
+      "expected": 0
+    },
+    {
+      "formula": "0 - {a}",
+      "value": -7.82554479e-20,
+      "expected": 0
+    },
+    {
+      "formula": "{a} * 1",
+      "value": -7.82554479e-20,
+      "expected": 0
+    },
+    {
+      "formula": "1 * {a}",
+      "value": -7.82554479e-20,
+      "expected": 0
+    },
+    {
+      "formula": "( {a} )",
+      "value": -7.82554479e-20,
+      "expected": 0
+    },
+    {
+      "formula": "ABS({a})",
+      "value": -7.82554479e-20,
+      "expected": 0
+    },
+    {
+      "formula": "{a}",
+      "value": -4.97711168e+22,
+      "expected": -4.97711168e+22
+    },
+    {
+      "formula": "0 - {a}",
+      "value": -4.97711168e+22,
+      "expected": 4.97711168e+22
+    },
+    {
+      "formula": "{a} * 1",
+      "value": -4.97711168e+22,
+      "expected": -4.97711168e+22
+    },
+    {
+      "formula": "1 * {a}",
+      "value": -4.97711168e+22,
+      "expected": -4.97711168e+22
+    },
+    {
+      "formula": "( {a} )",
+      "value": -4.97711168e+22,
+      "expected": -4.97711168e+22
+    },
+    {
+      "formula": "ABS({a})",
+      "value": -4.97711168e+22,
+      "expected": 4.97711168e+22
+    },
+    {
+      "formula": "{a}",
+      "value": -6.79436552e-16,
+      "expected": 0
+    },
+    {
+      "formula": "0 - {a}",
+      "value": -6.79436552e-16,
+      "expected": 0
+    },
+    {
+      "formula": "{a} * 1",
+      "value": -6.79436552e-16,
+      "expected": 0
+    },
+    {
+      "formula": "1 * {a}",
+      "value": -6.79436552e-16,
+      "expected": 0
+    },
+    {
+      "formula": "( {a} )",
+      "value": -6.79436552e-16,
+      "expected": 0
+    },
+    {
+      "formula": "ABS({a})",
+      "value": -6.79436552e-16,
+      "expected": 0
+    },
+    {
+      "formula": "{a}",
+      "value": 5.54582533e-17,
+      "expected": 0
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 5.54582533e-17,
+      "expected": 0
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 5.54582533e-17,
+      "expected": 0
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 5.54582533e-17,
+      "expected": 0
+    },
+    {
+      "formula": "( {a} )",
+      "value": 5.54582533e-17,
+      "expected": 0
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 5.54582533e-17,
+      "expected": 0
+    },
+    {
+      "formula": "{a}",
+      "value": -986385520000000000000,
+      "expected": -986385520000000000000
+    },
+    {
+      "formula": "0 - {a}",
+      "value": -986385520000000000000,
+      "expected": 986385520000000000000
+    },
+    {
+      "formula": "{a} * 1",
+      "value": -986385520000000000000,
+      "expected": -986385520000000000000
+    },
+    {
+      "formula": "1 * {a}",
+      "value": -986385520000000000000,
+      "expected": -986385520000000000000
+    },
+    {
+      "formula": "( {a} )",
+      "value": -986385520000000000000,
+      "expected": -986385520000000000000
+    },
+    {
+      "formula": "ABS({a})",
+      "value": -986385520000000000000,
+      "expected": 986385520000000000000
+    },
+    {
+      "formula": "{a}",
+      "value": -8.19373859e-19,
+      "expected": 0
+    },
+    {
+      "formula": "0 - {a}",
+      "value": -8.19373859e-19,
+      "expected": 0
+    },
+    {
+      "formula": "{a} * 1",
+      "value": -8.19373859e-19,
+      "expected": 0
+    },
+    {
+      "formula": "1 * {a}",
+      "value": -8.19373859e-19,
+      "expected": 0
+    },
+    {
+      "formula": "( {a} )",
+      "value": -8.19373859e-19,
+      "expected": 0
+    },
+    {
+      "formula": "ABS({a})",
+      "value": -8.19373859e-19,
+      "expected": 0
+    },
+    {
+      "formula": "{a}",
+      "value": 135561682000000,
+      "expected": 135561682000000
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 135561682000000,
+      "expected": -135561682000000
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 135561682000000,
+      "expected": 135561682000000
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 135561682000000,
+      "expected": 135561682000000
+    },
+    {
+      "formula": "( {a} )",
+      "value": 135561682000000,
+      "expected": 135561682000000
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 135561682000000,
+      "expected": 135561682000000
+    },
+    {
+      "formula": "{a}",
+      "value": 96.8000879,
+      "expected": 96.800088
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 96.8000879,
+      "expected": -96.800088
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 96.8000879,
+      "expected": 96.800088
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 96.8000879,
+      "expected": 96.800088
+    },
+    {
+      "formula": "( {a} )",
+      "value": 96.8000879,
+      "expected": 96.800088
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 96.8000879,
+      "expected": 96.800088
+    },
+    {
+      "formula": "{a}",
+      "value": -9.66587235e-7,
+      "expected": -0.000001
+    },
+    {
+      "formula": "0 - {a}",
+      "value": -9.66587235e-7,
+      "expected": 0.000001
+    },
+    {
+      "formula": "{a} * 1",
+      "value": -9.66587235e-7,
+      "expected": -0.000001
+    },
+    {
+      "formula": "1 * {a}",
+      "value": -9.66587235e-7,
+      "expected": -0.000001
+    },
+    {
+      "formula": "( {a} )",
+      "value": -9.66587235e-7,
+      "expected": -0.000001
+    },
+    {
+      "formula": "ABS({a})",
+      "value": -9.66587235e-7,
+      "expected": 0.000001
+    },
+    {
+      "formula": "{a}",
+      "value": 6.56754495e-15,
+      "expected": 0
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 6.56754495e-15,
+      "expected": 0
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 6.56754495e-15,
+      "expected": 0
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 6.56754495e-15,
+      "expected": 0
+    },
+    {
+      "formula": "( {a} )",
+      "value": 6.56754495e-15,
+      "expected": 0
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 6.56754495e-15,
+      "expected": 0
+    },
+    {
+      "formula": "{a}",
+      "value": 393884784,
+      "expected": 393884784
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 393884784,
+      "expected": -393884784
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 393884784,
+      "expected": 393884784
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 393884784,
+      "expected": 393884784
+    },
+    {
+      "formula": "( {a} )",
+      "value": 393884784,
+      "expected": 393884784
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 393884784,
+      "expected": 393884784
+    },
+    {
+      "formula": "{a}",
+      "value": 0.0867022757,
+      "expected": 0.086702
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 0.0867022757,
+      "expected": -0.086702
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 0.0867022757,
+      "expected": 0.086702
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 0.0867022757,
+      "expected": 0.086702
+    },
+    {
+      "formula": "( {a} )",
+      "value": 0.0867022757,
+      "expected": 0.086702
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 0.0867022757,
+      "expected": 0.086702
+    },
+    {
+      "formula": "{a}",
+      "value": -2.1584041e-11,
+      "expected": 0
+    },
+    {
+      "formula": "0 - {a}",
+      "value": -2.1584041e-11,
+      "expected": 0
+    },
+    {
+      "formula": "{a} * 1",
+      "value": -2.1584041e-11,
+      "expected": 0
+    },
+    {
+      "formula": "1 * {a}",
+      "value": -2.1584041e-11,
+      "expected": 0
+    },
+    {
+      "formula": "( {a} )",
+      "value": -2.1584041e-11,
+      "expected": 0
+    },
+    {
+      "formula": "ABS({a})",
+      "value": -2.1584041e-11,
+      "expected": 0
+    },
+    {
+      "formula": "{a}",
+      "value": -0.0000325996933,
+      "expected": -0.000033
+    },
+    {
+      "formula": "0 - {a}",
+      "value": -0.0000325996933,
+      "expected": 0.000033
+    },
+    {
+      "formula": "{a} * 1",
+      "value": -0.0000325996933,
+      "expected": -0.000033
+    },
+    {
+      "formula": "1 * {a}",
+      "value": -0.0000325996933,
+      "expected": -0.000033
+    },
+    {
+      "formula": "( {a} )",
+      "value": -0.0000325996933,
+      "expected": -0.000033
+    },
+    {
+      "formula": "ABS({a})",
+      "value": -0.0000325996933,
+      "expected": 0.000033
+    },
+    {
+      "formula": "{a}",
+      "value": -2.53791675e-7,
+      "expected": 0
+    },
+    {
+      "formula": "0 - {a}",
+      "value": -2.53791675e-7,
+      "expected": 0
+    },
+    {
+      "formula": "{a} * 1",
+      "value": -2.53791675e-7,
+      "expected": 0
+    },
+    {
+      "formula": "1 * {a}",
+      "value": -2.53791675e-7,
+      "expected": 0
+    },
+    {
+      "formula": "( {a} )",
+      "value": -2.53791675e-7,
+      "expected": 0
+    },
+    {
+      "formula": "ABS({a})",
+      "value": -2.53791675e-7,
+      "expected": 0
+    },
+    {
+      "formula": "{a}",
+      "value": 372937.574,
+      "expected": 372937.574
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 372937.574,
+      "expected": -372937.574
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 372937.574,
+      "expected": 372937.574
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 372937.574,
+      "expected": 372937.574
+    },
+    {
+      "formula": "( {a} )",
+      "value": 372937.574,
+      "expected": 372937.574
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 372937.574,
+      "expected": 372937.574
+    },
+    {
+      "formula": "{a}",
+      "value": 8.08190734e-18,
+      "expected": 0
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 8.08190734e-18,
+      "expected": 0
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 8.08190734e-18,
+      "expected": 0
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 8.08190734e-18,
+      "expected": 0
+    },
+    {
+      "formula": "( {a} )",
+      "value": 8.08190734e-18,
+      "expected": 0
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 8.08190734e-18,
+      "expected": 0
+    },
+    {
+      "formula": "{a}",
+      "value": -0.0000571816763,
+      "expected": -0.000057
+    },
+    {
+      "formula": "0 - {a}",
+      "value": -0.0000571816763,
+      "expected": 0.000057
+    },
+    {
+      "formula": "{a} * 1",
+      "value": -0.0000571816763,
+      "expected": -0.000057
+    },
+    {
+      "formula": "1 * {a}",
+      "value": -0.0000571816763,
+      "expected": -0.000057
+    },
+    {
+      "formula": "( {a} )",
+      "value": -0.0000571816763,
+      "expected": -0.000057
+    },
+    {
+      "formula": "ABS({a})",
+      "value": -0.0000571816763,
+      "expected": 0.000057
+    },
+    {
+      "formula": "{a}",
+      "value": 4.5272867e-7,
+      "expected": 0
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 4.5272867e-7,
+      "expected": 0
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 4.5272867e-7,
+      "expected": 0
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 4.5272867e-7,
+      "expected": 0
+    },
+    {
+      "formula": "( {a} )",
+      "value": 4.5272867e-7,
+      "expected": 0
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 4.5272867e-7,
+      "expected": 0
+    },
+    {
+      "formula": "{a}",
+      "value": -78425.804,
+      "expected": -78425.804
+    },
+    {
+      "formula": "0 - {a}",
+      "value": -78425.804,
+      "expected": 78425.804
+    },
+    {
+      "formula": "{a} * 1",
+      "value": -78425.804,
+      "expected": -78425.804
+    },
+    {
+      "formula": "1 * {a}",
+      "value": -78425.804,
+      "expected": -78425.804
+    },
+    {
+      "formula": "( {a} )",
+      "value": -78425.804,
+      "expected": -78425.804
+    },
+    {
+      "formula": "ABS({a})",
+      "value": -78425.804,
+      "expected": 78425.804
+    },
+    {
+      "formula": "{a}",
+      "value": -5.61853692e-17,
+      "expected": 0
+    },
+    {
+      "formula": "0 - {a}",
+      "value": -5.61853692e-17,
+      "expected": 0
+    },
+    {
+      "formula": "{a} * 1",
+      "value": -5.61853692e-17,
+      "expected": 0
+    },
+    {
+      "formula": "1 * {a}",
+      "value": -5.61853692e-17,
+      "expected": 0
+    },
+    {
+      "formula": "( {a} )",
+      "value": -5.61853692e-17,
+      "expected": 0
+    },
+    {
+      "formula": "ABS({a})",
+      "value": -5.61853692e-17,
+      "expected": 0
+    },
+    {
+      "formula": "{a}",
+      "value": -37356340700000000,
+      "expected": -37356340700000000
+    },
+    {
+      "formula": "0 - {a}",
+      "value": -37356340700000000,
+      "expected": 37356340700000000
+    },
+    {
+      "formula": "{a} * 1",
+      "value": -37356340700000000,
+      "expected": -37356340700000000
+    },
+    {
+      "formula": "1 * {a}",
+      "value": -37356340700000000,
+      "expected": -37356340700000000
+    },
+    {
+      "formula": "( {a} )",
+      "value": -37356340700000000,
+      "expected": -37356340700000000
+    },
+    {
+      "formula": "ABS({a})",
+      "value": -37356340700000000,
+      "expected": 37356340700000000
+    },
+    {
+      "formula": "{a}",
+      "value": -0.468197814,
+      "expected": -0.468198
+    },
+    {
+      "formula": "0 - {a}",
+      "value": -0.468197814,
+      "expected": 0.468198
+    },
+    {
+      "formula": "{a} * 1",
+      "value": -0.468197814,
+      "expected": -0.468198
+    },
+    {
+      "formula": "1 * {a}",
+      "value": -0.468197814,
+      "expected": -0.468198
+    },
+    {
+      "formula": "( {a} )",
+      "value": -0.468197814,
+      "expected": -0.468198
+    },
+    {
+      "formula": "ABS({a})",
+      "value": -0.468197814,
+      "expected": 0.468198
+    },
+    {
+      "formula": "{a}",
+      "value": 3.21794738e+22,
+      "expected": 3.21794738e+22
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 3.21794738e+22,
+      "expected": -3.21794738e+22
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 3.21794738e+22,
+      "expected": 3.21794738e+22
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 3.21794738e+22,
+      "expected": 3.21794738e+22
+    },
+    {
+      "formula": "( {a} )",
+      "value": 3.21794738e+22,
+      "expected": 3.21794738e+22
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 3.21794738e+22,
+      "expected": 3.21794738e+22
+    },
+    {
+      "formula": "{a}",
+      "value": -8595.82745,
+      "expected": -8595.82745
+    },
+    {
+      "formula": "0 - {a}",
+      "value": -8595.82745,
+      "expected": 8595.82745
+    },
+    {
+      "formula": "{a} * 1",
+      "value": -8595.82745,
+      "expected": -8595.82745
+    },
+    {
+      "formula": "1 * {a}",
+      "value": -8595.82745,
+      "expected": -8595.82745
+    },
+    {
+      "formula": "( {a} )",
+      "value": -8595.82745,
+      "expected": -8595.82745
+    },
+    {
+      "formula": "ABS({a})",
+      "value": -8595.82745,
+      "expected": 8595.82745
+    },
+    {
+      "formula": "{a}",
+      "value": 571.287794,
+      "expected": 571.287794
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 571.287794,
+      "expected": -571.287794
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 571.287794,
+      "expected": 571.287794
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 571.287794,
+      "expected": 571.287794
+    },
+    {
+      "formula": "( {a} )",
+      "value": 571.287794,
+      "expected": 571.287794
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 571.287794,
+      "expected": 571.287794
+    },
+    {
+      "formula": "{a}",
+      "value": 3.20298299e-11,
+      "expected": 0
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 3.20298299e-11,
+      "expected": 0
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 3.20298299e-11,
+      "expected": 0
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 3.20298299e-11,
+      "expected": 0
+    },
+    {
+      "formula": "( {a} )",
+      "value": 3.20298299e-11,
+      "expected": 0
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 3.20298299e-11,
+      "expected": 0
+    },
+    {
+      "formula": "{a}",
+      "value": -56956124.2,
+      "expected": -56956124.2
+    },
+    {
+      "formula": "0 - {a}",
+      "value": -56956124.2,
+      "expected": 56956124.2
+    },
+    {
+      "formula": "{a} * 1",
+      "value": -56956124.2,
+      "expected": -56956124.2
+    },
+    {
+      "formula": "1 * {a}",
+      "value": -56956124.2,
+      "expected": -56956124.2
+    },
+    {
+      "formula": "( {a} )",
+      "value": -56956124.2,
+      "expected": -56956124.2
+    },
+    {
+      "formula": "ABS({a})",
+      "value": -56956124.2,
+      "expected": 56956124.2
+    },
+    {
+      "formula": "{a}",
+      "value": 821265.59,
+      "expected": 821265.59
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 821265.59,
+      "expected": -821265.59
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 821265.59,
+      "expected": 821265.59
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 821265.59,
+      "expected": 821265.59
+    },
+    {
+      "formula": "( {a} )",
+      "value": 821265.59,
+      "expected": 821265.59
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 821265.59,
+      "expected": 821265.59
+    },
+    {
+      "formula": "{a}",
+      "value": -3.32237079e+23,
+      "expected": -3.32237079e+23
+    },
+    {
+      "formula": "0 - {a}",
+      "value": -3.32237079e+23,
+      "expected": 3.32237079e+23
+    },
+    {
+      "formula": "{a} * 1",
+      "value": -3.32237079e+23,
+      "expected": -3.32237079e+23
+    },
+    {
+      "formula": "1 * {a}",
+      "value": -3.32237079e+23,
+      "expected": -3.32237079e+23
+    },
+    {
+      "formula": "( {a} )",
+      "value": -3.32237079e+23,
+      "expected": -3.32237079e+23
+    },
+    {
+      "formula": "ABS({a})",
+      "value": -3.32237079e+23,
+      "expected": 3.32237079e+23
+    },
+    {
+      "formula": "{a}",
+      "value": 254318.538,
+      "expected": 254318.538
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 254318.538,
+      "expected": -254318.538
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 254318.538,
+      "expected": 254318.538
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 254318.538,
+      "expected": 254318.538
+    },
+    {
+      "formula": "( {a} )",
+      "value": 254318.538,
+      "expected": 254318.538
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 254318.538,
+      "expected": 254318.538
+    },
+    {
+      "formula": "{a}",
+      "value": -4.04923132e-9,
+      "expected": 0
+    },
+    {
+      "formula": "0 - {a}",
+      "value": -4.04923132e-9,
+      "expected": 0
+    },
+    {
+      "formula": "{a} * 1",
+      "value": -4.04923132e-9,
+      "expected": 0
+    },
+    {
+      "formula": "1 * {a}",
+      "value": -4.04923132e-9,
+      "expected": 0
+    },
+    {
+      "formula": "( {a} )",
+      "value": -4.04923132e-9,
+      "expected": 0
+    },
+    {
+      "formula": "ABS({a})",
+      "value": -4.04923132e-9,
+      "expected": 0
+    },
+    {
+      "formula": "{a}",
+      "value": -345560731000000000,
+      "expected": -345560731000000000
+    },
+    {
+      "formula": "0 - {a}",
+      "value": -345560731000000000,
+      "expected": 345560731000000000
+    },
+    {
+      "formula": "{a} * 1",
+      "value": -345560731000000000,
+      "expected": -345560731000000000
+    },
+    {
+      "formula": "1 * {a}",
+      "value": -345560731000000000,
+      "expected": -345560731000000000
+    },
+    {
+      "formula": "( {a} )",
+      "value": -345560731000000000,
+      "expected": -345560731000000000
+    },
+    {
+      "formula": "ABS({a})",
+      "value": -345560731000000000,
+      "expected": 345560731000000000
+    },
+    {
+      "formula": "{a}",
+      "value": 1868656400000,
+      "expected": 1868656400000
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 1868656400000,
+      "expected": -1868656400000
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 1868656400000,
+      "expected": 1868656400000
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 1868656400000,
+      "expected": 1868656400000
+    },
+    {
+      "formula": "( {a} )",
+      "value": 1868656400000,
+      "expected": 1868656400000
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 1868656400000,
+      "expected": 1868656400000
+    },
+    {
+      "formula": "{a}",
+      "value": -6476811110000000000,
+      "expected": -6476811110000000000
+    },
+    {
+      "formula": "0 - {a}",
+      "value": -6476811110000000000,
+      "expected": 6476811110000000000
+    },
+    {
+      "formula": "{a} * 1",
+      "value": -6476811110000000000,
+      "expected": -6476811110000000000
+    },
+    {
+      "formula": "1 * {a}",
+      "value": -6476811110000000000,
+      "expected": -6476811110000000000
+    },
+    {
+      "formula": "( {a} )",
+      "value": -6476811110000000000,
+      "expected": -6476811110000000000
+    },
+    {
+      "formula": "ABS({a})",
+      "value": -6476811110000000000,
+      "expected": 6476811110000000000
+    },
+    {
+      "formula": "{a}",
+      "value": -53433159.3,
+      "expected": -53433159.3
+    },
+    {
+      "formula": "0 - {a}",
+      "value": -53433159.3,
+      "expected": 53433159.3
+    },
+    {
+      "formula": "{a} * 1",
+      "value": -53433159.3,
+      "expected": -53433159.3
+    },
+    {
+      "formula": "1 * {a}",
+      "value": -53433159.3,
+      "expected": -53433159.3
+    },
+    {
+      "formula": "( {a} )",
+      "value": -53433159.3,
+      "expected": -53433159.3
+    },
+    {
+      "formula": "ABS({a})",
+      "value": -53433159.3,
+      "expected": 53433159.3
+    },
+    {
+      "formula": "{a}",
+      "value": 771530.621,
+      "expected": 771530.621
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 771530.621,
+      "expected": -771530.621
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 771530.621,
+      "expected": 771530.621
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 771530.621,
+      "expected": 771530.621
+    },
+    {
+      "formula": "( {a} )",
+      "value": 771530.621,
+      "expected": 771530.621
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 771530.621,
+      "expected": 771530.621
+    },
+    {
+      "formula": "{a}",
+      "value": 152691205000000000,
+      "expected": 152691205000000000
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 152691205000000000,
+      "expected": -152691205000000000
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 152691205000000000,
+      "expected": 152691205000000000
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 152691205000000000,
+      "expected": 152691205000000000
+    },
+    {
+      "formula": "( {a} )",
+      "value": 152691205000000000,
+      "expected": 152691205000000000
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 152691205000000000,
+      "expected": 152691205000000000
+    },
+    {
+      "formula": "{a}",
+      "value": -76124473700000,
+      "expected": -76124473700000
+    },
+    {
+      "formula": "0 - {a}",
+      "value": -76124473700000,
+      "expected": 76124473700000
+    },
+    {
+      "formula": "{a} * 1",
+      "value": -76124473700000,
+      "expected": -76124473700000
+    },
+    {
+      "formula": "1 * {a}",
+      "value": -76124473700000,
+      "expected": -76124473700000
+    },
+    {
+      "formula": "( {a} )",
+      "value": -76124473700000,
+      "expected": -76124473700000
+    },
+    {
+      "formula": "ABS({a})",
+      "value": -76124473700000,
+      "expected": 76124473700000
+    },
+    {
+      "formula": "{a}",
+      "value": 47509202000000000000,
+      "expected": 47509202000000000000
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 47509202000000000000,
+      "expected": -47509202000000000000
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 47509202000000000000,
+      "expected": 47509202000000000000
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 47509202000000000000,
+      "expected": 47509202000000000000
+    },
+    {
+      "formula": "( {a} )",
+      "value": 47509202000000000000,
+      "expected": 47509202000000000000
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 47509202000000000000,
+      "expected": 47509202000000000000
+    },
+    {
+      "formula": "{a}",
+      "value": 9527542120000000,
+      "expected": 9527542120000000
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 9527542120000000,
+      "expected": -9527542120000000
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 9527542120000000,
+      "expected": 9527542120000000
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 9527542120000000,
+      "expected": 9527542120000000
+    },
+    {
+      "formula": "( {a} )",
+      "value": 9527542120000000,
+      "expected": 9527542120000000
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 9527542120000000,
+      "expected": 9527542120000000
+    },
+    {
+      "formula": "{a}",
+      "value": -66595.4713,
+      "expected": -66595.4713
+    },
+    {
+      "formula": "0 - {a}",
+      "value": -66595.4713,
+      "expected": 66595.4713
+    },
+    {
+      "formula": "{a} * 1",
+      "value": -66595.4713,
+      "expected": -66595.4713
+    },
+    {
+      "formula": "1 * {a}",
+      "value": -66595.4713,
+      "expected": -66595.4713
+    },
+    {
+      "formula": "( {a} )",
+      "value": -66595.4713,
+      "expected": -66595.4713
+    },
+    {
+      "formula": "ABS({a})",
+      "value": -66595.4713,
+      "expected": 66595.4713
+    },
+    {
+      "formula": "{a}",
+      "value": 4.92867146e-22,
+      "expected": 0
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 4.92867146e-22,
+      "expected": 0
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 4.92867146e-22,
+      "expected": 0
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 4.92867146e-22,
+      "expected": 0
+    },
+    {
+      "formula": "( {a} )",
+      "value": 4.92867146e-22,
+      "expected": 0
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 4.92867146e-22,
+      "expected": 0
+    },
+    {
+      "formula": "{a}",
+      "value": 8.15368641e-16,
+      "expected": 0
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 8.15368641e-16,
+      "expected": 0
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 8.15368641e-16,
+      "expected": 0
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 8.15368641e-16,
+      "expected": 0
+    },
+    {
+      "formula": "( {a} )",
+      "value": 8.15368641e-16,
+      "expected": 0
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 8.15368641e-16,
+      "expected": 0
+    },
+    {
+      "formula": "{a}",
+      "value": 68803912000000,
+      "expected": 68803912000000
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 68803912000000,
+      "expected": -68803912000000
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 68803912000000,
+      "expected": 68803912000000
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 68803912000000,
+      "expected": 68803912000000
+    },
+    {
+      "formula": "( {a} )",
+      "value": 68803912000000,
+      "expected": 68803912000000
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 68803912000000,
+      "expected": 68803912000000
+    },
+    {
+      "formula": "{a}",
+      "value": 8.6242264e-20,
+      "expected": 0
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 8.6242264e-20,
+      "expected": 0
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 8.6242264e-20,
+      "expected": 0
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 8.6242264e-20,
+      "expected": 0
+    },
+    {
+      "formula": "( {a} )",
+      "value": 8.6242264e-20,
+      "expected": 0
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 8.6242264e-20,
+      "expected": 0
+    },
+    {
+      "formula": "{a}",
+      "value": -6.97306929e-10,
+      "expected": 0
+    },
+    {
+      "formula": "0 - {a}",
+      "value": -6.97306929e-10,
+      "expected": 0
+    },
+    {
+      "formula": "{a} * 1",
+      "value": -6.97306929e-10,
+      "expected": 0
+    },
+    {
+      "formula": "1 * {a}",
+      "value": -6.97306929e-10,
+      "expected": 0
+    },
+    {
+      "formula": "( {a} )",
+      "value": -6.97306929e-10,
+      "expected": 0
+    },
+    {
+      "formula": "ABS({a})",
+      "value": -6.97306929e-10,
+      "expected": 0
+    },
+    {
+      "formula": "{a}",
+      "value": 4941404210000000,
+      "expected": 4941404210000000
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 4941404210000000,
+      "expected": -4941404210000000
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 4941404210000000,
+      "expected": 4941404210000000
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 4941404210000000,
+      "expected": 4941404210000000
+    },
+    {
+      "formula": "( {a} )",
+      "value": 4941404210000000,
+      "expected": 4941404210000000
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 4941404210000000,
+      "expected": 4941404210000000
+    },
+    {
+      "formula": "{a}",
+      "value": -38520.4248,
+      "expected": -38520.4248
+    },
+    {
+      "formula": "0 - {a}",
+      "value": -38520.4248,
+      "expected": 38520.4248
+    },
+    {
+      "formula": "{a} * 1",
+      "value": -38520.4248,
+      "expected": -38520.4248
+    },
+    {
+      "formula": "1 * {a}",
+      "value": -38520.4248,
+      "expected": -38520.4248
+    },
+    {
+      "formula": "( {a} )",
+      "value": -38520.4248,
+      "expected": -38520.4248
+    },
+    {
+      "formula": "ABS({a})",
+      "value": -38520.4248,
+      "expected": 38520.4248
+    },
+    {
+      "formula": "{a}",
+      "value": 5.64523465e-11,
+      "expected": 0
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 5.64523465e-11,
+      "expected": 0
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 5.64523465e-11,
+      "expected": 0
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 5.64523465e-11,
+      "expected": 0
+    },
+    {
+      "formula": "( {a} )",
+      "value": 5.64523465e-11,
+      "expected": 0
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 5.64523465e-11,
+      "expected": 0
+    },
+    {
+      "formula": "{a}",
+      "value": 8.52070142e-19,
+      "expected": 0
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 8.52070142e-19,
+      "expected": 0
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 8.52070142e-19,
+      "expected": 0
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 8.52070142e-19,
+      "expected": 0
+    },
+    {
+      "formula": "( {a} )",
+      "value": 8.52070142e-19,
+      "expected": 0
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 8.52070142e-19,
+      "expected": 0
+    },
+    {
+      "formula": "{a}",
+      "value": 5142833020000000,
+      "expected": 5142833020000000
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 5142833020000000,
+      "expected": -5142833020000000
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 5142833020000000,
+      "expected": 5142833020000000
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 5142833020000000,
+      "expected": 5142833020000000
+    },
+    {
+      "formula": "( {a} )",
+      "value": 5142833020000000,
+      "expected": 5142833020000000
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 5142833020000000,
+      "expected": 5142833020000000
+    },
+    {
+      "formula": "{a}",
+      "value": 6.45712899e-18,
+      "expected": 0
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 6.45712899e-18,
+      "expected": 0
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 6.45712899e-18,
+      "expected": 0
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 6.45712899e-18,
+      "expected": 0
+    },
+    {
+      "formula": "( {a} )",
+      "value": 6.45712899e-18,
+      "expected": 0
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 6.45712899e-18,
+      "expected": 0
+    },
+    {
+      "formula": "{a}",
+      "value": 0.0000148572764,
+      "expected": 0.000015
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 0.0000148572764,
+      "expected": -0.000015
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 0.0000148572764,
+      "expected": 0.000015
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 0.0000148572764,
+      "expected": 0.000015
+    },
+    {
+      "formula": "( {a} )",
+      "value": 0.0000148572764,
+      "expected": 0.000015
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 0.0000148572764,
+      "expected": 0.000015
+    },
+    {
+      "formula": "{a}",
+      "value": 4.77514457e-21,
+      "expected": 0
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 4.77514457e-21,
+      "expected": 0
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 4.77514457e-21,
+      "expected": 0
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 4.77514457e-21,
+      "expected": 0
+    },
+    {
+      "formula": "( {a} )",
+      "value": 4.77514457e-21,
+      "expected": 0
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 4.77514457e-21,
+      "expected": 0
+    },
+    {
+      "formula": "{a}",
+      "value": 4.95168754e-8,
+      "expected": 0
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 4.95168754e-8,
+      "expected": 0
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 4.95168754e-8,
+      "expected": 0
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 4.95168754e-8,
+      "expected": 0
+    },
+    {
+      "formula": "( {a} )",
+      "value": 4.95168754e-8,
+      "expected": 0
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 4.95168754e-8,
+      "expected": 0
+    },
+    {
+      "formula": "{a}",
+      "value": -0.0799626281,
+      "expected": -0.079963
+    },
+    {
+      "formula": "0 - {a}",
+      "value": -0.0799626281,
+      "expected": 0.079963
+    },
+    {
+      "formula": "{a} * 1",
+      "value": -0.0799626281,
+      "expected": -0.079963
+    },
+    {
+      "formula": "1 * {a}",
+      "value": -0.0799626281,
+      "expected": -0.079963
+    },
+    {
+      "formula": "( {a} )",
+      "value": -0.0799626281,
+      "expected": -0.079963
+    },
+    {
+      "formula": "ABS({a})",
+      "value": -0.0799626281,
+      "expected": 0.079963
+    },
+    {
+      "formula": "{a}",
+      "value": -0.00000611797008,
+      "expected": -0.000006
+    },
+    {
+      "formula": "0 - {a}",
+      "value": -0.00000611797008,
+      "expected": 0.000006
+    },
+    {
+      "formula": "{a} * 1",
+      "value": -0.00000611797008,
+      "expected": -0.000006
+    },
+    {
+      "formula": "1 * {a}",
+      "value": -0.00000611797008,
+      "expected": -0.000006
+    },
+    {
+      "formula": "( {a} )",
+      "value": -0.00000611797008,
+      "expected": -0.000006
+    },
+    {
+      "formula": "ABS({a})",
+      "value": -0.00000611797008,
+      "expected": 0.000006
+    },
+    {
+      "formula": "{a}",
+      "value": 7.90550394e+23,
+      "expected": 7.90550394e+23
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 7.90550394e+23,
+      "expected": -7.90550394e+23
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 7.90550394e+23,
+      "expected": 7.90550394e+23
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 7.90550394e+23,
+      "expected": 7.90550394e+23
+    },
+    {
+      "formula": "( {a} )",
+      "value": 7.90550394e+23,
+      "expected": 7.90550394e+23
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 7.90550394e+23,
+      "expected": 7.90550394e+23
+    },
+    {
+      "formula": "{a}",
+      "value": -9507019.26,
+      "expected": -9507019.26
+    },
+    {
+      "formula": "0 - {a}",
+      "value": -9507019.26,
+      "expected": 9507019.26
+    },
+    {
+      "formula": "{a} * 1",
+      "value": -9507019.26,
+      "expected": -9507019.26
+    },
+    {
+      "formula": "1 * {a}",
+      "value": -9507019.26,
+      "expected": -9507019.26
+    },
+    {
+      "formula": "( {a} )",
+      "value": -9507019.26,
+      "expected": -9507019.26
+    },
+    {
+      "formula": "ABS({a})",
+      "value": -9507019.26,
+      "expected": 9507019.26
+    },
+    {
+      "formula": "{a}",
+      "value": -2.81766116e-22,
+      "expected": 0
+    },
+    {
+      "formula": "0 - {a}",
+      "value": -2.81766116e-22,
+      "expected": 0
+    },
+    {
+      "formula": "{a} * 1",
+      "value": -2.81766116e-22,
+      "expected": 0
+    },
+    {
+      "formula": "1 * {a}",
+      "value": -2.81766116e-22,
+      "expected": 0
+    },
+    {
+      "formula": "( {a} )",
+      "value": -2.81766116e-22,
+      "expected": 0
+    },
+    {
+      "formula": "ABS({a})",
+      "value": -2.81766116e-22,
+      "expected": 0
+    },
+    {
+      "formula": "{a}",
+      "value": 1.77250584e-13,
+      "expected": 0
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 1.77250584e-13,
+      "expected": 0
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 1.77250584e-13,
+      "expected": 0
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 1.77250584e-13,
+      "expected": 0
+    },
+    {
+      "formula": "( {a} )",
+      "value": 1.77250584e-13,
+      "expected": 0
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 1.77250584e-13,
+      "expected": 0
+    },
+    {
+      "formula": "{a}",
+      "value": 4246665590000000,
+      "expected": 4246665590000000
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 4246665590000000,
+      "expected": -4246665590000000
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 4246665590000000,
+      "expected": 4246665590000000
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 4246665590000000,
+      "expected": 4246665590000000
+    },
+    {
+      "formula": "( {a} )",
+      "value": 4246665590000000,
+      "expected": 4246665590000000
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 4246665590000000,
+      "expected": 4246665590000000
+    },
+    {
+      "formula": "{a}",
+      "value": -7.35443215e+22,
+      "expected": -7.35443215e+22
+    },
+    {
+      "formula": "0 - {a}",
+      "value": -7.35443215e+22,
+      "expected": 7.35443215e+22
+    },
+    {
+      "formula": "{a} * 1",
+      "value": -7.35443215e+22,
+      "expected": -7.35443215e+22
+    },
+    {
+      "formula": "1 * {a}",
+      "value": -7.35443215e+22,
+      "expected": -7.35443215e+22
+    },
+    {
+      "formula": "( {a} )",
+      "value": -7.35443215e+22,
+      "expected": -7.35443215e+22
+    },
+    {
+      "formula": "ABS({a})",
+      "value": -7.35443215e+22,
+      "expected": 7.35443215e+22
+    },
+    {
+      "formula": "{a}",
+      "value": -44174791400000000,
+      "expected": -44174791400000000
+    },
+    {
+      "formula": "0 - {a}",
+      "value": -44174791400000000,
+      "expected": 44174791400000000
+    },
+    {
+      "formula": "{a} * 1",
+      "value": -44174791400000000,
+      "expected": -44174791400000000
+    },
+    {
+      "formula": "1 * {a}",
+      "value": -44174791400000000,
+      "expected": -44174791400000000
+    },
+    {
+      "formula": "( {a} )",
+      "value": -44174791400000000,
+      "expected": -44174791400000000
+    },
+    {
+      "formula": "ABS({a})",
+      "value": -44174791400000000,
+      "expected": 44174791400000000
+    },
+    {
+      "formula": "{a}",
+      "value": -7.30633555e-14,
+      "expected": 0
+    },
+    {
+      "formula": "0 - {a}",
+      "value": -7.30633555e-14,
+      "expected": 0
+    },
+    {
+      "formula": "{a} * 1",
+      "value": -7.30633555e-14,
+      "expected": 0
+    },
+    {
+      "formula": "1 * {a}",
+      "value": -7.30633555e-14,
+      "expected": 0
+    },
+    {
+      "formula": "( {a} )",
+      "value": -7.30633555e-14,
+      "expected": 0
+    },
+    {
+      "formula": "ABS({a})",
+      "value": -7.30633555e-14,
+      "expected": 0
+    },
+    {
+      "formula": "{a}",
+      "value": 0.00000286113258,
+      "expected": 0.000003
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 0.00000286113258,
+      "expected": -0.000003
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 0.00000286113258,
+      "expected": 0.000003
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 0.00000286113258,
+      "expected": 0.000003
+    },
+    {
+      "formula": "( {a} )",
+      "value": 0.00000286113258,
+      "expected": 0.000003
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 0.00000286113258,
+      "expected": 0.000003
+    },
+    {
+      "formula": "{a}",
+      "value": 49896659400000000,
+      "expected": 49896659400000000
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 49896659400000000,
+      "expected": -49896659400000000
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 49896659400000000,
+      "expected": 49896659400000000
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 49896659400000000,
+      "expected": 49896659400000000
+    },
+    {
+      "formula": "( {a} )",
+      "value": 49896659400000000,
+      "expected": 49896659400000000
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 49896659400000000,
+      "expected": 49896659400000000
+    },
+    {
+      "formula": "{a}",
+      "value": -3.05149477e-12,
+      "expected": 0
+    },
+    {
+      "formula": "0 - {a}",
+      "value": -3.05149477e-12,
+      "expected": 0
+    },
+    {
+      "formula": "{a} * 1",
+      "value": -3.05149477e-12,
+      "expected": 0
+    },
+    {
+      "formula": "1 * {a}",
+      "value": -3.05149477e-12,
+      "expected": 0
+    },
+    {
+      "formula": "( {a} )",
+      "value": -3.05149477e-12,
+      "expected": 0
+    },
+    {
+      "formula": "ABS({a})",
+      "value": -3.05149477e-12,
+      "expected": 0
+    },
+    {
+      "formula": "{a}",
+      "value": -9454248970000000000,
+      "expected": -9454248970000000000
+    },
+    {
+      "formula": "0 - {a}",
+      "value": -9454248970000000000,
+      "expected": 9454248970000000000
+    },
+    {
+      "formula": "{a} * 1",
+      "value": -9454248970000000000,
+      "expected": -9454248970000000000
+    },
+    {
+      "formula": "1 * {a}",
+      "value": -9454248970000000000,
+      "expected": -9454248970000000000
+    },
+    {
+      "formula": "( {a} )",
+      "value": -9454248970000000000,
+      "expected": -9454248970000000000
+    },
+    {
+      "formula": "ABS({a})",
+      "value": -9454248970000000000,
+      "expected": 9454248970000000000
+    },
+    {
+      "formula": "{a}",
+      "value": -7.33961156e-18,
+      "expected": 0
+    },
+    {
+      "formula": "0 - {a}",
+      "value": -7.33961156e-18,
+      "expected": 0
+    },
+    {
+      "formula": "{a} * 1",
+      "value": -7.33961156e-18,
+      "expected": 0
+    },
+    {
+      "formula": "1 * {a}",
+      "value": -7.33961156e-18,
+      "expected": 0
+    },
+    {
+      "formula": "( {a} )",
+      "value": -7.33961156e-18,
+      "expected": 0
+    },
+    {
+      "formula": "ABS({a})",
+      "value": -7.33961156e-18,
+      "expected": 0
+    },
+    {
+      "formula": "{a}",
+      "value": 6.10880765e-22,
+      "expected": 0
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 6.10880765e-22,
+      "expected": 0
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 6.10880765e-22,
+      "expected": 0
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 6.10880765e-22,
+      "expected": 0
+    },
+    {
+      "formula": "( {a} )",
+      "value": 6.10880765e-22,
+      "expected": 0
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 6.10880765e-22,
+      "expected": 0
+    },
+    {
+      "formula": "{a}",
+      "value": -850.313297,
+      "expected": -850.313297
+    },
+    {
+      "formula": "0 - {a}",
+      "value": -850.313297,
+      "expected": 850.313297
+    },
+    {
+      "formula": "{a} * 1",
+      "value": -850.313297,
+      "expected": -850.313297
+    },
+    {
+      "formula": "1 * {a}",
+      "value": -850.313297,
+      "expected": -850.313297
+    },
+    {
+      "formula": "( {a} )",
+      "value": -850.313297,
+      "expected": -850.313297
+    },
+    {
+      "formula": "ABS({a})",
+      "value": -850.313297,
+      "expected": 850.313297
+    },
+    {
+      "formula": "{a}",
+      "value": -1.66275982e-21,
+      "expected": 0
+    },
+    {
+      "formula": "0 - {a}",
+      "value": -1.66275982e-21,
+      "expected": 0
+    },
+    {
+      "formula": "{a} * 1",
+      "value": -1.66275982e-21,
+      "expected": 0
+    },
+    {
+      "formula": "1 * {a}",
+      "value": -1.66275982e-21,
+      "expected": 0
+    },
+    {
+      "formula": "( {a} )",
+      "value": -1.66275982e-21,
+      "expected": 0
+    },
+    {
+      "formula": "ABS({a})",
+      "value": -1.66275982e-21,
+      "expected": 0
+    },
+    {
+      "formula": "{a}",
+      "value": -0.0351543291,
+      "expected": -0.035154
+    },
+    {
+      "formula": "0 - {a}",
+      "value": -0.0351543291,
+      "expected": 0.035154
+    },
+    {
+      "formula": "{a} * 1",
+      "value": -0.0351543291,
+      "expected": -0.035154
+    },
+    {
+      "formula": "1 * {a}",
+      "value": -0.0351543291,
+      "expected": -0.035154
+    },
+    {
+      "formula": "( {a} )",
+      "value": -0.0351543291,
+      "expected": -0.035154
+    },
+    {
+      "formula": "ABS({a})",
+      "value": -0.0351543291,
+      "expected": 0.035154
+    },
+    {
+      "formula": "{a}",
+      "value": -7743510610,
+      "expected": -7743510610
+    },
+    {
+      "formula": "0 - {a}",
+      "value": -7743510610,
+      "expected": 7743510610
+    },
+    {
+      "formula": "{a} * 1",
+      "value": -7743510610,
+      "expected": -7743510610
+    },
+    {
+      "formula": "1 * {a}",
+      "value": -7743510610,
+      "expected": -7743510610
+    },
+    {
+      "formula": "( {a} )",
+      "value": -7743510610,
+      "expected": -7743510610
+    },
+    {
+      "formula": "ABS({a})",
+      "value": -7743510610,
+      "expected": 7743510610
+    },
+    {
+      "formula": "{a}",
+      "value": 668862263000000000,
+      "expected": 668862263000000000
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 668862263000000000,
+      "expected": -668862263000000000
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 668862263000000000,
+      "expected": 668862263000000000
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 668862263000000000,
+      "expected": 668862263000000000
+    },
+    {
+      "formula": "( {a} )",
+      "value": 668862263000000000,
+      "expected": 668862263000000000
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 668862263000000000,
+      "expected": 668862263000000000
+    },
+    {
+      "formula": "{a}",
+      "value": 8269243240000,
+      "expected": 8269243240000
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 8269243240000,
+      "expected": -8269243240000
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 8269243240000,
+      "expected": 8269243240000
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 8269243240000,
+      "expected": 8269243240000
+    },
+    {
+      "formula": "( {a} )",
+      "value": 8269243240000,
+      "expected": 8269243240000
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 8269243240000,
+      "expected": 8269243240000
+    },
+    {
+      "formula": "{a}",
+      "value": 246559972000000000000,
+      "expected": 246559972000000000000
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 246559972000000000000,
+      "expected": -246559972000000000000
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 246559972000000000000,
+      "expected": 246559972000000000000
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 246559972000000000000,
+      "expected": 246559972000000000000
+    },
+    {
+      "formula": "( {a} )",
+      "value": 246559972000000000000,
+      "expected": 246559972000000000000
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 246559972000000000000,
+      "expected": 246559972000000000000
+    },
+    {
+      "formula": "{a}",
+      "value": -94.5092758,
+      "expected": -94.509276
+    },
+    {
+      "formula": "0 - {a}",
+      "value": -94.5092758,
+      "expected": 94.509276
+    },
+    {
+      "formula": "{a} * 1",
+      "value": -94.5092758,
+      "expected": -94.509276
+    },
+    {
+      "formula": "1 * {a}",
+      "value": -94.5092758,
+      "expected": -94.509276
+    },
+    {
+      "formula": "( {a} )",
+      "value": -94.5092758,
+      "expected": -94.509276
+    },
+    {
+      "formula": "ABS({a})",
+      "value": -94.5092758,
+      "expected": 94.509276
+    },
+    {
+      "formula": "{a}",
+      "value": 9117.19377,
+      "expected": 9117.19377
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 9117.19377,
+      "expected": -9117.19377
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 9117.19377,
+      "expected": 9117.19377
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 9117.19377,
+      "expected": 9117.19377
+    },
+    {
+      "formula": "( {a} )",
+      "value": 9117.19377,
+      "expected": 9117.19377
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 9117.19377,
+      "expected": 9117.19377
+    },
+    {
+      "formula": "{a}",
+      "value": -8324458390000000000,
+      "expected": -8324458390000000000
+    },
+    {
+      "formula": "0 - {a}",
+      "value": -8324458390000000000,
+      "expected": 8324458390000000000
+    },
+    {
+      "formula": "{a} * 1",
+      "value": -8324458390000000000,
+      "expected": -8324458390000000000
+    },
+    {
+      "formula": "1 * {a}",
+      "value": -8324458390000000000,
+      "expected": -8324458390000000000
+    },
+    {
+      "formula": "( {a} )",
+      "value": -8324458390000000000,
+      "expected": -8324458390000000000
+    },
+    {
+      "formula": "ABS({a})",
+      "value": -8324458390000000000,
+      "expected": 8324458390000000000
+    },
+    {
+      "formula": "{a}",
+      "value": 7.57701245e-9,
+      "expected": 0
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 7.57701245e-9,
+      "expected": 0
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 7.57701245e-9,
+      "expected": 0
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 7.57701245e-9,
+      "expected": 0
+    },
+    {
+      "formula": "( {a} )",
+      "value": 7.57701245e-9,
+      "expected": 0
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 7.57701245e-9,
+      "expected": 0
+    },
+    {
+      "formula": "{a}",
+      "value": -0.0000457459213,
+      "expected": -0.000046
+    },
+    {
+      "formula": "0 - {a}",
+      "value": -0.0000457459213,
+      "expected": 0.000046
+    },
+    {
+      "formula": "{a} * 1",
+      "value": -0.0000457459213,
+      "expected": -0.000046
+    },
+    {
+      "formula": "1 * {a}",
+      "value": -0.0000457459213,
+      "expected": -0.000046
+    },
+    {
+      "formula": "( {a} )",
+      "value": -0.0000457459213,
+      "expected": -0.000046
+    },
+    {
+      "formula": "ABS({a})",
+      "value": -0.0000457459213,
+      "expected": 0.000046
+    },
+    {
+      "formula": "{a}",
+      "value": -3688.06237,
+      "expected": -3688.06237
+    },
+    {
+      "formula": "0 - {a}",
+      "value": -3688.06237,
+      "expected": 3688.06237
+    },
+    {
+      "formula": "{a} * 1",
+      "value": -3688.06237,
+      "expected": -3688.06237
+    },
+    {
+      "formula": "1 * {a}",
+      "value": -3688.06237,
+      "expected": -3688.06237
+    },
+    {
+      "formula": "( {a} )",
+      "value": -3688.06237,
+      "expected": -3688.06237
+    },
+    {
+      "formula": "ABS({a})",
+      "value": -3688.06237,
+      "expected": 3688.06237
+    },
+    {
+      "formula": "{a}",
+      "value": -9.0634835e+22,
+      "expected": -9.0634835e+22
+    },
+    {
+      "formula": "0 - {a}",
+      "value": -9.0634835e+22,
+      "expected": 9.0634835e+22
+    },
+    {
+      "formula": "{a} * 1",
+      "value": -9.0634835e+22,
+      "expected": -9.0634835e+22
+    },
+    {
+      "formula": "1 * {a}",
+      "value": -9.0634835e+22,
+      "expected": -9.0634835e+22
+    },
+    {
+      "formula": "( {a} )",
+      "value": -9.0634835e+22,
+      "expected": -9.0634835e+22
+    },
+    {
+      "formula": "ABS({a})",
+      "value": -9.0634835e+22,
+      "expected": 9.0634835e+22
+    },
+    {
+      "formula": "{a}",
+      "value": -7.96176586e-13,
+      "expected": 0
+    },
+    {
+      "formula": "0 - {a}",
+      "value": -7.96176586e-13,
+      "expected": 0
+    },
+    {
+      "formula": "{a} * 1",
+      "value": -7.96176586e-13,
+      "expected": 0
+    },
+    {
+      "formula": "1 * {a}",
+      "value": -7.96176586e-13,
+      "expected": 0
+    },
+    {
+      "formula": "( {a} )",
+      "value": -7.96176586e-13,
+      "expected": 0
+    },
+    {
+      "formula": "ABS({a})",
+      "value": -7.96176586e-13,
+      "expected": 0
+    },
+    {
+      "formula": "{a}",
+      "value": 3334355880000,
+      "expected": 3334355880000
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 3334355880000,
+      "expected": -3334355880000
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 3334355880000,
+      "expected": 3334355880000
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 3334355880000,
+      "expected": 3334355880000
+    },
+    {
+      "formula": "( {a} )",
+      "value": 3334355880000,
+      "expected": 3334355880000
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 3334355880000,
+      "expected": 3334355880000
+    },
+    {
+      "formula": "{a}",
+      "value": -2.08931002e-12,
+      "expected": 0
+    },
+    {
+      "formula": "0 - {a}",
+      "value": -2.08931002e-12,
+      "expected": 0
+    },
+    {
+      "formula": "{a} * 1",
+      "value": -2.08931002e-12,
+      "expected": 0
+    },
+    {
+      "formula": "1 * {a}",
+      "value": -2.08931002e-12,
+      "expected": 0
+    },
+    {
+      "formula": "( {a} )",
+      "value": -2.08931002e-12,
+      "expected": 0
+    },
+    {
+      "formula": "ABS({a})",
+      "value": -2.08931002e-12,
+      "expected": 0
+    },
+    {
+      "formula": "{a}",
+      "value": -53687490400000000000,
+      "expected": -53687490400000000000
+    },
+    {
+      "formula": "0 - {a}",
+      "value": -53687490400000000000,
+      "expected": 53687490400000000000
+    },
+    {
+      "formula": "{a} * 1",
+      "value": -53687490400000000000,
+      "expected": -53687490400000000000
+    },
+    {
+      "formula": "1 * {a}",
+      "value": -53687490400000000000,
+      "expected": -53687490400000000000
+    },
+    {
+      "formula": "( {a} )",
+      "value": -53687490400000000000,
+      "expected": -53687490400000000000
+    },
+    {
+      "formula": "ABS({a})",
+      "value": -53687490400000000000,
+      "expected": 53687490400000000000
+    },
+    {
+      "formula": "{a}",
+      "value": 1024555.53,
+      "expected": 1024555.53
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 1024555.53,
+      "expected": -1024555.53
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 1024555.53,
+      "expected": 1024555.53
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 1024555.53,
+      "expected": 1024555.53
+    },
+    {
+      "formula": "( {a} )",
+      "value": 1024555.53,
+      "expected": 1024555.53
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 1024555.53,
+      "expected": 1024555.53
+    },
+    {
+      "formula": "{a}",
+      "value": -5.22920472e-17,
+      "expected": 0
+    },
+    {
+      "formula": "0 - {a}",
+      "value": -5.22920472e-17,
+      "expected": 0
+    },
+    {
+      "formula": "{a} * 1",
+      "value": -5.22920472e-17,
+      "expected": 0
+    },
+    {
+      "formula": "1 * {a}",
+      "value": -5.22920472e-17,
+      "expected": 0
+    },
+    {
+      "formula": "( {a} )",
+      "value": -5.22920472e-17,
+      "expected": 0
+    },
+    {
+      "formula": "ABS({a})",
+      "value": -5.22920472e-17,
+      "expected": 0
+    },
+    {
+      "formula": "{a}",
+      "value": 0.000917549735,
+      "expected": 0.000918
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 0.000917549735,
+      "expected": -0.000918
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 0.000917549735,
+      "expected": 0.000918
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 0.000917549735,
+      "expected": 0.000918
+    },
+    {
+      "formula": "( {a} )",
+      "value": 0.000917549735,
+      "expected": 0.000918
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 0.000917549735,
+      "expected": 0.000918
+    },
+    {
+      "formula": "{a}",
+      "value": 752383.593,
+      "expected": 752383.593
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 752383.593,
+      "expected": -752383.593
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 752383.593,
+      "expected": 752383.593
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 752383.593,
+      "expected": 752383.593
+    },
+    {
+      "formula": "( {a} )",
+      "value": 752383.593,
+      "expected": 752383.593
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 752383.593,
+      "expected": 752383.593
+    },
+    {
+      "formula": "{a}",
+      "value": -6.73475528e-10,
+      "expected": 0
+    },
+    {
+      "formula": "0 - {a}",
+      "value": -6.73475528e-10,
+      "expected": 0
+    },
+    {
+      "formula": "{a} * 1",
+      "value": -6.73475528e-10,
+      "expected": 0
+    },
+    {
+      "formula": "1 * {a}",
+      "value": -6.73475528e-10,
+      "expected": 0
+    },
+    {
+      "formula": "( {a} )",
+      "value": -6.73475528e-10,
+      "expected": 0
+    },
+    {
+      "formula": "ABS({a})",
+      "value": -6.73475528e-10,
+      "expected": 0
+    },
+    {
+      "formula": "{a}",
+      "value": -4.05290781e-9,
+      "expected": 0
+    },
+    {
+      "formula": "0 - {a}",
+      "value": -4.05290781e-9,
+      "expected": 0
+    },
+    {
+      "formula": "{a} * 1",
+      "value": -4.05290781e-9,
+      "expected": 0
+    },
+    {
+      "formula": "1 * {a}",
+      "value": -4.05290781e-9,
+      "expected": 0
+    },
+    {
+      "formula": "( {a} )",
+      "value": -4.05290781e-9,
+      "expected": 0
+    },
+    {
+      "formula": "ABS({a})",
+      "value": -4.05290781e-9,
+      "expected": 0
+    },
+    {
+      "formula": "{a}",
+      "value": 7.35586592e-14,
+      "expected": 0
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 7.35586592e-14,
+      "expected": 0
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 7.35586592e-14,
+      "expected": 0
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 7.35586592e-14,
+      "expected": 0
+    },
+    {
+      "formula": "( {a} )",
+      "value": 7.35586592e-14,
+      "expected": 0
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 7.35586592e-14,
+      "expected": 0
+    },
+    {
+      "formula": "{a}",
+      "value": 6821629730000000,
+      "expected": 6821629730000000
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 6821629730000000,
+      "expected": -6821629730000000
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 6821629730000000,
+      "expected": 6821629730000000
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 6821629730000000,
+      "expected": 6821629730000000
+    },
+    {
+      "formula": "( {a} )",
+      "value": 6821629730000000,
+      "expected": 6821629730000000
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 6821629730000000,
+      "expected": 6821629730000000
+    },
+    {
+      "formula": "{a}",
+      "value": 89586008400000,
+      "expected": 89586008400000
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 89586008400000,
+      "expected": -89586008400000
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 89586008400000,
+      "expected": 89586008400000
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 89586008400000,
+      "expected": 89586008400000
+    },
+    {
+      "formula": "( {a} )",
+      "value": 89586008400000,
+      "expected": 89586008400000
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 89586008400000,
+      "expected": 89586008400000
+    },
+    {
+      "formula": "{a}",
+      "value": -7.58918267e-18,
+      "expected": 0
+    },
+    {
+      "formula": "0 - {a}",
+      "value": -7.58918267e-18,
+      "expected": 0
+    },
+    {
+      "formula": "{a} * 1",
+      "value": -7.58918267e-18,
+      "expected": 0
+    },
+    {
+      "formula": "1 * {a}",
+      "value": -7.58918267e-18,
+      "expected": 0
+    },
+    {
+      "formula": "( {a} )",
+      "value": -7.58918267e-18,
+      "expected": 0
+    },
+    {
+      "formula": "ABS({a})",
+      "value": -7.58918267e-18,
+      "expected": 0
+    },
+    {
+      "formula": "{a}",
+      "value": 9029599700,
+      "expected": 9029599700
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 9029599700,
+      "expected": -9029599700
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 9029599700,
+      "expected": 9029599700
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 9029599700,
+      "expected": 9029599700
+    },
+    {
+      "formula": "( {a} )",
+      "value": 9029599700,
+      "expected": 9029599700
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 9029599700,
+      "expected": 9029599700
+    },
+    {
+      "formula": "{a}",
+      "value": 38182473900000000000,
+      "expected": 38182473900000000000
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 38182473900000000000,
+      "expected": -38182473900000000000
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 38182473900000000000,
+      "expected": 38182473900000000000
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 38182473900000000000,
+      "expected": 38182473900000000000
+    },
+    {
+      "formula": "( {a} )",
+      "value": 38182473900000000000,
+      "expected": 38182473900000000000
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 38182473900000000000,
+      "expected": 38182473900000000000
+    },
+    {
+      "formula": "{a}",
+      "value": -7.36121295e+23,
+      "expected": -7.36121295e+23
+    },
+    {
+      "formula": "0 - {a}",
+      "value": -7.36121295e+23,
+      "expected": 7.36121295e+23
+    },
+    {
+      "formula": "{a} * 1",
+      "value": -7.36121295e+23,
+      "expected": -7.36121295e+23
+    },
+    {
+      "formula": "1 * {a}",
+      "value": -7.36121295e+23,
+      "expected": -7.36121295e+23
+    },
+    {
+      "formula": "( {a} )",
+      "value": -7.36121295e+23,
+      "expected": -7.36121295e+23
+    },
+    {
+      "formula": "ABS({a})",
+      "value": -7.36121295e+23,
+      "expected": 7.36121295e+23
+    },
+    {
+      "formula": "{a}",
+      "value": 0.280245693,
+      "expected": 0.280246
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 0.280245693,
+      "expected": -0.280246
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 0.280245693,
+      "expected": 0.280246
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 0.280245693,
+      "expected": 0.280246
+    },
+    {
+      "formula": "( {a} )",
+      "value": 0.280245693,
+      "expected": 0.280246
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 0.280245693,
+      "expected": 0.280246
+    },
+    {
+      "formula": "{a}",
+      "value": 67961.925,
+      "expected": 67961.925
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 67961.925,
+      "expected": -67961.925
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 67961.925,
+      "expected": 67961.925
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 67961.925,
+      "expected": 67961.925
+    },
+    {
+      "formula": "( {a} )",
+      "value": 67961.925,
+      "expected": 67961.925
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 67961.925,
+      "expected": 67961.925
+    },
+    {
+      "formula": "{a}",
+      "value": 5.66690832e-17,
+      "expected": 0
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 5.66690832e-17,
+      "expected": 0
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 5.66690832e-17,
+      "expected": 0
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 5.66690832e-17,
+      "expected": 0
+    },
+    {
+      "formula": "( {a} )",
+      "value": 5.66690832e-17,
+      "expected": 0
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 5.66690832e-17,
+      "expected": 0
+    },
+    {
+      "formula": "{a}",
+      "value": 9.01300484e-20,
+      "expected": 0
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 9.01300484e-20,
+      "expected": 0
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 9.01300484e-20,
+      "expected": 0
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 9.01300484e-20,
+      "expected": 0
+    },
+    {
+      "formula": "( {a} )",
+      "value": 9.01300484e-20,
+      "expected": 0
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 9.01300484e-20,
+      "expected": 0
+    },
+    {
+      "formula": "{a}",
+      "value": -564287381000000,
+      "expected": -564287381000000
+    },
+    {
+      "formula": "0 - {a}",
+      "value": -564287381000000,
+      "expected": 564287381000000
+    },
+    {
+      "formula": "{a} * 1",
+      "value": -564287381000000,
+      "expected": -564287381000000
+    },
+    {
+      "formula": "1 * {a}",
+      "value": -564287381000000,
+      "expected": -564287381000000
+    },
+    {
+      "formula": "( {a} )",
+      "value": -564287381000000,
+      "expected": -564287381000000
+    },
+    {
+      "formula": "ABS({a})",
+      "value": -564287381000000,
+      "expected": 564287381000000
+    },
+    {
+      "formula": "{a}",
+      "value": 5.17211315,
+      "expected": 5.172113
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 5.17211315,
+      "expected": -5.172113
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 5.17211315,
+      "expected": 5.172113
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 5.17211315,
+      "expected": 5.172113
+    },
+    {
+      "formula": "( {a} )",
+      "value": 5.17211315,
+      "expected": 5.172113
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 5.17211315,
+      "expected": 5.172113
+    },
+    {
+      "formula": "{a}",
+      "value": -1428060.24,
+      "expected": -1428060.24
+    },
+    {
+      "formula": "0 - {a}",
+      "value": -1428060.24,
+      "expected": 1428060.24
+    },
+    {
+      "formula": "{a} * 1",
+      "value": -1428060.24,
+      "expected": -1428060.24
+    },
+    {
+      "formula": "1 * {a}",
+      "value": -1428060.24,
+      "expected": -1428060.24
+    },
+    {
+      "formula": "( {a} )",
+      "value": -1428060.24,
+      "expected": -1428060.24
+    },
+    {
+      "formula": "ABS({a})",
+      "value": -1428060.24,
+      "expected": 1428060.24
+    },
+    {
+      "formula": "{a}",
+      "value": -960189975000000000000,
+      "expected": -960189975000000000000
+    },
+    {
+      "formula": "0 - {a}",
+      "value": -960189975000000000000,
+      "expected": 960189975000000000000
+    },
+    {
+      "formula": "{a} * 1",
+      "value": -960189975000000000000,
+      "expected": -960189975000000000000
+    },
+    {
+      "formula": "1 * {a}",
+      "value": -960189975000000000000,
+      "expected": -960189975000000000000
+    },
+    {
+      "formula": "( {a} )",
+      "value": -960189975000000000000,
+      "expected": -960189975000000000000
+    },
+    {
+      "formula": "ABS({a})",
+      "value": -960189975000000000000,
+      "expected": 960189975000000000000
+    },
+    {
+      "formula": "{a}",
+      "value": -14288151.9,
+      "expected": -14288151.9
+    },
+    {
+      "formula": "0 - {a}",
+      "value": -14288151.9,
+      "expected": 14288151.9
+    },
+    {
+      "formula": "{a} * 1",
+      "value": -14288151.9,
+      "expected": -14288151.9
+    },
+    {
+      "formula": "1 * {a}",
+      "value": -14288151.9,
+      "expected": -14288151.9
+    },
+    {
+      "formula": "( {a} )",
+      "value": -14288151.9,
+      "expected": -14288151.9
+    },
+    {
+      "formula": "ABS({a})",
+      "value": -14288151.9,
+      "expected": 14288151.9
+    },
+    {
+      "formula": "{a}",
+      "value": -1.21106636e-13,
+      "expected": 0
+    },
+    {
+      "formula": "0 - {a}",
+      "value": -1.21106636e-13,
+      "expected": 0
+    },
+    {
+      "formula": "{a} * 1",
+      "value": -1.21106636e-13,
+      "expected": 0
+    },
+    {
+      "formula": "1 * {a}",
+      "value": -1.21106636e-13,
+      "expected": 0
+    },
+    {
+      "formula": "( {a} )",
+      "value": -1.21106636e-13,
+      "expected": 0
+    },
+    {
+      "formula": "ABS({a})",
+      "value": -1.21106636e-13,
+      "expected": 0
+    },
+    {
+      "formula": "{a}",
+      "value": -6645198280000000000,
+      "expected": -6645198280000000000
+    },
+    {
+      "formula": "0 - {a}",
+      "value": -6645198280000000000,
+      "expected": 6645198280000000000
+    },
+    {
+      "formula": "{a} * 1",
+      "value": -6645198280000000000,
+      "expected": -6645198280000000000
+    },
+    {
+      "formula": "1 * {a}",
+      "value": -6645198280000000000,
+      "expected": -6645198280000000000
+    },
+    {
+      "formula": "( {a} )",
+      "value": -6645198280000000000,
+      "expected": -6645198280000000000
+    },
+    {
+      "formula": "ABS({a})",
+      "value": -6645198280000000000,
+      "expected": 6645198280000000000
+    },
+    {
+      "formula": "{a}",
+      "value": 8.3937446e+23,
+      "expected": 8.3937446e+23
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 8.3937446e+23,
+      "expected": -8.3937446e+23
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 8.3937446e+23,
+      "expected": 8.3937446e+23
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 8.3937446e+23,
+      "expected": 8.3937446e+23
+    },
+    {
+      "formula": "( {a} )",
+      "value": 8.3937446e+23,
+      "expected": 8.3937446e+23
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 8.3937446e+23,
+      "expected": 8.3937446e+23
+    },
+    {
+      "formula": "{a}",
+      "value": 6806045940000000,
+      "expected": 6806045940000000
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 6806045940000000,
+      "expected": -6806045940000000
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 6806045940000000,
+      "expected": 6806045940000000
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 6806045940000000,
+      "expected": 6806045940000000
+    },
+    {
+      "formula": "( {a} )",
+      "value": 6806045940000000,
+      "expected": 6806045940000000
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 6806045940000000,
+      "expected": 6806045940000000
+    },
+    {
+      "formula": "{a}",
+      "value": -4.27105479e-17,
+      "expected": 0
+    },
+    {
+      "formula": "0 - {a}",
+      "value": -4.27105479e-17,
+      "expected": 0
+    },
+    {
+      "formula": "{a} * 1",
+      "value": -4.27105479e-17,
+      "expected": 0
+    },
+    {
+      "formula": "1 * {a}",
+      "value": -4.27105479e-17,
+      "expected": 0
+    },
+    {
+      "formula": "( {a} )",
+      "value": -4.27105479e-17,
+      "expected": 0
+    },
+    {
+      "formula": "ABS({a})",
+      "value": -4.27105479e-17,
+      "expected": 0
+    },
+    {
+      "formula": "{a}",
+      "value": 0.0000756875017,
+      "expected": 0.000076
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 0.0000756875017,
+      "expected": -0.000076
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 0.0000756875017,
+      "expected": 0.000076
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 0.0000756875017,
+      "expected": 0.000076
+    },
+    {
+      "formula": "( {a} )",
+      "value": 0.0000756875017,
+      "expected": 0.000076
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 0.0000756875017,
+      "expected": 0.000076
+    },
+    {
+      "formula": "{a}",
+      "value": 9.91954035e-7,
+      "expected": 0.000001
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 9.91954035e-7,
+      "expected": -0.000001
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 9.91954035e-7,
+      "expected": 0.000001
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 9.91954035e-7,
+      "expected": 0.000001
+    },
+    {
+      "formula": "( {a} )",
+      "value": 9.91954035e-7,
+      "expected": 0.000001
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 9.91954035e-7,
+      "expected": 0.000001
+    },
+    {
+      "formula": "{a}",
+      "value": -6.81817601e-19,
+      "expected": 0
+    },
+    {
+      "formula": "0 - {a}",
+      "value": -6.81817601e-19,
+      "expected": 0
+    },
+    {
+      "formula": "{a} * 1",
+      "value": -6.81817601e-19,
+      "expected": 0
+    },
+    {
+      "formula": "1 * {a}",
+      "value": -6.81817601e-19,
+      "expected": 0
+    },
+    {
+      "formula": "( {a} )",
+      "value": -6.81817601e-19,
+      "expected": 0
+    },
+    {
+      "formula": "ABS({a})",
+      "value": -6.81817601e-19,
+      "expected": 0
+    },
+    {
+      "formula": "{a}",
+      "value": -856.564577,
+      "expected": -856.564577
+    },
+    {
+      "formula": "0 - {a}",
+      "value": -856.564577,
+      "expected": 856.564577
+    },
+    {
+      "formula": "{a} * 1",
+      "value": -856.564577,
+      "expected": -856.564577
+    },
+    {
+      "formula": "1 * {a}",
+      "value": -856.564577,
+      "expected": -856.564577
+    },
+    {
+      "formula": "( {a} )",
+      "value": -856.564577,
+      "expected": -856.564577
+    },
+    {
+      "formula": "ABS({a})",
+      "value": -856.564577,
+      "expected": 856.564577
+    },
+    {
+      "formula": "{a}",
+      "value": 0.0348956736,
+      "expected": 0.034896
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 0.0348956736,
+      "expected": -0.034896
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 0.0348956736,
+      "expected": 0.034896
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 0.0348956736,
+      "expected": 0.034896
+    },
+    {
+      "formula": "( {a} )",
+      "value": 0.0348956736,
+      "expected": 0.034896
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 0.0348956736,
+      "expected": 0.034896
+    },
+    {
+      "formula": "{a}",
+      "value": -4.30786249e-19,
+      "expected": 0
+    },
+    {
+      "formula": "0 - {a}",
+      "value": -4.30786249e-19,
+      "expected": 0
+    },
+    {
+      "formula": "{a} * 1",
+      "value": -4.30786249e-19,
+      "expected": 0
+    },
+    {
+      "formula": "1 * {a}",
+      "value": -4.30786249e-19,
+      "expected": 0
+    },
+    {
+      "formula": "( {a} )",
+      "value": -4.30786249e-19,
+      "expected": 0
+    },
+    {
+      "formula": "ABS({a})",
+      "value": -4.30786249e-19,
+      "expected": 0
+    },
+    {
+      "formula": "{a}",
+      "value": 7.04521309e-21,
+      "expected": 0
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 7.04521309e-21,
+      "expected": 0
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 7.04521309e-21,
+      "expected": 0
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 7.04521309e-21,
+      "expected": 0
+    },
+    {
+      "formula": "( {a} )",
+      "value": 7.04521309e-21,
+      "expected": 0
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 7.04521309e-21,
+      "expected": 0
+    },
+    {
+      "formula": "{a}",
+      "value": 21.0872284,
+      "expected": 21.087228
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 21.0872284,
+      "expected": -21.087228
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 21.0872284,
+      "expected": 21.087228
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 21.0872284,
+      "expected": 21.087228
+    },
+    {
+      "formula": "( {a} )",
+      "value": 21.0872284,
+      "expected": 21.087228
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 21.0872284,
+      "expected": 21.087228
+    },
+    {
+      "formula": "{a}",
+      "value": -0.854931867,
+      "expected": -0.854932
+    },
+    {
+      "formula": "0 - {a}",
+      "value": -0.854931867,
+      "expected": 0.854932
+    },
+    {
+      "formula": "{a} * 1",
+      "value": -0.854931867,
+      "expected": -0.854932
+    },
+    {
+      "formula": "1 * {a}",
+      "value": -0.854931867,
+      "expected": -0.854932
+    },
+    {
+      "formula": "( {a} )",
+      "value": -0.854931867,
+      "expected": -0.854932
+    },
+    {
+      "formula": "ABS({a})",
+      "value": -0.854931867,
+      "expected": 0.854932
+    },
+    {
+      "formula": "{a}",
+      "value": 0.00000828931243,
+      "expected": 0.000008
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 0.00000828931243,
+      "expected": -0.000008
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 0.00000828931243,
+      "expected": 0.000008
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 0.00000828931243,
+      "expected": 0.000008
+    },
+    {
+      "formula": "( {a} )",
+      "value": 0.00000828931243,
+      "expected": 0.000008
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 0.00000828931243,
+      "expected": 0.000008
+    },
+    {
+      "formula": "{a}",
+      "value": 4.55374829e-10,
+      "expected": 0
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 4.55374829e-10,
+      "expected": 0
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 4.55374829e-10,
+      "expected": 0
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 4.55374829e-10,
+      "expected": 0
+    },
+    {
+      "formula": "( {a} )",
+      "value": 4.55374829e-10,
+      "expected": 0
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 4.55374829e-10,
+      "expected": 0
+    },
+    {
+      "formula": "{a}",
+      "value": 36525848100,
+      "expected": 36525848100
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 36525848100,
+      "expected": -36525848100
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 36525848100,
+      "expected": 36525848100
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 36525848100,
+      "expected": 36525848100
+    },
+    {
+      "formula": "( {a} )",
+      "value": 36525848100,
+      "expected": 36525848100
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 36525848100,
+      "expected": 36525848100
+    },
+    {
+      "formula": "{a}",
+      "value": 1.31579666e+23,
+      "expected": 1.31579666e+23
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 1.31579666e+23,
+      "expected": -1.31579666e+23
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 1.31579666e+23,
+      "expected": 1.31579666e+23
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 1.31579666e+23,
+      "expected": 1.31579666e+23
+    },
+    {
+      "formula": "( {a} )",
+      "value": 1.31579666e+23,
+      "expected": 1.31579666e+23
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 1.31579666e+23,
+      "expected": 1.31579666e+23
+    },
+    {
+      "formula": "{a}",
+      "value": 0.0916166128,
+      "expected": 0.091617
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 0.0916166128,
+      "expected": -0.091617
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 0.0916166128,
+      "expected": 0.091617
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 0.0916166128,
+      "expected": 0.091617
+    },
+    {
+      "formula": "( {a} )",
+      "value": 0.0916166128,
+      "expected": 0.091617
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 0.0916166128,
+      "expected": 0.091617
+    },
+    {
+      "formula": "{a}",
+      "value": 833816979000000000,
+      "expected": 833816979000000000
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 833816979000000000,
+      "expected": -833816979000000000
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 833816979000000000,
+      "expected": 833816979000000000
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 833816979000000000,
+      "expected": 833816979000000000
+    },
+    {
+      "formula": "( {a} )",
+      "value": 833816979000000000,
+      "expected": 833816979000000000
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 833816979000000000,
+      "expected": 833816979000000000
+    },
+    {
+      "formula": "{a}",
+      "value": 0.0000108726424,
+      "expected": 0.000011
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 0.0000108726424,
+      "expected": -0.000011
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 0.0000108726424,
+      "expected": 0.000011
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 0.0000108726424,
+      "expected": 0.000011
+    },
+    {
+      "formula": "( {a} )",
+      "value": 0.0000108726424,
+      "expected": 0.000011
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 0.0000108726424,
+      "expected": 0.000011
+    },
+    {
+      "formula": "{a}",
+      "value": -9140755220000000000,
+      "expected": -9140755220000000000
+    },
+    {
+      "formula": "0 - {a}",
+      "value": -9140755220000000000,
+      "expected": 9140755220000000000
+    },
+    {
+      "formula": "{a} * 1",
+      "value": -9140755220000000000,
+      "expected": -9140755220000000000
+    },
+    {
+      "formula": "1 * {a}",
+      "value": -9140755220000000000,
+      "expected": -9140755220000000000
+    },
+    {
+      "formula": "( {a} )",
+      "value": -9140755220000000000,
+      "expected": -9140755220000000000
+    },
+    {
+      "formula": "ABS({a})",
+      "value": -9140755220000000000,
+      "expected": 9140755220000000000
+    },
+    {
+      "formula": "{a}",
+      "value": -7.96966911e-18,
+      "expected": 0
+    },
+    {
+      "formula": "0 - {a}",
+      "value": -7.96966911e-18,
+      "expected": 0
+    },
+    {
+      "formula": "{a} * 1",
+      "value": -7.96966911e-18,
+      "expected": 0
+    },
+    {
+      "formula": "1 * {a}",
+      "value": -7.96966911e-18,
+      "expected": 0
+    },
+    {
+      "formula": "( {a} )",
+      "value": -7.96966911e-18,
+      "expected": 0
+    },
+    {
+      "formula": "ABS({a})",
+      "value": -7.96966911e-18,
+      "expected": 0
+    },
+    {
+      "formula": "{a}",
+      "value": 897.807335,
+      "expected": 897.807335
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 897.807335,
+      "expected": -897.807335
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 897.807335,
+      "expected": 897.807335
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 897.807335,
+      "expected": 897.807335
+    },
+    {
+      "formula": "( {a} )",
+      "value": 897.807335,
+      "expected": 897.807335
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 897.807335,
+      "expected": 897.807335
+    },
+    {
+      "formula": "{a}",
+      "value": -35853038100000000,
+      "expected": -35853038100000000
+    },
+    {
+      "formula": "0 - {a}",
+      "value": -35853038100000000,
+      "expected": 35853038100000000
+    },
+    {
+      "formula": "{a} * 1",
+      "value": -35853038100000000,
+      "expected": -35853038100000000
+    },
+    {
+      "formula": "1 * {a}",
+      "value": -35853038100000000,
+      "expected": -35853038100000000
+    },
+    {
+      "formula": "( {a} )",
+      "value": -35853038100000000,
+      "expected": -35853038100000000
+    },
+    {
+      "formula": "ABS({a})",
+      "value": -35853038100000000,
+      "expected": 35853038100000000
+    },
+    {
+      "formula": "{a}",
+      "value": 47756038000000000,
+      "expected": 47756038000000000
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 47756038000000000,
+      "expected": -47756038000000000
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 47756038000000000,
+      "expected": 47756038000000000
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 47756038000000000,
+      "expected": 47756038000000000
+    },
+    {
+      "formula": "( {a} )",
+      "value": 47756038000000000,
+      "expected": 47756038000000000
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 47756038000000000,
+      "expected": 47756038000000000
+    },
+    {
+      "formula": "{a}",
+      "value": -6827298930000000,
+      "expected": -6827298930000000
+    },
+    {
+      "formula": "0 - {a}",
+      "value": -6827298930000000,
+      "expected": 6827298930000000
+    },
+    {
+      "formula": "{a} * 1",
+      "value": -6827298930000000,
+      "expected": -6827298930000000
+    },
+    {
+      "formula": "1 * {a}",
+      "value": -6827298930000000,
+      "expected": -6827298930000000
+    },
+    {
+      "formula": "( {a} )",
+      "value": -6827298930000000,
+      "expected": -6827298930000000
+    },
+    {
+      "formula": "ABS({a})",
+      "value": -6827298930000000,
+      "expected": 6827298930000000
+    },
+    {
+      "formula": "{a}",
+      "value": -0.0213670986,
+      "expected": -0.021367
+    },
+    {
+      "formula": "0 - {a}",
+      "value": -0.0213670986,
+      "expected": 0.021367
+    },
+    {
+      "formula": "{a} * 1",
+      "value": -0.0213670986,
+      "expected": -0.021367
+    },
+    {
+      "formula": "1 * {a}",
+      "value": -0.0213670986,
+      "expected": -0.021367
+    },
+    {
+      "formula": "( {a} )",
+      "value": -0.0213670986,
+      "expected": -0.021367
+    },
+    {
+      "formula": "ABS({a})",
+      "value": -0.0213670986,
+      "expected": 0.021367
+    },
+    {
+      "formula": "{a}",
+      "value": 544764562000000000000,
+      "expected": 544764562000000000000
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 544764562000000000000,
+      "expected": -544764562000000000000
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 544764562000000000000,
+      "expected": 544764562000000000000
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 544764562000000000000,
+      "expected": 544764562000000000000
+    },
+    {
+      "formula": "( {a} )",
+      "value": 544764562000000000000,
+      "expected": 544764562000000000000
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 544764562000000000000,
+      "expected": 544764562000000000000
+    },
+    {
+      "formula": "{a}",
+      "value": 636015047000000,
+      "expected": 636015047000000
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 636015047000000,
+      "expected": -636015047000000
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 636015047000000,
+      "expected": 636015047000000
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 636015047000000,
+      "expected": 636015047000000
+    },
+    {
+      "formula": "( {a} )",
+      "value": 636015047000000,
+      "expected": 636015047000000
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 636015047000000,
+      "expected": 636015047000000
+    },
+    {
+      "formula": "{a}",
+      "value": -59989308400000000000,
+      "expected": -59989308400000000000
+    },
+    {
+      "formula": "0 - {a}",
+      "value": -59989308400000000000,
+      "expected": 59989308400000000000
+    },
+    {
+      "formula": "{a} * 1",
+      "value": -59989308400000000000,
+      "expected": -59989308400000000000
+    },
+    {
+      "formula": "1 * {a}",
+      "value": -59989308400000000000,
+      "expected": -59989308400000000000
+    },
+    {
+      "formula": "( {a} )",
+      "value": -59989308400000000000,
+      "expected": -59989308400000000000
+    },
+    {
+      "formula": "ABS({a})",
+      "value": -59989308400000000000,
+      "expected": 59989308400000000000
+    },
+    {
+      "formula": "{a}",
+      "value": -58710181200,
+      "expected": -58710181200
+    },
+    {
+      "formula": "0 - {a}",
+      "value": -58710181200,
+      "expected": 58710181200
+    },
+    {
+      "formula": "{a} * 1",
+      "value": -58710181200,
+      "expected": -58710181200
+    },
+    {
+      "formula": "1 * {a}",
+      "value": -58710181200,
+      "expected": -58710181200
+    },
+    {
+      "formula": "( {a} )",
+      "value": -58710181200,
+      "expected": -58710181200
+    },
+    {
+      "formula": "ABS({a})",
+      "value": -58710181200,
+      "expected": 58710181200
+    },
+    {
+      "formula": "{a}",
+      "value": 6.46593895e-18,
+      "expected": 0
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 6.46593895e-18,
+      "expected": 0
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 6.46593895e-18,
+      "expected": 0
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 6.46593895e-18,
+      "expected": 0
+    },
+    {
+      "formula": "( {a} )",
+      "value": 6.46593895e-18,
+      "expected": 0
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 6.46593895e-18,
+      "expected": 0
+    },
+    {
+      "formula": "{a}",
+      "value": 3.38497401e-21,
+      "expected": 0
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 3.38497401e-21,
+      "expected": 0
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 3.38497401e-21,
+      "expected": 0
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 3.38497401e-21,
+      "expected": 0
+    },
+    {
+      "formula": "( {a} )",
+      "value": 3.38497401e-21,
+      "expected": 0
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 3.38497401e-21,
+      "expected": 0
+    },
+    {
+      "formula": "{a}",
+      "value": -757027758000000,
+      "expected": -757027758000000
+    },
+    {
+      "formula": "0 - {a}",
+      "value": -757027758000000,
+      "expected": 757027758000000
+    },
+    {
+      "formula": "{a} * 1",
+      "value": -757027758000000,
+      "expected": -757027758000000
+    },
+    {
+      "formula": "1 * {a}",
+      "value": -757027758000000,
+      "expected": -757027758000000
+    },
+    {
+      "formula": "( {a} )",
+      "value": -757027758000000,
+      "expected": -757027758000000
+    },
+    {
+      "formula": "ABS({a})",
+      "value": -757027758000000,
+      "expected": 757027758000000
+    },
+    {
+      "formula": "{a}",
+      "value": -6.50232862e-14,
+      "expected": 0
+    },
+    {
+      "formula": "0 - {a}",
+      "value": -6.50232862e-14,
+      "expected": 0
+    },
+    {
+      "formula": "{a} * 1",
+      "value": -6.50232862e-14,
+      "expected": 0
+    },
+    {
+      "formula": "1 * {a}",
+      "value": -6.50232862e-14,
+      "expected": 0
+    },
+    {
+      "formula": "( {a} )",
+      "value": -6.50232862e-14,
+      "expected": 0
+    },
+    {
+      "formula": "ABS({a})",
+      "value": -6.50232862e-14,
+      "expected": 0
+    },
+    {
+      "formula": "{a}",
+      "value": 2.43680856e-21,
+      "expected": 0
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 2.43680856e-21,
+      "expected": 0
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 2.43680856e-21,
+      "expected": 0
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 2.43680856e-21,
+      "expected": 0
+    },
+    {
+      "formula": "( {a} )",
+      "value": 2.43680856e-21,
+      "expected": 0
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 2.43680856e-21,
+      "expected": 0
+    },
+    {
+      "formula": "{a}",
+      "value": 7.64804742e-18,
+      "expected": 0
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 7.64804742e-18,
+      "expected": 0
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 7.64804742e-18,
+      "expected": 0
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 7.64804742e-18,
+      "expected": 0
+    },
+    {
+      "formula": "( {a} )",
+      "value": 7.64804742e-18,
+      "expected": 0
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 7.64804742e-18,
+      "expected": 0
+    },
+    {
+      "formula": "{a}",
+      "value": 2.72370828e-18,
+      "expected": 0
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 2.72370828e-18,
+      "expected": 0
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 2.72370828e-18,
+      "expected": 0
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 2.72370828e-18,
+      "expected": 0
+    },
+    {
+      "formula": "( {a} )",
+      "value": 2.72370828e-18,
+      "expected": 0
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 2.72370828e-18,
+      "expected": 0
+    },
+    {
+      "formula": "{a}",
+      "value": -170589372000000000,
+      "expected": -170589372000000000
+    },
+    {
+      "formula": "0 - {a}",
+      "value": -170589372000000000,
+      "expected": 170589372000000000
+    },
+    {
+      "formula": "{a} * 1",
+      "value": -170589372000000000,
+      "expected": -170589372000000000
+    },
+    {
+      "formula": "1 * {a}",
+      "value": -170589372000000000,
+      "expected": -170589372000000000
+    },
+    {
+      "formula": "( {a} )",
+      "value": -170589372000000000,
+      "expected": -170589372000000000
+    },
+    {
+      "formula": "ABS({a})",
+      "value": -170589372000000000,
+      "expected": 170589372000000000
+    },
+    {
+      "formula": "{a}",
+      "value": -5.556306e-12,
+      "expected": 0
+    },
+    {
+      "formula": "0 - {a}",
+      "value": -5.556306e-12,
+      "expected": 0
+    },
+    {
+      "formula": "{a} * 1",
+      "value": -5.556306e-12,
+      "expected": 0
+    },
+    {
+      "formula": "1 * {a}",
+      "value": -5.556306e-12,
+      "expected": 0
+    },
+    {
+      "formula": "( {a} )",
+      "value": -5.556306e-12,
+      "expected": 0
+    },
+    {
+      "formula": "ABS({a})",
+      "value": -5.556306e-12,
+      "expected": 0
+    },
+    {
+      "formula": "{a}",
+      "value": 2192151200,
+      "expected": 2192151200
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 2192151200,
+      "expected": -2192151200
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 2192151200,
+      "expected": 2192151200
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 2192151200,
+      "expected": 2192151200
+    },
+    {
+      "formula": "( {a} )",
+      "value": 2192151200,
+      "expected": 2192151200
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 2192151200,
+      "expected": 2192151200
+    },
+    {
+      "formula": "{a}",
+      "value": 9.90267039e-21,
+      "expected": 0
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 9.90267039e-21,
+      "expected": 0
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 9.90267039e-21,
+      "expected": 0
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 9.90267039e-21,
+      "expected": 0
+    },
+    {
+      "formula": "( {a} )",
+      "value": 9.90267039e-21,
+      "expected": 0
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 9.90267039e-21,
+      "expected": 0
+    },
+    {
+      "formula": "{a}",
+      "value": -557864654000000000,
+      "expected": -557864654000000000
+    },
+    {
+      "formula": "0 - {a}",
+      "value": -557864654000000000,
+      "expected": 557864654000000000
+    },
+    {
+      "formula": "{a} * 1",
+      "value": -557864654000000000,
+      "expected": -557864654000000000
+    },
+    {
+      "formula": "1 * {a}",
+      "value": -557864654000000000,
+      "expected": -557864654000000000
+    },
+    {
+      "formula": "( {a} )",
+      "value": -557864654000000000,
+      "expected": -557864654000000000
+    },
+    {
+      "formula": "ABS({a})",
+      "value": -557864654000000000,
+      "expected": 557864654000000000
+    },
+    {
+      "formula": "{a}",
+      "value": 640995082000000000,
+      "expected": 640995082000000000
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 640995082000000000,
+      "expected": -640995082000000000
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 640995082000000000,
+      "expected": 640995082000000000
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 640995082000000000,
+      "expected": 640995082000000000
+    },
+    {
+      "formula": "( {a} )",
+      "value": 640995082000000000,
+      "expected": 640995082000000000
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 640995082000000000,
+      "expected": 640995082000000000
+    },
+    {
+      "formula": "{a}",
+      "value": -436911873000000000,
+      "expected": -436911873000000000
+    },
+    {
+      "formula": "0 - {a}",
+      "value": -436911873000000000,
+      "expected": 436911873000000000
+    },
+    {
+      "formula": "{a} * 1",
+      "value": -436911873000000000,
+      "expected": -436911873000000000
+    },
+    {
+      "formula": "1 * {a}",
+      "value": -436911873000000000,
+      "expected": -436911873000000000
+    },
+    {
+      "formula": "( {a} )",
+      "value": -436911873000000000,
+      "expected": -436911873000000000
+    },
+    {
+      "formula": "ABS({a})",
+      "value": -436911873000000000,
+      "expected": 436911873000000000
+    },
+    {
+      "formula": "{a}",
+      "value": -7.26945001e+22,
+      "expected": -7.26945001e+22
+    },
+    {
+      "formula": "0 - {a}",
+      "value": -7.26945001e+22,
+      "expected": 7.26945001e+22
+    },
+    {
+      "formula": "{a} * 1",
+      "value": -7.26945001e+22,
+      "expected": -7.26945001e+22
+    },
+    {
+      "formula": "1 * {a}",
+      "value": -7.26945001e+22,
+      "expected": -7.26945001e+22
+    },
+    {
+      "formula": "( {a} )",
+      "value": -7.26945001e+22,
+      "expected": -7.26945001e+22
+    },
+    {
+      "formula": "ABS({a})",
+      "value": -7.26945001e+22,
+      "expected": 7.26945001e+22
+    },
+    {
+      "formula": "{a}",
+      "value": -1.86354655e+22,
+      "expected": -1.86354655e+22
+    },
+    {
+      "formula": "0 - {a}",
+      "value": -1.86354655e+22,
+      "expected": 1.86354655e+22
+    },
+    {
+      "formula": "{a} * 1",
+      "value": -1.86354655e+22,
+      "expected": -1.86354655e+22
+    },
+    {
+      "formula": "1 * {a}",
+      "value": -1.86354655e+22,
+      "expected": -1.86354655e+22
+    },
+    {
+      "formula": "( {a} )",
+      "value": -1.86354655e+22,
+      "expected": -1.86354655e+22
+    },
+    {
+      "formula": "ABS({a})",
+      "value": -1.86354655e+22,
+      "expected": 1.86354655e+22
+    },
+    {
+      "formula": "{a}",
+      "value": -5.2341707e-22,
+      "expected": 0
+    },
+    {
+      "formula": "0 - {a}",
+      "value": -5.2341707e-22,
+      "expected": 0
+    },
+    {
+      "formula": "{a} * 1",
+      "value": -5.2341707e-22,
+      "expected": 0
+    },
+    {
+      "formula": "1 * {a}",
+      "value": -5.2341707e-22,
+      "expected": 0
+    },
+    {
+      "formula": "( {a} )",
+      "value": -5.2341707e-22,
+      "expected": 0
+    },
+    {
+      "formula": "ABS({a})",
+      "value": -5.2341707e-22,
+      "expected": 0
+    },
+    {
+      "formula": "{a}",
+      "value": -1427871700000000000,
+      "expected": -1427871700000000000
+    },
+    {
+      "formula": "0 - {a}",
+      "value": -1427871700000000000,
+      "expected": 1427871700000000000
+    },
+    {
+      "formula": "{a} * 1",
+      "value": -1427871700000000000,
+      "expected": -1427871700000000000
+    },
+    {
+      "formula": "1 * {a}",
+      "value": -1427871700000000000,
+      "expected": -1427871700000000000
+    },
+    {
+      "formula": "( {a} )",
+      "value": -1427871700000000000,
+      "expected": -1427871700000000000
+    },
+    {
+      "formula": "ABS({a})",
+      "value": -1427871700000000000,
+      "expected": 1427871700000000000
+    },
+    {
+      "formula": "{a}",
+      "value": -5.23784899e-14,
+      "expected": 0
+    },
+    {
+      "formula": "0 - {a}",
+      "value": -5.23784899e-14,
+      "expected": 0
+    },
+    {
+      "formula": "{a} * 1",
+      "value": -5.23784899e-14,
+      "expected": 0
+    },
+    {
+      "formula": "1 * {a}",
+      "value": -5.23784899e-14,
+      "expected": 0
+    },
+    {
+      "formula": "( {a} )",
+      "value": -5.23784899e-14,
+      "expected": 0
+    },
+    {
+      "formula": "ABS({a})",
+      "value": -5.23784899e-14,
+      "expected": 0
+    },
+    {
+      "formula": "{a}",
+      "value": -2.55902814e-20,
+      "expected": 0
+    },
+    {
+      "formula": "0 - {a}",
+      "value": -2.55902814e-20,
+      "expected": 0
+    },
+    {
+      "formula": "{a} * 1",
+      "value": -2.55902814e-20,
+      "expected": 0
+    },
+    {
+      "formula": "1 * {a}",
+      "value": -2.55902814e-20,
+      "expected": 0
+    },
+    {
+      "formula": "( {a} )",
+      "value": -2.55902814e-20,
+      "expected": 0
+    },
+    {
+      "formula": "ABS({a})",
+      "value": -2.55902814e-20,
+      "expected": 0
+    },
+    {
+      "formula": "{a}",
+      "value": -3.84021184e-22,
+      "expected": 0
+    },
+    {
+      "formula": "0 - {a}",
+      "value": -3.84021184e-22,
+      "expected": 0
+    },
+    {
+      "formula": "{a} * 1",
+      "value": -3.84021184e-22,
+      "expected": 0
+    },
+    {
+      "formula": "1 * {a}",
+      "value": -3.84021184e-22,
+      "expected": 0
+    },
+    {
+      "formula": "( {a} )",
+      "value": -3.84021184e-22,
+      "expected": 0
+    },
+    {
+      "formula": "ABS({a})",
+      "value": -3.84021184e-22,
+      "expected": 0
+    },
+    {
+      "formula": "{a}",
+      "value": 16074830.1,
+      "expected": 16074830.1
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 16074830.1,
+      "expected": -16074830.1
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 16074830.1,
+      "expected": 16074830.1
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 16074830.1,
+      "expected": 16074830.1
+    },
+    {
+      "formula": "( {a} )",
+      "value": 16074830.1,
+      "expected": 16074830.1
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 16074830.1,
+      "expected": 16074830.1
+    },
+    {
+      "formula": "{a}",
+      "value": -8.53267392e-18,
+      "expected": 0
+    },
+    {
+      "formula": "0 - {a}",
+      "value": -8.53267392e-18,
+      "expected": 0
+    },
+    {
+      "formula": "{a} * 1",
+      "value": -8.53267392e-18,
+      "expected": 0
+    },
+    {
+      "formula": "1 * {a}",
+      "value": -8.53267392e-18,
+      "expected": 0
+    },
+    {
+      "formula": "( {a} )",
+      "value": -8.53267392e-18,
+      "expected": 0
+    },
+    {
+      "formula": "ABS({a})",
+      "value": -8.53267392e-18,
+      "expected": 0
+    },
+    {
+      "formula": "{a}",
+      "value": 67.7522195,
+      "expected": 67.752219
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 67.7522195,
+      "expected": -67.752219
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 67.7522195,
+      "expected": 67.752219
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 67.7522195,
+      "expected": 67.752219
+    },
+    {
+      "formula": "( {a} )",
+      "value": 67.7522195,
+      "expected": 67.752219
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 67.7522195,
+      "expected": 67.752219
+    },
+    {
+      "formula": "{a}",
+      "value": 413011955000000,
+      "expected": 413011955000000
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 413011955000000,
+      "expected": -413011955000000
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 413011955000000,
+      "expected": 413011955000000
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 413011955000000,
+      "expected": 413011955000000
+    },
+    {
+      "formula": "( {a} )",
+      "value": 413011955000000,
+      "expected": 413011955000000
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 413011955000000,
+      "expected": 413011955000000
+    },
+    {
+      "formula": "{a}",
+      "value": 9.43832436e+23,
+      "expected": 9.43832436e+23
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 9.43832436e+23,
+      "expected": -9.43832436e+23
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 9.43832436e+23,
+      "expected": 9.43832436e+23
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 9.43832436e+23,
+      "expected": 9.43832436e+23
+    },
+    {
+      "formula": "( {a} )",
+      "value": 9.43832436e+23,
+      "expected": 9.43832436e+23
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 9.43832436e+23,
+      "expected": 9.43832436e+23
+    },
+    {
+      "formula": "{a}",
+      "value": -779706929000000000000,
+      "expected": -779706929000000000000
+    },
+    {
+      "formula": "0 - {a}",
+      "value": -779706929000000000000,
+      "expected": 779706929000000000000
+    },
+    {
+      "formula": "{a} * 1",
+      "value": -779706929000000000000,
+      "expected": -779706929000000000000
+    },
+    {
+      "formula": "1 * {a}",
+      "value": -779706929000000000000,
+      "expected": -779706929000000000000
+    },
+    {
+      "formula": "( {a} )",
+      "value": -779706929000000000000,
+      "expected": -779706929000000000000
+    },
+    {
+      "formula": "ABS({a})",
+      "value": -779706929000000000000,
+      "expected": 779706929000000000000
+    },
+    {
+      "formula": "{a}",
+      "value": 1.96761894,
+      "expected": 1.967619
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 1.96761894,
+      "expected": -1.967619
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 1.96761894,
+      "expected": 1.967619
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 1.96761894,
+      "expected": 1.967619
+    },
+    {
+      "formula": "( {a} )",
+      "value": 1.96761894,
+      "expected": 1.967619
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 1.96761894,
+      "expected": 1.967619
+    },
+    {
+      "formula": "{a}",
+      "value": -7.36609538e-13,
+      "expected": 0
+    },
+    {
+      "formula": "0 - {a}",
+      "value": -7.36609538e-13,
+      "expected": 0
+    },
+    {
+      "formula": "{a} * 1",
+      "value": -7.36609538e-13,
+      "expected": 0
+    },
+    {
+      "formula": "1 * {a}",
+      "value": -7.36609538e-13,
+      "expected": 0
+    },
+    {
+      "formula": "( {a} )",
+      "value": -7.36609538e-13,
+      "expected": 0
+    },
+    {
+      "formula": "ABS({a})",
+      "value": -7.36609538e-13,
+      "expected": 0
+    },
+    {
+      "formula": "{a}",
+      "value": -65.7971191,
+      "expected": -65.797119
+    },
+    {
+      "formula": "0 - {a}",
+      "value": -65.7971191,
+      "expected": 65.797119
+    },
+    {
+      "formula": "{a} * 1",
+      "value": -65.7971191,
+      "expected": -65.797119
+    },
+    {
+      "formula": "1 * {a}",
+      "value": -65.7971191,
+      "expected": -65.797119
+    },
+    {
+      "formula": "( {a} )",
+      "value": -65.7971191,
+      "expected": -65.797119
+    },
+    {
+      "formula": "ABS({a})",
+      "value": -65.7971191,
+      "expected": 65.797119
+    },
+    {
+      "formula": "{a}",
+      "value": 1.88335618e+21,
+      "expected": 1.88335618e+21
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 1.88335618e+21,
+      "expected": -1.88335618e+21
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 1.88335618e+21,
+      "expected": 1.88335618e+21
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 1.88335618e+21,
+      "expected": 1.88335618e+21
+    },
+    {
+      "formula": "( {a} )",
+      "value": 1.88335618e+21,
+      "expected": 1.88335618e+21
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 1.88335618e+21,
+      "expected": 1.88335618e+21
+    },
+    {
+      "formula": "{a}",
+      "value": -26032809200000000000,
+      "expected": -26032809200000000000
+    },
+    {
+      "formula": "0 - {a}",
+      "value": -26032809200000000000,
+      "expected": 26032809200000000000
+    },
+    {
+      "formula": "{a} * 1",
+      "value": -26032809200000000000,
+      "expected": -26032809200000000000
+    },
+    {
+      "formula": "1 * {a}",
+      "value": -26032809200000000000,
+      "expected": -26032809200000000000
+    },
+    {
+      "formula": "( {a} )",
+      "value": -26032809200000000000,
+      "expected": -26032809200000000000
+    },
+    {
+      "formula": "ABS({a})",
+      "value": -26032809200000000000,
+      "expected": 26032809200000000000
+    },
+    {
+      "formula": "{a}",
+      "value": -3.65737969e-14,
+      "expected": 0
+    },
+    {
+      "formula": "0 - {a}",
+      "value": -3.65737969e-14,
+      "expected": 0
+    },
+    {
+      "formula": "{a} * 1",
+      "value": -3.65737969e-14,
+      "expected": 0
+    },
+    {
+      "formula": "1 * {a}",
+      "value": -3.65737969e-14,
+      "expected": 0
+    },
+    {
+      "formula": "( {a} )",
+      "value": -3.65737969e-14,
+      "expected": 0
+    },
+    {
+      "formula": "ABS({a})",
+      "value": -3.65737969e-14,
+      "expected": 0
+    },
+    {
+      "formula": "{a}",
+      "value": 1.58285919e-17,
+      "expected": 0
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 1.58285919e-17,
+      "expected": 0
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 1.58285919e-17,
+      "expected": 0
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 1.58285919e-17,
+      "expected": 0
+    },
+    {
+      "formula": "( {a} )",
+      "value": 1.58285919e-17,
+      "expected": 0
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 1.58285919e-17,
+      "expected": 0
+    },
+    {
+      "formula": "{a}",
+      "value": 0.000024115139,
+      "expected": 0.000024
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 0.000024115139,
+      "expected": -0.000024
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 0.000024115139,
+      "expected": 0.000024
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 0.000024115139,
+      "expected": 0.000024
+    },
+    {
+      "formula": "( {a} )",
+      "value": 0.000024115139,
+      "expected": 0.000024
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 0.000024115139,
+      "expected": 0.000024
+    },
+    {
+      "formula": "{a}",
+      "value": -2.14901591e-22,
+      "expected": 0
+    },
+    {
+      "formula": "0 - {a}",
+      "value": -2.14901591e-22,
+      "expected": 0
+    },
+    {
+      "formula": "{a} * 1",
+      "value": -2.14901591e-22,
+      "expected": 0
+    },
+    {
+      "formula": "1 * {a}",
+      "value": -2.14901591e-22,
+      "expected": 0
+    },
+    {
+      "formula": "( {a} )",
+      "value": -2.14901591e-22,
+      "expected": 0
+    },
+    {
+      "formula": "ABS({a})",
+      "value": -2.14901591e-22,
+      "expected": 0
+    },
+    {
+      "formula": "{a}",
+      "value": 464023058000,
+      "expected": 464023058000
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 464023058000,
+      "expected": -464023058000
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 464023058000,
+      "expected": 464023058000
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 464023058000,
+      "expected": 464023058000
+    },
+    {
+      "formula": "( {a} )",
+      "value": 464023058000,
+      "expected": 464023058000
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 464023058000,
+      "expected": 464023058000
+    },
+    {
+      "formula": "{a}",
+      "value": -2.96235232e-10,
+      "expected": 0
+    },
+    {
+      "formula": "0 - {a}",
+      "value": -2.96235232e-10,
+      "expected": 0
+    },
+    {
+      "formula": "{a} * 1",
+      "value": -2.96235232e-10,
+      "expected": 0
+    },
+    {
+      "formula": "1 * {a}",
+      "value": -2.96235232e-10,
+      "expected": 0
+    },
+    {
+      "formula": "( {a} )",
+      "value": -2.96235232e-10,
+      "expected": 0
+    },
+    {
+      "formula": "ABS({a})",
+      "value": -2.96235232e-10,
+      "expected": 0
+    },
+    {
+      "formula": "{a}",
+      "value": 6.43475771e-12,
+      "expected": 0
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 6.43475771e-12,
+      "expected": 0
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 6.43475771e-12,
+      "expected": 0
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 6.43475771e-12,
+      "expected": 0
+    },
+    {
+      "formula": "( {a} )",
+      "value": 6.43475771e-12,
+      "expected": 0
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 6.43475771e-12,
+      "expected": 0
+    },
+    {
+      "formula": "{a}",
+      "value": 0.00962075873,
+      "expected": 0.009621
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 0.00962075873,
+      "expected": -0.009621
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 0.00962075873,
+      "expected": 0.009621
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 0.00962075873,
+      "expected": 0.009621
+    },
+    {
+      "formula": "( {a} )",
+      "value": 0.00962075873,
+      "expected": 0.009621
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 0.00962075873,
+      "expected": 0.009621
+    },
+    {
+      "formula": "{a}",
+      "value": -54098.7788,
+      "expected": -54098.7788
+    },
+    {
+      "formula": "0 - {a}",
+      "value": -54098.7788,
+      "expected": 54098.7788
+    },
+    {
+      "formula": "{a} * 1",
+      "value": -54098.7788,
+      "expected": -54098.7788
+    },
+    {
+      "formula": "1 * {a}",
+      "value": -54098.7788,
+      "expected": -54098.7788
+    },
+    {
+      "formula": "( {a} )",
+      "value": -54098.7788,
+      "expected": -54098.7788
+    },
+    {
+      "formula": "ABS({a})",
+      "value": -54098.7788,
+      "expected": 54098.7788
+    },
+    {
+      "formula": "{a}",
+      "value": -341962872000000000,
+      "expected": -341962872000000000
+    },
+    {
+      "formula": "0 - {a}",
+      "value": -341962872000000000,
+      "expected": 341962872000000000
+    },
+    {
+      "formula": "{a} * 1",
+      "value": -341962872000000000,
+      "expected": -341962872000000000
+    },
+    {
+      "formula": "1 * {a}",
+      "value": -341962872000000000,
+      "expected": -341962872000000000
+    },
+    {
+      "formula": "( {a} )",
+      "value": -341962872000000000,
+      "expected": -341962872000000000
+    },
+    {
+      "formula": "ABS({a})",
+      "value": -341962872000000000,
+      "expected": 341962872000000000
+    },
+    {
+      "formula": "{a}",
+      "value": 0.00275955359,
+      "expected": 0.00276
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 0.00275955359,
+      "expected": -0.00276
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 0.00275955359,
+      "expected": 0.00276
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 0.00275955359,
+      "expected": 0.00276
+    },
+    {
+      "formula": "( {a} )",
+      "value": 0.00275955359,
+      "expected": 0.00276
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 0.00275955359,
+      "expected": 0.00276
+    },
+    {
+      "formula": "{a}",
+      "value": -5681262.14,
+      "expected": -5681262.14
+    },
+    {
+      "formula": "0 - {a}",
+      "value": -5681262.14,
+      "expected": 5681262.14
+    },
+    {
+      "formula": "{a} * 1",
+      "value": -5681262.14,
+      "expected": -5681262.14
+    },
+    {
+      "formula": "1 * {a}",
+      "value": -5681262.14,
+      "expected": -5681262.14
+    },
+    {
+      "formula": "( {a} )",
+      "value": -5681262.14,
+      "expected": -5681262.14
+    },
+    {
+      "formula": "ABS({a})",
+      "value": -5681262.14,
+      "expected": 5681262.14
+    },
+    {
+      "formula": "{a}",
+      "value": -0.585911959,
+      "expected": -0.585912
+    },
+    {
+      "formula": "0 - {a}",
+      "value": -0.585911959,
+      "expected": 0.585912
+    },
+    {
+      "formula": "{a} * 1",
+      "value": -0.585911959,
+      "expected": -0.585912
+    },
+    {
+      "formula": "1 * {a}",
+      "value": -0.585911959,
+      "expected": -0.585912
+    },
+    {
+      "formula": "( {a} )",
+      "value": -0.585911959,
+      "expected": -0.585912
+    },
+    {
+      "formula": "ABS({a})",
+      "value": -0.585911959,
+      "expected": 0.585912
+    },
+    {
+      "formula": "{a}",
+      "value": 176.493695,
+      "expected": 176.493695
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 176.493695,
+      "expected": -176.493695
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 176.493695,
+      "expected": 176.493695
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 176.493695,
+      "expected": 176.493695
+    },
+    {
+      "formula": "( {a} )",
+      "value": 176.493695,
+      "expected": 176.493695
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 176.493695,
+      "expected": 176.493695
+    },
+    {
+      "formula": "{a}",
+      "value": -8.07908188e-21,
+      "expected": 0
+    },
+    {
+      "formula": "0 - {a}",
+      "value": -8.07908188e-21,
+      "expected": 0
+    },
+    {
+      "formula": "{a} * 1",
+      "value": -8.07908188e-21,
+      "expected": 0
+    },
+    {
+      "formula": "1 * {a}",
+      "value": -8.07908188e-21,
+      "expected": 0
+    },
+    {
+      "formula": "( {a} )",
+      "value": -8.07908188e-21,
+      "expected": 0
+    },
+    {
+      "formula": "ABS({a})",
+      "value": -8.07908188e-21,
+      "expected": 0
+    },
+    {
+      "formula": "{a}",
+      "value": -64476836500000000,
+      "expected": -64476836500000000
+    },
+    {
+      "formula": "0 - {a}",
+      "value": -64476836500000000,
+      "expected": 64476836500000000
+    },
+    {
+      "formula": "{a} * 1",
+      "value": -64476836500000000,
+      "expected": -64476836500000000
+    },
+    {
+      "formula": "1 * {a}",
+      "value": -64476836500000000,
+      "expected": -64476836500000000
+    },
+    {
+      "formula": "( {a} )",
+      "value": -64476836500000000,
+      "expected": -64476836500000000
+    },
+    {
+      "formula": "ABS({a})",
+      "value": -64476836500000000,
+      "expected": 64476836500000000
+    },
+    {
+      "formula": "{a}",
+      "value": -4.0182842e-22,
+      "expected": 0
+    },
+    {
+      "formula": "0 - {a}",
+      "value": -4.0182842e-22,
+      "expected": 0
+    },
+    {
+      "formula": "{a} * 1",
+      "value": -4.0182842e-22,
+      "expected": 0
+    },
+    {
+      "formula": "1 * {a}",
+      "value": -4.0182842e-22,
+      "expected": 0
+    },
+    {
+      "formula": "( {a} )",
+      "value": -4.0182842e-22,
+      "expected": 0
+    },
+    {
+      "formula": "ABS({a})",
+      "value": -4.0182842e-22,
+      "expected": 0
+    },
+    {
+      "formula": "{a}",
+      "value": 9.04659214e+21,
+      "expected": 9.04659214e+21
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 9.04659214e+21,
+      "expected": -9.04659214e+21
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 9.04659214e+21,
+      "expected": 9.04659214e+21
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 9.04659214e+21,
+      "expected": 9.04659214e+21
+    },
+    {
+      "formula": "( {a} )",
+      "value": 9.04659214e+21,
+      "expected": 9.04659214e+21
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 9.04659214e+21,
+      "expected": 9.04659214e+21
+    },
+    {
+      "formula": "{a}",
+      "value": -300670112000,
+      "expected": -300670112000
+    },
+    {
+      "formula": "0 - {a}",
+      "value": -300670112000,
+      "expected": 300670112000
+    },
+    {
+      "formula": "{a} * 1",
+      "value": -300670112000,
+      "expected": -300670112000
+    },
+    {
+      "formula": "1 * {a}",
+      "value": -300670112000,
+      "expected": -300670112000
+    },
+    {
+      "formula": "( {a} )",
+      "value": -300670112000,
+      "expected": -300670112000
+    },
+    {
+      "formula": "ABS({a})",
+      "value": -300670112000,
+      "expected": 300670112000
+    },
+    {
+      "formula": "{a}",
+      "value": -6816315.23,
+      "expected": -6816315.23
+    },
+    {
+      "formula": "0 - {a}",
+      "value": -6816315.23,
+      "expected": 6816315.23
+    },
+    {
+      "formula": "{a} * 1",
+      "value": -6816315.23,
+      "expected": -6816315.23
+    },
+    {
+      "formula": "1 * {a}",
+      "value": -6816315.23,
+      "expected": -6816315.23
+    },
+    {
+      "formula": "( {a} )",
+      "value": -6816315.23,
+      "expected": -6816315.23
+    },
+    {
+      "formula": "ABS({a})",
+      "value": -6816315.23,
+      "expected": 6816315.23
+    },
+    {
+      "formula": "{a}",
+      "value": -5225350530000000000,
+      "expected": -5225350530000000000
+    },
+    {
+      "formula": "0 - {a}",
+      "value": -5225350530000000000,
+      "expected": 5225350530000000000
+    },
+    {
+      "formula": "{a} * 1",
+      "value": -5225350530000000000,
+      "expected": -5225350530000000000
+    },
+    {
+      "formula": "1 * {a}",
+      "value": -5225350530000000000,
+      "expected": -5225350530000000000
+    },
+    {
+      "formula": "( {a} )",
+      "value": -5225350530000000000,
+      "expected": -5225350530000000000
+    },
+    {
+      "formula": "ABS({a})",
+      "value": -5225350530000000000,
+      "expected": 5225350530000000000
+    },
+    {
+      "formula": "{a}",
+      "value": -2182216310000000,
+      "expected": -2182216310000000
+    },
+    {
+      "formula": "0 - {a}",
+      "value": -2182216310000000,
+      "expected": 2182216310000000
+    },
+    {
+      "formula": "{a} * 1",
+      "value": -2182216310000000,
+      "expected": -2182216310000000
+    },
+    {
+      "formula": "1 * {a}",
+      "value": -2182216310000000,
+      "expected": -2182216310000000
+    },
+    {
+      "formula": "( {a} )",
+      "value": -2182216310000000,
+      "expected": -2182216310000000
+    },
+    {
+      "formula": "ABS({a})",
+      "value": -2182216310000000,
+      "expected": 2182216310000000
+    },
+    {
+      "formula": "{a}",
+      "value": -134814938,
+      "expected": -134814938
+    },
+    {
+      "formula": "0 - {a}",
+      "value": -134814938,
+      "expected": 134814938
+    },
+    {
+      "formula": "{a} * 1",
+      "value": -134814938,
+      "expected": -134814938
+    },
+    {
+      "formula": "1 * {a}",
+      "value": -134814938,
+      "expected": -134814938
+    },
+    {
+      "formula": "( {a} )",
+      "value": -134814938,
+      "expected": -134814938
+    },
+    {
+      "formula": "ABS({a})",
+      "value": -134814938,
+      "expected": 134814938
+    },
+    {
+      "formula": "{a}",
+      "value": 1.98487273e-22,
+      "expected": 0
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 1.98487273e-22,
+      "expected": 0
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 1.98487273e-22,
+      "expected": 0
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 1.98487273e-22,
+      "expected": 0
+    },
+    {
+      "formula": "( {a} )",
+      "value": 1.98487273e-22,
+      "expected": 0
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 1.98487273e-22,
+      "expected": 0
+    },
+    {
+      "formula": "{a}",
+      "value": 4.30059633e+23,
+      "expected": 4.30059633e+23
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 4.30059633e+23,
+      "expected": -4.30059633e+23
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 4.30059633e+23,
+      "expected": 4.30059633e+23
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 4.30059633e+23,
+      "expected": 4.30059633e+23
+    },
+    {
+      "formula": "( {a} )",
+      "value": 4.30059633e+23,
+      "expected": 4.30059633e+23
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 4.30059633e+23,
+      "expected": 4.30059633e+23
+    },
+    {
+      "formula": "{a}",
+      "value": -0.697510303,
+      "expected": -0.69751
+    },
+    {
+      "formula": "0 - {a}",
+      "value": -0.697510303,
+      "expected": 0.69751
+    },
+    {
+      "formula": "{a} * 1",
+      "value": -0.697510303,
+      "expected": -0.69751
+    },
+    {
+      "formula": "1 * {a}",
+      "value": -0.697510303,
+      "expected": -0.69751
+    },
+    {
+      "formula": "( {a} )",
+      "value": -0.697510303,
+      "expected": -0.69751
+    },
+    {
+      "formula": "ABS({a})",
+      "value": -0.697510303,
+      "expected": 0.69751
+    },
+    {
+      "formula": "{a}",
+      "value": 6.65055564e-14,
+      "expected": 0
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 6.65055564e-14,
+      "expected": 0
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 6.65055564e-14,
+      "expected": 0
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 6.65055564e-14,
+      "expected": 0
+    },
+    {
+      "formula": "( {a} )",
+      "value": 6.65055564e-14,
+      "expected": 0
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 6.65055564e-14,
+      "expected": 0
+    },
+    {
+      "formula": "{a}",
+      "value": -63.8442264,
+      "expected": -63.844226
+    },
+    {
+      "formula": "0 - {a}",
+      "value": -63.8442264,
+      "expected": 63.844226
+    },
+    {
+      "formula": "{a} * 1",
+      "value": -63.8442264,
+      "expected": -63.844226
+    },
+    {
+      "formula": "1 * {a}",
+      "value": -63.8442264,
+      "expected": -63.844226
+    },
+    {
+      "formula": "( {a} )",
+      "value": -63.8442264,
+      "expected": -63.844226
+    },
+    {
+      "formula": "ABS({a})",
+      "value": -63.8442264,
+      "expected": 63.844226
+    },
+    {
+      "formula": "{a}",
+      "value": 2.98694872e-18,
+      "expected": 0
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 2.98694872e-18,
+      "expected": 0
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 2.98694872e-18,
+      "expected": 0
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 2.98694872e-18,
+      "expected": 0
+    },
+    {
+      "formula": "( {a} )",
+      "value": 2.98694872e-18,
+      "expected": 0
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 2.98694872e-18,
+      "expected": 0
+    },
+    {
+      "formula": "{a}",
+      "value": 6187538310000000000,
+      "expected": 6187538310000000000
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 6187538310000000000,
+      "expected": -6187538310000000000
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 6187538310000000000,
+      "expected": 6187538310000000000
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 6187538310000000000,
+      "expected": 6187538310000000000
+    },
+    {
+      "formula": "( {a} )",
+      "value": 6187538310000000000,
+      "expected": 6187538310000000000
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 6187538310000000000,
+      "expected": 6187538310000000000
+    },
+    {
+      "formula": "{a}",
+      "value": 5.52582444e-9,
+      "expected": 0
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 5.52582444e-9,
+      "expected": 0
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 5.52582444e-9,
+      "expected": 0
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 5.52582444e-9,
+      "expected": 0
+    },
+    {
+      "formula": "( {a} )",
+      "value": 5.52582444e-9,
+      "expected": 0
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 5.52582444e-9,
+      "expected": 0
+    },
+    {
+      "formula": "{a}",
+      "value": 2.20277677e-21,
+      "expected": 0
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 2.20277677e-21,
+      "expected": 0
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 2.20277677e-21,
+      "expected": 0
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 2.20277677e-21,
+      "expected": 0
+    },
+    {
+      "formula": "( {a} )",
+      "value": 2.20277677e-21,
+      "expected": 0
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 2.20277677e-21,
+      "expected": 0
+    },
+    {
+      "formula": "{a}",
+      "value": -647.574106,
+      "expected": -647.574106
+    },
+    {
+      "formula": "0 - {a}",
+      "value": -647.574106,
+      "expected": 647.574106
+    },
+    {
+      "formula": "{a} * 1",
+      "value": -647.574106,
+      "expected": -647.574106
+    },
+    {
+      "formula": "1 * {a}",
+      "value": -647.574106,
+      "expected": -647.574106
+    },
+    {
+      "formula": "( {a} )",
+      "value": -647.574106,
+      "expected": -647.574106
+    },
+    {
+      "formula": "ABS({a})",
+      "value": -647.574106,
+      "expected": 647.574106
+    },
+    {
+      "formula": "{a}",
+      "value": -5.92383713e+22,
+      "expected": -5.92383713e+22
+    },
+    {
+      "formula": "0 - {a}",
+      "value": -5.92383713e+22,
+      "expected": 5.92383713e+22
+    },
+    {
+      "formula": "{a} * 1",
+      "value": -5.92383713e+22,
+      "expected": -5.92383713e+22
+    },
+    {
+      "formula": "1 * {a}",
+      "value": -5.92383713e+22,
+      "expected": -5.92383713e+22
+    },
+    {
+      "formula": "( {a} )",
+      "value": -5.92383713e+22,
+      "expected": -5.92383713e+22
+    },
+    {
+      "formula": "ABS({a})",
+      "value": -5.92383713e+22,
+      "expected": 5.92383713e+22
+    },
+    {
+      "formula": "{a}",
+      "value": -8.13766891e-21,
+      "expected": 0
+    },
+    {
+      "formula": "0 - {a}",
+      "value": -8.13766891e-21,
+      "expected": 0
+    },
+    {
+      "formula": "{a} * 1",
+      "value": -8.13766891e-21,
+      "expected": 0
+    },
+    {
+      "formula": "1 * {a}",
+      "value": -8.13766891e-21,
+      "expected": 0
+    },
+    {
+      "formula": "( {a} )",
+      "value": -8.13766891e-21,
+      "expected": 0
+    },
+    {
+      "formula": "ABS({a})",
+      "value": -8.13766891e-21,
+      "expected": 0
+    },
+    {
+      "formula": "{a}",
+      "value": 7.16813866e-18,
+      "expected": 0
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 7.16813866e-18,
+      "expected": 0
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 7.16813866e-18,
+      "expected": 0
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 7.16813866e-18,
+      "expected": 0
+    },
+    {
+      "formula": "( {a} )",
+      "value": 7.16813866e-18,
+      "expected": 0
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 7.16813866e-18,
+      "expected": 0
+    },
+    {
+      "formula": "{a}",
+      "value": -6.87045426e-12,
+      "expected": 0
+    },
+    {
+      "formula": "0 - {a}",
+      "value": -6.87045426e-12,
+      "expected": 0
+    },
+    {
+      "formula": "{a} * 1",
+      "value": -6.87045426e-12,
+      "expected": 0
+    },
+    {
+      "formula": "1 * {a}",
+      "value": -6.87045426e-12,
+      "expected": 0
+    },
+    {
+      "formula": "( {a} )",
+      "value": -6.87045426e-12,
+      "expected": 0
+    },
+    {
+      "formula": "ABS({a})",
+      "value": -6.87045426e-12,
+      "expected": 0
+    },
+    {
+      "formula": "{a}",
+      "value": -559196.435,
+      "expected": -559196.435
+    },
+    {
+      "formula": "0 - {a}",
+      "value": -559196.435,
+      "expected": 559196.435
+    },
+    {
+      "formula": "{a} * 1",
+      "value": -559196.435,
+      "expected": -559196.435
+    },
+    {
+      "formula": "1 * {a}",
+      "value": -559196.435,
+      "expected": -559196.435
+    },
+    {
+      "formula": "( {a} )",
+      "value": -559196.435,
+      "expected": -559196.435
+    },
+    {
+      "formula": "ABS({a})",
+      "value": -559196.435,
+      "expected": 559196.435
+    },
+    {
+      "formula": "{a}",
+      "value": 0.821878295,
+      "expected": 0.821878
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 0.821878295,
+      "expected": -0.821878
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 0.821878295,
+      "expected": 0.821878
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 0.821878295,
+      "expected": 0.821878
+    },
+    {
+      "formula": "( {a} )",
+      "value": 0.821878295,
+      "expected": 0.821878
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 0.821878295,
+      "expected": 0.821878
+    },
+    {
+      "formula": "{a}",
+      "value": 7.52735776e-14,
+      "expected": 0
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 7.52735776e-14,
+      "expected": 0
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 7.52735776e-14,
+      "expected": 0
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 7.52735776e-14,
+      "expected": 0
+    },
+    {
+      "formula": "( {a} )",
+      "value": 7.52735776e-14,
+      "expected": 0
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 7.52735776e-14,
+      "expected": 0
+    },
+    {
+      "formula": "{a}",
+      "value": 2.12381476e+22,
+      "expected": 2.12381476e+22
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 2.12381476e+22,
+      "expected": -2.12381476e+22
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 2.12381476e+22,
+      "expected": 2.12381476e+22
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 2.12381476e+22,
+      "expected": 2.12381476e+22
+    },
+    {
+      "formula": "( {a} )",
+      "value": 2.12381476e+22,
+      "expected": 2.12381476e+22
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 2.12381476e+22,
+      "expected": 2.12381476e+22
+    },
+    {
+      "formula": "{a}",
+      "value": -735520179000,
+      "expected": -735520179000
+    },
+    {
+      "formula": "0 - {a}",
+      "value": -735520179000,
+      "expected": 735520179000
+    },
+    {
+      "formula": "{a} * 1",
+      "value": -735520179000,
+      "expected": -735520179000
+    },
+    {
+      "formula": "1 * {a}",
+      "value": -735520179000,
+      "expected": -735520179000
+    },
+    {
+      "formula": "( {a} )",
+      "value": -735520179000,
+      "expected": -735520179000
+    },
+    {
+      "formula": "ABS({a})",
+      "value": -735520179000,
+      "expected": 735520179000
+    },
+    {
+      "formula": "{a}",
+      "value": -1.11505234e-7,
+      "expected": 0
+    },
+    {
+      "formula": "0 - {a}",
+      "value": -1.11505234e-7,
+      "expected": 0
+    },
+    {
+      "formula": "{a} * 1",
+      "value": -1.11505234e-7,
+      "expected": 0
+    },
+    {
+      "formula": "1 * {a}",
+      "value": -1.11505234e-7,
+      "expected": 0
+    },
+    {
+      "formula": "( {a} )",
+      "value": -1.11505234e-7,
+      "expected": 0
+    },
+    {
+      "formula": "ABS({a})",
+      "value": -1.11505234e-7,
+      "expected": 0
+    },
+    {
+      "formula": "{a}",
+      "value": 970215608,
+      "expected": 970215608
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 970215608,
+      "expected": -970215608
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 970215608,
+      "expected": 970215608
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 970215608,
+      "expected": 970215608
+    },
+    {
+      "formula": "( {a} )",
+      "value": 970215608,
+      "expected": 970215608
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 970215608,
+      "expected": 970215608
+    },
+    {
+      "formula": "{a}",
+      "value": -108542891000,
+      "expected": -108542891000
+    },
+    {
+      "formula": "0 - {a}",
+      "value": -108542891000,
+      "expected": 108542891000
+    },
+    {
+      "formula": "{a} * 1",
+      "value": -108542891000,
+      "expected": -108542891000
+    },
+    {
+      "formula": "1 * {a}",
+      "value": -108542891000,
+      "expected": -108542891000
+    },
+    {
+      "formula": "( {a} )",
+      "value": -108542891000,
+      "expected": -108542891000
+    },
+    {
+      "formula": "ABS({a})",
+      "value": -108542891000,
+      "expected": 108542891000
+    },
+    {
+      "formula": "{a}",
+      "value": -3.3889118e-15,
+      "expected": 0
+    },
+    {
+      "formula": "0 - {a}",
+      "value": -3.3889118e-15,
+      "expected": 0
+    },
+    {
+      "formula": "{a} * 1",
+      "value": -3.3889118e-15,
+      "expected": 0
+    },
+    {
+      "formula": "1 * {a}",
+      "value": -3.3889118e-15,
+      "expected": 0
+    },
+    {
+      "formula": "( {a} )",
+      "value": -3.3889118e-15,
+      "expected": 0
+    },
+    {
+      "formula": "ABS({a})",
+      "value": -3.3889118e-15,
+      "expected": 0
+    },
+    {
+      "formula": "{a}",
+      "value": 5.25834573e-20,
+      "expected": 0
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 5.25834573e-20,
+      "expected": 0
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 5.25834573e-20,
+      "expected": 0
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 5.25834573e-20,
+      "expected": 0
+    },
+    {
+      "formula": "( {a} )",
+      "value": 5.25834573e-20,
+      "expected": 0
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 5.25834573e-20,
+      "expected": 0
+    },
+    {
+      "formula": "{a}",
+      "value": -40060211200,
+      "expected": -40060211200
+    },
+    {
+      "formula": "0 - {a}",
+      "value": -40060211200,
+      "expected": 40060211200
+    },
+    {
+      "formula": "{a} * 1",
+      "value": -40060211200,
+      "expected": -40060211200
+    },
+    {
+      "formula": "1 * {a}",
+      "value": -40060211200,
+      "expected": -40060211200
+    },
+    {
+      "formula": "( {a} )",
+      "value": -40060211200,
+      "expected": -40060211200
+    },
+    {
+      "formula": "ABS({a})",
+      "value": -40060211200,
+      "expected": 40060211200
+    },
+    {
+      "formula": "{a}",
+      "value": -78579964000000,
+      "expected": -78579964000000
+    },
+    {
+      "formula": "0 - {a}",
+      "value": -78579964000000,
+      "expected": 78579964000000
+    },
+    {
+      "formula": "{a} * 1",
+      "value": -78579964000000,
+      "expected": -78579964000000
+    },
+    {
+      "formula": "1 * {a}",
+      "value": -78579964000000,
+      "expected": -78579964000000
+    },
+    {
+      "formula": "( {a} )",
+      "value": -78579964000000,
+      "expected": -78579964000000
+    },
+    {
+      "formula": "ABS({a})",
+      "value": -78579964000000,
+      "expected": 78579964000000
+    },
+    {
+      "formula": "{a}",
+      "value": 8.58637926e-18,
+      "expected": 0
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 8.58637926e-18,
+      "expected": 0
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 8.58637926e-18,
+      "expected": 0
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 8.58637926e-18,
+      "expected": 0
+    },
+    {
+      "formula": "( {a} )",
+      "value": 8.58637926e-18,
+      "expected": 0
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 8.58637926e-18,
+      "expected": 0
+    },
+    {
+      "formula": "{a}",
+      "value": 77083569400000000,
+      "expected": 77083569400000000
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 77083569400000000,
+      "expected": -77083569400000000
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 77083569400000000,
+      "expected": 77083569400000000
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 77083569400000000,
+      "expected": 77083569400000000
+    },
+    {
+      "formula": "( {a} )",
+      "value": 77083569400000000,
+      "expected": 77083569400000000
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 77083569400000000,
+      "expected": 77083569400000000
+    },
+    {
+      "formula": "{a}",
+      "value": -2851378640000,
+      "expected": -2851378640000
+    },
+    {
+      "formula": "0 - {a}",
+      "value": -2851378640000,
+      "expected": 2851378640000
+    },
+    {
+      "formula": "{a} * 1",
+      "value": -2851378640000,
+      "expected": -2851378640000
+    },
+    {
+      "formula": "1 * {a}",
+      "value": -2851378640000,
+      "expected": -2851378640000
+    },
+    {
+      "formula": "( {a} )",
+      "value": -2851378640000,
+      "expected": -2851378640000
+    },
+    {
+      "formula": "ABS({a})",
+      "value": -2851378640000,
+      "expected": 2851378640000
+    },
+    {
+      "formula": "{a}",
+      "value": 9.82578004e-21,
+      "expected": 0
+    },
+    {
+      "formula": "0 - {a}",
+      "value": 9.82578004e-21,
+      "expected": 0
+    },
+    {
+      "formula": "{a} * 1",
+      "value": 9.82578004e-21,
+      "expected": 0
+    },
+    {
+      "formula": "1 * {a}",
+      "value": 9.82578004e-21,
+      "expected": 0
+    },
+    {
+      "formula": "( {a} )",
+      "value": 9.82578004e-21,
+      "expected": 0
+    },
+    {
+      "formula": "ABS({a})",
+      "value": 9.82578004e-21,
+      "expected": 0
+    },
+    {
+      "formula": "{a}",
+      "value": -0.0000151109256,
+      "expected": -0.000015
+    },
+    {
+      "formula": "0 - {a}",
+      "value": -0.0000151109256,
+      "expected": 0.000015
+    },
+    {
+      "formula": "{a} * 1",
+      "value": -0.0000151109256,
+      "expected": -0.000015
+    },
+    {
+      "formula": "1 * {a}",
+      "value": -0.0000151109256,
+      "expected": -0.000015
+    },
+    {
+      "formula": "( {a} )",
+      "value": -0.0000151109256,
+      "expected": -0.000015
+    },
+    {
+      "formula": "ABS({a})",
+      "value": -0.0000151109256,
+      "expected": 0.000015
+    }
+  ]
+}

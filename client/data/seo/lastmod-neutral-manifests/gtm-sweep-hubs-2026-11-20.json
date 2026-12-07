@@ -1,0 +1,9 @@
+{
+  "schema": "formy.lastmod-neutral-manifest/v1",
+  "name": "gtm-sweep-hubs-2026-11-20",
+  "description": "Hubs dated from a whole catalog file, in the commit that carries \"Lastmod-Neutral-Manifest: client/data/seo/lastmod-neutral-manifests/gtm-sweep-hubs-2026-11-20.json\". That commit changes the metaDescription, updatedAt and provenance of the add-meta-pixel-or-ga4 article in client/data/help/catalog.js, and the updatedAt and provenance of the webhooks doc in client/data/developers/catalog.js. /help renders each article's title and summary, and /developers each doc's title, summary and breadcrumb; neither renders a metaDescription, an updatedAt or a provenance record, so neither hub changed and generate-sitemap-lastmod.mjs keeps their dates. The article and the doc are not listed: their own pages changed. Written by hand for one commit, not by lastmod-squash-manifest.mjs; the batch is lane H's GTM sweep of 20 Nov 2026.",
+  "urls": [
+    "/developers",
+    "/help"
+  ]
+}

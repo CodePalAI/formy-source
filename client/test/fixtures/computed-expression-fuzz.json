@@ -1,0 +1,2722 @@
+[
+    {
+        "expression": "(-0.1)",
+        "expected": -0.1
+    },
+    {
+        "expression": "4",
+        "expected": 4
+    },
+    {
+        "expression": "0.25",
+        "expected": 0.25
+    },
+    {
+        "expression": "ABS(FLOOR(1))",
+        "expected": 1
+    },
+    {
+        "expression": "10 / 1",
+        "expected": 10
+    },
+    {
+        "expression": "ROUND(10)",
+        "expected": 10
+    },
+    {
+        "expression": "-(CEIL(1.005)) - MAX(1.005, ABS(7), (5), 3 * 100)",
+        "expected": -302
+    },
+    {
+        "expression": "-4",
+        "expected": -4
+    },
+    {
+        "expression": "12",
+        "expected": 12
+    },
+    {
+        "expression": "FLOOR(7 / 5 + ABS(0.1)) / 1.005",
+        "expected": 0.9950248756218907
+    },
+    {
+        "expression": "FLOOR(MIN(5 * 4, ABS(0.5)))",
+        "expected": 0
+    },
+    {
+        "expression": "(ABS(ROUND(0.1 * 2, 4)))",
+        "expected": 0.2
+    },
+    {
+        "expression": "0.25 / -1.5",
+        "expected": -0.16666666666666666
+    },
+    {
+        "expression": "0.1",
+        "expected": 0.1
+    },
+    {
+        "expression": "FLOOR(12 * FLOOR((0.25)))",
+        "expected": 0
+    },
+    {
+        "expression": "3 * 99.99",
+        "expected": 299.97
+    },
+    {
+        "expression": "(1.5)",
+        "expected": 1.5
+    },
+    {
+        "expression": "CEIL(4) / (3)",
+        "expected": 1.3333333333333333
+    },
+    {
+        "expression": "CEIL(CEIL(3.75)) + 12 - 1 * MAX(12)",
+        "expected": 4
+    },
+    {
+        "expression": "-99.99 - 3 * 0.1",
+        "expected": -100.29
+    },
+    {
+        "expression": "CEIL(3.75)",
+        "expected": 4
+    },
+    {
+        "expression": "4 - 12",
+        "expected": -8
+    },
+    {
+        "expression": "2",
+        "expected": 2
+    },
+    {
+        "expression": "MAX(ROUND(-10, 2), -0.25 + 0 * 1.005, MIN(ABS(1.005), 5 + 7, -5), 0.5 * 0.25 + 10 / 2.5)",
+        "expected": 4.125
+    },
+    {
+        "expression": "-10",
+        "expected": -10
+    },
+    {
+        "expression": "(ROUND(0.25))",
+        "expected": 0
+    },
+    {
+        "expression": "CEIL(5) + FLOOR(12)",
+        "expected": 17
+    },
+    {
+        "expression": "2 / 1",
+        "expected": 2
+    },
+    {
+        "expression": "(-3.75) - ROUND(MAX(7, 0.5, 0))",
+        "expected": -10.75
+    },
+    {
+        "expression": "2.5 - 0.5 + 1",
+        "expected": 3
+    },
+    {
+        "expression": "MIN(ABS(0))",
+        "expected": 0
+    },
+    {
+        "expression": "ABS(ROUND(12, 4))",
+        "expected": 12
+    },
+    {
+        "expression": "ABS(FLOOR(1.5))",
+        "expected": 1
+    },
+    {
+        "expression": "4 - 0 + 2.5 + MAX(0.5, 3, 3.75) * 1",
+        "expected": 10.25
+    },
+    {
+        "expression": "99.99 / 7",
+        "expected": 14.284285714285714
+    },
+    {
+        "expression": "(12 - 12 * 0.5 + 0)",
+        "expected": 6
+    },
+    {
+        "expression": "MAX(ABS(0.1) - -(ABS(1.5)), (ABS(12 + 1)))",
+        "expected": 13
+    },
+    {
+        "expression": "5 * 1.5",
+        "expected": 7.5
+    },
+    {
+        "expression": "ABS((-5))",
+        "expected": 5
+    },
+    {
+        "expression": "ROUND(5, 4)",
+        "expected": 5
+    },
+    {
+        "expression": "MAX(99.99 - 0, 0.1 - 10, ROUND(0.1, 4))",
+        "expected": 99.99
+    },
+    {
+        "expression": "FLOOR(0.25)",
+        "expected": 0
+    },
+    {
+        "expression": "3 / 100",
+        "expected": 0.03
+    },
+    {
+        "expression": "3 + 12",
+        "expected": 15
+    },
+    {
+        "expression": "ABS(1)",
+        "expected": 1
+    },
+    {
+        "expression": "3.75 - MAX(ROUND((100), 3), MIN(4, 3.75 - 2, 0 + 1.5), -0.1, (0.1))",
+        "expected": -96.25
+    },
+    {
+        "expression": "CEIL(0 + 3 / 3.75)",
+        "expected": 1
+    },
+    {
+        "expression": "0.5",
+        "expected": 0.5
+    },
+    {
+        "expression": "ROUND(7) + -4 + MIN(ROUND(0.5))",
+        "expected": 4
+    },
+    {
+        "expression": "1 * 7",
+        "expected": 7
+    },
+    {
+        "expression": "3 * 0.25",
+        "expected": 0.75
+    },
+    {
+        "expression": "1",
+        "expected": 1
+    },
+    {
+        "expression": "0 / 100",
+        "expected": 0
+    },
+    {
+        "expression": "MAX((1.5), 1.5, -7)",
+        "expected": 1.5
+    },
+    {
+        "expression": "ROUND(7) / ABS(5)",
+        "expected": 1.4
+    },
+    {
+        "expression": "3.75",
+        "expected": 3.75
+    },
+    {
+        "expression": "0",
+        "expected": 0
+    },
+    {
+        "expression": "3.75 / 1.005",
+        "expected": 3.73134328358209
+    },
+    {
+        "expression": "(100 - 12 * 2.5 + -1 - 2.5 / 3.75)",
+        "expected": 68.33333333333333
+    },
+    {
+        "expression": "100 - CEIL(-1.5)",
+        "expected": 101
+    },
+    {
+        "expression": "MIN(FLOOR(1.5) / MIN(99.99) - ROUND(1 * 0.25, 3), FLOOR((-3.75)), FLOOR(-(2 * 0.5)), MAX(((4)), 1.5 / MAX(10), MIN(MIN(4, 2.5, 0), -7, (2.5), 0 + 1.5)))",
+        "expected": -4
+    },
+    {
+        "expression": "0.1 - 12",
+        "expected": -11.9
+    },
+    {
+        "expression": "FLOOR(-10)",
+        "expected": -10
+    },
+    {
+        "expression": "ABS(5)",
+        "expected": 5
+    },
+    {
+        "expression": "FLOOR(0.5)",
+        "expected": 0
+    },
+    {
+        "expression": "(CEIL(1))",
+        "expected": 1
+    },
+    {
+        "expression": "(4) - 3.75",
+        "expected": 0.25
+    },
+    {
+        "expression": "(0.1)",
+        "expected": 0.1
+    },
+    {
+        "expression": "5",
+        "expected": 5
+    },
+    {
+        "expression": "3.75 - 2",
+        "expected": 1.75
+    },
+    {
+        "expression": "(MIN(1, 0.1 / 10 + FLOOR(12)))",
+        "expected": 1
+    },
+    {
+        "expression": "CEIL(ROUND(1))",
+        "expected": 1
+    },
+    {
+        "expression": "FLOOR(MAX(7 * 3))",
+        "expected": 21
+    },
+    {
+        "expression": "FLOOR(2)",
+        "expected": 2
+    },
+    {
+        "expression": "-(FLOOR(ABS(1.5)))",
+        "expected": -1
+    },
+    {
+        "expression": "100 - 0.5",
+        "expected": 99.5
+    },
+    {
+        "expression": "0.5 * (1.5)",
+        "expected": 0.75
+    },
+    {
+        "expression": "(4 * FLOOR(7 + 10))",
+        "expected": 68
+    },
+    {
+        "expression": "0.1 * 0.25",
+        "expected": 0.025
+    },
+    {
+        "expression": "CEIL(MIN(FLOOR(0.1), 99.99 / 0.5))",
+        "expected": 0
+    },
+    {
+        "expression": "10",
+        "expected": 10
+    },
+    {
+        "expression": "(0.5 / 1)",
+        "expected": 0.5
+    },
+    {
+        "expression": "MAX(10, 3, 5, 1.005) / (0.5)",
+        "expected": 20
+    },
+    {
+        "expression": "0 + 1",
+        "expected": 1
+    },
+    {
+        "expression": "MAX(ABS(2.5), -7 * 0.1 * 10, FLOOR(ABS(0.5)))",
+        "expected": 2.5
+    },
+    {
+        "expression": "2.5",
+        "expected": 2.5
+    },
+    {
+        "expression": "(MIN(-2 * MIN(3, 2.5, 10, 0.25)))",
+        "expected": -0.5
+    },
+    {
+        "expression": "-(1.005 / 0.25)",
+        "expected": -4.02
+    },
+    {
+        "expression": "MIN(1.005, 12, 12)",
+        "expected": 1.005
+    },
+    {
+        "expression": "MAX(FLOOR(3.75), 5 / 2.5)",
+        "expected": 3
+    },
+    {
+        "expression": "CEIL(4)",
+        "expected": 4
+    },
+    {
+        "expression": "ROUND(MIN(0, 4, 100, 2), 1)",
+        "expected": 0
+    },
+    {
+        "expression": "CEIL(1.5) + MIN(ROUND(10, 1), 12 - 5)",
+        "expected": 9
+    },
+    {
+        "expression": "ROUND(ABS(ABS(3)), 3)",
+        "expected": 3
+    },
+    {
+        "expression": "MAX(0.25, 0.1, 0.1)",
+        "expected": 0.25
+    },
+    {
+        "expression": "MIN(-((1.5)))",
+        "expected": -1.5
+    },
+    {
+        "expression": "MIN(MIN(0.1, MAX(100), 4 / 5, (99.99)), FLOOR((0.25)))",
+        "expected": 0
+    },
+    {
+        "expression": "1 / 1.005",
+        "expected": 0.9950248756218907
+    },
+    {
+        "expression": "0 + 3.75",
+        "expected": 3.75
+    },
+    {
+        "expression": "0 / CEIL(ABS(-3.75))",
+        "expected": 0
+    },
+    {
+        "expression": "CEIL(3)",
+        "expected": 3
+    },
+    {
+        "expression": "-1 - ABS(10)",
+        "expected": -11
+    },
+    {
+        "expression": "FLOOR(((4)))",
+        "expected": 4
+    },
+    {
+        "expression": "ROUND(-((1 * 7)))",
+        "expected": -7
+    },
+    {
+        "expression": "FLOOR(5 * 10)",
+        "expected": 50
+    },
+    {
+        "expression": "3 - ABS(0.5)",
+        "expected": 2.5
+    },
+    {
+        "expression": "CEIL(MAX(0.25, 2, 12))",
+        "expected": 12
+    },
+    {
+        "expression": "1.5 + 3",
+        "expected": 4.5
+    },
+    {
+        "expression": "ROUND(1.5)",
+        "expected": 2
+    },
+    {
+        "expression": "ROUND(MIN(MIN(2, 2.5, 0.5, 3)), 0)",
+        "expected": 1
+    },
+    {
+        "expression": "ABS(MAX(1, 10, -0 / MIN(2.5, 0.1), (-12)))",
+        "expected": 10
+    },
+    {
+        "expression": "FLOOR(-((7))) + -(FLOOR(0.25))",
+        "expected": -7
+    },
+    {
+        "expression": "CEIL(MIN(1.005)) + CEIL((2)) * 10",
+        "expected": 22
+    },
+    {
+        "expression": "1.005",
+        "expected": 1.005
+    },
+    {
+        "expression": "ROUND(ROUND(12, 4)) * FLOOR(MAX(99.99))",
+        "expected": 1188
+    },
+    {
+        "expression": "1.5",
+        "expected": 1.5
+    },
+    {
+        "expression": "((1.005) / 0.25)",
+        "expected": 4.02
+    },
+    {
+        "expression": "-5",
+        "expected": -5
+    },
+    {
+        "expression": "CEIL(0.25) + 7",
+        "expected": 8
+    },
+    {
+        "expression": "-(-2.5)",
+        "expected": 2.5
+    },
+    {
+        "expression": "-(ROUND(-0.5 * -10, 2))",
+        "expected": -5
+    },
+    {
+        "expression": "CEIL(ABS(MIN((3.75))))",
+        "expected": 4
+    },
+    {
+        "expression": "10 / 1 / 12 * 7 * 99.99",
+        "expected": 583.275
+    },
+    {
+        "expression": "ABS(-0.5) / ((0)) - ROUND(-12)",
+        "expected": null
+    },
+    {
+        "expression": "ROUND(-(CEIL(0.5)), 2)",
+        "expected": -1
+    },
+    {
+        "expression": "MAX(99.99 / 0, 3.75 + 0, 1 - 99.99) - FLOOR(10) - MAX(1, MAX(99.99, 7, 100) * MIN(0.5, 1.5, 4, 2), 7)",
+        "expected": null
+    },
+    {
+        "expression": "FLOOR(3 / 4)",
+        "expected": 0
+    },
+    {
+        "expression": "MAX(1.5, (ABS(12)) * FLOOR(0.5 + 1))",
+        "expected": 12
+    },
+    {
+        "expression": "(1.005 / 1.005)",
+        "expected": 1
+    },
+    {
+        "expression": "-0.25 + (99.99)",
+        "expected": 99.74
+    },
+    {
+        "expression": "ROUND(0.25 * 0.5 - (99.99) - 12, 4)",
+        "expected": -111.865
+    },
+    {
+        "expression": "CEIL(5)",
+        "expected": 5
+    },
+    {
+        "expression": "0.25 / 0.1",
+        "expected": 2.5
+    },
+    {
+        "expression": "-100",
+        "expected": -100
+    },
+    {
+        "expression": "CEIL(ROUND(99.99)) - -(-0.1)",
+        "expected": 99.9
+    },
+    {
+        "expression": "MIN(7, -0, -((5)), CEIL(3))",
+        "expected": -5
+    },
+    {
+        "expression": "(12 - 1.005) - -1 / CEIL(0) - -(FLOOR(0.1))",
+        "expected": null
+    },
+    {
+        "expression": "MAX(3, 3.75, 100, 1.005) + 5 / 7 / ROUND(MIN(100, 0.1, 3), 2) - -0.1",
+        "expected": 107.24285714285713
+    },
+    {
+        "expression": "ABS(2.5) + ROUND(3.75) - FLOOR(0.1)",
+        "expected": 6.5
+    },
+    {
+        "expression": "-((0.5))",
+        "expected": -0.5
+    },
+    {
+        "expression": "ABS(1.5)",
+        "expected": 1.5
+    },
+    {
+        "expression": "ABS(1) * MAX(1, 0.5) + (5 / 0)",
+        "expected": null
+    },
+    {
+        "expression": "-(CEIL(5))",
+        "expected": -5
+    },
+    {
+        "expression": "CEIL(3.75) + MAX(10, 2.5) * (99.99) / MIN(5)",
+        "expected": 203.98
+    },
+    {
+        "expression": "1 * 7 * 0",
+        "expected": 0
+    },
+    {
+        "expression": "MAX(FLOOR(0.1), 1.5 + 1, MIN(12, 2), MAX(100, 0.5)) - (5) + MIN(5, 7, (ABS(12)))",
+        "expected": 100
+    },
+    {
+        "expression": "ROUND((12), 3) + 1.5 - 1 + MAX(5, 0.25, 7) / ((5)) - -(CEIL(5))",
+        "expected": 18.9
+    },
+    {
+        "expression": "MAX(1, 100)",
+        "expected": 100
+    },
+    {
+        "expression": "(MAX(3.75, 12, 1.005))",
+        "expected": 12
+    },
+    {
+        "expression": "ROUND(100)",
+        "expected": 100
+    },
+    {
+        "expression": "ABS(-2.5)",
+        "expected": 2.5
+    },
+    {
+        "expression": "MAX(4 - 100)",
+        "expected": -96
+    },
+    {
+        "expression": "0 - 1",
+        "expected": -1
+    },
+    {
+        "expression": "MIN(3, (2.5) + MIN(100, 2, 5), ((0.1)), (4) + 0.5 - 3.75) - 1.005 / -(ABS(10))",
+        "expected": 0.2005
+    },
+    {
+        "expression": "-(-0.25 / 2.5 - 12 * MAX(5, 0.5, 12, 10) * 1.5)",
+        "expected": 216.1
+    },
+    {
+        "expression": "FLOOR(-0)",
+        "expected": 0
+    },
+    {
+        "expression": "MAX((-2.5 / -2), (-(1.5 + 12)))",
+        "expected": 1.25
+    },
+    {
+        "expression": "MIN(10 * 99.99 + 0, 0, 7)",
+        "expected": 0
+    },
+    {
+        "expression": "-(2.5 * 4)",
+        "expected": -10
+    },
+    {
+        "expression": "FLOOR(2.5)",
+        "expected": 2
+    },
+    {
+        "expression": "1 / 1 / MIN(7, 99.99, 1.5, 99.99)",
+        "expected": 0.6666666666666666
+    },
+    {
+        "expression": "5 + 99.99 * -1.005",
+        "expected": -95.48995
+    },
+    {
+        "expression": "(2)",
+        "expected": 2
+    },
+    {
+        "expression": "-(MAX(0.25, 0.5, 2.5))",
+        "expected": -2.5
+    },
+    {
+        "expression": "0.5 - 2",
+        "expected": -1.5
+    },
+    {
+        "expression": "MAX(2, 99.99 + 7, ABS(7))",
+        "expected": 106.99
+    },
+    {
+        "expression": "3.75 / 0.5",
+        "expected": 7.5
+    },
+    {
+        "expression": "2.5 + MIN(ROUND(0), 1.005 - 4, 5 * 2)",
+        "expected": -0.495
+    },
+    {
+        "expression": "4 - 0.1",
+        "expected": 3.9
+    },
+    {
+        "expression": "3.75 * 2.5 * 1.5",
+        "expected": 14.0625
+    },
+    {
+        "expression": "ABS(2 * 0.5)",
+        "expected": 1
+    },
+    {
+        "expression": "ROUND(-(CEIL(1 / 5)), 1)",
+        "expected": -1
+    },
+    {
+        "expression": "FLOOR(MAX(ABS(0.5) - ROUND(0.5), -(2.5 / 2)))",
+        "expected": -1
+    },
+    {
+        "expression": "ROUND((0.1))",
+        "expected": 0
+    },
+    {
+        "expression": "(4)",
+        "expected": 4
+    },
+    {
+        "expression": "99.99",
+        "expected": 99.99
+    },
+    {
+        "expression": "ROUND(12 + 10, 1)",
+        "expected": 22
+    },
+    {
+        "expression": "(1.005)",
+        "expected": 1.005
+    },
+    {
+        "expression": "CEIL(7 / 1.5)",
+        "expected": 5
+    },
+    {
+        "expression": "(ABS(3))",
+        "expected": 3
+    },
+    {
+        "expression": "0.1 + 3",
+        "expected": 3.1
+    },
+    {
+        "expression": "CEIL(0.1)",
+        "expected": 1
+    },
+    {
+        "expression": "ROUND(3, 2) + ABS(10)",
+        "expected": 13
+    },
+    {
+        "expression": "ABS(MAX((4), 1, -4) + CEIL((7)))",
+        "expected": 11
+    },
+    {
+        "expression": "CEIL(2.5)",
+        "expected": 3
+    },
+    {
+        "expression": "ABS((2 + 10)) + MAX((2.5 + 0.5), MAX(100 / 100), MAX((10)), (MAX(3.75, 1.5)))",
+        "expected": 22
+    },
+    {
+        "expression": "CEIL(2.5) * 1.5",
+        "expected": 4.5
+    },
+    {
+        "expression": "(0.1 + 0.5)",
+        "expected": 0.6
+    },
+    {
+        "expression": "-0.5 + -(ABS(12 - 10))",
+        "expected": -2.5
+    },
+    {
+        "expression": "7",
+        "expected": 7
+    },
+    {
+        "expression": "7 / 1.005",
+        "expected": 6.965174129353235
+    },
+    {
+        "expression": "MAX(100, ABS(3.75))",
+        "expected": 100
+    },
+    {
+        "expression": "100",
+        "expected": 100
+    },
+    {
+        "expression": "-(99.99 * 3 + 1 / 0.25) * ROUND((-0.5), 2)",
+        "expected": 151.985
+    },
+    {
+        "expression": "3.75 * 5 - 5 - ROUND(0.25, 0)",
+        "expected": 13.75
+    },
+    {
+        "expression": "-(-(-10)) + 0",
+        "expected": -10
+    },
+    {
+        "expression": "MIN(MIN(0.25, MIN(0.1, 1.005, 3)), (5 + 3), 0.25, FLOOR(3))",
+        "expected": 0.1
+    },
+    {
+        "expression": "-(MIN(2, 99.99, 0)) - CEIL(1.005 * 1)",
+        "expected": -2
+    },
+    {
+        "expression": "-(ABS(ROUND((0.1))))",
+        "expected": 0
+    },
+    {
+        "expression": "((99.99))",
+        "expected": 99.99
+    },
+    {
+        "expression": "ABS((-2) - 2)",
+        "expected": 4
+    },
+    {
+        "expression": "(MIN(-0.25 + (1), (1.005), MIN(0 + 0.1, (7), 10 / 0.1)))",
+        "expected": 0.1
+    },
+    {
+        "expression": "FLOOR(0.25 * 99.99 * 100 / 3)",
+        "expected": 833
+    },
+    {
+        "expression": "-((3.75) * 4 / 0.25)",
+        "expected": -60
+    },
+    {
+        "expression": "-7",
+        "expected": -7
+    },
+    {
+        "expression": "-(4 - 1 + 4 * 0.25 - (1))",
+        "expected": -3
+    },
+    {
+        "expression": "-(2 - 3) * MAX(ROUND(4, 4), (1), 1 / 12)",
+        "expected": 4
+    },
+    {
+        "expression": "FLOOR(1)",
+        "expected": 1
+    },
+    {
+        "expression": "CEIL(1.5)",
+        "expected": 2
+    },
+    {
+        "expression": "2 + -(MAX(0.1 + 1.5))",
+        "expected": 0.4
+    },
+    {
+        "expression": "2.5 / 0.5",
+        "expected": 5
+    },
+    {
+        "expression": "ROUND(CEIL(100 + 12), 2)",
+        "expected": 112
+    },
+    {
+        "expression": "CEIL(0)",
+        "expected": 0
+    },
+    {
+        "expression": "-(ABS(ABS(0.5)) * CEIL(0.1))",
+        "expected": -0.5
+    },
+    {
+        "expression": "-3.75",
+        "expected": -3.75
+    },
+    {
+        "expression": "MAX(4 * 2.5, -1, MIN(0.1, 99.99))",
+        "expected": 10
+    },
+    {
+        "expression": "(7)",
+        "expected": 7
+    },
+    {
+        "expression": "-(MIN(-99.99))",
+        "expected": 99.99
+    },
+    {
+        "expression": "100 / 10",
+        "expected": 10
+    },
+    {
+        "expression": "-(ABS(MAX(ABS(4), (10))))",
+        "expected": -10
+    },
+    {
+        "expression": "(-(ROUND(100 * 1.5, 2)))",
+        "expected": -150
+    },
+    {
+        "expression": "MAX(MIN(7, 1.5, 2.5, 100), 1.005 / 99.99, 1.005 / 4, MAX(1, 0.25, 3.75))",
+        "expected": 3.75
+    },
+    {
+        "expression": "ABS(3.75) + 4 / 0.25",
+        "expected": 19.75
+    },
+    {
+        "expression": "CEIL(((99.99)))",
+        "expected": 100
+    },
+    {
+        "expression": "MIN(1, 100, 12)",
+        "expected": 1
+    },
+    {
+        "expression": "-(100 / 1.5)",
+        "expected": -66.66666666666667
+    },
+    {
+        "expression": "2.5 + 10",
+        "expected": 12.5
+    },
+    {
+        "expression": "ABS(2)",
+        "expected": 2
+    },
+    {
+        "expression": "MAX(1.005, 1.5)",
+        "expected": 1.5
+    },
+    {
+        "expression": "0.25 * 3",
+        "expected": 0.75
+    },
+    {
+        "expression": "CEIL(FLOOR(0.25 - 99.99)) * ROUND(FLOOR(2 * 100), 1)",
+        "expected": -20000
+    },
+    {
+        "expression": "7 + 100",
+        "expected": 107
+    },
+    {
+        "expression": "-(MAX(99.99, 0.25))",
+        "expected": -99.99
+    },
+    {
+        "expression": "MIN(MIN(2 - 1, 0, 3.75 / 99.99), MIN(2.5, 100) - ROUND(0), -0 + (2.5))",
+        "expected": 0
+    },
+    {
+        "expression": "MAX(MIN(2.5 / 10, (10)), -(-0.5), -(FLOOR(7)), 100 + 0.25 / 12 + 0.25) + (1.005)",
+        "expected": 101.27583333333332
+    },
+    {
+        "expression": "3",
+        "expected": 3
+    },
+    {
+        "expression": "ABS(FLOOR(0.5 * 2.5))",
+        "expected": 1
+    },
+    {
+        "expression": "-(99.99 * 1) - 1.5 - -0.25",
+        "expected": -101.24
+    },
+    {
+        "expression": "CEIL(ROUND(12, 1))",
+        "expected": 12
+    },
+    {
+        "expression": "MIN(100 / 5 * 100)",
+        "expected": 2000
+    },
+    {
+        "expression": "-(99.99 - 0.1)",
+        "expected": -99.89
+    },
+    {
+        "expression": "(100)",
+        "expected": 100
+    },
+    {
+        "expression": "(MAX(0.5, 0.5, 3))",
+        "expected": 3
+    },
+    {
+        "expression": "MAX(3 + 12, ROUND(3.75), 1.005)",
+        "expected": 15
+    },
+    {
+        "expression": "10 + 99.99",
+        "expected": 109.99
+    },
+    {
+        "expression": "ROUND(100) / 0.1",
+        "expected": 1000
+    },
+    {
+        "expression": "2 * MIN(2, 99.99, 7) - 0.5 - 1.005",
+        "expected": 2.495
+    },
+    {
+        "expression": "ROUND(4 + 3.75, 1)",
+        "expected": 7.8
+    },
+    {
+        "expression": "(ABS(5) + 1.5)",
+        "expected": 6.5
+    },
+    {
+        "expression": "FLOOR(100)",
+        "expected": 100
+    },
+    {
+        "expression": "(10)",
+        "expected": 10
+    },
+    {
+        "expression": "-(5 / 0.25)",
+        "expected": -20
+    },
+    {
+        "expression": "-(MAX(0.25, 1.005) * -0.25)",
+        "expected": 0.25125
+    },
+    {
+        "expression": "MAX(99.99, 3.75, 2.5)",
+        "expected": 99.99
+    },
+    {
+        "expression": "((5)) - -(3 / 1.005)",
+        "expected": 7.985074626865671
+    },
+    {
+        "expression": "MAX(1, 2, 5)",
+        "expected": 5
+    },
+    {
+        "expression": "CEIL(3) - 10 - 7",
+        "expected": -14
+    },
+    {
+        "expression": "FLOOR(ABS(5))",
+        "expected": 5
+    },
+    {
+        "expression": "ROUND(MIN(-0.5), 0)",
+        "expected": -1
+    },
+    {
+        "expression": "(1 / 0.5)",
+        "expected": 2
+    },
+    {
+        "expression": "2.5 / 3",
+        "expected": 0.8333333333333334
+    },
+    {
+        "expression": "-((-2 * 99.99 - 3.75))",
+        "expected": 203.73
+    },
+    {
+        "expression": "FLOOR(0)",
+        "expected": 0
+    },
+    {
+        "expression": "CEIL(0.25) * MIN(7)",
+        "expected": 7
+    },
+    {
+        "expression": "MIN(0.25) - 5 + 0.25 + 0.1",
+        "expected": -4.4
+    },
+    {
+        "expression": "(2 * 0.25 - 1.5)",
+        "expected": -1
+    },
+    {
+        "expression": "CEIL(100)",
+        "expected": 100
+    },
+    {
+        "expression": "ABS(MAX(MAX(2) * 0.25 + 3, -(7 / 1.5), 12, 0.5))",
+        "expected": 12
+    },
+    {
+        "expression": "ABS(-(99.99 * 1))",
+        "expected": 99.99
+    },
+    {
+        "expression": "MIN(7, CEIL(1) / 3 + 7, 3 / 10 + -4)",
+        "expected": -3.7
+    },
+    {
+        "expression": "1.005 * 1 + CEIL(1.5)",
+        "expected": 3.005
+    },
+    {
+        "expression": "MIN(0.5 + (2.5), -(CEIL(2)), 12, 10)",
+        "expected": -2
+    },
+    {
+        "expression": "99.99 * 5",
+        "expected": 499.95
+    },
+    {
+        "expression": "ABS(2.5) / -10",
+        "expected": -0.25
+    },
+    {
+        "expression": "FLOOR(100 + 5) * (10 + 99.99)",
+        "expected": 11548.95
+    },
+    {
+        "expression": "((99.99 + 0.1 + 3))",
+        "expected": 103.09
+    },
+    {
+        "expression": "(CEIL(99.99))",
+        "expected": 100
+    },
+    {
+        "expression": "CEIL((0))",
+        "expected": 0
+    },
+    {
+        "expression": "MIN(1.005)",
+        "expected": 1.005
+    },
+    {
+        "expression": "(12 * 3 - ROUND(FLOOR(10), 0))",
+        "expected": 26
+    },
+    {
+        "expression": "99.99 + 12",
+        "expected": 111.99
+    },
+    {
+        "expression": "MIN(ABS(0.5), 1.5 + 2.5)",
+        "expected": 0.5
+    },
+    {
+        "expression": "-((3))",
+        "expected": -3
+    },
+    {
+        "expression": "3 - 12",
+        "expected": -9
+    },
+    {
+        "expression": "((0.5))",
+        "expected": 0.5
+    },
+    {
+        "expression": "ROUND(0)",
+        "expected": 0
+    },
+    {
+        "expression": "0.25 / 3.75",
+        "expected": 0.06666666666666667
+    },
+    {
+        "expression": "MIN(ABS(10), -(ROUND(0.5 - 2, 4)))",
+        "expected": 1.5
+    },
+    {
+        "expression": "-(-(ROUND(100)))",
+        "expected": 100
+    },
+    {
+        "expression": "FLOOR(0.5) + 0.5 - 2.5",
+        "expected": -2
+    },
+    {
+        "expression": "1.005 - 0.1",
+        "expected": 0.905
+    },
+    {
+        "expression": "MIN(ABS(2))",
+        "expected": 2
+    },
+    {
+        "expression": "1 - 12 * FLOOR(3)",
+        "expected": -35
+    },
+    {
+        "expression": "ABS(3)",
+        "expected": 3
+    },
+    {
+        "expression": "-(MAX(0.5, -0.1, 12 / 0.5 / 4 * 1.5))",
+        "expected": -9
+    },
+    {
+        "expression": "-(CEIL(3.75)) / 3",
+        "expected": -1.3333333333333333
+    },
+    {
+        "expression": "5 + 12",
+        "expected": 17
+    },
+    {
+        "expression": "-(1.005 * 4 / -2)",
+        "expected": 2.01
+    },
+    {
+        "expression": "2 + 1.5",
+        "expected": 3.5
+    },
+    {
+        "expression": "(0.25)",
+        "expected": 0.25
+    },
+    {
+        "expression": "(-1.5)",
+        "expected": -1.5
+    },
+    {
+        "expression": "3.75 / 0 * MIN(4)",
+        "expected": null
+    },
+    {
+        "expression": "MAX(MAX(1 + 3.75), ABS(5 * 7))",
+        "expected": 35
+    },
+    {
+        "expression": "MIN(5, 12)",
+        "expected": 5
+    },
+    {
+        "expression": "ROUND(CEIL(3.75), 0)",
+        "expected": 4
+    },
+    {
+        "expression": "MAX(0, 0.5)",
+        "expected": 0.5
+    },
+    {
+        "expression": "4 / 4",
+        "expected": 1
+    },
+    {
+        "expression": "12 + (7 / 7 / MIN(0.5, 5, 12))",
+        "expected": 14
+    },
+    {
+        "expression": "-1 + -(FLOOR(MIN(5)))",
+        "expected": -6
+    },
+    {
+        "expression": "MAX(2, MAX((1.005)) * 7 * 4 / (10))",
+        "expected": 2.814
+    },
+    {
+        "expression": "-10 / -12",
+        "expected": 0.8333333333333334
+    },
+    {
+        "expression": "(-10 + 100 * 0)",
+        "expected": -10
+    },
+    {
+        "expression": "MIN(-12, CEIL(0) + 1.5 + 2 / (CEIL(0.25)))",
+        "expected": -12
+    },
+    {
+        "expression": "ABS(1.005)",
+        "expected": 1.005
+    },
+    {
+        "expression": "-1",
+        "expected": -1
+    },
+    {
+        "expression": "ABS(-(FLOOR(10)))",
+        "expected": 10
+    },
+    {
+        "expression": "(1 * 5)",
+        "expected": 5
+    },
+    {
+        "expression": "12 * 0.5",
+        "expected": 6
+    },
+    {
+        "expression": "ROUND(7, 3)",
+        "expected": 7
+    },
+    {
+        "expression": "CEIL(CEIL(100) + 1.5)",
+        "expected": 102
+    },
+    {
+        "expression": "-(10 - 10)",
+        "expected": 0
+    },
+    {
+        "expression": "-(-(ABS(1)))",
+        "expected": 1
+    },
+    {
+        "expression": "MAX(99.99, 5) - 5 * 7",
+        "expected": 64.99
+    },
+    {
+        "expression": "ROUND((7 / 1.005) - 2.5)",
+        "expected": 4
+    },
+    {
+        "expression": "-(5 - 3 - 1.005 + 2)",
+        "expected": -2.995
+    },
+    {
+        "expression": "ROUND(ROUND(4, 2), 4)",
+        "expected": 4
+    },
+    {
+        "expression": "1.005 / 1.005 + 5 - 10",
+        "expected": -4
+    },
+    {
+        "expression": "-(ROUND(100, 1))",
+        "expected": -100
+    },
+    {
+        "expression": "ROUND(-0.1 * 0.25 - 0.25, 2)",
+        "expected": -0.28
+    },
+    {
+        "expression": "99.99 / (MAX(12, 2.5, 1.5))",
+        "expected": 8.3325
+    },
+    {
+        "expression": "99.99 / 4",
+        "expected": 24.9975
+    },
+    {
+        "expression": "CEIL(CEIL(3) / ROUND(3, 2)) - (0.25 / 7) * 0",
+        "expected": 1
+    },
+    {
+        "expression": "MAX(2.5 + 12) * (-0) + FLOOR((100)) * 1 * 10 + 99.99",
+        "expected": 1099.99
+    },
+    {
+        "expression": "0.25 - 4 / 12 - 5",
+        "expected": -5.083333333333333
+    },
+    {
+        "expression": "-(-3)",
+        "expected": 3
+    },
+    {
+        "expression": "100 - FLOOR(MIN(100, 0.1))",
+        "expected": 100
+    },
+    {
+        "expression": "MAX(ABS(4))",
+        "expected": 4
+    },
+    {
+        "expression": "CEIL(3.75 + 5) * MIN(MIN(1), 99.99)",
+        "expected": 9
+    },
+    {
+        "expression": "(10 + 2) / 5 - 2.5 / -4",
+        "expected": 3.025
+    },
+    {
+        "expression": "-2.5",
+        "expected": -2.5
+    },
+    {
+        "expression": "0.1 / 12",
+        "expected": 0.008333333333333333
+    },
+    {
+        "expression": "ROUND(0.5 / 12)",
+        "expected": 0
+    },
+    {
+        "expression": "(ABS(10)) / FLOOR(2.5)",
+        "expected": 5
+    },
+    {
+        "expression": "(3)",
+        "expected": 3
+    },
+    {
+        "expression": "MAX(1.5, 10, 3, 1)",
+        "expected": 10
+    },
+    {
+        "expression": "CEIL(-(0.1 - 2.5))",
+        "expected": 3
+    },
+    {
+        "expression": "ROUND(3.75)",
+        "expected": 4
+    },
+    {
+        "expression": "4 + 10",
+        "expected": 14
+    },
+    {
+        "expression": "ROUND(MAX((0), 99.99, FLOOR(0.1)))",
+        "expected": 100
+    },
+    {
+        "expression": "5 * 12",
+        "expected": 60
+    },
+    {
+        "expression": "-(ABS(3))",
+        "expected": -3
+    },
+    {
+        "expression": "CEIL(0.25)",
+        "expected": 1
+    },
+    {
+        "expression": "CEIL(-(FLOOR(MAX(10, 2, 4, 100))))",
+        "expected": -100
+    },
+    {
+        "expression": "5 + 2.5 / 3.75 / 0.1",
+        "expected": 11.666666666666666
+    },
+    {
+        "expression": "2 + 2 + 0 - ROUND(1, 4) - -5",
+        "expected": 8
+    },
+    {
+        "expression": "(MAX(5 * 4, CEIL(5)))",
+        "expected": 20
+    },
+    {
+        "expression": "(CEIL(-0 - (10)))",
+        "expected": -10
+    },
+    {
+        "expression": "FLOOR(FLOOR(-5))",
+        "expected": -5
+    },
+    {
+        "expression": "0.1 - FLOOR((3.75 + 7))",
+        "expected": -9.9
+    },
+    {
+        "expression": "CEIL(1)",
+        "expected": 1
+    },
+    {
+        "expression": "-3",
+        "expected": -3
+    },
+    {
+        "expression": "ROUND(3.75) - (-(-7))",
+        "expected": -3
+    },
+    {
+        "expression": "-(ROUND(99.99))",
+        "expected": -100
+    },
+    {
+        "expression": "10 * FLOOR(0.1)",
+        "expected": 0
+    },
+    {
+        "expression": "ROUND(ABS(ABS(3.75)))",
+        "expected": 4
+    },
+    {
+        "expression": "-(CEIL(0))",
+        "expected": 0
+    },
+    {
+        "expression": "ABS(MAX(-4, 3.75, -7, -0))",
+        "expected": 3.75
+    },
+    {
+        "expression": "0.25 - 7",
+        "expected": -6.75
+    },
+    {
+        "expression": "ROUND(ABS(ROUND(12) / 0.1 * 10))",
+        "expected": 1200
+    },
+    {
+        "expression": "-(FLOOR(0.1))",
+        "expected": 0
+    },
+    {
+        "expression": "FLOOR(2) - 1.5 * 7",
+        "expected": -8.5
+    },
+    {
+        "expression": "0.1 / 99.99 / 2 - 1.005",
+        "expected": -1.0044999499949994
+    },
+    {
+        "expression": "(ABS(1))",
+        "expected": 1
+    },
+    {
+        "expression": "CEIL(MIN(99.99, 4)) * ABS(0.25 + 0.5)",
+        "expected": 3
+    },
+    {
+        "expression": "ABS(12)",
+        "expected": 12
+    },
+    {
+        "expression": "(ROUND(5 + 0, 0))",
+        "expected": 5
+    },
+    {
+        "expression": "1 - 99.99",
+        "expected": -98.99
+    },
+    {
+        "expression": "ABS(0.25)",
+        "expected": 0.25
+    },
+    {
+        "expression": "-((-(FLOOR(5))))",
+        "expected": 5
+    },
+    {
+        "expression": "2 - 3",
+        "expected": -1
+    },
+    {
+        "expression": "0.1 * 1 * 10",
+        "expected": 1
+    },
+    {
+        "expression": "(CEIL(99.99) / 12)",
+        "expected": 8.333333333333334
+    },
+    {
+        "expression": "-(ROUND(-2, 3))",
+        "expected": 2
+    },
+    {
+        "expression": "MAX(-99.99 * CEIL(99.99), 0)",
+        "expected": 0
+    },
+    {
+        "expression": "MIN(0.25, 0.5)",
+        "expected": 0.25
+    },
+    {
+        "expression": "7 / 0",
+        "expected": null
+    },
+    {
+        "expression": "0.1 - 5",
+        "expected": -4.9
+    },
+    {
+        "expression": "ROUND(MAX(MAX(0.25, 100), 0.25 + 1.005, 3), 3) * ABS(-2.5) + (7) * FLOOR(0.25)",
+        "expected": 250
+    },
+    {
+        "expression": "2 - -(1 * 10) / 100 - 1 * 3 * 4 - FLOOR(0.25) - 0.5",
+        "expected": -10.4
+    },
+    {
+        "expression": "MIN(ROUND(0.25, 3), MAX(3.75) + 3.75, ROUND(4))",
+        "expected": 0.25
+    },
+    {
+        "expression": "MAX(MAX(MIN(7, 4, 5, 99.99) * (1), FLOOR(0.5 / 1), 0.25, (7 / 10)), 100, CEIL(0.1))",
+        "expected": 100
+    },
+    {
+        "expression": "1.005 + 0.25",
+        "expected": 1.255
+    },
+    {
+        "expression": "(FLOOR(1.5) + 1.005)",
+        "expected": 2.005
+    },
+    {
+        "expression": "ABS(7)",
+        "expected": 7
+    },
+    {
+        "expression": "FLOOR(ABS(MIN(0 * 1.005)))",
+        "expected": 0
+    },
+    {
+        "expression": "0.1 / 1 - (1)",
+        "expected": -0.9
+    },
+    {
+        "expression": "0.5 - ABS(MIN(100, 10, 0))",
+        "expected": 0.5
+    },
+    {
+        "expression": "-((0.1))",
+        "expected": -0.1
+    },
+    {
+        "expression": "ROUND(4, 0) + 7 * 2.5",
+        "expected": 21.5
+    },
+    {
+        "expression": "ABS(1.005 + 7)",
+        "expected": 8.005
+    },
+    {
+        "expression": "MAX(7, FLOOR(3), 3 * 2.5) * ((7))",
+        "expected": 52.5
+    },
+    {
+        "expression": "-99.99",
+        "expected": -99.99
+    },
+    {
+        "expression": "-(0 - 99.99)",
+        "expected": 99.99
+    },
+    {
+        "expression": "(2.5 * 12 + 3 * 100)",
+        "expected": 330
+    },
+    {
+        "expression": "3.75 / 3.75",
+        "expected": 1
+    },
+    {
+        "expression": "MAX(-(1.005 / 10) - ABS(-4), -(-100 + (0.25)))",
+        "expected": 99.75
+    },
+    {
+        "expression": "CEIL(FLOOR(-4))",
+        "expected": -4
+    },
+    {
+        "expression": "MIN(0.25, 5, 4)",
+        "expected": 0.25
+    },
+    {
+        "expression": "MIN(0.1, 10, 10, 100)",
+        "expected": 0.1
+    },
+    {
+        "expression": "MAX(5, ((99.99)), 0.1, 0) - ((100) / MIN(2.5, 1.005, 0.25, 0.1))",
+        "expected": -900.01
+    },
+    {
+        "expression": "(-0.25)",
+        "expected": -0.25
+    },
+    {
+        "expression": "-(MAX(1.5, 12, FLOOR(2) - MAX(2.5, 10, 2.5)))",
+        "expected": -12
+    },
+    {
+        "expression": "(99.99 + 12) * -(1.5 / 1.5)",
+        "expected": -111.99
+    },
+    {
+        "expression": "CEIL(MIN(3) * 99.99 + 1)",
+        "expected": 301
+    },
+    {
+        "expression": "ROUND((FLOOR(-12)))",
+        "expected": -12
+    },
+    {
+        "expression": "MAX(7 / 99.99 / (0.25), 0.25 * 3 + ROUND(0.5, 3))",
+        "expected": 1.25
+    },
+    {
+        "expression": "-(ROUND(0.5, 4) * 1.005)",
+        "expected": -0.5025
+    },
+    {
+        "expression": "5 + 100",
+        "expected": 105
+    },
+    {
+        "expression": "4 * 5",
+        "expected": 20
+    },
+    {
+        "expression": "-(MIN(10, 2.5))",
+        "expected": -2.5
+    },
+    {
+        "expression": "FLOOR(3)",
+        "expected": 3
+    },
+    {
+        "expression": "ROUND(1, 2) / (MIN(2, 3.75, 100))",
+        "expected": 0.5
+    },
+    {
+        "expression": "-(-99.99)",
+        "expected": 99.99
+    },
+    {
+        "expression": "99.99 + 0.1",
+        "expected": 100.09
+    },
+    {
+        "expression": "FLOOR(0.5 + 0.5)",
+        "expected": 1
+    },
+    {
+        "expression": "10 - 0",
+        "expected": 10
+    },
+    {
+        "expression": "(99.99) / -1.005",
+        "expected": -99.49253731343285
+    },
+    {
+        "expression": "(0.25 * 1.5 / (1.5) * (1.005) / 0.1 + 1.5)",
+        "expected": 4.0125
+    },
+    {
+        "expression": "-1.005",
+        "expected": -1.005
+    },
+    {
+        "expression": "ABS(100)",
+        "expected": 100
+    },
+    {
+        "expression": "FLOOR(5)",
+        "expected": 5
+    },
+    {
+        "expression": "(5 + 3.75) / 2",
+        "expected": 4.375
+    },
+    {
+        "expression": "FLOOR(FLOOR(2.5))",
+        "expected": 2
+    },
+    {
+        "expression": "-(MIN(0, 2, 0.5, 5))",
+        "expected": 0
+    },
+    {
+        "expression": "FLOOR(12)",
+        "expected": 12
+    },
+    {
+        "expression": "2 / 100",
+        "expected": 0.02
+    },
+    {
+        "expression": "(CEIL(7))",
+        "expected": 7
+    },
+    {
+        "expression": "MIN(ROUND(ABS(0), 1), 0.1 - 2 / MIN(5, 12, 1, 2), -3 + MAX(5, 99.99, 1.5)) * (-(2 / 0.25))",
+        "expected": 15.2
+    },
+    {
+        "expression": "MIN(100) * -(ROUND(0.1, 0))",
+        "expected": 0
+    },
+    {
+        "expression": "ABS(FLOOR(MIN(10, 7)))",
+        "expected": 7
+    },
+    {
+        "expression": "MIN(CEIL((MIN(3.75, 1.5, 1.5, 2))))",
+        "expected": 2
+    },
+    {
+        "expression": "CEIL(FLOOR(100))",
+        "expected": 100
+    },
+    {
+        "expression": "MIN(2 - 1.005, 100 * 0, 0, -2) - 7",
+        "expected": -9
+    },
+    {
+        "expression": "FLOOR(CEIL(-7))",
+        "expected": -7
+    },
+    {
+        "expression": "MAX(2.5, -1.5, (3.75))",
+        "expected": 3.75
+    },
+    {
+        "expression": "-(FLOOR(MAX(0.1, 2, 1.005)))",
+        "expected": -2
+    },
+    {
+        "expression": "0.5 / -(1.005 / 99.99)",
+        "expected": -49.746268656716424
+    },
+    {
+        "expression": "ABS(10)",
+        "expected": 10
+    },
+    {
+        "expression": "4 + 1.5",
+        "expected": 5.5
+    },
+    {
+        "expression": "MIN(0.5)",
+        "expected": 0.5
+    },
+    {
+        "expression": "ABS(MAX(5, 2, 2.5, 0.1))",
+        "expected": 5
+    },
+    {
+        "expression": "(CEIL(1.005))",
+        "expected": 2
+    },
+    {
+        "expression": "1.005 - (MAX(1)) - 0.5",
+        "expected": -0.495
+    },
+    {
+        "expression": "ROUND(-1)",
+        "expected": -1
+    },
+    {
+        "expression": "-0.5",
+        "expected": -0.5
+    },
+    {
+        "expression": "ROUND(FLOOR(ABS(3)) - 2.5)",
+        "expected": 1
+    },
+    {
+        "expression": "CEIL(-((-100)))",
+        "expected": 100
+    },
+    {
+        "expression": "MAX(0.25, CEIL(0.5 / 2.5 / MAX(0.25, 0.5, 7)), FLOOR(7), (FLOOR(10 + 0.1)))",
+        "expected": 10
+    },
+    {
+        "expression": "ROUND(CEIL((1)) - -((1.005)))",
+        "expected": 2
+    },
+    {
+        "expression": "ABS(7) + 0.1 * 1.5",
+        "expected": 7.15
+    },
+    {
+        "expression": "MIN(FLOOR(3), 1 - 99.99, 1.5)",
+        "expected": -98.99
+    },
+    {
+        "expression": "-(MAX(ABS(0), 0 - 0.5, 100 - 0.5, ROUND(1.005))) + ROUND(-(-12))",
+        "expected": -87.5
+    },
+    {
+        "expression": "ABS(FLOOR(10) - (0))",
+        "expected": 10
+    },
+    {
+        "expression": "FLOOR(MAX(1.5 * 0.25, (3.75), 10 * 5) - 10)",
+        "expected": 40
+    },
+    {
+        "expression": "FLOOR(MIN(2.5, 2, 10, 1.005)) - MAX(0, 1, 10) + -100",
+        "expected": -109
+    },
+    {
+        "expression": "-(-4 * (10))",
+        "expected": 40
+    },
+    {
+        "expression": "(4) + ((0.1))",
+        "expected": 4.1
+    },
+    {
+        "expression": "-(FLOOR(-2))",
+        "expected": 2
+    },
+    {
+        "expression": "ROUND(FLOOR(0), 1)",
+        "expected": 0
+    },
+    {
+        "expression": "(5)",
+        "expected": 5
+    },
+    {
+        "expression": "((ROUND(-0)))",
+        "expected": 0
+    },
+    {
+        "expression": "(-0 - (3.75))",
+        "expected": -3.75
+    },
+    {
+        "expression": "MIN(12, 0.1, 99.99, 2.5)",
+        "expected": 0.1
+    },
+    {
+        "expression": "ROUND(2.5) / (0.5) - -(-3)",
+        "expected": 3
+    },
+    {
+        "expression": "(ABS(0.5)) / CEIL(MAX(CEIL(100), 12 - 2.5, MAX(7), MIN(1.5, 100, 3.75)))",
+        "expected": 0.005
+    },
+    {
+        "expression": "-(FLOOR(2.5) - 2.5 - 10)",
+        "expected": 10.5
+    },
+    {
+        "expression": "ROUND(5 - 0.1)",
+        "expected": 5
+    },
+    {
+        "expression": "0 - MIN(ROUND(MIN(5, 3, 99.99, 99.99)), ROUND(ROUND(5, 3), 2))",
+        "expected": -3
+    },
+    {
+        "expression": "-(1 + 100)",
+        "expected": -101
+    },
+    {
+        "expression": "(FLOOR(ROUND(100, 0))) * ABS((ROUND(5, 0)))",
+        "expected": 500
+    },
+    {
+        "expression": "(((1 + 99.99)))",
+        "expected": 100.99
+    },
+    {
+        "expression": "3.75 * 1.5",
+        "expected": 5.625
+    },
+    {
+        "expression": "-0.25",
+        "expected": -0.25
+    },
+    {
+        "expression": "MAX(CEIL(7))",
+        "expected": 7
+    },
+    {
+        "expression": "ROUND((1), 2)",
+        "expected": 1
+    },
+    {
+        "expression": "CEIL(MAX(-(ABS(0.1))))",
+        "expected": 0
+    },
+    {
+        "expression": "MAX(CEIL(0.1), MIN(4 * 7 * FLOOR(4)))",
+        "expected": 112
+    },
+    {
+        "expression": "(1)",
+        "expected": 1
+    },
+    {
+        "expression": "100 * 100",
+        "expected": 10000
+    },
+    {
+        "expression": "(10 * 7)",
+        "expected": 70
+    },
+    {
+        "expression": "ABS((MAX(0)))",
+        "expected": 0
+    },
+    {
+        "expression": "CEIL(ABS(4) / 2.5 / 99.99 / MIN(FLOOR(0.5)))",
+        "expected": null
+    },
+    {
+        "expression": "(ROUND(7 * 100, 2))",
+        "expected": 700
+    },
+    {
+        "expression": "FLOOR(-(0.5 / 0.1))",
+        "expected": -5
+    },
+    {
+        "expression": "(MAX(1.005, 1.005, 2, 100))",
+        "expected": 100
+    },
+    {
+        "expression": "-((0.5)) / 7",
+        "expected": -0.07142857142857142
+    },
+    {
+        "expression": "MIN(ROUND((10), 2) + 5, MIN(-99.99 / 3 * 3, -0 - 3.75, -(99.99 + 7), MIN(ROUND(7, 2), 3 * 0.1)), -((0)) - ABS(ABS(99.99)))",
+        "expected": -106.99
+    },
+    {
+        "expression": "MIN((100), -3.75, 5, MIN(10, 0.5, 0.25))",
+        "expected": -3.75
+    },
+    {
+        "expression": "(MAX(0, 0, 4, 2.5))",
+        "expected": 4
+    },
+    {
+        "expression": "12 / 1.005",
+        "expected": 11.940298507462687
+    },
+    {
+        "expression": "MAX(2.5 * 5 - -4 + ABS(7))",
+        "expected": 23.5
+    },
+    {
+        "expression": "-(ROUND(ABS(FLOOR(0.5))))",
+        "expected": 0
+    },
+    {
+        "expression": "100 / 4 * 5 * (12)",
+        "expected": 1500
+    },
+    {
+        "expression": "-(-(ABS(0.25) + (4)))",
+        "expected": 4.25
+    },
+    {
+        "expression": "2.5 * 0.5",
+        "expected": 1.25
+    },
+    {
+        "expression": "1.005 * 99.99",
+        "expected": 100.48995
+    },
+    {
+        "expression": "FLOOR(0.1 * 2)",
+        "expected": 0
+    },
+    {
+        "expression": "ROUND(ABS(CEIL(2)), 1)",
+        "expected": 2
+    },
+    {
+        "expression": "ABS(2.5 * 100)",
+        "expected": 250
+    },
+    {
+        "expression": "MAX((0.1 + 0 / (0.5)), 100, (0.1) - 0.1 * 0.1 * (-0), 5 * 1.5 + -2)",
+        "expected": 100
+    },
+    {
+        "expression": "99.99 - 1.5",
+        "expected": 98.49
+    },
+    {
+        "expression": "FLOOR((MAX(12, 100, 2.5, 1.005) - 2))",
+        "expected": 98
+    },
+    {
+        "expression": "-(ROUND(1.005) * MAX(1.005, 2.5, 10, 12) / 3.75)",
+        "expected": -3.2
+    },
+    {
+        "expression": "ABS(MAX(-(5 * 3.75), -5 / -2.5, 2.5 - 7 / (0.5), ROUND(CEIL(0.25))))",
+        "expected": 2
+    },
+    {
+        "expression": "10 - MIN(ROUND(12 / 0.1), -12 - -0.5, 0 + 0.1 * 100)",
+        "expected": 21.5
+    },
+    {
+        "expression": "MAX(-0.25, -5, 100)",
+        "expected": 100
+    },
+    {
+        "expression": "MIN(MAX(0.5 - 0, 3.75, (0.1)), (0 + 100), -(FLOOR(0.1)), 1.005 * (0))",
+        "expected": 0
+    },
+    {
+        "expression": "ROUND(1.005)",
+        "expected": 1
+    },
+    {
+        "expression": "ROUND(5, 2)",
+        "expected": 5
+    },
+    {
+        "expression": "ROUND(1.5, 1)",
+        "expected": 1.5
+    },
+    {
+        "expression": "-(ABS(100))",
+        "expected": -100
+    },
+    {
+        "expression": "4 / 7 / (2)",
+        "expected": 0.2857142857142857
+    },
+    {
+        "expression": "5 + FLOOR(10)",
+        "expected": 15
+    },
+    {
+        "expression": "MIN(99.99 * (5), 1)",
+        "expected": 1
+    },
+    {
+        "expression": "10 / FLOOR(10 * 10)",
+        "expected": 0.1
+    },
+    {
+        "expression": "MAX(1.005 + CEIL(0.5) * 1, 3.75 - MIN(FLOOR(1), FLOOR(99.99)))",
+        "expected": 2.75
+    },
+    {
+        "expression": "FLOOR(0.25 * 2.5 + CEIL(10))",
+        "expected": 10
+    },
+    {
+        "expression": "(-0.25) + (3.75) / -2",
+        "expected": -2.125
+    },
+    {
+        "expression": "CEIL(0 * 3.75) - MIN(0.5, 10, 4 * 100, 100)",
+        "expected": -0.5
+    },
+    {
+        "expression": "2.5 - -(MAX(MIN(99.99), 2 - 0.5))",
+        "expected": 102.49
+    },
+    {
+        "expression": "0.25 / (3 + 1.5) - 2",
+        "expected": -1.9444444444444444
+    },
+    {
+        "expression": "ABS(-10 * -0.25) * 1.005",
+        "expected": 2.5125
+    },
+    {
+        "expression": "4 / 1",
+        "expected": 4
+    },
+    {
+        "expression": "(0.25) - ABS(-1.5)",
+        "expected": -1.25
+    },
+    {
+        "expression": "MIN(0, 3.75)",
+        "expected": 0
+    },
+    {
+        "expression": "1.5 / -(4 + 5)",
+        "expected": -0.16666666666666666
+    },
+    {
+        "expression": "MIN(3.75, 4, 0.1)",
+        "expected": 0.1
+    },
+    {
+        "expression": "FLOOR(1.5) / 99.99 / 2.5",
+        "expected": 0.004000400040004
+    },
+    {
+        "expression": "MAX(ABS(CEIL(7)), MIN(1.5 + 4), 3.75 / 0.1 - ROUND(10), (ROUND(2.5, 0)))",
+        "expected": 27.5
+    },
+    {
+        "expression": "ROUND(1.5, 3)",
+        "expected": 1.5
+    },
+    {
+        "expression": "ABS(0.5) / ROUND(3)",
+        "expected": 0.16666666666666666
+    },
+    {
+        "expression": "FLOOR(3) / MAX(3.75, 4)",
+        "expected": 0.75
+    },
+    {
+        "expression": "(ROUND(4, 1)) * (0) * MAX(12, 100)",
+        "expected": 0
+    },
+    {
+        "expression": "(ROUND(0.5))",
+        "expected": 1
+    },
+    {
+        "expression": "ROUND(MIN(1.005, 0.5, 10, 10)) + 1.005 + 4 * 99.99 / 0.1",
+        "expected": 4001.605
+    },
+    {
+        "expression": "2 * 2",
+        "expected": 4
+    },
+    {
+        "expression": "MAX(2 + 7 / ABS(0.5) / ROUND(1 * 12), CEIL(0.1) / -0 / ROUND(12) / ABS(0.5), ROUND((0.5) / 3.75 / 100, 0), ROUND(-100, 4))",
+        "expected": null
+    },
+    {
+        "expression": "((MIN(10)))",
+        "expected": 10
+    },
+    {
+        "expression": "FLOOR(-(12 - 2))",
+        "expected": -10
+    },
+    {
+        "expression": "MIN(CEIL(2.5), (MIN(3, 4)) - FLOOR(FLOOR(0.1)))",
+        "expected": 3
+    },
+    {
+        "expression": "FLOOR(ABS(99.99 / 12))",
+        "expected": 8
+    },
+    {
+        "expression": "FLOOR(-2 - 12 - 99.99)",
+        "expected": -114
+    },
+    {
+        "expression": "MIN(3 + 0)",
+        "expected": 3
+    },
+    {
+        "expression": "-0",
+        "expected": 0
+    },
+    {
+        "expression": "-(ABS(7) * CEIL(3))",
+        "expected": -21
+    },
+    {
+        "expression": "CEIL(5 - 0.25)",
+        "expected": 5
+    },
+    {
+        "expression": "(MAX(3, 0))",
+        "expected": 3
+    },
+    {
+        "expression": "5 / 100",
+        "expected": 0.05
+    },
+    {
+        "expression": "MIN(1.5, 5)",
+        "expected": 1.5
+    },
+    {
+        "expression": "ABS(ABS((5 / 100)))",
+        "expected": 0.05
+    },
+    {
+        "expression": "3 * 7 / 99.99 - 3",
+        "expected": -2.7899789979
+    },
+    {
+        "expression": "MIN(5, (3.75), ROUND(0.1, 1)) * 1.5",
+        "expected": 0.15
+    },
+    {
+        "expression": "-((0.25))",
+        "expected": -0.25
+    },
+    {
+        "expression": "(-0.5)",
+        "expected": -0.5
+    },
+    {
+        "expression": "((((2))))",
+        "expected": 2
+    },
+    {
+        "expression": "ROUND(2.5, 2) + -0.25 + 0.1 + ABS(-(-0.25))",
+        "expected": 2.6
+    },
+    {
+        "expression": "1.5 / FLOOR(12 / 4)",
+        "expected": 0.5
+    },
+    {
+        "expression": "(12)",
+        "expected": 12
+    },
+    {
+        "expression": "2.5 * (2.5 + 1)",
+        "expected": 8.75
+    },
+    {
+        "expression": "FLOOR(2.5 * 100)",
+        "expected": 250
+    },
+    {
+        "expression": "0 * 1.005",
+        "expected": 0
+    },
+    {
+        "expression": "-(ROUND(0.1))",
+        "expected": 0
+    },
+    {
+        "expression": "MAX(2, 1.5)",
+        "expected": 2
+    },
+    {
+        "expression": "CEIL(CEIL(100))",
+        "expected": 100
+    },
+    {
+        "expression": "-(FLOOR(12 / 3))",
+        "expected": -4
+    },
+    {
+        "expression": "1.005 / 5",
+        "expected": 0.201
+    },
+    {
+        "expression": "-((0))",
+        "expected": 0
+    },
+    {
+        "expression": "99.99 / 0.25",
+        "expected": 399.96
+    },
+    {
+        "expression": "4 / 0 - FLOOR(7) - 1.5 / 10 * (1.005) / ABS(ROUND(5 * 0.1, 2))",
+        "expected": null
+    },
+    {
+        "expression": "MIN(99.99 / 100, FLOOR(0.5) / -2, -(MAX(2)), -(ROUND(0)))",
+        "expected": -2
+    },
+    {
+        "expression": "(-(-3.75 / 1.005 * 1.005))",
+        "expected": 3.75
+    },
+    {
+        "expression": "(0.1) * CEIL(10) - ROUND(12, 0) + -3.75",
+        "expected": -14.75
+    },
+    {
+        "expression": "FLOOR(-12)",
+        "expected": -12
+    },
+    {
+        "expression": "(2.5)",
+        "expected": 2.5
+    },
+    {
+        "expression": "((-(2 + 1.005)))",
+        "expected": -3.005
+    },
+    {
+        "expression": "(5 + 1.5 * -4)",
+        "expected": -1
+    },
+    {
+        "expression": "-(CEIL(2.5) + 0 / 2)",
+        "expected": -3
+    },
+    {
+        "expression": "ROUND(1.005) - 3.75 - 5 * 1.005 + 1.005",
+        "expected": -6.77
+    },
+    {
+        "expression": "7 - 12 + 10 * 12 - 1.005 * -4 - -(MAX(2 * 3, -10))",
+        "expected": 125.02
+    },
+    {
+        "expression": "-(5 - 3.75 - 100)",
+        "expected": 98.75
+    },
+    {
+        "expression": "(3.75)",
+        "expected": 3.75
+    },
+    {
+        "expression": "ROUND(2.5, 4)",
+        "expected": 2.5
+    },
+    {
+        "expression": "MIN(-(-(1.005 * 99.99)), CEIL(12))",
+        "expected": 12
+    },
+    {
+        "expression": "FLOOR(ABS(4))",
+        "expected": 4
+    },
+    {
+        "expression": "FLOOR(0.25 - 12) + ABS(1.5) - 0.5 + 100",
+        "expected": 89
+    },
+    {
+        "expression": "FLOOR(10 * 1)",
+        "expected": 10
+    },
+    {
+        "expression": "MAX(100, 0.5, 3.75)",
+        "expected": 100
+    },
+    {
+        "expression": "(5 + 5)",
+        "expected": 10
+    },
+    {
+        "expression": "CEIL((-2)) * FLOOR(0.5 + 0) / 3",
+        "expected": 0
+    },
+    {
+        "expression": "0 - MAX(-0.1) + ROUND(1.005, 1)",
+        "expected": 1.1
+    },
+    {
+        "expression": "ROUND(-2.5)",
+        "expected": -3
+    },
+    {
+        "expression": "ROUND(2.5)",
+        "expected": 3
+    },
+    {
+        "expression": "ROUND(-0.5)",
+        "expected": -1
+    },
+    {
+        "expression": "ROUND(0.5)",
+        "expected": 1
+    },
+    {
+        "expression": "ROUND(-1.5)",
+        "expected": -2
+    },
+    {
+        "expression": "ROUND(-3.5)",
+        "expected": -4
+    },
+    {
+        "expression": "ROUND(3.5)",
+        "expected": 4
+    },
+    {
+        "expression": "ROUND(-2.5, 0)",
+        "expected": -3
+    },
+    {
+        "expression": "ROUND(-0.25, 1)",
+        "expected": -0.3
+    },
+    {
+        "expression": "ROUND(0.25, 1)",
+        "expected": 0.3
+    },
+    {
+        "expression": "ROUND(-1.005, 2)",
+        "expected": -1
+    },
+    {
+        "expression": "ROUND(1.005, 2)",
+        "expected": 1
+    },
+    {
+        "expression": "ROUND(-1.115, 2)",
+        "expected": -1.12
+    },
+    {
+        "expression": "-ROUND(2.5)",
+        "expected": -3
+    },
+    {
+        "expression": "ABS(ROUND(-2.5))",
+        "expected": 3
+    },
+    {
+        "expression": "ROUND(0 - 2.5)",
+        "expected": -3
+    },
+    {
+        "expression": "ROUND(1.23456789012345, 10)",
+        "expected": 1.2345678901
+    },
+    {
+        "expression": "ROUND(1.5, 11)",
+        "expected": null
+    },
+    {
+        "expression": "ROUND(1.5, 0)",
+        "expected": 2
+    },
+    {
+        "expression": "ROUND(1.23456789012345, 9)",
+        "expected": 1.23456789
+    },
+    {
+        "expression": "ROUND(-0.4)",
+        "expected": 0
+    },
+    {
+        "expression": "ROUND(-0.1)",
+        "expected": 0
+    },
+    {
+        "expression": "CEIL(-0.5)",
+        "expected": 0
+    },
+    {
+        "expression": "CEIL(-0.9)",
+        "expected": 0
+    },
+    {
+        "expression": "0 * -1",
+        "expected": 0
+    },
+    {
+        "expression": "-0.4 + 0.4",
+        "expected": 0
+    },
+    {
+        "expression": "MIN(-0.0, 0)",
+        "expected": 0
+    },
+    {
+        "expression": "ABS(-0)",
+        "expected": 0
+    },
+    {
+        "expression": "CEIL(-1.5)",
+        "expected": -1
+    },
+    {
+        "expression": "FLOOR(-1.5)",
+        "expected": -2
+    },
+    {
+        "expression": "FLOOR(1.5)",
+        "expected": 1
+    },
+    {
+        "expression": "FLOOR(-0.0001)",
+        "expected": -1
+    },
+    {
+        "expression": "CEIL(-0.0001)",
+        "expected": 0
+    },
+    {
+        "expression": "1 / 0",
+        "expected": null
+    },
+    {
+        "expression": "0 / 0",
+        "expected": null
+    },
+    {
+        "expression": "-1 / 0",
+        "expected": null
+    },
+    {
+        "expression": "ABS(1 / 0)",
+        "expected": null
+    },
+    {
+        "expression": "MIN(1, 1 / 0)",
+        "expected": null
+    },
+    {
+        "expression": "MAX(1 / 0, 2)",
+        "expected": null
+    },
+    {
+        "expression": "ROUND(1 / 0, 2)",
+        "expected": null
+    },
+    {
+        "expression": "(1 / 0) + 1",
+        "expected": null
+    },
+    {
+        "expression": "1 + (1 / 0)",
+        "expected": null
+    },
+    {
+        "expression": "MIN(1, 2) / 0",
+        "expected": null
+    },
+    {
+        "expression": "MIN(1)",
+        "expected": 1
+    },
+    {
+        "expression": "MAX(1)",
+        "expected": 1
+    },
+    {
+        "expression": "MIN(3, 1, 2)",
+        "expected": 1
+    },
+    {
+        "expression": "MAX(3, 1, 2)",
+        "expected": 3
+    },
+    {
+        "expression": "MIN(-1, -2, -3)",
+        "expected": -3
+    },
+    {
+        "expression": "MAX(-1, -2, -3)",
+        "expected": -1
+    },
+    {
+        "expression": "MIN(1, 1)",
+        "expected": 1
+    },
+    {
+        "expression": "MAX(0, -0)",
+        "expected": 0
+    },
+    {
+        "expression": "-(1 + 2)",
+        "expected": -3
+    },
+    {
+        "expression": "MIN(-1, 2)",
+        "expected": -1
+    },
+    {
+        "expression": "MAX(-1, -2)",
+        "expected": -1
+    },
+    {
+        "expression": "-MIN(1, 2)",
+        "expected": -1
+    },
+    {
+        "expression": "2 - -3",
+        "expected": 5
+    },
+    {
+        "expression": "2 * -3",
+        "expected": -6
+    },
+    {
+        "expression": "2 / -4",
+        "expected": -0.5
+    },
+    {
+        "expression": "-2 * -3",
+        "expected": 6
+    },
+    {
+        "expression": "--3",
+        "expected": 3
+    },
+    {
+        "expression": "-(-(-3))",
+        "expected": -3
+    },
+    {
+        "expression": "2 - 3 - 4",
+        "expected": -5
+    },
+    {
+        "expression": "2 / 3 / 4",
+        "expected": 0.16666666666666666
+    },
+    {
+        "expression": "2 - 3 * 4",
+        "expected": -10
+    },
+    {
+        "expression": "(2 - 3) * 4",
+        "expected": -4
+    },
+    {
+        "expression": "100 / 10 / 2",
+        "expected": 5
+    },
+    {
+        "expression": "100 / (10 / 2)",
+        "expected": 20
+    },
+    {
+        "expression": "1 + 2 * 3 - 4 / 2",
+        "expected": 5
+    },
+    {
+        "expression": "0.1 + 0.2",
+        "expected": 0.3
+    },
+    {
+        "expression": "ROUND(0.1 + 0.2, 2)",
+        "expected": 0.3
+    },
+    {
+        "expression": "0.1 * 3",
+        "expected": 0.3
+    },
+    {
+        "expression": "1 - 0.9",
+        "expected": 0.1
+    },
+    {
+        "expression": "MONTH(0)",
+        "expected": 1
+    },
+    {
+        "expression": "YEAR(0)",
+        "expected": 1970
+    },
+    {
+        "expression": "DAY(0)",
+        "expected": 1
+    },
+    {
+        "expression": "MONTH(-1)",
+        "expected": 12
+    },
+    {
+        "expression": "YEAR(-1)",
+        "expected": 1969
+    },
+    {
+        "expression": "DAY(-1)",
+        "expected": 31
+    },
+    {
+        "expression": "ROUND(MONTH(0) + DAY(0), 2)",
+        "expected": 2
+    },
+    {
+        "expression": "MONTH(1 / 0)",
+        "expected": null
+    }
+]

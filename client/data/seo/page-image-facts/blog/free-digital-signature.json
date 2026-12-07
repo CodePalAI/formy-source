@@ -1,0 +1,32 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/blog/free-digital-signature",
+    "cover": true,
+    "entry": {
+      "kicker": "חתימה דיגיטלית",
+      "headline": "יוצרים חתימה, חותמים על PDF ואוספים חתימות",
+      "visual": {
+        "shot": "/img/tools/signature-maker-desktop-mouse-he.jpg",
+        "alt": "מחולל החתימה: חתימה שצוירה על רקע שקוף, בחירת צבע ועובי וכפתורי הורדה כ-PNG",
+        "crop": [
+          129,
+          230,
+          1026,
+          540
+        ]
+      }
+    },
+    "names": []
+  },
+  "drawn": {
+    "kicker": "חתימה דיגיטלית",
+    "headline": "יוצרים חתימה, חותמים על PDF ואוספים חתימות"
+  },
+  "lines": {
+    "headline": [
+      "יוצרים חתימה, חותמים",
+      "על PDF ואוספים חתימות"
+    ]
+  }
+}

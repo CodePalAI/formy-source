@@ -1,0 +1,11 @@
+{
+  "schema": "formy.lastmod-neutral-manifest/v1",
+  "name": "compare-h1b-merge-2026-11-18",
+  "description": "URLs this commit changes without a change of meaning, in the commit that carries \"Lastmod-Neutral-Manifest: client/data/seo/lastmod-neutral-manifests/compare-h1b-merge-2026-11-18.json\" (lane H, batch H1b; the coordinator's ruling of 2026-11-18, 18:46: a link whose target alone changes is lastmod-neutral). The commit makes the blog's form systems comparison answer 301 to /compare. /blog/benefits-of-digital-forms, /solutions/online-form-builder and /compare/zoho-forms point their link to it at /compare, with its label as it was; /blog/google-forms-rtl-guide drops its link to it, since the same list already links /compare. No word of their content changed. /solutions/digital-forms is not listed: its link also loses the word \"מדריך\", and the page is dated by this batch anyway. Written by hand for one commit; the batch is in docs/seo/decision-log/2026-11-18-compare-h1b-switching-pages.md.",
+  "urls": [
+    "/blog/benefits-of-digital-forms",
+    "/blog/google-forms-rtl-guide",
+    "/compare/zoho-forms",
+    "/solutions/online-form-builder"
+  ]
+}

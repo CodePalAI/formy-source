@@ -1,0 +1,41 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/solutions/forms-for-schools",
+    "cover": false,
+    "entry": {
+      "kicker": "בתי ספר",
+      "headline": "רישום תלמידים, אישורי הורים ודיווחי היעדרות",
+      "visual": {
+        "phones": [
+          "/templates/parent-teacher-conference-request-form-template",
+          "/templates/child-pickup-authorization-form-template"
+        ]
+      },
+      "hero": {
+        "phones": [
+          "/templates/parent-teacher-conference-request-form-template",
+          "/templates/child-pickup-authorization-form-template"
+        ]
+      }
+    },
+    "names": [
+      "טופס בקשת פגישת הורים-מורים",
+      "אישור איסוף ילד"
+    ],
+    "heroNames": [
+      "טופס בקשת פגישת הורים-מורים",
+      "אישור איסוף ילד"
+    ]
+  },
+  "drawn": {
+    "kicker": "בתי ספר",
+    "headline": "רישום תלמידים, אישורי הורים ודיווחי היעדרות"
+  },
+  "lines": {
+    "headline": [
+      "רישום תלמידים, אישורי",
+      "הורים ודיווחי היעדרות"
+    ]
+  }
+}

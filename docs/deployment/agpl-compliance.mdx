@@ -1,0 +1,84 @@
+---
+title: "AGPL Compliance (Formy Deployments)"
+description: "Operational checklist for AGPL source-availability when deploying Formy over a network"
+---
+
+This page is for teams deploying the Formy fork (Hebrew dashboard/editor MVP) rather than upstream Formy.
+
+Formy is distributed under AGPL-3.0. For network deployments, operators should make the corresponding source for the running build available to users.
+
+## Required Before Go-Live
+
+1. Publish a source URL for the exact running build.
+2. Ensure that source includes all local modifications applied to the deployed image.
+3. Keep [UPSTREAM.md](../../UPSTREAM.md) and [PATCHES.md](../../PATCHES.md) aligned with that build.
+4. Set `NUXT_PUBLIC_SOURCE_CODE_URL` to that exact release tag/archive so `/open-source` points users to the correct source. If it is omitted, the production client image derives `https://github.com/<owner>/<repo>/archive/<git-sha>.tar.gz` from the deploy SHA and `NUXT_PUBLIC_SOURCE_REPO_URL`.
+5. Define a support contact path for source requests (email or support channel).
+6. Run release guard and secret-scanning scripts:
+
+```bash
+bash scripts/check-upstream-pin.sh
+bash scripts/check-patches.sh
+bash scripts/check-no-enterprise.sh
+```
+
+## Source Availability Options
+
+Use one of these approaches:
+
+- Public Git repository URL pinned to the deployed commit.
+- Private/internal Git URL available to your network users.
+- Downloadable source archive (tar/zip) for the deployed commit.
+
+Recommended practice: expose the source URL in deployment docs and in your internal release notes for each rollout.
+
+Formy exposes this URL to users on `/open-source`, the licence notice: the copyright lines from `LICENSE`, the AGPL terms, the no-warranty statement and a download of the running version's source (AGPL §5(d) and §13). Every marketing page links it from the footer as "רישיון וקוד פתוח", and §9 of the terms links it too. The page is `noindex, follow` and stays out of both sitemaps; keep the footer link, because it is what makes the notice prominent. In production, do not leave `NUXT_PUBLIC_SOURCE_CODE_URL` pointing at a moving branch if the deployed image was built from a specific commit.
+
+For the hosted Formy service, the GitHub repository or generated source archive must be publicly reachable by Formy users. A private repository URL, or a URL that returns 404 without authentication, does not satisfy the production source-offer posture. If the deployment repository remains private, publish a source archive elsewhere and set the `NUXT_PUBLIC_SOURCE_CODE_URL` build argument in `.github/workflows/deploy-prod.yml` to that public archive URL before deploying.
+
+## Recommended Formy Release Model
+
+Keep the private development/deployment repository private and publish a clean source archive for each production release.
+
+The production deploy workflow automates this before it builds images: it creates a clean source snapshot, scans it with Gitleaks and TruffleHog, pushes a `source-<commit>` tag to the public `CodePalAI/formy-source` repository through the limited `FORMY_SOURCE_DEPLOY_KEY` deploy key, and verifies the public archive URL with a bounded unauthenticated download before continuing.
+
+The live source URL format is:
+
+```text
+https://github.com/CodePalAI/formy-source/archive/refs/tags/source-<commit>.tar.gz
+```
+
+For manual source releases or local verification, use:
+
+```bash
+bash scripts/build-public-source-archive.sh dist/source $(git rev-parse --verify HEAD)
+
+tmpdir=$(mktemp -d)
+tar -xzf dist/source/formy-source-$(git rev-parse --verify HEAD).tar.gz -C "$tmpdir"
+gitleaks dir "$tmpdir" --redact --config .gitleaks.toml
+trufflehog filesystem "$tmpdir" --only-verified
+```
+
+If you bypass the production workflow, publish the generated source snapshot before deploying and set `NUXT_PUBLIC_SOURCE_CODE_URL` to the immutable public URL for the matching build.
+
+The archive intentionally includes the AGPL-covered application source and build inputs, but excludes private deployment workflows, Terraform infrastructure, internal business/growth and operational-security documents (`docs/seo/`, `docs/competitive/`, `docs/growth/`, the signing service's operations under `ops/` with its runbooks, compliance records and legal drafts, the GSC opportunity loop, the indexability checklist, the Morning incident runbook), internal planning prompts (`*.prompt.md`), local editor/agent metadata, generated caches, compiled bytecode, and runtime `.env` files. AGPL Corresponding Source is the material needed to generate, install, and run the deployed program — commercial strategy, keyword and competitor research, private Search Console data, and infrastructure state are not part of it. This keeps Formy compliant without turning private operations, secrets, and roadmap material into public source.
+
+When adding a document that is commercial strategy rather than software, put it under one of the excluded paths (or extend `EXCLUDED_PATHS` in `scripts/build-public-source-archive.sh`). The script then reads the finished archive and refuses to publish it if anything under an excluded path, or a root `*.prompt.md`, is still in it; `client/test/unit/public-source-archive.test.ts` covers both. Never exclude application code, dependency manifests, build scripts, or Docker assets — those are Corresponding Source and must ship.
+
+Do not make the full private repository history public unless a full history scan is clean or the history has been rewritten in a coordinated migration. Current-source scans are not enough: old commits can still expose deleted debug output, generated artifacts, or old credentials.
+
+## Release Checklist
+
+- [ ] Upstream pin is verified (`check-upstream-pin.sh`).
+- [ ] Local patch seam policy is clean (`check-patches.sh`).
+- [ ] No Formy runtime paths reference enterprise namespaces and no `api/app/Enterprise` files ship in the release (`check-no-enterprise.sh`).
+- [ ] Source URL is updated to the exact deployed revision.
+- [ ] `NUXT_PUBLIC_SOURCE_CODE_URL` points to the exact deployed revision.
+- [ ] The linked source URL is publicly reachable without GitHub authentication.
+- [ ] The source archive or public source repo passes current-tree Gitleaks and TruffleHog checks.
+- [ ] `FORMY_SOURCE_DEPLOY_KEY` is present in the private repo secrets and has write access only to `CodePalAI/formy-source`.
+- [ ] Support/contact path for source requests is documented.
+
+## Notes
+
+This guidance is operational and technical, not legal advice. If you need legal interpretation for your organization, consult counsel.

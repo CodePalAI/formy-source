@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/features/ai-form-builder",
+  "inputs": {
+    "content": "f11fb93bed57",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/features/ai-form-builder.500179690b05.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 40680,
+    "sourceType": "digitalCreation",
+    "alt": "יוצרים טופס מתיאור קצר עם AI. מתארים מה צריך לאסוף, ומקבלים טיוטה של טופס לעריכה ולפרסום. יכולת של Formy."
+  },
+  "figures": []
+}

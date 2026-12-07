@@ -1,0 +1,33 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/features/send-for-signature",
+    "cover": false,
+    "entry": {
+      "kicker": "שליחה לחתימה",
+      "headline": "שולחים מסמך לחתימה, לחותם אחד או לכמה",
+      "visual": {
+        "shot": "/img/product/signing-round-settings-he.jpg",
+        "alt": "הגדרות סבב חתימות פעיל, עם סדר הסבב מהמשיב ועד עותק להנהלת החשבונות",
+        "crop": [
+          220,
+          20,
+          960,
+          611
+        ]
+      }
+    },
+    "names": []
+  },
+  "drawn": {
+    "kicker": "שליחה לחתימה",
+    "headline": "שולחים מסמך לחתימה, לחותם אחד או לכמה"
+  },
+  "lines": {
+    "headline": [
+      "שולחים מסמך",
+      "לחתימה, לחותם אחד",
+      "או לכמה"
+    ]
+  }
+}
