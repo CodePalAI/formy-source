@@ -1,0 +1,711 @@
+{
+  "schema": 1,
+  "origin": "formy",
+  "replaced": "formy_db",
+  "revamped_at": "2026-11-21",
+  "template": {
+    "slug": "creative-project-brief-form-template",
+    "name": "בריף פרויקט קריאייטיב",
+    "h1": "בריף פרויקט קריאייטיב - מטרה, קהל, מסר ותוצרים לפני שמתחילים לעצב",
+    "seo_title": "בריף פרויקט קריאייטיב | תבנית בריף לעיצוב ושיווק - Formy",
+    "seo_description": "תבנית בעברית לבריף קריאייטיב: מטרה עסקית, קהל יעד, מסר מרכזי, תוצרים וערוצים, מידות, חומרים וזכויות שימוש, דדליין ומי מאשר את הבריף.",
+    "short_description": "הופכים בקשה מעורפלת לבריף עבודה: מה המטרה, למי פונים, מה המסר, אילו תוצרים נדרשים ומה עדיין לא ידוע. הבריף אינו הצעת מחיר ואינו אישור כיוון עיצובי.",
+    "description": "<p>בקשה לעיצוב מגיעה לרוב במשפט אחד: צריך באנר, צריך משהו לקמפיין, צריך מצגת. הבריף הזה הופך את המשפט הזה לחומר עבודה. הוא אוסף במקום אחד את המטרה העסקית, את קהל היעד, את המסר המרכזי, את התוצרים והערוצים, את מצב החומרים והזכויות ואת מי שמאשר/ת בסוף, כך שאפשר להתחיל לעצב בלי לנחש ובלי סבב הבהרות ארוך.</p><h2 id=\"creative-brief-who-fills\">מי ממלא ומה כדאי להכין</h2><p>את הבריף ממלא מי שמזמין את העבודה: מנהל/ת שיווק, בעל/ת מוצר, לקוח חיצוני או מבקש/ת פנימי/ת בארגון. כדאי להכין מראש את המטרה במשפט אחד, תיאור של הקהל, המסר שחייב לעבור, רשימת התוצרים והערוצים, קישור לשפה המותגית אם קיימת ומועד יעד. אם משהו עדיין לא ידוע (מידות, קופי, נכסים, תקציב או מי מאשר/ת), יש לכך אפשרות מפורשת בכל שדה רלוונטי. סימון לא ידוע עדיף על ניחוש, כי ניחוש שנשמר בבריף נקרא אחר כך כהחלטה.</p><h2 id=\"creative-brief-setup\">איך מגדירים את הטופס אצלכם</h2><p>העתיקו את התבנית לחשבון והתאימו את רשימת התוצרים ואת רשימת הערוצים למה שאתם באמת מספקים. סטודיו שעוסק רק בדיגיטל יכול להסיר את החומר המודפס ואת האריזה במקום להשאיר אותם. סוכנות שמריצה בריפים לכמה לקוחות תמצא את שאר הטפסים לעבודה מול לקוחות ב<a href=\"/solutions/agency-forms\">טפסים לסוכנויות ולסטודיו</a>. שימו לב שאין בטופס קטע חוזר או מנגנון היסטוריה, ולכן הכלל הוא בריף אחד לכל פרויקט. אם הבקשה משתנה מהותית, פתחו הגשה חדשה עם אותו מזהה בריף וסמנו בסטטוס הסיכום שמדובר בעדכון, במקום לערוך את ההגשה המקורית ולאבד את מה שנמסר בהתחלה.</p><h2 id=\"creative-brief-example\">דוגמה בדיונית: שתי בקשות שנראות דומות ואינן דומות</h2><p>בבריף CRB-DEMO-301 מותג קוסמטיקה מבקש קמפיין השקה: הקהל מוגדר על בסיס מחקר, יש קופי מאושר, השפה המותגית מקושרת בתיקייה משותפת, המידות סופיות, המועד מחייב וההיקף כבר סוכם בשיחה. בבריף CRB-DEMO-302 בקשה פנימית מבקשת משהו לכנס: אין קופי, לא ידוע אילו נכסים קיימים, זכויות השימוש בתמונות טרם נבדקו, המידות לא נקבעו, המועד רצוי בלבד וטרם נקבע מי מאשר/ת. שני הבריפים יובילו לתהליך שונה לגמרי, והשני יצא להבהרה לפני שמתחילים לעצב.</p><h2 id=\"creative-brief-limits\">מה הטופס הזה אינו עושה</h2><p>הטופס אוסף מידע ואינו מבצע. הוא אינו מחשב הצעת מחיר, אינו מפיק אומדן זמן ואינו מייצר עיצוב. הוא אינו מאשר היקף עבודה, אינו מאשר כיוון עיצובי ואינו מתחייב למועד אספקה. הוא אינו בודק ואינו מאמת זכויות שימוש, רישוי תמונות, גופנים או מוזיקה: ההצהרה בטופס היא הצהרת המזמין בלבד, והאחריות לבדיקה נשארת אצלו. קישור להשראה נשאר הפניה ואינו אישור להעתיק עבודה של אחרים. אישור התוצר עצמו נעשה בסבב אישור על גרסה מסוימת, בכלי שאתם עובדים איתו, ולא על הבריף הזה.</p><h2 id=\"creative-brief-uploads-privacy\">העלאות, חתימה ופרטיות</h2><p>התבנית כוללת 39 שדות, ולכן היא עובדת כמו שהיא ממסלול לייט ומעלה. במסלול החינמי טופס מוגבל ל-30 שדות: כדי להשתמש בה שם, מסירים מהעותק שלכם תשעה שדות. שדה הקבצים אופציונלי, ונכון לגרסה זו העלאת קבצים בידי ממלאים אינה זמינה במסלול החינמי, כך שאפשר להסיר אותו ראשון ולבקש קישור לתיקייה במקום. גם שדה החתימה אופציונלי, והוא מאשר את תוכן הבריף בלבד. הגשות חתומות נמדדות במסלול, 5 בחודש קלנדרי במסלול החינמי, ובמסלול לייט 25 לתקופת חיוב חודשית או 300 לתקופה שנתית. בדקו את <a href=\"/pricing\">המסלולים העדכניים</a> לפני שאתם מסתמכים עליהם. אל תבקשו בטופס ציבורי סיסמאות לחשבונות, מפתחות גישה, פרטי אשראי או מסמכים אישיים של אנשים שאינם ממלאים את הטופס.</p><h2 id=\"creative-brief-related-forms\">טפסים לשלבים אחרים בתהליך</h2><p>לפנייה ראשונית של לקוח חדש שעדיין לא ברור מה הוא צריך ראו <a href=\"/templates/client-inquiry-service-request-form-template\">טופס פניית לקוח ובקשת שירות</a>. לאיסוף לידים משיווק לפני שיחת אפיון ראו <a href=\"/templates/sales-lead-capture-form-template\">טופס לידים למכירות</a>. לקליטת לקוח שכבר נסגר ולאיסוף פרטי ההתקשרות שלו ראו <a href=\"/templates/customer-onboarding-form-template\">טופס קליטת לקוח</a>. הבריף הזה נמצא בין השניים: אחרי שהוחלט לעבוד, ולפני שמתחילים לעצב.</p>",
+    "questions": [
+      {
+        "question": "במה הבריף הזה שונה מטופס פניית לקוח או מטופס לידים?",
+        "answer": "טופס פניית לקוח וטופס לידים נועדו לשלב שלפני ההחלטה: הם אוספים סוג שירות, טווח תקציב ותיאור כללי כדי להעריך התאמה. הבריף הזה מתחיל אחרי שכבר הוחלט לעבוד, ואוסף את מה שבאמת נדרש כדי להתחיל לעצב - מטרה עסקית, קהל, מסר, תוצרים, ערוצים, מידות, חומרים וזכויות ומי מאשר/ת. אפשר להשתמש בשניהם ברצף."
+      },
+      {
+        "question": "מה קורה אם עדיין אין קופי, נכסים או מידות?",
+        "answer": "זה מצב שכיח וזו תשובה תקפה. בכל אחד מהשדות האלה יש אפשרות מפורשת שהעניין טרם נקבע או שאינו ידוע, והשדות התלויים בו נשארים אופציונליים. הבריף נשמר עם החוסר גלוי, וזה בדיוק המידע שקובע מה צריך להבהיר לפני תחילת העבודה - במקום להשלים ניחוש שייקרא אחר כך כהחלטה."
+      },
+      {
+        "question": "למה יש שדה נפרד למה שסוכם ושדה נפרד למה שמבוקש?",
+        "answer": "כי בלי ההפרדה אי אפשר לדעת אם תוצר שמופיע בבריף כבר נכלל בהיקף שסוכם או שהוא בקשה חדשה. סטטוס הסיכום אומר מה כבר הוסכם בפועל, ורשימת התוצרים אומרת מה מבוקש. כך בקשה חדשה אינה נקראת בטעות כהתחייבות קיימת."
+      },
+      {
+        "question": "שליחת הבריף מאשרת את היקף העבודה, המחיר או הכיוון העיצובי?",
+        "answer": "לא. שמירת הבריף היא תיעוד של מה שמילאתם בלבד. היא אינה הצעת מחיר, אינה אומדן זמן, אינה אישור היקף, אינה אישור כיוון עיצובי ואינה התחייבות למועד אספקה. סיכום ההיקף נעשה בנפרד, ואישור התוצר נעשה בסבב אישור על גרסה מסוימת."
+      },
+      {
+        "question": "הטופס בודק שיש לנו זכויות שימוש בתמונות ובגופנים שסיפקנו?",
+        "answer": "לא. השדה הוא הצהרה של המזמין ותו לא, ואין בטופס שום בדיקה, אימות או ייעוץ משפטי בנוגע לרישוי. אם סימנתם שהזכויות טרם נבדקו, הבריף שומר את זה במפורש כדי שהנושא יטופל לפני השימוש. קישורי השראה נשארים הפניות ואינם אישור להעתיק עבודה של אחרים."
+      }
+    ],
+    "types": [
+      "content_forms",
+      "questionnaire_templates"
+    ],
+    "industries": [
+      "marketing_forms",
+      "seo_forms"
+    ],
+    "related_templates": [
+      "client-inquiry-service-request-form-template",
+      "sales-lead-capture-form-template",
+      "customer-onboarding-form-template"
+    ],
+    "structure": {
+      "color": "#4338ca",
+      "language": "he",
+      "auto_save": false,
+      "layout_rtl": true,
+      "properties": [
+        {
+          "id": "creative-brief-reference",
+          "type": "text",
+          "required": true,
+          "max_char_limit": 100,
+          "name": "מזהה הבריף",
+          "placeholder": "למשל: CRB-DEMO-301",
+          "help": "מזהה קצר וייחודי לפרויקט הזה. שימושי כשמנהלים כמה בריפים במקביל."
+        },
+        {
+          "id": "creative-project-name",
+          "type": "text",
+          "required": true,
+          "max_char_limit": 150,
+          "name": "שם הפרויקט או הקמפיין"
+        },
+        {
+          "id": "creative-requesting-org",
+          "type": "text",
+          "required": true,
+          "max_char_limit": 150,
+          "name": "הלקוח או הצוות המזמין",
+          "help": "שם החברה, המותג או המחלקה שעבורם מבוצעת העבודה."
+        },
+        {
+          "id": "creative-request-type",
+          "type": "select",
+          "select": {
+            "options": [
+              {
+                "id": "request-external-client",
+                "name": "בקשה מלקוח חיצוני"
+              },
+              {
+                "id": "request-internal",
+                "name": "בקשה פנימית בארגון"
+              },
+              {
+                "id": "request-partner",
+                "name": "בקשה של שותף או ספק"
+              }
+            ]
+          },
+          "required": true,
+          "without_dropdown": true,
+          "name": "סוג הבקשה"
+        },
+        {
+          "id": "creative-requester-name",
+          "type": "text",
+          "required": true,
+          "max_char_limit": 150,
+          "name": "שם ממלא/ת הבריף"
+        },
+        {
+          "id": "creative-requester-email",
+          "type": "email",
+          "required": true,
+          "name": "אימייל ממלא/ת הבריף"
+        },
+        {
+          "id": "creative-requester-role",
+          "type": "text",
+          "required": false,
+          "max_char_limit": 120,
+          "name": "תפקיד ממלא/ת הבריף",
+          "placeholder": "למשל: מנהלת שיווק"
+        },
+        {
+          "id": "creative-approver-status",
+          "type": "select",
+          "select": {
+            "options": [
+              {
+                "id": "approver-is-requester",
+                "name": "ממלא/ת הבריף הוא/היא גם המאשר/ת"
+              },
+              {
+                "id": "approver-named",
+                "name": "יש בעל/ת החלטה אחר/ת ושמו/ה ידוע"
+              },
+              {
+                "id": "approver-committee",
+                "name": "ההחלטה מתקבלת בפורום או בוועדה"
+              },
+              {
+                "id": "approver-undecided",
+                "name": "טרם נקבע מי מאשר/ת"
+              }
+            ]
+          },
+          "required": true,
+          "without_dropdown": true,
+          "name": "מי מאשר/ת את הבריף"
+        },
+        {
+          "id": "creative-approver-name",
+          "type": "text",
+          "required": false,
+          "max_char_limit": 150,
+          "name": "שם בעל/ת ההחלטה",
+          "help": "למילוי רק אם יש מאשר/ת אחר/ת וידוע/ה. אם טרם נקבע, השאירו ריק - זו תשובה תקפה."
+        },
+        {
+          "id": "creative-approver-email",
+          "type": "email",
+          "required": false,
+          "name": "אימייל בעל/ת ההחלטה"
+        },
+        {
+          "id": "creative-section-goal",
+          "type": "nf-text",
+          "required": false,
+          "name": "מטרה, קהל ומסר",
+          "content": "<h2>מטרה, קהל ומסר</h2><p>שלושת השדות הבאים הם הליבה של הבריף. בלעדיהם אי אפשר להתחיל לעצב, גם אם כל שאר הפרטים מלאים.</p>"
+        },
+        {
+          "id": "creative-business-objective",
+          "type": "text",
+          "required": true,
+          "multi_lines": true,
+          "max_char_limit": 1200,
+          "name": "המטרה העסקית של הפרויקט",
+          "help": "מה אמור לקרות בעולם האמיתי בזכות התוצר. למשל: להגדיל הרשמות לוובינר, להסביר מוצר חדש, להחזיר לקוחות שנטשו."
+        },
+        {
+          "id": "creative-success-signal",
+          "type": "text",
+          "required": false,
+          "multi_lines": true,
+          "max_char_limit": 600,
+          "name": "איך תדעו שהפרויקט הצליח",
+          "help": "סימן מדיד או תצפית מוסכמת. אין חובה במספר, ואין בשדה הזה התחייבות לתוצאה."
+        },
+        {
+          "id": "creative-audience-primary",
+          "type": "text",
+          "required": true,
+          "multi_lines": true,
+          "max_char_limit": 800,
+          "name": "קהל היעד המרכזי",
+          "help": "מי אמור לראות את התוצר ומה מאפיין אותו. תיאור מקצועי או התנהגותי, בלי פרטים מזהים של אנשים ספציפיים."
+        },
+        {
+          "id": "creative-audience-maturity",
+          "type": "select",
+          "select": {
+            "options": [
+              {
+                "id": "audience-researched",
+                "name": "הקהל מוגדר ומבוסס על נתונים או מחקר"
+              },
+              {
+                "id": "audience-assumed",
+                "name": "יש הנחת עבודה שטרם נבדקה"
+              },
+              {
+                "id": "audience-unknown",
+                "name": "הקהל עדיין לא הוגדר"
+              }
+            ]
+          },
+          "required": true,
+          "without_dropdown": true,
+          "name": "בשלות הגדרת הקהל"
+        },
+        {
+          "id": "creative-audience-secondary",
+          "type": "text",
+          "required": false,
+          "multi_lines": true,
+          "max_char_limit": 600,
+          "name": "קהל משני או קהל שאין לפנות אליו"
+        },
+        {
+          "id": "creative-core-message",
+          "type": "text",
+          "required": true,
+          "multi_lines": true,
+          "max_char_limit": 400,
+          "name": "המסר המרכזי במשפט אחד",
+          "help": "מה הדבר האחד שהקהל צריך להבין. אם יש כמה מסרים, כתבו את החשוב ביותר כאן ואת השאר בהערות."
+        },
+        {
+          "id": "creative-call-to-action",
+          "type": "text",
+          "required": false,
+          "max_char_limit": 200,
+          "name": "הפעולה שאנחנו מבקשים מהקהל",
+          "placeholder": "למשל: להירשם או ליצור קשר"
+        },
+        {
+          "id": "creative-tone",
+          "type": "multi_select",
+          "required": false,
+          "multi_select": {
+            "options": [
+              {
+                "id": "tone-professional",
+                "name": "מקצועי ומהימן"
+              },
+              {
+                "id": "tone-friendly",
+                "name": "ידידותי ונגיש"
+              },
+              {
+                "id": "tone-bold",
+                "name": "נועז ובולט"
+              },
+              {
+                "id": "tone-minimal",
+                "name": "מינימליסטי ונקי"
+              },
+              {
+                "id": "tone-playful",
+                "name": "שובב והומוריסטי"
+              },
+              {
+                "id": "tone-premium",
+                "name": "יוקרתי"
+              },
+              {
+                "id": "tone-technical",
+                "name": "ענייני וטכני"
+              }
+            ]
+          },
+          "name": "טון ואופי מבוקשים"
+        },
+        {
+          "id": "creative-section-deliverables",
+          "type": "nf-text",
+          "required": false,
+          "name": "תוצרים וערוצים",
+          "content": "<h2>תוצרים וערוצים</h2><p>סמנו מה נדרש בפועל. אם מידה, אורך או פורמט עדיין לא נקבעו, יש לכך סימון ייעודי - אל תמלאו מספר משוער כאילו הוא סופי.</p>"
+        },
+        {
+          "id": "creative-deliverables",
+          "type": "multi_select",
+          "required": true,
+          "multi_select": {
+            "options": [
+              {
+                "id": "deliverable-social-post",
+                "name": "פוסטים לרשתות חברתיות"
+              },
+              {
+                "id": "deliverable-social-story",
+                "name": "סטוריז או פורמט אנכי"
+              },
+              {
+                "id": "deliverable-banner",
+                "name": "באנרים לקמפיין מדיה"
+              },
+              {
+                "id": "deliverable-landing-page",
+                "name": "עיצוב עמוד נחיתה"
+              },
+              {
+                "id": "deliverable-website-section",
+                "name": "מסך או מקטע באתר קיים"
+              },
+              {
+                "id": "deliverable-presentation",
+                "name": "מצגת או מסמך מעוצב"
+              },
+              {
+                "id": "deliverable-print",
+                "name": "חומר מודפס"
+              },
+              {
+                "id": "deliverable-video",
+                "name": "וידאו או אנימציה"
+              },
+              {
+                "id": "deliverable-email",
+                "name": "תבנית אימייל או ניוזלטר"
+              },
+              {
+                "id": "deliverable-logo-identity",
+                "name": "לוגו או שפה מותגית"
+              },
+              {
+                "id": "deliverable-packaging",
+                "name": "אריזה או מיתוג מוצר"
+              },
+              {
+                "id": "deliverable-other",
+                "name": "תוצר אחר - פירוט בשדה ההערות"
+              }
+            ]
+          },
+          "name": "תוצרים מבוקשים"
+        },
+        {
+          "id": "creative-deliverable-quantity",
+          "type": "number",
+          "required": false,
+          "min_value": 0,
+          "name": "כמות תוצרים מוערכת",
+          "help": "הערכה בלבד לצורך הבנת היקף. הכמות הסופית נקבעת בסיכום ההיקף ולא בבריף הזה."
+        },
+        {
+          "id": "creative-channels",
+          "type": "multi_select",
+          "required": true,
+          "multi_select": {
+            "options": [
+              {
+                "id": "channel-facebook-instagram",
+                "name": "פייסבוק ואינסטגרם"
+              },
+              {
+                "id": "channel-tiktok",
+                "name": "טיקטוק או ריל אנכי"
+              },
+              {
+                "id": "channel-linkedin",
+                "name": "לינקדאין"
+              },
+              {
+                "id": "channel-google-display",
+                "name": "רשת המדיה של גוגל"
+              },
+              {
+                "id": "channel-website",
+                "name": "אתר החברה"
+              },
+              {
+                "id": "channel-email",
+                "name": "דיוור אימייל"
+              },
+              {
+                "id": "channel-print",
+                "name": "הפצה מודפסת"
+              },
+              {
+                "id": "channel-event",
+                "name": "תצוגה באירוע או בכנס"
+              },
+              {
+                "id": "channel-internal",
+                "name": "שימוש פנימי בארגון"
+              },
+              {
+                "id": "channel-undecided",
+                "name": "הערוץ עדיין לא נקבע"
+              }
+            ]
+          },
+          "name": "ערוצי הפצה מתוכננים"
+        },
+        {
+          "id": "creative-format-status",
+          "type": "select",
+          "select": {
+            "options": [
+              {
+                "id": "format-final",
+                "name": "המידות והפורמטים סופיים ומפורטים למטה"
+              },
+              {
+                "id": "format-partial",
+                "name": "חלק מהמידות ידועות והשאר פתוח"
+              },
+              {
+                "id": "format-unknown",
+                "name": "המידות והפורמטים עדיין לא נקבעו"
+              }
+            ]
+          },
+          "required": true,
+          "without_dropdown": true,
+          "name": "סטטוס מידות ופורמטים"
+        },
+        {
+          "id": "creative-format-details",
+          "type": "text",
+          "required": false,
+          "multi_lines": true,
+          "max_char_limit": 800,
+          "name": "פירוט מידות, אורכים ופורמטים",
+          "help": "למילוי רק לפי מה שידוע. אם סימנתם שהמידות לא נקבעו, אפשר להשאיר ריק והצוות ישלים מולכם."
+        },
+        {
+          "id": "creative-languages",
+          "type": "text",
+          "required": false,
+          "max_char_limit": 200,
+          "name": "שפות התוצר",
+          "placeholder": "למשל: עברית בלבד, או עברית ואנגלית"
+        },
+        {
+          "id": "creative-section-materials",
+          "type": "nf-text",
+          "required": false,
+          "name": "חומרים וזכויות שימוש",
+          "content": "<h2>חומרים וזכויות שימוש</h2><p>קישור לחומר אינו אישור להשתמש בו. ההצהרה כאן היא הצהרת המזמין בלבד, ואין בטופס בדיקה או אימות של רישוי וזכויות.</p>"
+        },
+        {
+          "id": "creative-copy-status",
+          "type": "select",
+          "select": {
+            "options": [
+              {
+                "id": "copy-final-approved",
+                "name": "קופי סופי ומאושר קיים"
+              },
+              {
+                "id": "copy-draft",
+                "name": "יש טיוטה שדורשת עריכה"
+              },
+              {
+                "id": "copy-not-written",
+                "name": "הקופי עדיין לא נכתב"
+              },
+              {
+                "id": "copy-expected-from-agency",
+                "name": "מבקשים שהצוות הקריאייטיבי יכתוב"
+              }
+            ]
+          },
+          "required": true,
+          "without_dropdown": true,
+          "name": "מצב הקופי והתכנים"
+        },
+        {
+          "id": "creative-assets-status",
+          "type": "select",
+          "select": {
+            "options": [
+              {
+                "id": "assets-available-linked",
+                "name": "הנכסים קיימים ומקושרים בבריף"
+              },
+              {
+                "id": "assets-partial",
+                "name": "חלק מהנכסים קיימים והשאר חסר"
+              },
+              {
+                "id": "assets-none",
+                "name": "אין נכסים זמינים"
+              },
+              {
+                "id": "assets-unknown",
+                "name": "לא ידוע אילו נכסים קיימים"
+              }
+            ]
+          },
+          "required": true,
+          "without_dropdown": true,
+          "name": "מצב הנכסים הגרפיים"
+        },
+        {
+          "id": "creative-brand-guidelines-link",
+          "type": "text",
+          "required": false,
+          "max_char_limit": 400,
+          "name": "קישור לשפה המותגית או למאגר הנכסים",
+          "placeholder": "למשל: קישור לתיקייה משותפת",
+          "help": "ודאו שההרשאה לקישור פתוחה לצוות. אל תשלחו סיסמאות בטופס."
+        },
+        {
+          "id": "creative-reference-links",
+          "type": "text",
+          "required": false,
+          "multi_lines": true,
+          "max_char_limit": 800,
+          "name": "קישורי השראה והפניות",
+          "help": "הפניות משמשות להבנת כיוון בלבד. קישור לעבודה של אחרים אינו אישור להעתיק אותה, והתוצר יהיה מקורי."
+        },
+        {
+          "id": "creative-rights-declaration",
+          "type": "select",
+          "select": {
+            "options": [
+              {
+                "id": "rights-confirmed",
+                "name": "למזמין יש אישור שימוש בכל החומרים שסופקו"
+              },
+              {
+                "id": "rights-partial",
+                "name": "לחלק מהחומרים יש אישור ולחלק לא"
+              },
+              {
+                "id": "rights-not-checked",
+                "name": "זכויות השימוש טרם נבדקו"
+              },
+              {
+                "id": "rights-no-materials",
+                "name": "לא סופקו חומרים חיצוניים"
+              }
+            ]
+          },
+          "required": true,
+          "without_dropdown": true,
+          "name": "הצהרת זכויות שימוש בחומרים שסופקו"
+        },
+        {
+          "id": "creative-assets-upload",
+          "type": "files",
+          "required": false,
+          "name": "קבצים מצורפים",
+          "help": "אופציונלי. נכון לגרסה זו העלאת קבצים בידי ממלאים אינה זמינה במסלול החינמי, ואפשר להשתמש בטופס בלי העלאות ולשלוח קישור במקום."
+        },
+        {
+          "id": "creative-section-scope",
+          "type": "nf-text",
+          "required": false,
+          "name": "לוחות זמנים, היקף וגבולות",
+          "content": "<h2>לוחות זמנים, היקף וגבולות</h2><p>כאן מפרידים בין מה שכבר סוכם לבין מה שמבוקש. בקשה בבריף אינה סיכום היקף עבודה.</p>"
+        },
+        {
+          "id": "creative-deadline-status",
+          "type": "select",
+          "select": {
+            "options": [
+              {
+                "id": "deadline-fixed",
+                "name": "מועד מחייב שנקבע מראש"
+              },
+              {
+                "id": "deadline-preferred",
+                "name": "מועד רצוי אך גמיש"
+              },
+              {
+                "id": "deadline-undecided",
+                "name": "המועד עדיין לא נקבע"
+              }
+            ]
+          },
+          "required": true,
+          "without_dropdown": true,
+          "name": "סטטוס מועד היעד"
+        },
+        {
+          "id": "creative-target-date",
+          "type": "date",
+          "required": false,
+          "with_time": false,
+          "prefill_today": false,
+          "name": "מועד היעד",
+          "help": "למילוי רק אם יש מועד. אם המועד לא נקבע, השאירו ריק."
+        },
+        {
+          "id": "creative-scope-agreement-status",
+          "type": "select",
+          "select": {
+            "options": [
+              {
+                "id": "scope-request-only",
+                "name": "בקשה בלבד - טרם סוכם דבר"
+              },
+              {
+                "id": "scope-partially-agreed",
+                "name": "סוכם חלק מההיקף בשיחה מוקדמת"
+              },
+              {
+                "id": "scope-agreed-pending-brief",
+                "name": "ההיקף סוכם והבריף הוא ההשלמה שלו"
+              }
+            ]
+          },
+          "required": true,
+          "without_dropdown": true,
+          "name": "מה כבר סוכם מול הצוות הקריאייטיבי"
+        },
+        {
+          "id": "creative-agreed-scope-notes",
+          "type": "text",
+          "required": false,
+          "multi_lines": true,
+          "max_char_limit": 800,
+          "name": "מה בדיוק סוכם עד כה",
+          "help": "למילוי רק אם סומן שסוכם משהו. פרטו מה סוכם ומול מי, כדי שלא יתערבב עם מה שרק מבוקש."
+        },
+        {
+          "id": "creative-budget-range",
+          "type": "select",
+          "select": {
+            "options": [
+              {
+                "id": "budget-under-5k",
+                "name": "עד 5,000 שקלים"
+              },
+              {
+                "id": "budget-5k-15k",
+                "name": "5,000 עד 15,000 שקלים"
+              },
+              {
+                "id": "budget-15k-40k",
+                "name": "15,000 עד 40,000 שקלים"
+              },
+              {
+                "id": "budget-over-40k",
+                "name": "מעל 40,000 שקלים"
+              },
+              {
+                "id": "budget-not-set",
+                "name": "התקציב טרם נקבע"
+              },
+              {
+                "id": "budget-not-shared",
+                "name": "מעדיפים לא לציין בשלב זה"
+              }
+            ]
+          },
+          "required": false,
+          "name": "טווח תקציב מוערך"
+        },
+        {
+          "id": "creative-exclusions",
+          "type": "text",
+          "required": false,
+          "multi_lines": true,
+          "max_char_limit": 800,
+          "name": "מה מחוץ לתחום הפרויקט",
+          "help": "למשל: אין צורך בצילום חדש, אין טיפול במדיה, אין תרגום."
+        },
+        {
+          "id": "creative-open-questions",
+          "type": "text",
+          "required": false,
+          "multi_lines": true,
+          "max_char_limit": 800,
+          "name": "שאלות פתוחות שדורשות הבהרה",
+          "help": "כל מה שאתם יודעים שחסר. עדיף לרשום כאן מאשר להשלים ניחוש בשדה אחר."
+        },
+        {
+          "id": "creative-additional-notes",
+          "type": "text",
+          "required": false,
+          "multi_lines": true,
+          "max_char_limit": 800,
+          "name": "הערות נוספות"
+        },
+        {
+          "id": "creative-brief-confirmation",
+          "type": "signature",
+          "required": false,
+          "name": "אישור תוכן הבריף",
+          "help": "אופציונלי. החתימה מאשרת שתוכן הבריף נכון נכון למועד המילוי בלבד, ואינה הסכם, אינה אישור תקציב ואינה אישור כיוון עיצובי. הגשות חתומות נמדדות במסלול."
+        }
+      ],
+      "re_fillable": true,
+      "use_captcha": false,
+      "presentation_style": "classic",
+      "enable_partial_submissions": false,
+      "title": "בריף פרויקט קריאייטיב",
+      "description": "<p>ממלאים בריף אחד לכל פרויקט. הפרידו בין מה שכבר סוכם לבין מה שמבוקש, וסמנו במפורש מה עדיין לא ידוע במקום לנחש. הבריף הוא בקשה מתועדת ואינו הצעת מחיר, אינו אישור היקף עבודה ואינו אישור כיוון עיצובי.</p>",
+      "submit_button_text": "שליחת הבריף",
+      "submitted_text": "<p>הבריף נשמר בדיוק כפי שמילאתם אותו, כולל כל מה שסימנתם כלא ידוע או כטרם סוכם. השמירה אינה הצעת מחיר, אינה אומדן זמן, אינה אישור היקף עבודה, אינה אישור כיוון עיצובי ואינה בדיקה של זכויות שימוש בחומרים. Formy אינה מייצרת עיצוב ואינה מאמתת רישוי של נכסים. הצוות הקריאייטיבי יחזור אליכם כדי להשלים את החסר ולסכם היקף בנפרד, ואישור התוצר עצמו נעשה בסבב אישור על גרסה מסוימת ולא על הבריף הזה.</p>",
+      "re_fill_button_text": "בריף לפרויקט נוסף"
+    }
+  },
+  "local_order": 27
+}

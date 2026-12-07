@@ -1,0 +1,25 @@
+[
+    {
+        "name": "workspaceId",
+        "label": "Workspace",
+        "type": "select",
+        "required": true,
+        "options": {
+            "store": "rpc://listWorkspaces",
+            // The form list depends on this value, so it must be nested
+            // rather than declared as a sibling — a sibling would be built
+            // once, before a workspace had been chosen, and stay empty.
+            "nested": [
+                {
+                    "name": "formId",
+                    "label": "Form",
+                    "type": "select",
+                    "required": true,
+                    "options": {
+                        "store": "rpc://listForms"
+                    }
+                }
+            ]
+        }
+    }
+]

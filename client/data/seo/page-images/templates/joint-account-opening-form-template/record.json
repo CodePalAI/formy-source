@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "path": "/templates/joint-account-opening-form-template",
+  "inputs": {
+    "content": "813e097d4c05",
+    "page": "371300e3c595",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/templates/joint-account-opening-form-template.3e45e11c150f.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 67931,
+    "sourceType": "composite",
+    "alt": "פרוטוקול פתיחת חשבון בנק ומינוי מורשי חתימה. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון.",
+    "previous": [
+      {
+        "src": "/img/og/templates/joint-account-opening-form-template.52098b893800.jpg",
+        "bytes": 62553,
+        "until": "2027-05-31"
+      }
+    ]
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "פרוטוקול פתיחת חשבון בנק ומינוי מורשי חתימה, עם השדות תאריך האסיפה או הישיבה, הנוכחים, שם הבנק, סניף ועוד",
+      "caption": "כך נראה הטופס \"פרוטוקול פתיחת חשבון בנק ומינוי מורשי חתימה\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/joint-account-opening-form-template-phone-390.36a78e81b67d.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 14819
+        },
+        {
+          "src": "/img/figures/templates/joint-account-opening-form-template-phone-390.8c2be296eec5.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 22826
+        },
+        {
+          "src": "/img/figures/templates/joint-account-opening-form-template-phone-780.701e69a56d26.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 22922
+        },
+        {
+          "src": "/img/figures/templates/joint-account-opening-form-template-phone-780.73fa52f48193.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 44834
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/help/connect-google-drive",
+    "cover": false,
+    "entry": {
+      "kicker": "מרכז העזרה",
+      "headline": "איך מחברים טופס לתיקייה ב-Google Drive",
+      "visual": {
+        "shot": "/img/product/google-drive-folder-settings-he.jpg",
+        "alt": "חיבור הטופס ל-Google Drive: מתג מופעל, החשבון המחובר ושם תיקיית השורש",
+        "crop": [
+          300,
+          105,
+          900,
+          540
+        ]
+      }
+    },
+    "names": []
+  },
+  "drawn": {
+    "kicker": "מרכז העזרה",
+    "headline": "איך מחברים טופס לתיקייה ב-Google Drive"
+  },
+  "lines": {
+    "headline": [
+      "איך מחברים",
+      "טופס לתיקייה",
+      "ב-Google Drive"
+    ]
+  }
+}

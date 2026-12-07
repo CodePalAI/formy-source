@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/features/conversion-tracking",
+  "inputs": {
+    "content": "1c333a5f3dcf",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/features/conversion-tracking.56c2a56b6b05.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 62243,
+    "sourceType": "composite",
+    "alt": "קוד המעקב נטען רק אחרי שהממלא מאשר. יכולת של Formy, עם צילום מסך של בחירת כלי המדידה של הטופס, עם Google Analytics נבחר ומזהה המדידה שלו."
+  },
+  "figures": []
+}

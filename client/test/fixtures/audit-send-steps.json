@@ -1,0 +1,4 @@
+{
+  "ready_to_send": ["viewed", "publish", "verify", "edit"],
+  "share": ["whatsapp", "email", "copy_link", "prefill", "open_form"]
+}

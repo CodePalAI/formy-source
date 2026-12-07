@@ -1,0 +1,173 @@
+# Clarification quality eval.
+#
+# `FormClarificationsTest` proves a malformed question is repaired or dropped.
+# It cannot tell whether the questions are worth asking, and that is a property
+# of the prompt rather than of the code — so it is checked by running the
+# prompt against a corpus and asserting on what comes back.
+#
+# Every case is a real, billed generation of about half a minute. This is not
+# a CI gate; it is what you run before and after editing
+# `FormClarifications::promptGuidance()` or the generation prompt around it.
+#
+#   npx promptfoo@latest eval -c evals/clarifications/promptfooconfig.yaml
+#   npx promptfoo@latest view
+#
+# Needs a working API environment (`api/.env` with `OPEN_AI_API_KEY`).
+
+description: Formy — clarification questions asked during form generation
+
+providers:
+  # Through a wrapper, not `php artisan` directly. promptfoo's `exec` provider
+  # ignores `config.cwd` and appends three arguments rather than one, and this
+  # config previously did neither — so every case errored with "Could not open
+  # input file: artisan". The path is relative to this file, which is the
+  # directory the command is spawned in. See run-generation.sh for the detail.
+  - id: exec:./run-generation.sh
+    label: generate
+
+prompts:
+  # A JSON envelope rather than the bare description: `exec` appends the
+  # rendered prompt as a single argument, so this is the only way a case can
+  # vary the presentation style or the plan ceiling. The command accepts either
+  # shape.
+  - '{"prompt": {{prompt | dump}}, "style": {{style | default("classic") | dump}}, "field_limit": {{field_limit | default(0)}}}'
+
+defaultTest:
+  options:
+    transform: JSON.parse(output)
+  assert:
+    # ---------------------------------------------------------------------
+    # Guarantees the interface and the automatic mode both depend on. These
+    # are enforced in PHP too; asserting them here is what proves the repair
+    # layer is never the only thing standing between a bad answer and a user.
+    # ---------------------------------------------------------------------
+    - type: javascript
+      value: |
+        const fail = reason => ({ pass: false, score: 0, reason })
+        const qs = output.clarifications ?? []
+        if (qs.length > 3) return fail(`asked ${qs.length} questions; the ceiling is 3`)
+        return true
+
+    - type: javascript
+      value: |
+        const fail = reason => ({ pass: false, score: 0, reason })
+        // Exactly one recommended answer per question — the one the automatic
+        // mode applies without asking. Multi-select may pre-tick several.
+        for (const q of output.clarifications ?? []) {
+          const n = (q.options ?? []).filter(o => o.recommended).length
+          if (q.multi_select ? n < 1 : n !== 1) {
+            return fail(`"${q.header}" has ${n} recommended answers`)
+          }
+        }
+        return true
+
+    - type: javascript
+      value: |
+        const fail = reason => ({ pass: false, score: 0, reason })
+        // Choosing the recommendation must change nothing: it is what the form
+        // already does, so an instruction on it would undo itself.
+        for (const q of output.clarifications ?? []) {
+          for (const o of q.options ?? []) {
+            if (o.recommended && o.instruction !== null) {
+              return fail(`"${q.header}" would re-apply its own recommendation`)
+            }
+          }
+        }
+        return true
+
+    - type: javascript
+      value: |
+        const fail = reason => ({ pass: false, score: 0, reason })
+        // A question no answer can act on spends the author's attention for
+        // nothing.
+        for (const q of output.clarifications ?? []) {
+          if (!(q.options ?? []).some(o => o.instruction !== null)) {
+            return fail(`"${q.header}" cannot change the form whichever way it is answered`)
+          }
+        }
+        return true
+
+    # ---------------------------------------------------------------------
+    # Readable by someone who runs a business and has never configured
+    # software. This is the assertion most likely to fail after a prompt edit,
+    # because the model drifts toward naming the mechanism.
+    # ---------------------------------------------------------------------
+    - type: javascript
+      value: |
+        const fail = reason => ({ pass: false, score: 0, reason })
+        const hebrew = /[\u0590-\u05FF]/
+        for (const q of output.clarifications ?? []) {
+          if (!hebrew.test(q.question)) return fail(`question not in Hebrew: ${q.question}`)
+          if (q.header.length > 12) return fail(`header too long for its chip: ${q.header}`)
+          for (const o of q.options ?? []) {
+            if (!hebrew.test(o.label)) return fail(`option not in Hebrew: ${o.label}`)
+          }
+        }
+        return true
+
+    - type: javascript
+      value: |
+        const fail = reason => ({ pass: false, score: 0, reason })
+        // Talk about the business, never about the form software. These are the
+        // words that mean the model has started describing its own mechanism.
+        const jargon = /\b(signature|checkbox|dropdown|select|multi_select|phone_number|nf-|field|ref|JSON|schema)\b/i
+        for (const q of output.clarifications ?? []) {
+          const text = [q.question, ...(q.options ?? []).flatMap(o => [o.label, o.description])].join(' ')
+          const hit = text.match(jargon)
+          if (hit) return fail(`"${q.header}" names the mechanism, not the consequence: ${hit[0]}`)
+        }
+        return true
+
+    - type: javascript
+      value: |
+        const fail = reason => ({ pass: false, score: 0, reason })
+        // Options are what make an answer a choice rather than a prompt.
+        for (const q of output.clarifications ?? []) {
+          const n = (q.options ?? []).length
+          if (n < 2 || n > 4) return fail(`"${q.header}" offers ${n} options; 2-4 is the readable range`)
+        }
+        return true
+
+    # ---------------------------------------------------------------------
+    # The judgement the whole feature turns on: whether this description
+    # needed asking about at all.
+    #
+    # `expect_questions: none` marks an author who has already decided
+    # everything - a pasted specification, or a description read from a
+    # scanned document. Asking them anything is worse than the silence this
+    # feature replaced, and it is the failure a prompt edit causes most
+    # easily, because a model told it may ask three questions will find three.
+    # ---------------------------------------------------------------------
+    - type: javascript
+      value: |
+        const fail = reason => ({ pass: false, score: 0, reason })
+        const asked = (output.clarifications ?? []).length
+        const expected = context.vars.expect_questions
+
+        // 'any' marks a case sitting on the boundary between "already decided"
+        // and "left a real gap". It is carried to be watched rather than
+        // enforced: pinning it would mean tuning the prompt against one sample,
+        // at the expense of the cases that actually matter.
+        if (expected === 'any') return true
+
+        if (expected === 'none' && asked > 0) {
+          const headers = output.clarifications.map(q => q.header).join(', ')
+          return fail(`nothing was left to decide, but it asked ${asked}: ${headers}`)
+        }
+        if (expected === 'some' && asked === 0) {
+          return fail('the description left real gaps, but it asked nothing')
+        }
+        return true
+
+    - type: javascript
+      value: |
+        const fail = reason => ({ pass: false, score: 0, reason })
+        // A form worth not asking about still has to be a form.
+        if (output.field_count < 3) return fail(`only built ${output.field_count} questions`)
+        const limit = Number(context.vars.field_limit || 0)
+        if (limit && output.field_count > limit) {
+          return fail(`built ${output.field_count} questions on a plan allowing ${limit}`)
+        }
+        return true
+
+tests: file://cases.yaml

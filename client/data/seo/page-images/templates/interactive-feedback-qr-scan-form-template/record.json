@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "path": "/templates/interactive-feedback-qr-scan-form-template",
+  "inputs": {
+    "content": "fb4b5641fd4c",
+    "page": "bcf59bdc5aea",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/templates/interactive-feedback-qr-scan-form-template.aa5c0ec38fd9.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 59169,
+    "sourceType": "composite",
+    "alt": "משוב אינטראקטיבי עם סריקת QR. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון.",
+    "previous": [
+      {
+        "src": "/img/og/templates/interactive-feedback-qr-scan-form-template.412810c874b0.jpg",
+        "bytes": 58840,
+        "until": "2027-05-13"
+      }
+    ]
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "טופס משוב אינטראקטיבי עם סריקת QR, עם השדות שם מלא, סריקת קוד QR, משוב או הצעות לשיפור ועוד",
+      "caption": "כך נראה \"טופס משוב אינטראקטיבי עם סריקת QR\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/interactive-feedback-qr-scan-form-template-phone-390.574af206fef5.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 12546
+        },
+        {
+          "src": "/img/figures/templates/interactive-feedback-qr-scan-form-template-phone-390.883ce97fbdf2.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 17996
+        },
+        {
+          "src": "/img/figures/templates/interactive-feedback-qr-scan-form-template-phone-780.4994dc4c0514.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 20369
+        },
+        {
+          "src": "/img/figures/templates/interactive-feedback-qr-scan-form-template-phone-780.6709c18bbfe4.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 35492
+        }
+      ]
+    }
+  ]
+}

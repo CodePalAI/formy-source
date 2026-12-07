@@ -1,0 +1,45 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/solutions/real-estate-forms",
+    "cover": false,
+    "entry": {
+      "kicker": "נדל״ן ותיווך",
+      "headline": "מהפנייה לנכס ועד פרוטוקול המסירה",
+      "visual": {
+        "phones": [
+          "/templates/rental-agreement-form-template",
+          "/templates/rental-enquiry-application-form-template",
+          "/templates/rental-property-condition-inspection-form-template"
+        ]
+      },
+      "hero": {
+        "phones": [
+          "/templates/rental-agreement-form-template",
+          "/templates/rental-enquiry-application-form-template",
+          "/templates/rental-property-condition-inspection-form-template"
+        ]
+      }
+    },
+    "names": [
+      "חוזה שכירות",
+      "פנייה לשכירת דירה",
+      "בדיקת מצב נכס"
+    ],
+    "heroNames": [
+      "חוזה שכירות",
+      "פנייה לשכירת דירה",
+      "בדיקת מצב נכס"
+    ]
+  },
+  "drawn": {
+    "kicker": "נדל״ן ותיווך",
+    "headline": "מהפנייה לנכס ועד פרוטוקול המסירה"
+  },
+  "lines": {
+    "headline": [
+      "מהפנייה לנכס",
+      "ועד פרוטוקול המסירה"
+    ]
+  }
+}

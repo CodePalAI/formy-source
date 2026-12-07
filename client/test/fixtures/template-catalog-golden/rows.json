@@ -1,0 +1,63 @@
+[
+  {
+    "name": "תבנית מקומית לדוגמה",
+    "slug": "golden-local-template",
+    "description": "<p>תיאור מלא של התבנית המקומית.</p>",
+    "short_description": "תבנית מקומית לדוגמה.",
+    "image_url": "/img/templates/golden-local-template.jpg",
+    "structure": {
+      "title": "תבנית מקומית לדוגמה",
+      "language": "he",
+      "layout_rtl": true,
+      "properties": [
+        {
+          "id": "golden-full-name",
+          "type": "text",
+          "name": "שם מלא",
+          "required": true
+        }
+      ]
+    },
+    "questions": [
+      {
+        "question": "מה התבנית אוספת?",
+        "answer": "שם מלא בלבד."
+      }
+    ],
+    "industries": [
+      "construction"
+    ],
+    "types": [
+      "registration_forms"
+    ],
+    "related_templates": null
+  },
+  {
+    "name": "תבנית בבעלות Formy",
+    "slug": "golden-owned-template",
+    "description": "<p>תיאור מלא של התבנית.</p>",
+    "short_description": "תבנית שהקובץ שלה הוא כל ההגדרה.",
+    "image_url": "https://assets.formy.co.il/media/templates/golden-owned-template-cover.0123abcd.jpg",
+    "structure": {
+      "title": "תבנית בבעלות Formy",
+      "language": "he",
+      "layout_rtl": true,
+      "properties": [
+        {
+          "id": "golden-feedback",
+          "type": "text",
+          "name": "משוב",
+          "multi_lines": true
+        }
+      ]
+    },
+    "questions": [],
+    "industries": [],
+    "types": [
+      "feedback_forms"
+    ],
+    "related_templates": [
+      "golden-local-template"
+    ]
+  }
+]

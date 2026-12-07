@@ -1,0 +1,92 @@
+{
+  "schema": 1,
+  "slug": "design-proof-approval-form-template",
+  "version": "c2c3569d",
+  "recordedAt": "2026-10-19T19:07:55.283Z",
+  "uploadDate": "2026-10-16",
+  "title": "טופס אישור סקיצה וגרסת עיצוב: החלטה אחת על גרסה מזוהה",
+  "description": "סרטון קצר על תבנית טופס אישור סקיצה וגרסת עיצוב של Formy: מזהה הגרסה ואסמכתה לקובץ, החלטה אחת מתוך ארבע, היקף השימוש המותר, ורשומה נפרדת לכל גרסה, עם מי החליט ובאיזו סמכות.",
+  "duration": 43.1,
+  "width": 1280,
+  "height": 720,
+  "media": {
+    "video": "design-proof-approval-form-template.c2c3569d.mp4",
+    "poster": {
+      "jpg": "design-proof-approval-form-template.c2c3569d.jpg",
+      "webp": "design-proof-approval-form-template.c2c3569d.webp",
+      "avif": "design-proof-approval-form-template.c2c3569d.avif"
+    },
+    "captions": "design-proof-approval-form-template.c2c3569d.he.vtt",
+    "bytes": {
+      "video": 4308851,
+      "jpg": 86732,
+      "webp": 39556,
+      "avif": 27675,
+      "captions": 822
+    }
+  },
+  "portrait": null,
+  "chapters": [
+    {
+      "start": 0,
+      "title": "מה זה טופס אישור סקיצה"
+    },
+    {
+      "start": 12.5,
+      "title": "הלקוחה מחליטה מהנייד"
+    },
+    {
+      "start": 30.6,
+      "title": "מה נשמר אצלכם"
+    }
+  ],
+  "cues": [
+    {
+      "start": 1.67,
+      "end": 6.27,
+      "text": "טופס אישור סקיצה: החלטה אחת, על גרסה אחת מזוהה."
+    },
+    {
+      "start": 6.77,
+      "end": 12.17,
+      "text": "בפנים: מזהה הגרסה, אסמכתה לקובץ, ואיך הוא נמסר."
+    },
+    {
+      "start": 12.97,
+      "end": 17.17,
+      "text": "הלקוחה פותחת את הקישור, ופרטי הגרסה כבר ממולאים."
+    },
+    {
+      "start": 17.67,
+      "end": 22.37,
+      "text": "מצהירה על הסמכות שלה, ובוחרת החלטה אחת מארבע."
+    },
+    {
+      "start": 23.67,
+      "end": 28.73,
+      "text": "מסמנת שבדקה את הפרטים, ובוחרת היקף: דיגיטל, לא דפוס."
+    },
+    {
+      "start": 30.77,
+      "end": 34.07,
+      "text": "ושומרת את ההחלטה, על הגרסה הזו בלבד."
+    },
+    {
+      "start": 34.87,
+      "end": 39.67,
+      "text": "אצלכם, כל גרסה נשמרת כרשומה נפרדת, עם ההחלטה שלה."
+    }
+  ],
+  "placement": "after-preview",
+  "youtubeId": "-QE81LMYZtU",
+  "placements": [
+    {
+      "where": "/templates/design-proof-approval-form-template (own page, TemplateVideo, placement after-preview)",
+      "status": "added",
+      "format": "16:9",
+      "owner": "worker (client/data/templates/videos/design-proof-approval-form-template.json) + central TemplateVideo",
+      "reason": "Primary and only home (VOLUME MODE: no placements beyond the template page). The video follows the live preview: what the form records, the client deciding on version 3 from her phone through a prefilled link (authority, the decision, the factual check, the digital-only scope), and the designer's table with one record per version and its decision."
+    }
+  ],
+  "screenOnly": true
+}

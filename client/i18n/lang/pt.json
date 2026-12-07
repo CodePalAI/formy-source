@@ -1,0 +1,89 @@
+{
+    "app": {
+        "name": "Formy"
+    },
+    "forms": {
+        "maintenance": {
+            "title": "O Formy está sendo atualizado",
+            "description": "Isso leva alguns minutos. Mantenha esta página aberta: o formulário vai carregar sozinho assim que terminarmos.",
+            "retry": "Tentar novamente",
+            "retrying": "Tentando novamente…",
+            "submit_paused": "O Formy está sendo atualizado por alguns minutos. Tudo o que você preencheu continua aqui, então você pode enviar o formulário de novo em instantes."
+        },
+        "buttons": {
+            "submit": "Enviar",
+            "next": "Próximo",
+            "previous": "Anterior",
+            "re_fill": "Enviar outra resposta"
+        },
+        "powered_by": "Desenvolvido por",
+        "password_protected": "Este formulário está protegido por senha.",
+        "invalid_password": "Senha inválida.",
+        "password_required": "Senha é obrigatória.",
+        "create_form_free": "Crie seu formulário gratuitamente com Formy",
+        "submit": "Enviar",
+        "wrong_form_structure": "Há algo errado com a estrutura deste formulário. Se você é o proprietário do formulário, entre em contato conosco.",
+        "cannot_access_here": "Este conteúdo não pode ser acessado aqui. Clique no link abaixo para acessá-lo.",
+        "open_form": "Abrir Formulário",
+        "restricted_to_workspace": "Restrito aos membros do Workspace do Notion. Faça login para acessar este conteúdo.",
+        "select": {
+            "search": "Pesquisar",
+            "searchOrTypeToCreateNew": "Pesquise ou digite para criar novo",
+            "typeSomethingToAddAnOption": "Digite algo para adicionar uma opção",
+            "noOptionAvailable": "Nenhuma opção disponível",
+            "create": "Criar"
+        },
+        "fileInput": {
+            "chooseFiles": "Clique para escolher arquivo(s) ou arraste aqui | Clique para escolher um arquivo ou arraste aqui",
+            "sizeLimit": "Limite de tamanho: {count}MB por arquivo",
+            "uploadingFile": "Enviando seu arquivo..."
+        },
+        "cameraUpload": {
+            "allowCameraPermission": "Permitir Acesso à Câmera",
+            "allowCameraPermissionDescription": "Você precisa permitir o acesso à câmera antes de tirar fotos. Vá para as configurações do navegador para habilitar a permissão da câmera nesta página.",
+            "gotIt": "Entendi!",
+            "cameraDeviceError": "Erro no Dispositivo de Câmera",
+            "cameraDeviceErrorDescription": "Ocorreu um erro desconhecido ao tentar iniciar o dispositivo da webcam.",
+            "goBack": "Voltar"
+        },
+        "signatureInput": {
+            "uploadFileInstead": "Fazer upload de arquivo em vez disso",
+            "clear": "Limpar"
+        },
+        "barcodeInput": {
+            "clickToOpenCamera": "Clique para abrir a câmera"
+        },
+        "payment": {
+            "amount_to_pay": "Valor a pagar",
+            "success": "Pagamento bem-sucedido",
+            "name_on_card": "Nome no cartão",
+            "billing_email": "Endereço de e-mail para faturação",
+            "payment_disclaimer": "Seu cartão de crédito será cobrado ao clicar neste botão. Os pagamentos são processados ​​com segurança através do Stripe.",
+            "errors": {
+                "missingFormOrProvider": "Slug do formulário ou ID do provedor ausente.",
+                "failedAccountDetails": "Falha ao obter os detalhes da conta Stripe.",
+                "setupError": "Ocorreu um erro durante a configuração do Stripe.",
+                "systemNotReady": "O sistema de pagamento não está pronto. Aguarde um momento e tente novamente.",
+                "misconfigured": "Sistema de pagamento mal configurado. Atualize e tente novamente.",
+                "notFullyReady": "O sistema de pagamento não está totalmente pronto. Atualize e tente novamente.",
+                "paymentRequired": "Conclua o pagamento antes de prosseguir.",
+                "nameRequired": "O nome do titular do cartão é obrigatório.",
+                "emailRequired": "O endereço de e-mail para faturação é obrigatório.",
+                "invalidEmail": "Endereço de e-mail para faturação inválido.",
+                "failedIntent": "Falha ao criar a intenção de pagamento.",
+                "processingFailed": "O processamento do pagamento falhou."
+            }
+        },
+        "validation_error": "Erro de validação",
+        "validation_error_with_count": "Erro de validação ({count} campos)",
+        "toggle": {
+            "yes": "Sim",
+            "no": "Não"
+        }
+    },
+    "otp_input": {
+        "paste_code": "Colar código",
+        "paste_no_code": "Não há nenhum código de 6 dígitos na área de transferência.",
+        "paste_failed": "Não foi possível ler a área de transferência. Cole o código no campo."
+    }
+} 

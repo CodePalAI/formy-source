@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "path": "/templates/wedding-planning-brief-form-template",
+  "inputs": {
+    "content": "03574474674c",
+    "page": "9c9d9c2ecc2c",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/templates/wedding-planning-brief-form-template.f64bc6cd0483.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 55580,
+    "sourceType": "composite",
+    "alt": "בריף תכנון חתונה. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון."
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "בריף תכנון חתונה, עם השדות מזהה הבריף, שם מלא של ממלא הטופס ועוד",
+      "caption": "כך נראה הטופס \"בריף תכנון חתונה\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/wedding-planning-brief-form-template-phone-390.f8b61ff1d4a2.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 11493
+        },
+        {
+          "src": "/img/figures/templates/wedding-planning-brief-form-template-phone-390.4df0dea2f8f0.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 17190
+        },
+        {
+          "src": "/img/figures/templates/wedding-planning-brief-form-template-phone-780.db0bfe707ccc.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 19853
+        },
+        {
+          "src": "/img/figures/templates/wedding-planning-brief-form-template-phone-780.e16f13ddce96.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 36760
+        }
+      ]
+    }
+  ]
+}

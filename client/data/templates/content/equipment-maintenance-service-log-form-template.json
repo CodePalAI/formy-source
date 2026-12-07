@@ -1,0 +1,422 @@
+{
+  "schema": 1,
+  "he": {
+    "name": "יומן טיפולים ותחזוקת ציוד",
+    "h1": "יומן תחזוקת ציוד - תיעוד טיפול שבוצע",
+    "seo_title": "יומן תחזוקת ציוד | טופס תיעוד טיפול שבוצע - Formy",
+    "seo_description": "תבנית בעברית לתיעוד טיפול בציוד: מזהה נכס, תאריך, טכנאי, עבודה וחלקים, מצב לפני ואחרי ונושאים להמשך. כל ביקור נשמר כרשומה נפרדת.",
+    "questions": [
+      {
+        "question": "איך מתעדים טיפול נוסף באותו ציוד?",
+        "answer": "פותחים מילוי חדש עם אותו מזהה נכס, תאריך הביקור ואסמכתת שירות נפרדים. אפשר לציין את מספר הקריאה הקודמת בשדה האסמכתה. אין לעדכן את הרשומה הישנה במקום לתעד ביקור נוסף."
+      },
+      {
+        "question": "מה רושמים אם לא הוחלפו חלקים או נשארה תקלה?",
+        "answer": "בשדה החלקים כתבו שלא נעשה שימוש בחלקים. בשדה הנושאים הפתוחים תארו מה נותר, ובשדות ההמשך ציינו פעולה ואחראי אם נקבעו. אל תסמנו הצלחת תיקון על סמך סיום הביקור בלבד."
+      },
+      {
+        "question": "האם תאריך היעד שולח תזכורת או מאשר הפעלה?",
+        "answer": "לא. זהו תיעוד בלבד: תאריך היעד אינו תזמון אוטומטי, וההגשה אינה אישור בטיחות או תקינות. תיאום, הרשאות והחלטות הפעלה מנוהלים בנפרד לפי נוהלי הארגון."
+      }
+    ],
+    "structure": {
+      "title": "יומן טיפולים ותחזוקת ציוד",
+      "description": "<p>ממלאים בסיום ביקור: נכס אחד וטיפול אחד בכל הגשה. תעדו גם מה לא הושלם. הדיווח אינו אישור תקינות או היתר להפעלת הציוד.</p>",
+      "language": "he",
+      "layout_rtl": true,
+      "color": "#0f766e",
+      "presentation_style": "classic",
+      "submit_button_text": "שמירת דיווח הטיפול",
+      "submitted_text": "<p>דיווח הטיפול התקבל. אין בכך אישור שהתקלה נפתרה או שהציוד בטוח להפעלה. המשך טיפול ותיאום דורשים פעולה נפרדת של האחראים.</p>",
+      "re_fill_button_text": "דיווח על טיפול נוסף",
+      "re_fillable": true,
+      "use_captcha": false,
+      "properties": [
+        {
+          "id": "equipment-service-asset-id",
+          "name": "מזהה הנכס",
+          "type": "text",
+          "required": true,
+          "max_char_limit": 100,
+          "placeholder": "למשל: EQ-DEMO-17",
+          "help": "השתמשו באותו מזהה בכל ביקור באותו ציוד."
+        },
+        {
+          "id": "equipment-service-asset-name",
+          "name": "שם הציוד",
+          "type": "text",
+          "required": true,
+          "max_char_limit": 200,
+          "placeholder": "למשל: מאוורר יניקה"
+        },
+        {
+          "id": "equipment-service-location",
+          "name": "מיקום הציוד",
+          "type": "text",
+          "required": true,
+          "max_char_limit": 250,
+          "placeholder": "למשל: אולם ייצור א, עמדה 3"
+        },
+        {
+          "id": "equipment-service-reference",
+          "name": "אסמכתת השירות",
+          "type": "text",
+          "required": true,
+          "max_char_limit": 250,
+          "help": "מספר קריאה או ביקור; אם רלוונטי, הוסיפו אסמכתה לביקור הקודם."
+        },
+        {
+          "id": "equipment-service-date",
+          "name": "תאריך ביצוע הטיפול",
+          "type": "date",
+          "required": true,
+          "with_time": false,
+          "prefill_today": false
+        },
+        {
+          "id": "equipment-service-technician",
+          "name": "שם הטכנאי שביצע",
+          "type": "text",
+          "required": true,
+          "max_char_limit": 150
+        },
+        {
+          "id": "equipment-service-type",
+          "name": "סוג הטיפול שבוצע",
+          "type": "select",
+          "required": true,
+          "without_dropdown": true,
+          "select": {
+            "options": [
+              {
+                "id": "preventive",
+                "name": "טיפול מונע מתוכנן"
+              },
+              {
+                "id": "corrective",
+                "name": "טיפול בעקבות תקלה"
+              },
+              {
+                "id": "inspection",
+                "name": "בדיקה ואבחון בלבד"
+              },
+              {
+                "id": "other",
+                "name": "אחר - פירוט בעבודה שבוצעה"
+              }
+            ]
+          }
+        },
+        {
+          "id": "equipment-service-procedure",
+          "name": "אסמכתה לנוהל העבודה",
+          "type": "text",
+          "required": false,
+          "max_char_limit": 250,
+          "help": "מספר ומהדורה של הנוהל המאושר בארגון, אם רלוונטי. אין כאן הוראות ביצוע."
+        },
+        {
+          "id": "equipment-service-work",
+          "name": "העבודה שבוצעה בפועל",
+          "type": "text",
+          "required": true,
+          "multi_lines": true,
+          "max_char_limit": 2000,
+          "show_char_limit": true,
+          "help": "ציינו מה בוצע ומה נבדק; הפרידו בין פעולה שבוצעה לבין עבודה מתוכננת."
+        },
+        {
+          "id": "equipment-service-parts",
+          "name": "חלקים וחומרים שנצרכו",
+          "type": "text",
+          "required": true,
+          "multi_lines": true,
+          "max_char_limit": 1000,
+          "show_char_limit": true,
+          "help": "פרט, מספר קטלוגי אם ידוע, כמות ויחידה בכל שורה. אם לא נצרכו חלקים או חומרים, כתבו זאת. זהו רישום, לא עדכון מלאי."
+        },
+        {
+          "id": "equipment-service-before",
+          "name": "המצב שנצפה לפני הטיפול",
+          "type": "text",
+          "required": true,
+          "multi_lines": true,
+          "max_char_limit": 1000,
+          "help": "תארו תסמינים ותנאי תצפית, בלי לנחש אבחנה שלא נבדקה."
+        },
+        {
+          "id": "equipment-service-after",
+          "name": "המצב שנצפה בסיום הביקור",
+          "type": "text",
+          "required": true,
+          "multi_lines": true,
+          "max_char_limit": 1000,
+          "help": "פרטו את תוצאת הבדיקה שבוצעה ואת מגבלותיה. אם לא נבדק, ציינו זאת; אין להסיק תקינות מלאה."
+        },
+        {
+          "id": "equipment-service-unresolved",
+          "name": "נושאים שנותרו פתוחים",
+          "type": "text",
+          "required": true,
+          "multi_lines": true,
+          "max_char_limit": 1000,
+          "help": "תקלות שנותרו או בדיקות שלא הושלמו. אם לא זוהו נושאים פתוחים בביקור זה, כתבו זאת במפורש."
+        },
+        {
+          "id": "equipment-service-next-action",
+          "name": "פעולת ההמשך הנדרשת",
+          "type": "text",
+          "required": true,
+          "multi_lines": true,
+          "max_char_limit": 1000,
+          "help": "מה נדרש כעת; אם לא נקבעה פעולה, ציינו זאת. רישום כאן אינו מזמין עבודה."
+        },
+        {
+          "id": "equipment-service-next-owner",
+          "name": "אחראי להמשך",
+          "type": "text",
+          "required": false,
+          "max_char_limit": 150,
+          "help": "שם או תפקיד, אם כבר נקבע. אין שליחה או הקצאה אוטומטית."
+        },
+        {
+          "id": "equipment-service-next-date",
+          "name": "תאריך יעד להמשך",
+          "type": "date",
+          "required": false,
+          "with_time": false,
+          "prefill_today": false,
+          "help": "אם נקבע. התאריך אינו יוצר תור או תזכורת."
+        },
+        {
+          "id": "equipment-service-acknowledgment",
+          "name": "עברתי על הדיווח והוא מתאר את הביקור שביצעתי",
+          "type": "checkbox",
+          "required": false,
+          "help": "אישור קריאה אופציונלי, לא חתימה דיגיטלית ולא אישור בטיחות."
+        }
+      ]
+    }
+  },
+  "fallback": {
+    "id": "fallback-equipment-maintenance-service-log-form-template",
+    "slug": "equipment-maintenance-service-log-form-template",
+    "name": "יומן טיפולים ותחזוקת ציוד",
+    "h1": "יומן תחזוקת ציוד - תיעוד טיפול שבוצע",
+    "seo_title": "יומן תחזוקת ציוד | טופס תיעוד טיפול שבוצע - Formy",
+    "seo_description": "תבנית בעברית לתיעוד טיפול בציוד: מזהה נכס, תאריך, טכנאי, עבודה וחלקים, מצב לפני ואחרי ונושאים להמשך. כל ביקור נשמר כרשומה נפרדת.",
+    "short_description": "תעדו טיפול שבוצע בנכס אחד: מי טיפל ומתי, מה נעשה, אילו חלקים נצרכו ומה נשאר להמשך. ביקור נוסף נרשם בנפרד, בלי למחוק את התיעוד הקודם.",
+    "description": "<h2>רישום טיפול, לא בקשת תיקון</h2><p>יומן זה מיועד לטכנאים ולצוותי אחזקה שמסיימים ביקור בציוד ורוצים להשאיר תיעוד ברור למי שיטפל בו בהמשך. ממלאים רשומה אחת לכל נכס ולכל ביקור, גם כשלא הוחלפו חלקים וגם כשנותרה תקלה. סיום הביקור אינו בהכרח סיום התיקון.</p><h2>מה להכין לפני המילוי</h2><p>הכינו את מזהה הנכס שמופיע על הציוד, שמו ומיקומו, מספר קריאת השירות, תאריך הביצוע ושם הטכנאי. רשמו את העבודה שבוצעה בפועל, חלקים וכמויות ותצפיות לפני ואחרי. אם עבדתם לפי נוהל מאושר בארגון, ציינו את מספרו ומהדורתו; הטופס אינו מספק הוראות תיקון.</p><h2>איך מתאימים את היומן לצוות</h2><p>העתיקו את התבנית לחשבון, התאימו את שמות האתרים ואת הנחיות הדיווח ושמרו את הטופס. לאחר פרסום שתפו את הקישור עם הצוות. בכל ביקור פותחים מילוי חדש ומשתמשים באותו מזהה נכס ובאסמכתה שמקשרת לקריאה הקודמת. אל תערכו הגשה ישנה כדי לדווח על ביקור חדש. הגדירו מי עובר על הנושאים הפתוחים ומי מתאם את ההמשך מחוץ לטופס.</p><h2>דוגמה בדיונית: שני ביקורים באותו נכס</h2><p>ב-2 בספטמבר נרשם טיפול מתוכנן במאוורר EQ-DEMO-17, קריאה DEMO-301: ניקוי ובדיקה לפי נוהל האתר, ללא החלפת חלקים וללא חריגה שנצפתה בבדיקה המתוארת. ב-5 בספטמבר נפתחה רשומה חדשה, DEMO-309, לאותו נכס: הוחלף מסנן אחד אך רעש נותר בעומס. ברשומה השנייה מציינים את הרעש, את הבדיקה שלא הושלמה ואת הטכנאי האחראי להמשך. שתי הרשומות נשארות נפרדות; הראשונה אינה מעידה על מצב הנכס בביקור השני.</p><h2>מה היומן אינו עושה</h2><p>זהו תיעוד של דיווח, לא אישור שהציוד בטוח להפעלה, תעודת תקינות או הוכחה שתיקון הצליח. פועלים לפי נוהלי הבטיחות והגורם המוסמך בארגון. אין כאן נתוני חיישנים, הפחתת מלאי חלפים או תזמון תחזוקה אוטומטי. תאריך יעד הוא רישום בלבד ואינו יוצר תור או תזכורת. הטופס אינו הסכם תחזוקה או אישור קבלה של לקוח.</p><h2>שימוש ללא חתימה</h2><p>התבנית הבסיסית כוללת שדות טקסט, תאריכים, בחירה ותיבת אישור אופציונלית, ללא קבצים או חתימה, ומתאימה למסלול Free בכפוף למגבלותיו. תיבת האישור אינה חתימה דיגיטלית. אם מוסיפים העלאת תמונות, העלאת קבצים בידי ממלאים דורשת Lite ומעלה; בדקו את <a href=\"/pricing\">המסלולים העדכניים</a> לפני השיתוף. אספו רק פרטים מקצועיים שנחוצים לדיווח והגדירו הרשאות גישה ושמירה בהתאם לארגון.</p><h2>טפסים לשלבים אחרים בעבודה</h2><p>לדיווח לפני טיפול השתמשו ב<a href=\"/templates/equipment-maintenance-request-form-template\">בקשת תחזוקת ציוד ודיווח תקלה</a>. לסיכום יום של עובד או אתר ראו <a href=\"/templates/work-log-form-template\">יומן עבודה יומי</a>. לאישור לקוח על מסירת עבודה ראו <a href=\"/templates/work-completion-confirmation-form-template\">אישור ביצוע עבודה</a>; אלה אינם תחליף לרישום הטיפולים בנכס.</p>",
+    "image_url": "/img/templates/photo-1454165804606-c3d57bc86b40.jpg",
+    "cover_image_url": null,
+    "types": [
+      "maintenance_forms",
+      "tracking_forms"
+    ],
+    "industries": [
+      "manufacturing_forms",
+      "services_forms"
+    ],
+    "related_templates": [
+      "equipment-maintenance-request-form-template",
+      "work-log-form-template",
+      "work-completion-confirmation-form-template"
+    ],
+    "questions": [
+      {
+        "question": "איך מתעדים טיפול נוסף באותו ציוד?",
+        "answer": "פותחים מילוי חדש עם אותו מזהה נכס, תאריך הביקור ואסמכתת שירות נפרדים. אפשר לציין את מספר הקריאה הקודמת בשדה האסמכתה. אין לעדכן את הרשומה הישנה במקום לתעד ביקור נוסף."
+      },
+      {
+        "question": "מה רושמים אם לא הוחלפו חלקים או נשארה תקלה?",
+        "answer": "בשדה החלקים כתבו שלא נעשה שימוש בחלקים. בשדה הנושאים הפתוחים תארו מה נותר, ובשדות ההמשך ציינו פעולה ואחראי אם נקבעו. אל תסמנו הצלחת תיקון על סמך סיום הביקור בלבד."
+      },
+      {
+        "question": "האם תאריך היעד שולח תזכורת או מאשר הפעלה?",
+        "answer": "לא. זהו תיעוד בלבד: תאריך היעד אינו תזמון אוטומטי, וההגשה אינה אישור בטיחות או תקינות. תיאום, הרשאות והחלטות הפעלה מנוהלים בנפרד לפי נוהלי הארגון."
+      }
+    ],
+    "structure": {
+      "title": "יומן טיפולים ותחזוקת ציוד",
+      "description": "<p>ממלאים בסיום ביקור: נכס אחד וטיפול אחד בכל הגשה. תעדו גם מה לא הושלם. הדיווח אינו אישור תקינות או היתר להפעלת הציוד.</p>",
+      "language": "he",
+      "layout_rtl": true,
+      "color": "#0f766e",
+      "presentation_style": "classic",
+      "submit_button_text": "שמירת דיווח הטיפול",
+      "submitted_text": "<p>דיווח הטיפול התקבל. אין בכך אישור שהתקלה נפתרה או שהציוד בטוח להפעלה. המשך טיפול ותיאום דורשים פעולה נפרדת של האחראים.</p>",
+      "re_fill_button_text": "דיווח על טיפול נוסף",
+      "re_fillable": true,
+      "use_captcha": false,
+      "properties": [
+        {
+          "id": "equipment-service-asset-id",
+          "name": "מזהה הנכס",
+          "type": "text",
+          "required": true,
+          "max_char_limit": 100,
+          "placeholder": "למשל: EQ-DEMO-17",
+          "help": "השתמשו באותו מזהה בכל ביקור באותו ציוד."
+        },
+        {
+          "id": "equipment-service-asset-name",
+          "name": "שם הציוד",
+          "type": "text",
+          "required": true,
+          "max_char_limit": 200,
+          "placeholder": "למשל: מאוורר יניקה"
+        },
+        {
+          "id": "equipment-service-location",
+          "name": "מיקום הציוד",
+          "type": "text",
+          "required": true,
+          "max_char_limit": 250,
+          "placeholder": "למשל: אולם ייצור א, עמדה 3"
+        },
+        {
+          "id": "equipment-service-reference",
+          "name": "אסמכתת השירות",
+          "type": "text",
+          "required": true,
+          "max_char_limit": 250,
+          "help": "מספר קריאה או ביקור; אם רלוונטי, הוסיפו אסמכתה לביקור הקודם."
+        },
+        {
+          "id": "equipment-service-date",
+          "name": "תאריך ביצוע הטיפול",
+          "type": "date",
+          "required": true,
+          "with_time": false,
+          "prefill_today": false
+        },
+        {
+          "id": "equipment-service-technician",
+          "name": "שם הטכנאי שביצע",
+          "type": "text",
+          "required": true,
+          "max_char_limit": 150
+        },
+        {
+          "id": "equipment-service-type",
+          "name": "סוג הטיפול שבוצע",
+          "type": "select",
+          "required": true,
+          "without_dropdown": true,
+          "select": {
+            "options": [
+              {
+                "id": "preventive",
+                "name": "טיפול מונע מתוכנן"
+              },
+              {
+                "id": "corrective",
+                "name": "טיפול בעקבות תקלה"
+              },
+              {
+                "id": "inspection",
+                "name": "בדיקה ואבחון בלבד"
+              },
+              {
+                "id": "other",
+                "name": "אחר - פירוט בעבודה שבוצעה"
+              }
+            ]
+          }
+        },
+        {
+          "id": "equipment-service-procedure",
+          "name": "אסמכתה לנוהל העבודה",
+          "type": "text",
+          "required": false,
+          "max_char_limit": 250,
+          "help": "מספר ומהדורה של הנוהל המאושר בארגון, אם רלוונטי. אין כאן הוראות ביצוע."
+        },
+        {
+          "id": "equipment-service-work",
+          "name": "העבודה שבוצעה בפועל",
+          "type": "text",
+          "required": true,
+          "multi_lines": true,
+          "max_char_limit": 2000,
+          "show_char_limit": true,
+          "help": "ציינו מה בוצע ומה נבדק; הפרידו בין פעולה שבוצעה לבין עבודה מתוכננת."
+        },
+        {
+          "id": "equipment-service-parts",
+          "name": "חלקים וחומרים שנצרכו",
+          "type": "text",
+          "required": true,
+          "multi_lines": true,
+          "max_char_limit": 1000,
+          "show_char_limit": true,
+          "help": "פרט, מספר קטלוגי אם ידוע, כמות ויחידה בכל שורה. אם לא נצרכו חלקים או חומרים, כתבו זאת. זהו רישום, לא עדכון מלאי."
+        },
+        {
+          "id": "equipment-service-before",
+          "name": "המצב שנצפה לפני הטיפול",
+          "type": "text",
+          "required": true,
+          "multi_lines": true,
+          "max_char_limit": 1000,
+          "help": "תארו תסמינים ותנאי תצפית, בלי לנחש אבחנה שלא נבדקה."
+        },
+        {
+          "id": "equipment-service-after",
+          "name": "המצב שנצפה בסיום הביקור",
+          "type": "text",
+          "required": true,
+          "multi_lines": true,
+          "max_char_limit": 1000,
+          "help": "פרטו את תוצאת הבדיקה שבוצעה ואת מגבלותיה. אם לא נבדק, ציינו זאת; אין להסיק תקינות מלאה."
+        },
+        {
+          "id": "equipment-service-unresolved",
+          "name": "נושאים שנותרו פתוחים",
+          "type": "text",
+          "required": true,
+          "multi_lines": true,
+          "max_char_limit": 1000,
+          "help": "תקלות שנותרו או בדיקות שלא הושלמו. אם לא זוהו נושאים פתוחים בביקור זה, כתבו זאת במפורש."
+        },
+        {
+          "id": "equipment-service-next-action",
+          "name": "פעולת ההמשך הנדרשת",
+          "type": "text",
+          "required": true,
+          "multi_lines": true,
+          "max_char_limit": 1000,
+          "help": "מה נדרש כעת; אם לא נקבעה פעולה, ציינו זאת. רישום כאן אינו מזמין עבודה."
+        },
+        {
+          "id": "equipment-service-next-owner",
+          "name": "אחראי להמשך",
+          "type": "text",
+          "required": false,
+          "max_char_limit": 150,
+          "help": "שם או תפקיד, אם כבר נקבע. אין שליחה או הקצאה אוטומטית."
+        },
+        {
+          "id": "equipment-service-next-date",
+          "name": "תאריך יעד להמשך",
+          "type": "date",
+          "required": false,
+          "with_time": false,
+          "prefill_today": false,
+          "help": "אם נקבע. התאריך אינו יוצר תור או תזכורת."
+        },
+        {
+          "id": "equipment-service-acknowledgment",
+          "name": "עברתי על הדיווח והוא מתאר את הביקור שביצעתי",
+          "type": "checkbox",
+          "required": false,
+          "help": "אישור קריאה אופציונלי, לא חתימה דיגיטלית ולא אישור בטיחות."
+        }
+      ]
+    },
+    "publicly_listed": true,
+    "creator_id": null,
+    "from_prod": false
+  },
+  "local_order": 56
+}
