@@ -1,0 +1,110 @@
+{
+  "_comment": "Shared contract between client/lib/forms/computed/timeDifference.js (toComputedNumber) and api/app/Service/Forms/Computed/ComputedFieldResolver.php (toNumeric). Asserted by client/test/unit/computed-to-numeric-parity.test.ts (Vitest) and api/tests/Unit/Service/Forms/Computed/ComputedToNumericParityTest.php (Pest). Add a case here and BOTH suites pick it up, so the number the respondent watches cannot drift from the one the server stores.",
+  "cases": [
+    {
+      "name": "plain integer",
+      "value": "42",
+      "expected": 42
+    },
+    {
+      "name": "plain decimal",
+      "value": "3.5",
+      "expected": 3.5
+    },
+    {
+      "name": "negative",
+      "value": "-7",
+      "expected": -7
+    },
+    {
+      "name": "leading plus, which is_numeric accepts",
+      "value": "+5",
+      "expected": 5
+    },
+    {
+      "name": "bare leading dot",
+      "value": ".5",
+      "expected": 0.5
+    },
+    {
+      "name": "trailing bare dot, which is_numeric accepts",
+      "value": "5.",
+      "expected": 5
+    },
+    {
+      "name": "thousands separators are stripped before parsing",
+      "value": "1,200",
+      "expected": 1200
+    },
+    {
+      "name": "surrounding whitespace is trimmed",
+      "value": "  12  ",
+      "expected": 12
+    },
+    {
+      "name": "exponent: a number field accepts this and is_numeric reads it whole",
+      "value": "1e3",
+      "expected": 1000
+    },
+    {
+      "name": "exponent, uppercase",
+      "value": "1E3",
+      "expected": 1000
+    },
+    {
+      "name": "exponent with a decimal mantissa",
+      "value": "2.5e2",
+      "expected": 250
+    },
+    {
+      "name": "negative exponent",
+      "value": "1e-2",
+      "expected": 0.01
+    },
+    {
+      "name": "not fully numeric, so the first number in the string is used",
+      "value": "12 apples",
+      "expected": 12
+    },
+    {
+      "name": "hex is not numeric to PHP, so the leading digit is taken",
+      "value": "0x1A",
+      "expected": 0
+    },
+    {
+      "name": "no digits at all",
+      "value": "abc",
+      "expected": null
+    },
+    {
+      "name": "empty string",
+      "value": "",
+      "expected": null
+    },
+    {
+      "name": "whitespace only",
+      "value": "   ",
+      "expected": null
+    },
+    {
+      "name": "boolean true",
+      "value": true,
+      "expected": 1
+    },
+    {
+      "name": "boolean false",
+      "value": false,
+      "expected": 0
+    },
+    {
+      "name": "already a number",
+      "value": 8.25,
+      "expected": 8.25
+    },
+    {
+      "name": "null is not a number",
+      "value": null,
+      "expected": null
+    }
+  ]
+}

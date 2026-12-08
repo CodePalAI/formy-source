@@ -1,0 +1,28 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/developers/mcp",
+    "cover": false,
+    "entry": {
+      "kicker": "Developers",
+      "headline": "The Formy MCP server",
+      "sub": "The endpoint, OAuth discovery, scopes, and the read and draft tools",
+      "lang": "en"
+    },
+    "names": []
+  },
+  "drawn": {
+    "kicker": "Developers",
+    "headline": "The Formy MCP server",
+    "sub": "The endpoint, OAuth discovery, scopes, and the read and draft tools"
+  },
+  "lines": {
+    "headline": [
+      "The Formy MCP server"
+    ],
+    "sub": [
+      "The endpoint, OAuth discovery,",
+      "scopes, and the read and draft tools"
+    ]
+  }
+}

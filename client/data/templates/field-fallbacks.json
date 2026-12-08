@@ -1,0 +1,264 @@
+{
+  "purchase-order-form-template": {
+    "catalog_metadata": {
+      "types": [
+        "purchase_order_forms",
+        "request_forms"
+      ],
+      "related_templates": [
+        "vendor-registration-form-template",
+        "product-inquiry-and-quote-request-form-template",
+        "price-quote-form-template"
+      ]
+    }
+  },
+  "employee-onboarding-form-template": {
+    "image_url": "/img/templates/photo-1454165804606-c3d57bc86b40.jpg"
+  },
+  "residents-meeting-protocol-form-template": {
+    "catalog_metadata": {
+      "industries": [
+        "real_estate_forms"
+      ]
+    }
+  },
+  "committee-election-protocol-form-template": {
+    "catalog_metadata": {
+      "industries": [
+        "real_estate_forms"
+      ]
+    }
+  },
+  "account-statement-request-form-template": {
+    "catalog_metadata": {
+      "industries": [
+        "banking_forms"
+      ]
+    }
+  },
+  "patient-satisfaction-survey-template": {
+    "catalog_metadata": {
+      "industries": [
+        "healthcare_forms",
+        "patient_satisfaction_forms"
+      ]
+    }
+  },
+  "donor-feedback-and-satisfaction-survey-template": {
+    "catalog_metadata": {
+      "industries": [
+        "charity_forms"
+      ]
+    }
+  },
+  "employee-feedback-and-satisfaction-survey-template": {
+    "catalog_metadata": {
+      "industries": [
+        "human_resources_forms"
+      ]
+    }
+  },
+  "job-application-form-template": {
+    "catalog_metadata": {
+      "industries": [
+        "human_resources_forms"
+      ]
+    }
+  },
+  "hardware-or-software-purchase-request-form-template": {
+    "catalog_metadata": {
+      "industries": [
+        "it_forms"
+      ]
+    }
+  },
+  "workplace-incident-report-form-template": {
+    "catalog_metadata": {
+      "industries": [
+        "human_resources_forms"
+      ]
+    }
+  },
+  "beneficiary-assistance-application-form-template": {
+    "catalog_metadata": {
+      "industries": [
+        "charity_forms"
+      ]
+    }
+  },
+  "volunteer-application-form-template": {
+    "catalog_metadata": {
+      "industries": [
+        "charity_forms",
+        "education_forms"
+      ]
+    }
+  },
+  "transaction-dispute-resolution-form-template": {
+    "catalog_metadata": {
+      "industries": [
+        "banking_forms",
+        "customer_service_forms"
+      ]
+    }
+  },
+  "joint-account-opening-form-template": {
+    "catalog_metadata": {
+      "industries": [
+        "financial_forms"
+      ]
+    }
+  },
+  "clothing-and-goods-donation-form-template": {
+    "catalog_metadata": {
+      "industries": [
+        "charity_forms"
+      ]
+    }
+  },
+  "form-119": {
+    "catalog_metadata": {
+      "types": [
+        "registration_forms",
+        "employment_forms"
+      ]
+    }
+  },
+  "form-1345": {
+    "catalog_metadata": {
+      "types": [
+        "report_forms",
+        "registration_forms"
+      ]
+    }
+  },
+  "form-1346": {
+    "catalog_metadata": {
+      "types": [
+        "report_forms",
+        "registration_forms"
+      ]
+    }
+  },
+  "form-135": {
+    "catalog_metadata": {
+      "types": [
+        "questionnaire_templates"
+      ]
+    }
+  },
+  "form-501": {
+    "catalog_metadata": {
+      "types": [
+        "report_forms",
+        "registration_forms"
+      ]
+    }
+  },
+  "form-5329": {
+    "catalog_metadata": {
+      "types": [
+        "report_forms",
+        "registration_forms"
+      ]
+    }
+  },
+  "donation-form-template": {
+    "catalog_metadata": {
+      "types": [
+        "donation_forms",
+        "payment_forms"
+      ]
+    }
+  },
+  "event-sponsorship-proposal-form-template": {
+    "catalog_metadata": {
+      "types": [
+        "sponsorship_forms",
+        "contact_forms"
+      ]
+    }
+  },
+  "artist-booking-inquiry-form-template": {
+    "catalog_metadata": {
+      "types": [
+        "booking_forms",
+        "contact_forms"
+      ]
+    }
+  },
+  "venue-rental-request-form-template": {
+    "catalog_metadata": {
+      "types": [
+        "booking_forms",
+        "request_forms"
+      ]
+    }
+  },
+  "film-or-movie-screening-request-form-template": {
+    "catalog_metadata": {
+      "types": [
+        "request_forms",
+        "booking_forms"
+      ]
+    }
+  },
+  "interactive-feedback-qr-scan-form-template": {
+    "catalog_metadata": {
+      "types": [
+        "feedback_forms",
+        "registration_forms"
+      ]
+    }
+  },
+  "product-review-template": {
+    "catalog_metadata": {
+      "industries": [
+        "product_review_forms",
+        "ecommerce_forms",
+        "marketing_forms"
+      ]
+    }
+  },
+  "customer-complaint-form-template": {
+    "catalog_metadata": {
+      "types": [
+        "customer_feedback_forms"
+      ]
+    }
+  },
+  "client-inquiry-service-request-form-template": {
+    "catalog_metadata": {
+      "related_templates": [
+        "simple-contact-form-template",
+        "customer-information-update-form-template",
+        "sales-lead-capture-form-template",
+        "customer-support-and-inquiry-form-template",
+        "personal-data-deletion-request-form-template",
+        "library-book-request-form-template",
+        "tutoring-request-form-template",
+        "appointment-request-form-template",
+        "prescription-refill-request-form-template"
+      ]
+    }
+  },
+  "customer-support-and-inquiry-form-template": {
+    "catalog_metadata": {
+      "related_templates": [
+        "simple-contact-form-template",
+        "client-inquiry-service-request-form-template"
+      ]
+    }
+  },
+  "alumni-reunion-rsvp-and-information-form-template": {
+    "catalog_metadata": {
+      "related_templates": [
+        "graduation-rsvp-guest-registration-template",
+        "event-rsvp-form-template",
+        "business-event-registration-form-template",
+        "artist-booking-inquiry-form-template",
+        "event-sponsorship-proposal-form-template"
+      ]
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/help/choose-client-from-list",
+  "inputs": {
+    "content": "4a82f8c19ab6",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/help/choose-client-from-list.ccda951ffec3.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 66561,
+    "sourceType": "composite",
+    "alt": "איך מוסיפים לטופס רשימת לקוחות לבחירה. מאמר במרכז העזרה של Formy, עם צילום מסך של רשימת לקוחות שהודבקה מגיליון לשדה בחירה מרשימה: נשמרו רק השמות, ושם כפול נשמר פעם אחת."
+  },
+  "figures": []
+}

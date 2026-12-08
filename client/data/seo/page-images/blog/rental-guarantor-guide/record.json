@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "path": "/blog/rental-guarantor-guide",
+  "inputs": {
+    "content": "5af0438ffaaa",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/blog/rental-guarantor-guide.bf384aa56133.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 43518,
+    "sourceType": "digitalCreation",
+    "alt": "כתב ערבות לשכירות: מה בודקים לפני שחותמים. נוסח ב-Word וב-PDF, מחולל שממלא את הפרטים, ומה קובע חוק הערבות. מדריך בבלוג של Formy."
+  },
+  "figures": [
+    {
+      "id": "cover",
+      "alt": "כתב ערבות לשכירות: מה בודקים לפני שחותמים. נוסח ב-Word וב-PDF, מחולל שממלא את הפרטים, ומה קובע חוק הערבות. מדריך בבלוג של Formy.",
+      "width": 1200,
+      "height": 630,
+      "sourceType": "digitalCreation",
+      "files": [
+        {
+          "src": "/img/figures/blog/rental-guarantor-guide-cover-480.9a80b8c0c771.avif",
+          "type": "image/avif",
+          "width": 480,
+          "height": 252,
+          "bytes": 5905
+        },
+        {
+          "src": "/img/figures/blog/rental-guarantor-guide-cover-480.0c17845b0892.webp",
+          "type": "image/webp",
+          "width": 480,
+          "height": 252,
+          "bytes": 10116
+        },
+        {
+          "src": "/img/figures/blog/rental-guarantor-guide-cover-800.055e3c945e26.avif",
+          "type": "image/avif",
+          "width": 800,
+          "height": 420,
+          "bytes": 9530
+        },
+        {
+          "src": "/img/figures/blog/rental-guarantor-guide-cover-800.75c6bec60255.webp",
+          "type": "image/webp",
+          "width": 800,
+          "height": 420,
+          "bytes": 17542
+        },
+        {
+          "src": "/img/figures/blog/rental-guarantor-guide-cover-1200.599c11ccf7dd.avif",
+          "type": "image/avif",
+          "width": 1200,
+          "height": 630,
+          "bytes": 11514
+        },
+        {
+          "src": "/img/figures/blog/rental-guarantor-guide-cover-1200.1acbc3f2b5be.webp",
+          "type": "image/webp",
+          "width": 1200,
+          "height": 630,
+          "bytes": 27154
+        }
+      ]
+    }
+  ]
+}

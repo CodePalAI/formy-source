@@ -1,0 +1,24 @@
+---
+title: "Get submission"
+description: "Read an authorized native response and its original edit preconditions."
+openapi: get /open/forms/{id}/submissions/{submission_id}
+---
+
+Read one response belonging to the requested form. A signed-in native session
+and the form's view permission are required. Personal Access Tokens cannot
+reach this endpoint, including tokens with `forms-read`; they receive `404`.
+
+The success envelope contains `data`, the native `Submission` resource.
+`data.form_revision`, `data.submission_revision` and `data.etag` identify the
+reviewed source; answers remain inside `data.data`. The HTTP `ETag` header is
+the same strong owner tag, such as `"submission-99-17-v4"`. Responses are
+private and non-cacheable.
+
+Retain both versions with the answers you review. Use them for
+[editing](./update-submission) or [deleting](./delete-submission). After a
+conflict, reading a new version is not permission to overwrite without review.
+Read-only members may view a response but cannot edit or delete it.
+
+This is not a public UUID route and does not create public access to partial
+answers. A foreign or missing response returns `404`; an unauthorized native
+actor receives `403`.

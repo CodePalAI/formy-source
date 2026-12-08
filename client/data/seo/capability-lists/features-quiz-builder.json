@@ -1,0 +1,8 @@
+{
+  "route": "/features/quiz-builder",
+  "capability": "option-scores",
+  "templates": [
+    "disc-survey-form-template",
+    "price-quote-form-template"
+  ]
+}
