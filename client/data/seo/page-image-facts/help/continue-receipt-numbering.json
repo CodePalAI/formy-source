@@ -1,0 +1,32 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/help/continue-receipt-numbering",
+    "cover": false,
+    "entry": {
+      "kicker": "מרכז העזרה",
+      "headline": "איך ממשיכים מספור מפנקס קבלות קיים",
+      "visual": {
+        "shot": "/img/product/help-running-number-panel-he.jpg",
+        "alt": "הגדרות המספר הרץ האוטומטי, שבהן התגובה הבאה תקבל, לדוגמה, את המספר 2027-0057",
+        "crop": [
+          0,
+          206,
+          500,
+          470
+        ]
+      }
+    },
+    "names": []
+  },
+  "drawn": {
+    "kicker": "מרכז העזרה",
+    "headline": "איך ממשיכים מספור מפנקס קבלות קיים"
+  },
+  "lines": {
+    "headline": [
+      "איך ממשיכים מספור",
+      "מפנקס קבלות קיים"
+    ]
+  }
+}

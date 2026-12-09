@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "path": "/templates/travel-agent-trip-brief-form-template",
+  "inputs": {
+    "content": "4967f66f757c",
+    "page": "ee33d1300068",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/templates/travel-agent-trip-brief-form-template.a350e2e62f61.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 66163,
+    "sourceType": "composite",
+    "alt": "בריף תכנון טיול ללקוח. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון."
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "בריף תכנון טיול, עם השדות שם איש הקשר, נקודת היציאה, היעד או האזור המבוקש ועוד",
+      "caption": "כך נראה הטופס \"בריף תכנון טיול\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/travel-agent-trip-brief-form-template-phone-390.600d1f7d8981.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 17946
+        },
+        {
+          "src": "/img/figures/templates/travel-agent-trip-brief-form-template-phone-390.a63f35cf65e8.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 26862
+        },
+        {
+          "src": "/img/figures/templates/travel-agent-trip-brief-form-template-phone-780.6d165017a3cb.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 27076
+        },
+        {
+          "src": "/img/figures/templates/travel-agent-trip-brief-form-template-phone-780.d639d18b4f39.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 56456
+        }
+      ]
+    }
+  ]
+}

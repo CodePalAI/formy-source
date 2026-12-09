@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/compare/powerdoc",
+  "inputs": {
+    "content": "47766786fc11",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/compare/powerdoc.3e5b98ea8bf2.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 42146,
+    "sourceType": "digitalCreation",
+    "alt": "Formy מול PowerDoc. שליחות מול מסמכים חתומים, תבניות, משתמש נוסף ומתי להישאר עם PowerDoc. השוואה של Formy."
+  },
+  "figures": []
+}

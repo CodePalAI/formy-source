@@ -1,0 +1,32 @@
+{
+  "schema": "formy.lastmod-neutral-manifest/v1",
+  "name": "template-rows-b82-d5-2026-11-15",
+  "description": "The template pages whose content files changed only in their `fallback` layer in the commit that carries \"Lastmod-Neutral-Manifest: client/data/seo/lastmod-neutral-manifests/template-rows-b82-d5-2026-11-15.json\". A page is built on its fallback only where the API has no row for its slug. Each of these has a row, and every column the commit's content refresh (api/resources/data/forms/templates/content-refresh-2026-11-15.json) writes to it is one the page's Hebrew layer or page file replaces, so the page renders the same with the old fallback and row as with the new ones (render-vs-row against production's rows read on 2026-11-15). The new fallback equals the row the refresh writes, so a database seeded from the files gets that row. generate-sitemap-lastmod.mjs keeps these pages' dates. Left out, so the commit dates them: health-declaration-form-template, whose page renders its row's form, which gains \"save_for_later\": false; and employee-onboarding-form-template, performance-evaluation-form-template, employee-performance-appraisal-form-template and purchase-order-form-template, whose forms gain the same in their content files. Written by hand for one commit, not by lastmod-squash-manifest.mjs; the batch is B8.2 (D5), in docs/seo/decision-log/2026-11-15-other-plan-gates-named.md.",
+  "urls": [
+    "/templates/political-petition-form-template",
+    "/templates/pest-control-log-form-template",
+    "/templates/alumni-awards-nomination-template",
+    "/templates/alumni-testimonial-submission-form-template",
+    "/templates/alumni-transcript-request-form-template",
+    "/templates/contract-proposal-submission-form-template",
+    "/templates/customer-onboarding-form-template",
+    "/templates/cybersecurity-incident-report-form-template",
+    "/templates/form-116",
+    "/templates/form-119",
+    "/templates/form-1345",
+    "/templates/form-1346",
+    "/templates/form-250",
+    "/templates/form-5329",
+    "/templates/hardware-or-software-purchase-request-form-template",
+    "/templates/job-application-form-template",
+    "/templates/photo-video-publication-consent-form-template",
+    "/templates/trade-in-valuation-request-form-template",
+    "/templates/transaction-dispute-resolution-form-template",
+    "/templates/vehicle-damage-report-form-template",
+    "/templates/vehicle-handover-form-template",
+    "/templates/vehicle-inspection-checklist-form-template",
+    "/templates/work-log-form-template",
+    "/templates/game-merchandise-purchase-form-template",
+    "/templates/work-completion-confirmation-form-template"
+  ]
+}

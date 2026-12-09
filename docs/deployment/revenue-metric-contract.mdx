@@ -1,0 +1,231 @@
+---
+title: "Revenue evidence and subscription access"
+description: "Read local financial evidence without confusing subscription access, original transaction records, captured cash and retained revenue."
+---
+
+## Run the local report
+
+Run this operational command only against an environment you are authorized to read:
+
+```bash
+cd api
+php artisan formy:revenue-metrics
+php artisan formy:revenue-metrics \
+  --from=2026-01-01T00:00:00Z \
+  --to=2026-02-01T00:00:00Z
+```
+
+The command makes local reads only. It does not call Paddle, change billing, create
+transactions, send mail, or update entitlements. It emits aggregate JSON, not
+customer records. There is no scheduled execution.
+
+The optional half-open bounds select a **signup cohort**. Both must be valid
+RFC3339 timestamps with seconds and a timezone, and `from < to <= observed_at`.
+They do not reconstruct historical subscription state. Without bounds, the
+cohort contains eligible accounts created by the observation time.
+
+## Interpret the contract
+
+`contract_version` identifies `local-financial-evidence-v1`. Keep this version,
+`observed_at`, the source, exclusion policy and exact cohort bounds with any
+downstream report. Do not silently splice these metrics into an older series
+whose definition counted active subscriptions as paying customers.
+
+| Output | Meaning |
+| --- | --- |
+| `transactions.historical_positive_completed_transaction_accounts` | Distinct eligible billable users with an observed completed record whose original total is positive numeric evidence. Not captured cash. |
+| `transactions.observed_completed_rows` | Eligible completed entity records with billed and local creation times no later than observation. Not webhook count. |
+| `subscription_entitlements.by_source_and_status` | Subscription rows and distinct accounts grouped by Paddle, signature-form trial (`app_trial`), manual grant or unknown origin, and raw local status. |
+| `subscription_entitlements.by_derived_state` | Row counts using the existing `SubscriptionState` date-aware classification. |
+| `subscription_entitlements.stale_live_rows` | Local live statuses with past end dates. The report does not repair these rows. |
+| `active_paddle_accounts_with_historical_positive_record` | Intersection of raw active Paddle accounts and historical positive-record accounts. Not proof of current-period payment. |
+| `active_license_accounts` / `configured_access_grant_accounts` | Separate non-subscription access paths; not additional paid customers. |
+| `financial_outcomes` | Explicitly unavailable capture, settlement, refund, credit, chargeback, retained revenue and net-MRR metrics, each with a reason. |
+
+Account groups can overlap. Do not sum them into a unique customer total.
+Raw subscription status, date-derived state and effective feature access answer
+different questions; this report does not replace the application's access policy.
+Canceled accounts can still have historical positive records.
+
+<Warning>
+Paddle can mark a fully credited invoice `completed`. Cashier stores the original
+`details.totals.total`, not the captured amount or credit-adjusted total. A
+positive completed record therefore does not establish a collected payment.
+Refunds and chargebacks also do not erase the original financial record.
+</Warning>
+
+## Population and source reconciliation
+
+The `seo-eligible-users-v1` policy excludes blocked accounts, configured
+admins/moderators/template editors, and exact email domains `example.test`,
+`example.com`, `formy.co.il` and `codepal.ai`. Email matching is case-insensitive
+and trims surrounding whitespace. Exclusion counts use the first matching reason
+in that order, so the partitions are disjoint. Actual addresses never appear in
+the report. Free grants and licenses do not themselves exclude a genuine account.
+
+Payments and subscriptions use the same eligible `User` billable relationship.
+A non-user morph with the same numeric ID, an orphan, or a deleted owner cannot
+become a customer through an ID-only join. Each source reports:
+
+```text
+source_rows =
+  eligible_owner_rows + excluded_owner_rows + unmatched_or_non_user_rows
+```
+
+Completed-transaction amount signs and shapes describe all observed eligible
+completed rows. Other statuses and future/missing timestamps are separate
+diagnostics. Unknown internal accounts, deleted records and transactions missing
+from the local mirror remain coverage limitations; absence locally is not proof
+of absence at Paddle.
+
+## Money, currency and tax
+
+`original_amounts_by_currency` contains signed integer **minor-unit strings**
+separately for each valid ISO currency. There is no conversion or cross-currency
+grand total. JPY, ILS and USD must not all be formatted by blindly dividing by 100.
+
+The report includes original totals including tax, tax, and their difference.
+These precede credits and adjustments and are not recognized revenue, retained
+cash, merchant earnings or bank settlement. Do not infer VAT-inclusive marketing
+prices from aggregate tax amounts.
+
+Negative numeric values are not malformed and are not automatically refunds.
+Decimal numeric, unsupported numeric, malformed and out-of-range integer shapes
+are reported distinctly. A decimal may supply positive-record evidence but cannot
+be safely summed as a Paddle integer minor-unit amount. Invalid amounts/tax or
+integer arithmetic overflow withhold the affected currency's monetary totals
+with a reason rather than truncating, rounding, or publishing a partial sum.
+Unknown currency codes are counted separately.
+
+## Maturity and unavailable outcomes
+
+`signup_cohort` includes its denominator and the count with at least 7 or 30 days
+of follow-up at observation. The historical positive-record count is **as of
+observation**, not a D7/D30 payment outcome.
+
+Captured-payment and retained-paying outcomes remain `value: null` with
+`status: unavailable`. Preserve these objects in consumers; never convert a
+missing measurement into zero. `billed_at` is not `captured_at`, and local record
+creation may reflect delayed delivery or a backfill.
+
+Jerusalem dashboard periods, explicit UTC signup bounds, and Pacific-date Search
+Console windows are different scopes. Do not divide all-engine signup cohorts by
+Israel-only GSC clicks or connect an individual customer to a GSC query.
+
+## Required reconciliation before financial promotion
+
+Do not promote the proxy to captured/settled customers or publish net revenue
+without separately authorized, complete source evidence. You need trusted Formy
+ownership, captured payment attempts, credits, approved/pending/rejected
+adjustments, chargeback warnings and reversals, tax and fees, relevant recurring
+line items and service periods, and pagination/coverage reconciliation.
+
+Original totals, adjusted totals and payout totals are different bases. Do not
+subtract adjustments from an already adjusted total. Transaction currency is not
+necessarily payout currency. A captured payment is still not proof of the
+seller's bank settlement.
+
+The `consistency` value is `best_effort_current_local_reads`: separate reads do
+not establish an atomic ledger snapshot, and concurrent local writes can change
+partitions while the report is collected. Reconcile a stable, authorized snapshot
+before using these diagnostics as an accounting control.
+
+Sources: [Paddle transaction fields](https://developer.paddle.com/api-reference/transactions/get-transaction/),
+[adjustments](https://developer.paddle.com/build/transactions/create-transaction-adjustments/),
+and [price tax modes](https://developer.paddle.com/api-reference/prices/get-price/).
+
+## Consumer integration
+
+The authenticated backoffice analytics endpoint uses this contract in `revenue`.
+The dashboard displays historical positive records and raw subscription-status
+groups, and names the unavailable financial outcomes in its coverage note rather
+than as cards. Hebrew and English copy explain the coverage gaps, overlapping
+groups and maturity denominators.
+
+### Contracted run rate (list-price MRR/ARR)
+
+`revenue.contracted_run_rate` is the MRR/ARR an owner reads, kept outside the
+evidence contract and labeled by its basis,
+`active_paid_paddle_subscriptions_at_list_price`. The client reads it only under
+that basis. It is computed by `App\Service\Revenue\ContractedRunRate` from local
+rows, with no Paddle calls, as of the request time rather than the selected range:
+
+- **Included:** eligible-population subscriptions with a real Paddle id, status
+  `active` and no passed end date. A subscription set to cancel still counts
+  until it ends.
+- **Excluded:** Paddle and signature-form trials, staff grants (`manual_`),
+  `past_due` and `paused` rows, stale live rows (`stale_subscriptions`), and the
+  staff/internal/test accounts excluded by `seo-eligible-users-v1`.
+- **Valuation:** `SubscriptionPriceBook` maps each plan line to its list price, the
+  same pairing the Subscriptions tab uses. Yearly plans count at their
+  monthly-equivalent rate. Extra-seat lines are valued from
+  `plans.extra_seat_price`, which `formy:verify-paddle-prices` holds to Paddle.
+  A paid subscription with no catalog price, such as an enterprise contract, is
+  counted in `unpriced_subscriptions` and left out of MRR.
+- **Output:** integer minor units (`unit: minor`) in `plans.currency`: `mrr`,
+  `arr` (MRR × 12), `arpa` (MRR per paying account; null with none),
+  `subscriptions`, `accounts`, `extra_seats`, `extra_seats_mrr`, `by_tier` and
+  `by_interval`.
+
+This is a contracted run rate, not collected cash. Discounts, credits, refunds,
+chargebacks and tax adjustments are not applied, and `financial_outcomes.net_mrr`
+stays unavailable until they are reconciled.
+
+| Previous output | Replacement |
+| --- | --- |
+| `revenue.mrr`, `arr`, `arpa` | `revenue.contracted_run_rate.mrr`, `arr`, `arpa`: list price of active paid Paddle subscriptions only. Trials and grants no longer count. |
+| `revenue.new_mrr`, `churned_mrr`, `net_mrr`, `churn_rate` | Explicit unavailable `revenue.financial_outcomes`; no catalog-valued movement series. |
+| `revenue.paying_customers` | `contracted_run_rate.accounts` for the run rate. Historical original-record evidence and subscription-status account groups are reported separately. |
+| `funnel.paid`, `funnel.totals.paid` | `subscription_status`: a current active Paddle subscription, created before the cohort's period end. Trials of either kind and staff grants do not count. |
+| `plans.paid`, `plans.conversion_rate` | `subscription_status`, `subscription_status_rate`, with the same eligible signup denominator and basis. `plans.distribution` counts live subscriptions by billing source (`paid`, `paddle_trial`, `app_trial`, `staff_grant`). |
+| Revenue-by-plan chart | Account groups by subscription source and raw status; groups can overlap. |
+
+The status stage is not a payment conversion or reconstructed historical
+entitlement. Its historical comparison is withheld in the UI. Other activation
+stages retain their existing nested counting and observation windows.
+
+The dashboard retains subscription-row creation/end diagnostics in `new_in_range`,
+`churned_in_range` and `net_in_range`, qualified by `lifecycle_basis`. These are
+row lifecycle counts, including grants, not customer churn or revenue movement.
+Financial exclusions apply to this evidence view and status funnel; other
+operational acquisition and usage sections retain their own documented populations.
+
+CSV exports include the full aggregate financial contract: source, observation,
+cohort bounds, exclusion policy, currency units, maturity, coverage and unavailable
+reasons. Null values remain empty alongside their explicit unavailable status,
+not zero. Minor-unit strings are not coerced to JavaScript numbers; spreadsheet
+imports should treat those columns as text to preserve large integers.
+
+Deploy the API and client changes together. The analytics cache namespace is
+`v10`, preventing a cached payload of an older shape from being served under the new
+definition. The client withholds financial values if the expected contract
+version is missing. Existing downstream consumers must migrate these keys;
+there are no misleading numeric legacy aliases.
+
+### Paddle transaction diagnostic
+
+The existing `formy:paddle-checkout-funnel` command now emits
+`paddle-transaction-status-v2`. It requires separate authorization to read Paddle;
+running the local revenue command or viewing the dashboard never invokes it.
+
+It reports `transaction_records`, `completed_records`, `paid_records`,
+`billed_records` and `draft_or_ready_records`. A billed invoice is not completed;
+draft/ready status does not establish abandonment. Recurring origins remain
+visible rather than being counted as checkout sessions. Checkout conversion,
+captured customers and retained revenue are unavailable.
+
+Its app/custom-data/catalog membership hints are not trusted billable ownership
+or the eligible financial population. In particular, they do not establish staff
+exclusions. Do not use this diagnostic as an eligible customer or revenue report.
+Custom-data group labels are allowlisted to avoid echoing identifiers; unknown
+values are grouped explicitly. Incomplete pagination fails the command rather
+than presenting an apparently successful zero, and repeated transaction IDs
+across pages count once.
+
+### Rollout and rollback
+
+There are no migrations, scheduled jobs or billing/entitlement mutations.
+Review the changed consumer contract before publishing API and client together.
+Roll back the reporting commits together if needed; no financial records need
+repair. A rollback restores the old semantic risk, so do not use the reverted
+catalog values as settled/net revenue.

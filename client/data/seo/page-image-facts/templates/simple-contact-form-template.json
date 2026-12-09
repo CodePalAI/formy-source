@@ -1,0 +1,32 @@
+{
+  "facts": {
+    "name": "טופס יצירת קשר",
+    "government": false,
+    "withShot": true,
+    "form": {
+      "title": null,
+      "formTitle": "טופס יצירת קשר",
+      "labels": [
+        "שם מלא",
+        "אימייל",
+        "איך נוח לכם שנחזור אליכם?",
+        "טלפון",
+        "נושא הפנייה",
+        "הודעה"
+      ],
+      "titleBelowField": false,
+      "introShare": 0.08,
+      "fieldCount": 6,
+      "multiPage": false
+    }
+  },
+  "drawn": {
+    "kicker": "תבנית טופס",
+    "headline": "טופס יצירת קשר"
+  },
+  "lines": {
+    "headline": [
+      "טופס יצירת קשר"
+    ]
+  }
+}

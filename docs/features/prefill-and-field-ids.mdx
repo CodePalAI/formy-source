@@ -1,0 +1,377 @@
+---
+title: "Prefill and Field IDs"
+description: "Open a form with values already in it — from a link the form assistant prepares, from a bulk send, or from an API call — and show a value the recipient can read but not change."
+---
+
+Some forms are not questionnaires. An agreement sent for signature has already
+been negotiated: the package, the monthly fee, the add-ons were settled in a
+conversation, and the document exists so the client can read them, agree, and
+sign. Asking them to type those figures in would be asking them to re-negotiate
+with themselves.
+
+**Prefilling** is how a form arrives with the answers already in it. There are
+several ways to do it, and which one you want depends on where the values come
+from.
+
+<Note>
+Every route below refers to fields by their **field ID**. If you only read one
+section, read [Finding a field's ID](#finding-a-field-s-id) — it is the piece
+everything else is built on.
+</Note>
+
+## Finding a field's ID
+
+Every answerable field has an ID: a fixed string of Latin letters, digits and
+hyphens, usually a UUID such as `5a570ad7-f840-4f2d-9cac-60f6a2d237aa`,
+generated when the field is created and stable for the life of the form.
+Renaming the field does not change it. It is the parameter name in a prefill
+URL and the key that every API and automation tool uses to refer to that field.
+
+There are two places to find it, and they answer two different questions.
+
+### All of them at once
+
+Open the form, go to the **`אינטגרציות`** (*Integrations*) tab, and find the
+**`אוטומציה ו-API`** (*Automation and API*) section.
+
+It lists every answerable field in the form with its ID in a column headed
+**`מזהה השדה`** (*Field ID*). Click an ID to copy it. Below the table are two
+worked examples built from this form's own fields — a prefill link and the API
+call — so you can copy something that already refers to your fields rather than
+adapting a generic example.
+
+This is the screen you want when you are mapping a spreadsheet, wiring up Make
+or Zapier, or writing code against the form.
+
+<Tip>
+Layout blocks — headings, paragraphs, dividers — are not listed. They have IDs
+too, but prefilling one does nothing, so they would only pad a table you are
+scanning for one field.
+</Tip>
+
+### One field, while you are editing it
+
+In the form editor, select a field and open its settings. Under
+**`מזהה שדה ואינטגרציות`** (*Field ID and integrations*) is that field's ID,
+with a button to copy it.
+
+This is the one you want when you already have the field in front of you.
+
+### Reading the editor's field list
+
+On desktop, drag the divider between the field list and the preview to widen
+or narrow the list. Focus the divider and use the arrow keys to resize with
+the keyboard; Home/End reach its bounds and Enter resets its width. Double-click
+also resets it. The available width is bounded to preserve room for the preview.
+This is a local browser preference, not a change to the published form.
+
+Long field names wrap, including names of hidden fields. The hidden indicator
+describes the field's visibility to respondents; it does not remove its name
+from the editor list or change its position.
+
+## Prefilling from a link
+
+Add the field ID as a query parameter to the form's public URL:
+
+```
+https://formy.co.il/forms/your-form-slug?a1b2c3d4=חבילה%201&e5f6g7h8=8000
+```
+
+The form opens with those fields already answered. Anything you do not name is
+left as it was.
+
+Values need to be URL-encoded, which is what your automation tool's "URL encode"
+step is for. A few field types take a shape worth knowing:
+
+| Field type | What to pass | Example |
+| --- | --- | --- |
+| Text, number, email | The value itself | `?a1b2c3d4=8000` |
+| Phone | The country code and the international number, with `+` written as `%2B` (a bare `+` reads as a space) | `?a1b2c3d4=IL%2B972501234567` |
+| Single choice | The option's exact text | `?a1b2c3d4=חבילה 1` |
+| Multiple choice | The parameter repeated with `[]` | `?a1b2c3d4[]=SEO&a1b2c3d4[]=PPC` |
+| Checkbox | `true` or `false` | `?a1b2c3d4=true` |
+| Date | `YYYY-MM-DD` | `?a1b2c3d4=2026-09-01` |
+| Date with a time | Date, time and offset together | `?a1b2c3d4=2026-09-01T09:30:00%2B03:00` |
+| Date range | Two dates, each with `[]` | `?a1b2c3d4[]=2026-09-01&a1b2c3d4[]=2026-09-05` |
+| Time only | `HH:MM` | `?a1b2c3d4=09:30` |
+| Rating, scale, slider | A number inside the field's range, on its step | `?a1b2c3d4=4` |
+
+The examples write `a1b2c3d4` for the field's ID to keep them short. A phone
+field set to plain text input stores what was typed, and takes the value as it
+is.
+
+A choice value has to match one of the field's options exactly. A value that
+does not is not quietly dropped: it stays in the field and the form refuses to
+submit, so a wrong mapping in an automation surfaces as a validation error the
+recipient can see rather than as a contract that comes back missing its package
+name.
+
+An unknown field ID is a different matter — nothing on the form answers to it,
+so it is ignored.
+
+The **`קישור עם ערכים ממולאים`** (*Prefill link*) box in the Automation and API
+section builds one of these for you from this form's first two fields. Replace
+the sample values with yours.
+
+<Warning>
+A prefill link is a link. Everything in it is visible to whoever opens it, and
+they can edit the URL before the form loads. [A disabled field](#showing-a-value-that-cannot-be-changed)
+stops the value being changed *in the form*, but a value edited in the URL
+arrives disabled just the same, and the form accepts any value the field itself
+would accept. For commercial terms that must not be altered, use
+[the signing API](#prefilling-from-an-api-call), which never puts the values in
+a URL at all.
+</Warning>
+
+## A different default name on each computer
+
+For a repeatable default such as **Reported by**, enable
+**`לאפשר למשיב לזכור את הערך במכשיר שלו`** (*Let respondents remember this
+value on their device*) in the field's **Advanced** settings, then save the
+form. This is available for ordinary short text, email, and phone fields, and
+for single-choice fields (dropdowns and radio lists), where the setting reads
+**`לאפשר למשיב לזכור את הבחירה במכשיר שלו`** (*Let respondents remember their
+choice on their device*). It is not available for multi-choice fields,
+passwords, generated values, hidden/disabled fields, PDF-only fields, or fields
+inside a repeater. It is off by default.
+
+On the published form, each person enters their own value and presses
+**`זכירת הערך במכשיר הזה`** (*Remember this value on this device*) below that
+field. The choice saves the current value immediately for future responses to
+this same form. It does not submit the form or require an account. A changed
+answer is **not** silently saved: press **Update saved value** to replace the
+remembered value. **Forget saved value** removes the browser default without
+clearing the answer currently in the form.
+
+On a single-choice field the buttons say *choice* instead of *value*:
+respondents pick their option and press **`זכירת הבחירה במכשיר הזה`**
+(*Remember this choice on this device*), and the next time they open the form
+that option is already selected. Only an option from the field's own list can
+be remembered; an **Other** answer or an option typed into a field that allows
+new options cannot. Renaming or removing the remembered option retires it, so
+nobody is preselected into an option that no longer exists, while adding new
+options keeps existing saved choices. In a one-question-per-page form, picking
+an option on such a field does not jump to the next question, so the respondent
+can still reach the remember button.
+
+The value stays in that browser, on that site, for up to **90 days after the
+last explicit save/update**, with a maximum of **255 characters** (or a text
+field's shorter limit). It does not follow someone to another browser or device.
+Clearing site data also removes it; private browsing and blocked storage can
+prevent persistence. The form reports a storage failure without preventing
+submission. Expired entries, removed fields, disabled remembering, and changes
+to a field's name/type/length limit invalidate saved values when the form is next
+opened.
+
+Remembered values are defaults for **new responses** only. A saved draft,
+explicit prefill URL, or imported default data takes precedence. The generic
+default configured by the form owner is used when there is no personal value.
+Conditional logic is evaluated after the form's ordinary defaults are loaded.
+An untouched remembered default is withdrawn if logic hides or locks its field;
+an answer the respondent has edited is not erased by this feature.
+Forgetting in another tab also updates the saved-value controls in open tabs,
+without clearing answers already present in a form.
+Editors, previews, existing-response editing, and PDF rendering do not read or
+save these personal values.
+
+<Warning>
+This is a convenience, **not identity verification or automatic identification
+of the computer's user**. Anyone using the same browser profile can see a
+remembered value on that form. Do not use it for sensitive information or on
+shared devices. Keep the field visible so respondents can check the value.
+</Warning>
+
+### Alternative: a personal bookmark
+
+You can also create a separate prefill link for each person and save that
+link as their browser bookmark.
+
+In the form's **Share** tab, open **`מילוי מראש ב-URL`**, fill only the fields
+that should already contain values, and generate/copy the link. Leave other
+fields empty, including required fields that the respondent will complete.
+For a fresh response, opening that bookmark uses its values; an unfinished
+saved response can restore its existing answers instead. A shared bookmark has
+the same default for everyone who opens it. The name is visible and editable in
+the URL, so this is a convenience, not identity verification. Keep the name
+field visible so the respondent can check it before submitting.
+
+**Auto-save** retains an unfinished response and clears it after a successful
+submission. It is not a persistent default for the next response.
+
+## Showing a value that cannot be changed
+
+A field that carries a value and refuses to be edited is two settings, not one:
+
+1. Give it the value — from a link, a bulk send, or the API, or by typing one
+   into **`ערך ממולא מראש`** (*Pre-filled value*) in the field's settings if it
+   is the same for everybody.
+2. In the same settings panel, set the field's state to **`מושבת`**
+   (*Disabled*) — described in the interface as
+   *"השדה מוצג אך נעול לעריכה — שימושי להצגת ערך שמולא מראש"*
+   (*shown but locked for editing — useful for displaying a pre-filled value*).
+
+The recipient sees the value, it is stored with the submission, and they cannot
+change it. This is the combination that makes an agreement readable and
+unarguable at the same time.
+
+A disabled field is disabled for everyone who opens the form. Someone who opens
+it without a prefilled link finds the field empty and cannot fill it in, and if
+the field is also required they cannot submit the form at all. That is the
+right behaviour for a form you only ever send as personal links, and a surprise
+on a form you also share openly.
+
+<Note>
+Disabled is not the same as hidden. A hidden field is not shown at all, which is
+right for tracking data and wrong for the price someone is agreeing to.
+</Note>
+
+## Different values for each recipient
+
+This is the common case for agreements: one client gets `חבילה 1` and `8,000`,
+the next gets `חבילה 2` and `13,000`, and neither should see the other's.
+
+### From the form assistant, one client at a time
+
+In the form editor, open the AI assistant and name the client and their values
+the way you would say them:
+
+> תכין לי קישור לדנה כהן עם חבילה 2 ומחיר 13,000
+>
+> *(Make me a link for Dana Cohen with package 2 and price 13,000.)*
+
+The reply carries a card with Dana's personal link: the values it fills in, the
+address, and buttons to copy it and to open it in a new tab. **The assistant
+does not send anything** — you paste the link into the message you send her.
+One message can prepare links for up to five clients, and costs one AI request
+whatever the number.
+
+The link is built from the **saved** form, in exactly the format the share
+tab's **`מילוי מראש ב-URL`** produces, on the form's custom domain when it has
+one. The assistant only says which value goes in which field; Formy writes the
+link and checks every value against the field it fills first:
+
+- A choice has to be one of the field's options. A value that can only mean one
+  of them — *2* for *חבילה 2* — is read as that option. One that matches no
+  option, or more than one, is not built, and the reply lists the options.
+- Numbers are written plainly (*13,000 ₪* becomes `13000`), dates as
+  `YYYY-MM-DD`, phone numbers in the shape the phone field stores them.
+- A field that is new, or changed and not saved yet, has no address the public
+  form answers to: save the form and ask again. The same goes for a form that
+  has never been saved.
+- Signatures, uploads, payments, tables, repeatable groups and calculated fields
+  cannot be filled from a link, and the reply says so.
+
+Add that the client must not change the values — *שהיא לא תוכל לשנות את החבילה
+והמחיר* — and the assistant also sets exactly those fields to **`מושבת`**
+(*Disabled*). That lock is a change to the form, so it takes effect once you
+save, and it applies to everyone who opens the form, [as described
+above](#showing-a-value-that-cannot-be-changed). It stops the value being
+changed in the form, not in the link.
+
+The card also says when the form is still a draft (the link will not open until
+you publish it), closed, or password protected; when a value goes into a hidden
+field; and when the link carries an identity number or another personal detail
+that anyone who sees the link can read. A field locked against AI changes still
+gets its value in the link; only the lock is left for you to set.
+
+The assistant never writes one client's values into a field's own
+**`ערך ממולא מראש`** (*Pre-filled value*): that is the same for everyone, and
+would show Dana's price to the next client too. Asking *how* to send different
+values — without a client and their values — gets an explanation and an offer to
+prepare the link, rather than a link.
+
+### From a spreadsheet, on the bulk send screen
+
+If the list already exists as a spreadsheet, this needs no code at all. Bulk send
+is part of the paid plans, and is not included in a trial.
+
+On the bulk send screen's import tab, **הורדת קובץ לדוגמה** gives you a file
+that already has a column for every field on the form, headed with the field's
+own name. Fill in a row per recipient, upload it, and each person's own copy of
+the form opens with their own values on it.
+
+Two things worth knowing:
+
+- The heading is what matches. A column headed `חבילת השירות שנרכשה` fills the
+  field called `חבילת השירות שנרכשה`. Field identifiers work too, because that
+  is what an export from another system tends to carry — but nobody has to go
+  and look one up.
+- The screen says what it matched before anything is sent, and names any column
+  it could not place. A column that was typed and then quietly ignored is how a
+  batch goes out with a blank price on every contract.
+
+`email` is the column the batch is addressed from, and `name` and `phone`
+describe the recipient. Those three are reserved: a form with its own field
+called *email* will not capture them.
+
+### From an automation, one recipient at a time
+
+When the values live in a CRM or a billing system rather than a spreadsheet,
+send one request per recipient to
+[the signing API](#prefilling-from-an-api-call). Each call carries that
+recipient's own `data`, and each recipient gets their own invitation to their
+own already-filled document. This is what an automation tool — Make, Zapier, or
+your own code — should do when a deal closes.
+
+For a handful of recipients and nothing to automate,
+[a prefill link](#prefilling-from-a-link) per person does the same job by hand —
+or [the form assistant](#from-the-form-assistant-one-client-at-a-time) prepares
+it for you.
+
+## Prefilling from an API call
+
+When the values come from a CRM or a billing system — and especially when they
+are commercial terms you would rather not put in a URL — send the filled-in
+document straight to signature:
+
+```bash
+curl -X POST https://formy.co.il/api/external/forms/your-form-slug/signing-requests \
+  -H "Authorization: Bearer <access_token>" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "expected_form_revision": 8,
+    "email": "client@example.com",
+    "data": {
+      "a1b2c3d4": "חבילה 1",
+      "e5f6g7h8": 8000
+    }
+  }'
+```
+
+The recipient gets an invitation to a document that is already filled in. The
+values travel in the request body, never in a link, so there is nothing for them
+to edit on the way.
+
+Replace `8` with the saved form's `definition_revision` that you reviewed with
+these fields and signing terms. The dashboard's generated request includes that
+version. If the API reports a conflict, review the changed form before updating
+the request; do not automatically adopt a newer version.
+
+`data` is keyed by field ID — the same IDs as everywhere else on this page. Full
+parameters, responses and error cases are in
+[Create Signing Request](/api-reference/signing/create-signing-request).
+
+Create a token from the **`יצירת טוקן API`** (*Create an API token*) link in the
+Automation and API section, or from your account settings. It needs the
+`forms-write` ability.
+
+## Choosing between them
+
+| You want to | Use |
+| --- | --- |
+| The same value on every copy of the form | **`ערך ממולא מראש`** in the field's settings |
+| Each respondent's own repeatable default on their device | **Let respondents remember this value** (or **their choice**) **on their device** in the field's Advanced settings |
+| A one-off link with values you have to hand | [A prefill URL](#prefilling-from-a-link) |
+| A client's personal link, prepared for you | [Ask the form assistant](#from-the-form-assistant-one-client-at-a-time) |
+| Different values for each of many recipients | [The signing API](#prefilling-from-an-api-call), one call each |
+| Values from another system, not visible in a link | [The signing API](#prefilling-from-an-api-call) |
+| The recipient to read a value but not change it | Any of the above, plus **`מושבת`** |
+
+## Still stuck?
+
+If the field you need is not in the Automation and API table, it is a layout
+block rather than an answerable field, and there is nothing to prefill.
+
+For anything else, mail [support@formy.co.il](mailto:support@formy.co.il) with
+the form's link and the field you are trying to fill — that is enough for
+someone to answer without a round of questions.

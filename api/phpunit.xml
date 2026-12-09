@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://schema.phpunit.de/10.5/phpunit.xsd" bootstrap="vendor/autoload.php" colors="true">
+  <testsuites>
+    <testsuite name="Unit">
+      <directory suffix="Test.php">./tests/Unit</directory>
+    </testsuite>
+    <testsuite name="Feature">
+      <directory suffix="Test.php">./tests/Feature</directory>
+    </testsuite>
+  </testsuites>
+  <php>
+    <server name="APP_DEBUG" value="true"/>
+    <server name="APP_KEY" value="AckfSECXIvnK5r28GVIWUAxmbBSjTsmF"/>
+    <!-- Synthetic test-only key. Evidence writes must not fall back to APP_KEY. -->
+    <server name="FORMY_SIGNING_EVIDENCE_SECRET" value="test-only-formy-evidence-key-not-for-production" force="true"/>
+    <server name="FORMY_SIGNING_EVIDENCE_PREVIOUS_SECRETS" value="" force="true"/>
+    <server name="APP_NAME" value="NotionForms TESTING"/>
+    <server name="APP_ENV" value="testing"/>
+    <server name="BCRYPT_ROUNDS" value="4"/>
+    <server name="CACHE_STORE" value="array"/>
+    <server name="DATABASE_URL" value=""/>
+    <server name="DB_CONNECTION" value="sqlite"/>
+    <server name="DB_DATABASE" value=":memory:"/>
+    <server name="DB_FOREIGN_KEYS" value="(false)"/>
+    <server name="MAIL_MAILER" value="log"/>
+    <server name="MAIL_FROM_ADDRESS" value="notifications@notionforms.io"/>
+    <server name="MAIL_FROM_NAME" value="NotionForms"/>
+    <!-- Shipped templates send from formy.co.il; tests also send as the test From. -->
+    <server name="FORMY_EMAIL_ALLOWED_SENDER_DOMAINS" value="formy.co.il,notionforms.io"/>
+    <server name="QUEUE_CONNECTION" value="sync"/>
+    <server name="FILESYSTEM_DISK" value="local"/>
+    <server name="SESSION_DRIVER" value="array"/>
+    <!--
+      Automatic audit sources are off by default under test. Every factory that
+      makes a user or a form would otherwise write real audit rows, and a test
+      asserting "the log holds exactly these three entries" would be measuring
+      its own fixtures. The `admin` category is deliberately absent from this
+      list — it has no env switch, so the admin trail stays on and the tests
+      that cover it keep working. Tests that exercise an automatic source turn
+      its category back on explicitly.
+    -->
+    <server name="AUDIT_AUTH" value="false"/>
+    <server name="AUDIT_FORM" value="false"/>
+    <server name="AUDIT_SUBMISSION" value="false"/>
+    <server name="AUDIT_INTEGRATION" value="false"/>
+    <server name="AUDIT_BILLING" value="false"/>
+    <server name="AUDIT_WORKSPACE" value="false"/>
+    <!--
+      The signature-form trial is off under test for the same reason: every
+      fixture that saves a public form with a signature field would otherwise
+      move its owner onto Basic, and the quota tests that expect Free's five
+      signed documents would be measuring a trial. PlanTrialTest turns it on.
+    -->
+    <server name="FORMY_PLAN_TRIAL_ENABLED" value="false"/>
+    <server name="AUDIT_NAVIGATION" value="false"/>
+    <server name="AUDIT_SECURITY" value="false"/>
+    <server name="AUDIT_SYSTEM" value="false"/>
+    <server name="SELF_HOSTED" value="false"/>
+    <server name="TEMPLATE_EDITOR_EMAILS" value="admin@opnform.com"/>
+    <server name="JWT_SECRET" value="9K6whOetAFaokQgSIdbMQZuJuDV5uS2Y"/>
+    <server name="STRIPE_KEY" value="TEST_KEY"/>
+    <server name="STRIPE_SECRET" value="TEST_SECRET"/>
+    <!--
+      Formy: pricing_enabled() now checks Paddle credentials (Cashier-Paddle)
+      instead of Stripe Cashier's `cashier.key`. Set a fake Paddle API key so
+      the helper returns true under tests — preserves upstream semantics
+      where pricing-gated branches (`is_pro`, partial submissions, etc.) are
+      exercised by the suite.
+    -->
+    <server name="PADDLE_API_KEY" value="TEST_KEY"/>
+    <server name="H_CAPTCHA_SITE_KEY" value="TEST_SITE_KEY"/>
+    <server name="H_CAPTCHA_SECRET_KEY" value="TEST_SECRET"/>
+    <!--
+      Formy: tests use the JWT/Sanctum (`auth`) actor provider so the
+      existing `actingAsUser`/`actingAsProUser` helpers (which login + return
+      a JWT) keep working. Production may set FORMY_ACTOR_PROVIDER=local in
+      its container env; that must not leak into the test suite.
+    -->
+    <server name="FORMY_ACTOR_PROVIDER" value="auth" force="true"/>
+    <server name="JWT_SKIP_IP_UA_VALIDATION" value="false" force="true"/>
+    <!--
+      Formy: enable the computed-fields engine in the test suite so the
+      resolver, integrity snapshot, and seam tests exercise the real
+      code path. The production default remains off (env-driven flag).
+    -->
+    <server name="FORMY_COMPUTED_FIELDS" value="true" force="true"/>
+  </php>
+  <source>
+    <include>
+      <directory suffix=".php">./app</directory>
+    </include>
+  </source>
+</phpunit>

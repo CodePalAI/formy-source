@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "path": "/features/privacy-compliance",
+  "inputs": {
+    "content": "2eac3064b5d5",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/features/privacy-compliance.5b913527c694.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 61699,
+    "sourceType": "composite",
+    "alt": "מה נשמר, איפה, ואיך מוחקים תגובות. יכולת של Formy, עם צילום מסך של מחיקה אוטומטית של תגובות אחרי חצי שנה, עם אזהרה שהמחיקה בלתי הפיכה."
+  },
+  "figures": []
+}

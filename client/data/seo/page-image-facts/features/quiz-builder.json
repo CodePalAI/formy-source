@@ -1,0 +1,32 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/features/quiz-builder",
+    "cover": false,
+    "entry": {
+      "kicker": "בוחן וטריוויה",
+      "headline": "בוחן עם ניקוד אוטומטי ותוצאה לכל ממלא",
+      "visual": {
+        "shot": "/img/product/feature-quiz-builder-he.jpg",
+        "alt": "סוף של בוחן: ציון 3 מתוך 3 והודעת הצלחה מעל כפתור שליחת הבוחן",
+        "crop": [
+          440,
+          470,
+          700,
+          420
+        ]
+      }
+    },
+    "names": []
+  },
+  "drawn": {
+    "kicker": "בוחן וטריוויה",
+    "headline": "בוחן עם ניקוד אוטומטי ותוצאה לכל ממלא"
+  },
+  "lines": {
+    "headline": [
+      "בוחן עם ניקוד אוטומטי",
+      "ותוצאה לכל ממלא"
+    ]
+  }
+}

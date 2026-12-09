@@ -1,0 +1,30 @@
+{
+  "facts": {
+    "name": "שאלון ממליצים למועמד לעבודה",
+    "government": false,
+    "withShot": true,
+    "form": {
+      "title": null,
+      "formTitle": "שאלון ממליצים למועמד לעבודה",
+      "labels": [
+        "שם המועמד/ת שעליו/ה נשאלתם",
+        "התפקיד שאליו מתייחסת הפנייה",
+        "הארגון שביקש את חוות הדעת"
+      ],
+      "titleBelowField": false,
+      "introShare": 0.57,
+      "fieldCount": 3,
+      "multiPage": false
+    }
+  },
+  "drawn": {
+    "kicker": "תבנית טופס",
+    "headline": "שאלון ממליצים למועמד לעבודה"
+  },
+  "lines": {
+    "headline": [
+      "שאלון ממליצים",
+      "למועמד לעבודה"
+    ]
+  }
+}
