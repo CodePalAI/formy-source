@@ -1,0 +1,26 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/help/choose-client-from-list",
+    "cover": false,
+    "entry": {
+      "kicker": "מרכז העזרה",
+      "headline": "איך מוסיפים לטופס רשימת לקוחות לבחירה",
+      "visual": {
+        "shot": "/img/product/help-client-list-paste-he.jpg",
+        "alt": "רשימת לקוחות שהודבקה מגיליון לשדה בחירה מרשימה: נשמרו רק השמות, ושם כפול נשמר פעם אחת"
+      }
+    },
+    "names": []
+  },
+  "drawn": {
+    "kicker": "מרכז העזרה",
+    "headline": "איך מוסיפים לטופס רשימת לקוחות לבחירה"
+  },
+  "lines": {
+    "headline": [
+      "איך מוסיפים לטופס",
+      "רשימת לקוחות לבחירה"
+    ]
+  }
+}

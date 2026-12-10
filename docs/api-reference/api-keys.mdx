@@ -1,0 +1,93 @@
+---
+title: "API Keys"
+description: "Generate and manage Personal Access Tokens on Formy."
+---
+
+Personal Access Tokens are the credentials you'll use to authenticate with the Formy REST API. They're scoped, revocable, and tied to your user account – **keep them secret**.
+
+## Creating a token
+
+1. Sign in to your Formy account.
+2. Open the account settings, tab **גישה ל-API** (`/home?user-settings=access-tokens`).
+3. Click **יצירת API Access Token חדש**.
+4. Pick a descriptive name under **שם** (e.g. "CRM sync").
+5. Under **הרשאות**, keep only the abilities the integration needs (see the table below). All five are ticked when the dialog opens.
+6. Enter your current password under **הסיסמה הנוכחית**. A token keeps working after a password reset, so an open session alone cannot create one. Accounts created through Google have no password and are not asked. After five wrong passwords, token creation is blocked for up to an hour.
+7. Click **יצירת API Access Token** and copy the token with **העתקת ה-Token** – you **won't** be able to see it again after closing the dialog.
+
+<Frame>
+    <img src="/api-reference/images/create-token.png" alt="Create token" />
+</Frame>
+
+## Abilities
+
+An ability is a scope: it decides which endpoints a token may call. Pick the
+smallest set your integration needs.
+
+| Ability               | What it actually grants                                                                                              |
+| --------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| `forms-read`          | List forms, read a single form's definition, list a workspace's forms. Also `GET /api/external/forms`, `GET /api/external/forms/{id}/fields` and `GET /api/external/zapier/forms`. |
+| `forms-write`         | Create, update, rename and restore forms, and change a form's visibility. Also `POST /api/external/forms/{id}/signing-requests`. |
+| `manage-integrations` | Read and manage a form's integrations — webhooks, Zapier, Make, Google Sheets — including their delivery history. Also the Zapier and Make webhook subscribe/unsubscribe endpoints and Zapier's submission polling. Grants read access to the form itself. |
+| `workspaces-read`     | List workspaces and their members. Also `GET /api/external/workspaces`.                                                |
+| `workspaces-write`    | Create and update workspaces, and list pending invites.                                                                |
+
+<Warning>
+    Two further abilities appear when you create a token —
+    `workspace-users-read` and `workspace-users-write` — but **no endpoint
+    currently checks either one**. Granting them changes nothing. Member and
+    invite reads are covered by `workspaces-read` and `workspaces-write`;
+    member changes are not available to tokens at all (see below).
+</Warning>
+
+## What tokens cannot do
+
+Some operations are deliberately reachable only from a signed-in browser
+session, never from a Personal Access Token — either because they destroy data
+irreversibly or because no scope narrow enough exists yet.
+
+**A token calling one of these gets `404 Not Found`, not `403`.** That is
+intentional: an out-of-scope token should not be able to discover which
+endpoints exist. It does mean a 404 here is about *permission*, not about a
+wrong URL — so before you go hunting for a typo in the path, check this list.
+
+| Operation                                        | Why it is session-only                          |
+| ------------------------------------------------ | ----------------------------------------------- |
+| Read, update, delete or export **submissions**    | No dedicated submission scope exists yet         |
+| Delete a form (`DELETE /open/forms/{id}`)         | Permanent data loss                              |
+| Delete a workspace                                | Cascades to every form and submission in it      |
+| Add, remove or change the role of a member        | Membership changes are left to interactive auth  |
+| Resend, cancel or leave an invite                 | Same                                             |
+
+To reach submission data with a token, use an integration rather than a direct
+read: `GET /api/external/zapier/submissions/recent` (needs
+`manage-integrations`) returns the latest submissions, and a webhook
+integration pushes each new one to a URL you control as it arrives.
+`GET /api/external/make/submissions/recent` (same ability) returns a single
+**sample** for field mapping — the shape of a delivery, built from the latest
+submission or generated when there is none.
+
+## Using the token
+
+Send the token in the `Authorization` header:
+
+```http
+Authorization: Bearer <access_token>
+```
+
+## Revoking a token
+
+If a token is leaked or no longer needed:
+
+1. Go back to the **גישה ל-API** tab.
+2. Click the delete (trash) button next to the token.
+3. Any further API requests that use that token will receive `401 Unauthorized`.
+
+Tokens do not expire on their own (`sanctum.expiration` is `null`), so delete the ones you no longer use.
+
+## Best practices
+
+-   Store tokens securely (environment variables, secret managers, CI secrets).
+-   Use a dedicated token per integration – easier to revoke individually.
+-   Avoid committing tokens to version control.
+-   Rotate tokens periodically.

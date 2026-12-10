@@ -1,0 +1,355 @@
+---
+title: "MCP client registration qualification"
+description: "Purpose-bound CIMD fetching, controlled client profiles, immutable metadata versions, and explicit OAuth integration gates."
+---
+
+## Status and ownership
+
+This module implements client metadata/registration, the shared OAuth identity
+bridge, managed native callbacks, strict resource-audience tokens and persistent
+policy/profile retirement. It does not implicitly enable public exposure or
+prove a login from a third-party account. Formy's production composition now
+installs the reviewed public profiles and initializes the matching issuer policy
+explicitly; live host-account sign-in remains a separate interoperability check.
+See [MCP production operations](/development/mcp-production-operations).
+
+`App\Service\Mcp\Clients` contains no domain tools, browser impersonation,
+permission changes or arbitrary-URL operation. Existing JWT, Sanctum and
+provider-login routes remain unchanged. Public metadata is not proof of a
+particular application or the local process receiving a loopback callback.
+
+## Required-host evidence
+
+The research snapshot and public-document qualification are dated **2026-09-20**.
+Documentation claims below are not actual-host interoperability results.
+
+| Required surface | Documented registration mode and implemented profile | Remaining evidence |
+| --- | --- | --- |
+| Claude web and Desktop remote custom connectors | CIMD `https://claude.ai/oauth/mcp-oauth-client-metadata` with hosted callback `https://claude.ai/api/mcp/auth_callback`. Claude uses CIMD whenever the authorization server advertises it. Its document also lists the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant, which Formy ignores rather than rejecting the client. Its authorization request can omit `scope` and `resource`, and Formy defaults both. Fallback: controlled DCR accepting both `https://claude.ai/api/mcp/auth_callback` and `https://claude.com/api/mcp/auth_callback`, because Claude's automatic registration sends both in one request, or operator pre-registration. | Real account eligibility, Desktop build and a live consent/token/resource flow. Do not substitute the Code identifier. |
+| Claude Code remote HTTP | CIMD `https://claude.ai/oauth/claude-code-client-metadata`; native `http://localhost/callback` and `http://127.0.0.1/callback` with explicit ephemeral-port policy. Operator pre-registration is also supported by the module. | Official docs describe SDK v2/MCP 2026-07-28 rollout from 2.1.232 and default 2.1.274 configurations, subject to flags/overrides. No executable/build/account flow has been qualified here. |
+| ChatGPT developer mode | Stable CIMD `https://chatgpt.com/oauth/client.json`, callback `https://chatgpt.com/connector_platform_oauth_redirect`; controlled DCR or static profile. The documented web developer-mode plans are Pro, Plus, Business, Enterprise and Education. | Actual account/staging flow; issuer-response support and exact connector-specific identifiers where that alternative is used. |
+| OpenAI Responses API | A caller supplies an existing OAuth bearer in the MCP tool's `authorization` field on each request. | No registration is performed by supplying that field. Token acquisition and a real Responses request remain separate tests. |
+| VS Code / Copilot Chat | Controlled DCR or static profile for `http://127.0.0.1:33418` and `https://vscode.dev/redirect`. | Current extension documentation references MCP 2025-06-18; minimum supported build and CIMD support are not established. |
+| Cursor desktop and web | Separate controlled DCR/static profiles for `http://localhost:8787/callback` and `https://www.cursor.com/agents/mcp/oauth/callback`. | Rolling docs provide no qualified minimum build or CIMD claim; actual desktop/web flows remain gates. |
+
+The implementation successfully fetched and validated the public Claude Code
+and stable ChatGPT documents through its production DNS/address/TLS path:
+317 and 544 bytes respectively at 2026-09-20T23:45:51Z. These were credential-free
+GETs only, not external DCR calls, OAuth sign-ins or MCP resource requests.
+On 2026-09-23 the hosted Claude, Claude Code and ChatGPT documents each returned
+`200 application/json` to a probe from the production NAT egress address, with
+no bot challenge.
+
+ChatGPT's observed document publishes `none` and `private_key_jwt` in its plural
+method list while retaining a singular `private_key_jwt` preference. Only the
+explicit OpenAI compatibility profile selects the supported `none` intersection.
+This is not `private_key_jwt` support. No JWKS or logo is fetched. Connector-specific
+identifiers under `https://chatgpt.com/oauth/{callback_id}/client.json` and their
+matching `https://chatgpt.com/connector/oauth/{callback_id}` callbacks require
+explicit complete operator profiles; there is no wildcard registration.
+
+`McpClientProfile::documentedPublicClients()` returns definitions only. You must
+explicitly install a reviewed subset. Claude Code's default definition does not
+enable DCR: its flexible localhost callback overlaps Cursor's fixed callback.
+The dynamic matcher rejects ambiguous profiles instead of trusting a supplied
+client name to choose the more permissive policy.
+
+## Stable integration interfaces
+
+| Interface | Contract |
+| --- | --- |
+| `McpClientsRegistration::register(Container, McpClientProfiles, McpClientMetadataLimits, Repository, ?string dnsServer)` | Explicit composition only. Requires a shared Laravel Database, Redis or Memcached store, binds the public-address policy, and creates no route. Array/file caches are not production admission stores. |
+| `McpCimdResolver::resolve(string protocolId)` | Resolve an exact approved CIMD identifier before authorization/issuance lifecycle transactions and locks. Returns its current internal `McpOAuthClient`. Never invoke it from live or worker credential validation. |
+| `McpProfileClientRegistration::register(stdClass metadata, McpClientRegistrationMode mode, ?string profileId)` | Controlled `dynamic` or explicit `pre_registered` creation; returns the normal registration response. CIMD uses the resolver instead. |
+| `McpClientIdentifiers::protocolId(McpOAuthClient)` | DB-only identification, including a retired version for revocation. This is not an authorization check. |
+| `findActiveProtocol(string)` / `assertCurrent(McpOAuthClient)` | Exact DB-only mapping and current immutable metadata/profile checks. A CIMD client's UUID is never an alternate public client ID. |
+| `allowsNativeLocalhost(McpOAuthClient, string redirectUri)` | Current registered public-native policy only. Cursor's 8787 callback is exact; Code's explicitly configured localhost port policy is flexible. |
+| `provenance(McpOAuthClient)` | Allowlisted source/version/origin, `metadata_trusted:false`, actual public-versus-secret authentication and loopback warning. Never label self-asserted names as verified publishers. |
+| `McpClientPreflight::resolve(string)` | Outermost acquisition only; returns a frozen data-only `McpClientBinding`, not authority. No managed/legacy fallback or UUID alias. |
+| `binding(McpOAuthClient)` / `assertBinding(McpClientBinding)` | Freeze/recheck exact public ID, internal UUID, issuer, mode and metadata/profile provenance. Recheck is DB-only. |
+| `McpOAuthPolicyLifecycle` | Explicit `initializeEmpty`, `quiesce`, `publishProfiles`, `retireAuthority` and `activate`; no reader-side initialization or retirement. |
+
+## Application installation
+
+`McpServiceProvider` uses `McpClientConfiguration` and `McpClientBootstrap` to
+install the same reviewed module in HTTP, console and worker processes. Configure
+the selection before ordinary application boot; do not re-boot a provider after
+resolving Auth or install an alternate set of profile objects.
+
+| Setting | Contract |
+| --- | --- |
+| `FORMY_MCP_CLIENT_PROFILES` | A JSON list of reviewed profiles, at most 64 entries and 65,536 encoded bytes. Unset/null means **uninstalled**; explicit `[]` installs a closed selection with no eligible clients. |
+| `FORMY_MCP_CLIENT_CACHE_STORE` | An explicit configured Laravel store name. Its actual backend must be Database, Redis or Memcached. There is no application-default, array or file-cache fallback. |
+| `mcp.formy.clients.metadata_limits` | Optional closed integer map using `documentBytes`, `headerBytes`, `dnsMilliseconds`, `connectMilliseconds`, `totalMilliseconds`, `maxAddresses`, `maxCacheSeconds`, `maxConcurrent`, `fetchesPerMinute` and `cooldownSeconds`. Existing finite defaults and hard ceilings still apply. |
+
+Every profile requires `id`, `application_type`, `redirect_uris` and an explicit
+`scope_ceiling`. Optional keys are `token_endpoint_auth_method` (default `none`),
+`cimd_identifiers` (default empty), `dynamic`, `localhost_ports` and
+`openai_plural_methods` (each default false), and `max_clients` (default 20).
+`max_clients` caps every stored registration for the profile, not a rate, and
+nothing prunes abandoned clients. Production dynamic profiles therefore set 1000.
+The application configuration deliberately does not inherit the component DTO's
+all-known scope default: a future grant cannot silently expand your selection.
+Flags must be JSON booleans; limits must be integers. Unknown or duplicate JSON
+keys, including equivalently escaped keys, reject the complete configuration.
+
+For example, this reserved example-domain profile permits only the two listed
+read scopes and no CIMD fetch. It is not a required-host registration or a reason
+to enable public access:
+
+```dotenv
+FORMY_MCP_CLIENT_PROFILES='[{"id":"reviewed-web","application_type":"web","redirect_uris":["https://client.example.com/callback"],"scope_ceiling":["mcp:use","context.read","account.read"],"dynamic":true,"max_clients":20}]'
+FORMY_MCP_CLIENT_CACHE_STORE=database
+```
+
+Provision the selected cache tables/service and finite connection/query timeouts
+separately. Application boot registers the module without querying authority,
+fetching metadata, enrolling clients or publishing policy. With every exposure
+flag off, no operation modules selected and profiles unset, it does not resolve
+the cache at all. Public OAuth/resource/artifact exposure or retained operation
+modules require an explicit client installation, even when new admission is
+paused. An empty selection is not a way to drain existing clients: changing or
+removing profiles requires the explicit policy lifecycle.
+
+Registration rejects prebound/prematurely resolved managed profiles, limits or
+resolver, late Auth resolution, active database transactions and reentrant cache
+construction. It checks the configuration again after cache construction and
+preserves existing objects on failure. Later Auth resolution checks the captured
+profile/limit identities, resolver presence and configuration/cache signature.
+Change configuration through a coordinated process restart and policy publication,
+not in a long-lived worker. Installation is not an active issuer policy or a
+domain readiness signal.
+
+The shared authentication layer preserves **internal UUIDs** in credentials,
+principals, connections, consent, token rows and durable references. League client
+entities and maintained code/refresh payloads use the **real public protocol
+identifier**, including a CIMD URL. The access JWT instead uses the canonical
+**resource-string `aud`** and a separate exact public `client_id`.
+
+The supported resource validator resolves the signed public `client_id` to its
+persisted internal token-row UUID only after maintained signature and strict
+resource/issuer/profile validation. It never derives client identity from `aud`.
+Saved references already contain internal UUIDs and must use internal DB
+validation directly, not an external JWT parsing shortcut. Do not accept both
+identifiers interchangeably or add an access-expiry bypass.
+
+Authorization preflight binds a bounded 2,048-byte client ID, exact frozen
+client version and published operator policy. A narrow maintained League grant
+extension preserves exact code-exchange redirect binding while accommodating
+approved localhost ports; stock League 9.4.1 only provides IP-literal loopback
+port flexibility. A real immutable managed version is mandatory; an old matching
+profile name never qualifies. Guard, authentication, repositories, revocation
+and pending/code/refresh/live/reference/worker checks use the same bridge.
+
+## Immutable storage and retirement
+
+The migration adds `mcp_oauth_clients.protocol_client_id`,
+`mcp_client_identities` and `mcp_client_metadata_versions`. Identity keys hash
+the exact issuer, a separator and exact public identifier; lookup also compares
+the stored originals. URL spelling is identity, not a normalization opportunity.
+
+Legacy clients retain a null protocol marker and their existing UUID. Every new
+managed DCR/static client explicitly stores its own UUID plus an immutable
+metadata/profile version. CIMD clients store the published URL with a distinct
+internal UUID. Missing, mismatched or corrupted version records fail closed.
+
+A successfully observed security/presentation change creates a new UUID and
+permanently retires the old one. Reverting the document creates another version;
+it does not revive an old client. Existing server-narrowed scope ceilings survive
+rotation. Operator-revoked clients are never automatically resurrected. A
+replacement-quota failure still commits the observed retirement when resolution
+runs at its required outermost, pre-lifecycle boundary.
+
+The registration transaction takes the existing client-quota row, then identity,
+then the old Client exclusively. It never acquires User, Connection or token-family
+locks. Shared authentication must hold its current Client lock through issuance
+and authorized effects, in the approved User/Connection/Client order. PostgreSQL
+tests prove a Client shared lock blocks retirement and a retry after release
+succeeds. PostgreSQL metadata writes cap lock and statement waits at one second
+or the remaining metadata deadline, preserve stricter caller settings, and
+restore transaction-local settings on success or rollback.
+
+Names, redirects, selected and declared authentication methods, declared scope,
+registration mode and operator-profile fingerprint participate in the immutable
+snapshot. Declared remote scope is not delegated authority. Auxiliary URLs and
+contacts are validated but excluded from stored/displayed metadata. Profile
+changes, including administrative policy/limit changes, require explicit
+quiesced publication and permanently retire old managed versions; they never
+widen an existing native callback policy. The immutable profile fingerprint
+includes optional canonical `scopeCeiling`. DCR/static metadata `scope` may
+narrow it; remote CIMD `scope` remains informational. Replacement scopes preserve
+the previous ceiling intersected with the current operator ceiling.
+
+See [the policy 3 provisioning and cutover procedure](/development/mcp-oauth-foundation#explicit-policy-3-provisioning-and-cutover).
+Install the reviewed module once before any Auth resolution; initialize a
+genuinely empty issuer explicitly before enrollment, or perform the full old
+authority drain/retirement ceremony. No provider reboot, automatic startup
+mutation or missing-state compatibility path is supported.
+
+## Purpose-bound network and cache policy
+
+Only exact operator-listed HTTPS document identifiers can reach DNS or HTTP.
+The URL policy rejects userinfo, fragments, queries, IP literals, local/special
+hostnames, percent-encoded ambiguity, dot segments and ambiguous ports.
+Nondefault ports require an explicitly configured exact identifier.
+
+Maintained React DNS performs bounded A and AAAA resolution with cancellation
+and TCP fallback. A preflight bounds record count and CNAME chains, rejecting
+cycles before maintained recursive extraction. Every returned address must pass
+the public-address policy; a public/private mixed result is denied before an HTTP
+socket opens. The policy excludes IPv4 special ranges and platform metadata VIPs,
+and restricts IPv6 to ordinary global unicast outside the listed special ranges.
+IP-mapped/translated, local, multicast, transition and documentation addresses
+cannot bypass the check.
+
+Native cURL pins an approved address with the original hostname/SNI and verifies
+the certificate and peer. It disables proxies, netrc, connection reuse, DNS cache,
+redirect following and content decompression. It sends only a fixed user agent and
+JSON/identity-encoding headers. It never sends cookies, bearer tokens, referrers or
+client secrets. **All redirects fail**, including redirects to another public host.
+Only a 200 JSON response is accepted; 304, compressed encodings, ambiguous framing
+and response trailers are not supported.
+
+| Bound | Default / hard ceiling |
+| --- | --- |
+| Document / headers | 5,120 / 16,384 bytes, capped during receive, not after unbounded buffering |
+| JSON depth / redirect count | 8 / 0 |
+| DNS / TCP-TLS connect | 1,000 / 1,000 ms |
+| Metadata attempt deadline | 5,000 ms monotonic; lease and publication rechecked |
+| DNS records / CNAME depth / resolved addresses | 64 / 8 / 16 |
+| Successful cache freshness | Explicit cache policy only, at most 300 seconds |
+| Concurrent fetches / per-issuer admission | 4 / 60 attempts per minute; configurable hard ceilings 8 / 120 |
+| Failure admission cooldown | 2 seconds; stores a scalar admission marker, not an error response |
+| Installed profiles / identifiers per profile / callbacks per profile | 64 / 5 / 5 |
+
+Finite backend connection/query/cache I/O settings remain an installation
+prerequisite; the network deadline is not a claim that arbitrary backend stalls
+can be interrupted. The module does not configure shared database/Redis/Memcached
+infrastructure. Database-cache qualification creates its ordinary cache tables
+only in the verified disposable test database; install the selected store's
+prerequisites before production composition.
+
+Only successfully parsed, allowlisted metadata can be cached. Freshness accounts
+for `Age`/`Date` and explicit `max-age`. No-store, private, no-cache, cookies, Vary,
+ambiguous or malformed policy disables reuse. There is no stale-success fallback,
+heuristic Expires reuse, ETag/304 implementation or cache of invalid/error bodies.
+Per-identity leases, per-issuer admission and shared slots prevent unbounded
+parallel fetches; expired/replaced leases cannot publish a new version or refresh
+an old cache entry.
+
+Expired/failed metadata blocks new resolution/issuance. Existing credentials retain
+only their already-frozen authority and lifecycle limits until a successfully
+observed change retires their internal UUID. Live/worker checks remain DB-only:
+network failure is not a new privilege, an expiry exception or an inline fetch.
+
+## Dependencies and executable qualification
+
+The module was qualified on Laravel 12.66.0, Laravel MCP 1.0.0, Passport 13.7.6,
+League OAuth2 9.4.1 and Sanctum 4.3.1. The lock has since moved Laravel alone to
+12.70.2, re-qualified as recorded in `docs/mcp-foundation.md`. The module requires
+`ext-curl` and adds
+React DNS 1.14.0, Cache 1.2.0, Event Loop 1.6.0 and Promise 3.3.0:
+four additions, no package upgrades or removals. React DNS source is
+`7562c05391f42701c1fccf189c8225fece1cd7c3`.
+
+Qualification uses PHP 8.3.30 and disposable PostgreSQL. The policy 3 bridge
+additionally ran against PostgreSQL 16.14 with canonical UTC application sessions.
+The local TLS/DNS origin uses a generated ephemeral CA and test-only exact
+loopback policy. Production-policy cases assert no HTTP connection for private,
+mixed or rebinding answers. Test origins are CLI fixtures outside `public`;
+there is no deployed private-network bypass.
+
+With PHP 8.3 and the locked dependencies, run the module and legacy-client tests
+from `api/`:
+
+```bash
+php -d memory_limit=-1 vendor/bin/pest \
+  tests/Unit/McpClients tests/Feature/Mcp/Clients \
+  tests/Feature/Mcp/McpOAuthClientTest.php \
+  --fail-on-warning --fail-on-risky --fail-on-deprecation
+```
+
+Run native races from the repository root:
+
+```bash
+php -d memory_limit=-1 scripts/test-mcp-oauth-postgres.php --suite=clients
+```
+
+The guarded runner owns and verifies its disposable database and application
+caches, then removes its container. Select an available Docker context per
+command; do not change a shared daemon or point the suite at the dev stack.
+The coupled regression selection also covers existing MCP, browser auth,
+provider OAuth, JWT and Sanctum tests.
+
+`McpClientConfigurationTest` and `McpClientInstallationTest` cover strict
+configuration, default-off purity, ordering, canonical identity, late cache
+mutations and the real operator command. The maintained `resource`,
+`operation-runtime` and `native-capability` PostgreSQL lanes additionally use
+ordinary first-provider boot with explicit managed DCR and policy provisioning.
+The composite lane uses a fresh independently booted database-queue worker; it
+does not initialize policy in that worker. The native and export fixtures assert
+the actual resource-string JWT profile and persisted managed provenance.
+These are local application-composition receipts, not external host evidence.
+
+`McpManagedRegistrationFlowTest` additionally qualifies newly frozen static/DCR
+UUID registrations through actual browser login/consent, S256 code exchange,
+refresh and a real guarded SDK context read. It covers native IP/managed-localhost
+policies, exact exchange redirects, narrowed DCR scope, wrong
+client/resource/verifier, basic/post authentication and operator revocation.
+`McpCimdOAuthFlowTest` exercises the actual bounded TLS/DNS fetcher and shared
+database cache through URL-client authorization, consent, code exchange, refresh,
+reserved resource, revocation and safe browser provenance. It also covers UUID
+alias rejection, no-store, immutable pending/code version fences, sealed URL-client
+work surviving natural source/cache expiry but not metadata retirement, and no
+resolution under database/native roots. `McpAccessTokenProfileTest` checks the
+strict signed wire shape through the normal Kernel/global/resource path;
+`McpOAuthPolicyTest` covers missing state, policy-2 retirement, saved references,
+sealed worker authority and original immutable bytes. These tests are component
+evidence, not real-host or production installation claims.
+
+The separate [independent consumer](/development/mcp-consumer-qualification)
+uses the maintained TypeScript SDK against an owned real PHP/TLS backend. Its
+recorded three-revision socket matrix covers controlled native UUID DCR, real
+MFA/PKCE/consent, safe reads, refresh and revocation. It does not substitute for
+required-host sign-ins. Historical client-audience receipts are not evidence for
+policy 3: the consumer must assert resource-string `aud` plus exact public
+`client_id` and independently requalify the composed new issuer.
+
+The initial module audit reported the then-locked `maatwebsite/excel` 3.1.68 advisory
+CVE-2026-84374 / GHSA-c7r6-vx3h-w5g2, affecting caller-controlled export paths.
+That pre-existing dependency issue is now addressed by the separately qualified
+`3.1.70` minimum and lockfile update. The refreshed locked audit has no advisories;
+this does not add DNS, OAuth, client-host or broader application qualification.
+
+## Release gates and sources
+
+Before enabling registration, compose the committed module with the real
+provider once, perform the explicit policy-3 migration/publication/retirement
+ceremony, and rerun the independent consumer and complete protected application.
+PostgreSQL auth/client suites include quiesce versus Client-share holders,
+preflight-before-quiesce refresh rejection, published profile retirement and
+change-back, metadata replacement/quota/lease races and unchanged code/refresh
+single-use behavior.
+
+Then qualify real required-host builds/accounts against protected staging.
+No client executable, user account, Responses API request or production
+deployment was exercised in this module slice. `private_key_jwt`, remote JWKS,
+enterprise/OIDC extensions and unreviewed callback shapes remain unsupported,
+not silently substituted with permissive fallbacks.
+
+Official research:
+
+- [MCP 2026-07-28 authorization](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization) and [client registration](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization/client-registration).
+- [CIMD draft-02, published 2026-07-06](https://www.ietf.org/archive/id/draft-ietf-oauth-client-id-metadata-document-02.txt). The MCP reference still points to draft-00; implementation claims above describe the actually qualified narrow behavior.
+- [RFC 8252 native applications](https://www.rfc-editor.org/rfc/rfc8252.txt).
+- [RFC 8707 resource indicators](https://www.rfc-editor.org/rfc/rfc8707.txt) and [RFC 9068 access-token profile](https://www.rfc-editor.org/rfc/rfc9068.txt). MCP permits other ways to verify the intended recipient; the one strict JWT contract above is this first-party issuer's chosen profile, not a claim that every MCP token must be a JWT.
+- [Claude connector authentication](https://claude.com/docs/connectors/building/authentication), [lazy authentication](https://claude.com/docs/connectors/building/lazy-authentication), and [Claude Code MCP](https://code.claude.com/docs/en/mcp).
+- [OpenAI app authentication](https://developers.openai.com/plugins/build/auth), [developer mode](https://developers.openai.com/api/docs/guides/developer-mode), and [Responses MCP](https://developers.openai.com/api/docs/guides/tools-connectors-mcp).
+- [VS Code extension MCP guide](https://code.visualstudio.com/api/extension-guides/ai/mcp) and [client configuration](https://code.visualstudio.com/docs/agents/reference/mcp-configuration).
+- [Cursor MCP documentation](https://cursor.com/docs/mcp).
+- [IANA IPv4 special registry](https://www.iana.org/assignments/iana-ipv4-special-registry/) and [IPv6 special registry](https://www.iana.org/assignments/iana-ipv6-special-registry/).
+
+See [OAuth and consent](/development/mcp-oauth-foundation),
+[read dispatch](/development/mcp-read-runtime) and
+[HTTP boundaries](/configuration/mcp-http-boundaries) for the separate lifecycle
+and resource gates.

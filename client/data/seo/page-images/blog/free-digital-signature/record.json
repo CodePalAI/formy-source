@@ -1,0 +1,133 @@
+{
+  "schema": 1,
+  "path": "/blog/free-digital-signature",
+  "inputs": {
+    "content": "e41eeb593ee6",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/blog/free-digital-signature.f0bc839f255b.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 57791,
+    "sourceType": "composite",
+    "alt": "יוצרים חתימה, חותמים על PDF ואוספים חתימות. מדריך בבלוג של Formy, עם צילום מסך של מחולל החתימה: חתימה שצוירה על רקע שקוף, בחירת צבע ועובי וכפתורי הורדה כ-PNG.",
+    "previous": [
+      {
+        "src": "/img/og/blog/free-digital-signature.f6d361c35aaf.jpg",
+        "bytes": 58683,
+        "until": "2027-05-13"
+      }
+    ]
+  },
+  "figures": [
+    {
+      "id": "cover",
+      "alt": "יוצרים חתימה, חותמים על PDF ואוספים חתימות. מדריך בבלוג של Formy, עם צילום מסך של מחולל החתימה: חתימה שצוירה על רקע שקוף, בחירת צבע ועובי וכפתורי הורדה כ-PNG.",
+      "width": 1200,
+      "height": 630,
+      "sourceType": "composite",
+      "files": [
+        {
+          "src": "/img/figures/blog/free-digital-signature-cover-480.9449606ebc26.avif",
+          "type": "image/avif",
+          "width": 480,
+          "height": 252,
+          "bytes": 6264
+        },
+        {
+          "src": "/img/figures/blog/free-digital-signature-cover-480.041780689f1f.webp",
+          "type": "image/webp",
+          "width": 480,
+          "height": 252,
+          "bytes": 10312
+        },
+        {
+          "src": "/img/figures/blog/free-digital-signature-cover-800.e0d21d4463d3.avif",
+          "type": "image/avif",
+          "width": 800,
+          "height": 420,
+          "bytes": 11511
+        },
+        {
+          "src": "/img/figures/blog/free-digital-signature-cover-800.57feef27df6c.webp",
+          "type": "image/webp",
+          "width": 800,
+          "height": 420,
+          "bytes": 19462
+        },
+        {
+          "src": "/img/figures/blog/free-digital-signature-cover-1200.fb8b51344334.avif",
+          "type": "image/avif",
+          "width": 1200,
+          "height": 630,
+          "bytes": 15832
+        },
+        {
+          "src": "/img/figures/blog/free-digital-signature-cover-1200.4a43e6909f7a.webp",
+          "type": "image/webp",
+          "width": 1200,
+          "height": 630,
+          "bytes": 31656
+        }
+      ]
+    },
+    {
+      "id": "equipment-receipt-signing-phone",
+      "kind": "capture",
+      "source": "signing-phone",
+      "section": "חתימה דיגיטלית אונליין: לחתום פעם אחת מול לאסוף חתימות",
+      "alt": "טופס לדוגמה \"אישור קבלת ציוד\" בטלפון: נוסח האישור על שתי חולצות עבודה, סינר ותג שם שהתקבלו ממאפיית השקד, השם ישראל ישראלי, חתימה שצוירה בשדה החתימה וכפתור השליחה",
+      "caption": "צילום מסך מ-14.11.2026 של טופס לדוגמה שנבנה ב-Formy למדריך הזה, ואינו תבנית: עובד בדוי מאשר בו שקיבל ציוד ממאפיית השקד הבדויה, וחותם על המסך לפני השליחה.",
+      "width": 780,
+      "height": 1104,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/blog/free-digital-signature-equipment-receipt-signing-phone-390.77079c82baa5.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 552,
+          "bytes": 10159
+        },
+        {
+          "src": "/img/figures/blog/free-digital-signature-equipment-receipt-signing-phone-390.c7f0bad0edad.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 552,
+          "bytes": 15112
+        },
+        {
+          "src": "/img/figures/blog/free-digital-signature-equipment-receipt-signing-phone-780.f6528e417d77.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1104,
+          "bytes": 20375
+        },
+        {
+          "src": "/img/figures/blog/free-digital-signature-equipment-receipt-signing-phone-780.06d520240fcd.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1104,
+          "bytes": 31112
+        }
+      ],
+      "crop": {
+        "x": 0,
+        "y": 8,
+        "width": 390,
+        "height": 552
+      },
+      "capturedAt": "2026-11-14",
+      "stackCommit": "2ae79e3324d647c8bc12311aa116f0ba0b31faf4",
+      "captureRun": "20261114-080459",
+      "inputs": {
+        "content": "2b292a3b1d95",
+        "image": "e8834dd6b5fd",
+        "scene": "95a4b89e144d",
+        "encoder": "60894305004d"
+      }
+    }
+  ]
+}

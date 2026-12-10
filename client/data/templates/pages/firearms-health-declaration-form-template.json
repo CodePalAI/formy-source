@@ -1,0 +1,96 @@
+{
+  "schema": 1,
+  "slug": "firearms-health-declaration-form-template",
+  "intro": "הצהרת בריאות לרישיון נשק היא טופס של האגף לרישוי כלי ירייה: חלק אחד ממלאים וחותמים אתם, ואת השני ממלא וחותם רופא שעיין בתיק הרפואי שלכם. מורידים אותה מ-gov.il, מצרפים לבקשה לרישיון ומביאים העתק למטווח. למטווחים יש כאן תבנית שהמתאמן ממלא לפני ההכשרה: הוא בוחר סוג הכשרה ורואה אילו מסמכים להביא, בלי שאלות על בריאות.",
+  "sources": [
+    {
+      "title": "הצהרת בריאות (טופס PDF, 2021)",
+      "url": "https://www.gov.il/BlobFolder/service/issue_firearms_license_to_a_private_individual/he/services_health-declaration-2021.pdf",
+      "publisher": "האגף לרישוי כלי ירייה, המשרד לביטחון לאומי",
+      "accessed": "2026-11-05"
+    },
+    {
+      "title": "בקשת רישיון לכלי ירייה פרטי (עודכן ב-25.02.2026)",
+      "url": "https://www.gov.il/he/service/issue_firearms_license_to_a_private_individual",
+      "publisher": "האגף לרישוי כלי ירייה, המשרד לביטחון לאומי",
+      "accessed": "2026-11-05"
+    },
+    {
+      "title": "תבחינים למתן רישיון להחזקת כלי ירייה פרטי (עודכן ב-30.06.2026)",
+      "url": "https://www.gov.il/he/pages/criteria_for",
+      "publisher": "האגף לרישוי כלי ירייה, המשרד לביטחון לאומי",
+      "accessed": "2026-11-05"
+    },
+    {
+      "title": "מטווחי קליעה מורשים (עודכן ב-08.09.2026)",
+      "url": "https://www.gov.il/he/pages/firearm_firing_range_2025",
+      "publisher": "האגף לרישוי כלי ירייה, המשרד לביטחון לאומי",
+      "accessed": "2026-11-05"
+    },
+    {
+      "title": "הכשרת ריענון תקופתית לבעלי רישיון לכלי ירייה פרטי (עודכן ב-21.03.2024)",
+      "url": "https://www.gov.il/he/service/refresher-training",
+      "publisher": "האגף לרישוי כלי ירייה, המשרד לביטחון לאומי",
+      "accessed": "2026-11-05"
+    },
+    {
+      "title": "חידוש רישיון לכלי ירייה פרטי (עודכן ב-12.05.2026)",
+      "url": "https://www.gov.il/he/service/private_firearm_license_renewal",
+      "publisher": "האגף לרישוי כלי ירייה, המשרד לביטחון לאומי",
+      "accessed": "2026-11-05"
+    },
+    {
+      "title": "הכשרת רענון תקופתית במטווח למאבטחים (עודכן ב-20.08.2023)",
+      "url": "https://www.gov.il/he/service/refresher-training-for-guards",
+      "publisher": "האגף לרישוי כלי ירייה, המשרד לביטחון לאומי",
+      "accessed": "2026-11-05"
+    },
+    {
+      "title": "ערר על החלטה ברישיון לכלי ירייה (עודכן ב-23.10.2025)",
+      "url": "https://www.gov.il/he/service/firearm_license_appeal",
+      "publisher": "האגף לרישוי כלי ירייה, המשרד לביטחון לאומי",
+      "accessed": "2026-11-05"
+    },
+    {
+      "title": "כשירות בריאותית להחזקת כלי ירייה ברישיון",
+      "url": "https://me.health.gov.il/mental-health/information-and-updates/prevention-of-suicide/legal-aspects/firearm-health-qualification/",
+      "publisher": "משרד הבריאות",
+      "accessed": "2026-11-04"
+    },
+    {
+      "title": "תקנות כלי הירייה (הכשרה), התשע\"ח-2018, תקנה 4: הכשרה במטווח קליעה (קובץ התקנות 8058)",
+      "url": "https://www.gov.il/BlobFolder/legalinfo/training_amendments/he/firearms_Policies_training_amendments.pdf",
+      "publisher": "האגף לרישוי כלי ירייה, המשרד לביטחון לאומי",
+      "accessed": "2026-11-05"
+    },
+    {
+      "title": "חוק הגנת הפרטיות, התשמ\"א-1981, סעיפים 3 ו-11 (נוסח עדכני)",
+      "url": "https://www.nevo.co.il/law_html/law00/71631.htm",
+      "publisher": "נבו",
+      "accessed": "2026-11-05"
+    },
+    {
+      "title": "חוק התקשורת (בזק ושידורים) (תיקון מס' 40), התשס\"ח-2008: סעיף 30א, שיגור דבר פרסומת (ספר החוקים 2153)",
+      "url": "https://fs.knesset.gov.il/17/law/17_lsr_299991.pdf",
+      "publisher": "הכנסת",
+      "accessed": "2026-11-05"
+    }
+  ],
+  "keywords": [
+    "הצהרת בריאות לרישיון נשק",
+    "טופס הצהרת בריאות לנשק להורדה",
+    "הצהרת בריאות לחידוש רישיון נשק",
+    "הצהרת בריאות לרענון נשק",
+    "הצהרת בריאות אגף כלי ירייה",
+    "אישור רפואי לרישיון נשק",
+    "הצהרת בריאות מאבטח",
+    "טופס למטווח לפני הכשרה"
+  ],
+  "last_reviewed": "2026-11-05",
+  "official_source": {
+    "url": "https://www.gov.il/he/service/issue_firearms_license_to_a_private_individual",
+    "name": "בקשת רישיון לכלי ירייה פרטי",
+    "publisher": "האגף לרישוי כלי ירייה, המשרד לביטחון לאומי",
+    "date_modified": "2026-02-25"
+  }
+}

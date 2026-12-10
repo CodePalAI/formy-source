@@ -1,0 +1,8 @@
+{
+  "schema": "formy.lastmod-neutral-manifest/v1",
+  "name": "compare-h3-cost-cluster-2026-11-21",
+  "description": "URLs this commit changes without a change of meaning, in the commit that carries \"Lastmod-Neutral-Manifest: client/data/seo/lastmod-neutral-manifests/compare-h3-cost-cluster-2026-11-21.json\" (lane H, batch H3; the coordinator's rulings of 2026-11-18, 15:48 and 18:46: only meaning-changing pages move, and a link whose target alone changes is lastmod-neutral). The commit makes /blog/digital-signature-hidden-costs answer 301 to /blog/digital-signature-pricing-israel. /blog/switch-to-formy drops its related link to it, since the same list already links /blog/digital-signature-pricing-israel. No word of its content changed. The pages this commit rewrites (/blog/digital-signature-pricing-israel, /blog/digital-signature-software-israel and /compare/tofsy) are dated by it. Written by hand for one commit; the batch is in docs/seo/decision-log/2026-11-21-compare-h3-blog-comparisons.md.",
+  "urls": [
+    "/blog/switch-to-formy"
+  ]
+}

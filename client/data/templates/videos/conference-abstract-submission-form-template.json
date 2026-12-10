@@ -1,0 +1,97 @@
+{
+  "schema": 1,
+  "slug": "conference-abstract-submission-form-template",
+  "version": "1ed6104e",
+  "recordedAt": "2026-10-19T18:52:54.865Z",
+  "uploadDate": "2026-10-16",
+  "title": "טופס הגשת תקציר לכנס: כל ההצעות באותו מבנה, בטבלה אחת",
+  "description": "תבנית לקול קורא לכנס: המגישים ממלאים כותרת, מסלול, פורמט מועדף ותקציר, גם מהנייד, והוועדה מקבלת את כל ההצעות בטבלה אחת ומייצאת אותן לאקסל.",
+  "duration": 45.7,
+  "width": 1280,
+  "height": 720,
+  "media": {
+    "video": "conference-abstract-submission-form-template.1ed6104e.mp4",
+    "poster": {
+      "jpg": "conference-abstract-submission-form-template.1ed6104e.jpg",
+      "webp": "conference-abstract-submission-form-template.1ed6104e.webp",
+      "avif": "conference-abstract-submission-form-template.1ed6104e.avif"
+    },
+    "captions": "conference-abstract-submission-form-template.1ed6104e.he.vtt",
+    "bytes": {
+      "video": 4496281,
+      "jpg": 68929,
+      "webp": 29088,
+      "avif": 18982,
+      "captions": 850
+    }
+  },
+  "portrait": null,
+  "chapters": [
+    {
+      "start": 0,
+      "title": "טופס הגשת תקציר לכנס"
+    },
+    {
+      "start": 11.53,
+      "title": "מגישים מהנייד"
+    },
+    {
+      "start": 29.47,
+      "title": "מה מקבלת הוועדה"
+    }
+  ],
+  "cues": [
+    {
+      "start": 1.67,
+      "end": 5.67,
+      "text": "בטופס הגשת תקציר לכנס, כל הצעה מגיעה באותו מבנה."
+    },
+    {
+      "start": 6.17,
+      "end": 11.03,
+      "text": "כותרת, מסלול, פורמט מועדף, והתקציר עצמו."
+    },
+    {
+      "start": 12,
+      "end": 16.27,
+      "text": "מגישים גם מהנייד: בוחרים מסלול ופורמט."
+    },
+    {
+      "start": 16.77,
+      "end": 20.67,
+      "text": "מדביקים את התקציר, ומצהירים שהעבודה מקורית."
+    },
+    {
+      "start": 21.17,
+      "end": 24.47,
+      "text": "ומצרפים קובץ, למשל טיוטת הפוסטר."
+    },
+    {
+      "start": 25.67,
+      "end": 28.27,
+      "text": "ושולחים לבדיקת ועדת התוכנית."
+    },
+    {
+      "start": 29.93,
+      "end": 35.1,
+      "text": "ואצלכם, כל ההצעות בטבלה אחת: כותרת, מסלול ופורמט."
+    },
+    {
+      "start": 37.57,
+      "end": 41,
+      "text": "ואת הכול מייצאים לאקסל, לעבודת הוועדה."
+    }
+  ],
+  "placement": "after-preview",
+  "youtubeId": "6nKtZ7VHg5M",
+  "placements": [
+    {
+      "where": "/templates/conference-abstract-submission-form-template (own page, TemplateVideo, placement after-preview)",
+      "status": "added",
+      "format": "16:9",
+      "owner": "worker (client/data/templates/videos/conference-abstract-submission-form-template.json) + central TemplateVideo",
+      "reason": "Primary and only home (VOLUME MODE: no placements beyond the template page). Click-to-play after the live preview, poster only until played; the only video on the page."
+    }
+  ],
+  "screenOnly": true
+}

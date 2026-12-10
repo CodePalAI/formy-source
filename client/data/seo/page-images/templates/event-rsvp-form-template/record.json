@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "path": "/templates/event-rsvp-form-template",
+  "inputs": {
+    "content": "834be0008265",
+    "page": "99063e0c7e8e",
+    "renderer": "f1e1d5e72ee9"
+  },
+  "card": {
+    "src": "/img/og/templates/event-rsvp-form-template.3ab6ebaa2e26.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 69897,
+    "sourceType": "composite",
+    "alt": "טופס אישור הגעה. תבנית ב-Formy, עם צילום מסך של הטופס בטלפון."
+  },
+  "figures": [
+    {
+      "id": "phone",
+      "alt": "אישור הגעה, עם השדות שם מלא, טלפון נייד, אימייל ועוד",
+      "caption": "כך נראה הטופס \"אישור הגעה\" בטלפון, עוד לפני שתשנו בו משהו.",
+      "width": 780,
+      "height": 1688,
+      "sourceType": "screenCapture",
+      "files": [
+        {
+          "src": "/img/figures/templates/event-rsvp-form-template-phone-390.7eb5e2c379e3.avif",
+          "type": "image/avif",
+          "width": 390,
+          "height": 844,
+          "bytes": 20237
+        },
+        {
+          "src": "/img/figures/templates/event-rsvp-form-template-phone-390.28e1b5b8411a.webp",
+          "type": "image/webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 31874
+        },
+        {
+          "src": "/img/figures/templates/event-rsvp-form-template-phone-780.0000c9456386.avif",
+          "type": "image/avif",
+          "width": 780,
+          "height": 1688,
+          "bytes": 32026
+        },
+        {
+          "src": "/img/figures/templates/event-rsvp-form-template-phone-780.314fd28279a9.webp",
+          "type": "image/webp",
+          "width": 780,
+          "height": 1688,
+          "bytes": 67576
+        }
+      ]
+    }
+  ]
+}

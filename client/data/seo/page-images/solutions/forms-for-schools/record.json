@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "path": "/solutions/forms-for-schools",
+  "inputs": {
+    "content": "23832d5af293",
+    "renderer": "f1e1d5e72ee9",
+    "fan": "d5c8a019b68c",
+    "hero": "b3d1376bab38"
+  },
+  "card": {
+    "src": "/img/og/solutions/forms-for-schools.7084f4c25b0a.jpg",
+    "type": "image/jpeg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 83759,
+    "sourceType": "composite",
+    "alt": "רישום תלמידים, אישורי הורים ודיווחי היעדרות. פתרון של Formy, עם שתי תבניות בטלפון: \"טופס בקשת פגישת הורים-מורים\" ו\"אישור איסוף ילד\".",
+    "previous": [
+      {
+        "src": "/img/og/solutions/forms-for-schools.69d2c6e2bd9c.jpg",
+        "bytes": 83248,
+        "until": "2027-05-27"
+      },
+      {
+        "src": "/img/og/solutions/forms-for-schools.1721c2fe2442.jpg",
+        "bytes": 83733,
+        "until": "2027-05-11"
+      },
+      {
+        "src": "/img/og/solutions/forms-for-schools.dbfe9dc6a586.jpg",
+        "bytes": 85643,
+        "until": "2027-05-11"
+      }
+    ]
+  },
+  "figures": [
+    {
+      "id": "hero",
+      "alt": "שתי תבניות של Formy בטלפון: \"טופס בקשת פגישת הורים-מורים\" ו\"אישור איסוף ילד\"",
+      "caption": "כך נראות בטלפון התבניות האלה, עוד לפני שתשנו בהן משהו.",
+      "width": 1200,
+      "height": 900,
+      "sourceType": "composite",
+      "files": [
+        {
+          "src": "/img/figures/solutions/forms-for-schools-hero-800.863a980e3f35.avif",
+          "type": "image/avif",
+          "width": 800,
+          "height": 600,
+          "bytes": 23907
+        },
+        {
+          "src": "/img/figures/solutions/forms-for-schools-hero-800.093e29a4e6fc.webp",
+          "type": "image/webp",
+          "width": 800,
+          "height": 600,
+          "bytes": 33580
+        },
+        {
+          "src": "/img/figures/solutions/forms-for-schools-hero-1200.5a2a5204b217.avif",
+          "type": "image/avif",
+          "width": 1200,
+          "height": 900,
+          "bytes": 39105
+        },
+        {
+          "src": "/img/figures/solutions/forms-for-schools-hero-1200.0db544360ece.webp",
+          "type": "image/webp",
+          "width": 1200,
+          "height": 900,
+          "bytes": 56438
+        }
+      ]
+    }
+  ]
+}

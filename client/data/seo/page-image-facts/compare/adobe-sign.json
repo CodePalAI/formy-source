@@ -1,0 +1,27 @@
+{
+  "facts": {
+    "kind": "card",
+    "path": "/compare/adobe-sign",
+    "cover": false,
+    "entry": {
+      "kicker": "השוואה",
+      "headline": "Formy מול Adobe Acrobat Sign",
+      "sub": "להתחיל מטופס או מ-PDF קיים, תיעוד החתימה ומתי להישאר עם Acrobat Sign"
+    },
+    "names": []
+  },
+  "drawn": {
+    "kicker": "השוואה",
+    "headline": "Formy מול Adobe Acrobat Sign",
+    "sub": "להתחיל מטופס או מ-PDF קיים, תיעוד החתימה ומתי להישאר עם Acrobat Sign"
+  },
+  "lines": {
+    "headline": [
+      "Formy מול Adobe Acrobat Sign"
+    ],
+    "sub": [
+      "להתחיל מטופס או מ-PDF קיים, תיעוד החתימה",
+      "ומתי להישאר עם Acrobat Sign"
+    ]
+  }
+}

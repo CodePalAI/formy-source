@@ -1,0 +1,33 @@
+{
+  "facts": {
+    "name": "דוח יומי לילד במסגרת",
+    "government": false,
+    "withShot": true,
+    "form": {
+      "title": null,
+      "formTitle": "דוח יומי לילד במסגרת",
+      "labels": [
+        "שם המסגרת",
+        "קבוצה או כיתה",
+        "תאריך הטיפול",
+        "שם המדווח/ת",
+        "שם הילד",
+        "מזהה פנימי של הילד",
+        "הנמען המיועד"
+      ],
+      "titleBelowField": false,
+      "introShare": 0.08,
+      "fieldCount": 6,
+      "multiPage": false
+    }
+  },
+  "drawn": {
+    "kicker": "תבנית טופס",
+    "headline": "דוח יומי לילד במסגרת"
+  },
+  "lines": {
+    "headline": [
+      "דוח יומי לילד במסגרת"
+    ]
+  }
+}
